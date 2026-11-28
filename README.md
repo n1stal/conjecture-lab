@@ -60,6 +60,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-thagomizer-inverse-z</code> | [3a47d1a](https://github.com/n1stal/conjecture-lab/tree/3a47d1ad438850fcf4d69c247fbfc52b71bd04e1) |
 | <code>palomar/preflight-thagomizer-inverse-z-v2</code> | [f70a4b9](https://github.com/n1stal/conjecture-lab/tree/f70a4b985d29f539adcd51e93b9707d2a31e355b) |
 | <code>palomar/preflight-turau</code> | [d77d114](https://github.com/n1stal/conjecture-lab/tree/d77d1144fa33ee24ced91f8873f4a1d56567abe3) |
+| <code>palomar/preflight-turau-v2</code> | [34ee27e](https://github.com/n1stal/conjecture-lab/tree/34ee27e47f8bd78a3362bd410da602c62236d948) |
 | <code>palomar/preflight-walk-maple-degree-four</code> | [21ea097](https://github.com/n1stal/conjecture-lab/tree/21ea097cf2b99f311e068f983f0b661997f8728a) |
 | <code>palomar/preflight-walk-maple-quartic</code> | [703cfeb](https://github.com/n1stal/conjecture-lab/tree/703cfeb62c92ba58ac9545c963c63788263d79e1) |
 | <code>palomar/preflight-walk-maple-quartic-v2</code> | [10fc3a9](https://github.com/n1stal/conjecture-lab/tree/10fc3a93b8840e9004c6dd37850b5bc567dcd8a8) |
