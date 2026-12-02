@@ -1,0 +1,15 @@
+# Source and prior-art check (2026-12-02)
+
+The source is the exact equality question in Section 3 of Mehrabian, Mitsche and Prałat, [arXiv:1211.2641v1](https://arxiv.org/html/1211.2641v1), and the published [SIAM J. Discrete Math. 27 (2013), 1228–1233](https://doi.org/10.1137/120898528), also available at [Prałat's webpage](https://math.torontomu.ca/~pralat/papers/2013_edge-labellings.pdf). The preprint uses “good edge-labellings” in the title; the journal version uses “unique-path labelings”. The source is not an unpublished proposed statement.
+
+Searches using the authors' names, both titles, both naming variants, “f(n)=b(n)”, “popcount”, “exact maximum density”, “counterexample”, “18 vertices 36 edges”, “cyclic perfect matchings”, “temporal unique-path graph”, “temporal paths maximum density”, “gossip disjoint knowledge sets”, and “good edge-labelling density conjecture” found the original question and related work, but did not locate an existing resolution of this exact equality question or the present cyclic matching construction. This is a bounded literature search, not a guarantee of priority.
+
+In particular:
+
+* The original upper bound n log₂(n)/2 and lower bound b(n) are established results, not new here.
+* The distinct critical-graph conjecture on the [Open Problem Garden page](https://www.openproblemgarden.org/op/good_edge_labelings) is not the conjecture addressed. [Left to Solve's 28 November 2026 disproof](https://lefttosolve.com/p/opg-good-edge-labelings) explicitly concerns a known result about orders of good-edge-labelling-critical graphs under an average-degree bound. It is not the exact extremal density question proved false here.
+* [On the parameterized complexity of computing good edge-labelings](https://www.sciencedirect.com/science/article/pii/S0022000025001345) (2026) concerns algorithmic recognition and bounded labels; the publication can also be found by its exact title at https://www.sciencedirect.com/science/article/pii/S0022000025001345. Its temporal-graph interpretation uses nondecreasing labels for GEL; a strict-only version with arbitrary ties would be trivial. The present witness uses disjoint matchings, and thus fulfills the nondecreasing version.
+* [Recognizing Label-Connected Graphs](https://arxiv.org/abs/2611.05144) (November 2026) studies existence of temporal paths for every ordered vertex pair, rather than at most one per pair. [Greedy gossiping](https://combinatorialpress.com/cn-articles/volume-238/greedy-gossiping/) (2026) studies maximizing information exchange with a bounded number of calls. Neither search result established the exact good-label density equality.
+* Earlier work “Good edge-labelling of graphs”, “Good edge-labelings and graphs with girth at least five”, and “On the density of nearly regular graphs with a good edge-labelling” contains different open/settled questions; do not conflate those conjectures with the precise Section 3 equality.
+
+No author endorsement, referee review, or absolute novelty is claimed. The result remains a candidate discovery pending independent expert and priority review.

@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "The Mehrabian–Mitsche–Prałat exact density conjecture is false"
+  description: >-
+    Refutes the proposed identity f(n)=b(n) for the maximum edge count
+    of an n-vertex graph admitting a unique-path labeling. An explicit
+    18-vertex 4-regular bipartite graph has 36 edges and admits such a
+    labeling, whereas b(18)=35. An infinite family further proves the gap above
+    b(n) is at least n/18 along an infinite subsequence.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C38", "05C78", "03B35"]
+sources:
+  - title: "On the Maximum Density of Graphs with Unique-Path Labelings"
+    authors: ["Abbas Mehrabian", "Dieter Mitsche", "Paweł Prałat"]
+    id: "https://doi.org/10.1137/120898528"
+    location: "SIAM Journal on Discrete Mathematics 27 (2013), 1228–1233, Section 3 concluding remarks; preprint arXiv:1211.2641v1"
+    relationship: "formalizes"
+    note: >-
+      Formalizes and refutes the published question proposing that the authors'
+      binary-popcount lower-bound construction is optimal for every n.
+      Their asymptotically sharp universal upper bound is unchanged.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Full disproof of the proposed exact density identity via the actual
+    finite simple graph and ordered-pair nondecreasing simple paths.
+    The certificate establishes at least 36 edges and b(18)=35;
+    the human proof also identifies the edge count exactly. The additional
+    theorem establishes the unbounded gap for all n=2^d+2, d≥4, and a linear gap of at least
+    n/18 for every n=18*2^t, t≥0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  notes: "Jaime directed this research. AI agents independently found, audited and formalized the counterexample."
+fidelity:
+  divergences: >-
+    The proposed equality is refuted through its implied upper bound
+    over all finite simple graphs. Labels are real-valued symmetric
+    functions on adjacent pairs; arbitrary values on nonedges are
+    immaterial. Paths use the actual Mathlib Walk.IsPath predicate and
+    their labels are required to be pairwise nondecreasing. The
+    binary popcount sum includes 0 through n-1 exactly.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent code and mathematical audits, but no human peer review or original-author endorsement."
+alignment:
+  namespace: "UniquePathLabel"
+  statements:
+    - source: "Section 3 proposes the exact identity f(n)=b(n) for maximum density of good unique-path labelings."
+      lean: "UniquePathLabel.not_popcount_upper"
+      module: "Solution"
+      status: "complete"
+    - source: "Stronger unbounded additive separation from the proposed b(n) lower construction."
+      lean: "UniquePathLabel.cyclic_unbounded_gap"
+      module: "Solution"
+      status: "complete"
+    - source: "Stronger linear separation on the explicit infinite subsequence n=18*2^t."
+      lean: "UniquePathLabel.cyclic_linear_gap"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Mehrabian, Mitsche, and Prałat for the original problem and binary-popcount construction; the authors of Lean and Mathlib."
