@@ -1,0 +1,60 @@
+version: "v0.4"
+project:
+  name: "An unconditional sharpened Björner–Wachs inequality for order polynomials"
+  description: >-
+    Full unconditional proof of the sharpened order-polynomial lower
+    bound of Chan, Pak and Panova (2023), Theorem 4.13, equation (4.16),
+    for every finite partial order and positive integral parameter.
+    The proof removes the Kahn–Saks monotonicity hypothesis.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A20", "06A07", "03B35"]
+sources:
+  - title: "Effective poset inequalities"
+    authors: ["Swee Hong Chan", "Igor Pak", "Greta Panova"]
+    id: "https://doi.org/10.1137/22M1532317"
+    location: "Theorem 4.13, equation (4.16), §4.6; arXiv:2205.02798v3"
+    relationship: "formalizes"
+    note: "Proves the unconditional assertion expressly requested immediately after Theorem 4.13, independently of the conditional source argument. Does not claim a proof of Kahn–Saks monotonicity."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional proof for all finite posets and all natural parameters (including the trivial zero boundary)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents derived and checked the proof."
+fidelity:
+  divergences: >-
+    The finite poset is an arbitrary type with Fintype and PartialOrder,
+    not a fixed finite size. CPP.maps filters all functions into Fin t
+    for Monotone, so CPP.omega is their exact cardinality; adding one
+    gives the source convention [t]. CPP.principalSize counts all y
+    satisfying x≤y in the subset. CPP.maxVertices and CPP.nonmaxVertices
+    are the literal maximal-element predicate and its negation.
+    The selected inequality is over rational numbers and has the same
+    factors as equation (4.16), with a stronger harmless t=0 inclusion.
+    Zero-extended maps on subsets are intermediate proof objects;
+    sumsOn and omegaOn_univ connect them exactly to the source map model.
+    The gap codec is an explicit bijection, and the FKG theorem is
+    imported as an already checked Mathlib result, not an assumption.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Checked against the primary source and later Chan–Pak survey; targeted prior-art searches found no earlier unconditional proof. No human peer review or original-author endorsement is claimed."
+alignment:
+  namespace: "CPP"
+  statements:
+    - source: "Chan–Pak–Panova (2023), unconditional version of Theorem 4.13, equation (4.16)"
+      lean: "CPP.sharpened_bw_exact"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Swee Hong Chan, Igor Pak and Greta Panova for posing the question and the known correlation strategy; the FKG theorem; Lean and Mathlib communities."
