@@ -1,0 +1,78 @@
+version: "v0.4"
+project:
+  name: "Increasing oscillation principal Möbius function: closed formula and banding disproof"
+  description: >-
+    An all-length arithmetic formula for the principal Möbius function of the
+    ordinary permutation-pattern poset on both increasing-oscillation phases,
+    and exact disproofs of Brignall–Marchant Conjecture 21 both as printed and
+    under the natural half-length normalization consistent with its estimates.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05A05", "05A19", "11A25", "03B35"]
+sources:
+  - title: "The Möbius function of permutations with an indecomposable lower bound"
+    authors: ["Robert Brignall", "David Marchant"]
+    id: "https://doi.org/10.1016/j.disc.2018.02.012"
+    location: "Section 5, Conjecture 21; Section 4, Theorem 19"
+    relationship: "formalizes"
+    note: >-
+      Disproves the published global banding conjecture and derives a general
+      closed form strengthening the paper's recursion. The natural half-length
+      correction is stated separately and also disproved; we make no claim
+      about eventual banding or the authors' intended normalization.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional exact closed formula for every increasing oscillation, with two full banding disproofs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; pinned Mathlib; strict warning-as-error solution replay"
+  notes: "Jaime directed and sponsored the work; OpenAI Codex AI agents derived and verified the proof."
+fidelity:
+  divergences: >-
+    Permutations are ordinary lists of zero-based ranks. Normalized deletion
+    removes one entry and decrements every larger rank; its reflexive transitive
+    closure is ordinary pattern containment. The finite downset is proved
+    exactly equal to this closure. The principal Möbius recursion assigns zero
+    to the empty permutation and has the genuine interval zeta identity.
+    Increasing oscillations are alternating adjacent transpositions in position
+    and value ranks on a path, exactly the two source phases. All normalized
+    deletions are proved equivalent to splitting canonical direct-sum blocks;
+    the canonical decomposition is injective. Exact run packing and cancellation
+    are formalized for arbitrary length, not taken as hypotheses. Jordan's
+    second totient is its standard arithmetic Möbius-divisor-sum definition.
+    The two banding statements are explicitly distinguished: one uses the
+    printed denominators and one a separate half-length correction.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Source checked against arXiv:1710.03122v2 and the published paper. Marchant's
+    thesis (Chapter 4, Conjecture 25 and p.62) repeats the problem and expressly
+    identifies the prime-number connection as future research. Targeted
+    searches for a Jordan-totient formula and prior Conjecture 21 resolution
+    found none. No human review claimed.
+alignment:
+  namespace: "Oscillation"
+  statements:
+    - source: "Brignall–Marchant (2018), Section 4 Theorem 19 and Section 5 research question"
+      lean: "Oscillation.principal_mobius_closed_form"
+      module: "Solution"
+      status: "complete"
+    - source: "Brignall–Marchant (2018), Conjecture 21 as printed"
+      lean: "Oscillation.brignall_marchant_conjecture_21"
+      module: "Solution"
+      status: "complete"
+    - source: "Conjecture 21 with natural half-length normalization (explicit variant)"
+      lean: "Oscillation.normalization_corrected_conjecture_21"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Robert Brignall, David Marchant and Vít Jelínek for the source recursion and conjectures; Burstein–Jelínek–Jelínková–Steingrímsson for prior decomposable-permutation results; Lean and Mathlib communities."
