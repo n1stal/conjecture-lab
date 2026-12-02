@@ -1,0 +1,69 @@
+version: "v0.4"
+project:
+  name: "Total positivity of the ordered phylogenetic-tree triangle and its reversal"
+  description: >-
+    Proves both total-positivity assertions in Deb and Sokal's Conjecture
+    4.17(a,b) for all finite minors and all matrix dimensions. The proofs
+    use two elementary positive row-summation recurrences, including
+    a weighted path-matching recurrence for the reversed triangle.
+    Conjecture 4.17(c) is a different coefficientwise Hankel assertion
+    and is not claimed here.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A10", "05A15", "15B48", "03B35"]
+sources:
+  - title: "Higher-order Stirling cycle and subset triangles: Total positivity, continued fractions and real-rootedness"
+    authors: ["Bishal Deb", "Alan D. Sokal"]
+    id: "https://arxiv.org/abs/2507.18959"
+    location: "Version 1, Proposition 4.16, equation (4.39), Conjecture 4.17(a,b); published SIAM Journal on Discrete Mathematics DOI 10.1137/25M1782297"
+    relationship: "formalizes"
+    note: >-
+      Uses the source's explicit cardinality formula for linearly ordered
+      phylogenetic trees and proves the exact two conjectured matrix
+      total-positivity assertions. Part (c), the coefficientwise Hankel
+      total positivity of row-generating polynomials, remains open here.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete Conjecture 4.17(a) and (b), not 4.17(c)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the research. Codex/AI developed and formalized the argument. This is not human peer review."
+fidelity:
+  divergences: >-
+    The source defines total positivity as all minors being nonnegative.
+    TP uses arbitrary finite increasing natural-number row and column
+    index lists, with a redundant bound on the rows. This covers all
+    finite minors of the infinite matrix. The exact source expression
+    D(n,k)=(n+k)!/k! binom(n-1,k-1) for n,k>=1 is defined over rationals,
+    with D(0,0)=1 and the other row-zero and column-zero entries zero.
+    The row reversal uses D(n,n-k) for k<=n and zero otherwise, exactly
+    matching the source. Rational determinants of integer entries give
+    the same sign as real determinants. The tree-count interpretation is
+    the source's proved Proposition 4.16; no new combinatorial enumeration
+    identity is assumed as an unproved hypothesis.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or author endorsement is claimed."
+alignment:
+  namespace: "OrderedPhylo"
+  statements:
+    - source: "Conjecture 4.17(a), all minors of D are nonnegative"
+      lean: "OrderedPhylo.ordered_triangle_tp"
+      module: "Solution"
+      status: "complete"
+    - source: "Conjecture 4.17(b), all minors of D^rev are nonnegative"
+      lean: "OrderedPhylo.ordered_reversed_tp"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Deb and Sokal for the conjectures and explicit ordered-tree formula; Lean and Mathlib."
