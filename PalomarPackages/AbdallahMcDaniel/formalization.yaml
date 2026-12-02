@@ -1,0 +1,64 @@
+version: "v0.4"
+project:
+  name: "A primitive-space obstruction to Abdallah–McDaniel's complex HRR conjecture"
+  description: >-
+    Counterexample to Conjecture 1.2(4) under the authors' exact complex
+    Hodge–Riemann convention. The actual rational graded symmetric-polynomial
+    quotient A(2,3) has a nonzero odd primitive for every linear form;
+    an additional argument from the published Hilbert formula excludes all
+    even m at least 2 and n at least 3.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.AC", "math.CO"]
+  msc2020: ["13E10", "13A02", "05E05", "03B35"]
+sources:
+  - title: "Lattice Paths, Lefschetz Properties, and Almkvist’s Conjecture in Two Variables"
+    authors: ["Nancy Abdallah", "Chris McDaniel"]
+    id: "https://doi.org/10.5802/alco.414"
+    location: "Conjecture 1.2(4); Section 2.2; Equation (1.2)"
+    relationship: "formalizes"
+    note: "Refutes only the conjectured complex HRR clause as stated, not SLP, HLP, ordinary HRR, or Almkvist's conjecture."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional disproof of universal Conjecture 1.2(4), using its actual quotient A(2,3). The supplementary infinite-family argument uses the published Hilbert-series formula."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; pinned Mathlib"
+  notes: "AI-assisted research and formalization directed by Jaime Nistal. Kernel checking is not human peer review."
+fidelity:
+  divergences: >-
+    The representative A(2,3) is the literal symmetric-subalgebra quotient.
+    The three expanded ideal generators are independently proved equal to
+    elementary symmetric polynomials in the squares. The kth grade is
+    the quotient image of symmetric homogeneous polynomials of ordinary
+    degree k. The kernel definition is literal; equivalent even signs
+    are represented by rational (-1)^(i/2), since the odd spaces are
+    required zero in the source. The public comparison predicate quantifies over all functions
+    on the quotient into Q, including extensions of every valid
+    top-grade orientation; the actual quotient grading and primitive
+    kernel are defined literally as predicates to avoid incidental
+    elaborator-generated proof names. This is a stronger negation,
+    with the original submodule/orientation formulation proved
+    internally. The proof identifies the actual socle
+    degree, orientation and nondegenerate complementary-degree pairings.
+    It disproves every linear form and orientation, not ordinary HRR.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Source version and scope independently checked; no author endorsement or human review claimed."
+alignment:
+  namespace: "AbdallahMcDaniel"
+  statements:
+    - source: "Conjecture 1.2(4), counterexample, published 2025"
+      lean: "AbdallahMcDaniel.complex_HRR_counterexample"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Nancy Abdallah and Chris McDaniel for the source conjecture, exact HRR definition, Hilbert formula and prior two-variable theorem; Lean and Mathlib communities."
