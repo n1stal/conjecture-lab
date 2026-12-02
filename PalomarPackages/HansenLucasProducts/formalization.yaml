@@ -1,0 +1,81 @@
+version: "v0.4"
+project:
+  name: "Infinite families refuting Hansen–Lucas Conjecture 23 and the maximum product in Conjecture 22"
+  description: >-
+    At every order 10N with N≥100, the kite with clique size 4N
+    has strictly larger product of signless Laplacian spectral radius
+    and proximity than the prescribed kite with clique size 5N.
+    At the same orders, the kite with clique size 6N has strictly
+    larger product of signless Laplacian spectral radius and remoteness
+    than both prescribed kites with clique sizes 5N+2 and 5N+3.
+    Independently, every square rook graph of side 2N with N≥9 violates
+    the lower-sum inequality (18) of Conjecture 23.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C50", "05C12", "03B35"]
+sources:
+  - title: "Bounds and conjectures for the signless Laplacian index of graphs"
+    authors: ["Pierre Hansen", "Claire Lucas"]
+    id: "https://doi.org/10.1016/j.laa.2010.01.027"
+    location: "Linear Algebra and its Applications 432 (2010), 3319–3336, Conjectures 22 and 23, p.3329, final sentences and inequality (18)"
+    relationship: "formalizes"
+    note: "Both maximum-product assertions and the lower-sum inequality (18) of Conjecture 23 are false. The separate finite-order inequality in Conjecture 22 is not addressed."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional strict disproofs of both universal maximum-product assertions and the lower-sum inequality in Conjecture 23, by infinite families."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; pinned Mathlib"
+  notes: "Jaime directed and sponsored the work. AI agents derived and formally verified the proof."
+fidelity:
+  divergences: >-
+    Only the kite and rook graph families need to be modeled to refute the universal
+    assertions. Vertices are Fin n with the first k forming the clique,
+    and consecutive tail edges from vertex k-1 to n-1. qIndex is the
+    supremum of the standard signless Laplacian Rayleigh quotient over
+    nonzero real vectors. HLDist defines an exact integer graph distance
+    via the tail coordinate plus the discrete clique-label contribution;
+    distance_fidelity proves that it equals the shortest length of a walk
+    using the original kite edges on the finite ground. HLEnergy proves
+    the natural-index edge predicate equals the Fin-index energy model.
+    Proximity and remoteness are respectively the infimum and supremum
+    of the total distances over vertices, divided by n-1, exactly the
+    normalized source invariants. The extremal sets are finite and
+    nonempty in the used ranges. The theorem compares connected kites
+    at equal order, with both prescribed remoteness candidates checked.
+    For the lower-sum disproof the second graph model is Fin m × Fin m,
+    adjacency differing in exactly one coordinate. Grid graph distance
+    is the number of differing coordinates; grid_distance_fidelity proves
+    this is the shortest walk length in the actual graph. Grid order is
+    exactly m^2. The grid Rayleigh energy counts ordered adjacent pairs
+    and divides by two, and gridRemoteness divides maximum total distance
+    by m^2-1. These agree with the source graph invariants.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Published article and Lucas thesis reproduce both product clauses. Searches by source title, invariant pair, and conjecture number found no previous correction or solution. This does not assert the true global maximizers; the witnesses refute the source maximizers."
+alignment:
+  namespace: "HL"
+  statements:
+    - source: "Hansen–Lucas Conjecture 22 final sentence, q1 times proximity maximized by Ki(n,floor(n/2)) for all n≥14"
+      lean: "HL.conjecture22_product_counterexamples"
+      module: "Solution"
+      status: "complete"
+    - source: "Hansen–Lucas Conjecture 23 final sentence, q1 times remoteness maximized by either Ki(n,floor(n/2)+2) or Ki(n,floor(n/2)+3) for all n≥10"
+      lean: "HL.conjecture23_product_counterexamples"
+      module: "Solution"
+      status: "complete"
+    - source: "Hansen–Lucas Conjecture 23, inequality (18), lower bound q1+rho at even order"
+      lean: "HL.conjecture23_sum_counterexamples"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Hansen and Lucas for the source conjectures; Lean and Mathlib; prior companion Hansen–Lucas ratio counterexample development for reusable signless spectral bounds."
