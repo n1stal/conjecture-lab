@@ -1,0 +1,60 @@
+version: "v0.4"
+project:
+  name: "Sharp asymptotic count of ternary Dowling hyperplane subclasses"
+  description: >-
+    A new upper bound on all linear subclasses of the ternary Dowling
+    geometry, with exact sparse-vector geometry and asymptotic constant 1/2.
+    Together with the classical Crapo correspondence and Redlin Hume's prior
+    lower bound, this resolves thesis Conjecture 10.0.2.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35","05A16","03B35"]
+sources:
+  - title: "Enumerating matroid extensions"
+    authors: ["Shayla Redlin Hume"]
+    id: "https://hdl.handle.net/10012/19829"
+    location: "Chapter 10, Conjecture 10.0.2 p.127; Theorem 10.0.1 p.126; Theorem 3.1.1"
+    relationship: "formalizes"
+    note: "The new upper bound is formalized; the complete asymptotic follows from the cited prior lower and extension correspondence, neither claimed newly proved."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional upper bound on every linear subclass in actual ternary sparse vector-space geometry; matching prior lower bound yields the claimed whole source asymptotic."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext","Classical.choice","Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0 with pinned Mathlib"
+  notes: "Jaime directed research; AI agents derived and independently compiled the new proof."
+fidelity:
+  divergences: >-
+    Actual vector-space model over ZMod 3, with sparseSpan expressed as
+    ksparse. Including zero or duplicate scalar reps does not change spans.
+    Hyperplanes are subspaces with codimension one and sparse span equal to
+    themselves. A modular pair has spanned ground intersection dimension
+    n−2. IsSubclass is the exact closure property for those hyperplanes.
+    The classical theorem identifying classes with extensions and the thesis's
+    published lower are explicit external mathematical inputs; no new Lean
+    proof of that bijection or lower is claimed.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Exact source check, fresh source-only strict replay; no human review or endorsement."
+alignment:
+  namespace: "DowlingExtensions"
+  statements:
+    - source: "Conjecture 10.0.2, matching finite upper bound on all hyperplane linear subclasses"
+      lean: "DowlingExtensions.subclass_count"
+      module: "Solution"
+      status: "complete"
+    - source: "Conjecture 10.0.2, missing asymptotic logarithmic upper bound with constant 1/2"
+      lean: "DowlingExtensions.subclass_log_upper"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Shayla Redlin Hume for the conjecture and lower bound, Crapo for extension correspondence, Lean and Mathlib."
