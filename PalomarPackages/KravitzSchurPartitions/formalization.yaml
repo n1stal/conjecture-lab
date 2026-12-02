@@ -1,0 +1,64 @@
+version: "v0.4"
+project:
+  name: "Universal Schur-positive partitions are precisely hooks"
+  description: >-
+    Full answer to the open non-hook Schur-coefficient question in Kravitz,
+    Section 1.2: every non-hook partition has a negative Schur coefficient
+    in the chromatic symmetric function of a complete multipartite graph
+    of the same order.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05E05", "05C15", "03B35"]
+sources:
+  - title: "e-Positive Partitions for Chromatic Symmetric Functions"
+    authors: ["Noah Kravitz"]
+    id: "arXiv:2606.10176; doi:10.1007/s00026-026-00855-5"
+    location: "Section 1.2, final paragraph (the non-hook Schur-coefficient question)"
+    relationship: "formalizes"
+    note: "Resolves the missing non-hook direction, not the source's already proved elementary-basis classification."
+    author_endorsement: "not-contacted"
+  - title: "Hook coefficients of chromatic functions"
+    authors: ["Ryan Kaliszewski"]
+    id: "arXiv:1404.7531"
+    location: "Theorem 1.1"
+    relationship: "extends"
+    note: "Classical prior proof that all hook Schur coefficients are nonnegative; cited, not claimed or formalized anew."
+status:
+  scope: "Complete negative witnesses for all non-hook partitions, the entire remaining source question."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI-assisted derivation, formalization and audit."
+fidelity:
+  divergences: >-
+    Positive antitone Fin n-indexed partition vector, with n the number of
+    parts. Actual finite SimpleGraph on the dependent sum of its positive
+    part sizes, adjacency across different parts. The chromatic polynomial
+    is the specialization of the chromatic symmetric function to exactly n
+    variables, verified equal to the ordinary proper-coloring product sum.
+    Schur coefficient is extracted after multiplication by the ordinary
+    alternant; determinant numerator coefficient orthogonality and equality
+    with any Schur expansion are independently checked in Fidelity.lean.
+    Specializing to n variables preserves the coefficient at a partition of
+    length n. The known hooks direction is credited separately.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Formal verification and source audit; no human referee or original-author endorsement."
+alignment:
+  namespace: "Kravitz"
+  statements:
+    - source: "Section 1.2: Schur coefficients for non-hook partitions"
+      lean: "Kravitz.kravitz_nonhook_schur_negative"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Noah Kravitz for the question; Ryan Kaliszewski for the already established hook-positive direction; Lean and Mathlib."
