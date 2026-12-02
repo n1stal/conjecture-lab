@@ -155,6 +155,8 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-awan-q4</code> | [00aa10a](https://github.com/n1stal/conjecture-lab/tree/00aa10a6b41bebc610b5935729de3f005af796d9) |
 | <code>palomar/preflight-beka-c511</code> | [61547c5](https://github.com/n1stal/conjecture-lab/tree/61547c5decdee20dd8b049fbc28c45b75caaacd6) |
 | <code>palomar/preflight-binary-merino-welsh-threshold</code> | [0e0268b](https://github.com/n1stal/conjecture-lab/tree/0e0268be711dcb9f309e4a5581ea82d8acb4de29) |
+| <code>palomar/preflight-binary-two-club</code> | [53e4e32](https://github.com/n1stal/conjecture-lab/tree/53e4e321b52990832b228de57b95205e760b38ed) |
+| <code>palomar/preflight-binary-two-club-v2</code> | [78a6571](https://github.com/n1stal/conjecture-lab/tree/78a6571069c19bf180a3c270af1c8a10e625f940) |
 | <code>palomar/preflight-blanco-pancake-v2</code> | [b4bdbd2](https://github.com/n1stal/conjecture-lab/tree/b4bdbd2fd614dc9fd19a0eb4484e1d1efd362d99) |
 | <code>palomar/preflight-blanco-pancake-v3</code> | [aa2f3fa](https://github.com/n1stal/conjecture-lab/tree/aa2f3fa455a9ba206861f2ddacb3fbac14c60e59) |
 | <code>palomar/preflight-blt-robust-sumset-release</code> | [8be9886](https://github.com/n1stal/conjecture-lab/tree/8be988674d98fc9399022aba9f71854e71090cd2) |
@@ -176,6 +178,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-ceria-jurrius-54</code> | [cf6948a](https://github.com/n1stal/conjecture-lab/tree/cf6948a67659500ee9f49c5926b3a8b65a4ac05c) |
 | <code>palomar/preflight-chen-c4</code> | [519eaf6](https://github.com/n1stal/conjecture-lab/tree/519eaf69d1aa38f53663759817c66aee8f105698) |
 | <code>palomar/preflight-chromatic-log-release</code> | [c360a6a](https://github.com/n1stal/conjecture-lab/tree/c360a6aea58f99411e7e79056122daa2096c0f95) |
+| <code>palomar/preflight-chromatic-spectrum-release</code> | [330ed27](https://github.com/n1stal/conjecture-lab/tree/330ed278ffd525135735b7fd1433263d02719a9b) |
 | <code>palomar/preflight-clarke-effective-dilates-v2</code> | [c85ab62](https://github.com/n1stal/conjecture-lab/tree/c85ab629424449be7e2cb2d0ebf5023759b76997) |
 | <code>palomar/preflight-coin-family</code> | [2be8139](https://github.com/n1stal/conjecture-lab/tree/2be8139b53f316fe27e6dab873febeaae28b4908) |
 | <code>palomar/preflight-coin-family-v2</code> | [8e6457d](https://github.com/n1stal/conjecture-lab/tree/8e6457de04c0712a02123c07af9594ac5a6509d2) |
@@ -262,6 +265,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-verkama-kconnected</code> | [734aad6](https://github.com/n1stal/conjecture-lab/tree/734aad6d7473cf2268deacffbaeebeb7bbfa7f86) |
 | <code>palomar/preflight-verkama-ladder</code> | [3a08462](https://github.com/n1stal/conjecture-lab/tree/3a08462a77c0a58c0624d533a3c176eac1d8c208) |
 | <code>palomar/preflight-wagner-sos-mobius</code> | [4f9cd61](https://github.com/n1stal/conjecture-lab/tree/4f9cd619c51c07dea00be5144dd59221a6cb812f) |
+| <code>palomar/preflight-wagner-sos-mobius-v2</code> | [4d56eec](https://github.com/n1stal/conjecture-lab/tree/4d56eeca953957251e0db1888a216c154590afb2) |
 | <code>palomar/preflight-walk-maple-degree-four</code> | [21ea097](https://github.com/n1stal/conjecture-lab/tree/21ea097cf2b99f311e068f983f0b661997f8728a) |
 | <code>palomar/preflight-walk-maple-quartic</code> | [703cfeb](https://github.com/n1stal/conjecture-lab/tree/703cfeb62c92ba58ac9545c963c63788263d79e1) |
 | <code>palomar/preflight-walk-maple-quartic-v2</code> | [10fc3a9](https://github.com/n1stal/conjecture-lab/tree/10fc3a93b8840e9004c6dd37850b5bc567dcd8a8) |
