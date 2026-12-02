@@ -1,0 +1,93 @@
+version: "v0.4"
+project:
+  name: "Counterexamples to the boundary Brandt–Thomassé classification question"
+  description: >-
+    A nine-vertex maximal triangle-free simple graph has minimum degree 3
+    and maximum degree 4 but is not a blow-up of any Andrásfai or Vega
+    graph. This disproves Question 5.4 of Łuczak–Polcyn–Reiher and the
+    question repeated by Li–Li in September 2026. An additional formal
+    construction gives counterexamples at every order divisible by
+    three and at least nine, ruling out all twin-free templates of
+    the Andrásfai and Vega order-shapes.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C15", "03B35"]
+sources:
+  - title: "Strong Brandt–Thomassé Theorems"
+    authors: ["Tomasz Łuczak", "Joanna Polcyn", "Christian Reiher"]
+    id: "https://arxiv.org/abs/2406.10745"
+    location: "Question 5.4; §1 definition of blow-up and Andrásfai graphs; §4 Vega graph definition"
+    relationship: "formalizes"
+    note: >-
+      The authors ask whether maximal triangle-free graphs with
+      minimum degree at least n/3 and some degree strictly greater
+      than n/3 are blow-ups of Andrásfai or Vega graphs. The package
+      disproves the question unconditionally. The known strict
+      minimum-degree theorem remains unaffected.
+    author_endorsement: "not-contacted"
+  - title: "Bounded chromatic number of graphs with small clique number and large minimum degree"
+    authors: ["Jiaao Li", "Xinyuan Li"]
+    id: "https://arxiv.org/abs/2609.24097v1"
+    location: "Problem 4 (21 September 2026)"
+    relationship: "formalizes"
+    note: >-
+      The paper repeats the boundary-structure question after proving
+      4-colourability at the inclusive threshold. The stated question
+      omits maximality and names Vega blow-ups only. Our graph is
+      maximal and excludes both named template families, answering
+      either wording negatively. The 4-colourability theorem is
+      unaffected.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Full unconditional negative answer to the boundary classification
+    question, with a literal nine-vertex witness. The additional
+    all-multiples theorem excludes any twin-free template of the
+    relevant graph orders; the source identifies the graph families
+    as twin-free. The nine-vertex theorem needs no twin-free
+    hypothesis on templates.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; OpenAI Codex and Dot AI agents researched, proved and formalized it. Independent AI verification is not human peer review."
+fidelity:
+  divergences: >-
+    Uses Mathlib SimpleGraph, CliqueFree 3, degree, Maximal, and
+    Finite vertex carriers. Multiplication by three exactly represents
+    the source comparisons with n/3. IsBlowup is a surjective map of
+    vertex sets preserving and reflecting adjacency, equivalent to the
+    source's nonempty independent vertex classes with complete joins.
+    The main witness is twin-free, so every possible blow-up template
+    must have exactly nine vertices. The theorem rules out arbitrary
+    templates of orders 3k−1 (k≥1) and 3i+7−μ−ν (i≥2, μ,ν∈{0,1}),
+    which includes the precise Andrásfai and Vega graphs from the
+    source; it does not assume their adjacency rules or invoke their
+    classification theorem. For the all-multiples supplement, the
+    excluded arbitrary templates are required to be twin-free, as
+    the actual source templates are. The family has three replicated
+    classes, the six cycle vertices remain singleton.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Source and mathematical self-audit; no human peer review or source-author endorsement claimed."
+alignment:
+  namespace: "BrandtBoundary"
+  statements:
+    - source: "Łuczak–Polcyn–Reiher Question 5.4; Li–Li Problem 4 (negative answer)"
+      lean: "BrandtBoundary.brandt_thomasse_boundary_false"
+      module: "Solution"
+      status: "complete"
+    - source: "Supplement: counterexamples at every order divisible by three and at least nine, excluding twin-free templates of the source families' orders"
+      lean: "BrandtBoundary.all_multiples"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Łuczak, Polcyn and Reiher for posing the question; Jiaao Li and Xinyuan Li for their subsequent work and restatement; Lean and Mathlib communities."
