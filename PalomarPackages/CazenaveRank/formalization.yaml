@@ -1,0 +1,70 @@
+version: "v0.4"
+project:
+  name: "The adjacency-rank inequality in Cazenave Conjecture 6(iv)"
+  description: >-
+    Proves the second inequality of Conjecture 6(iv), the lower bound on
+    the Randić index in terms of real adjacency rank, for every connected
+    finite simple graph of order at least two. The method proves a stronger bound
+    for all orders at least 55 and covers the remaining range by exact integer certificates.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C50", "05C12", "03B35"]
+sources:
+  - title: "Lemmas and Conjectures in Spectral Graph Theory"
+    authors: ["Tristan Cazenave"]
+    id: "https://arxiv.org/abs/2611.03879v1"
+    location: "Section 7, Conjecture 6(iv), second inequality"
+    relationship: "formalizes"
+    note: "Formalizes and proves the cited adjacency-rank conjecture, not an already established result. No claim regarding the other clauses of Conjecture 6."
+    author_endorsement: "not-contacted"
+  - title: "Lower bounds for the Randić index in terms of matching number"
+    authors: ["Saieed Akbari", "Sina Ghasemi Nezhad", "Reyhaneh Ghazizadeh", "John Haslegrave", "Elahe Tohidi"]
+    id: "https://arxiv.org/abs/2402.12884v3"
+    location: "Theorem 8"
+    relationship: "background"
+    note: "Related matching-edge charge argument. The present proof replaces a near-perfect matching by a principal-minor permutation cover."
+    author_endorsement: "not-contacted"
+  - title: "Bounds and power means for the general Randic index"
+    authors: ["Clive Elphick", "Paweł Wocjan"]
+    id: "https://arxiv.org/abs/1508.07950"
+    location: "Corollaries 1 and 7"
+    relationship: "background"
+    note: "Earlier bounds imply the first inequality in Cazenave 6(iv); this result concerns only the rank inequality."
+  - title: "Lower bounds for the Randić index in terms of matching number (Left to Solve proof)"
+    authors: ["vjdad4m"]
+    id: "https://github.com/lefttosolve2/open-math-agents/pull/37560"
+    relationship: "background"
+    note: "Recent unrelated matching-number exponent bound, not the stated adjacency-rank inequality."
+status:
+  scope: "Full second inequality of Conjecture 6(iv), all finite connected simple graphs on at least two vertices."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib, independent Python integer replay, source-fidelity and prior-literature checks."
+  cost:
+    wall_time: "not tracked"
+    spend_usd: "subscription-based"
+    hardware: "cloud workspace"
+  notes: "Jaime directed the research project; Codex developed and checked the proof as the AI collaborator. AI attribution is disclosed separately rather than as a human author."
+fidelity:
+  divergences: "Exact cited inequality. Defines real adjacency matrix entrywise and symmetric unordered-edge weights explicitly."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No independent human refereeing or author endorsement. Literature search bounded."
+alignment:
+  namespace: "CazenaveRank"
+  statements:
+    - source: "Cazenave, arXiv:2611.03879v1, Conjecture 6(iv), second inequality"
+      lean: "CazenaveRank.cazenave_conjecture_6_iv_rank"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Tristan Cazenave for the conjecture; Akbari, Ghasemi Nezhad, Ghazizadeh, Haslegrave, and Tohidi for the related matching-edge approach; the Lean and Mathlib communities."
