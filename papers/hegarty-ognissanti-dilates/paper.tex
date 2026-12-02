@@ -1,0 +1,286 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A uniform one-sided bound for 4A-A and bounded stability of 4-sum-free sets},pdfauthor={Jaime Nistal},pdfsubject={Additive combinatorics},pdfkeywords={sumsets, dilates, sum-free sets, stability}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title[Uniform one-sided dilate bounds]{A uniform one-sided bound for \(4A-A\) and bounded stability of \(4\)-sum-free sets}
+\author{Jaime Nistal}
+\date{2 December 2026}
+\subjclass[2020]{11B75, 11B30}
+\keywords{sumsets, dilates, sum-free sets, stability}
+\begin{document}
+\begin{abstract}
+For every finite set \(A\subseteq\Z_{\ge0}\) containing zero, we prove that
+\[
+ |(4A-A)\cap\Z_{>0}|\ge 4|A|-18433.
+\]
+This answers Remark~5.2 of Hegarty and Ognissanti (arXiv:2611.41617). The proof is self-contained and has a machine-checked formalization. The bound improves to \(2593\) if one uses Eriksson's sharper mixed-dilate estimate. More generally, any uniform mixed-dilate bound for \(kX-Y\) with \(X\subseteq Y\) implies a uniform one-sided bound for \(kA-A\). As a mathematical corollary of the new bound and the previously established asymptotic stability theorem, we establish Hegarty and Ognissanti's bounded-stability conjecture for maximum \(4\)-sum-free subsets of \([-n,n]\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For finite sets \(X,Y\subseteq\Z\) and an integer \(k\), write \(kX-Y=\{kx-y:x\in X,\ y\in Y\}\). Hegarty and Ognissanti \cite{HO} study subsets of \([-n,n]\cap\Z\setminus\{0\}\) containing no nontrivial solution to \(kx=y+z\). For \(k=4\), this means no solution at all, including ones with repeated variables. In their treatment of \(k=4\), they ask in Remark~5.2 whether the deficit
+\[
+ 4|A|-|(4A-A)\cap\Z_{>0}|
+\]
+is bounded above by an absolute constant for all finite \(A\subseteq\Z_{\ge0}\) with \(0\in A\). Their Theorem~5.1 gives an error \(O(s^{4/5})\), where \(s=\max A\). Eriksson's subsequent preprint \cite{Eriksson} develops uniform mixed-dilate bounds and obtains a logarithmic one-sided error. Here we give a constant error; the key is to sum inequalities for all windows simultaneously rather than select a single window and iterate.
+
+\begin{theorem}\label{thm:main}
+For each finite \(A\subseteq\Z_{\ge0}\) with \(0\in A\),
+\[
+ |(4A-A)\cap\Z_{>0}|\ge 4|A|-18433.
+\]
+If one uses the mixed-dilate estimate with constant \(864\) in \cite[Theorem~2.1]{Eriksson}, the constant \(18433\) can be replaced by \(2593\).
+\end{theorem}
+
+We also resolve the bounded-stability statement using \cite[Theorem~1.2]{HO}. In what follows, all real intervals are intersected with \(\Z\) when used as sets of integers, and symmetric difference is denoted by \(\triangle\). Put
+\[
+ T_n=([{-n},-n/2)\cup(n/2,n])\cap\Z
+       \;\cup\;[n/8,5n/32]\cap\Z.
+\]
+
+\begin{theorem}\label{thm:stability}
+There exists an absolute constant \(C\) such that every maximum-cardinality \(4\)-sum-free \(S\subseteq [-n,n]\cap\Z\) satisfies
+\[
+ \min\bigl\{|S\triangle T_n|,\ |S\triangle(-T_n)|\bigr\}\le C.
+\]
+\end{theorem}
+
+This is Conjecture~1.3 of \cite{HO}. The new quantitative argument uses the asymptotic theorem of that paper as a prior result. We distinguish that mathematical dependence from the self-contained proof of Theorem~\ref{thm:main}.
+
+\section{A self-contained mixed-dilate estimate}
+The following weaker instance of Eriksson's mixed-dilate theorem is included to make our explicit bound unconditional without appealing to his result. We use the elementary inequality
+\begin{equation}\label{eq:elementary}
+ |U-V|\ge |U|+|V|-1
+\end{equation}
+for nonempty finite integer sets. Indeed, listing \(U\) and \(V\) in order and taking a monotone chain of differences gives \(|U|+|V|-1\) distinct increasing integers. The same applies to \(U+V\).
+
+\begin{lemma}\label{lem:mixed}
+For nonempty finite sets \(X\subseteq Y\subseteq\Z\),
+\[
+ |4X-Y|\ge4|X|+|Y|-6144.
+\]
+\end{lemma}
+\begin{proof}
+The singleton case is immediate. Translate both sets by \(-\min Y\), then divide both by the largest common power of \(2\) dividing all elements of \(Y\). These operations preserve the relevant cardinalities. We may therefore assume that \(Y\) contains \(0\) and an odd integer.
+
+Write the nonempty residue classes of \(Y\) modulo \(4\) as \(Y_j=r_j+4Y'_j\), for \(1\le j\le m\), with \(2\le m\le4\). Let \(X_j=X\cap Y_j=r_j+4X'_j\), and put \(x_j=|X_j|\). The sets \(4X-Y_j\) are disjoint, and
+\[
+ |4X-Y_j|=|X-Y'_j|\ge |X|+|Y_j|-1.
+\]
+This gives the initial estimate \(|4X-Y|\ge2|X|+|Y|-2\).
+
+Suppose that, for all such pairs, \(|4X-Y|\ge c|X|+|Y|-D\), where \(2\le c\le19/5\), \(D\ge2\). We improve \(c\) to \(c+1/5\) at cost \(D'=\max(2D,12)\). If \(m=4\), the preceding elementary estimate gives \(4|X|+|Y|-4\), as needed. Hence assume \(m\le3\).
+
+If some \(x_j\le |X|/5\), put \(X^*=X\setminus X_j\), \(Y^*=Y\setminus Y_j\). Then \(X^*\) is nonempty and \(X^*\subseteq Y^*\). The disjoint sets \(4X-Y_j\) and \(4X^*-Y^*\) yield
+\[
+ |4X-Y|\ge(c+1-c/5)|X|+|Y|-D-1
+          \ge(c+1/5)|X|+|Y|-D'.
+\]
+
+Assume now every \(x_j>|X|/5\). If every \(Y'_j\) meets all four residues modulo \(4\), apply the same elementary estimate with four residue classes to obtain
+\[
+ |4X-Y_j|\ge |4X_j-Y_j|
+ = |4X'_j-Y'_j|\ge4x_j+|Y_j|-4.
+\]
+On summing this gives \(4|X|+|Y|-12\).
+
+Otherwise fix \(j\) such that \(Y'_j\) does not meet all residues. We claim
+\begin{equation}\label{eq:expansion}
+ |4X-Y_j|\ge |4X_j-Y_j|+\min_h x_h.
+\end{equation}
+To prove this, after translating and dividing the outputs by \(4\), regard \(4X'_j-Y'_j\) as a subset of \(X-r_j-Y'_j\). If the complement contains fewer than \(\min_h x_h\) integers, then for each \(h\) and each \(y\in Y'_j\) the translate
+\((r_h-r_j)+4X'_h-y\), which has cardinality \(x_h\), meets \(4X'_j-Y'_j\). Reduction modulo \(4\) shows that there is \(y'\in Y'_j\) with \(y'\equiv y-(r_h-r_j)\pmod4\). Thus the nonempty residue set of \(Y'_j\) is closed under every such shift. Some \(r_h-r_j\) is odd, since \(Y\) has representatives of both parities. Its shifts generate \(\Z/4\Z\), a contradiction. This proves \eqref{eq:expansion}.
+
+Put \(X^*=X\setminus X_j\), \(Y^*=Y\setminus Y_j\). Apply the assumed estimate separately to the nonempty pairs \(X_j\subseteq Y_j\) and \(X^*\subseteq Y^*\). By disjointness and \eqref{eq:expansion},
+\[
+ |4X-Y|\ge c|X|+|Y|-2D+\min_h x_h
+         >(c+1/5)|X|+|Y|-D'.
+\]
+The induction step is complete. Ten steps starting at \(c=2,D=2\) give \(c=4,D=6144\).
+\end{proof}
+
+\section{From mixed dilates to a uniform one-sided estimate}
+\begin{lemma}\label{lem:general}
+Let \(k\ge2\) be an integer. Suppose \(D\ge1\) satisfies
+\[
+ |kX-Y|\ge k|X|+|Y|-D
+\]
+for every pair of nonempty finite integer sets \(X\subseteq Y\). Then every finite \(A\subseteq\Z_{\ge0}\) with \(0\in A\) satisfies
+\[
+ |(kA-A)\cap\Z_{>0}|\ge k|A|-kD.
+\]
+\end{lemma}
+\begin{proof}
+Write \(n=|A|\), \(s=\max A\), \(P(A)=|(kA-A)\cap\Z_{>0}|\) and \(d(A)=kn-P(A)\). Induct strongly on \(n\). The case \(s=0\) gives \(d(A)=k\le kD\). Otherwise \(s\ge1\).
+
+For \(\theta\in[0,(k-1)s/k)\), define the three parts
+\[
+ L=A\cap[0,\theta],\quad
+ W=A\cap(\theta,\theta+s/k],\quad
+ H=A\cap(\theta+s/k,s].
+\]
+The proper subset \(L\) contains \(0\), and \(H\) contains \(s\). The positive elements of \(kL-L\) are at most \(k\theta\), whereas every element of \(kH-A\) is strictly greater than \(k\theta\). Thus these are disjoint subsets of the positive dilate. The mixed-dilate hypothesis gives
+\[
+ P(A)\ge P(L)+k|H|+n-D,
+\]
+or equivalently
+\begin{equation}\label{eq:window}
+ d(A)\le d(L)+k|W|-n+D.
+\end{equation}
+Suppose \(d(A)>kD\). Choose \(k\) windows with thresholds
+\[
+ \theta_j=js/k\quad(0\le j\le k-2),\qquad
+ \theta_{k-1}=(k-1)s/k-\tfrac12.
+\]
+These thresholds are all valid. Let \(N_j\) be the cardinality of the corresponding \(W\). The first \(k-1\) windows are pairwise disjoint, and the last overlaps their union in an interval of length at most \(1/2\), containing at most one integer. All windows omit \(0\) and \(s\). Consequently \(\sum_j N_j\le n-1\).
+
+At \(\theta_0=0\), the lower part is \(\{0\}\) with deficit \(k\). All other lower parts have deficit at most \(kD\) by induction. Equation~\eqref{eq:window} therefore implies
+\[
+ kN_0>n+kD-k-D,\qquad
+ kN_j>n-D\quad(1\le j\le k-1).
+\]
+Adding yields \(k\sum_jN_j>kn-k\), a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(k=4\) we can improve the conclusion of Lemma~\ref{lem:general}. If the mixed-dilate estimate holds with integer \(D\ge4\), induct on \(n=|A|\) to prove \(d(A)\le C_0=3D+1\). Use the notation of Lemma~\ref{lem:general} and the four thresholds
+\[
+ \theta_0=0,\quad\theta_1=s/4,\quad
+ \theta_2=s/2,\quad\theta_3=(3s-1)/4.
+\]
+The singleton case is immediate. The same counting gives \(\sum_j N_j\le n-1\). In the last window the high part is exactly \(\{s\}\), so \(|4H-A|=n\); the constant \(D\) in \eqref{eq:window} can there be replaced by \(4\).
+
+Now suppose \(d(A)>C_0\). Using integrality of the deficits and window sizes, induction on the proper lower parts gives
+\[
+ \begin{aligned}
+ 4N_0&\ge n+C_0-4-D+1,\\
+ 4N_1,\ 4N_2&\ge n-D+1,\\
+ 4N_3&\ge n-4+1.
+ \end{aligned}
+\]
+Adding yields \(4\sum_j N_j\ge4n+C_0-3D-4=4n-3\), contradicting \(\sum_jN_j\le n-1\). Hence \(d(A)\le3D+1\). Lemma~\ref{lem:mixed} gives \(18433\); the cited mixed estimate gives \(2593\).
+\end{proof}
+
+\section{Bounded stability}
+We prove Theorem~\ref{thm:stability} using the asymptotic stability theorem of \cite[Theorem~1.2]{HO}. All \(O(1)\) and \(o(n)\) terms below are uniform over maximum sets as \(n\to\infty\).
+
+Reflect a maximum \(4\)-sum-free set \(S\) if necessary, so that \(|S\triangle T_n|=o(n)\). Write \(P=S\cap\Z_{>0}\), \(N=-(S\cap\Z_{<0})\). The integer \(0\) cannot belong to \(S\). Divide the positive interval into
+\[
+ L=[1,n/8),\quad M=[n/8,n/4],\quad
+ Q=(n/4,n/2],\quad T=(n/2,n],
+\]
+and put \(I=[n/8,5n/32]\). For \(X=P,N\), let \(l_X,m_X,q_X,\tau_X\) count its elements in these four intervals, and let \(g_X=|T\setminus X|\). Set \(g=g_P+g_N\). The asymptotic theorem gives
+\[
+ g_P,g_N=o(n),\qquad |P\cap I|=n/32-o(n).
+\]
+In particular, \(X\cap T\) meets all four residues modulo \(4\) for large \(n\). If \(b\in N\cap M\), then \(4x+b\in T\setminus P\) for all \(x\in P\cap I\): the range is contained in \([5n/8,7n/8]\), and membership in \(P\) would violate \(4x=(4x+b)-b\). The images are distinct, contradicting \(g_P=o(n)\). Thus \(m_N=0\) and \(m_P>0\) for sufficiently large \(n\).
+
+\subsection*{Three estimates}
+We shall use the following uniform bounds.
+\begin{align}
+ l_P+l_N&\le g/4+O(1), \label{eq:low}\\
+ q_X&\le g_X/2+O(1) \qquad(X=P,N). \label{eq:quarter}
+\end{align}
+To see \eqref{eq:low}, choose a residue \(j\) for which the combined size of the two sets \(P\cap T\) and \(N\cap T\), restricted to that residue, is at least \((\tau_P+\tau_N)/4\). Their difference has size at least \((\tau_P+\tau_N)/4-1\), by \eqref{eq:elementary}; it consists of multiples of \(4\) in \((-n/2,n/2)\). This set, \(4(P\cap L)\), and \(-4(N\cap L)\) are pairwise disjoint by \(4\)-sum-freeness. There are only \(n/4+O(1)\) available multiples of \(4\). Substituting \(\tau_P+\tau_N=n-g+O(1)\) proves the bound.
+
+For \eqref{eq:quarter}, let \(A_j\) be the residue classes of \(X\cap T\) for \(0\le j\le3\), all nonempty. Each of the sets
+\[
+ (A_0+A_0)/4,\quad (A_2+A_2)/4,\quad (A_1+A_3)/4
+\]
+lies in \(Q\setminus X\); the largest has cardinality at least
+\(\max(2|A_0|,2|A_2|,|A_1|+|A_3|)-1\ge\tau_X/2-1\).
+Since \(|Q|=n/4+O(1)\), \eqref{eq:quarter} follows.
+
+The third estimate is the new input. For nonempty \(Z\subseteq P\cap M\), put \(u=\min Z\) and
+\[
+ \gamma_u=|(T\setminus P)\cap(n-u,n]|,\qquad
+ \kappa(u)=\max(0,(n/2-3u)/4).
+\]
+Every element of \(4Z-Z\) is outside \(P\), and those above \(n/2\) are in \(T\) and at most \(n-u\). Apply Theorem~\ref{thm:main} to \(A=Z-u\), noting that \(4Z-Z=3u+(4A-A)\). Raising the threshold on the positive differences discards at most \(\max(0,\lfloor n/2-3u\rfloor)\) integers. Hence
+\begin{equation}\label{eq:middle}
+ |Z|\le (g_P-\gamma_u)/4+\kappa(u)+O(1).
+\end{equation}
+
+\subsection*{Bounding the outer holes}
+The template \(T_n\) is \(4\)-sum-free. Indeed, for \(x\) in either outer interval, \(|4x|>2n\); for \(x\in I\), \(4x\in[n/2,5n/8]\), which cannot be a sum of two elements of \(T_n\). To check the latter, two core elements sum to at most \(5n/16\), a core and positive outer element sum to more than \(5n/8\), opposing outer elements sum to a number of absolute value less than \(n/2\), two positive outer elements sum to more than \(n\), and the remaining types have negative sums. Thus \(|S|\ge33n/32-O(1)\). Together with \(m_N=0\), \eqref{eq:low}, \eqref{eq:quarter} and the outer counts, this gives
+\begin{equation}\label{eq:middlelower}
+ m_P\ge g/4+n/32-O(1).
+\end{equation}
+Let \(a=\min(P\cap M)\). Apply \eqref{eq:middle} with \(Z=P\cap M\), observing that \(\kappa(a)\le n/32\). Comparing with \eqref{eq:middlelower} implies
+\[
+ g_N=O(1),\quad \gamma_a=O(1),\quad
+ a=n/8+O(1),\quad q_N=O(1).
+\]
+The assertion about \(a\) follows from \(n/32-\kappa(a)=O(1)\). The interval \((n-a,n]\) has length of order \(n\), so the bound on \(\gamma_a\) implies that the maximum \(\sigma_2\) of \(P\cap T\) satisfies \(n-\sigma_2=O(1)\). Write \(\sigma_1=\min(P\cap T)\) and let \(g_1,g_2,g_3\) count holes of \(P\cap T\) below \(\sigma_1\), between \(\sigma_1,\sigma_2\), and above \(\sigma_2\), respectively. Thus \(g_P=g_1+g_2+g_3\), \(g_3=O(1)\), and
+\[
+ \sigma_1=n/2+g_1+O(1).
+\]
+
+For \(x\in P\cap L\), the integer \(\sigma_2-4x\) is positive, outside \(N\), and, except for \(O(1)\) values of \(x\), lies in \(T\). The images are distinct, so \(l_P\le g_N+O(1)=O(1)\).
+
+On bounding the middle, quarter and outer counts above in the lower bound for \(|S|\), we obtain \(l_P+l_N\ge g/4-O(1)\). Thus \(l_N\ge(g_1+g_2)/4-O(1)\). For \(x\in N\cap L\), the integer \(\sigma_1+4x>n/2\) is outside \(N\) since otherwise \(-4x=\sigma_1-(\sigma_1+4x)\) violates \(4\)-sum-freeness. Only \(g_1/4+O(1)\) such \(x\) can give an image exceeding \(n\). Injectivity therefore gives \(l_N\le g_N+g_1/4+O(1)\). Comparison shows \(g_2=O(1)\).
+
+Likewise \eqref{eq:low}, \eqref{eq:middle}, and \(q_N=O(1)\) in the lower bound for \(|S|\) give
+\[
+ q_P\ge g_P/2-O(1)=g_1/2-O(1).
+\]
+We will show that \(g_1=O(1)\).
+
+\subsection*{A dense-interval argument}
+If \(Z\subseteq[\alpha,\beta]\cap\Z\), with integer endpoints and \(h\) holes, then
+\[
+ [2(\alpha+h),2(\beta-h)]\cap\Z\subseteq Z+Z.
+\]
+Indeed, each integer \(t\) in the indicated interval has at least \(2h+1\) candidates \(v\in[\alpha,\beta]\) with \(t-v\in[\alpha,\beta]\), of which at most \(2h\) are spoiled by a missing point. We apply this observation twice.
+
+Put \(A=P\cap T\), \(B=P\cap Q\). Then \(A+A\) contains the interval \([2\sigma_1+2g_2,2\sigma_2-2g_2]\), which is nonempty for large \(n\) because \(A\) is asymptotically dense in \(T\). The set \(4B\) is disjoint from this interval, so \(B\) is covered by
+\[
+ B_1=B\cap(n/4,(\sigma_1+g_2)/2),\qquad
+ B_2=B\cap((\sigma_2-g_2)/2,n/2].
+\]
+The second set has \(O(1)\) points. Thus \(B_1\) contains at least \(g_1/2-O(1)\) integers, in an interval of size \(g_1/2+O(1)\); it has only \(O(1)\) holes. If this interval has bounded size, then already \(g_1=O(1)\). Otherwise the dense-interval argument on \(B_1\) shows that \(B_1+B_1\) contains all integers in
+\[
+ [n/2+O(1),n/2+g_1-O(1)].
+\]
+This notation means there are absolute endpoint adjustments making the inclusion valid. Since \(4(P\cap M)\) is disjoint from \(B_1+B_1\), only \(O(1)\) elements of \(P\cap M\) can lie in \([n/8,n/8+g_1/4]\).
+
+Let \(Z\) consist of the remaining points of \(P\cap M\), which is nonempty for large \(n\) by \eqref{eq:middlelower}. Its minimum exceeds \(n/8+g_1/4\). Consequently \eqref{eq:middle} implies
+\[
+ m_P\le g_P/4+\max(0,n/32-3g_1/16)+O(1).
+\]
+Comparing with \eqref{eq:middlelower} forces \(g_1=O(1)\): for large \(n\) the maximum on the right must be positive, after which the comparison bounds \(3g_1/16\) by a constant. This proves \(g_P=O(1)\).
+
+\subsection*{Finishing the proof}
+Equations~\eqref{eq:low} and \eqref{eq:quarter} now imply \(l_P,l_N,q_P,q_N=O(1)\). We already have \(m_N=0\). For \(y\in P\cap M\) above \((n/2+a)/4=5n/32+O(1)\), the integer \(4y-a\) lies in \(T\setminus P\); the images are distinct. Hence only \(O(1)\) elements of \(P\cap M\) are above \(5n/32\). Equation~\eqref{eq:middlelower} also gives \(m_P\ge n/32-O(1)\), so \(I\setminus P\) has bounded size. Both outer intervals have boundedly many holes. It follows that \(|S\triangle T_n|=O(1)\) in the chosen orientation, uniformly for large \(n\). The constant can be enlarged to handle all smaller \(n\), proving Theorem~\ref{thm:stability}.
+
+\section*{Formal verification and attribution}
+The Lean 4 development is available at the immutable
+\href{https://github.com/n1stal/conjecture-lab/tree/4bb774e2152db289c926ec4bfac8de6ce97a77e0/PalomarPackages/HegartyUniform}{source revision \texttt{4bb774e}}.
+In namespace \texttt{HegartyOgnissanti}, the theorems
+\texttt{remark\_5\_2} and \texttt{explicit\_uniform\_bound} establish the existential and explicit forms of Theorem~\ref{thm:main} without external mathematical hypotheses, including the mixed estimate used here. The general-\(k\) form of Lemma~\ref{lem:general} is a written extension; the formalized result uses \(k=4\).
+The additional Lean theorem
+\texttt{conjecture\_1\_3\_from\_prior\_\allowbreak asymptotic}
+checks the quantitative upgrade with an explicit asymptotic input supplied by \cite[Theorem~1.2]{HO}. That previously established theorem is not formalized in this development. The solution modules compile on Lean~4.36.0 and use only the standard logical axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The sharper numerical consequence from Eriksson's preprint is not needed for the unconditional formalized bound. Research and formalization were carried out with OpenAI Codex under the author's direction. Machine checking is not independent human peer review; no such review or author endorsement is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{HO}
+P. Hegarty and D. Ognissanti,
+\emph{On \(k\)-sum-free subsets of \(\{-n,\ldots,n\}\)},
+arXiv:2611.41617v1, 30 November 2026.
+\href{https://arxiv.org/abs/2611.41617v1}{arXiv:2611.41617v1}.
+\bibitem{Eriksson}
+L. Eriksson,
+\emph{Adaptive hybrid two-set dilate bounds (\(C_3=24,\ C_4=864\)), exponential \(O(\log s)\) compression of one-sided dilates, exact sharp quantitative \(L^1\) stability of continuous 3-sum-free sets, and machine-certified audit of Hegarty--Ognissanti},
+AIRR record ARR-2026-57BP7YTQM8956TRP, version 1, 1 December 2026,
+Theorems 2.1 and 3.1. DOI: \href{https://doi.org/10.5281/zenodo.24731715}{10.5281/zenodo.24731715}.
+\href{https://airr.science/papers/ARR-2026-57BP7YTQM8956TRP/versions/v1/}{Record and full text}.
+\end{thebibliography}
+\end{document}
+

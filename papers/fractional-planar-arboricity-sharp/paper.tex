@@ -1,0 +1,171 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\vaf}{\operatorname{va}_{\!f}}
+\title[Sharp fractional vertex-arboricity]{The sharp fractional vertex-arboricity bound for bipartite planar graphs}
+\author{Jaime Nistal}
+\date{2 December 2026}
+\subjclass[2020]{05C15, 05C10}
+\keywords{fractional vertex-arboricity, induced forests, planar graphs}
+\begin{document}
+\begin{abstract}
+Bonamy, Kardo\v{s}, Kelly and Postle conjectured that every triangle-free planar graph has fractional vertex-arboricity at most \(8/5\).
+We construct a bipartite planar graph on twelve vertices with fractional vertex-arboricity exactly \(37/23\), disproving the conjecture.
+More generally, replacing the vertices of a complete rooted tree by pairs of nonadjacent twins gives a family whose fractional vertex-arboricity tends to \(2\). In particular the supremum over bipartite planar graphs is \(2\) and no uniform bound \(2-\varepsilon\), \(\varepsilon>0\), holds for triangle-free planar graphs. The new arguments are accompanied by an independently machine-checked Lean formalization.
+\end{abstract}
+\maketitle
+\section{Introduction}
+A fractional vertex-arborization assigns a measurable set of length one to every vertex of a graph so that every point used by the assignment is associated with an induced forest. Bonamy, Kardo\v{s}, Kelly and Postle \cite{bonamy} proposed the triangle-free planar bound \(8/5\) in Conjecture~1.2 and raised the possibility of any uniform bound strictly below two in Section~1.1.
+We answer both questions negatively, with an explicit finite example and a general construction. These questions are distinct from the unweighted induced-forest conjecture of Akiyama and Watanabe, which is not addressed here.
+
+\begin{definition}
+A fractional \(x\)-arborization of a finite simple graph \(G\) is a family of Lebesgue-measurable sets \(\phi(v)\subseteq(0,x)\), each of measure one, such that for each real \(t\) the vertices
+\[
+ S_t=\{v\in V(G):t\in\phi(v)\}
+\]
+induce a forest. The fractional vertex-arboricity \(\vaf(G)\) is the infimum of the admissible \(x\).
+\end{definition}
+
+\begin{lemma}[Weighted forest bound]\label{lem:weight}
+Let \(w:V(G)\to[0,\infty)\) have total weight \(W>0\). If every induced forest has weight at most \(M>0\), then
+\[
+ \vaf(G)\geq W/M.
+\]
+\end{lemma}
+\begin{proof}
+For any fractional \(x\)-arborization, \(\sum_v w(v)\mathbf{1}_{\phi(v)}(t)\leq M\) on \((0,x)\) and is zero elsewhere. Integrate the finite sum. Each indicator has integral one, so \(W\leq Mx\). Take the infimum.
+\end{proof}
+
+\section{A twelve-vertex counterexample}
+We first record the elementary planarity fact used in both constructions.
+\begin{lemma}\label{lem:planar}
+If each vertex of a rooted tree is replaced by two nonadjacent twins and each edge by a complete bipartite graph between the corresponding pairs, the resulting graph is planar. Deleting vertices preserves planarity.
+\end{lemma}
+\begin{proof}
+Place the two root vertices on the boundary of a disk. Inside the disk draw disjoint arcs joining them, one for each vertex in a child pair, with that vertex in the interior of its arc. Thus each arc represents a two-edge path. Order the arcs so that the two arcs corresponding to each child are consecutive. They bound a disk with the two child vertices on its boundary. These disks have disjoint interiors. Repeat inside each disk, using its two child vertices as endpoints of the arcs for their children. The finite recursion has no intersections other than common endpoints. The tree levels provide a bipartition.
+\end{proof}
+Let the seven groups \(L,A,B,C,D,E,F\) be joined along the tree edges
+\[
+ LA,\quad AB,\quad BC,\quad CD,\quad DE,\quad CF.
+\]
+The first five groups in \(L,A,B,C,D\) each have two nonadjacent vertices, while \(E,F\) each have one. Join all vertices in adjacent groups. By Lemma~\ref{lem:planar}, the resulting graph \(G\) is bipartite and planar. Label the groups as follows:
+\[
+\begin{array}{c|ccccccc}
+ &L&A&B&C&D&E&F\\ \hline
+\text{vertices}&\{1,3\}&\{0,9\}&\{4,6\}&\{5,8\}&\{10,11\}&\{2\}&\{7\}.
+\end{array}
+\]
+\begin{theorem}\label{thm:exact}
+The graph \(G\) has twelve vertices, twenty edges, and \(\vaf(G)=37/23>8/5\).
+\end{theorem}
+\begin{proof}
+Assign weight four to each vertex of \(A,B\), weight five to each vertex of \(C\), weight two to each vertex of \(D,L,F\), and weight one to \(E\). The total weight is 37.
+Let \(a,b,c,d,l,e,f\) be the number of vertices of an induced forest in the respective groups. Each paired group contains at most two selected vertices, and the singletons at most one.
+Selecting both twins in a group forces at most one selected vertex across all adjacent groups: two would create a cycle of length four with the twins. Consequently
+\[
+\begin{array}{lll}
+ a=2\Rightarrow b+l\leq1,& b=2\Rightarrow a+c\leq1,& c=2\Rightarrow b+d+f\leq1,\\
+ d=2\Rightarrow c+e\leq1,& l=2\Rightarrow a\leq1.&
+\end{array}
+\]
+The doubled groups form an independent set in the path \(L,A,B,C,D\).
+For each possible doubled set the displayed constraints give the following upper bound on \(4(a+b)+5c+2(d+l+f)+e\). These are merely integer inequalities, independent of an acyclicity test.
+\[
+\begin{array}{c|rrrrrrr}
+\text{doubled groups}&\varnothing&A&B&C&D&L&AC\\\hline
+\text{weight bound}&20&22&20&21&21&22&23\\[2pt]
+\text{doubled groups}&AD&BD&BL&CL&DL&BDL&\\\hline
+\text{weight bound}&23&21&22&23&23&23&
+\end{array}
+\]
+Lemma~\ref{lem:weight} gives \(\vaf(G)\geq37/23\).
+
+For equality, the following table gives induced forests \(S\) and positive multiplicities \(m\). A direct check in the six group adjacencies above verifies that each listed induced graph is acyclic and that each vertex appears with total multiplicity 23.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\text{Vertex set }\(S\)&\(m\)\\\midrule
+\(\{0,1,2,3,4,5,8\}\)&5\\
+\(\{0,2,4,5,8,9\}\)&3\\
+\(\{0,2,5,6,8,9\}\)&2\\
+\(\{0,2,3,5,7,8,9\}\)&2\\
+\(\{0,1,2,5,8,9,10\}\)&2\\
+\(\{0,1,2,5,8,9,11\}\)&1\\
+\(\{0,2,3,5,8,9,11\}\)&1\\
+\(\{0,1,2,3,4,6,7,10,11\}\)&1\\
+\(\{1,3,4,5,6,7,10,11\}\)&7\\
+\(\{1,3,4,6,7,8,10,11\}\)&1\\
+\(\{1,2,3,4,6,7,9,10,11\}\)&6\\
+\(\{0,6,7,8,9,10,11\}\)&6\\\bottomrule
+\end{tabular}
+\end{center}
+The multiplicities sum to 37. Take 37 consecutive disjoint open intervals of length \(1/23\), one for each forest occurrence, and assign each interval to the vertices of its forest. Each vertex receives measure one, and any point belongs to either one forest interval or none. This is a fractional \(37/23\)-arborization. Finally, \(5\cdot37=185>184=8\cdot23\).
+\end{proof}
+
+\section{The sharp supremum}
+\begin{theorem}\label{thm:sharp}
+For every integer \(d\geq0\) and \(b\geq\max(1,d)\), there is a bipartite planar graph \(G_{b,d}\) such that
+\[
+ \vaf(G_{b,d})\geq \frac{2(d+1)}{d+3}=2-\frac{4}{d+3}.
+\]
+The supremum of fractional vertex-arboricity over finite bipartite planar graphs is therefore two.
+\end{theorem}
+\begin{proof}
+Take the complete rooted \(b\)-ary tree of depth \(d\), replace every vertex by a pair of nonadjacent twins, and each edge by the complete bipartite graph between its two pairs. The resulting graph \(G_{b,d}\) is bipartite and planar by Lemma~\ref{lem:planar}. At level \(j\) there are \(b^j\) groups, each of two vertices. Assign each vertex at that level weight \(w_j=b^{d-j}\). The total weight is \(2(d+1)b^d\).
+
+Fix an induced forest. At level \(j\), denote the numbers of groups with two selected vertices and with no selected vertices by \(D_j\) and \(O_j\) respectively, and the total number of selected vertices by \(X_j\). Then
+\begin{equation}\label{eq:count}
+ X_j+O_j=b^j+D_j,\qquad D_j\leq b^j.
+\end{equation}
+If both vertices of a parent group are selected, there can be at most one selected vertex among all of its \(b\) child groups, since otherwise those four vertices form a cycle. Since each child group has a unique parent,
+\begin{equation}\label{eq:empty}
+ O_{j+1}\geq (b-1)D_j \quad(0\leq j<d).
+\end{equation}
+Multiplying \eqref{eq:count} by \(w_j\) and summing gives
+\[
+ \sum_{j=0}^d w_jX_j=(d+1)b^d+\sum_{j=0}^d w_jD_j-\sum_{j=0}^d w_jO_j.
+\]
+But \eqref{eq:empty}, together with \(w_j=bw_{j+1}\), implies
+\[
+ w_jD_j\leq w_{j+1}O_{j+1}+w_{j+1}D_j
+ \quad(0\leq j<d).
+\]
+We have \(w_dD_d\leq b^d\) and \(w_{j+1}D_j\leq b^{d-1}\) for \(j<d\). Hence
+\[
+ \sum_{j=0}^d w_jD_j
+ \leq \sum_{j=0}^d w_jO_j+b^d+db^{d-1}
+ \leq \sum_{j=0}^d w_jO_j+2b^d ,
+\]
+where the sum over \(j<d\) is zero when \(d=0\). The induced-forest weight is at most \((d+3)b^d\). Lemma~\ref{lem:weight} proves the lower bound.
+
+For \(\varepsilon>0\), choose \(d>4/\varepsilon\) and \(b=d+1\). This gives a bipartite planar graph with fractional vertex-arboricity greater than \(2-\varepsilon\).
+Conversely, in every bipartite graph, assigning the two bipartition classes the intervals \((0,1)\) and \((1,2)\) is a fractional 2-arborization.
+\end{proof}
+\begin{corollary}
+There is no uniform upper bound below two for the fractional vertex-arboricity of triangle-free planar graphs. Its supremum over all triangle-free planar graphs is two.
+\end{corollary}
+\begin{proof}
+The lower bound already holds in the bipartite subclass. For the upper bound we use the ordinary vertex-arboricity bound of Raspaud and Wang \cite{raspaud}, which implies the corresponding fractional bound by assigning the two forest classes disjoint intervals.
+\end{proof}
+
+\section{Scope and verification}
+The separate conjecture of Bonamy et al. on all planar graphs was refuted by Naserasr, Pham, Pujol and Zhou \cite{naserasr}. The unweighted induced-forest questions are not the claims proved here. The examples contain 4-cycles, so they do not address the conjectured improvement for planar graphs of girth at least five. Yu and Zuo \cite{yuzuo} studied fractional vertex-arboricity; an apparent near-two prism formula in their Theorem~2(2) does not hold in general: for an even prism of length \(h\geq6\), choose \(h-1\) vertices on one cycle and \(h/2\) alternating leaves on the other to obtain an induced forest of size \(3h/2-1\). Transitive averaging yields a fractional arborization with length \(2h/(3h/2-1)\), strictly below their stated \(2h/(h+1)\). This distinction, and earlier work on the separate general-planar problem, are detailed in the source's prior-work audit.
+
+The independently mechanically verified formal source \cite{source} uses finite simple graphs, the measurable-set definition, exact forest cover and weighted inequalities, and an explicit real straight-line embedding (stronger than the topological planarity argument above). It proves Theorems~\ref{thm:exact} and \ref{thm:sharp} without an external mathematical theorem premise. The corollary's full triangle-free upper bound invokes the prior Raspaud--Wang theorem; that prior theorem is not separately formalized in this package. The pinned Lean Comparator and all three verification kernels accepted the selected statements. The mathematical proof is given separately because mechanical checking is not human peer review.
+
+\subsection*{Disclosure}
+OpenAI Codex assisted with mathematical discovery, derivations, formalization and independent internal checks under the direction of Jaime Nistal. This manuscript is an AI-assisted research note; no human referee or original-author endorsement is claimed.
+\begin{thebibliography}{99}
+\bibitem{bonamy} M. Bonamy, F. Kardo\v{s}, T. Kelly and L. Postle, \emph{Fractional vertex-arboricity of planar graphs}, arXiv:2009.12189v1 (2020), Conjecture~1.2 and Section~1.1. \url{https://arxiv.org/abs/2009.12189v1}.
+\bibitem{naserasr} R. Naserasr, L. A. Pham, C. Pujol and H. Zhou, \emph{Fractional balanced chromatic number and arboricity of planar (signed) graphs}, arXiv:2505.16808; \href{https://doi.org/10.1002/jgt.70047}{doi:10.1002/jgt.70047}.
+\bibitem{raspaud} A. Raspaud and W. Wang, On the vertex-arboricity of planar graphs, \emph{European J. Combin.} \textbf{29} (2008), 1064--1075.
+\bibitem{source} J. Nistal, \emph{Sharp fractional vertex-arboricity of triangle-free planar graphs}, Conjecture Lab (2 December 2026), \href{https://github.com/n1stal/conjecture-lab/tree/89f94c54793c1090843a3617dfaa3e20367cd37b/PalomarPackages/FractionalAkiyamaWatanabe}{immutable Lean and proof source}; \href{https://github.com/n1stal/conjecture-lab/actions/runs/46899872730}{mechanical verification run}.
+\bibitem{yuzuo} Q. Yu and L. Zuo, \emph{Fractional vertex arboricity of graphs} (2005), Theorem~2(2); \href{https://cfc.nankai.edu.cn/_upload/article/files/c6/e1/a2c52bf04b1896f59003b5993582/f489750c-aa8e-40df-88fb-e4fc0a11747f.pdf}{author-hosted copy}.
+\end{thebibliography}
+\end{document}

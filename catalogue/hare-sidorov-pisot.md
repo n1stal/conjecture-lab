@@ -10,6 +10,7 @@ A registry listing is not independent human peer review.
 **Immutable source:** [`e0ee6a5765de3b3b4145657eec94c40d8591ddb2`](https://github.com/n1stal/conjecture-lab/tree/e0ee6a5765de3b3b4145657eec94c40d8591ddb2)
 
 - [Lean source](https://github.com/n1stal/conjecture-lab/blob/e0ee6a5765de3b3b4145657eec94c40d8591ddb2/PalomarPackages/HareSidorovFull/Solution.lean)
+- [Paper (PDF)](../papers/hare-sidorov-pisot/paper.pdf) · [LaTeX source](../papers/hare-sidorov-pisot/paper.tex)
 - [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/e0ee6a5765de3b3b4145657eec94c40d8591ddb2/PalomarPackages/HareSidorovFull/PROOF.md)
 - [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/46802651978)
 

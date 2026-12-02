@@ -10,6 +10,7 @@ A registry listing is not independent human peer review.
 **Immutable source:** [`4bb774e2152db289c926ec4bfac8de6ce97a77e0`](https://github.com/n1stal/conjecture-lab/tree/4bb774e2152db289c926ec4bfac8de6ce97a77e0)
 
 - [Lean source](https://github.com/n1stal/conjecture-lab/blob/4bb774e2152db289c926ec4bfac8de6ce97a77e0/PalomarPackages/HegartyUniform/Solution.lean)
+- [Paper (PDF)](../papers/hegarty-ognissanti-dilates/paper.pdf) · [LaTeX source](../papers/hegarty-ognissanti-dilates/paper.tex)
 - [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/4bb774e2152db289c926ec4bfac8de6ce97a77e0/PalomarPackages/HegartyUniform/PROOF.md)
 - [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/46798291053)
 

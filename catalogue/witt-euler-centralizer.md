@@ -10,6 +10,7 @@ A registry listing is not independent human peer review.
 **Immutable source:** [`b8ec3b68fdb9de0e918bae8244f0da4f24c29170`](https://github.com/n1stal/conjecture-lab/tree/b8ec3b68fdb9de0e918bae8244f0da4f24c29170)
 
 - [Lean source](https://github.com/n1stal/conjecture-lab/blob/b8ec3b68fdb9de0e918bae8244f0da4f24c29170/PalomarPackages/WittEuler/Solution.lean)
+- [Paper (PDF)](../papers/witt-euler-centralizer/paper.pdf) · [LaTeX source](../papers/witt-euler-centralizer/paper.tex)
 - [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/b8ec3b68fdb9de0e918bae8244f0da4f24c29170/PalomarPackages/WittEuler/PROOF.md)
 - [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/46807610289)
 

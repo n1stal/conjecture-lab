@@ -1,0 +1,118 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\Rad}{Rad}
+\DeclareMathOperator{\Flood}{Flood}
+\title[Counterexamples to Turau's flooding conjecture]{An infinite family of counterexamples to Turau's amnesiac flooding conjecture}
+\author{Jaime Nistal}
+\date{2 December 2026}
+\subjclass[2020]{05C85, 68W15}
+\keywords{amnesiac flooding, graph radius, distributed broadcasting}
+\begin{document}
+\begin{abstract}
+Turau conjectured that the minimum time \(\Flood_k(G)\) of multi-source amnesiac flooding in a connected non-bipartite graph satisfies
+\(k\Flood_k(G)\geq \Rad(G)+k-1\).
+For each integer \(k\geq4\), we give a connected graph on \(6k\) vertices with radius \(\lfloor5k/2\rfloor\) and a set of \(k\) initiators for which the protocol terminates after three rounds. The resulting deficit is at least \(\lfloor k/2\rfloor-1\). The proof proceeds directly from the synchronous transmission rule and is accompanied by a machine-checked formalization. We record independent work and subsequent sharp extremal results.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Amnesiac flooding is a synchronous stateless broadcast protocol. In the initial round, the initiators send to every neighbor. In subsequent rounds, a recipient sends to precisely those neighbors from which it did not receive the message in the preceding round. Hussak and Trehan studied termination of the protocol \cite{hussak}. Turau considered the optimization problem with exactly \(k\) initiators and proved, for connected non-bipartite graphs,
+\[
+ \Flood_k(G)\geq \frac{\Rad(G)}{k}+\frac12.
+\]
+In Section~8 of \cite{turau}, he asked whether this lower bound could be strengthened to
+\begin{equation}\label{eq:conjecture}
+ k\Flood_k(G)\geq\Rad(G)+k-1.
+\end{equation}
+We disprove \eqref{eq:conjecture} uniformly in \(k\geq4\). The construction attains the integer form of the weaker lower bound, which is not refuted.
+\section{Model and construction}
+\begin{definition}
+Let \(G=(V,E)\) be a finite simple graph and let \(S\subseteq V\) be a nonempty set of initiators. Write \(M_j\subseteq V\times V\) for the set of directed transmissions in round \(j\). Thus
+\[
+ M_1=\{(u,v):u\in S,\ \{u,v\}\in E\},
+\]
+and for \(j\geq1\) the update rule is
+\[
+ (u,v)\in M_{j+1}\quad\Longleftrightarrow\quad
+ \{u,v\}\in E,\quad
+ (\exists w\ (w,u)\in M_j),\quad (v,u)\notin M_j.
+\]
+The flooding time \(\Flood_G(S)\) is the last round with a nonempty transmission set (when all later rounds are empty). For \(1\leq k\leq |V|\), put
+\[
+ \Flood_k(G)=\min_{|S|=k}\Flood_G(S).
+\]
+\end{definition}
+For each \(k\geq1\), take a path on \(5k\) vertices, grouped into consecutive blocks
+\[
+ (a_i,b_i,c_i,d_i,e_i),\qquad 1\leq i\leq k.
+\]
+In block \(i\), add a vertex \(h_i\) adjacent to \(b_i,c_i,d_i\). The only edges between blocks are \(e_i a_{i+1}\) for \(1\leq i<k\). Denote the resulting graph by \(G_k\), and put \(S_k=\{c_1,\ldots,c_k\}\).
+\begin{theorem}\label{thm:main}
+For every \(k\geq1\), \(G_k\) is connected and non-bipartite, \(|V(G_k)|=6k\), and
+\[
+ \Rad(G_k)=\left\lfloor\frac{5k}{2}\right\rfloor,
+ \qquad \Flood_{G_k}(S_k)=3.
+\]
+Consequently, for every \(k\geq4\), \(G_k\) violates \eqref{eq:conjecture}.
+\end{theorem}
+\begin{proof}
+The original path is connected and each added vertex has neighbors on it. Each block contains the triangle \(b_i,c_i,h_i\).
+Label the path vertices by their consecutive positions \(0,\ldots,5k-1\), and label \(h_i\) by the position of \(c_i\).
+The labels of adjacent vertices differ by at most one. Thus any path between the two original endpoints has length at least \(5k-1\); the original path realizes equality.
+The radius is therefore at least \(\lceil(5k-1)/2\rceil=\lfloor5k/2\rfloor\).
+A central path vertex is at distance at most \(\lfloor5k/2\rfloor\) from every path vertex. Every \(c_i\) lies at least two positions from either endpoint, so that the additional step from \(c_i\) to \(h_i\) does not exceed this bound. This proves the radius formula.
+
+It remains to check the flooding rule. Round~1 consists, in every block, of
+\[
+ c_i\longrightarrow b_i,d_i,h_i .
+\]
+In round~2 the transmissions within each block are
+\[
+ b_i\longrightarrow a_i,h_i,\qquad
+ d_i\longrightarrow e_i,h_i,\qquad
+ h_i\longrightarrow b_i,d_i .
+\]
+There are no inter-block transmissions in these two rounds. In round~3 the within-block transmissions are
+\[
+ b_i\longrightarrow a_i,c_i,\qquad
+ d_i\longrightarrow c_i,e_i,\qquad
+ h_i\longrightarrow c_i,
+\]
+together with \(a_{i+1}\longleftrightarrow e_i\) on every inter-block edge.
+It follows that \(|M_1|=3k\), \(|M_2|=6k\) and \(|M_3|=7k-2\).
+The recipients in round~3 are precisely the \(a_i,c_i,e_i\). Every one has received from all its neighbors, including the inter-block neighbor where present. No transmission is possible in round~4 by the update rule, so every later round is empty as well.
+In particular \(\Flood_k(G_k)\leq3\).
+
+If \(k\geq4\), then
+\[
+ \Rad(G_k)+k-1-3k
+ =\left\lfloor\frac{k}{2}\right\rfloor-1>0.
+\]
+Since \(|S_k|=k\), this is the asserted counterexample.
+\end{proof}
+\begin{equation*}
+ \boxed{\ k=4:\quad |V|=24,\ \Rad=10,\ \Flood_4\leq3,\qquad 4\Flood_4\leq12<13.\ }
+\end{equation*}
+Turau's proved lower bound yields \(\Flood_k(G_k)\geq3\) for every \(k\geq1\), since
+\(\lfloor 5k/2\rfloor/k+1/2>2\). Hence the exhibited source set is optimal, though the strict counterexample only needs the upper bound derived above.
+\section{Related work and verification}
+The counterexample and infinite family were originally posted in the Conjecture Lab repository on 26 November 2026 \cite{nistalrepo}. Blair independently recorded a counterexample in a public dossier dated 25 November 2026 \cite{blair}. Schubr's preprint \cite{schubr}, dated 26 November 2026, records the independent counterexamples and goes further: it determines the maximum possible radius for every feasible pair of source count and termination time. The present note does not claim priority over these independent works or reprove Schubr's more general result.
+
+The original formalization is publicly registered in Palomar (version~1 of record \cite{palomar}); the immutable repository source and formal statements are linked there. The formalization directly checks the synchronous recurrence, connectedness, non-bipartiteness, exact radius and the counterexample for all \(k\geq4\). This note provides the mathematical argument separately; machine verification and registry review do not constitute human peer review.
+
+\subsection*{Disclosure}
+The research and formalization were developed with OpenAI Codex assistance under the direction of Jaime Nistal. This updated mathematical manuscript is an AI-assisted write-up of the registered work. No human-referee endorsement is claimed.
+\begin{thebibliography}{99}
+\bibitem{blair} D. Blair, \emph{Open-problem results}, research dossier, 25 November 2026. \href{https://github.com/derekblair/math-proofs/tree/b66f81475b0b4fd7d77ffcd13b8e31e249ff2510/research/dossiers/open-conjecture-results-2026-11-25}{GitHub dossier (immutable commit)}.
+\bibitem{hussak} W. Hussak and A. Trehan, Termination of amnesiac flooding, \emph{Distributed Computing} \textbf{36} (2023), 193--207. \href{https://doi.org/10.1007/s00446-023-00448-y}{doi:10.1007/s00446-023-00448-y}.
+\bibitem{nistalrepo} J. Nistal, \emph{A counterexample to Turau's amnesiac flooding conjecture}, 26 November 2026. \href{https://github.com/n1stal/conjecture-lab/tree/a282890470a9900a0eb3822227b7c49d31a42d45/results/amnesiac-flooding}{Conjecture Lab (immutable commit)}.
+\bibitem{palomar} J. Nistal, \emph{A counterexample and infinite family for Turau's amnesiac flooding conjecture}, Palomar Registry, 26 November 2026. \href{https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000065&version=1}{PALOMAR-2026-11-26-000065, v1}.
+\bibitem{schubr} S. Schubr, \emph{The exact radius bound for multi-source amnesiac flooding and Turau's conjecture}, preprint, 26 November 2026. \href{https://doi.org/10.5281/zenodo.24578019}{doi:10.5281/zenodo.24578019}.
+\bibitem{turau} V. Turau, \emph{Analysis of amnesiac flooding}, arXiv:2002.10752v4, 21 July 2020, Section~8. \url{https://arxiv.org/abs/2002.10752v4}.
+\end{thebibliography}
+\end{document}
