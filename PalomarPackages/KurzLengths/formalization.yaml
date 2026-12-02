@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "Characteristic-power lengths of mixed-dimensional divisible projective systems"
+  description: >-
+    Proves the full length characterization conjectured by Sascha Kurz in
+    Remark B.1 of Divisible additive codes, extending Theorem 4.25 from
+    powers of the field order to all powers of the characteristic.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["94B05", "51E20", "03B35"]
+sources:
+  - title: "Divisible additive codes"
+    authors: ["Sascha Kurz"]
+    id: "https://arxiv.org/abs/2611.41770v1"
+    location: "Remark B.1, extending Theorem 4.25; Lemmas 4.22 and 4.23"
+    relationship: "formalizes"
+    note: >-
+      Remark B.1 explicitly conjectures the characterization for all
+      characteristic-prime powers. The existing geometric constructions and
+      necessity are credited to Kurz. The semigroup argument here fills the
+      remaining general arithmetic gap; all constructions and counting are
+      also proved in Lean.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional proof of the complete Remark B.1 characterization for every characteristic-power divisibility constant, every finite field, all h at least 2, and all positive lengths."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  cost:
+    wall_time: "not tracked"
+    spend_usd: "subscription-based"
+    hardware: "cloud workspace"
+  notes: "Jaime directed the research; OpenAI Codex acted as AI research and formalization coauthor/contributor."
+fidelity:
+  divergences: >-
+    None in mathematical scope. Projective subspaces are represented by their
+    nonzero vector submodules of dimension 1 through h, with multiplicity.
+    Every hyperplane is represented by a submodule of codimension one. The
+    selected theorem explicitly quantifies over ambient dimensions at least
+    two, as in the source. The constructive proof uses only points and lines.
+    The field order and characteristic power parameters are explicit.
+    Faithful-code length characterization is outside this theorem.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The entire theorem is Lean-verified and independently reviewed among AI agents. No independent human review or author endorsement is claimed."
+alignment:
+  namespace: "KurzLengths"
+  statements:
+    - source: "Kurz, arXiv:2611.41770v1, Remark B.1, full characterization"
+      lean: "KurzLengths.characteristic_power_hyperplane_characterization"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Sascha Kurz for posing the conjecture and the geometric constructions; the Lean and Mathlib communities."
