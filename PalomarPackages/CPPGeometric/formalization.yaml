@@ -1,0 +1,75 @@
+version: "v0.4"
+project:
+  name: "The geometric Kahn–Saks antiblocking speculation fails in every dimension at least four"
+  description: >-
+    A shaved unit cube gives a full-dimensional integral antiblocking
+    polytope in every dimension d at least four whose shifted normalized
+    Ehrhart sequence is strictly increasing for every consecutive pair t,t+1
+    with t at least two. This answers negatively the antiblocking speculation
+    in Section 9.4, equation (9.1), of Chan–Pak–Panova and also refutes their
+    separately stated general integer-multiple monotonicity claim.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52B20", "05A15", "06A07", "03B35"]
+sources:
+  - title: "Effective poset inequalities"
+    authors: ["Swee Hong Chan", "Igor Pak", "Greta Panova"]
+    id: "https://arxiv.org/abs/2205.02798"
+    location: "Version 3, Section 9.4, equation (9.1) and subsequent integer-vertex antiblocking speculation and multiple-dilation inequality"
+    relationship: "formalizes"
+    note: >-
+      The source already explains failure on general integral polytopes using
+      Reeve tetrahedra. Our counterexample is specifically within its proposed
+      narrower class of integer-vertex antiblocking polytopes. We do not
+      refute the Kahn–Saks conjecture for poset order polynomials (Conjecture
+      4.12); the exhibited polytope is not a chain polytope. We also refute
+      the subsequent multiple-dilation assertion in its stated full generality.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Full negative answer to the integer-vertex antiblocking speculation; strict
+    reversal for every integer dimension d≥4 and every consecutive t≥2,
+    and for every integer multiple kt with k≥2. Original poset conjecture
+    excluded from the claimed scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the investigation; Codex/AI developed and formalized the proof."
+fidelity:
+  divergences: >-
+    The geometric set is the literal real coordinate cube with sum≤d−1.
+    The formal theorem proves coordinatewise downward closure, convex hull
+    equality with the finite set of its binary vectors, and nonempty
+    topological interior. The Ehrhart evaluation is literally the Nat.card
+    of the subtype of integer lattice points in the real m-fold dilation.
+    The formula is proved via explicit bijections, not assumed. Normalization
+    is exactly Ehr(d,t−1)/t^d as in (9.1), using rational division.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or original-author endorsement is claimed."
+alignment:
+  namespace: "CPPGeometric"
+  statements:
+    - source: "Section 9.4, equation (9.1) in the proposed integer-vertex antiblocking class"
+      lean: "CPPGeometric.geometric_antiblocking_family"
+      module: "Solution"
+      status: "complete"
+    - source: "Section 9.4, subsequent claimed multiple-dilation monotonicity on integer-vertex antiblocking polytopes"
+      lean: "CPPGeometric.geometric_antiblocking_multiples"
+      module: "Solution"
+      status: "complete"
+    - source: "Explicit d=4 witness of both failures"
+      lean: "CPPGeometric.geometric_antiblocking_explicit"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Chan, Pak, and Panova for the precise mathematical question; foundational antiblocking-polytope theory and elementary stars-and-bars; Lean and Mathlib."
