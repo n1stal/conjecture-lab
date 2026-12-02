@@ -1,0 +1,53 @@
+version: "v0.4"
+project:
+  name: "Higher chain characteristic evaluations as real face towers"
+  description: >-
+    The all-minus-one evaluation of a real-representable matroid's higher
+    chain characteristic polynomial is a signed count of face towers.
+    An additional paired-variable specialization is a dimension-refined
+    face-tower enumerator. This answers Lazzaro–Wakefield–Weiss Problem 4.1.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "52C35", "03B35"]
+sources:
+  - title: "Chain characteristic polynomials of matroids"
+    authors: ["Gary Lazzaro", "Max Wakefield", "Jason Weiss"]
+    id: "https://arxiv.org/abs/2508.04789v1"
+    location: "Definition 1.1 and Problem 4.1"
+    relationship: "formalizes"
+    note: "Complete diagonal interpretation and dimension-refined paired specialization; the classical k=1 and source k=2 formulas are credited as prior."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    All represented real finite matroids and chain lengths; exact literal
+    source expression, actual realized linear sign faces and rank exponents.
+    No assumed face or chamber formula. Extra paired-variable theorem over
+    all integer variables proves the polynomial identity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research. AI derived, formalized and checked the proof."
+
+fidelity:
+  divergences: "Actual finite real-represented Mathlib matroid, literal nested subset chain evaluation and normalized sign; real sign faces and successive subarrangements. The source chamber and two-variable interpretations are credited."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent strict local and mechanical verification is not human peer review."
+alignment:
+  namespace: "LWWRealClaim"
+  statements:
+    - source: "lazzaro wakefield weiss problem 4 1"
+      lean: "LWWRealClaim.lazzaro_wakefield_weiss_problem_4_1"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Lazzaro, Wakefield and Weiss for original Problem 4.1, base cases and motivation; Lean and Mathlib."
