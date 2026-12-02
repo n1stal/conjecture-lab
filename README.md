@@ -12,11 +12,13 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 
 | Result | Scope kind | Verification |
 | --- | --- | --- |
-| [Oboudi’s 2016 conjecture on real-rooted domination polynomials](catalogue/oboudi-domination.md) | Full conjecture | Hosted mechanical verification passed; not registered |
-| [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Lean checked; not registered |
+| [Douai’s exact optimal universal reflexive-polytope variance gap](catalogue/douai-sharp-variance.md) | Full open problem and sharpness | Lean checked; not registered |
+| [Oboudi’s 2016 conjecture on real-rooted domination polynomials](catalogue/oboudi-domination.md) | Full conjecture | Submitted; not registered |
+| [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Hosted mechanical verification passed; not registered |
 | [Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers](catalogue/hare-sidorov-pisot.md) | Full conjecture and sharpness | Production mechanical verification passed; awaiting editorial review |
-| [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Lean checked; not registered |
+| [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Hosted mechanical verification passed; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; awaiting editorial review |
+| [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Lean checked; not registered |
 | [Logarithmically large avoiding sets for matching-restricted sums](catalogue/ouyang-restricted-sumsets.md) | Full open construction | Production mechanical verification passed; awaiting editorial review |
 | [Counterexamples to the inclusive Brandt boundary question](catalogue/brandt-boundary.md) | Counterexample and family | Hosted mechanical verification passed; not registered |
 | [Characteristic-power lengths of mixed-dimensional divisible projective systems](catalogue/kurz-characteristic-power-lengths.md) | Full conjecture | Hosted mechanical verification passed; not registered |

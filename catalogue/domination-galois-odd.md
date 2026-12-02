@@ -4,7 +4,7 @@
 
 **Scope.** The Galois group of the rational domination polynomial of any finite simple graph has order one if its order is odd. Thus no nontrivial odd-order group is realizable; resolves Question 4 using the newly proved Oboudi classification.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`0a6286d990dd2fb41c5da3f71a1b50c029a0bf08`](https://github.com/n1stal/conjecture-lab/tree/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08)

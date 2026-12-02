@@ -234,7 +234,7 @@
         "WittEuler.not_right_noetherian",
         "WittEuler.conjecture_false"
       ],
-      "verification": "local_lean_checked",
+      "verification": "hosted_mechanical_pass",
       "preflight": 46807610289,
       "priority": 12,
       "date": "2026-12-02"
@@ -253,7 +253,7 @@
       "theorems": [
         "Oboudi.oboudi_conjecture"
       ],
-      "verification": "hosted_mechanical_pass",
+      "verification": "filed",
       "preflight": 46806595744,
       "priority": 8,
       "date": "2026-12-02"
@@ -272,7 +272,7 @@
       "theorems": [
         "Oboudi.gal_question_four"
       ],
-      "verification": "local_lean_checked",
+      "verification": "hosted_mechanical_pass",
       "preflight": 46807488052,
       "priority": 9,
       "date": "2026-12-02"
@@ -315,6 +315,45 @@
       "verification": "hosted_mechanical_pass",
       "preflight": 46806773176,
       "priority": 46,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "douai-sharp-variance",
+      "title": "Douai’s exact optimal universal reflexive-polytope variance gap",
+      "scope": "The normalized Ehrhart h*-variance exceeds dimension/12 by strictly more than c=(1−Σ 1/s_j²)/12≈0.05149496554046 for every positive-dimensional reflexive lattice polytope, where s_j are the Sylvester denominators. The infimum is approached by explicit reflexive simplices and is never attained. Resolves Remark 3.13, not the separate fixed-dimension conjecture.",
+      "kind": "Full open problem and sharpness",
+      "source": "https://arxiv.org/html/2611.41076v1",
+      "location": "Remark 3.13",
+      "commit": "8f5a97af8f0d45deba66533918b7a94e7db08cb1",
+      "project": "PalomarPackages/DouaiSharpVariance",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "DouaiProblem.sharp_douai_variance"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": 46809123360,
+      "priority": 5,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "mizzi-graph-double-covers",
+      "title": "Both Mizzi graph double-cover conjectures",
+      "scope": "If two non-isomorphic connected non-bipartite graphs have isomorphic canonical double covers, one contains two disjoint odd k-cycles and the other a 2k-cycle, for some odd k. Every unstable asymmetric graph in the standing source scope contains both an odd k-cycle and a 2k-cycle. Both general clauses are proved.",
+      "kind": "Full two-clause conjecture",
+      "source": "https://arxiv.org/html/2603.27559v5#S7",
+      "location": "Section 7 Conjecture",
+      "commit": "370e32fb5b877fb440871c29d6cd188608770932",
+      "project": "PalomarPackages/MizziCousins",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "Mizzi.mizzi_cousins_conjecture",
+        "Mizzi.mizzi_unstable_conjecture"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": 46809157018,
+      "priority": 25,
       "date": "2026-12-02"
     }
   ],
@@ -429,6 +468,14 @@
         "role": "Reused finite Menger certificate implementation, with original attribution",
         "url": "https://github.com/the-omega-institute/trureturing",
         "note": "The general connection constant proof is new; the dependency is preserved with Apache-2.0 credit."
+      }
+    ],
+    "douai-sharp-variance": [
+      {
+        "name": "Prior mathematical and formalization work",
+        "role": "Original geometry, variance identity, lattice and BM sources",
+        "url": "https://github.com/n1stal/conjecture-lab/blob/8f5a97af8f0d45deba66533918b7a94e7db08cb1/PalomarPackages/DouaiSharpVariance/THIRD_PARTY.md",
+        "note": "Exact attribution and Apache-2.0 credits for reused proof material; original uniform sharp constant and proof are distinguished."
       }
     ]
   }

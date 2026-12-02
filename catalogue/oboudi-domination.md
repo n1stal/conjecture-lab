@@ -4,7 +4,7 @@
 
 **Scope.** Every finite simple graph whose domination polynomial has only real roots consists of an arbitrary base graph with exactly one or two pendant leaves attached to each base vertex, together with isolated vertices. Includes disconnected and empty graphs.
 
-**Status:** Hosted mechanical verification passed; not registered.
+**Status:** Submitted; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`dd038eab1f3585dd51de93d2a60410765345168e`](https://github.com/n1stal/conjecture-lab/tree/dd038eab1f3585dd51de93d2a60410765345168e)
