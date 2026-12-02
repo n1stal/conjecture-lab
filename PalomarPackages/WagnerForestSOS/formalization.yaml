@@ -1,0 +1,70 @@
+version: "v0.4"
+project:
+  name: "A Möbius ladder counterexample to Wagner's prescribed forest Rayleigh SOS conjecture"
+  description: >-
+    Disproves the specific combinatorial sign-constrained sum-of-squares
+    conjecture stated as Conjecture 1.3 in Erickson (2012). A contradiction modulo
+    eight among seventeen coefficient identities rules out every possible
+    sign function, on the eight-vertex Möbius ladder itself.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C05", "05C31", "60C05", "12D15"]
+sources:
+  - title: "Sums of squares and negative correlation for spanning forests of series parallel graphs"
+    authors: ["Alejandro Erickson"]
+    url: "https://ajc.maths.uq.edu.au/pdf/52/ajc_v52_p075.pdf"
+    location: "Definition 1.2; Conjecture 1.3; Equation (1.3), pp.76–77"
+    relationship: "formalizes"
+    note: >-
+      The source credits David G. Wagner with the conjecture (private
+      communication). It also reports a private verification for the
+      eight-vertex Möbius ladder; the present certificate disproves the
+      literal printed identity on that very graph.
+status:
+  scope: >-
+    Complete disproof of Conjecture 1.3 as printed in Erickson (2012),
+    for all signs c(S,C) in {-1,+1}. It does not disprove arbitrary SOS
+    decompositions, the weaker I-Rayleigh conjecture, or negative edge
+    correlation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra", "GPT-6.2-Sol"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI agents developed, formalized and independently audited the proof."
+fidelity:
+  divergences: >-
+    The theorem refutes the universal source conjecture by one explicit
+    finite simple graph, with actual endpoint pairs and distinct marked
+    edges. The graph is independently certified isomorphic to the stated
+    eight-vertex Möbius ladder. A simple cycle is a nonempty connected
+    two-regular edge subset, with connectedness expressed through all
+    proper nonempty cuts of its vertex support; forests contain no such
+    cycle. These are exactly the standard undirected simple-graph
+    definitions. The forest polynomial sums over all acyclic edge sets.
+    The Rayleigh difference uses actual multivariate partial derivatives.
+    The RHS uses the literal S-set and A-set families and the unique
+    cycle chosen from A plus both marks. Signs range over all integer
+    values satisfying ±1, equivalent to the two permitted real values.
+    A polynomial identity over the reals with these integer coefficients
+    would imply the same integer coefficient equality. All coefficient
+    computations use Lean kernel reduction, not native_decide.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Two independent exact coefficient audits and a separate clean Lean replay; no human referee or author endorsement claimed."
+alignment:
+  namespace: "Wagner"
+  statements:
+    - source: "Erickson (2012) Conjecture 1.3, Equation (1.3)"
+      lean: "Wagner.wagner_2012_conjecture13_false"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "David G. Wagner for the conjecture; Alejandro Erickson for the published formulation and prior work; independent audit and alternate certificate development by collaborating research agents; Lean and Mathlib."
