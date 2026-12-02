@@ -44,6 +44,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Jiang–Polyanskii forbidden-subgraph conjecture C is false](catalogue/jiang-polyanskii-conjecture-c.md) | Full original conjecture disproof | Hosted mechanical verification passed; not registered |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
 | [Dense counterexamples to Liu–Ning's modified Guiduli conjecture](catalogue/guiduli-dense-spectral-counterexample.md) | Full conjecture disproof (nonvacuous density) | Hosted mechanical verification passed; not registered |
+| [Schrijver–Seymour zero-sum spanning tree conjectures and representable matroids](catalogue/schrijver-seymour-zero-sum-spanning-trees.md) | Three full original graph conjecture resolutions and two substantial matroid cases | Hosted mechanical verification passed; not registered |
 | [Clemen–Dumitrescu–Liu Problem 5.2: zigzag configurations](catalogue/cdl-distance-multiplicity-zigzag.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Logarithmically large avoiding sets for matching-restricted sums](catalogue/ouyang-restricted-sumsets.md) | Full open construction | Production mechanical verification passed; editorial service failed |
 | [Counterexamples to the inclusive Brandt boundary question](catalogue/brandt-boundary.md) | Counterexample and family | Hosted mechanical verification passed; not registered |
