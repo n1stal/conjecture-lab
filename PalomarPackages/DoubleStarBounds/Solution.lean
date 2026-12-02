@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Nat.Find
+public import Mathlib.Order.Lattice.Nat
 public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
@@ -36,26 +36,22 @@ theorem upper_nonempty (a b : ℕ) : ∃ n, UpperValues a b n :=
 
 /-- The minimum in Theorem 6.4, with a harmless default off its positive domain. -/
 def Lstar (a b : ℕ) : ℕ :=
-  if h : 0<a ∧ 0<b then Nat.find (lower_nonempty h.1 h.2) else 0
+  sInf {n : ℕ | LowerValues a b n}
 
 /-- The monotone upper envelope in Theorem 6.8. -/
-def U (a b : ℕ) : ℕ := Nat.find (upper_nonempty a b)
+def U (a b : ℕ) : ℕ := sInf {n : ℕ | UpperValues a b n}
 
 theorem Lstar_attains {a b : ℕ} (ha:0<a) (hb:0<b) : LowerValues a b (Lstar a b) := by
-  unfold Lstar
-  rw [dite_eq_left ⟨ha,hb⟩]
-  exact Nat.find_spec _
+  exact Nat.sInf_mem (s:={n : ℕ | LowerValues a b n}) (lower_nonempty ha hb)
 
-theorem Lstar_le {a b h : ℕ} (ha:0<a) (hb:0<b) (hh:1≤h) (hk:h≤a+b-1) :
+theorem Lstar_le {a b h : ℕ} (_ha:0<a) (_hb:0<b) (hh:1≤h) (hk:h≤a+b-1) :
     Lstar a b≤lowerCandidate a b h := by
-  unfold Lstar
-  rw [dite_eq_left ⟨ha,hb⟩]
-  exact Nat.find_min' _ ⟨h,hh,hk,rfl⟩
+  exact Nat.sInf_le (s:={n : ℕ | LowerValues a b n}) ⟨h,hh,hk,rfl⟩
 
-theorem U_attains (a b:ℕ) : UpperValues a b (U a b) := Nat.find_spec _
+theorem U_attains (a b:ℕ) : UpperValues a b (U a b) := Nat.sInf_mem (s:={n : ℕ | UpperValues a b n}) (upper_nonempty a b)
 
 theorem U_le {a b A B:ℕ} (ha:a≤A) (hb:b≤B) : U a b≤constructionBound A B :=
-  Nat.find_min' _ ⟨A,B,ha,hb,rfl⟩
+  Nat.sInf_le (s:={n : ℕ | UpperValues a b n}) ⟨A,B,ha,hb,rfl⟩
 
 theorem ceil_le_iff {n h m:ℕ} (hh:0<h) : ceil n h≤m ↔ n≤h*m := by
   unfold ceil
