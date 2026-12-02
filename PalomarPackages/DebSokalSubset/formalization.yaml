@@ -1,0 +1,89 @@
+version: "v0.4"
+project:
+  name: "Two uniform obstructions for higher-order Stirling subset polynomials"
+  description: >-
+    Proves the remaining negative direction of Deb and Sokal's
+    Conjecture 1.4(d) for every integer order at least three, using an
+    explicit negative degree-five coefficient of a fixed shifted Hankel
+    determinant. Also resolves the remaining nonreal-root question in
+    Section 7.1 for the third-order subset polynomials: every row with
+    n at least four has a nonreal complex root, and the threshold is
+    exact. Both assertions are symbolic all-parameter results.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A18", "11B73", "15B48", "03B35"]
+sources:
+  - title: "Higher-order Stirling cycle and subset triangles: Total positivity, continued fractions and real-rootedness"
+    authors: ["Bishal Deb", "Alan D. Sokal"]
+    id: "https://arxiv.org/abs/2507.18959"
+    location: "Version 1, Lemma 1.1(b), equation (1.14), Conjecture 1.4(d), Appendix C, and Section 7.1 after Corollary 7.3; published SIAM J. Discrete Math. DOI 10.1137/25M1782297"
+    relationship: "formalizes"
+    note: >-
+      The source reports a numerical observation for the particular
+      shifted 3-by-3 minor; this proof establishes a uniform sign
+      formula for every order r>=3. The known positive cases r=1 and
+      r=2 are credited to the source and earlier cited works. The
+      source's Section 7.1 explicitly leaves the third-order subset
+      nonreal-root assertion open for n>=4; this threshold is proved
+      sharp as the rows n<=3 split over the reals. The latter is the
+      precise corrected statement in Section 7.1, not the broader
+      shorthand conjecture text that includes n=3.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Complete remaining negative direction of Conjecture 1.4(d), all r>=3;
+    complete third-order subset nonreal-root question in Section 7.1,
+    all n>=4, with exact threshold. Known positive r=1,2 Hankel cases and
+    already-established higher-order nonreal-root cases are not re-formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the research. Codex/AI developed and formalized the argument. This is not human peer review."
+fidelity:
+  divergences: >-
+    In the first part the order r equals p+1. The literal source
+    recurrence and boundary conditions define natural-number entries,
+    and row polynomials sum over k=0,...,n with rational coefficients.
+    CHTP quantifies over arbitrary increasing finite row and column
+    index lists and every polynomial coefficient. The explicit minor is
+    proved equal to the actual shifted determinant. In the second part
+    the recurrence is definitionally specialized to p=2 and the row polynomials have
+    real coefficients; recurrence_agrees and row_agrees prove agreement
+    with the first part after scalar extension. Both are the complete
+    source polynomials including the initial zero root, not auxiliary
+    truncations. subset_nonreal_complex proves a complex root with
+    nonzero imaginary part directly, and subset_splits_iff proves the
+    exact real splitting threshold.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or author endorsement is claimed."
+alignment:
+  namespace: "SubsetHankel"
+  statements:
+    - source: "Conjecture 1.4(d), failure of coefficientwise Hankel total positivity for every r>=3"
+      lean: "SubsetHankel.subset_not_CHTP"
+      module: "Solution"
+      status: "complete"
+    - source: "Appendix C, shifted 3-by-3 minor has a negative coefficient, uniformly in r>=3"
+      lean: "SubsetHankel.subset_hankel_negative"
+      module: "Solution"
+      status: "complete"
+    - source: "Section 7.1 after Corollary 7.3, third-order subset polynomials have nonreal complex roots for n>=4"
+      lean: "ThirdSubset.subset_nonreal_complex"
+      module: "Solution"
+      status: "complete"
+    - source: "Exact sharpness of the preceding threshold: the third-order subset polynomials split exactly for n<=3"
+      lean: "ThirdSubset.subset_splits_iff"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Deb and Sokal for the conjectures and proposed shifted minor; Lean and Mathlib."
