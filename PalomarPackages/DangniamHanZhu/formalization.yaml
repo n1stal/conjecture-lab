@@ -1,13 +1,13 @@
 version: "v0.4"
 project:
-  name: "Refuting the Dangniam–Han–Zhu graph-state local cover conjecture"
+  name: "Unbounded separation of graph-state local Pauli cover numbers"
   description: >-
-    Full refutation of Conjecture 1 in Optimal verification of stabilizer states
-    (2020): for every integer d at least 24,000,000, there exists an actual
-    simple graph on 3d sites whose unrestricted local cover number is exactly
-    three and whose local two-Pauli-axis cover number is at least four.
-    The proof is a rigorous finite-cardinality existence argument, not a numerical
-    test or optimization in one order.
+    Extends the full resolution of Dangniam–Han–Zhu Conjecture 1
+    by proving that for every k there is an actual finite simple graph
+    with unrestricted local cover number 3 and two-local-axis cover
+    number greater than k. Explicitly for k at least 3, the graph can
+    be taken on 900000(2k+4)^4 sites. The proof is a finite cardinality
+    argument using orthogonal frames and radical constraints.
   authors: ["Jaime Nistal"]
   license: "Apache-2.0"
   responsible_maintainers: ["Jaime Nistal"]
@@ -18,12 +18,12 @@ sources:
   - title: "Optimal verification of stabilizer states"
     authors: ["Ninnat Dangniam", "Yun-Guang Han", "Huangjun Zhu"]
     id: "https://arxiv.org/abs/2007.09713v1"
-    location: "Conjecture 1, Sections VII.2 and VIII; equations (75), (117)–(120), Lemma 15, Proposition 6"
+    location: "Conjecture 1; equations (75), (117)–(120), Lemma 15, Proposition 6"
     relationship: "formalizes"
-    note: "Full refutation of the equality of unrestricted and two-local-axis cover numbers, with an infinite-family existence proof."
+    note: "Formalized disproof and stronger unbounded gap in the two numerical cover invariants."
     author_endorsement: "not-contacted"
 status:
-  scope: "Full unconditional refutation, arbitrarily large graph orders; complete and incomplete measurement settings"
+  scope: "Full unconditional disproof plus unbounded separation, all finite target gaps; exact numerical complete and incomplete local measurement models"
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -32,53 +32,55 @@ automation:
     - method: "agent"
       models: ["GPT-6.2-Astra"]
   framework: "OpenAI Codex and Dot"
-  tool_setup: "Lean 4.36.0, pinned Mathlib; strict local verification"
-  notes: "Jaime directed and sponsored the research; collaborating Codex agents developed, independently audited and formalized the proof. Kernel verification is not human peer review."
+  tool_setup: "Lean 4.36.0, pinned Mathlib, strict local verification"
+  notes: "Jaime directed and sponsored the research; collaborating Codex agents developed, independently audited and formalized the proof. No human peer review or source-author endorsement claimed."
 fidelity:
   divergences: >-
-    Graphs are actual Mathlib SimpleGraph values; the stabilizer verification
-    model is the exact binary row/kernel characterization of the cited source,
-    not a surrogate numerical statistic. At each site an X, Z or Y choice
-    imposes respectively (Ax)_v=0, x_v=0 or x_v+(Ax)_v=0. Covers are the
-    sum of the associated kernel subspaces equal to the entire binary parameter
-    space. A two-axis triple is defined sitewise, allowing the two axes to
-    vary between sites. In the partial-setting version, none imposes that both
-    binary components vanish, exactly the inactive identity requirement.
-    The theorem proves existence of a three-setting unrestricted cover and
-    impossibility of every two-setting cover and every three-setting restricted
-    cover. Thus the equality conjectured in the source is false. The implication
-    to minimum LC chromatic number uses the inequality already established
-    as Proposition 6 in the source; the two-axis inequality alone refutes
-    the conjecture and is fully verified. No model assumptions assert any
-    unverified group/cardinality theorem or graph realization theorem.
+    Actual Mathlib SimpleGraph values with the source's exact binary
+    row/kernel characterization of measurement settings. Inactive
+    sites impose two zero components; complete families are proved
+    equivalent to partial families. Cover numbers are minima of the
+    cardinalities of finite measurement families. The two-local-axis
+    restriction permits different pairs of axes at different sites,
+    and restricts the whole family, not each setting individually.
+    The explicit graph order bound is conservative and the argument
+    is existential rather than giving an explicit adjacency list.
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "Independent mathematical source and proof audit within the agent team; no author endorsement or human peer review claimed. Source searches found no prior full refutation; priority remains subject to wider review."
+  notes: "Independent team source and mathematical proof audit. No prior full refutation or unbounded gap located by literature searches; no human peer review claimed."
 alignment:
   namespace: "QuantumCover"
   statements:
-    - source: "Exact original numerical cover numbers: unrestricted equals 3, restricted at least 4, all sufficiently large orders divisible by three"
-      lean: "QuantumCover.numeric_counterexample_family"
+    - source: "Strengthened Conjecture 1 disproof: unrestricted cover number 3, two-axis cover number arbitrarily large"
+      lean: "QuantumCover.unbounded_local_cover_gap"
       module: "Solution"
       status: "complete"
-    - source: "Literal negation of the original cover-number equality"
+    - source: "Explicit graph order bound for the strengthened gap"
+      lean: "QuantumCover.unbounded_local_cover_gap_explicit"
+      module: "Solution"
+      status: "complete"
+    - source: "Literal negation of original numerical equality"
       lean: "QuantumCover.source_conjecture1_false"
       module: "Solution"
       status: "complete"
-    - source: "Conjecture 1, counterexample family on 3d sites for all d≥24,000,000 (complete settings)"
+    - source: "Original counterexample family for all d at least 24 million"
+      lean: "QuantumCover.numeric_counterexample_family"
+      module: "Solution"
+      status: "complete"
+    - source: "Original complete-settings counterexample family"
       lean: "QuantumCover.counterexample_family"
       module: "Solution"
       status: "complete"
-    - source: "Negation of the universal three-setting implication of Conjecture 1"
+    - source: "Original complete-settings three-cover implication negation"
       lean: "QuantumCover.not_conjecture1"
       module: "Solution"
       status: "complete"
-    - source: "Counterexample family in the literal partial-measurement model, with exact unrestricted cover number three"
+    - source: "Original partial-settings exact counterexample family"
       lean: "QuantumCover.partial_counterexample_family"
       module: "Solution"
       status: "complete"
-    - source: "Negation of Conjecture 1's three-setting implication in the partial-measurement model"
+    - source: "Original partial-settings three-cover implication negation"
       lean: "QuantumCover.not_conjecture1_partial"
       module: "Solution"
       status: "complete"

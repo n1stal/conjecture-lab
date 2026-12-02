@@ -1,10 +1,14 @@
-# Dangniam–Han–Zhu Conjecture 1: false
+# Unbounded separation of graph-state local Pauli cover numbers
 
-For every d≥24,000,000 there is a graph state on 3d qubits with local cover number exactly **3**, but local two-axis cover number at least **4**. This defeats the conjectured equality and the minimum local-Clifford chromatic equality, by infinite-family finite counting rather than numerical search.
+**Result:** Dangniam–Han–Zhu Conjecture 1 (2020) is false, and the gap is arbitrarily large. For every natural number k, there exists a finite simple graph with unrestricted local cover number exactly 3 and two-local-Pauli-axis cover number > k. For k≥3 our explicit graph order is 900000(2k+4)^4.
 
-- [Original source, arXiv:2007.09713v1](https://arxiv.org/abs/2007.09713), Conjecture 1
-- [Full written proof](PROOF.md)
-- [Lean final theorems](Solution.lean)
-- [Exact challenge](Challenge.lean)
+- [Proof of unbounded separation](PROOF.md)
+- [Foundation and original refutation](FOUNDATION_PROOF.md)
+- [Lean selected theorems](UnboundedFinal.lean)
+- [Standalone Challenge](Challenge.lean)
+- [Comparator](comparator.json)
+- [Verification](VERIFICATION.txt)
 
-The full proof includes exact orthogonal decompositions, compression-rank formula, Gram-fibre and subspace cardinality counts, union-bound existence, graph realization, and incomplete-setting extension. Standard Lean axioms only. No claim of human peer review.
+Authors: Jaime Nistal, assisted by OpenAI Codex. Source conjecture: Ninnat Dangniam, Yun-Guang Han, Huangjun Zhu, *Optimal verification of stabilizer states*, [arXiv:2007.09713](https://arxiv.org/abs/2007.09713), Phys. Rev. Research 2, 043323.
+
+This is an existential mathematical result, not an explicit finite graph example or human peer-reviewed acceptance.

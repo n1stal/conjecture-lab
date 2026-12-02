@@ -8,6 +8,7 @@ open Finset LinearMap
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 2000000
 universe u
+attribute [local instance 10000] canonicalIdSurj canonicalIdComp canonicalSMulComm
 variable {V:Type u} [fV:Fintype V] [dV:DecidableEq V]
 
 def delta (v:V):Vec V:=Pi.single v 1
@@ -25,48 +26,44 @@ def diagonalLin (a:Vec V):EndVec V where
 
 @[simp] theorem diagonalLin_apply (a x:Vec V) (v:V):diagonalLin a x v=a v*x v:=rfl
 
-def axis (m:Fin 3) (x z:K):K := if m=axisZero then z else if m=1 then x else x+z
+def axis (m:Fin 3) (x z:K):K := if m=axisZero then z else if m=axisOne then x else x+z
 
-def pairTestMap (X Z:EndVec V) (m:Setting V):EndVec V where
-  toFun x v:=axis (m v) (X x v) (Z x v)
-  map_add' x y:=by
-    ext v
-    by_cases h:m v=0
-    · simp [axis,h,Pi.add_apply]
-    · by_cases h':m v=1
-      · simp [axis,h',Pi.add_apply]
-      · simp [axis,h,h',Pi.add_apply];abel
-  map_smul' r x:=by
-    ext v
-    by_cases h:m v=0
-    · simp [axis,h,Pi.smul_apply]
-    · by_cases h':m v=1
-      · simp [axis,h',Pi.smul_apply]
-      · simp [axis,h,h',Pi.smul_apply,smul_eq_mul,mul_add]
+def pairTestMap (X Z:EndVec V) (m:Setting V):EndVec V :=
+  LinearMap.pi (fun v=>
+    if m v=axisZero then (LinearMap.proj v).comp Z
+    else if m v=axisOne then (LinearMap.proj v).comp X
+    else (LinearMap.proj v).comp (X+Z))
 
 def pairTest (X Z:EndVec V) (m:Setting V):Submodule K (Vec V) :=
   LinearMap.ker (pairTestMap X Z m)
 
+@[simp] theorem pairTestMap_apply (X Z:EndVec V) (m:Setting V) (x:Vec V) (v:V) :
+    pairTestMap X Z m x v=axis (m v) (X x v) (Z x v):=by
+  by_cases h:m v=0
+  · simp [pairTestMap,axis,h]
+  · by_cases h':m v=1
+    · simp [pairTestMap,axis,h']
+    · simp [pairTestMap,axis,h,h']
+
 theorem mem_pairTest (X Z:EndVec V) (m:Setting V) (x:Vec V):
-    x∈pairTest X Z m ↔ ∀ v,axis (m v) (X x v) (Z x v)=0 :=
-  ⟨fun h v=>congrFun (LinearMap.mem_ker.mp h) v,fun h=>LinearMap.mem_ker.mpr (funext h)⟩
-
-def adjWeight (G:SimpleGraph V) (v w:V):K:=by
-  classical
-  exact if G.Adj v w then 1 else 0
-
-def graphAction (G:SimpleGraph V):EndVec V where
-  toFun x v:=∑ w,adjWeight G v w*x w
-  map_add' x y:=by ext v;simp [Pi.add_apply,mul_add,sum_add_distrib]
-  map_smul' r x:=by
+    x∈pairTest X Z m ↔ ∀ v,axis (m v) (X x v) (Z x v)=0 := by
+  rw [pairTest,LinearMap.mem_ker]
+  constructor
+  · intro h v
+    simpa using congrFun h v
+  · intro h
     ext v
-    simp only [Pi.smul_apply,smul_eq_mul,mul_sum,RingHom.id_apply]
-    apply sum_congr rfl
-    intro w _
-    ring
+    simpa using h v
+
+def adjWeight (G:SimpleGraph V) (v w:V):K:=
+  @ite K (G.Adj v w) (Classical.propDecidable _) 1 0
+
+def graphAction (G:SimpleGraph V):EndVec V :=
+  LinearMap.pi (fun v=>∑ w:V,adjWeight G v w • LinearMap.proj w)
 
 @[simp] theorem graphAction_apply (G:SimpleGraph V) (x:Vec V) (v:V):
-    graphAction G x v=∑ w,adjWeight G v w*x w:=rfl
+    graphAction G x v=∑ w,adjWeight G v w*x w:=by
+  simp [graphAction,smul_eq_mul]
 
 def graphTest (G:SimpleGraph V) (m:Setting V):Submodule K (Vec V) :=
   pairTest (LinearMap.id) (graphAction G) m
