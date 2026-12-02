@@ -1,0 +1,60 @@
+version: "v0.4"
+project:
+  name: "Effective dilations in equivariant Ehrhart theory for involutions"
+  description: "Gives a mathematical proof of the coefficientwise inequality Conjecture 8.5 via a strictly formalized new geometric reduction to already-proved Corollary 4.4; resolves the previously open odd-dilation case of Clarke Conjecture 8.7 and disproves the suggested dichotomy of Question 8.8 by determining every effective positive dilation of the credited Example 5.6."
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52B20", "05A15", "20C05", "03B35"]
+sources:
+  - title: "The equivariant Ehrhart theory of polytopes with order-two symmetries: Part II"
+    authors: ["Oliver Clarke"]
+    id: "arXiv:2610.17988v1"
+    location: "Section 8, Conjecture 8.5, Conjecture 8.7 and Question 8.8; Example 5.6 and Corollary 4.4"
+    relationship: "formalizes"
+    note: "The twisted bipyramid construction yields a mathematical resolution of Conjecture 8.5 from the explicitly credited, already-proved Corollary 4.4; the new structural theorem and the exact implication from that prior theorem are strictly formalized. Odd dilation preservation proves the remaining open part of Conjecture 8.7; the even case is already credited to Stapledon in the source. The original Example 5.6 polytope is Clarke's, and the new theorem determines its exact effective positive dilation set. This refutes the suggested dichotomy but is not a complete classification of all sets in Question 8.8."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full previously unknown odd case in arbitrary dimension, direct all-dilation theorem when p>=q, and exact positive-dilation classification for Clarke's concrete Example 5.6. The complementary cases in Conjecture 8.7 are prior published theorems. For Conjecture 8.5, the new unconditional balanced-polytope realization and the explicit logical reduction are strictly Lean-proved; the previously published Corollary 4.4 is a separately identified theorem-level premise in the reduction, not a newly formalized fact."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI developed proofs, formalization, and source replay."
+fidelity:
+  divergences: "The representation-ring effectiveness criterion is encoded by coefficientwise dimension >= absolute involution trace, as in source Proposition 2.5. Actual lattice-point counts use integral vectors in real cones over the finite height-one vertex set. The eigenmultiplicities are dimension minus matrix rank of sigma plus/minus identity. The concrete example geometric assumptions and exact count formulas are established without premises. Odd preservation is strictly formalized; the full original conclusion also credits Stapledon's already-established even case."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or original-author endorsement is claimed. Conjecture 8.5 is a complete mathematical proof using a prior published theorem, not a standalone unconditional Lean proof of the final inequality."
+alignment:
+  namespace: "ClarkeDilates"
+  statements:
+    - source: "Conjecture 8.7: remaining odd dilation case, given source's explicit known even case."
+      lean: "ClarkeDilates.clarke_odd_dilates"
+      module: "Solution"
+      status: "complete"
+    - source: "Conjecture 8.7: direct all-factor preservation in p>=q, the only possibly non-effective eigenspace regime."
+      lean: "ClarkeDilates.clarke_all_dilates_p_ge_q"
+      module: "Solution"
+      status: "complete"
+    - source: "Question 8.8: counterexample to suggested dichotomy, with exact set of effective dilates for Example 5.6."
+      lean: "ClarkeDilates.clarke_example_effective_exact"
+      module: "Solution"
+      status: "complete"
+    - source: "Conjecture 8.5: exact new geometric realization of adjusted h* and fixed numerator as a valid balanced involution polytope."
+      lean: "ClarkeDilates.clarke_balanced_realization"
+      module: "Solution"
+      status: "complete"
+    - source: "Conjecture 8.5: exact coefficient inequality as a consequence of the explicitly credited published Corollary 4.4; prior theorem is an explicit premise."
+      lean: "ClarkeDilates.clarke_conjecture_8_5_from_corollary_4_4"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Oliver Clarke for the question, conjecture and credited Example 5.6; Alan Stapledon for the previously established even-dilation result; Lean and Mathlib."
