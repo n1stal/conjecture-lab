@@ -1,0 +1,71 @@
+version: "v0.4"
+project:
+  name: "A counterexample to Tóthmérész's embedding and computation-tree activity question"
+  description: >-
+    A connected hypergraph with five vertices and four hyperedges has emerald embedding
+    activities that cannot arise from any minimum-rule adaptive decision tree. Three
+    hypertrees force the same first decision and branch, and rule out every possible
+    second decision. This is a negative answer to Problem 62 in the 2026 source.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05B35", "05C05", "03B35"]
+sources:
+  - title: "The Two-Variable Hypergraph Tutte Polynomial via Embedding Activities and Computation-Tree Activities"
+    authors: ["Lilla Tóthmérész"]
+    id: "https://doi.org/10.37236/13306"
+    location: "Electronic Journal of Combinatorics 33(4) (2026), #P4.7, Problem 62, Section 6 p.32; Definitions 3,17,22,26,28"
+    relationship: "formalizes"
+    note: >-
+      This formalizes and resolves the source's open Problem 62 negatively. The
+      counterexample concerns exact emerald embedding activity sets and minimum-rule
+      computation trees, not the adjacent separate Conjecture 55 or maximum-rule case.
+    author_endorsement: "not-contacted"
+  - title: "Hypergraph polynomials and the Bernardi process"
+    authors: ["Tamás Kálmán", "Lilla Tóthmérész"]
+    id: "https://doi.org/10.5802/alco.129"
+    location: "Algebraic Combinatorics 3(5) (2020), Jaeger trees and hypertree representation theory"
+    relationship: "adapts"
+    note: "Foundational source of the hypergraph embedding framework. The witness tours are verified directly."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Complete counterexample to the original yes/no Problem 62. An actual connected
+    finite graph and ribbon, explicit emerald Jaeger representatives, actual spanning-tree
+    hypertrees and activity sets are used. The theorem prohibits even more permissive
+    adaptive trees than the finite source convention; no claim on violet Conjecture 55.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; exact enumeration identified the example and AI developed the written and Lean proofs."
+fidelity:
+  divergences: >-
+    The hypergraph is represented by its literal finite bipartite incidence graph and
+    actual Mathlib IsTree. A hypertree is a spanning-tree emerald degree vector minus
+    one. The tour is finite iteration of the exact crossing-or-skipping rule; TourValid
+    directly checks every dart and the return, for each witness. Internal and external
+    activities are the literal valence transfer criteria. The adaptive decision tree
+    type allows arbitrary integer-indexed children (a permissive extension of the
+    source's finite children), with an order family enumerating the hyperedges for
+    every hypertree. Every source decision tree necessarily induces such a family,
+    so the negative theorem implies the source question without weakening.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or original-author endorsement is claimed."
+alignment:
+  namespace: "HypergraphActivities"
+  statements:
+    - source: "Problem 62: can embedding activities of hypergraphs be obtained as (ct,min) activities?"
+      lean: "HypergraphActivities.tothmeresz_problem62_no_decision_tree"
+      module: "DecisionBridge"
+      status: "complete"
+acknowledgements: "Tóthmérész and Kálmán; foundational hypergraph and Bernardi activity theory; Lean and Mathlib."
