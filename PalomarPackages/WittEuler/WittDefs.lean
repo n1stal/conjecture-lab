@@ -1,0 +1,36 @@
+module
+
+public import Mathlib.Algebra.Polynomial.Derivation
+public import Mathlib.Algebra.Polynomial.Eval.SMul
+public import Mathlib.Algebra.Lie.UniversalEnveloping
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.LinearAlgebra.TensorProduct.Map
+public import Mathlib.LinearAlgebra.TensorProduct.Associator
+public import Mathlib.RingTheory.Noetherian.Defs
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
+
+namespace WittEuler
+open Polynomial
+variable (K : Type*) [kField : Field K] [kCharZero : CharZero K]
+
+/-- Algebraic vector fields on the affine line over K. -/
+abbrev Witt : Type _ := Derivation K K[X] K[X]
+
+/-- The universal enveloping algebra of the one-sided Witt algebra. -/
+abbrev U : Type _ := UniversalEnvelopingAlgebra K (Witt K)
+
+/-- The Euler derivation t d/dt. -/
+noncomputable def e0 : Witt K := (X : K[X]) • Polynomial.derivative'
+
+/-- The degree-zero part: the actual centralizer of the Euler derivation. -/
+noncomputable def degZero : Subalgebra K (U K) :=
+  Subalgebra.centralizer K {UniversalEnvelopingAlgebra.ι K (e0 K)}
+
+end WittEuler
