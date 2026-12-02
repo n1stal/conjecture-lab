@@ -1,0 +1,74 @@
+version: "v0.4"
+project:
+  name: "The total domination–annihilation conjecture"
+  description: >-
+    Proves the Desormeaux–Haynes–Henning total domination–annihilation
+    conjecture for every finite connected nontrivial simple graph and
+    also proves both Graffiti.pc Conjectures 298 and 299 for graphs
+    of order at least three. Includes an elementary weighted hypergraph transversal
+    bound and a full proof of the bounded-maximum-degree prerequisite.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C65", "03B35"]
+sources:
+  - title: "Relating the annihilation number and the total domination number of a tree"
+    authors: ["Wyatt J. Desormeaux", "Teresa W. Haynes", "Michael A. Henning"]
+    id: "https://doi.org/10.1016/j.dam.2012.09.006"
+    location: "Question 1"
+    relationship: "formalizes"
+    note: "Proves the full original conjecture for every nontrivial connected graph, not just the known tree, minimum-degree-two or minimum-degree-three cases."
+    author_endorsement: "not-contacted"
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc"
+    authors: ["Ermelinda DeLaVina"]
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=175"
+    location: "Conjectures 298 and 299, announced March 1, 2007; official catalogue November 6, 2026, pp. 174–175"
+    relationship: "formalizes"
+    note: "Proves both additional conjectures, with the C4-free characteristic or the number of degree-two vertices in place of the additive one."
+    author_endorsement: "not-contacted"
+status:
+  scope: "All three complete original conjectures; arbitrary finite connected simple graphs (order at least two for DHH; at least three for Graffiti 298 and 299)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  notes: "Jaime directed the research; OpenAI-assisted proof discovery and verification."
+fidelity:
+  divergences: >-
+    The source graphs are Lean Mathlib SimpleGraph values on finite
+    vertex types with a linear order and decidable adjacency (both
+    structures are available on every finite graph classically).
+    Total domination is the infimum of cardinalities of finite sets
+    meeting every vertex's open neighborhood. Annihilation is the
+    maximum cardinality of a vertex subset whose degree sum is not
+    larger than the number of edges, exactly equivalent to sorting
+    degrees and taking the largest qualifying prefix. The main
+    theorem includes all connected graphs of order at least two;
+    Graffiti 298 and 299 explicitly require order greater than two. The former counts any four-cycle, not only induced cycles; Lean specifies an injective cyclic sequence of four vertices with consecutive adjacencies.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Local mechanical verification is not independent human peer review."
+alignment:
+  namespace: "TotalAnnihilation"
+  statements:
+    - source: "Desormeaux–Haynes–Henning Question 1"
+      lean: "TotalAnnihilation.desormeaux_haynes_henning_conjecture"
+      module: "Solution"
+      status: "complete"
+    - source: "Graffiti.pc Conjecture 298"
+      lean: "TotalAnnihilation.graffiti298_simple"
+      module: "Solution"
+      status: "complete"
+    - source: "Graffiti.pc Conjecture 299"
+      lean: "TotalAnnihilation.graffiti299_simple"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "The original authors; Graffiti.pc and its curator; the prior tree, quasi-tree, and minimum-degree-two and three cases; Henning, Shan and Kang for the bounded maximum-degree theorem; Chvátal, McDiarmid, Tuza, Archdeacon et al. for the transversal and minimum-degree-three bounds; Lean and Mathlib communities."
