@@ -198,6 +198,45 @@
       "preflight": 46803878764,
       "priority": 35,
       "date": "2026-12-02"
+    },
+    {
+      "id": "grid-cayley-hosts",
+      "title": "Exact minimum abelian Cayley hosts of square grids",
+      "scope": "Proves η(P_r □ P_r)=r(r+2) in the entire previously open range r≥5. The earlier source-certified r=3,4 cases are credited, giving an affirmative answer for all r≥3.",
+      "kind": "Full open problem",
+      "source": "https://arxiv.org/html/2611.38607v1#S9",
+      "location": "Problem 6",
+      "commit": "65c236d2cb5c414a8404611b7e7d9645f002332b",
+      "project": "PalomarPackages/GridCayley",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "GridCayley.square_grid_minimum"
+      ],
+      "verification": "hosted_mechanical_pass",
+      "preflight": 46805058493,
+      "priority": 42,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "witt-euler-centralizer",
+      "title": "Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer",
+      "scope": "Over every characteristic-zero field, the Euler centralizer in the universal enveloping algebra of the one-sided Witt algebra is not right Noetherian. The written proof identifies the centralizer with the degree-zero subalgebra using the source grading; that identification is not a separate Lean theorem.",
+      "kind": "Full conjecture refutation",
+      "source": "https://arxiv.org/html/2510.00756v1#S3",
+      "location": "Conjecture 3.4; Definition 2.12",
+      "commit": "1c9e18a5f7d091047446a994776424f676c0d044",
+      "project": "PalomarPackages/WittEuler",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "WittEuler.not_right_noetherian",
+        "WittEuler.conjecture_false"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": 46806374211,
+      "priority": 12,
+      "date": "2026-12-02"
     }
   ],
   "registered_aliases": {
@@ -257,6 +296,38 @@
         "verified_on": "2026-12-02",
         "cited_source": "https://github.com/RokaSwK/conjecture-lab/blob/fba1c28396deea5482f5f38f077c6117c49dbf8e/results/inverse-z-rank-four/audit.md",
         "note": "The entry reports the rank-four Lean result and cites the immutable original audit; this is an external reference, not a human peer-review determination."
+      }
+    ]
+  },
+  "statement_credits": {
+    "hare-sidorov-pisot": [
+      {
+        "name": "max-otc",
+        "role": "Original Lean statement author",
+        "platform": "Left to Solve / Open Math Agents",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2010.01511.lean",
+        "note": "The first and third clauses were proved in the original n1stal Codex PR; Conjecture Lab added the middle interval and sharpness of all three."
+      },
+      {
+        "name": "Left to Solve / Open Math Agents",
+        "role": "Source of the formal statement and original proof",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/177647",
+        "note": "Original proof submission."
+      }
+    ],
+    "witt-euler-centralizer": [
+      {
+        "name": "Sudharsan Rajendiran",
+        "role": "Original Lean statement author",
+        "platform": "Left to Solve / Open Math Agents",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2510.00756.lean",
+        "note": "Original complex-field statement."
+      },
+      {
+        "name": "Left to Solve / Open Math Agents",
+        "role": "Original statement and proof submission platform",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/177964",
+        "note": "Jaime Nistal’s Codex-assisted original complex-field refutation; Conjecture Lab independently replayed and generalized it to every characteristic-zero field."
       }
     ]
   }

@@ -16,6 +16,10 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Conjecture 1.1](https://arxiv.org/abs/2010.01511)
 
+## Statement and platform acknowledgements
+- [max-otc](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2010.01511.lean) — Original Lean statement author. The first and third clauses were proved in the original n1stal Codex PR; Conjecture Lab added the middle interval and sharpness of all three.
+- [Left to Solve / Open Math Agents](https://github.com/lefttosolve2/open-math-agents/pull/177647) — Source of the formal statement and original proof. Original proof submission.
+
 ## Lean declarations
 
 - `HareSidorov.conj_1_1_full`

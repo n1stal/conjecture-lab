@@ -85,9 +85,12 @@ def table_cell(text):
 
 
 def result_block(rows):
+    local_results = research_order(rows)
+    assert local_results, "Refusing to generate an empty results table"
     lines = [BEGIN, "", "## Results checked on main", "",
+             f"The default-branch Lean build checks {len(local_results)} research results below, plus the baseline. For results checked at immutable package commits, see the full citable catalogue above.", "",
              "| Problem | What we proved |", "| --- | --- |"]
-    for row in research_order(rows):
+    for row in local_results:
         problem = table_cell(row.get("problem", row["title"]))
         lines.append(f"| [{problem}]({landing_path(row)}) | {table_cell(row['summary'])} |")
     for row in rows:
