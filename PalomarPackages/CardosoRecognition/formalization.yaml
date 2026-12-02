@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "NP-hard recognition of Q-graphs via cubic linear matching"
+  description: >-
+    Exact reduction from linear cubic 3-dimensional matching to Q-graph
+    recognition. The output graph has degree six, least adjacency eigenvalue
+    minus three, and convex-QP optimum equal to the coordinate-part size.
+    Q membership is equivalent to a perfect matching. In combination with
+    cited prior matching hardness, this resolves the complexity question
+    as NP-complete. Lean formalizes the reduction and all spectral/QP facts,
+    not the external complexity classification itself.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.OC", "cs.CC"]
+  msc2020: ["05C50", "05C69", "68Q17", "90C20", "03B35"]
+sources:
+  - title: "A survey on graphs with convex quadratic stability number"
+    authors: ["Domingos M. Cardoso"]
+    id: "https://arxiv.org/abs/1811.05516v1"
+    location: "Equation (11), Theorem 3.2, Section 4 polynomial-time recognition problem"
+    relationship: "formalizes"
+    note: "Formalizes the exact reduction supporting the NP-hardness resolution, not a complexity-theory formalization."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete unconditional reduction equivalence and exact graph, eigenvalue, and QP parameters; written complexity corollary uses cited external NP-hardness."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents researched, proved and formalized it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    The selected theorem is the exact graph reduction, not an assertion
+    formalized using an NP complexity library. It uses actual Mathlib
+    SimpleGraph and indepNum. A cubic linear 3-dimensional matching instance
+    is represented by a finite tuple type, three coordinate maps, fibers
+    of size three, and injectivity of each pair of coordinates. The parts
+    can be relabeled as three copies of one finite type since they have equal
+    cardinalities. The actual least adjacency eigenvalue is specified by a
+    nonzero attaining eigenvector and Rayleigh lower bound. The QP optimum
+    is specified by an attaining nonnegative real vector and global bound
+    over all nonnegative real vectors. All these reduction statements
+    are proven without any assumed spectral theorem.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Source fidelity and strict Lean verification. The prior matching NP-hardness theorem and complexity argument are cited in PROOF.md; author endorsement and human peer review not claimed."
+alignment:
+  namespace: "Cardoso.MatchingReduction.Instance"
+  statements:
+    - source: "Exact reduction to Cardoso's Q-graph recognition problem (Section 4)"
+      lean: "Cardoso.MatchingReduction.Instance.reduction_parameters"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Domingos M. Cardoso and Carlos J. Luz for the original theory and recognition question; Döcker et al. (arXiv:2611.31145, Corollary 8.4) for the cited matching-hardness theorem; Lean and Mathlib communities."
