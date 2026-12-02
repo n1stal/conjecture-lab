@@ -1,0 +1,102 @@
+version: "v0.4"
+project:
+  name: "Purely multilinear representations of the non-Pappus q-matroid over every finite field"
+  description: >-
+    Answers Alfarano–Degen Section 7 questions (a) and (b) affirmatively:
+    over every finite field the rank-three non-Pappus q-matroid on nine
+    coordinates has a matrix rank-metric representation of the same fixed
+    width 168, but no scalar extension-field representation. A characteristic-
+    independent ordinary two-multilinear non-Pappus block realization and
+    simultaneous finite-field specialization handle all subspaces, not just
+    coordinate subspaces. Theorems use actual linear matrix and vector codes.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["05B35", "94B05", "12E20", "15A03"]
+sources:
+  - title: "Representability of q-matroids via rank-metric codes"
+    authors: ["Gianira N. Alfarano", "Sebastian Degen"]
+    id: "arXiv:2605.15780v1"
+    location: "Definition 2.12; Definition 2.13; pure multilinearity after Definition 2.16; Definition 5.1; Section 7(a),(b)"
+    relationship: "formalizes"
+    note: >-
+      The source introduces pure multilinearity, records no known example,
+      proves non-Pappus block size must be at least nine if possible, and asks
+      whether any pure example exists and whether the non-Pappus q-matroid is
+      purely multilinear. This development proves both open assertions, with
+      the latter affirmative over every finite base field.
+  - title: "Almost affine codes"
+    authors: ["J. Simonis", "A. Ashikhmin"]
+    location: "Prior classical multilinear matroid examples, referenced by the source in Section 1"
+    relationship: "related"
+    note: "The ordinary non-Pappus multilinear representation is classical; the new result concerns its q-analogue."
+  - title: "Skew partial fields, multilinear representations of matroids, and a matrix tree theorem"
+    authors: ["Rudi Pendavingh", "Stefan van Zwam"]
+    location: "Prior classical non-Pappus multilinear representations"
+    relationship: "related"
+    note: "The existing classical result is credited; the polynomial block family here gives a direct all-characteristic certificate."
+  - title: "Characteristic-Compatible Lifting and Natural Direct-Sum Presentations for q-Matroids"
+    authors: ["Vaclav Rozhon", "Adrian Zámečník"]
+    location: "July 2026, scalar generic diagonal specialization technique"
+    relationship: "related"
+    note: "Earlier scalar specialization method; the present construction applies to a non-scalar two-multilinear non-Pappus block realization with an exact all-subspace rank proof."
+status:
+  scope: >-
+    Complete affirmative answer to Section 7(a) and (b), for arbitrary finite
+    base fields, using the actual rank function in Definition 5.1. The
+    uniform width 168 is a proven explicit sufficient width, not claimed
+    minimal. No claim concerning Section 7(c) is made in this package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; AI agents developed, formalized and audited the proof."
+fidelity:
+  divergences: >-
+    The source's finite field is any Lean Field with Finite instance.
+    The original eight exceptional coordinate 3-spaces are represented by
+    their literal zero-based index sets (shift from mathematical one-based
+    indices). The source rank formula for a matrix rank-metric code is
+    expressed as the equality of its integral rank numerator to m times
+    the q-rank. Orthogonality is the ordinary coordinate dot product, so
+    the shortened code C(U^perp) is precisely the submodule intersection of
+    C with matrices whose every column is orthogonal to U. The vector-code
+    version uses the corresponding extension-field dot product, and its
+    equivalence to matrix-generator rank is proved. A finite extension of
+    degree m is expressed by a field embedding and finite-dimensional
+    extension of that degree. For (a) we prove the stronger statement over
+    every finite base field on nine coordinates. For (b) we prove the rank
+    axioms and exact purely-m-multilinear assertion for the specified rank.
+    The proof in fact excludes scalar representation over every extension,
+    irrespective of degree. An additional selected theorem fixes the matrix-code width at 168 for
+    every finite field by exact finite-field polynomial avoidance.
+    All characteristic-independent polynomial
+    certificates are exact kernel computations; no floating point, external
+    solver trust, or enumeration of q-subspaces is used.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent internal mathematical and source audit, clean Lean replay; no human peer review or author endorsement is claimed."
+alignment:
+  namespace: "PureMulti"
+  statements:
+    - source: "Section 7(a): existence of a purely m-multilinear q-matroid for some m>1"
+      lean: "PureMulti.alfarano_degen_open_question_a"
+      module: "NPSource"
+      status: "complete"
+    - source: "Section 7(b): pure m-multilinearity of the non-Pappus q-matroid for some m≥9"
+      lean: "PureMulti.alfarano_degen_open_question_b"
+      module: "NPSource"
+      status: "complete"
+    - source: "Strengthening of Section 7(b): a single explicit width works over every finite field"
+      lean: "PureMulti.alfarano_degen_uniform_width_168"
+      module: "NPFixedWidthSource"
+      status: "complete"
+acknowledgements: "Alfarano and Degen for the exact questions and rank definitions; classical non-Pappus/Pappus multilinear literature; previous scalar generic diagonal specialization method; Lean and Mathlib."
