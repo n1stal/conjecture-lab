@@ -1,0 +1,55 @@
+version: "v0.4"
+project:
+  name: "The complete spectral-gap equality classification for colored pancake graphs"
+  description: >-
+    An exact classification of when the unnormalized Laplacian spectral gaps
+    of the generalized pancake Cayley graph and its color-position Schreier
+    graph coincide, for every m,n at least two.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C50", "05C25", "20F69", "03B35"]
+sources:
+  - title: "On the Laplacian spectral gap of generalized pancake graphs"
+    authors: ["Saúl A. Blanco"]
+    id: "https://arxiv.org/abs/2608.15398v2"
+    location: "Section 5, Conjecture 5.1, p. 23 (September 3, 2026 revision)"
+    relationship: "formalizes"
+    note: "Formalizes and proves the complete equality classification, not merely the earlier Greaves–Zhu counterexample already credited in the source."
+    author_endorsement: "not-contacted"
+status:
+  scope: "All integers m,n at least two; both directions of Conjecture 5.1."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  notes: "Jaime directed the project. OpenAI Codex contributed mathematical research, proof and formalization."
+fidelity:
+  divergences: >-
+    A deck is represented by the permutation taking labels to positions and a
+    separate color vector indexed by label. Prefix reversal is specified directly
+    on this representation, with the generator colors {1,-1} treated as a set,
+    hence one color generator at m=2 and two otherwise. The associated
+    Schreier states are position-color pairs with the induced prefix action.
+    Both gaps are the infima of the standard complex mean-zero Rayleigh
+    quotients of the actual unnormalized Laplacians; this is the usual spectral
+    gap of a finite connected undirected graph or its weighted Schreier quotient.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Use only after complete fresh strict replay and independent selected statement/model comparison. Not a claim of human peer review."
+alignment:
+  namespace: "Pancake"
+  statements:
+    - source: "Blanco, Conjecture 5.1"
+      lean: "Pancake.blanco_conjecture_5_1"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Saúl Blanco; Qiyuan (Alex) Gu for the source's prior counterexample and conjecture formulation; Greaves and Zhu; foundational spectral-gap literature; Lean and Mathlib communities."
