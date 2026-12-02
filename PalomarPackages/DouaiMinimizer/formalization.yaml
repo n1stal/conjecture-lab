@@ -1,0 +1,53 @@
+version: "v0.4"
+project:
+  name: "The maximal-volume Sylvester simplex minimizes Ehrhart variance"
+  description: >-
+    The minimum Ehrhart variance excess of all reflexive lattice polytopes in
+    each dimension n≥4 is given by an explicit Sylvester formula, attained
+    by the simplex previously shown to maximize normalized volume.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52B20", "05E14", "03B35"]
+sources:
+  - title: "On the lower bounds of the variance of a reflexive polytope"
+    authors: ["Antoine Douai"]
+    id: "https://arxiv.org/abs/2611.41076v1"
+    location: "Conjecture 3.12(2), minimizer assertion"
+    relationship: "formalizes"
+    note: "Formalizes and proves the precise conjectured equality between the fixed-dimensional minimum and the excess of the known maximal-volume simplex; does not formalize the separate informal suggestion of large-volume closeness."
+    author_endorsement: "not-contacted"
+status:
+  scope: "All dimensions n≥4, all full-dimensional reflexive lattice polytopes, numerator and variance computed from lattice counts."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  notes: "Jaime directed the project; AI agents contributed research, proof, and formalization."
+fidelity:
+  divergences: >-
+    The index m is dimension n minus two. IsLeast includes attainment and
+    comparison with every reflexive polytope. The second conjunct checks
+    actual attainment by the explicit Balletti–Kasprzyk–Nill simplex.
+    Its published maximal-volume classification is credited separately;
+    the Lean proof does not assume or reprove that classification.
+    No uniqueness of variance minimizers or quantitative volume stability is claimed.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Kernel checked; no human review, priority guarantee or author endorsement claimed."
+alignment:
+  namespace: "DouaiProblem"
+  statements:
+    - source: "Douai, Conjecture 3.12(2), minimizer equality"
+      lean: "DouaiProblem.douai_conjecture_3_12_2"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Douai; Balletti, Kasprzyk and Nill; Batyrev and Schaller; Izmestiev; Averkov, Krümpelmann and Nill; Jonathan Ho; and the Lean/Mathlib community. See THIRD_PARTY.md."
