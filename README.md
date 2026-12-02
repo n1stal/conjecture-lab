@@ -37,6 +37,8 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Brignall–Marchant increasing-oscillation Möbius formula and Conjecture 21](catalogue/oscillation-mobius.md) | Full conjecture disproof and general formula | Hosted mechanical verification passed; not registered |
 | [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Hosted mechanical verification passed; not registered |
 | [Deb–Sokal ordered phylogenetic-tree total positivity](catalogue/deb-sokal-ordered-tree-tp.md) | Two full conjecture clauses | Hosted mechanical verification passed; not registered |
+| [Ferroni–Schröter face-vector prefix problem: negative answer](catalogue/ferroni-schroeter-face-prefix.md) | Full open problem resolution | Hosted mechanical verification passed; not registered |
+| [Ferroni–Morales–Panova shifted skew order-polynomial positivity](catalogue/fmp-shifted-skew.md) | Full affirmative conjecture | Hosted mechanical verification passed; not registered |
 | [Ferroni–Morales–Panova: all order-polynomial root counts](catalogue/fmp-order-polynomial-root-counts.md) | Complete open question and strengthening | Hosted mechanical verification passed; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; editorial service failed |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
