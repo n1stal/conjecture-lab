@@ -1,0 +1,66 @@
+version: "v0.4"
+project:
+  name: "Counterexamples to Cardoso's adverse graph conjecture"
+  description: >-
+    Refutes the conjecture that all adverse graphs have convex-QP stability
+    number, using every cyclic Latin square graph of even order q at least six.
+    The least adjacency eigenvalue is −3, the attained convex QP optimum is q,
+    and the actual independence number is q−1; deleting the open neighborhood
+    of any vertex preserves both the least eigenvalue and optimum.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.OC"]
+  msc2020: ["05C50", "05C69", "90C20", "05B15", "03B35"]
+sources:
+  - title: "A survey on graphs with convex quadratic stability number"
+    authors: ["Domingos M. Cardoso"]
+    id: "https://arxiv.org/abs/1811.05516v1"
+    location: "Conjecture 4.2; Section 4 adverse graph definition; equation (11)"
+    relationship: "formalizes"
+    note: "Full refutation, strengthened to an infinite family of connected noncomplete actual finite simple graphs."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full unconditional refutation, explicit infinite family and exact parameters"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents researched, proved and formalized it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    Uses Mathlib SimpleGraph and actual indepNum. The adjacency matrix action
+    is written explicitly as its finite row sum; the least eigenvalue is
+    certified by a nonzero supported real eigenvector and a global Rayleigh
+    lower bound, and the QP optimum by a feasible attaining vector and a
+    global bound on all nonnegative real vectors. For induced subgraphs,
+    vectors are zero-extended to the original vertex type; this is exactly
+    the submatrix action and QP on the retained vertices. The model includes
+    both open-neighborhood deletion equalities and integrality conditions of
+    the source. There is no assumed spectral or Latin-square theorem.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Source fidelity and strict Lean verification; author endorsement and human peer review not claimed."
+alignment:
+  namespace: "Cardoso"
+  statements:
+    - source: "Cardoso, Conjecture 4.2: All adverse graphs are Q-graphs"
+      lean: "Cardoso.not_conjecture42"
+      module: "Solution"
+      status: "complete"
+    - source: "Infinite counterexample family for even cyclic Latin squares"
+      lean: "Cardoso.cyclic_counterexamples"
+      module: "Solution"
+      status: "complete"
+    - source: "Exact family parameters: adverse with least eigenvalue −3, QP optimum q, independence number q−1"
+      lean: "Cardoso.cyclic_parameters"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Domingos M. Cardoso and Carlos J. Luz for developing the theory and posing the conjecture; classical Latin squares; Lean and Mathlib communities."
