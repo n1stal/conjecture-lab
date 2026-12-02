@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "Mizzi's TF-cousin and unstable-asymmetric graph conjectures"
+  description: >-
+    Both affirmative conjectures of Section 7 are proved through an
+    even-orbit or moved-orbit quotient graph, whose odd cycles lift
+    constructively to the required base-graph cycles.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C25", "05C38", "05C60", "03B35"]
+sources:
+  - title: "Lifting and Folding: A Framework for Unstable Graphs and TF-Cousins"
+    authors: ["Russell Mizzi"]
+    id: "https://arxiv.org/abs/2603.27559v5"
+    location: "Section 7, Conjecture (both clauses)"
+    relationship: "formalizes"
+    note: "Affirmatively proves both source clauses. Section 1 standing hypotheses are connected, non-bipartite, vertex-determining graphs; proof drops the vertex-determining restriction and proves the underlying TF results for arbitrary finite simple graphs."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional proof of both clauses in their source standing scope, using actual ordinary isomorphisms of canonical double covers and non-product cover automorphisms."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents researched, proved, and formalized it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    Uses Mathlib SimpleGraph on finite vertex types. CDC is the canonical
+    double cover on vertex times Bool, adjacent iff base vertices are
+    adjacent and sheet bits differ. OrdinaryIso requires a vertex
+    bijection preserving adjacency iff. Asymmetric excludes all
+    nonidentity graph automorphisms. CDCUnstable asserts existence of a
+    cover automorphism outside the product of a base automorphism and
+    a global sheet flip. HasCycle requires an injective cyclic
+    enumeration with adjacent successive terms. HasTwo additionally
+    requires disjoint vertex sets. Length k is odd and at least three.
+    The source's standing connected and non-bipartite scope is preserved,
+    without the vertex-determining restriction.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Original prior-art and proof audit; no author endorsement or human peer review claimed."
+alignment:
+  namespace: "Mizzi"
+  statements:
+    - source: "Section 7, first clause of Conjecture"
+      lean: "Mizzi.mizzi_cousins_conjecture"
+      module: "Solution"
+      status: "complete"
+    - source: "Section 7, second clause of Conjecture"
+      lean: "Mizzi.mizzi_unstable_conjecture"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Russell Mizzi for posing both conjectures; Lean and Mathlib communities."
