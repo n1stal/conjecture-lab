@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "Cyclic root-of-unity counterexamples to Thiéry's proposed graph invariant parameters"
+  description: >-
+    Refutation of Thiéry's 2000 Conjecture 4.2 for every characteristic-zero
+    coefficient field, with simultaneous nonzero common zeros at every order
+    n=12k+1, k≥1. Cyclic K_{2,3} edge partition and primitive-root assignments;
+    actual ring-theoretic failure via a nonintegral invariant on a zero-parameter line.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.AC"]
+  msc2020: ["13A50","05C70","20C30","03B35"]
+sources:
+  - title: "Algebraic invariants of graphs: a study based on computer exploration"
+    authors: ["Nicolas M. Thiéry"]
+    id: "https://arxiv.org/abs/0812.3082v1"
+    location: "Section 4, Conjecture 4.2"
+    relationship: "formalizes"
+    note: "Full refutation of the explicit parameter system, every characteristic-zero field, infinitely many n=12k+1. Not a resolution of the distinct existence Conjecture 4.1."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Actual Mathlib MvPolynomial ring on unordered distinct vertex pairs,
+    invariant under all vertex permutations, generated subalgebra of the
+    exact proposed edge and star power sums, and finite generation of the
+    actual invariant submodule. All k≥1, all characteristic-zero coefficient
+    fields. Strengthened common-zero theorem over arbitrary algebraically
+    closed characteristic-zero fields. No source criterion is assumed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext","Classical.choice","Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research. AI agents developed and formalized the cyclic edge decomposition, root-of-unity construction and actual invariant ring integral obstruction. Thiéry is credited for the original conjecture and common-zero approach. No author endorsement or human peer review asserted."
+fidelity:
+  divergences: "Actual Mathlib polynomial ring and invariant submodule; universal characteristic-zero fields, no external criterion assumed."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Two independent strict source-only replays and mathematical audit; no human peer review or endorsement."
+alignment:
+  namespace: "ThieryField"
+  statements:
+    - source: "Section 4, Conjecture 4.2, infinite family and actual parameter ring"
+      lean: "ThieryField.common_zero_all_sizes"
+      module: "Solution"
+      status: "complete"
+    - source: "Section 4, Conjecture 4.2, infinite family and actual parameter ring"
+      lean: "ThieryField.parameter_system_fails_all_sizes"
+      module: "Solution"
+      status: "complete"
+    - source: "Section 4, Conjecture 4.2, infinite family and actual parameter ring"
+      lean: "ThieryField.thiery_original_conjecture_4_2_false"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Nicolas M. Thiéry for the original conjecture; Lean and Mathlib."
