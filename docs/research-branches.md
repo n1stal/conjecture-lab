@@ -20,6 +20,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-erdos617-pair-star-double</code> | [581978b](https://github.com/n1stal/conjecture-lab/tree/581978b88cb7651e02715678c6e073dfc5776748) |
 | <code>palomar/preflight-four-terminal-packing</code> | [a82e9bf](https://github.com/n1stal/conjecture-lab/tree/a82e9bfeaf6622cf3cfcbaffe29c8cdfda3ee3f7) |
 | <code>palomar/preflight-four-terminal-separators</code> | [99f1d53](https://github.com/n1stal/conjecture-lab/tree/99f1d53ebec3ea23f41e2f3a26b7b11a16b36423) |
+| <code>palomar/preflight-grid-cayley</code> | [65c236d](https://github.com/n1stal/conjecture-lab/tree/65c236d2cb5c414a8404611b7e7d9645f002332b) |
 | <code>palomar/preflight-hegarty</code> | [dc30622](https://github.com/n1stal/conjecture-lab/tree/dc3062288653272dea87425e04696817cfa0094d) |
 | <code>palomar/preflight-inverse-z-glued-cycles</code> | [0171bab](https://github.com/n1stal/conjecture-lab/tree/0171bab02e610a7f6ccc679903b6157c152dc5b6) |
 | <code>palomar/preflight-inverse-z-paired-graphs</code> | [c520189](https://github.com/n1stal/conjecture-lab/tree/c520189840961d63786893e54031b08dd81a7100) |
@@ -33,6 +34,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-thagomizer-inverse-z-v2</code> | [f70a4b9](https://github.com/n1stal/conjecture-lab/tree/f70a4b985d29f539adcd51e93b9707d2a31e355b) |
 | <code>palomar/preflight-turau</code> | [d77d114](https://github.com/n1stal/conjecture-lab/tree/d77d1144fa33ee24ced91f8873f4a1d56567abe3) |
 | <code>palomar/preflight-turau-v2</code> | [34ee27e](https://github.com/n1stal/conjecture-lab/tree/34ee27e47f8bd78a3362bd410da602c62236d948) |
+| <code>palomar/preflight-verkama-ladder</code> | [98945c5](https://github.com/n1stal/conjecture-lab/tree/98945c570a1f51ffd33ac548af1e85d136030866) |
 | <code>palomar/preflight-walk-maple-degree-four</code> | [21ea097](https://github.com/n1stal/conjecture-lab/tree/21ea097cf2b99f311e068f983f0b661997f8728a) |
 | <code>palomar/preflight-walk-maple-quartic</code> | [703cfeb](https://github.com/n1stal/conjecture-lab/tree/703cfeb62c92ba58ac9545c963c63788263d79e1) |
 | <code>palomar/preflight-walk-maple-quartic-v2</code> | [10fc3a9](https://github.com/n1stal/conjecture-lab/tree/10fc3a93b8840e9004c6dd37850b5bc567dcd8a8) |
