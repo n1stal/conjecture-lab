@@ -1,0 +1,64 @@
+version: "v0.4"
+project:
+  name: "No fixed prefix determines the face vector of a connected matroid base polytope"
+  description: >-
+    For every c, two connected finite matroids of the same rank and ground
+    cardinality have identical face counts in all dimensions below c but
+    different complete face vectors. This gives a negative answer to the
+    Ferroni–Schröter Problem 3.5, including its stronger connected and
+    equal-rank and equal-ground-size variants.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52B05", "52B40", "05B35", "03B35"]
+sources:
+  - title: "Face enumeration for split matroid polytopes"
+    authors: ["Luis Ferroni", "Benjamin Schröter"]
+    id: "https://arxiv.org/abs/2310.05487"
+    location: "Version 2, Section 3.2, Problem 3.5 (including its connected and fixed rank/size variants); DOI 10.1017/S0963548325000021"
+    relationship: "formalizes"
+    note: >-
+      The original source poses existence of a fixed prefix length.
+      This development proves its negation even for connected matroids of
+      the same rank and size. The source's four-entry finite collision
+      and its sparse-paving positive result are explicitly credited.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Complete negative answer to Problem 3.5 and stronger equal-rank,
+    equal-ground-size, connected variant. No claim about sparse paving
+    matroids or other nearby open questions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; Codex/AI derived and formalized the proof, including independent replay."
+fidelity:
+  divergences: >-
+    FCount is the literal cardinality of the subtype of nonempty exposed
+    faces of the actual real convex hull of basis indicators of an actual
+    Mathlib Matroid, grouped by affine-span dimension. Every face of a
+    polytope is exposed. The theorem quantifies all c, proves connectedness
+    by common circuits and dimension equal to ground cardinality minus one,
+    gives equality of Mathlib eRank and finite ground cardinalities, and
+    proves the first c counts coincide while another count differs. The
+    construction uses explicit class lengths but is unbounded in c.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent AI replay passed; no human peer review or author endorsement is claimed."
+alignment:
+  namespace: "FSPrefix"
+  statements:
+    - source: "Section 3.2, Problem 3.5 and stronger connected/equal-rank/equal-size variant"
+      lean: "FSPrefix.ferroni_schroeter_no_prefix"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Ferroni and Schröter for the question and their earlier finite examples; standard finite geometry, matroid theory, formal power series, Lean and Mathlib."
