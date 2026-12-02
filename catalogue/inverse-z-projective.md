@@ -15,6 +15,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Conjecture 1.5](https://arxiv.org/html/2507.01332v1)
 
+## Related proofs of the same original problem
+- [Combined problem record](problems/inverse-z-log-concavity.md)
+
 ## Lean declarations
 
 - `InverseZProjective.GaussianIncidence.represented_inverseZ_strict_logConcave`

@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Conjecture 3.12(2), minimizer equality](https://arxiv.org/html/2611.41076v1#S3)
 
+## Related proofs of the same original problem
+- [Combined problem record](problems/douai-conjecture-3-12.md)
+
 ## Lean declarations
 
 - `DouaiProblem.douai_conjecture_3_12_2`

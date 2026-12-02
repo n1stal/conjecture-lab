@@ -1884,6 +1884,25 @@
       "lean": "Solution.lean",
       "verification": "hosted_mechanical_pass",
       "date": "2026-12-02"
+    },
+    {
+      "id": "quantum-mass-production",
+      "title": "Polynomial amortized exact quantum-state mass production without extra qubits",
+      "scope": "For every positive n and every normalized n-qubit pure state, the actual optimal CNOT cost per prepared copy converges to the SAME limit L≤284(n+1)^4 with or without extra ancillary qubits. Original clean-ancilla theorem also covers n=0. Arbitrary exact single-qubit gates, all-to-all CNOTs; not arbitrary unitaries, unknown-state cloning, finite-copy optimality or hardware performance.",
+      "kind": "Full state-preparation question and asymptotic no-extra-qubit strengthening",
+      "source": "https://arxiv.org/abs/2212.14399v2",
+      "location": "Section 5, p.10 (larger-copy regime), Section 1.1 circuit model; OQP A33",
+      "commit": "60325f624539f17a8d3999413ace9ab75f5ff14c",
+      "project": "PalomarPackages/QuantumMassNoAncilla",
+      "theorems": [
+        "NoAncilla.no_extra_ancilla_polynomial"
+      ],
+      "preflight": 46958177357,
+      "priority": 1,
+      "proof": "EXTENSION.md",
+      "lean": "NoAncillaMain.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
     }
   ],
   "registered_aliases": {
@@ -2089,5 +2108,59 @@
         "note": "The original classification is preserved; the current source also proves the finite interval-law closure description."
       }
     ]
-  }
+  },
+  "prior_versions": {
+    "quantum-mass-production": [
+      {
+        "title": "Original clean-ancilla state-preparation theorem (also n=0)",
+        "commit": "4a24b4ef7efecbf85ad2987b968c03e83ea99da4",
+        "project": "PalomarPackages/QuantumMassProduction",
+        "proof": "PROOF.md",
+        "lean": "Solution.lean",
+        "preflight": 46954988591,
+        "theorems": [
+          "QuantumGate.mass_production_limit"
+        ],
+        "paper": "https://github.com/n1stal/conjecture-lab/blob/94f8d3f061d2625ea876c477608c45a7f26e6a31/papers/quantum-mass-production/paper.pdf"
+      }
+    ]
+  },
+  "problem_groups": [
+    {
+      "id": "douai-conjecture-3-12",
+      "title": "Douai Conjecture 3.12: Ehrhart variance minima",
+      "members": [
+        "douai-dimension-monotonicity",
+        "douai-global-minimizer"
+      ],
+      "scope": "Both numbered clauses: rational attained minima and dimension monotonicity; precise fixed-dimensional Sylvester minimum. See each exact scope."
+    },
+    {
+      "id": "alfarano-degen-section-7",
+      "title": "Alfarano–Degen Section 7: pure multilinear q-matroids",
+      "members": [
+        "alfarano-degen-pure-nonpappus",
+        "alfarano-degen-subcritical"
+      ],
+      "scope": "Section 7(a),(b),(c), with the precise width restrictions of the source. Each component is separately checked."
+    },
+    {
+      "id": "inverse-z-log-concavity",
+      "title": "Gao–Ruan–Xie Conjecture 1.5: inverse Z-polynomial log-concavity",
+      "members": [
+        "inverse-z-rank-four",
+        "inverse-z-projective"
+      ],
+      "scope": "Partial progress only: rank at most four and the line-preserving projective restriction family. General conjecture remains open."
+    },
+    {
+      "id": "van-cott-zhang-conjecture-5-2",
+      "title": "Van Cott–Zhang Conjecture 5.2: change-making prefix patterns",
+      "members": [
+        "van-cott-zhang-521",
+        "van-cott-zhang-seven"
+      ],
+      "scope": "Refutation of the general prohibition and exhaustiveness claims in the stated clauses; seven-denomination result is a restricted companion theorem, not another conjecture resolution."
+    }
+  ]
 }

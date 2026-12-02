@@ -122,6 +122,7 @@ def make_items(seeds, registry):
         x["verification_label"]=STATUS[x["verification_status"]]
         x["received_citations"]=seeds.get("received_citations",{}).get(x["id"],[])
         x["statement_credits"]=seeds.get("statement_credits",{}).get(x["id"],[])
+        x["prior_versions"]=seeds.get("prior_versions",{}).get(x["id"],[])
         paper = ROOT / "papers" / x["id"]
         pdf, tex = paper / "paper.pdf", paper / "paper.tex"
         assert pdf.is_file() == tex.is_file(), f"Incomplete manuscript: {x['id']}"
@@ -164,6 +165,13 @@ def render_landing(x):
         out.extend(["","## Statement and platform acknowledgements"])
         for c in x["statement_credits"]:
             out.append(f"- [{c['name']}]({c['url']}) — {c['role']}. {c['note']}")
+    if x.get("problem_group", x["id"]) != x["id"]:
+        out.extend(["", "## Related proofs of the same original problem", f"- [Combined problem record](problems/{x['problem_group']}.md)"])
+    if x["prior_versions"]:
+        out.extend(["", "## Earlier verified versions"])
+        for v in x["prior_versions"]:
+            proof = pinned(v["commit"], v["project"] + "/" + v["proof"])
+            out.append(f"- {v['title']}: [proof]({proof}) · [hosted check]({BASE}/actions/runs/{v['preflight']})" + (f" · [paper]({v['paper']})" if v.get("paper") else ""))
     if x["received_citations"]:
         out.extend(["","## External citations received"])
         for c in x["received_citations"]:
@@ -172,14 +180,65 @@ def render_landing(x):
     return "\n".join(out)+"\n"
 
 
-def output(items):
+def group_items(items, seeds):
+    by_id = {x["id"]: x for x in items}
+    owner, groups = {}, {}
+    for g in seeds.get("problem_groups", []):
+        assert SLUG.fullmatch(g["id"]) and len(g["members"]) >= 2
+        assert g["id"] not in by_id and g["id"] not in groups
+        assert all(i in by_id and i not in owner for i in g["members"])
+        for i in g["members"]: owner[i] = g["id"]
+        groups[g["id"]] = dict(g)
+    result = []
+    seen = set()
+    for x in items:
+        i = x["id"]
+        g = owner.get(i, i)
+        x["problem_group"] = g
+        if g in seen: continue
+        seen.add(g)
+        result.append(groups.get(g, dict(id=i, title=x["title"], members=[i], scope=x["kind"])))
+    assert len({i for g in result for i in g["members"]}) == len(items)
+    return result
+
+
+def group_row(g, by_id):
+    if len(g["members"]) == 1: return row(by_id[g["members"][0]])
+    xs = [by_id[i] for i in g["members"]]
+    statuses = []
+    papers = []
+    for j, x in enumerate(xs, 1):
+        label = x["verification_label"]
+        if x["palomar"]: label = f"[{label}]({x['palomar']['url']})"
+        statuses.append(f"[Proof {j}](catalogue/{x['id']}.md): {label}")
+        if x.get("paper_pdf_url"):
+            papers.append(f"[PDF {j}](papers/{x['id']}/paper.pdf) · [LaTeX {j}](papers/{x['id']}/paper.tex)")
+    title = g["title"].replace("|", "\\|")
+    return f"| [{title}](catalogue/problems/{g['id']}.md) | {g['scope']} | {'<br>'.join(statuses)} | {'<br>'.join(papers) or '—'} |"
+
+
+def group_landing(g, by_id):
+    out = [f"# {g['title']}", "", f"**Combined scope.** {g['scope']}", "",
+           "This is one original problem record; separate proofs and registrations are preserved below for citation and provenance.", ""]
+    for x in (by_id[i] for i in g["members"]):
+        out += [f"## [{x['title']}](../{x['id']}.md)", "", f"**Proof scope:** {x['statement']}", "",
+                f"**Verification:** {x['verification_label']}.", ""]
+        if x["palomar"]: out += [f"[Registry record]({x['palomar']['url']})", ""]
+        if x.get("paper_pdf_url"): out += [f"[PDF](../../papers/{x['id']}/paper.pdf) · [LaTeX](../../papers/{x['id']}/paper.tex)", ""]
+    return "\n".join(out)
+
+
+def output(items, seeds):
+    groups = group_items(items, seeds)
+    by_id = {x["id"]: x for x in items}
     data={"schema_version":1,"project":"Conjecture Lab","author":"Jaime Nistal",
           "ai_contribution":"OpenAI Codex (AI research and formalization)",
           "repository":BASE,"license":"Apache-2.0",
           "status_note":"Lean verification and automated registry review are distinct from independent human peer review.",
-          "results":items}
-    table="| Result | Scope kind | Verification | Paper |\n| --- | --- | --- | --- |\n"+"\n".join(row(x) for x in items)
-    front="\n".join([START,"","## Featured and citable research results","","[Complete citable catalogue](results-index.md) · [Machine-readable JSON](results.json) · [Agent index](llms.txt) · [BibTeX](CITATIONS.bib) · [Statement credits](docs/statement-provenance.yaml)","",table,"",END])
+          "results":items, "problem_groups":groups}
+    summary = f"{len(groups)} problem records; {len(items)} verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved."
+    table="| Original problem or theorem | Scope and progress | Verification | Paper |\n| --- | --- | --- | --- |\n"+"\n".join(group_row(g, by_id) for g in groups)
+    front="\n".join([START,"","## Featured and citable research results","","[Complete citable catalogue](results-index.md) · [Machine-readable JSON](results.json) · [Agent index](llms.txt) · [BibTeX](CITATIONS.bib) · [Statement credits](docs/statement-provenance.yaml)","",summary,"",table,"",END])
     old=(ROOT/"README.md").read_text()
     if START in old:
         before,rest=old.split(START,1); _,after=rest.split(END,1); readme=before+front+after
@@ -187,8 +246,9 @@ def output(items):
         readme=old.replace("<!-- BEGIN GENERATED RESULTS -->",front+"\n\n<!-- BEGIN GENERATED RESULTS -->",1)
     llms="# Conjecture Lab\n\n> Open mathematics research directed by Jaime Nistal, with AI research and Lean formalization by OpenAI Codex. Cite exact pinned results; do not conflate local Lean checks, hosted verification, registry registration, or human peer review.\n\n## Index\n\n- [Canonical structured results]("+BASE+"/blob/main/results.json)\n- [Human catalogue]("+BASE+"/blob/main/results-index.md)\n- [BibTeX]("+BASE+"/blob/main/CITATIONS.bib)\n\n## Results\n\n"
     llms+="\n".join(f"- [{x['title']}]({x['landing_url']}): {x['statement']} Status: {x['verification_label']}." for x in items)+"\n"
-    files={"results.json":dump(data),"results-index.md":"# Research results\n\nExact scopes, original sources, permanent source commits and verification status.\n\n"+table+"\n\n[JSON](results.json) · [BibTeX](CITATIONS.bib) · [Agent index](llms.txt)\n","CITATIONS.bib":"\n\n".join(bib(x) for x in items)+"\n","llms.txt":llms,"README.md":readme}
+    files={"results.json":dump(data),"results-index.md":"# Research results\n\nExact scopes, original sources, permanent source commits and verification status.\n\n"+summary+"\n\n"+table+"\n\n[JSON](results.json) · [BibTeX](CITATIONS.bib) · [Agent index](llms.txt)\n","CITATIONS.bib":"\n\n".join(bib(x) for x in items)+"\n","llms.txt":llms,"README.md":readme}
     files.update({f"catalogue/{x['id']}.md":render_landing(x) for x in items})
+    files.update({f"catalogue/problems/{g['id']}.md":group_landing(g, by_id) for g in groups if len(g["members"]) > 1})
     return files
 
 
@@ -202,7 +262,7 @@ def main():
     seeds=json.loads(SEEDS.read_text())
     registry=json.loads(REGISTRY.read_text())
     items=make_items(seeds,registry)
-    files=output(items)
+    files=output(items,seeds)
     # JSON is a strict YAML subset; this machine-readable file keeps credits on main,
     # while each proof's submission metadata remains at its immutable source pin.
     files["docs/statement-provenance.yaml"]=dump({"schema":1,"acknowledgements":seeds.get("statement_credits",{})})
