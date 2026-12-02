@@ -1,0 +1,44 @@
+version: "v0.4"
+project:
+  name: "Almost unimodality of the independence polynomial"
+  description: >-
+    The independence polynomial of a uniformly random labelled simple graph
+    on n vertices is unimodal with probability tending to one. An explicit
+    quantitative failure bound is included. This answers Makowsky and
+    Rakita's Problem 1.1 and Question 4.4.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C31", "05C80", "60C05", "03B35"]
+sources:
+  - title: "Almost Unimodal and Real-Rooted Graph Polynomials"
+    authors: ["Johann A. Makowsky", "Vsevolod Rakita"]
+    id: "https://arxiv.org/abs/2102.00268v4"
+    location: "Definition 1.5, Problem 1.1, and Question 4.4; European Journal of Combinatorics 107 (2023), 103637"
+    relationship: "formalizes"
+    note: >-
+      The selected result is a proof of the stated open question, not
+      an independent proof of a theorem already established in this paper.
+      The graph count is exactly uniform on labelled simple graphs;
+      the coefficient sequence runs over all independent-set sizes,
+      including zero coefficients past the independence number.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Entire exact asymptotic question for G(n,1/2), with no restrictions
+    on graph order, graph family, or independent-set size in the limiting
+    theorem. Also an explicit finite failure probability under the
+    stated integer threshold. Exact finite probability as cardinal
+    ratios, actual Mathlib SimpleGraph, no external probabilistic axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research. AI agents derived, independently audited, and formalized the proof."
