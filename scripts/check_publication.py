@@ -86,23 +86,13 @@ def table_cell(text):
 
 def result_block(rows):
     local_results = research_order(rows)
-    assert local_results, "Refusing to generate an empty results table"
-    lines = [BEGIN, "", "## Results checked on main", "",
-             f"The default-branch Lean build checks {len(local_results)} research results below, plus the baseline. For results checked at immutable package commits, see the full citable catalogue above.", "",
-             "| Problem | What we proved |", "| --- | --- |"]
-    for row in local_results:
-        problem = table_cell(row.get("problem", row["title"]))
-        lines.append(f"| [{problem}]({landing_path(row)}) | {table_cell(row['summary'])} |")
-    for row in rows:
-        if row["disposition"] == "known-baseline":
-            lines.extend(("", f"**Checked baseline** · [{row['title']}]({landing_path(row)}). {row['summary']}"))
-    registrations = (ROOT / "docs/palomar-registrations.md").read_text()
-    lines.extend(("", "## Palomar registrations", "", *registrations.splitlines()[2:]))
-    branches = (ROOT / "docs/research-branches.md").read_text()
-    lines.extend(("", "<details>", "<summary>Research branches and preflight packages</summary>", "",
-                  *branches.splitlines()[2:], "", "</details>"))
-    return "\n".join([*lines, "", END])
-
+    assert local_results, "Refusing to generate an empty results index"
+    return "\n".join([BEGIN, "", "## Verification and source archive", "",
+        f"- [Default-branch Lean results](results/README.md): {len(local_results)} research results plus the known baseline.",
+        "- [Public Palomar registrations](docs/palomar-registrations.md).",
+        "- [Archived research branches and immutable preflight pins](docs/research-branches.md).",
+        "- [Verification methodology](docs/verification.md) · [Research and prior-work policy](docs/research-process.md).",
+        "", END])
 
 def render_front_page(text, rows):
     assert text.count(BEGIN) == text.count(END) == 1, "Missing or duplicate README result marker"

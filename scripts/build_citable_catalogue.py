@@ -238,7 +238,32 @@ def output(items, seeds):
           "results":items, "problem_groups":groups}
     summary = f"{len(groups)} problem records; {len(items)} verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved."
     table="| Original problem or theorem | Scope and progress | Verification | Paper |\n| --- | --- | --- | --- |\n"+"\n".join(group_row(g, by_id) for g in groups)
-    front="\n".join([START,"","## Featured and citable research results","","[Complete citable catalogue](results-index.md) · [Machine-readable JSON](results.json) · [Agent index](llms.txt) · [BibTeX](CITATIONS.bib) · [Statement credits](docs/statement-provenance.yaml)","",summary,"",table,"",END])
+    by_group = {g["id"]: g for g in groups}
+    featured = seeds.get("featured_problems", [])
+    assert featured and len({f["id"] for f in featured}) == len(featured)
+    assert all(f["id"] in by_group and f["title"] and f["summary"] for f in featured)
+    featured_rows = []
+    for f in featured:
+        g = by_group[f["id"]]
+        assert len(g["members"]) == 1, "Feature grouped problems with an explicit source page"
+        x = by_id[g["members"][0]]
+        # Keep full status in the catalogue, concise status and exact verifier link here.
+        status = f"[Palomar registered]({x['palomar']['url']})" if x["palomar"] else (
+            f"[Mechanical pass]({x['preflight_url']})" if x["preflight_url"] else x["verification_label"])
+        if x["verification_status"] == "production_mechanical_pass_review_failed":
+            status += "; editorial unavailable"
+        elif x["verification_status"] == "production_mechanical_pass":
+            status += "; registration pending"
+        elif not x["palomar"]:
+            status += "; not registered"
+        paper = f"[PDF](papers/{x['id']}/paper.pdf) · [LaTeX](papers/{x['id']}/paper.tex)" if x.get("paper_pdf_url") else "—"
+        featured_rows.append(f"| [{f['title']}](catalogue/{x['id']}.md) | {f['summary']} | {status} | {paper} |")
+    featured_table = "| Selected result | Main mathematical result | Verification | Paper |\n| --- | --- | --- | --- |\n" + "\n".join(featured_rows)
+    front="\n".join([START,"","## Featured and citable research results","",
+        "A curated selection of substantial results with standalone mathematical manuscripts. See each proof for its exact scope, prior work and limitations.",
+        "",featured_table,"",
+        f"[Full research catalogue] (results-index.md)".replace("] (","](") + f" ({len(groups)} problem records; {len(items)} proof records, including incomplete and prior-work formalizations).",
+        "",END])
     old=(ROOT/"README.md").read_text()
     if START in old:
         before,rest=old.split(START,1); _,after=rest.split(END,1); readme=before+front+after
