@@ -1,0 +1,80 @@
+version: "v0.4"
+project:
+  name: "Uniform one-sided dilate bound and bounded stability of 4-sum-free sets"
+  description: >-
+    Proves that the positive part of 4A-A has cardinality at least 4|A|-18433
+    for every finite nonnegative integer set A containing zero. This resolves
+    the absolute-bound question in Hegarty–Ognissanti Remark 5.2. Both the
+    mixed-dilate input and the new uniform-bound induction are proved in Lean.
+    An additional theorem formalizes the bounded stability corollary from the
+    source's established asymptotic theorem as an explicit hypothesis.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B75", "05D05", "03B35"]
+sources:
+  - title: "On k-sum-free subsets of {-n,...,n}"
+    authors: ["Peter Hegarty", "Damiano Ognissanti"]
+    id: "https://arxiv.org/abs/2611.41617v1"
+    location: "Remark 5.2; Conjecture 1.3; Theorems 1.2, 5.1"
+    relationship: "formalizes"
+    note: >-
+      Proves the full open absolute one-sided deficit bound of Remark 5.2.
+      The source proved an O(s^(4/5)) error. The mathematical corollary to
+      Conjecture 1.3 uses the source's prior asymptotic Theorem 1.2; the
+      new finite quantitative upgrade is formally checked with that theorem
+      as an explicit hypothesis, not a new axiom.
+    # Authors were notified; no endorsement has been received.
+  - title: "Adaptive Hybrid Two-Set Dilate Bounds (C_3=24, C_4=864), Exponential O(log s) Compression of One-Sided Dilates, Exact Sharp Quantitative L^1 Stability of Continuous 3-Sum-Free Sets, and Machine-Certified Audit of Hegarty-Ognissanti"
+    authors: ["Lluis Eriksson"]
+    id: "https://doi.org/10.5281/zenodo.24731715"
+    location: "Theorem 2.1 and Theorem 3.1; AIRR v1, 2026-12-01"
+    relationship: "background"
+    note: >-
+      Established the mixed-dilate bound and logarithmic window-contraction
+      argument, explicitly leaving an absolute bound open. We reprove a
+      weaker mixed-dilate constant 6144 for a self-contained Lean result and
+      use a new simultaneous-window induction to obtain an absolute bound. The last-window singleton improves the explicit constant to 18433.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional full answer to Remark 5.2, explicit constant 18433; additional conditional Lean theorem deriving Conjecture 1.3 from stated prior asymptotic theorem."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  cost:
+    wall_time: "not tracked"
+    spend_usd: "subscription-based"
+    hardware: "cloud workspace"
+  notes: "Jaime directed the research; OpenAI Codex acted as AI research and formalization coauthor/contributor."
+fidelity:
+  divergences: >-
+    The source uses the notation 4A-A and d(A)=4|A|-|(4A-A)∩(0,∞)|.
+    Lean encodes the set of all 4a-b directly as a Finset image of A×A,
+    then filters positive integers. The existential absolute constant
+    theorem exactly expresses d(A)=O(1), and the second theorem gives
+    a concrete constant. The additional stability corollary is explicitly
+    conditional on an asymptotic consequence of the cited Theorem 1.2.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independently checked by multiple AI research agents and Lean; no independent human peer review or author endorsement."
+alignment:
+  namespace: "HegartyOgnissanti"
+  statements:
+    - source: "Hegarty–Ognissanti, arXiv:2611.41617v1, Remark 5.2"
+      lean: "HegartyOgnissanti.remark_5_2"
+      module: "Solution"
+      status: "complete"
+    - source: "Explicit quantitative version of Remark 5.2"
+      lean: "HegartyOgnissanti.explicit_uniform_bound"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Hegarty and Ognissanti for posing the open problem and establishing asymptotic stability; Eriksson for mixed-dilate bounds and logarithmic contraction; Lean and Mathlib communities."
