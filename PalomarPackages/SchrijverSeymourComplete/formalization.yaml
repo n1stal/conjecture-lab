@@ -1,0 +1,81 @@
+version: "v0.4"
+project:
+  name: "Zero-sum spanning trees and the Schrijver–Seymour conjecture for representable matroids"
+  description: >-
+    Proves all three graph conjectures 1.2, 1.3 and 1.4 posed by Schrijver
+    and Seymour in 1990, at every group order. Proves their cocircuit
+    conjecture 2.4 for characteristic-zero representable finite matroids,
+    and conjecture 4.2 in its exact stabilizer form for characteristic-zero
+    representable finite matroids over arbitrary abelian weight groups,
+    as well as for finite weight groups of order coprime to the
+    representation characteristic. The unrestricted matroid conjectures
+    remain outside the claim.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05B35", "05C05", "05C40", "11B13", "15A15", "03B35"]
+sources:
+  - title: "Spanning Trees of Different Weights"
+    authors: ["Alexander Schrijver", "Paul D. Seymour"]
+    id: "https://ir.cwi.nl/pub/1609/1609D.pdf"
+    location: "DIMACS 1 (1990), pp. 281–288; Conjectures 1.2, 1.3, 1.4, 2.4, 4.2"
+    relationship: "formalizes"
+    note: >-
+      Proves all three vertex-connected, one-subset-count and binary
+      weighting graph conjectures in their full original scope, including
+      every composite group order. The original paper's prime-order cases,
+      Theorem 3.3 and Lemma 3.5 are credited. Proves the represented-matroid
+      case of Conjectures 2.4 and 4.2, not their unrestricted versions.
+      The determinant-span inequality and finite Fourier basis supply the
+      new general-order rank deficits that the original paper required.
+    author_endorsement: "not-contacted"
+  - title: "Bases of many weights"
+    authors: ["Matt DeVos"]
+    id: "https://www.openproblemgarden.org/op/bases_of_many_weights"
+    location: "OPG-369, equivalent stabilizer formulation"
+    relationship: "formalizes"
+    note: "Exact stabilizer inequality, with representation and compatible characteristic hypotheses explicit."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Full graph conjectures 1.2–1.4 for finite undirected graphs, with
+    arbitrary finite abelian groups in 1.2–1.3 and every positive cyclic
+    order in 1.4. Both a labelled endpoint multigraph model and literal
+    Mathlib SimpleGraph spanning trees are verified. Parallel edges and
+    loops are allowed in the endpoint model. Conjecture 2.4 is proved in
+    the represented characteristic-zero case. Conjecture 4.2 is proved
+    in the characteristic-zero representable case for all abelian groups,
+    and for every finite group in any compatible field characteristic.
+    No assertion of unrestricted 2.4 or 4.2 for nonrepresentable matroids.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the project; OpenAI AI agents derived, formalized and independently checked the results."
+fidelity:
+  divergences: >-
+    Graph conjectures preserve the original scope exactly. Vertex
+    p-connectivity is defined by deletion of any set of fewer than p
+    vertices with at least p+1 original vertices; spanning trees are
+    literal acyclic connected spanning subgraphs of Mathlib SimpleGraph,
+    with edge labels restricted by the exact treeMask. The labelled
+    multigraph formulation uses a connected shadow graph and exactly
+    n−1 selected labelled edges, equivalent to a spanning tree. The
+    rational incidence representation is proved to be the actual cycle
+    matroid, with all subset ranks and bases exact, and vertex connectivity
+    gives the source's matroid rank connectivity. The original unrestricted
+    matroid Conjectures 2.4 and 4.2 have the explicit additional usual
+    representability conditions, and for 4.2 the stabilizer formulation
+    is equivalent to the original aperiodic alternative. In infinite
+    weight groups the stabilizer is proved finite, and occupied cosets
+    are exactly counted, with unoccupied cosets of rank zero.
+review:
+  status: "self-assessed"
+  reviewers: []
