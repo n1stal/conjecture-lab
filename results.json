@@ -8,6 +8,68 @@
   "status_note": "Lean verification and automated registry review are distinct from independent human peer review.",
   "results": [
     {
+      "id": "oboudi-domination",
+      "title": "Oboudi’s 2016 conjecture on real-rooted domination polynomials",
+      "statement": "Every finite simple graph whose domination polynomial has only real roots consists of an arbitrary base graph with exactly one or two pendant leaves attached to each base vertex, together with isolated vertices. Includes disconnected and empty graphs.",
+      "kind": "Full conjecture",
+      "original_sources": [
+        {
+          "url": "https://doi.org/10.1016/j.dam.2015.12.010",
+          "location": "Conjecture 1; restated arXiv:2611.37797v1 Conjecture 5.2"
+        }
+      ],
+      "commit": "dd038eab1f3585dd51de93d2a60410765345168e",
+      "project": "PalomarPackages/OboudiDominating",
+      "publication_date": "2026-12-02",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/dd038eab1f3585dd51de93d2a60410765345168e/PalomarPackages/OboudiDominating/PROOF.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/dd038eab1f3585dd51de93d2a60410765345168e/PalomarPackages/OboudiDominating/Solution.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/dd038eab1f3585dd51de93d2a60410765345168e",
+      "theorems": [
+        "Oboudi.oboudi_conjecture"
+      ],
+      "verification_status": "hosted_mechanical_pass",
+      "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46806595744",
+      "palomar": null,
+      "priority": 8,
+      "citation_key": "nistal2026oboudidomination",
+      "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/oboudi-domination.md",
+      "project_page_url": "https://nist.al/projects/conjecture-lab/#oboudi-domination",
+      "verification_label": "Hosted mechanical verification passed; not registered",
+      "received_citations": [],
+      "statement_credits": []
+    },
+    {
+      "id": "domination-galois-odd",
+      "title": "No nontrivial odd-order Galois group of a domination polynomial",
+      "statement": "The Galois group of the rational domination polynomial of any finite simple graph has order one if its order is odd. Thus no nontrivial odd-order group is realizable; resolves Question 4 using the newly proved Oboudi classification.",
+      "kind": "Full open problem",
+      "original_sources": [
+        {
+          "url": "https://arxiv.org/html/2611.37797v1",
+          "location": "Question 4; source conditional Corollary 5.4"
+        }
+      ],
+      "commit": "0a6286d990dd2fb41c5da3f71a1b50c029a0bf08",
+      "project": "PalomarPackages/DominationGalois",
+      "publication_date": "2026-12-02",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08/PalomarPackages/DominationGalois/PROOF.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08/PalomarPackages/DominationGalois/Solution.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08",
+      "theorems": [
+        "Oboudi.gal_question_four"
+      ],
+      "verification_status": "local_lean_checked",
+      "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46807488052",
+      "palomar": null,
+      "priority": 9,
+      "citation_key": "nistal2026dominationgaloisodd",
+      "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/domination-galois-odd.md",
+      "project_page_url": "https://nist.al/projects/conjecture-lab/#domination-galois-odd",
+      "verification_label": "Lean checked; not registered",
+      "received_citations": [],
+      "statement_credits": []
+    },
+    {
       "id": "hare-sidorov-pisot",
       "title": "Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers",
       "statement": "All three original intervals: for 1<q<2, every conjugate has modulus at least (√5−1)/2; for 2<q<3, at least the minimum root modulus of x⁴−3x³+x²−2x−1; for every integer m≥3 and m<q<m+1, at least (m+1−√((m+1)²−4))/2. Each bound is attained.",
@@ -56,7 +118,7 @@
     {
       "id": "witt-euler-centralizer",
       "title": "Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer",
-      "statement": "Over every characteristic-zero field, the Euler centralizer in the universal enveloping algebra of the one-sided Witt algebra is not right Noetherian. The written proof identifies the centralizer with the degree-zero subalgebra using the source grading; that identification is not a separate Lean theorem.",
+      "statement": "Over every characteristic-zero field, the Euler centralizer in the universal enveloping algebra of the one-sided Witt algebra is neither left nor right Noetherian. The written proof identifies the centralizer with the degree-zero subalgebra using the source grading; that identification is not a separate Lean theorem.",
       "kind": "Full conjecture refutation",
       "original_sources": [
         {
@@ -64,18 +126,19 @@
           "location": "Conjecture 3.4; Definition 2.12"
         }
       ],
-      "commit": "1c9e18a5f7d091047446a994776424f676c0d044",
+      "commit": "b8ec3b68fdb9de0e918bae8244f0da4f24c29170",
       "project": "PalomarPackages/WittEuler",
       "publication_date": "2026-12-02",
-      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/1c9e18a5f7d091047446a994776424f676c0d044/PalomarPackages/WittEuler/PROOF.md",
-      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/1c9e18a5f7d091047446a994776424f676c0d044/PalomarPackages/WittEuler/Solution.lean",
-      "source_url": "https://github.com/n1stal/conjecture-lab/tree/1c9e18a5f7d091047446a994776424f676c0d044",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/b8ec3b68fdb9de0e918bae8244f0da4f24c29170/PalomarPackages/WittEuler/PROOF.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/b8ec3b68fdb9de0e918bae8244f0da4f24c29170/PalomarPackages/WittEuler/Solution.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/b8ec3b68fdb9de0e918bae8244f0da4f24c29170",
       "theorems": [
+        "WittEuler.not_left_noetherian",
         "WittEuler.not_right_noetherian",
         "WittEuler.conjecture_false"
       ],
       "verification_status": "local_lean_checked",
-      "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46806374211",
+      "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46807610289",
       "palomar": null,
       "priority": 12,
       "citation_key": "nistal2026witteulercentralizer",
@@ -96,6 +159,12 @@
           "role": "Original statement and proof submission platform",
           "url": "https://github.com/lefttosolve2/open-math-agents/pull/177964",
           "note": "Jaime Nistal’s Codex-assisted original complex-field refutation; Conjecture Lab independently replayed and generalized it to every characteristic-zero field."
+        },
+        {
+          "name": "Earlier immutable Conjecture Lab proof",
+          "role": "Prior version",
+          "url": "https://github.com/n1stal/conjecture-lab/tree/1c9e18a5f7d091047446a994776424f676c0d044/PalomarPackages/WittEuler",
+          "note": "Right-sided general refutation; superseded for submission by the stronger both-sided proof. Original pin remains public."
         }
       ]
     },
@@ -260,6 +329,45 @@
       "statement_credits": []
     },
     {
+      "id": "verkama-longer-ladders",
+      "title": "Sharp inversion bounds excluding arbitrary induced Cartesian ladders",
+      "statement": "For every rung length r≥3, a 2-connected inversion graph excluding induced P_r □ K₂ has at least ((3r−2)/(2r−2))n−3 inversions, with equality families for all r and positive block counts. The previously established r=3 theorem and reused geometry are credited.",
+      "kind": "Full open generalization",
+      "original_sources": [
+        {
+          "url": "https://arxiv.org/html/2611.17237v1#S6",
+          "location": "Section 6, longer-ladder direction following Conjecture 6.2"
+        }
+      ],
+      "commit": "3a08462a77c0a58c0624d533a3c176eac1d8c208",
+      "project": "PalomarPackages/VerkamaLadder",
+      "publication_date": "2026-12-02",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/3a08462a77c0a58c0624d533a3c176eac1d8c208/PalomarPackages/VerkamaLadder/PROOF.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/3a08462a77c0a58c0624d533a3c176eac1d8c208/PalomarPackages/VerkamaLadder/Solution.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/3a08462a77c0a58c0624d533a3c176eac1d8c208",
+      "theorems": [
+        "VerkamaGeneral.result",
+        "VerkamaGeneral.sharpness"
+      ],
+      "verification_status": "hosted_mechanical_pass",
+      "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46806717391",
+      "palomar": null,
+      "priority": 44,
+      "citation_key": "nistal2026verkamalongerladders",
+      "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/verkama-longer-ladders.md",
+      "project_page_url": "https://nist.al/projects/conjecture-lab/#verkama-longer-ladders",
+      "verification_label": "Hosted mechanical verification passed; not registered",
+      "received_citations": [],
+      "statement_credits": [
+        {
+          "name": "The Omega Institute / trureturing",
+          "role": "Prior r=3 proof and reused Apache-2.0 geometry modules",
+          "url": "https://www.trureturing.org/research/verkama-2026-conjecture-62/",
+          "note": "The new arbitrary-r theorem and sharpness extend the earlier result; no novelty claim for r=3."
+        }
+      ]
+    },
+    {
       "id": "awan-q4-limit",
       "title": "Awan et al. Question 4: failure of the normalized pointwise limit",
       "statement": "For h=2, k=3 and σ=1, infinitely many q yield normalized counts at least 3/4, while infinitely many other q yield at most 2/3. Thus the asked-for pointwise limit fails to exist.",
@@ -289,6 +397,45 @@
       "verification_label": "Hosted mechanical verification passed; not registered",
       "received_citations": [],
       "statement_credits": []
+    },
+    {
+      "id": "verkama-optimal-connectivity",
+      "title": "Sharp optimal constant for k-connected inversion graphs",
+      "statement": "For each k≥1, every k-connected inversion graph of order n has inversion count at least ((k+1)n−2k)/2, and K_{k,k} attains equality. Resolves the Theorem A constant in Problem 6.1, not its two other constants.",
+      "kind": "Exact optimization question",
+      "original_sources": [
+        {
+          "url": "https://arxiv.org/html/2611.17237v1#S6",
+          "location": "Problem 6.1, Theorem A"
+        }
+      ],
+      "commit": "734aad6d7473cf2268deacffbaeebeb7bbfa7f86",
+      "project": "PalomarPackages/VerkamaKConnected",
+      "publication_date": "2026-12-02",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/734aad6d7473cf2268deacffbaeebeb7bbfa7f86/PalomarPackages/VerkamaKConnected/PROOF.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/734aad6d7473cf2268deacffbaeebeb7bbfa7f86/PalomarPackages/VerkamaKConnected/Solution.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/734aad6d7473cf2268deacffbaeebeb7bbfa7f86",
+      "theorems": [
+        "VerkamaKConnected.result",
+        "VerkamaKConnected.sharpness"
+      ],
+      "verification_status": "hosted_mechanical_pass",
+      "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46806773176",
+      "palomar": null,
+      "priority": 46,
+      "citation_key": "nistal2026verkamaoptimalconnectivity",
+      "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/verkama-optimal-connectivity.md",
+      "project_page_url": "https://nist.al/projects/conjecture-lab/#verkama-optimal-connectivity",
+      "verification_label": "Hosted mechanical verification passed; not registered",
+      "received_citations": [],
+      "statement_credits": [
+        {
+          "name": "The Omega Institute / trureturing",
+          "role": "Reused finite Menger certificate implementation, with original attribution",
+          "url": "https://github.com/the-omega-institute/trureturing",
+          "note": "The general connection constant proof is new; the dependency is preserved with Apache-2.0 credit."
+        }
+      ]
     },
     {
       "id": "doublestar-cayley-bounds",
@@ -422,14 +569,14 @@
       "theorems": [
         "CazenaveRank.cazenave_conjecture_6_iv_rank"
       ],
-      "verification_status": "production_mechanical_pass",
+      "verification_status": "production_mechanical_pass_review_failed",
       "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46789958347",
       "palomar": null,
       "priority": 80,
       "citation_key": "nistal2026cazenavec6ivrank",
       "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/cazenave-c6iv-rank.md",
       "project_page_url": "https://nist.al/projects/conjecture-lab/#cazenave-c6iv-rank",
-      "verification_label": "Production mechanical verification passed; awaiting editorial review",
+      "verification_label": "Production mechanical verification passed; editorial service failed",
       "received_citations": [],
       "statement_credits": []
     },

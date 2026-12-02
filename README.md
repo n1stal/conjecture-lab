@@ -12,6 +12,8 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 
 | Result | Scope kind | Verification |
 | --- | --- | --- |
+| [Oboudi’s 2016 conjecture on real-rooted domination polynomials](catalogue/oboudi-domination.md) | Full conjecture | Hosted mechanical verification passed; not registered |
+| [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Lean checked; not registered |
 | [Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers](catalogue/hare-sidorov-pisot.md) | Full conjecture and sharpness | Production mechanical verification passed; awaiting editorial review |
 | [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Lean checked; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; awaiting editorial review |
@@ -19,11 +21,13 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Counterexamples to the inclusive Brandt boundary question](catalogue/brandt-boundary.md) | Counterexample and family | Hosted mechanical verification passed; not registered |
 | [Characteristic-power lengths of mixed-dimensional divisible projective systems](catalogue/kurz-characteristic-power-lengths.md) | Full conjecture | Hosted mechanical verification passed; not registered |
 | [Exact minimum abelian Cayley hosts of square grids](catalogue/grid-cayley-hosts.md) | Full open problem | Hosted mechanical verification passed; not registered |
+| [Sharp inversion bounds excluding arbitrary induced Cartesian ladders](catalogue/verkama-longer-ladders.md) | Full open generalization | Hosted mechanical verification passed; not registered |
 | [Awan et al. Question 4: failure of the normalized pointwise limit](catalogue/awan-q4-limit.md) | Counterexample | Hosted mechanical verification passed; not registered |
+| [Sharp optimal constant for k-connected inversion graphs](catalogue/verkama-optimal-connectivity.md) | Exact optimization question | Hosted mechanical verification passed; not registered |
 | [Equality of rounded Kneser bounds and the upper envelope for double stars](catalogue/doublestar-cayley-bounds.md) | Full open problem | Hosted mechanical verification passed; not registered |
 | [A counterexample and infinite family for Turau's amnesiac flooding conjecture](catalogue/amnesiac-flooding.md) | Counterexample | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000065&version=1) |
 | [Classification and enumeration of universal sincere positive-Borda drafts](catalogue/borda-drafts-c44.md) | Full conjecture | Production mechanical verification passed; awaiting editorial review |
-| [Cazenave Conjecture 6(iv): adjacency-rank lower bound on the Randić index](catalogue/cazenave-c6iv-rank.md) | Exact clause | Production mechanical verification passed; awaiting editorial review |
+| [Cazenave Conjecture 6(iv): adjacency-rank lower bound on the Randić index](catalogue/cazenave-c6iv-rank.md) | Exact clause | Production mechanical verification passed; editorial service failed |
 | [Inverse Z-polynomial log-concavity through rank four](catalogue/inverse-z-rank-four.md) | Partial theorem | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000061&version=1) |
 | [Van Cott–Zhang prefix patterns for every length at least eleven](catalogue/van-cott-zhang-521.md) | Counterexample | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000001&version=1) |
 | [Ordered spectral proximity forces adjacency rank at most five](catalogue/spectral-rank-problem-21.md) | Full open problem | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000004&version=1) |

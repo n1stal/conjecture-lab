@@ -136,7 +136,7 @@
       "theorems": [
         "CazenaveRank.cazenave_conjecture_6_iv_rank"
       ],
-      "verification": "production_mechanical_pass",
+      "verification": "production_mechanical_pass_review_failed",
       "preflight": 46789958347,
       "priority": 80,
       "date": "2026-12-02"
@@ -221,21 +221,100 @@
     {
       "id": "witt-euler-centralizer",
       "title": "Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer",
-      "scope": "Over every characteristic-zero field, the Euler centralizer in the universal enveloping algebra of the one-sided Witt algebra is not right Noetherian. The written proof identifies the centralizer with the degree-zero subalgebra using the source grading; that identification is not a separate Lean theorem.",
+      "scope": "Over every characteristic-zero field, the Euler centralizer in the universal enveloping algebra of the one-sided Witt algebra is neither left nor right Noetherian. The written proof identifies the centralizer with the degree-zero subalgebra using the source grading; that identification is not a separate Lean theorem.",
       "kind": "Full conjecture refutation",
       "source": "https://arxiv.org/html/2510.00756v1#S3",
       "location": "Conjecture 3.4; Definition 2.12",
-      "commit": "1c9e18a5f7d091047446a994776424f676c0d044",
+      "commit": "b8ec3b68fdb9de0e918bae8244f0da4f24c29170",
       "project": "PalomarPackages/WittEuler",
       "proof": "PROOF.md",
       "lean": "Solution.lean",
       "theorems": [
+        "WittEuler.not_left_noetherian",
         "WittEuler.not_right_noetherian",
         "WittEuler.conjecture_false"
       ],
       "verification": "local_lean_checked",
-      "preflight": 46806374211,
+      "preflight": 46807610289,
       "priority": 12,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "oboudi-domination",
+      "title": "Oboudi’s 2016 conjecture on real-rooted domination polynomials",
+      "scope": "Every finite simple graph whose domination polynomial has only real roots consists of an arbitrary base graph with exactly one or two pendant leaves attached to each base vertex, together with isolated vertices. Includes disconnected and empty graphs.",
+      "kind": "Full conjecture",
+      "source": "https://doi.org/10.1016/j.dam.2015.12.010",
+      "location": "Conjecture 1; restated arXiv:2611.37797v1 Conjecture 5.2",
+      "commit": "dd038eab1f3585dd51de93d2a60410765345168e",
+      "project": "PalomarPackages/OboudiDominating",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "Oboudi.oboudi_conjecture"
+      ],
+      "verification": "hosted_mechanical_pass",
+      "preflight": 46806595744,
+      "priority": 8,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "domination-galois-odd",
+      "title": "No nontrivial odd-order Galois group of a domination polynomial",
+      "scope": "The Galois group of the rational domination polynomial of any finite simple graph has order one if its order is odd. Thus no nontrivial odd-order group is realizable; resolves Question 4 using the newly proved Oboudi classification.",
+      "kind": "Full open problem",
+      "source": "https://arxiv.org/html/2611.37797v1",
+      "location": "Question 4; source conditional Corollary 5.4",
+      "commit": "0a6286d990dd2fb41c5da3f71a1b50c029a0bf08",
+      "project": "PalomarPackages/DominationGalois",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "Oboudi.gal_question_four"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": 46807488052,
+      "priority": 9,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "verkama-longer-ladders",
+      "title": "Sharp inversion bounds excluding arbitrary induced Cartesian ladders",
+      "scope": "For every rung length r≥3, a 2-connected inversion graph excluding induced P_r □ K₂ has at least ((3r−2)/(2r−2))n−3 inversions, with equality families for all r and positive block counts. The previously established r=3 theorem and reused geometry are credited.",
+      "kind": "Full open generalization",
+      "source": "https://arxiv.org/html/2611.17237v1#S6",
+      "location": "Section 6, longer-ladder direction following Conjecture 6.2",
+      "commit": "3a08462a77c0a58c0624d533a3c176eac1d8c208",
+      "project": "PalomarPackages/VerkamaLadder",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "VerkamaGeneral.result",
+        "VerkamaGeneral.sharpness"
+      ],
+      "verification": "hosted_mechanical_pass",
+      "preflight": 46806717391,
+      "priority": 44,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "verkama-optimal-connectivity",
+      "title": "Sharp optimal constant for k-connected inversion graphs",
+      "scope": "For each k≥1, every k-connected inversion graph of order n has inversion count at least ((k+1)n−2k)/2, and K_{k,k} attains equality. Resolves the Theorem A constant in Problem 6.1, not its two other constants.",
+      "kind": "Exact optimization question",
+      "source": "https://arxiv.org/html/2611.17237v1#S6",
+      "location": "Problem 6.1, Theorem A",
+      "commit": "734aad6d7473cf2268deacffbaeebeb7bbfa7f86",
+      "project": "PalomarPackages/VerkamaKConnected",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "VerkamaKConnected.result",
+        "VerkamaKConnected.sharpness"
+      ],
+      "verification": "hosted_mechanical_pass",
+      "preflight": 46806773176,
+      "priority": 46,
       "date": "2026-12-02"
     }
   ],
@@ -328,6 +407,28 @@
         "role": "Original statement and proof submission platform",
         "url": "https://github.com/lefttosolve2/open-math-agents/pull/177964",
         "note": "Jaime Nistal’s Codex-assisted original complex-field refutation; Conjecture Lab independently replayed and generalized it to every characteristic-zero field."
+      },
+      {
+        "name": "Earlier immutable Conjecture Lab proof",
+        "role": "Prior version",
+        "url": "https://github.com/n1stal/conjecture-lab/tree/1c9e18a5f7d091047446a994776424f676c0d044/PalomarPackages/WittEuler",
+        "note": "Right-sided general refutation; superseded for submission by the stronger both-sided proof. Original pin remains public."
+      }
+    ],
+    "verkama-longer-ladders": [
+      {
+        "name": "The Omega Institute / trureturing",
+        "role": "Prior r=3 proof and reused Apache-2.0 geometry modules",
+        "url": "https://www.trureturing.org/research/verkama-2026-conjecture-62/",
+        "note": "The new arbitrary-r theorem and sharpness extend the earlier result; no novelty claim for r=3."
+      }
+    ],
+    "verkama-optimal-connectivity": [
+      {
+        "name": "The Omega Institute / trureturing",
+        "role": "Reused finite Menger certificate implementation, with original attribution",
+        "url": "https://github.com/the-omega-institute/trureturing",
+        "note": "The general connection constant proof is new; the dependency is preserved with Apache-2.0 credit."
       }
     ]
   }
