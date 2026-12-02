@@ -2,14 +2,15 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-99 problem records; 103 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+100 problem records; 104 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
 | [Dangniam–Han–Zhu: unbounded local measurement cover separation](catalogue/dangniam-han-zhu-unbounded-gap.md) | Full original conjecture disproof and stronger theorem | Hosted mechanical verification passed; not registered | — |
 | [Douai Conjecture 3.12: Ehrhart variance minima](catalogue/problems/douai-conjecture-3-12.md) | Both numbered clauses: rational attained minima and dimension monotonicity; precise fixed-dimensional Sylvester minimum. See each exact scope. | [Proof 1](catalogue/douai-dimension-monotonicity.md): Hosted mechanical verification passed; not registered<br>[Proof 2](catalogue/douai-global-minimizer.md): Hosted mechanical verification passed; not registered | — |
-| [Polynomial amortized exact quantum-state mass production without extra qubits](catalogue/quantum-mass-production.md) | Full state-preparation question and asymptotic no-extra-qubit strengthening | Hosted mechanical verification passed; not registered | [PDF](papers/quantum-mass-production/paper.pdf) · [LaTeX](papers/quantum-mass-production/paper.tex) |
+| [Polynomial amortized exact quantum-state mass production without extra qubits](catalogue/quantum-mass-production.md) | Full state-preparation question and asymptotic no-extra-qubit strengthening | Production mechanical verification passed; awaiting editorial review | [PDF](papers/quantum-mass-production/paper.pdf) · [LaTeX](papers/quantum-mass-production/paper.tex) |
 | [Sharp finite and asymptotic Randić bounds in terms of matching number](catalogue/akbari-randic-sharp.md) | Full conjecture and optimal asymptotic | Hosted mechanical verification passed; not registered | — |
+| [Song–Chen Conjectures 12 and 13: extremal negativity and antisymmetric rigidity](catalogue/song-chen-witness-rigidity.md) | Two complete original conjectures, one source | Hosted mechanical verification passed; not registered | [PDF](papers/song-chen-witness-rigidity/paper.pdf) · [LaTeX](papers/song-chen-witness-rigidity/paper.tex) |
 | [Cardoso's adverse-graph conjecture is false](catalogue/cardoso-adverse-graphs.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered | — |
 | [Three McDiarmid–Penman–Iliopoulos linear-extension conjectures](catalogue/mcdiarmid-penman-iliopoulos-extremal.md) | Three full conjecture clauses | Hosted mechanical verification passed; not registered | — |
 | [Stanley–Zanello’s 2017 Gaussian-polynomial unimodality conjecture](catalogue/stanley-zanello-unimodality.md) | Full conjecture | Hosted mechanical verification passed; not registered | — |

@@ -12,6 +12,7 @@ The PDFs are research manuscripts, not claims of human peer review. The [citable
 | A uniform one-sided bound for 4A−A and bounded stability of 4-sum-free sets | [PDF](hegarty-ognissanti-dilates/paper.pdf) | [LaTeX](hegarty-ognissanti-dilates/paper.tex) | [Catalogue](../catalogue/hegarty-ognissanti-dilates.md) |
 | The sharp fractional vertex-arboricity bound for bipartite planar graphs | [PDF](fractional-planar-arboricity-sharp/paper.pdf) | [LaTeX](fractional-planar-arboricity-sharp/paper.tex) | [Catalogue](../catalogue/fractional-planar-arboricity-sharp.md) |
 | Polynomial amortized exact quantum-state mass production without extra qubits | [PDF](quantum-mass-production/paper.pdf) | [LaTeX](quantum-mass-production/paper.tex) | [Catalogue](../catalogue/quantum-mass-production.md) |
+| Song–Chen Conjectures 12 and 13: extremal negativity and antisymmetric rigidity | [PDF](song-chen-witness-rigidity/paper.pdf) | [LaTeX](song-chen-witness-rigidity/paper.tex) | [Catalogue](../catalogue/song-chen-witness-rigidity.md) |
 
 To rebuild an article with a standard TeX Live installation:
 
