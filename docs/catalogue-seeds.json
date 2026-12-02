@@ -1294,17 +1294,18 @@
     },
     {
       "id": "lewis-morales-q-hit",
-      "title": "Lewis–Morales Conjecture 6.3: q-hit positivity for arbitrary boards",
-      "scope": "All finite fields, all rectangular boards m≤n, literal q-hit polynomial coefficients are nonnegative using actual matrix-rank counts. Stronger arbitrary row-subspace result by positive quotient-line recursion, no restricted-board assumption.",
-      "kind": "Full original conjecture proof",
+      "title": "Lewis–Morales q-hit positivity and a combinatorial interpretation",
+      "scope": "All finite fields and rectangular boards m≤n, literal q-hit coefficients nonnegative using matrix rank counts. Actual finite decorated quotient-flag histories have exactly the q-hit cardinalities (Question 6.1); no claim of a full-rank matrix partition. Stronger arbitrary row-subspace positivity. Earlier verified proof pin 21231eea94bf4abc074809e5f31d962087746f09 remains public.",
+      "kind": "Full conjecture proof and original combinatorial interpretation",
       "source": "https://arxiv.org/abs/1707.08192v2",
-      "location": "Definition 3.1, equation (3.2), Conjecture 6.3",
-      "commit": "21231eea94bf4abc074809e5f31d962087746f09",
+      "location": "Definition 3.1, Eq.3.2, Question 6.1 and Conjecture 6.3",
+      "commit": "a756817cfcde26994825737afc8a8ed05c316a99",
       "project": "PalomarPackages/LewisMoralesQHitPositivity",
       "theorems": [
-        "QHit.lewis_morales_conjecture_6_3"
+        "QHit.lewis_morales_conjecture_6_3",
+        "QHit.lewis_morales_question_6_1"
       ],
-      "preflight": 46903187739,
+      "preflight": 46908776665,
       "priority": 12,
       "proof": "PROOF.md",
       "lean": "Solution.lean",
@@ -1347,6 +1348,64 @@
       ],
       "preflight": 46903216067,
       "priority": 45,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "qmatroid-free-product-representability",
+      "title": "Alfarano–Byrne–Fulcher: representability is closed under q-matroid free products",
+      "scope": "For arbitrary fixed full-rank factor representations over finite extensions, a single upper-right block over a finite common extension realizes the exact free-product rank on every base-field subspace. Also exact fixed-field equivalence between the source's uniform-factor q-system evasiveness condition and free-product equality.",
+      "kind": "Full closure theorem and exact evasiveness criterion",
+      "source": "https://arxiv.org/abs/2412.13025v1",
+      "location": "Open problems §6(2),(3); rank theorem 3.6",
+      "commit": "9eefe3f375ca7c7e862ffb7a69a4fb0bc80e1b8d",
+      "project": "PalomarPackages/QMatroidFreeProduct",
+      "theorems": [
+        "QFreeProduct.alfarano_byrne_fulcher_free_product_matrix",
+        "QFreeProduct.evasive_uniform_free_product_iff"
+      ],
+      "preflight": 46908789983,
+      "priority": 11,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "lww-free-arrangements-determination",
+      "title": "Lazzaro–Wakefield–Weiss Problem 4.4: exponent degrees and Betti numbers do not determine chain polynomials",
+      "scope": "Two free real rank-four graphic arrangements with identical exponents (1,2,2,2) and equal graded Jacobian Betti data have χ²(−1,−1)=277 and 269. Actual logarithmic derivation bases and minimal graded Jacobian resolutions; does not exclude structural decompositions using full polynomial generator data.",
+      "kind": "Original determination subquestion (negative answer)",
+      "source": "https://arxiv.org/abs/2508.04789v1",
+      "location": "Problem 4.4",
+      "commit": "a99c5fde54d0a6bcd373ce1b4d35b5a13043310c",
+      "project": "PalomarPackages/LWWFreeArrangementsCounterexample",
+      "theorems": [
+        "LWWFreeClaim.lazzaro_wakefield_weiss_problem_4_4"
+      ],
+      "preflight": 46908804671,
+      "priority": 28,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "saaltink-q-rado",
+      "title": "Saaltink Conjecture 1: the q-Rado theorem",
+      "scope": "Arbitrary fields and finite vector spaces, actual q-rank and all bases; q-transversal every-basis avoiding matching iff exact source inequalities. Structural common-independent extension, minimal tight-index q-Hall proof, no representability hypothesis.",
+      "kind": "Full original conjecture proof",
+      "source": "https://arxiv.org/abs/2503.12201v1",
+      "location": "Conjecture 1",
+      "commit": "cd3b51678613a7df31b16a904705069c59b4239c",
+      "project": "PalomarPackages/SaaltinkQRado",
+      "theorems": [
+        "QMatroidConnectivity.saaltink_qrado"
+      ],
+      "preflight": 46908816695,
+      "priority": 10,
       "proof": "PROOF.md",
       "lean": "Solution.lean",
       "verification": "hosted_mechanical_pass",
