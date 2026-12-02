@@ -1,0 +1,400 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{450pt}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\evensidemargin}{0pt}
+\setlength{\textheight}{640pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\mathbb D}
+\DeclareMathOperator{\Rea}{Re}
+\title[Sharp bounds on Pisot conjugates]{Sharp lower bounds on the moduli of conjugates of Pisot numbers}
+\author{Jaime Nistal}
+\date{2 December 2026}
+\subjclass[2020]{11R06, 30B70}
+\keywords{Pisot numbers, reciprocal traces, Schur algorithm, algebraic units}
+\begin{document}
+
+\begin{abstract}
+We prove all three clauses of Hare and Sidorov's Conjecture 1.1 on the smallest conjugate modulus of a Pisot number in an interval $(m,m+1)$. For $m=1$ and $m\geq3$, a unit-norm argument and integral reciprocal traces suffice. The exceptional interval $(2,3)$ requires a third-order trace calculation and a finite Schur interpolation obstruction at a negative real conjugate. We give explicit rational sign certificates, independent of the degree of the Pisot number, and show that each bound is attained by the extremal polynomial proposed in the original conjecture. The theorem and sharpness statements are also formalized in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A Pisot number is a real algebraic integer $q>1$ whose remaining algebraic conjugates belong to the open unit disk. Hare and Sidorov \cite{HS} conjectured a sharp uniform lower bound for the moduli of those conjugates on each interval between consecutive positive integers. Their bounds exceed the elementary reciprocal bound $1/(m+1)$; the original paper treated, among other cases, nonreal conjugates and nonunit Pisot numbers, regular Pisot numbers in $(1,2)$, and many bounded-degree cases. The authors also describe a connection to the dimension of Bernoulli convolutions in their Theorem 6.3, an implication outside the present formalization. Pan \cite{Pan} subsequently showed finiteness of the possible exceptions in $(1,2)$. Here we establish the full conjecture without restrictions on degree.
+
+\begin{theorem}[Hare--Sidorov Conjecture 1.1]\label{thm:main}
+For every integer $m\geq1$, let
+\[
+c_m=
+\begin{cases}
+(\sqrt5-1)/2,&m=1,\\
+\min\{\,|z|:z^4-3z^3+z^2-2z-1=0\,\},&m=2,\\
+(m+1-\sqrt{m^2+2m-3})/2,&m\geq3.
+\end{cases}
+\]
+If $q\in(m,m+1)$ is Pisot, every conjugate $z$ of $q$ satisfies $|z|\geq c_m$. For each $m$ there is a Pisot number in this interval with a conjugate of modulus exactly $c_m$.
+\end{theorem}
+
+The proof separates a multiplicative estimate for the remaining roots from the arithmetic of their power sums. The latter restricts the first three coefficients of a reciprocal polynomial quotient in the middle interval. Schur interpolation then excludes a zero that would lie strictly closer to the origin than the extremal quartic root. In particular, our finite sign checks are on fixed boxes in a few real variables, not on a bounded enumeration of Pisot polynomials.
+
+\section{Norm and reciprocal traces}
+
+Let $P\in\Z[X]$ be the monic minimal polynomial of $q$. Its roots are distinct, because the base field has characteristic zero, and nonzero, because $q\ne0$. Suppose a root $z$ has $|z|=1/u<1$ with $q<2u$ and $q<u^2$. The product of the root moduli is a positive integer, bounded by $q/u<2$. It is therefore equal to one and $q$ is a unit. If $z$ were nonreal, its distinct complex conjugate would give a product at most $q/u^2<1$, a contradiction. Hence $z=\pm1/u$. Write $W_0$ for the other roots, excluding $q$ and $z$. The norm identity gives
+\begin{equation}\label{eq:B}
+B:=\prod_{w\in W_0}|w|^{-1}=q/u\geq1.
+\end{equation}
+In particular $q\geq u$.
+
+For $j\geq1$ define the reciprocal trace
+\[
+b_j=\sum_{v:P(v)=0}(v^j-v^{-j}).
+\]
+These are integers: the ordinary traces of $q^j$ and $q^{-j}$ are rational algebraic integers. Newton's identities, or the congruences for the power sums of the roots of a monic integral polynomial, give $b_2\equiv b_1\pmod2$ and $b_3\equiv b_1\pmod3$. For completeness, if the first three elementary symmetric functions are $e_1,e_2,e_3$, the corresponding power sums are $e_1$, $e_1^2-2e_2$, and $e_1^3-3e_1e_2+3e_3$. Apply these formulas to both $P$ and the inverse roots.
+
+\begin{lemma}\label{lem:loss}
+Let $L_j=\sum_{w\in W_0}\Rea(w^j-w^{-j})$. Then
+\[
+|L_j|\leq B^j-B^{-j}\qquad(j\geq1).
+\]
+If $B<2$, then also $L_2-8L_1\leq6(B-B^{-1})$.
+\end{lemma}
+\begin{proof}
+Writing $r=|w|^{-1}\geq1$ and $w=|w|e^{i\theta}$ gives
+$|\Rea(w^j-w^{-j})|\leq r^j-r^{-j}$. For $x,y\geq1$ one has
+\[
+xy-(xy)^{-1}-(x-x^{-1})-(y-y^{-1})
+=\frac{(x-1)(y-1)(xy-1)}{xy}\geq0.
+\]
+Iteration proves the first assertion, including an empty $W_0$.
+
+For the second, put $h=r+r^{-1}$ and $t=\cos\theta$. Since $1\leq r\leq B<2$, we have $2\leq h\leq4$. Direct expansion gives
+\[
+\Rea(w^2-w^{-2})-8\Rea(w-w^{-1})
+=(r-r^{-1})\bigl(8t-h(2t^2-1)\bigr).
+\]
+The parenthesis is at most $6$: indeed
+\[
+h\{6-8t+h(2t^2-1)\}
+=2(ht-2)^2-(h-2)(h-4)\geq0.
+\]
+Sum and use the first multiplicative estimate.
+\end{proof}
+
+For a positive small root $z=1/u$, the bounds for $b_1$ become
+\begin{equation}\label{eq:positive}
+(q-u)(1-1/q)(1-1/u)\leq b_1
+\leq(q-u)(1+1/q)(1+1/u).
+\end{equation}
+For a negative root $z=-1/u$, they give
+\begin{equation}\label{eq:negative}
+2u-2/u\leq b_1\leq2q-2/q.
+\end{equation}
+Here the first inequality of \eqref{eq:negative} follows by comparing $q-1/q+u-1/u-(B-B^{-1})$ with $2u-2/u$; their difference is the lower endpoint in \eqref{eq:positive}. The upper inequality follows by comparing the corresponding upper endpoint with $2q-2/q$.
+
+In either sign case, the even second trace obeys
+\begin{equation}\label{eq:second}
+0\leq b_2\leq q^2-q^{-2}-u^2+u^{-2}+B^2-B^{-2}.
+\end{equation}
+The lower bound follows from \eqref{eq:positive} with $q,u$ replaced by $q^2,u^2$ in its algebraic lower endpoint.
+
+\section{The intervals $(1,2)$ and $(m,m+1)$ for $m\geq3$}
+
+Suppose $|z|<c_m$. Put $M=m+1$. For $m=1$, $u=(|z|)^{-1}>\varphi=(1+\sqrt5)/2$. For $m\geq3$, put
+\[
+U_M=\frac{M+\sqrt{M^2-4}}2;
+\qquad u>U_M.
+\]
+In both cases $q<2u$ and $q<u^2$, so Section 2 applies.
+
+If $z=1/u$, the upper endpoint of \eqref{eq:positive} is strictly below one. When $M=2$, this follows from
+\[
+(q-u)(1+1/q)(1+1/u)<(2-\varphi)\varphi^2=1.
+\]
+When $M\geq4$, the identity $U_M+1/U_M=M$ and the strict increase of $x+1/x$ for $x>1$ yield $q-u<1/u<1/3$. Both remaining factors in the upper endpoint are less than $4/3$.
+
+Thus $b_1=0$; the lower endpoint in \eqref{eq:positive} forces $q=u$. Equation \eqref{eq:B} and $|w|<1$ for $w\in W_0$ imply $W_0=\varnothing$. But then the ordinary trace $q+1/q$ is integral. For $M=2$ it lies strictly between 2 and 3, and for $M\geq4$ it lies strictly between $M$ and $M+1$; both are contradictions.
+
+For $z=-1/u$, use \eqref{eq:negative}. When $M=2$ the two endpoints bound $b_1$ strictly between 2 and 3. For $M\geq5$, the lower endpoint is greater than
+$2\sqrt{M^2-4}>2M-1$, while the upper is strictly below $2M$. Neither interval contains an integer. It remains to handle $M=4$.
+
+In this last case, \eqref{eq:negative} gives $b_1=7$ and
+\[
+3.732<u\leq q<3.87.
+\]
+Indeed $u>2+\sqrt3>3.732$. The lower estimate
+\[
+H(q,u):=q-q^{-1}+u-u^{-1}-q/u+u/q\leq7
+\]
+excludes $q\geq3.87$: first decrease $u$ to $3.732$ (the function is increasing in $u$), then decrease $q$ to $3.87$ (it is increasing in $q$ for $q\geq u>1$). At this rational point $H=421430807/60178500>7$.
+
+We have $B<2$. Lemma \ref{lem:loss}, together with $b_1=7$, strengthens \eqref{eq:second} to
+\[
+\begin{split}
+b_2&\leq q^2-q^{-2}-u^2+u^{-2}\\
+&-8(q-q^{-1}+u-u^{-1})+56+6(q/u-u/q).
+\end{split}
+\]
+On the box $[3.732,3.87]^2$ the right side is increasing in $q$ and decreasing in $u$. For the first derivative, a positive lower bound is
+$2(3.732)-8-8/(3.732)^2+6/3.87>0$; the partial derivative in $u$ is negative. At $(q,u)=(3.87,3.732)$ the right side equals
+$3204006591895781/3621451862250000<1$. Hence $b_2=0$ by \eqref{eq:second}, contradicting $b_2\equiv7\pmod2$. This completes all cases except $m=2$.
+
+\section{The middle interval: trace reduction}
+
+Let
+\[
+V(a)=a^4+2a^3-a^2+3a-1,
+\qquad W(c)=c^4+3c^3+c^2+2c-1.
+\]
+Exact evaluations at rational endpoints give roots $a_0,c_0$ with
+\begin{equation}\label{eq:roots}
+\begin{gathered}
+0.34114<a_0<0.34115,\qquad 0.358434<c_0<0.358435,\\
+V(a_0)=W(c_0)=0.
+\end{gathered}
+\end{equation}
+Here $c_0=c_2$. Indeed $-c_0$ is a root of the source quartic
+$P_0(X)=X^4-3X^3+X^2-2X-1$; for any root $w$ of $P_0$,
+\[
+1=|w^4-3w^3+w^2-2w|
+\leq |w|^4+3|w|^3+|w|^2+2|w|.
+\]
+The function $W$ is strictly increasing on $[0,\infty)$, establishing the claimed minimum.
+
+Assume now $2<q<3$ and $|z|=c<c_0$. From \eqref{eq:roots} we have $u=1/c>2.7899$. Thus $q<2u$ and $q<u^2$, giving the norm and real-root conclusions in Section 2. Also $c>1/3$. For a positive small root, the upper endpoint of \eqref{eq:positive} is less than one (Bound 1 of Table \ref{tab:trace}). It again forces $q=u$ and no remaining roots. The ordinary trace $q+1/q$ is then integral but strictly between 3 and 4. We must have $z=-c$.
+
+From \eqref{eq:negative}, $4<b_1<6$, so $b_1=5$. The lower bound $2u-2/u\leq5$ gives $u<2.851$. By \eqref{eq:second} and Bound 2 of Table \ref{tab:trace}, $0\leq b_2<2$; its parity gives $b_2=1$. Bound 3 shows that $q\leq2.9$ would give $b_2<1$, so $q>2.9$.
+
+Applying Lemma \ref{lem:loss} to $j=3$ and using Bounds 4--5 of Table \ref{tab:trace} gives
+\[
+45<q^3-q^{-3}+u^3-u^{-3}-B^3+B^{-3}
+\leq b_3<52,
+\]
+where the upper estimate uses the plus sign before $B^3-B^{-3}$. Since $b_3\equiv5\pmod3$, $b_3\in\{47,50\}$.
+
+For a polynomial of degree $n$ write $P^*(t)=t^nP(1/t)$ for its reverse. Let $\epsilon=P(0)\in\{\pm1\}$ and set
+\[
+F(t)=\epsilon P(t)/P^*(t)
+=\prod_{v:P(v)=0}\frac{1-t/v}{1-vt}.
+\]
+The expansion at zero of its logarithmic derivative is
+$F'(t)/F(t)=\sum_{j\geq1}b_jt^{j-1}$. Consequently the coefficient equations, using our three trace values, give
+\begin{equation}\label{eq:Fcoeff}
+F(t)=1+5t+13t^2+bt^3+O(t^4),\qquad b\in\{39,40\}.
+\end{equation}
+These equations concern only the first four coefficients; equivalently, they hold in the truncated formal power series ring.
+
+\section{Schur interpolation}
+
+Put $a=1/q$, so $1/3<a<10/29$. The rational function
+\[
+g(t)=\frac{a-t}{1-at}F(t)
+\]
+is a holomorphic contraction of the unit disk $\D=\{t:|t|<1\}$. To see this, factor $P(t)=(t-q)Q(t)$ to obtain $g(t)=-\epsilon Q(t)/Q^*(t)$. The roots of $Q$ all belong to $\D$, so its reverse has no zero on the closed disk. Its coefficients are real, which gives $|Q^*(t)|=|Q(t)|$ on $|t|=1$. The maximum modulus principle gives $|g|\leq1$ in $\D$. Furthermore $g(-c)=0$.
+
+We recall the elementary Schur step. For a holomorphic disk contraction $f$ with real $p=f(0)$ and $|p|<1$, the function
+\[
+\frac{f(t)-p}{t(1-pf(t))}
+\]
+extends across zero and is another contraction, by the disk automorphism taking $p$ to zero and Schwarz's lemma. If $|p|=1$, the contraction is constant by the maximum modulus principle.
+
+From \eqref{eq:Fcoeff}, the first four coefficients of $g$ are
+\[
+a,\quad a^2+5a-1,\quad a^3+5a^2+12a-5,\quad
+a^4+5a^3+12a^2+ab-5a-13.
+\]
+Set
+\[
+T=5a^3+7a^2-18a+5,\quad U=5a^3+17a^2+8a-5,
+\quad E=2a^2+5a-2.
+\]
+Starting at $p_0=a$, the next three Schur parameters, by formal division at zero, are
+\begin{align*}
+p_1&=\frac{a^2+5a-1}{1-a^2},\qquad
+p_2=-\frac{5a^4+12a^3+13a-5}{5aE},\\
+p_3&=\frac{\begin{gathered}25a^6+125a^5+(469-10b)a^4+(720-25b)a^3\\
+ +(10b-469)a^2+125a-25\end{gathered}}{TU}.
+\end{align*}
+For explicit verification, if $f(t)=\sum_{j=0}^rv_jt^j+O(t^{r+1})$ and $p=v_0$, write the transform as $\sum_{j=0}^{r-1}h_jt^j+O(t^r)$. Its coefficients satisfy
+\[
+(1-p^2)h_j=v_{j+1}+p\sum_{i=1}^jv_i h_{j-i}.
+\]
+Applying this recurrence successively gives the displayed parameters. Their denominators are justified by $T,U,E<0$ on the $a$ interval (Table \ref{tab:schur}). In particular $-1<p_1<1$ follows since its denominator is positive and $E<0$. The two bounds for $p_2$ follow from
+\[
+-5aE(1+p_2)=(a-1)T>0,\quad
+-5aE(1-p_2)=-(a+1)U>0.
+\]
+Thus three Schur transforms are permitted and $|p_3|\leq1$.
+
+If $b=40$, direct polynomial division gives
+\[
+p_3-1=\frac{5a(a^4-6a^2+5a-1)}{TU}>0
+\]
+(Table \ref{tab:schur}), a contradiction. Therefore $b=39$. In that case
+\begin{align*}
+p_3-1&=5aV(a)/(TU),\\
+p_3+1&=E(25a^4+60a^3-51a^2-65a+25)/(TU).
+\end{align*}
+The bounds on $p_3$, the positivity of $V'$ on the original $a$ interval, and the sign of the quartic in the second line on $[1/3,0.3359]$ give
+\begin{equation}\label{eq:smallbox}
+0.3359<a\leq a_0<0.342 .
+\end{equation}
+
+For $p,r\in[-1,1]$ put $S_p(r)=(p-cr)/(1-pcr)$. This maps $[-1,1]$ into itself, and is nonincreasing in $r$ (the derivative is $-c(1-p^2)/(1-pcr)^2$). The inverse Schur identity at $-c$ is precisely this map, so
+\begin{equation}\label{eq:lower}
+0=g(-c)\geq S_a\bigl(S_{p_1}(S_{p_2}(S_{p_3}(-1)))\bigr).
+\end{equation}
+In detail, if $|p_3|<1$ the fourth transform is contractive; its real value at $-c$ belongs to $[-1,1]$, and the composition of four nonincreasing maps is nondecreasing. If $|p_3|=1$, the third transform is constant, and $S_{p_3}$ is constant as well, giving the same conclusion.
+
+The right hand side of \eqref{eq:lower} equals $N(a,c)/D(a,c)$, where $N,D$ are the polynomials in Section \ref{sec:cert}. The denominator is positive on the box \eqref{eq:smallbox}, $1/3\leq c\leq0.359$ (Table \ref{tab:schur}). The numerator satisfies $N(a_0,c_0)=0$, by the polynomial identity \eqref{eq:ideal}. Moreover the divided differences of $N$ in its two variables, with the order in \eqref{eq:divdif}, are positive on the respective boxes in Table \ref{tab:schur}. Thus
+\[
+N(a,c)>N(a,c_0)\geq N(a_0,c_0)=0,
+\]
+contradicting \eqref{eq:lower}. This proves the middle-interval bound and completes the lower-bound part of Theorem \ref{thm:main}.
+
+\section{Sharpness}
+
+The original extremizers in \cite{HS} attain the bounds. For $m=1$ the dominant root of $X^2-X-1$ is the golden ratio. The polynomial is irreducible by the rational-root test and its other root has absolute value $c_1$. For $m\geq3$ put $M=m+1$. The polynomial $X^2-MX+1$ has nonsquare discriminant $M^2-4$ between $(M-1)^2$ and $M^2$. Its larger root belongs to $(M-1,M)$, the smaller being its reciprocal $c_m$. This gives the desired quadratic Pisot numbers.
+
+For $m=2$, let $q_0=1/a_0$ with $a_0,c_0$ from \eqref{eq:roots}. Then $P_0(q_0)=P_0(-c_0)=0$, by the two quartic equations in Section 4. The other two roots have sum $s=3-q_0+c_0$ and product $t=1/(q_0c_0)=a_0/c_0$. The rational isolating intervals imply
+\[
+2.9<q_0<3,\qquad 0<s<1/2,\qquad 9/10<t<1 .
+\]
+Therefore $s^2<4t$ and these other roots are a nonreal conjugate pair of modulus $\sqrt t<1$. The large root $q_0$ is simple, being distinct from $-c_0$ and the nonreal roots. If $P_0$ had a nonconstant monic integral factor not containing $q_0$, the absolute value of its nonzero constant coefficient would equal a product of root moduli all less than one. This is impossible for an integer. Gauss's lemma and simplicity therefore show $P_0$ is irreducible. Thus $q_0$ is Pisot and its conjugate $-c_0$ attains $c_2$. 
+
+\section{Exact algebraic certificates}\label{sec:cert}
+
+This section records the finite arithmetic used in Sections 4 and 5. Every terminating decimal is a rational number, not a floating-point approximation. For a polynomial $R$ on a rational box $\prod_i[l_i,h_i]$, substitute $x_i=l_i+(h_i-l_i)y_i$ and write
+\[
+R(\mathbf x)=r_{\mathbf0}+\sum_{\alpha\ne\mathbf0}r_\alpha\mathbf y^\alpha.
+\]
+As each monomial satisfies $0\leq\mathbf y^\alpha\leq1$, a certified lower bound on the entire box is
+\begin{equation}\label{eq:cert}
+\mathcal L(R)=r_{\mathbf0}+\sum_{\substack{\alpha\ne\mathbf0\\r_\alpha<0}}r_\alpha.
+\end{equation}
+The tables give conservative rational values strictly below $\mathcal L(R)$, calculated by expansion. For instance, on $[1/3,10/29]$ write $a=1/3+y/87$; then
+\[
+-T(a)=\frac{7780}{219501}
++\frac{5(1-y^3)}{658503}
++\frac{4(1-y^2)}{2523}+\frac{35y}{261},
+\]
+and \eqref{eq:cert} gives $7780/219501>1/100$.
+
+For Table \ref{tab:trace}, define (with $B=q/u$)
+\begin{align*}
+R_1&=(q-u)(1+1/q)(1+1/u),\\
+R_2&=q^2-q^{-2}-u^2+u^{-2}+B^2-B^{-2},\\
+R_{3,\pm}&=q^3-q^{-3}+u^3-u^{-3}\pm(B^3-B^{-3}).
+\end{align*}
+Multiplying by the displayed positive denominators makes each entry an ordinary polynomial. The bounds show the indicated rational functions obey the strict estimates used in Section 4.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{c|l|l|l|c}
+No.&Polynomial $R$&$q$ interval&$u$ interval&$\mathcal L(R)>$\\\hline
+1&$qu(1-R_1)$&$[2.7899,3]$&$[2.7899,3]$&5\\
+2&$q^2u^2(2-R_2)$&$[2.7899,3]$&$[2.7899,3]$&31\\
+3&$q^2u^2(1-R_2)$&$[2.7899,2.9]$&$[2.7899,3]$&13\\
+4&$q^3u^3(R_{3,-}-45)$&$[2.9,3]$&$[2.7899,2.851]$&415\\
+5&$q^3u^3(52-R_{3,+})$&$[2.9,3]$&$[2.7899,2.851]$&1000
+\end{tabular}
+\caption{Reciprocal trace bounds, with exact rational margins.}\label{tab:trace}
+\end{table}
+
+Next let $N(a,c)=\sum_{i,j=0}^4n_{ij}a^ic^j$ and
+$D(a,c)=\sum_{i,j=0}^4d_{ij}a^ic^j$, with coefficient arrays (rows indexed by $i$, columns by $j$, starting at zero)
+\[
+(n_{ij})=\begin{pmatrix}
+0&-5&7&18&5\\-5&25&-8&-59&-18\\
+18&-33&-51&8&7\\-7&4&33&25&5\\-5&7&18&5&0
+\end{pmatrix},\quad
+(d_{ij})=\begin{pmatrix}
+-5&-18&-7&5&0\\18&59&8&-25&5\\
+-7&-8&51&33&-18\\-5&-25&-33&-4&7\\0&-5&-18&-7&5
+\end{pmatrix}.
+\]
+Expansion shows that the composition in \eqref{eq:lower} is $N/D$: if $p=m/n$ and $r=k/l$, the next numerator and denominator can be taken as $ml-cn k$ and $nl-cmk$. Applying this four times to the listed parameters with $b=39$ and canceling the common nonzero factor gives the arrays. The endpoint identity is
+\begin{equation}\label{eq:ideal}
+(1+ac)N(a,c)=A(a,c)V(a)+H(a,c)W(c),
+\end{equation}
+where
+\begin{align*}
+A(a,c)&=a(5c^4+18c^3+7c^2-5c)
++5c^5+15c^4+2c^3+8c^2+10c-5,\\
+H(a,c)&=(1+c)(-3a^3-13a^2-10a+5).
+\end{align*}
+Define polynomials $J,K$ by the exact divisions
+\begin{equation}\label{eq:divdif}
+J(a,c,d)=\frac{N(a,c)-N(a,d)}{d-c},\qquad
+K(a,b,c)=\frac{N(a,c)-N(b,c)}{b-a}.
+\end{equation}
+The quotients at coincident arguments refer to their polynomial continuations. In Table \ref{tab:schur}, set
+\[
+\begin{aligned}
+I&=[1/3,10/29],& I_0&=[0.3359,0.342],\\
+C_0&=[1/3,0.359],& C_1&=[0.35843,0.35844].
+\end{aligned}
+\]
+The sign bounds below follow by the same expansion rule \eqref{eq:cert}.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l|l|c}
+Polynomial $R$&Box (ordered by the arguments)&$\mathcal L(R)>$\\\hline
+$-T(a)$&$I$&$1/100$\\
+$-U(a)$&$I$&$1/100$\\
+$-E(a)$&$I$&$1/100$\\
+$a^4-6a^2+5a-1$&$I$&$1/100$\\
+$25a^4+60a^3-51a^2-65a+25$&$[1/3,0.3359]$&$1/1000$\\
+$V'(a)$&$I$&$1$\\
+$D(a,c)$&$I_0\times C_0$&$1/100$\\
+$J(a,c,d)$&$I_0\times C_0\times C_0$&$1/100$\\
+$K(a,b,c)$&$I_0\times I_0\times C_1$&$1/100$
+\end{tabular}
+\caption{Schur obstruction: rational box certificates.}\label{tab:schur}
+\end{table}
+
+All calculations in the tables can be reproduced by polynomial arithmetic over $\Q$ using \eqref{eq:cert}. The accompanying \texttt{verify\_certificates.py} independently computes the rational lower bounds and checks the Schur parameter identities, the denominator clearing, the endpoint identity and the isolating intervals. The supplemental Lean proof proves sign inequalities by the same method: the negative monomials are rewritten as positive multiples of $1-\mathbf y^\alpha$ after moving their constants into the lower term.
+
+\section*{Formal verification and research disclosure}
+
+The full theorem and sharpness assertion have the Lean declaration names
+\begin{center}
+\texttt{HareSidorov.conj\_1\_1\_full}\\
+\texttt{HareSidorov.sharpness\_all\_intervals}
+\end{center}
+in the public repository \cite{code}. They quantify over algebraic integers and all roots of their minimal polynomials, with the quartic constant specified as an attained global minimum. The development uses Lean 4.36.0 and the Mathlib revision recorded in its lake manifest; the two selected solution declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The protected challenge file contains statement stubs, not the solution.
+
+This research, proof development, manuscript preparation and formalization used substantial contributions from OpenAI Codex and its research agents. The initial formal statement of the first and third clauses is credited to \texttt{@max-otc} in Open Math Agents (PR \#177647, see \cite{OMA}); the middle interval and full sharpness verification were added in the linked development. The extremal examples themselves were proposed by Hare and Sidorov, and we do not claim priority for their discovery. A literature search found no prior complete resolution of the conjecture as of the manuscript date; this is not an exhaustive priority guarantee. Machine checking and independent AI audits are not human peer review. This manuscript is a preprint prepared for mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{HS}
+K. G. Hare and N. Sidorov,
+\emph{Conjugates of Pisot numbers},
+Int. J. Number Theory \textbf{17} (2021), 1307--1321, DOI 10.1142/S1793042121500378.
+Preprint arXiv:2010.01511 (2020), Conjecture 1.1.
+
+\bibitem{Pan}
+W.-Y. Pan,
+\emph{The set of limit points for the conjugates of Pisot numbers},
+Int. J. Number Theory \textbf{21} (2025), 1207--1227,
+DOI 10.1142/S1793042125500630.
+
+\bibitem{OMA}
+J. Nistal, with OpenAI Codex,
+\emph{Solve open problem arxiv-2010.01511},
+Open Math Agents, pull request 177647 (2 Dec. 2026).
+\newline\texttt{github.com/lefttosolve2/open-math-agents/pull/177647}.
+\bibitem{code}
+J. Nistal, with OpenAI Codex,
+\emph{HareSidorovFull: machine-checked proof and sharpness}.
+Repository: \texttt{github.com/n1stal/conjecture-lab},\newline
+commit \texttt{e0ee6a5765de3b3b4145657eec94c40d8591ddb2},\newline
+directory \texttt{PalomarPackages/HareSidorovFull}.
+\end{thebibliography}
+\end{document}
