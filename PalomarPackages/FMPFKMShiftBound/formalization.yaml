@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "An obstruction to the printed shift bound in Ferroni–Morales–Panova Conjecture 6.9"
+  description: >-
+    The literal shift bound L=lambda_1 is false: every straight square of side
+    d>=3 has a negative integer root below -d, impossible for a nonempty sum
+    of monic products of equal degree with shifts 0,...,d. This is a correction
+    to the numerical bound as printed, not a refutation of a broader conjecture
+    allowing shifts up to lambda_1+ell(lambda)-2.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A17", "06A07", "52B20", "03B35"]
+sources:
+  - title: "Skew shapes, Ehrhart positivity, and beyond"
+    authors: ["Luis Ferroni", "Alejandro H. Morales", "Greta Panova"]
+    id: "https://doi.org/10.1112/plms.70204"
+    location: "Conjecture 6.9, arXiv:2503.16403v3 §6.2"
+    relationship: "formalizes"
+    note: "Disproves exactly the printed shift bound. Classical order-polynomial reciprocity gives the root obstruction; the Lean proof derives it directly from actual order-map counts by ideal inversion."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional literal disproof; infinite straight square family; broader corrected bound not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; pinned Mathlib"
+  notes: "Jaime directed and sponsored the work. AI agents derived and formally verified the proof."
+fidelity:
+  divergences: >-
+    The model represents ordinary included partitions by nonincreasing natural
+    sequences with trailing zeros and positive outer length. Cells have zero-based
+    row and column coordinates. The support module FKMFidelity proves equivalence
+    of the coordinatewise order to the adjacent-cell relations in the source,
+    with an explicit Fin.rev bijection from increasing maps to decreasing
+    plane partitions. The counting polynomial agrees at every natural t.
+    HasFKM uses a finite list (a multiset with arbitrary order) of nonnegative
+    exponent vectors indexed 0,...,L, with total degree |lambda/mu|.
+    The theorem negates precisely the source's universal statement.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Published Wiley text and arXiv v3 both state L=lambda_1; no correction or prior explicit counterexample found in the December 2 search. This likely reflects a printed bound oversight. No claim about authors' intent or a corrected conjecture."
+alignment:
+  namespace: "FKM"
+  statements:
+    - source: "Ferroni–Morales–Panova Conjecture 6.9 with the exact bound L=lambda_1 and lambda_1>=ell(lambda)"
+      lean: "FKM.conjecture_6_9_false"
+      module: "Solution"
+      status: "complete"
+    - source: "Infinite straight square family contradicting the same printed bound"
+      lean: "FKM.square_counterexamples"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Ferroni–Morales–Panova for the source conjecture; Stanley order-polynomial reciprocity; Fomin–Kirillov–Macdonald for straight shapes; Lean and Mathlib."
