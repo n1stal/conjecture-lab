@@ -14,6 +14,7 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | --- | --- | --- | --- |
 | [Dangniam–Han–Zhu: unbounded local measurement cover separation](catalogue/dangniam-han-zhu-unbounded-gap.md) | Full original conjecture disproof and stronger theorem | Hosted mechanical verification passed; not registered | — |
 | [Douai's global Ehrhart variance minimizer in every dimension n≥4](catalogue/douai-global-minimizer.md) | Full precise conjecture clause | Hosted mechanical verification passed; not registered | — |
+| [Polynomial amortized exact quantum-state mass production](catalogue/quantum-mass-production.md) | Full original state-preparation question | Hosted mechanical verification passed; not registered | [PDF](papers/quantum-mass-production/paper.pdf) · [LaTeX](papers/quantum-mass-production/paper.tex) |
 | [Sharp finite and asymptotic Randić bounds in terms of matching number](catalogue/akbari-randic-sharp.md) | Full conjecture and optimal asymptotic | Hosted mechanical verification passed; not registered | — |
 | [Cardoso's adverse-graph conjecture is false](catalogue/cardoso-adverse-graphs.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered | — |
 | [Three McDiarmid–Penman–Iliopoulos linear-extension conjectures](catalogue/mcdiarmid-penman-iliopoulos-extremal.md) | Three full conjecture clauses | Hosted mechanical verification passed; not registered | — |

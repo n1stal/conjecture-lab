@@ -1,0 +1,207 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,needspace}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Exact quantum mass production]{Polynomial amortized CNOT complexity of exact quantum state preparation}
+\author{Jaime Nistal}
+\date{2 December 2026. Research manuscript---no human peer review.}
+\subjclass[2020]{81P68, 68Q12}
+\keywords{quantum circuits, mass production, exact state preparation, diagonal unitaries, sorting networks}
+\begin{document}
+\begin{abstract}
+In the gate model consisting of arbitrary single-qubit gates and CNOTs, with clean ancillary qubits allowed and complexity measured by CNOT count, we show that the amortized cost of preparing arbitrarily many copies of an arbitrary \(m\)-qubit pure state is at most \(284(m+1)^4\). This answers affirmatively the unrestricted-copy state-preparation question posed in Kretschmer's \emph{Quantum Mass Production Theorems} (TQC 2023, Section 5), also formulated as OpenQuantumProblems A33. The key construction implements \(2^m\) parallel uses of any diagonal \(m\)-qubit unitary using \(O(2^m m^3)\) CNOTs. A reversible sorting network computes threshold counts in superposition; a telescoping identity encodes the required continuous phases as powers attached to the threshold ranks. All temporary qubits are uncomputed. This result concerns exact, not approximate, preparation and does not assume an oracle for the target state.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(C(\psi^{\otimes r})\) be the minimum CNOT count of a circuit preparing \(r\) copies of a prescribed normalized \(m\)-qubit pure state \(\psi\) from the all-zero state. The allowed elementary gates are CNOTs between arbitrary pairs of wires and arbitrary one-qubit unitaries. All extra wires are initialized to zero and must return to zero. No measurement or postselection is used. Classical preprocessing may depend on the state to be prepared; neither that preprocessing nor the description lengths of the one-qubit unitaries are charged. This is the exact gate model of Kretschmer \cite[Section~1.1]{Kretschmer}.
+
+Kretschmer proved that the cost of preparing \(r=2^{o(m/\log m)}\) copies is bounded by \((1+o(1))2^m\) CNOTs, essentially the worst-case cost of one copy. His Section~5 leaves open the regime of unrestricted \(r\), specifically whether the asymptotic cost per copy can be polynomial in \(m\), as in classical mass production. The precise state-preparation question also appears in OpenQuantumProblems A33 \cite{A33}, whose related source is IQOQI problem~16.
+
+\begin{theorem}\label{thm:main}
+For every \(m\ge 0\) and every normalized \(m\)-qubit complex pure state \(\psi\),
+\[
+ \lim_{r\to\infty}\frac{C(\psi^{\otimes r})}{r}
+ \le 284(m+1)^4.
+\]
+More concretely, \(2^m\) copies can be prepared with at most \(284\,2^m(m+1)^4\) CNOTs, and an arbitrary number of copies has a circuit satisfying
+\[
+ C(\psi^{\otimes r})\le
+ \left\lfloor\frac{r}{2^m}\right\rfloor 284\,2^m(m+1)^4+K(m),
+\]
+where \(K(m)\) is finite and independent of \(r\) and \(\psi\). The limit exists.
+\end{theorem}
+
+The result is a worst-case asymptotic per-copy bound. It uses exponential batch size and auxiliary space as functions of \(m\), which is permitted here; it does not give an efficient algorithm for one arbitrary state. It does not address the separate no-ancilla question, synthesis over a fixed finite gate alphabet, the IQOQI rotation-angle cost, or polynomial amortization for arbitrary (not necessarily diagonal) unitary transformations.
+
+\section{A reversible sorting primitive}\label{sec:sort}
+We first specify all reversible circuit costs that will be used. A Toffoli gate is charged at most eight CNOTs, a deliberately conservative bound: it can in fact be implemented exactly using six CNOTs, two Hadamards and seven one-qubit \(T,T^\dagger\) gates. For completeness, write \(\omega=(1+i)/\sqrt2\). Applying \(T=\diag(1,\omega)\) to the three bits and phases with exponents
+\[
+ a+b+c-(a\oplus b)-(a\oplus c)-(b\oplus c)
+       +(a\oplus b\oplus c)=4abc
+\]
+implements controlled-controlled-\(Z\). Here the three individual phases are applied directly; the two-bit parity \(a\oplus b\) is computed into \(b\), phased, and uncomputed with two CNOTs. The remaining three parity phases are obtained in order from \(c\oplus a\), \(c\oplus a\oplus b\), \(c\oplus b\), by CNOTs into \(c\), followed by one more CNOT restoring \(c\). Thus these take four CNOTs. Because \(\omega^4=-1\), conjugating the target by Hadamards gives exactly Toffoli, without an uncontrolled relative phase.
+
+A controlled swap of two bits \(a,b\) with control \(c\) is obtained by a CNOT from \(a\) to \(b\), a Toffoli from \(c,b\) to \(a\), and another CNOT from \(a\) to \(b\). Its charged cost is ten CNOTs.
+
+\begin{lemma}\label{lem:compare}
+Two \(k\)-bit unsigned keys can be compared coherently, XORing the strict comparison into one flag, with charged CNOT cost at most \(50k+1\) and all temporary carry bits restored to zero.
+\end{lemma}
+\begin{proof}
+Write the key bits in order from least to most significant as \(a_j,b_j\), \(0\le j<k\). Let \(g_0=0\), and compute \(g_{j+1}\) by
+\[
+ g_{j+1}=g_j\oplus a_jg_j\oplus b_jg_j\oplus a_j(1-b_j),
+\]
+where multiplication and addition here are Boolean AND and XOR. If \(a_j=b_j\), this leaves the comparison unchanged; otherwise it records \(a_j\). Thus \(g_k\) is the indicator that the first key is larger. To compute each new carry into a zero wire use one CNOT and three Toffolis, including an inverted-control Toffoli realized by two single-qubit NOTs. XOR \(g_k\) into the comparison flag, then reverse the carry computation. The keys and carries are restored exactly. The cost is \(2k(1+3\cdot8)+1=50k+1\). In particular the flag may be toggled even if it is not initially zero.
+\end{proof}
+
+We use a fixed sorting network on \(2^k\) positions, with at most \(k^2 2^k\) two-key comparison operations, each placing the smaller key first. Such networks follow from Batcher's odd--even mergesort \cite{Batcher}. Here are the relevant facts to make the counting and correctness explicit. Merge two sorted lists of length \(2^h\) by recursively merging their even-indexed and odd-indexed subsequences, interleaving the results, and then comparing the disjoint pairs of positions \((1,2),(3,4),\ldots\), with positions numbered from zero. The base case compares two items. To see correctness, apply any monotone threshold map to a binary alphabet; every comparison commutes with such a map. In the binary case each input list has an initial segment of zeros, and after the recursive merges the even-indexed subsequence has either as many zeros as the odd-indexed one or one or two more. The first two cases are already sorted after interleaving. In the third case the only inversion is a single adjacent pair at an odd position and the following even position, corrected by the final comparisons. An inversion in a nonbinary output would be detected by a threshold between its keys, proving correctness in general. The merge has at most \((h+1)2^h\) comparisons by induction from the recurrence \(M_h=2M_{h-1}+2^h-1\). Sorting recursively by halves and merging gives the stated loose bound.
+
+\Needspace{9\baselineskip}
+\section{Mass production of diagonal unitaries}
+Let \(D=2^m\), \(k=m+1\), and write \(\T=\{z\in\C:|z|=1\}\). For any prescribed function \(f:\{0,\ldots,D-1\}\to\T\), let \(U_f\ket{x}=f(x)\ket{x}\).
+
+\begin{lemma}\label{lem:diagonal}
+The unitary \(U_f^{\otimes D}\) can be implemented exactly using at most \(284D(m+1)^3\) CNOTs, with all auxiliary qubits returned to zero, on arbitrary input states of its \(Dm\) data qubits.
+\end{lemma}
+\begin{proof}
+It suffices to describe the action on computational-basis inputs \(x=(x_0,\ldots,x_{D-1})\), with each \(x_i\in\{0,\ldots,D-1\}\); this will determine the unitary on arbitrary superpositions.
+
+Arrange \(2D\) key registers of \(k\) bits. One register for each value \(v\) contains the fixed sentinel key \(2v\); the other \(D\) registers have the input keys \(2x_i+1\), formed by adjoining a low bit fixed at one to each input word. Initialize a \(k\)-bit payload at every record position \(j\) to the fixed integer \(j\). These constants require only one-qubit NOTs. For each comparison of the fixed sorting network, compute a fresh flag as in Lemma~\ref{lem:compare}, conditionally swap the key bits, and retain the flag. Thus the keys are sorted reversibly, while the initialized payloads are untouched during this phase. Equal input keys may occur and are not swapped by a strict comparison; their relative order is immaterial. Every sentinel key is distinct from all other keys.
+
+Let \(p_v\) be the position of sentinel \(2v\) in the sorted key array. Pass backwards through the comparison network, using each recorded flag to swap the \emph{payload} registers only, leaving the sorted keys and flags intact. The payload word that was initialized to \(j\) at sorted position \(j\) is thereby sent to the original record whose sorted position was \(j\). In particular the sentinel's original payload now contains \(p_v\). This is a coherent reversible computation. It is not a measurement or a classical sort of the quantum input. Denote the entire constant initialization, reversible sort and reverse payload routing by \(A\).
+
+At sorted position \(p_v\), exactly \(v\) sentinel keys and exactly
+\[
+ F_v=\#\{i:x_i<v\}
+\]
+input keys precede the sentinel, so \(p_v=v+F_v\). This formula holds even for repeated inputs. Set
+\[
+ g_v=\frac{f(v-1)}{f(v)}\quad(1\le v<D),\qquad
+ c=f(D-1)^D\prod_{v=1}^{D-1}g_v^{-v}.
+\]
+For any input tuple, telescoping gives
+\begin{align}
+ \prod_{i=0}^{D-1} f(x_i)
+ &= f(D-1)^D\prod_{v=1}^{D-1}g_v^{F_v}
+  =c\prod_{v=1}^{D-1}g_v^{p_v}.\label{eq:telescoping}
+\end{align}
+Indeed, each individual factor \(f(x_i)\) equals \(f(D-1)\prod_{v>x_i}g_v\). No approximation, classical data oracle, or binary approximation of an angle enters this identity.
+
+For each \(1\le v<D\) and each payload bit \(j\), apply the one-qubit gate \(\diag(1,g_v^{2^j})\) at bit \(j\) of the sentinel's original payload register. The resulting phase is \(g_v^{p_v}\). Apply also the scalar one-qubit unitary \(cI\) to an auxiliary wire. All these gates are permitted arbitrary one-qubit gates and cost zero CNOTs. Equation~\eqref{eq:telescoping} gives the desired phase. Finally apply \(A^{-1}\), the full reversal of the originally executed reversible operations. This restores the sorted keys, all payloads and flags, and all constant initializations to their original data-and-zero-ancilla configuration. For every computational-basis input, the combined circuit therefore acts as
+\[
+ \ket{x}\ket{0}_{\rm aux}\longmapsto
+ \left(\prod_i f(x_i)\right)\ket{x}\ket{0}_{\rm aux}.
+\]
+Linearity proves the claim on arbitrary superpositions and establishes exact clean-ancilla behavior.
+
+Each forward comparison costs at most \(50k+1+10k=60k+1\) CNOTs, including the key swap. The reverse payload routing costs another \(10k\) per comparison. Applying \(A\) and \(A^{-1}\) therefore costs at most
+\[
+ 2(70k+1) k^2 2^k\le 284Dk^3.
+\]
+The auxiliary registers are finite: \(O(Dk)\) key and payload bits, \(O(Dk^2)\) flags, and \(O(k)\) reusable carries suffice. The remaining operations cost no CNOTs.
+\end{proof}
+
+\section{From diagonal mass production to arbitrary states}
+We use standard conditional-rotation synthesis (cf.~\cite{SBM}). Write a normalized state as \(\psi=\sum_x\psi_x\ket{x}\), where the basis is labeled by binary words of length \(m\). For every prefix \(u\), let
+\[
+ P(u)=\sum_{x:\,x\text{ begins with }u}|\psi_x|^2.
+\]
+Here \(P(\varnothing)=1\). At level \(j=0,\ldots,m-1\), conditional on the first \(j\) bits being \(u\), rotate the next qubit from \(\ket{0}\) to
+\[
+ \sqrt{\frac{P(u0)}{P(u)}}\ket{0}
+ +\sqrt{\frac{P(u1)}{P(u)}}\ket{1}
+\]
+when \(P(u)>0\); if \(P(u)=0\), use the identity. These real rotations are rotations about the same \(Y\) axis, with angles depending on the prefix. The other qubits are unchanged. Induction on the prefix length gives amplitudes \(\sqrt{P(u)}\) on prefixes, and after all \(m\) levels gives amplitudes \(|\psi_x|\) on complete words. One final diagonal unitary multiplies each nonzero amplitude by \(\psi_x/|\psi_x|\), using phase 1 on zeros.
+
+Each conditional real rotation is an \(m\)-qubit diagonal unitary conjugated by fixed, one-qubit basis changes on its target, because all real rotations are diagonal in the same eigenbasis. The diagonal depends on the prefix and target eigenbit, and may ignore the other bits. Therefore there are at most \(m+1\) diagonal stages, interspersed with one-qubit gates. Applying Lemma~\ref{lem:diagonal} at each stage prepares \(D=2^m\) copies exactly with at most
+\[
+ 284D(m+1)^4
+\]
+CNOTs. All auxiliary qubits are clean after each diagonal stage.
+
+For completeness, a single arbitrary \(m\)-qubit diagonal is implementable with at most \(16m2^m\) charged CNOTs: for every basis word \(y\), compute the conjunction of the \(m\) tests \(x_j=y_j\) using zero ancillary carry wires (one Toffoli per test and an initial carry set to one), apply the required phase conditionally on the final carry, and uncompute. Thus arbitrary single-copy preparation has finite cost at most \(16m2^m(m+1)\), including the final diagonal; for \(m=0\) the scalar is applied to an auxiliary zero wire without CNOTs.
+
+For general \(r\), take \(\lfloor r/D\rfloor\) full batches and use this finite single-copy circuit on the remaining fewer than \(D\) copies. All these circuits act on disjoint data blocks and have clean ancillary space. We can take \(K(m)=16mD^2(m+1)\) in Theorem~\ref{thm:main}; the formal proof equivalently uses the explicit finite budget
+\[
+ K_{\rm Lean}(m)=16(m+1)\sum_{t=0}^{D-1}tm\,2^{tm},
+\]
+obtained by directly synthesizing the finite diagonal on each remainder size. Dividing the finite-copy bound by \(r\) gives the asserted upper bound on the limsup.
+
+To see that the limit exists, set \(a_r=C(\psi^{\otimes r})\) and \(a_0=0\). Disjoint concatenation of optimal circuits shows that \(a_{r+s}\le a_r+a_s\). For any fixed positive integer \(t\), division of \(r\) by \(t\) gives
+\[
+ \frac{a_r}{r}\le \frac{a_t}{t}+\frac{\max_{0\le s<t}a_s}{r}.
+\]
+Consequently the limsup is at most \(\inf_{t\ge1}a_t/t\), and the liminf is at least the same number by its definition. This proves the existence and upper bound claimed in Theorem~\ref{thm:main}.
+
+\section{Related work, model, and verification status}
+Reversible networks for parallel coherent memory access precede the present work. In particular Beals, Brierley, Gray, Harrow, Kutin, Linden, Shepherd and Stather \cite[Theorem~5 and Section~4.3]{Beals} use sorted request and data packets, recorded comparison bits, and reversible routing to perform simultaneous lookups of finite-width registers, including repeated addresses. We make no novelty claim for reversible sorting or parallel addressing. The present use of the network is to compute sentinel ranks; the multiplicative threshold identity \eqref{eq:telescoping} encodes arbitrary exact continuous phases through a finite list of one-qubit phase gates, without loading an approximation of their values into binary registers. A finite-width classical-data lookup alone does not implement arbitrary continuous phase values exactly. The source model explicitly allows these prescribed one-qubit gates, rather than charging the number of bits used to describe them.
+
+Gosset, Kothari and Wu \cite[Section~2.2, Fact~2.6 and Theorem~1.4]{GKW} provide a particularly close conceptual precursor: to mass-produce a single-qubit diagonal unitary they compute the Hamming weight of the repeated input exactly, apply the corresponding phase, and uncompute. Their phase-synthesis bound concerns approximation in the Clifford+\(T\) gate set. Our threshold counts generalize the binary-alphabet Hamming weight to arbitrary \(m\)-bit labels while controlling the cost of computing all counts through sorting. The phase gates are exact in the present arbitrary-one-qubit-gate model; the result is not an approximate \(T\)-count claim.
+
+Huggins, Khattar and Wiebe \cite[Theorem~1, Proposition~3, Appendix~B.5]{Huggins} develop a recursive mass-production method for QROM, based on Kretschmer's and Uhlig's approaches. Their large-copy proposition gives a total cost of order \(\widetilde\Theta(3^n)\) for \(2^{n-a}\) queries of an \(n\)-bit-address oracle with fixed output width; their state-preparation extraction concerns approximation with an explicit error parameter. The construction here gives a different, polynomial-amortized bound in the unrestricted-copy exact CNOT state-preparation model. It does not claim improved small-batch implementations, or an improvement in a fault-tolerant fixed-gate cost model.
+
+\textbf{Formal verification.} The formal development in Lean 4.36.0 with Mathlib uses actual complex amplitudes and a list of the allowed elementary gates with proved unitary validity. It verifies the fixed network, rank formula, exact phase product, clean auxiliary-wire preparation and restoration, normalized-state factorization, and finite block composition. The exact exported declaration \texttt{QuantumGate.mass\_production\_limit} proves the existence of the limit of the minimum CNOT count per copy and its bound in Theorem~\ref{thm:main}, using only the standard Lean axioms. Two supporting declarations are \texttt{QuantumGate.mass\_production\_all} and \texttt{MassProduction.diagonal\_bound}. Three strict local source-only replays passed all 31 modules; the challenge/solution statement and recursively reachable model definitions matched exactly. The selected theorem uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The hosted source is pinned to commit
+\begin{center}
+\href{https://github.com/n1stal/conjecture-lab/tree/4a24b4ef7efecbf85ad2987b968c03e83ea99da4/PalomarPackages/QuantumMassProduction}{\texttt{4a24b4ef7efecbf85ad2987b968c03e83ea99da4}}.
+\end{center}
+The local sealed archive SHA-256 is
+\begin{center}
+\texttt{\small 89bafe3a801add74755300b627dc3e386e}\\[-1pt]
+\texttt{\small 091ce7a312807b452a4391d3186ca8}.
+\end{center}
+Independent hosted verification at this exact source pin passed (Lean, nanoda, and con-ron, with zero errors); see \href{https://github.com/n1stal/conjecture-lab/actions/runs/46954988591}{verification run 46954988591}. No human peer review or editorial acceptance is claimed.
+
+\section*{Acknowledgements}
+The mass-production problem is due to William Kretschmer, and reversible parallel memory routing is due to Beals et al. The author directed this research with mathematical and formalization assistance from OpenAI Codex and Dot agents.
+
+\begin{thebibliography}{9}
+\bibitem{Batcher}
+K.~E. Batcher, \emph{Sorting networks and their applications},
+Proc. AFIPS Spring Joint Computer Conference \textbf{32} (1968), 307--314.
+\href{https://doi.org/10.1145/1468075.1468121}{doi:10.1145/1468075.1468121}.
+
+\bibitem{Beals}
+R. Beals, S. Brierley, O. Gray, A. Harrow, S. Kutin, N. Linden, D. Shepherd and M. Stather,
+\emph{Efficient distributed quantum computing},
+Proc. Royal Soc. A \textbf{469} (2013), 20120686.
+\href{https://arxiv.org/abs/1207.2307v2}{arXiv:1207.2307v2}.
+
+\bibitem{Kretschmer}
+W. Kretschmer, \emph{Quantum mass production theorems},
+18th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2023),
+LIPIcs \textbf{266}, 10:1--10:11.
+\href{https://arxiv.org/abs/2212.14399v2}{arXiv:2212.14399v2}.
+
+\bibitem{Huggins}
+W.~J. Huggins, T. Khattar and N. Wiebe,
+\emph{Productionizing quantum mass production},
+preprint (2025).
+\href{https://arxiv.org/abs/2506.00132v1}{arXiv:2506.00132v1}.
+
+\bibitem{GKW}
+D. Gosset, R. Kothari and K. Wu,
+\emph{Quantum state preparation with optimal T-count},
+Quantum \textbf{10} (2026), 2168.
+\href{https://doi.org/10.22331/q-2026-07-22-2168}{doi:10.22331/q-2026-07-22-2168};
+\href{https://arxiv.org/abs/2411.04790v3}{arXiv:2411.04790v3}.
+
+\bibitem{SBM}
+V.~V. Shende, S.~S. Bullock and I.~L. Markov,
+\emph{Synthesis of quantum-logic circuits},
+IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst. \textbf{25} (2006), 1000--1010.
+\href{https://arxiv.org/abs/quant-ph/0406176}{arXiv:quant-ph/0406176}.
+
+\bibitem{A33}
+OpenQuantumProblems,
+\emph{A33: Quantum mass production: the cost of many copies of a state}.
+\href{https://openquantumproblems.com/p/A33}{openquantumproblems.com/p/A33},
+accessed 2 December 2026.
+\end{thebibliography}
+\end{document}
