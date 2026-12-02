@@ -4,7 +4,7 @@
 
 **Scope.** Both length families of Conjecture 4.4 are classified for every n≥3; the respective labelled counts are n!·2^(n−1) and n!.
 
-**Status:** Production mechanical verification passed; awaiting editorial review.
+**Status:** Production mechanical verification passed; editorial service failed.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`08540b2bcad897a038a3ab59add99b44300b9a92`](https://github.com/n1stal/conjecture-lab/tree/08540b2bcad897a038a3ab59add99b44300b9a92)

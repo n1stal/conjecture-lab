@@ -4,7 +4,7 @@
 
 **Scope.** For every positive dimension, the normalized Ehrhart variance excess of reflexive lattice polytopes has an attained positive rational minimum, and these minima form a nonincreasing sequence as dimension rises. This proves all of clause (1), without external volume or classification assumptions. Clause (2) remains open.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`d6e50f978cb0fa3b13c3ac3a3fdfda6604856ec2`](https://github.com/n1stal/conjecture-lab/tree/d6e50f978cb0fa3b13c3ac3a3fdfda6604856ec2)

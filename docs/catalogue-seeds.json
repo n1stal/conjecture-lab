@@ -117,7 +117,7 @@
         "Borda.Draft.conjecture_4_4",
         "Borda.Draft.conjecture_4_4_counts"
       ],
-      "verification": "production_mechanical_pass",
+      "verification": "production_mechanical_pass_review_failed",
       "preflight": 46790867189,
       "priority": 70,
       "date": "2026-12-02"
@@ -370,7 +370,7 @@
       "theorems": [
         "SZ.conjecture_1_1_iv"
       ],
-      "verification": "local_lean_checked",
+      "verification": "hosted_mechanical_pass",
       "preflight": 46811369967,
       "priority": 4,
       "date": "2026-12-02"
@@ -389,9 +389,113 @@
       "theorems": [
         "DouaiProblem.douai_conjecture_3_12_1"
       ],
-      "verification": "local_lean_checked",
+      "verification": "hosted_mechanical_pass",
       "preflight": 46811581494,
       "priority": 6,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "castano-bernard-luca-partition-monotonicity",
+      "title": "Castaño-Bernard–Luca eventual partition-ratio conjecture is false",
+      "scope": "A single infinite set of positive allowed parts, containing 1 and satisfying every Bateman–Erdős property P_j, makes the original ratio at k=0 fail eventual strict decrease. In fact, the restricted partition function fails non-strict log-concavity at arbitrarily large indices. This is a full counterexample to Conjecture 1, not the Petersson limit theorem.",
+      "kind": "Full conjecture disproof",
+      "source": "https://doi.org/10.1142/S1793042121500408",
+      "location": "Section 4, Conjecture 1",
+      "commit": "ceb1b771efae3f604313a789495fb840acccbb52",
+      "project": "PalomarPackages/CastanoBernardLuca",
+      "theorems": [
+        "CBL.conjecture_1_false",
+        "CBL.infinitely_many_logconvex_indices"
+      ],
+      "verification": "hosted_mechanical_pass",
+      "preflight": 46813393893,
+      "priority": 9,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "freschi-poset-saturation-sqrt",
+      "title": "Square-root induced saturation is sharp for a fixed forbidden poset family",
+      "scope": "There exists one fixed finite forbidden family with induced saturation number Θ(√n) for all sufficiently large n: every saturated family satisfies n≤|F|², and for n≥9 there is one with |F|≤8⌊√n⌋+2. Resolves the question after Theorem 3.3 and refutes even the bounded-or-linear generalization for forbidden families, not the single-poset conjecture.",
+      "kind": "Full open question",
+      "source": "https://arxiv.org/html/2207.03974v4#S3",
+      "location": "Question following Theorem 3.3",
+      "commit": "4ff79c40687a458b53ba1ba7367288f892264122",
+      "project": "PalomarPackages/PosetSqrt",
+      "theorems": [
+        "SatSquare.result",
+        "SatSquare.dichotomy_false"
+      ],
+      "verification": "hosted_mechanical_pass",
+      "preflight": 46814836188,
+      "priority": 7,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cdl-distance-multiplicity-zigzag",
+      "title": "Clemen–Dumitrescu–Liu Problem 5.2: zigzag configurations",
+      "scope": "For every n≥6, the points (i,i mod 2) have the full distance multiplicity profile (n−1,…,1) but lie in neither a line nor a circle plus one exceptional point. This answers the source's first Problem 5.2 negatively outside all three proposed families. Prior Erdős #958 disproof and source's second answer are credited.",
+      "kind": "Full open question",
+      "source": "https://arxiv.org/html/2505.04283v5#S5",
+      "location": "Problem 5.2, first question",
+      "commit": "741644fbb976ec694f05f0e0129417563390084f",
+      "project": "PalomarPackages/CDLZigzag",
+      "theorems": [
+        "CDLZigzag.source_problem_5_2_false",
+        "CDLZigzag.all_n_counterexample"
+      ],
+      "verification": "hosted_mechanical_pass",
+      "preflight": 46814661409,
+      "priority": 30,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "mcdiarmid-penman-iliopoulos-extremal",
+      "title": "Three McDiarmid–Penman–Iliopoulos linear-extension conjectures",
+      "scope": "For every n and k≥2, balanced antichain ordinal sums and disjoint chain unions attain the exact extremal linear-extension bounds under their comparable-pair thresholds. The minimum at density 1/k has nth root tending to k. Proves original 12(b), 13(b), and 13(a), without claiming 12(a) as printed.",
+      "kind": "Three full conjecture clauses",
+      "source": "https://doi.org/10.1007/s11083-017-9439-y",
+      "location": "Section 7, Conjectures 12(b), 13(b), 13(a)",
+      "commit": "d9bf7ec33d4c6ab56fa0c8031c225852036874c3",
+      "project": "PalomarPackages/MPIExtremal",
+      "theorems": [
+        "MPI.conjecture_12_b_exact",
+        "MPI.conjecture_13_b_exact",
+        "MPI.conjecture_13_a_exact"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": 46815935836,
+      "priority": 3,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "cape-zemel-key-polynomials",
+      "title": "Cape–Zemel quadratic monotonicity and cubic counterexample",
+      "scope": "Proves Conjecture 6.2 in stronger arbitrary-label form without the ascent hypothesis, using exact Demazure recursion and harmonic spaces. Disproves Conjecture 6.4 even for three distinct heights: w=465231, heights (1,4,5), content (1,1,2,2,2,2), cubic coefficient 1 outside the conjectured support. No claim about 6.1.",
+      "kind": "Full proof and disproof",
+      "source": "https://arxiv.org/html/2411.08465v1#S6",
+      "location": "Conjectures 6.2 and 6.4",
+      "commit": "41b53a984e15cb009f91f163890ecd9a92252e2e",
+      "project": "PalomarPackages/CapeZemel",
+      "theorems": [
+        "CapeZemel.source_conjecture62",
+        "CapeZemel.sourceMultiplicity_independent",
+        "CapeCubic.not_source_conjecture64",
+        "CapeCubic.witness_cubic",
+        "CapeCubic.witness_not_candidate"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": 46815940736,
+      "priority": 5,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
       "date": "2026-12-02"
     }
   ],
