@@ -1,0 +1,76 @@
+version: "v0.4"
+project:
+  name: "A zigzag counterexample to Clemen–Dumitrescu–Liu Problem 5.2"
+  description: >-
+    Negatively answers the first question of Problem 5.2 in On multiplicities
+    of interpoint distances. For every n at least six, the points
+    (i, i modulo 2), 0 ≤ i < n, have the exact descending multiplicity
+    profile (n−1, n−2, ..., 1) but cannot be contained in any affine line
+    or any circle with one exceptional point. In particular they are
+    outside all three equal-step families in the authors' Figure 3.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D99", "03B35"]
+sources:
+  - title: "On multiplicities of interpoint distances"
+    authors: ["Felix Christian Clemen", "Adrian Dumitrescu", "Dingyuan Liu"]
+    id: "https://arxiv.org/abs/2505.04283v5"
+    location: "Section 5, Problem 5.2, first question (Figure 3)"
+    relationship: "formalizes"
+    note: >-
+      Published in Acta Mathematica Academiae Scientiarum Hungaricae 177
+      (2025), 231–245, DOI 10.1007/s10474-025-01562-y. Problem 5.2's first
+      question strengthens original Erdős #958 by adding the authors'
+      own arc-and-center example (Observation 5.1). The second question
+      is already answered in their Proposition 5.3. This work addresses
+      only the previously posed first question, not an original solution
+      of Erdős #958 or of the second question. Prior Lean formalization
+      of the original Erdős #958 arc-and-center example is Palomar
+      PALOMAR-2026-10-05-000004 (linrock/math-proofs).
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full unconditional negative answer to Problem 5.2's first question; a uniform construction for all n≥6 and broader geometric exclusions."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents developed, formalized and checked it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    An n-point planar set is an injectively indexed function Fin n →
+    EuclideanSpace ℝ (Fin 2). Each unordered pair of points is counted
+    exactly once by its smaller index. Source multiplicity profile is
+    expressed by n−1 distinct distances and image of the frequency
+    exactly Icc 1 (n−1); together these mean every frequency 1 through n−1
+    occurs exactly once. EquispacedLine and EquispacedCircle describe
+    equal-step sets as ranges independently of labeling; EquispacedArcCenter
+    includes the center and the equal-angular-step range of n−1 points.
+    It permits any positive radius and any nonzero angular step, a
+    larger family than the source's short unit-radius arc. The stronger
+    theorem excludes even any circle with one arbitrary extra point
+    and any nontrivial affine linear equation. The proof uses actual
+    Euclidean distances, not a proxy metric.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Source and prior-art audit performed against latest arXiv v5, indexed literature and public GitHub search. No prior answer to first question of Problem 5.2 found; no human peer review or endorsement claimed."
+alignment:
+  namespace: "CDLZigzag"
+  statements:
+    - source: "Clemen, Dumitrescu and Liu, Problem 5.2, first question"
+      lean: "CDLZigzag.source_problem_5_2_false"
+      module: "Solution"
+      status: "complete"
+    - source: "Uniform stronger counterexamples at every cardinality n ≥ 6"
+      lean: "CDLZigzag.all_n_counterexample"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Clemen, Dumitrescu and Liu for posing the strengthened classification and their earlier two-row and arc-center constructions; Erdős for the original problem; linrock/math-proofs for the prior formalization of original #958; Lean and Mathlib communities."
