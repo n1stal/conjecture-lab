@@ -9,7 +9,9 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-beka-c511</code> | [61547c5](https://github.com/n1stal/conjecture-lab/tree/61547c5decdee20dd8b049fbc28c45b75caaacd6) |
 | <code>palomar/preflight-borda-drafts</code> | [08540b2](https://github.com/n1stal/conjecture-lab/tree/08540b2bcad897a038a3ab59add99b44300b9a92) |
 | <code>palomar/preflight-brandt-boundary</code> | [9091ad1](https://github.com/n1stal/conjecture-lab/tree/9091ad1945b435646a69bf78e3b19803aada8cf6) |
+| <code>palomar/preflight-braun-ehrhart</code> | [6691aae](https://github.com/n1stal/conjecture-lab/tree/6691aae866d9d02e39b1c95037bd7cc20ff9b556) |
 | <code>palomar/preflight-building-lattice</code> | [fcb63de](https://github.com/n1stal/conjecture-lab/tree/fcb63dea4d8502831e49c6c37eca36161e515391) |
+| <code>palomar/preflight-building-lattice-v2</code> | [41dcc5d](https://github.com/n1stal/conjecture-lab/tree/41dcc5d63ee5348ffa2f768bdd9538e43c59c550) |
 | <code>palomar/preflight-cape</code> | [41b53a9](https://github.com/n1stal/conjecture-lab/tree/41b53a984e15cb009f91f163890ecd9a92252e2e) |
 | <code>palomar/preflight-cape-v3</code> | [a3ff3c5](https://github.com/n1stal/conjecture-lab/tree/a3ff3c58d1ba1027493b9797c3257cc7f2d839f3) |
 | <code>palomar/preflight-cardoso</code> | [4eb474b](https://github.com/n1stal/conjecture-lab/tree/4eb474bdc2dd04c58328a93b948e8361d768e0d5) |
@@ -38,6 +40,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-ferroni-independence-v2</code> | [08e69f4](https://github.com/n1stal/conjecture-lab/tree/08e69f445374f99d4ab948cb054800aba2b91459) |
 | <code>palomar/preflight-ferroni-independence-v3</code> | [cbb4db6](https://github.com/n1stal/conjecture-lab/tree/cbb4db608f0ba5fa54652df0e19c014842bea4a7) |
 | <code>palomar/preflight-fmp-fkm-shift</code> | [d056198](https://github.com/n1stal/conjecture-lab/tree/d0561981b55434cc0236d6eaa73bf00a09a2e8d1) |
+| <code>palomar/preflight-fmp-fkm-shift-v2</code> | [7c7a2d5](https://github.com/n1stal/conjecture-lab/tree/7c7a2d5cfea59ebd964e63db67244e0de7ca2a9c) |
 | <code>palomar/preflight-fmp-order-roots</code> | [faed3eb](https://github.com/n1stal/conjecture-lab/tree/faed3eb20c66038f969dbf9e35ff64892d31a543) |
 | <code>palomar/preflight-fmp-shifted-skew</code> | [457b36d](https://github.com/n1stal/conjecture-lab/tree/457b36dbf30b224de8104f5d8a69ce00bca2f12b) |
 | <code>palomar/preflight-fork-family</code> | [86f4442](https://github.com/n1stal/conjecture-lab/tree/86f44421d6f6e3969fc53dcd5cf962832cfd104c) |
