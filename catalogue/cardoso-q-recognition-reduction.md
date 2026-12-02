@@ -4,7 +4,7 @@
 
 **Scope.** For every linear cubic 3-dimensional matching instance the conflict graph is 6-regular with least eigenvalue −3 and QP value N; Q membership holds exactly when a perfect matching exists. Lean verifies the full reduction equivalence and parameters. The written NP-completeness consequence uses cited prior matching hardness and a PSD certificate, not a separate Lean complexity theorem.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`8d5feb6f5d8e2d2e0697a8dea3de43e50a5b7df5`](https://github.com/n1stal/conjecture-lab/tree/8d5feb6f5d8e2d2e0697a8dea3de43e50a5b7df5)
