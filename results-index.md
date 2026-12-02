@@ -12,6 +12,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Stanley–Zanello’s 2017 Gaussian-polynomial unimodality conjecture](catalogue/stanley-zanello-unimodality.md) | Full conjecture | Hosted mechanical verification passed; not registered |
 | [Cape–Zemel quadratic monotonicity and cubic counterexample](catalogue/cape-zemel-key-polynomials.md) | Full proof and disproof | Hosted mechanical verification passed; not registered |
 | [Douai’s exact optimal universal reflexive-polytope variance gap](catalogue/douai-sharp-variance.md) | Full open problem and sharpness | Hosted mechanical verification passed; not registered |
+| [Ferroni–Morales–Panova printed shift bound obstruction](catalogue/fmp-printed-shift-bound.md) | Printed-bound disproof | Hosted mechanical verification passed; not registered |
 | [Chan–Pak unrestricted relative linear-extension size bound is false](catalogue/chan-pak-relative-gap.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity](catalogue/douai-dimension-monotonicity.md) | Full conjecture clause | Hosted mechanical verification passed; not registered |
 | [Unconditional sharpened Björner–Wachs order-polynomial inequality](catalogue/chan-pak-panova-sharp-bw.md) | Full open question | Hosted mechanical verification passed; not registered |
@@ -28,9 +29,11 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Deb–Sokal higher-order Stirling subset obstructions](catalogue/deb-sokal-subset-obstructions.md) | Two full source assertions | Hosted mechanical verification passed; not registered |
 | [Brignall–Marchant increasing-oscillation Möbius formula and Conjecture 21](catalogue/oscillation-mobius.md) | Full conjecture disproof and general formula | Hosted mechanical verification passed; not registered |
 | [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Hosted mechanical verification passed; not registered |
+| [Coron–Ferroni–Li flag and complete building-set lattice structure](catalogue/coron-ferroni-li-building-lattice.md) | Full sublattice question resolution | Hosted mechanical verification passed; not registered |
 | [Deb–Sokal ordered phylogenetic-tree total positivity](catalogue/deb-sokal-ordered-tree-tp.md) | Two full conjecture clauses | Hosted mechanical verification passed; not registered |
 | [Ferroni–Schröter face-vector prefix problem: negative answer](catalogue/ferroni-schroeter-face-prefix.md) | Full open problem resolution | Hosted mechanical verification passed; not registered |
 | [Ferroni–Morales–Panova shifted skew order-polynomial positivity](catalogue/fmp-shifted-skew.md) | Full affirmative conjecture | Hosted mechanical verification passed; not registered |
+| [Braun et al. normalized Ehrhart accumulation laws](catalogue/braun-ehrhart-accumulation.md) | Full geometric open problem resolution | Hosted mechanical verification passed; not registered |
 | [Ferroni–Morales–Panova: all order-polynomial root counts](catalogue/fmp-order-polynomial-root-counts.md) | Complete open question and strengthening | Hosted mechanical verification passed; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; editorial service failed |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
