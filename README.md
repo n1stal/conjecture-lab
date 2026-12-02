@@ -158,10 +158,12 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-grid-cayley</code> | [65c236d](https://github.com/n1stal/conjecture-lab/tree/65c236d2cb5c414a8404611b7e7d9645f002332b) |
 | <code>palomar/preflight-guiduli</code> | [1f2824b](https://github.com/n1stal/conjecture-lab/tree/1f2824b9725c6eb76f2f5fbe89644023cc6ba81f) |
 | <code>palomar/preflight-guiduli-v2</code> | [2e1b4b5](https://github.com/n1stal/conjecture-lab/tree/2e1b4b5b6d56b9394d291cbfe266f32e1414facf) |
+| <code>palomar/preflight-hansen-lucas-products</code> | [3f36e2e](https://github.com/n1stal/conjecture-lab/tree/3f36e2e60ec359981887e61001d46d07993110fe) |
 | <code>palomar/preflight-hansen-lucas-ratio</code> | [988082d](https://github.com/n1stal/conjecture-lab/tree/988082d140f744971b1308d59bd9603a9e697d25) |
 | <code>palomar/preflight-hegarty</code> | [dc30622](https://github.com/n1stal/conjecture-lab/tree/dc3062288653272dea87425e04696817cfa0094d) |
 | <code>palomar/preflight-inverse-z-glued-cycles</code> | [0171bab](https://github.com/n1stal/conjecture-lab/tree/0171bab02e610a7f6ccc679903b6157c152dc5b6) |
 | <code>palomar/preflight-inverse-z-paired-graphs</code> | [c520189](https://github.com/n1stal/conjecture-lab/tree/c520189840961d63786893e54031b08dd81a7100) |
+| <code>palomar/preflight-jiang-polyanskii-c</code> | [23673de](https://github.com/n1stal/conjecture-lab/tree/23673de83ad71f15e0e8ec378597be18496ebdd4) |
 | <code>palomar/preflight-kurz</code> | [7418586](https://github.com/n1stal/conjecture-lab/tree/741858683d75786b890d8b0a9541ee7bc078f119) |
 | <code>palomar/preflight-ler</code> | [a1c4852](https://github.com/n1stal/conjecture-lab/tree/a1c4852cf17758e910b87c68a808b66ec9b25694) |
 | <code>palomar/preflight-liwski-mohammadi</code> | [9de88c6](https://github.com/n1stal/conjecture-lab/tree/9de88c6caa4b3c92af1747503daa4126aaf0ad3b) |
