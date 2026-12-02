@@ -4,19 +4,28 @@ These source snapshots include experiments, preflights and earlier versions of p
 
 | Branch | Source commit |
 | --- | --- |
+| <code>palomar/preflight-awan-q4</code> | [00aa10a](https://github.com/n1stal/conjecture-lab/tree/00aa10a6b41bebc610b5935729de3f005af796d9) |
 | <code>palomar/preflight-beka-c511</code> | [61547c5](https://github.com/n1stal/conjecture-lab/tree/61547c5decdee20dd8b049fbc28c45b75caaacd6) |
+| <code>palomar/preflight-borda-drafts</code> | [08540b2](https://github.com/n1stal/conjecture-lab/tree/08540b2bcad897a038a3ab59add99b44300b9a92) |
+| <code>palomar/preflight-brandt-boundary</code> | [9091ad1](https://github.com/n1stal/conjecture-lab/tree/9091ad1945b435646a69bf78e3b19803aada8cf6) |
 | <code>palomar/preflight-cazenave-c2</code> | [2a5b608](https://github.com/n1stal/conjecture-lab/tree/2a5b608164c4579d7816f2fc9e15332b0321527f) |
+| <code>palomar/preflight-cazenave-rank</code> | [b3df77d](https://github.com/n1stal/conjecture-lab/tree/b3df77d871e2ef0702b26219c9bc060c37897c32) |
 | <code>palomar/preflight-chen-c4</code> | [519eaf6](https://github.com/n1stal/conjecture-lab/tree/519eaf69d1aa38f53663759817c66aee8f105698) |
 | <code>palomar/preflight-coin-family</code> | [2be8139](https://github.com/n1stal/conjecture-lab/tree/2be8139b53f316fe27e6dab873febeaae28b4908) |
 | <code>palomar/preflight-coin-family-v2</code> | [8e6457d](https://github.com/n1stal/conjecture-lab/tree/8e6457de04c0712a02123c07af9594ac5a6509d2) |
 | <code>palomar/preflight-coin-seven</code> | [65752dd](https://github.com/n1stal/conjecture-lab/tree/65752ddca94f0e646e4e807cb821bfe540946fee) |
+| <code>palomar/preflight-doublestar</code> | [8db951e](https://github.com/n1stal/conjecture-lab/tree/8db951eb02ad185ee4b2a2a0377572dfbcc04708) |
 | <code>palomar/preflight-erdos617-pair-bound</code> | [90304d3](https://github.com/n1stal/conjecture-lab/tree/90304d37dd3d5478054e5c3227465a9817fe297d) |
 | <code>palomar/preflight-erdos617-pair-star</code> | [ffd0c62](https://github.com/n1stal/conjecture-lab/tree/ffd0c62d08aa36ec491dce19720ad707dc1536df) |
 | <code>palomar/preflight-erdos617-pair-star-double</code> | [581978b](https://github.com/n1stal/conjecture-lab/tree/581978b88cb7651e02715678c6e073dfc5776748) |
 | <code>palomar/preflight-four-terminal-packing</code> | [a82e9bf](https://github.com/n1stal/conjecture-lab/tree/a82e9bfeaf6622cf3cfcbaffe29c8cdfda3ee3f7) |
 | <code>palomar/preflight-four-terminal-separators</code> | [99f1d53](https://github.com/n1stal/conjecture-lab/tree/99f1d53ebec3ea23f41e2f3a26b7b11a16b36423) |
+| <code>palomar/preflight-hegarty</code> | [dc30622](https://github.com/n1stal/conjecture-lab/tree/dc3062288653272dea87425e04696817cfa0094d) |
 | <code>palomar/preflight-inverse-z-glued-cycles</code> | [0171bab](https://github.com/n1stal/conjecture-lab/tree/0171bab02e610a7f6ccc679903b6157c152dc5b6) |
 | <code>palomar/preflight-inverse-z-paired-graphs</code> | [c520189](https://github.com/n1stal/conjecture-lab/tree/c520189840961d63786893e54031b08dd81a7100) |
+| <code>palomar/preflight-kurz</code> | [7418586](https://github.com/n1stal/conjecture-lab/tree/741858683d75786b890d8b0a9541ee7bc078f119) |
+| <code>palomar/preflight-ouyang</code> | [d727033](https://github.com/n1stal/conjecture-lab/tree/d727033b29d0ef82b321ff59592e17416562b6ec) |
+| <code>palomar/preflight-pisot-full</code> | [e0ee6a5](https://github.com/n1stal/conjecture-lab/tree/e0ee6a5765de3b3b4145657eec94c40d8591ddb2) |
 | <code>palomar/preflight-problem-21</code> | [20eac3f](https://github.com/n1stal/conjecture-lab/tree/20eac3fcc461798315a036e3bc4a540840f3db07) |
 | <code>palomar/preflight-projective-inverse-z</code> | [fb5a667](https://github.com/n1stal/conjecture-lab/tree/fb5a6676d72eab20b0ddbc3e9aafd4f68f18af3b) |
 | <code>palomar/preflight-strong-arboricity-c3</code> | [d60d653](https://github.com/n1stal/conjecture-lab/tree/d60d653b0066d5bce4c1556abce7b14bc705f1e7) |
