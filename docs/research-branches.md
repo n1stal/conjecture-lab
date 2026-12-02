@@ -14,6 +14,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-coin-family</code> | [2be8139](https://github.com/n1stal/conjecture-lab/tree/2be8139b53f316fe27e6dab873febeaae28b4908) |
 | <code>palomar/preflight-coin-family-v2</code> | [8e6457d](https://github.com/n1stal/conjecture-lab/tree/8e6457de04c0712a02123c07af9594ac5a6509d2) |
 | <code>palomar/preflight-coin-seven</code> | [65752dd](https://github.com/n1stal/conjecture-lab/tree/65752ddca94f0e646e4e807cb821bfe540946fee) |
+| <code>palomar/preflight-douai-sharp</code> | [8f5a97a](https://github.com/n1stal/conjecture-lab/tree/8f5a97af8f0d45deba66533918b7a94e7db08cb1) |
 | <code>palomar/preflight-doublestar</code> | [8db951e](https://github.com/n1stal/conjecture-lab/tree/8db951eb02ad185ee4b2a2a0377572dfbcc04708) |
 | <code>palomar/preflight-erdos617-pair-bound</code> | [90304d3](https://github.com/n1stal/conjecture-lab/tree/90304d37dd3d5478054e5c3227465a9817fe297d) |
 | <code>palomar/preflight-erdos617-pair-star</code> | [ffd0c62](https://github.com/n1stal/conjecture-lab/tree/ffd0c62d08aa36ec491dce19720ad707dc1536df) |
@@ -25,6 +26,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-inverse-z-glued-cycles</code> | [0171bab](https://github.com/n1stal/conjecture-lab/tree/0171bab02e610a7f6ccc679903b6157c152dc5b6) |
 | <code>palomar/preflight-inverse-z-paired-graphs</code> | [c520189](https://github.com/n1stal/conjecture-lab/tree/c520189840961d63786893e54031b08dd81a7100) |
 | <code>palomar/preflight-kurz</code> | [7418586](https://github.com/n1stal/conjecture-lab/tree/741858683d75786b890d8b0a9541ee7bc078f119) |
+| <code>palomar/preflight-mizzi</code> | [370e32f](https://github.com/n1stal/conjecture-lab/tree/370e32fb5b877fb440871c29d6cd188608770932) |
 | <code>palomar/preflight-oboudi</code> | [dd038ea](https://github.com/n1stal/conjecture-lab/tree/dd038eab1f3585dd51de93d2a60410765345168e) |
 | <code>palomar/preflight-oboudi-galois</code> | [0a6286d](https://github.com/n1stal/conjecture-lab/tree/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08) |
 | <code>palomar/preflight-ouyang</code> | [d727033](https://github.com/n1stal/conjecture-lab/tree/d727033b29d0ef82b321ff59592e17416562b6ec) |
