@@ -24,6 +24,7 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity](catalogue/douai-dimension-monotonicity.md) | Full conjecture clause | Hosted mechanical verification passed; not registered |
 | [Unconditional sharpened Björner–Wachs order-polynomial inequality](catalogue/chan-pak-panova-sharp-bw.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Square-root induced saturation is sharp for a fixed forbidden poset family](catalogue/freschi-poset-saturation-sqrt.md) | Full open question | Hosted mechanical verification passed; not registered |
+| [Abdallah–McDaniel complex Hodge–Riemann conjecture fails](catalogue/abdallah-mcdaniel-hrr.md) | Full disproof of complex HRR clause | Hosted mechanical verification passed; not registered |
 | [Oboudi’s 2016 conjecture on real-rooted domination polynomials](catalogue/oboudi-domination.md) | Full conjecture | Production mechanical verification passed; awaiting editorial review |
 | [Castaño-Bernard–Luca eventual partition-ratio conjecture is false](catalogue/castano-bernard-luca-partition-monotonicity.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
 | [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Hosted mechanical verification passed; not registered |
@@ -33,8 +34,11 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Exact reduction to Q-graph recognition](catalogue/cardoso-q-recognition-reduction.md) | Verified structural reduction | Hosted mechanical verification passed; not registered |
 | [Chan–Pak–Panova geometric Kahn–Saks antiblocking speculation is false](catalogue/cpp-geometric-antiblocking.md) | Full geometric speculation disproof | Hosted mechanical verification passed; not registered |
 | [Deb–Sokal higher-order Stirling subset obstructions](catalogue/deb-sokal-subset-obstructions.md) | Two full source assertions | Hosted mechanical verification passed; not registered |
+| [Brignall–Marchant increasing-oscillation Möbius formula and Conjecture 21](catalogue/oscillation-mobius.md) | Full conjecture disproof and general formula | Hosted mechanical verification passed; not registered |
 | [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Hosted mechanical verification passed; not registered |
 | [Deb–Sokal ordered phylogenetic-tree total positivity](catalogue/deb-sokal-ordered-tree-tp.md) | Two full conjecture clauses | Hosted mechanical verification passed; not registered |
+| [Ferroni–Schröter face-vector prefix problem: negative answer](catalogue/ferroni-schroeter-face-prefix.md) | Full open problem resolution | Hosted mechanical verification passed; not registered |
+| [Ferroni–Morales–Panova shifted skew order-polynomial positivity](catalogue/fmp-shifted-skew.md) | Full affirmative conjecture | Hosted mechanical verification passed; not registered |
 | [Ferroni–Morales–Panova: all order-polynomial root counts](catalogue/fmp-order-polynomial-root-counts.md) | Complete open question and strengthening | Hosted mechanical verification passed; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; editorial service failed |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
