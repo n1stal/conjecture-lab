@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Exact Expressions for the Maximal Probability that all k-wise Independent Bits are 1](https://doi.org/10.1007/s10959-026-01487-4) (Section 5.4, Conjecture 5.11; Section 3.2 for the dual-feasible bases)
 
+## External citations received
+- [k-Wise Independence, Wolfram MathWorld](https://mathworld.wolfram.com/k-WiseIndependence.html) (verified 2026-12-02). The entry credits Nistal’s exceptional-breakpoint reflection, separately crediting Hermann’s prior optimal-support reflection. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000041&version=1).
+
 ## Lean declarations
 
 - `BerendBinomial.source_exceptional_reflect`

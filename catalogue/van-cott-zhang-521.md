@@ -17,6 +17,9 @@ A registry listing is not independent human peer review.
 - [The Change-Making Problem for Six Coin Values and Beyond](https://doi.org/10.1016/j.disc.2025.114669) (Theorem 4.3, Definition 5.1, Conjecture 5.2; https://arxiv.org/html/2303.00078v2#S5)
 - [Conjecture Lab's initial 13-denomination counterexample](https://github.com/n1stal/conjecture-lab/blob/4bf25fe2b3d1ae65cbc6edaec3a541009e5bf7f8/results/van-cott-zhang-521/PROOF.md)
 
+## External citations received
+- [Change-Making Problem, Wolfram MathWorld](https://mathworld.wolfram.com/Change-MakingProblem.html) (verified 2026-12-02). The entry credits Nistal’s prefix-pattern constructions for every length at least eleven. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000001&version=1).
+
 ## Lean declarations
 
 - `CoinOrder.Family.every_length_ge_eleven`

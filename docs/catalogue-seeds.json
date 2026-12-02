@@ -1573,6 +1573,172 @@
       "lean": "SourceCover.lean",
       "verification": "hosted_mechanical_pass",
       "date": "2026-12-02"
+    },
+    {
+      "id": "alfarano-degen-subcritical",
+      "title": "Alfarano–Degen §7(c): subcritical almost-uniform q-matroid code classification",
+      "scope": "Exact original width n−1 iff rank 1 or n−1, neither purely multilinear at that width. Stronger classification for all positive widths m<n. No claim about widths m≥n.",
+      "kind": "Full precise parameter question",
+      "source": "https://arxiv.org/abs/2605.15780v1",
+      "location": "Section 7(c)",
+      "commit": "20f56ed7a5fac22d89042c208d75a63808c33775",
+      "project": "PalomarPackages/AlmostUniformSubcritical",
+      "theorems": [
+        "PureMulti.alfarano_degen_open_question_c",
+        "PureMulti.au_subcritical_classification"
+      ],
+      "preflight": 46927457541,
+      "priority": 10,
+      "proof": "PROOF.md",
+      "lean": "AUSource.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "miezaki-genus-tutte",
+      "title": "Miezaki et al.: consecutive genus separation and sublinear matroid reconstruction",
+      "scope": "Full Conjecture 5.12 for all positive genera and arbitrary size threshold; Problem 5.8 resolved with actual isomorphism reconstruction from genus O(√b log b) and explicit bound. No claim all witness pairs non-dual.",
+      "kind": "Two full original problems",
+      "source": "https://arxiv.org/abs/2402.06845v1",
+      "location": "Problem 5.8 and Conjecture 5.12",
+      "commit": "52ae2dd5ca37cf49ff33afe97cefb30472a9a890",
+      "project": "PalomarPackages/GenusTutteStep",
+      "theorems": [
+        "GenusTutteStep.miezaki_conjecture_5_12",
+        "GenusTutteStep.reconstruction_genus_bound",
+        "GenusTutteStep.miezaki_reconstruction_quantitative",
+        "GenusTutteStep.miezaki_problem_5_8"
+      ],
+      "preflight": 46927485113,
+      "priority": 10,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "alfarano-degen-pure-nonpappus",
+      "title": "Alfarano–Degen non-Pappus q-matroid is purely multilinear over every finite field",
+      "scope": "Exact Section 7(a),(b), actual matrix rank-metric codes and no scalar representation over any finite extension. Uniform explicit width 168, not claimed minimal. Earlier checked pin 14960f3c7065ef9be1432ce3d73af1688f82d338 preserved.",
+      "kind": "Two full original questions and strengthening",
+      "source": "https://arxiv.org/abs/2605.15780v1",
+      "location": "Section 7(a),(b)",
+      "commit": "f755d9fa0adcec9f6eecd2f90b576d5cc164ccb7",
+      "project": "PalomarPackages/PureNonPappus",
+      "theorems": [
+        "PureMulti.alfarano_degen_open_question_a",
+        "PureMulti.alfarano_degen_open_question_b",
+        "PureMulti.alfarano_degen_uniform_width_168"
+      ],
+      "preflight": 46927501595,
+      "priority": 10,
+      "proof": "PROOF.md",
+      "lean": "NPFixedWidthSource.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "wagner-forest-sos",
+      "title": "Wagner 2012 forest Rayleigh prescribed cycle sum-of-squares conjecture is false",
+      "scope": "Möbius ladder M8, precise published sign formulation C1.3 false. Stronger exact 14-coefficient annihilating functional rules out arbitrary cycle-pair weights and arbitrary finite many real cycle-dependent squares. Does not refute unrestricted SOS or forest negative correlation. Earlier v1 pin 4f9cd619c51c07dea00be5144dd59221a6cb812f preserved.",
+      "kind": "Full original conjecture disproof plus structural strengthening",
+      "source": "https://ajc.maths.uq.edu.au/pdf/52/ajc_v52_p067.pdf",
+      "location": "Conjecture 1.3, Eq. (1.3)",
+      "commit": "4d56eeca953957251e0db1888a216c154590afb2",
+      "project": "PalomarPackages/WagnerForestSOS",
+      "theorems": [
+        "Wagner.wagner_2012_conjecture13_false",
+        "Wagner.mobius_no_arbitrary_cycle_pair_weights",
+        "Wagner.mobius_no_repeated_cycle_sos"
+      ],
+      "preflight": 46932771261,
+      "priority": 10,
+      "proof": "PROOF.md",
+      "lean": "GeneralSolution.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "dong-chromatic-log-derivative",
+      "title": "Dong et al.: chromatic logarithmic derivative conjectures 2 and 3 are false",
+      "scope": "Actual connected theta graph on 95 vertices, x=−1/12, second logarithmic derivative positive, strict opposite of complete graph. Brown–Hickman and Pringsheim imply a prior all-order obstruction; this exact second-order strengthening is new as found.",
+      "kind": "Two original conjectures refuted",
+      "source": "https://arxiv.org/abs/1803.08658v3",
+      "location": "Conjectures 2 and 3",
+      "commit": "c360a6aea58f99411e7e79056122daa2096c0f95",
+      "project": "PalomarPackages/ChromaticLog",
+      "theorems": [
+        "ChromaticLog.dong_conjecture_2_false",
+        "ChromaticLog.dong_conjecture_3_false"
+      ],
+      "preflight": 46930114997,
+      "priority": 10,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "blt-robust-sumsets",
+      "title": "Bollobás–Leader–Tiba Question 7: robust sumset small-translate bound is false",
+      "scope": "Explicit infinite ternary-cube family, robust minimum over all half-sized subsets at least 3^(12k)/6; required translation count exceeds any constant factor times s/n. Quantitative lower factor (7/6)^k−6. Distinct from prior Q6.",
+      "kind": "Full open question disproof",
+      "source": "https://ora.ox.ac.uk/objects/uuid%3A0f26398e-2066-47bd-89d9-d89d908ba15b/files/r6108vd64m#page=53",
+      "location": "Published §9 Question 7",
+      "commit": "8be988674d98fc9399022aba9f71854e71090cd2",
+      "project": "PalomarPackages/BLTRobustSumsets",
+      "theorems": [
+        "RobustSumset.blt_question7_false",
+        "RobustSumset.blt_question7_quantitative"
+      ],
+      "preflight": 46930123957,
+      "priority": 10,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "binary-club-gap",
+      "title": "Limbupasiriporn binary 2-club nonexistence and general linear-set cardinality gap",
+      "scope": "Original n≥6 binary 2-club nonexistence, every k≥2 maximal rank k-club requires n≤2^k+1; arbitrary nonscattered maximal-rank binary linear set has count+n≤2^n+2. Prior rank-five result and KM-arc equivalence cited; no unformalized KM-arc corollary selected. Earlier v1 pin 53e4e321b52990832b228de57b95205e760b38ed preserved.",
+      "kind": "Full original problem and general strengthening",
+      "source": "https://euclides.ugent.be/fgaf/resources2019/notes/FGaF-complete-lecture-notes.pdf#page=215",
+      "location": "Problem 5.0.7",
+      "commit": "78a6571069c19bf180a3c270af1c8a10e625f940",
+      "project": "PalomarPackages/BinaryTwoClubNonexistence",
+      "theorems": [
+        "BinaryTwoClub.no_binary_two_club",
+        "BinaryTwoClub.binary_club_weight_bound",
+        "BinaryTwoClub.binary_linear_set_nonscattered_gap"
+      ],
+      "preflight": 46932774234,
+      "priority": 10,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "miyazaki-pohoata-zheng-chromatic-spectrum",
+      "title": "Miyazaki–Pohoata–Zheng Conjecture 6.1: factorial-scale chromatic evaluation spectrum",
+      "scope": "All fixed negative integer evaluations; for every d≥1 eventually n^n≤|S_n(−d)|^240, actual finite spectrum of simple graphs. Full original −1 conjecture and stronger general theorem. Adjacent C6.2 not claimed.",
+      "kind": "Full original conjecture proof and quantitative strengthening",
+      "source": "https://arxiv.org/abs/2512.19600v1",
+      "location": "Conjecture 6.1",
+      "commit": "330ed278ffd525135735b7fd1433263d02719a9b",
+      "project": "PalomarPackages/ChromaticSpectrum",
+      "theorems": [
+        "ChromaticSpectrum.miyazaki_pohoata_zheng_conjecture_6_1",
+        "ChromaticSpectrum.fixed_negative_integer_superexponential",
+        "ChromaticSpectrum.fixed_negative_integer_quantitative"
+      ],
+      "preflight": 46931795028,
+      "priority": 10,
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
+      "date": "2026-12-02"
     }
   ],
   "registered_aliases": {
@@ -1648,6 +1814,42 @@
         "verified_on": "2026-12-02",
         "cited_source": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000065&version=1",
         "note": "MathWorld describes Nistal’s formalized counterexamples for every k≥4 and cites the Palomar record directly. External reference, not peer review."
+      }
+    ],
+    "van-cott-zhang-521": [
+      {
+        "title": "Change-Making Problem, Wolfram MathWorld",
+        "url": "https://mathworld.wolfram.com/Change-MakingProblem.html",
+        "verified_on": "2026-12-02",
+        "cited_source": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000001&version=1",
+        "note": "The entry credits Nistal’s prefix-pattern constructions for every length at least eleven. External reference, not peer review."
+      }
+    ],
+    "van-cott-zhang-seven": [
+      {
+        "title": "Change-Making Problem, Wolfram MathWorld",
+        "url": "https://mathworld.wolfram.com/Change-MakingProblem.html",
+        "verified_on": "2026-12-02",
+        "cited_source": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000034&version=1",
+        "note": "The same entry separately credits Nistal’s seven-denomination impossibility result. External reference, not peer review."
+      }
+    ],
+    "chen-total-domination": [
+      {
+        "title": "Delta-Complement, Wolfram MathWorld",
+        "url": "https://mathworld.wolfram.com/DeltaComplement.html",
+        "verified_on": "2026-12-02",
+        "cited_source": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000025&version=1",
+        "note": "The entry credits Nistal’s proof of Chen’s bound by degree classes. External reference, not peer review."
+      }
+    ],
+    "beka-c511": [
+      {
+        "title": "k-Wise Independence, Wolfram MathWorld",
+        "url": "https://mathworld.wolfram.com/k-WiseIndependence.html",
+        "verified_on": "2026-12-02",
+        "cited_source": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000041&version=1",
+        "note": "The entry credits Nistal’s exceptional-breakpoint reflection, separately crediting Hermann’s prior optimal-support reflection. External reference, not peer review."
       }
     ]
   },
