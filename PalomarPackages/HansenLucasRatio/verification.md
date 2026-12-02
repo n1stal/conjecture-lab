@@ -1,0 +1,3 @@
+Lean 4.36.0, pinned Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Independent fresh package replay of all nine supporting modules plus Solution compiled with warningAsError=true. Both selected theorems' axioms are exactly propext, Classical.choice, Quot.sound. Challenge contains only the two intentional sorry proofs.
+Exact raw Expr comparison of all model definitions (including decidability instance; type, universe parameters and value) and both selected theorems (type and universe parameters) yielded byte-identical dumps. The finite witness is a strict separation of spectral ratios; the second theorem gives strict counterexamples for every N≥100 at n=6N.

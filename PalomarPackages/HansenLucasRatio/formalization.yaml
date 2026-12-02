@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "A strict counterexample to the maximum spectral ratio in Hansen–Lucas Conjecture 25"
+  description: >-
+    The kite on seven vertices with a four-vertex clique has strictly larger
+    signless Laplacian spectral radius divided by algebraic connectivity
+    than the seven-vertex kite with the three-vertex clique prescribed by
+    the last sentence of Hansen–Lucas Conjecture 25. Moreover, for every integer
+    N≥100 the kite with 3N clique vertices beats the prescribed 2N+1 at order 6N.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C50", "05C40", "15A18", "03B35"]
+sources:
+  - title: "Bounds and conjectures for the signless Laplacian index of graphs"
+    authors: ["Pierre Hansen", "Claire Lucas"]
+    id: "https://www.sciencedirect.com/science/article/pii/S0024379510000406"
+    location: "Linear Algebra and its Applications 432 (2010), 3319–3336, Conjecture 25, p.3330, last sentence"
+    relationship: "formalizes"
+    note: "The maximum-ratio claim there is false. The two separate bounds for the difference q1-a are not addressed by this formalization."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional strict disproof of the full maximum-ratio assertion, via a seven-vertex witness and an infinite family of orders 6N≥600."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; pinned Mathlib"
+  notes: "Jaime directed and sponsored this work. AI agents derived and formally verified the proof."
+fidelity:
+  divergences: >-
+    Only the kite family needs to be modeled for the counterexample.
+    Vertices are Fin n, the first k forming the clique, with the tail
+    running from vertex k-1 through vertex n-1, exactly the source definition.
+    Every edge appears once with smaller endpoint first. Qform and Lform are
+    the standard quadratic forms of D+A and D-A, respectively, as sums over
+    undirected edges. qIndex is the supremum of Qform/normSq over nonzero
+    vectors; algebraicConnectivity is the infimum of Lform/normSq over nonzero
+    mean-zero vectors. These are precisely the Rayleigh variational
+    characterizations of the largest signless Laplacian eigenvalue and the
+    second-smallest Laplacian eigenvalue of a connected graph.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The source and Lucas thesis repeat the ratio claim. Exact-name and invariant searches found no earlier strict disproof; Wang–Liu LAA 2026 addresses the upper difference part, a distinct assertion. No claim about any wider replacement extremal characterization."
+alignment:
+  namespace: "HL"
+  statements:
+    - source: "Last sentence of Hansen–Lucas Conjecture 25: q1/a is maximized by the kite Ki(n,floor(n/3)+1) for all n≥6"
+      lean: "HL.conjecture25_ratio_counterexample"
+      module: "Solution"
+      status: "complete"
+    - source: "Infinite family of strict counterexamples to the same all-order maximum ratio claim"
+      lean: "HL.infinite_ratio_counterexamples"
+      module: "HLInfinite"
+      status: "complete"
+acknowledgements: "Hansen and Lucas for the source conjecture; Lean and Mathlib."
