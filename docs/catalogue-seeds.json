@@ -253,7 +253,7 @@
       "theorems": [
         "Oboudi.oboudi_conjecture"
       ],
-      "verification": "filed",
+      "verification": "production_mechanical_pass",
       "preflight": 46806595744,
       "priority": 8,
       "date": "2026-12-02"
@@ -331,7 +331,7 @@
       "theorems": [
         "DouaiProblem.sharp_douai_variance"
       ],
-      "verification": "local_lean_checked",
+      "verification": "hosted_mechanical_pass",
       "preflight": 46809123360,
       "priority": 5,
       "date": "2026-12-02"
@@ -351,9 +351,47 @@
         "Mizzi.mizzi_cousins_conjecture",
         "Mizzi.mizzi_unstable_conjecture"
       ],
-      "verification": "local_lean_checked",
+      "verification": "hosted_mechanical_pass",
       "preflight": 46809157018,
       "priority": 25,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "stanley-zanello-unimodality",
+      "title": "Stanley–Zanello’s 2017 Gaussian-polynomial unimodality conjecture",
+      "scope": "For every fixed k≥5 and all sufficiently large m uniformly over all allowed comparator b, the exact centered Gaussian-polynomial difference is nonnegative and unimodal if and only if the specified shift-one exception does not hold. This resolves original asymptotic Conjecture 1.1(iv), not every separate 1998 finite-parameter conjecture. Prior k=5,6,7 credited.",
+      "kind": "Full conjecture",
+      "source": "https://doi.org/10.4310/JOC.2020.v11.n1.a5",
+      "location": "Conjecture 1.1(iv), published p.112",
+      "commit": "fd342d82b13372a41d92fd246e77983bcb55b44f",
+      "project": "PalomarPackages/StanleyZanello",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "SZ.conjecture_1_1_iv"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": 46811369967,
+      "priority": 4,
+      "date": "2026-12-02"
+    },
+    {
+      "id": "douai-dimension-monotonicity",
+      "title": "Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity",
+      "scope": "For every positive dimension, the normalized Ehrhart variance excess of reflexive lattice polytopes has an attained positive rational minimum, and these minima form a nonincreasing sequence as dimension rises. This proves all of clause (1), without external volume or classification assumptions. Clause (2) remains open.",
+      "kind": "Full conjecture clause",
+      "source": "https://arxiv.org/html/2611.41076v1",
+      "location": "Conjecture 3.12(1)",
+      "commit": "d6e50f978cb0fa3b13c3ac3a3fdfda6604856ec2",
+      "project": "PalomarPackages/DouaiMonotone",
+      "proof": "MONOTONICITY.md",
+      "lean": "Solution.lean",
+      "theorems": [
+        "DouaiProblem.douai_conjecture_3_12_1"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": 46811581494,
+      "priority": 6,
       "date": "2026-12-02"
     }
   ],
@@ -476,6 +514,28 @@
         "role": "Original geometry, variance identity, lattice and BM sources",
         "url": "https://github.com/n1stal/conjecture-lab/blob/8f5a97af8f0d45deba66533918b7a94e7db08cb1/PalomarPackages/DouaiSharpVariance/THIRD_PARTY.md",
         "note": "Exact attribution and Apache-2.0 credits for reused proof material; original uniform sharp constant and proof are distinguished."
+      }
+    ],
+    "stanley-zanello-unimodality": [
+      {
+        "name": "Reiner and Stanton",
+        "role": "1998 motivating conjecture",
+        "url": "https://doi.org/10.1023/A:1008623312887",
+        "note": "The present result proves the exact later generalization, not a different finite regime."
+      },
+      {
+        "name": "Koutschan, Uncu and Wong",
+        "role": "Previously verified widths k=6,7",
+        "url": "https://arxiv.org/abs/2302.04067v2",
+        "note": "Earlier partial results credited. The new proof is uniform for every k≥5."
+      }
+    ],
+    "douai-dimension-monotonicity": [
+      {
+        "name": "Prior geometry, variance, lattice and Brunn–Minkowski work",
+        "role": "Original mathematical and formalization sources",
+        "url": "https://github.com/n1stal/conjecture-lab/blob/d6e50f978cb0fa3b13c3ac3a3fdfda6604856ec2/PalomarPackages/DouaiMonotone/THIRD_PARTY.md",
+        "note": "Source citations and reused formalization licenses are preserved; no external volume theorem is assumed in the formal statement."
       }
     ]
   }

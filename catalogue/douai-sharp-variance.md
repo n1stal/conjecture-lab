@@ -4,7 +4,7 @@
 
 **Scope.** The normalized Ehrhart h*-variance exceeds dimension/12 by strictly more than c=(1−Σ 1/s_j²)/12≈0.05149496554046 for every positive-dimensional reflexive lattice polytope, where s_j are the Sylvester denominators. The infimum is approached by explicit reflexive simplices and is never attained. Resolves Remark 3.13, not the separate fixed-dimension conjecture.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`8f5a97af8f0d45deba66533918b7a94e7db08cb1`](https://github.com/n1stal/conjecture-lab/tree/8f5a97af8f0d45deba66533918b7a94e7db08cb1)

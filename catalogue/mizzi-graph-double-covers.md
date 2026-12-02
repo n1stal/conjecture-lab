@@ -4,7 +4,7 @@
 
 **Scope.** If two non-isomorphic connected non-bipartite graphs have isomorphic canonical double covers, one contains two disjoint odd k-cycles and the other a 2k-cycle, for some odd k. Every unstable asymmetric graph in the standing source scope contains both an odd k-cycle and a 2k-cycle. Both general clauses are proved.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`370e32fb5b877fb440871c29d6cd188608770932`](https://github.com/n1stal/conjecture-lab/tree/370e32fb5b877fb440871c29d6cd188608770932)
