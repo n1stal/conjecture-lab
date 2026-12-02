@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "Dense counterexamples to the modified Guiduli conjecture"
+  description: >-
+    Refutes Conjecture 12 of Liu and Ning's survey. For every positive odd
+    integer q, the uniform q-blowup of C5 is a connected graph with 5q vertices,
+    5q² edges, and minimum possible adjacency spectral radius 2q. Every
+    bipartite graph of the same order and size has strictly larger radius.
+    The quadratic density m=n²/5 remains fixed as the order grows.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C50", "05C15", "03B35"]
+sources:
+  - title: "Unsolved Problems in Spectral Graph Theory"
+    authors: ["Lele Liu", "Bo Ning"]
+    id: "https://arxiv.org/abs/2305.10290v3"
+    location: "Section 11, Conjecture 12 (A modified version of Guiduli's conjecture)"
+    relationship: "formalizes"
+    note: "Full refutation of the meaningful dense modification, not a claim of novelty for the original conjecture already reported false at small edge counts."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full unconditional refutation at quadratic density and strict gap for every bipartite competitor"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; Codex researched, proved and formalized it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    Uses Mathlib SimpleGraph, actual edgeFinset cardinality, actual connectedness,
+    and a proper vertex coloring into Fin 2. The adjacency matrix action is
+    its explicit real row sum. The largest eigenvalue is exactly characterized
+    by a nonzero eigenvector and a global Rayleigh upper bound; for a finite
+    simple graph with nonnegative symmetric adjacency matrix this equals the
+    spectral radius. The theorem proves the Turán interval 0<m≤floor(n²/4)
+    and m=n²/5 on an unbounded family, directly contradicting the asserted
+    conclusion for all nonvacuous exponents α≤2. No assumptions on graph
+    regularity are imposed on the competing graphs, and disconnected competitors
+    are allowed, making the refutation stronger.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Exact source checked; no prior dense refutation located in searches. Not human peer reviewed or author endorsed."
+alignment:
+  namespace: "Guiduli"
+  statements:
+    - source: "Liu–Ning Conjecture 12, explicit infinite family and strict spectral inequality against all bipartite competitors"
+      lean: "Guiduli.dense_family"
+      module: "Solution"
+      status: "complete"
+    - source: "Conjecture 12, arbitrarily large graph orders at fixed quadratic density"
+      lean: "Guiduli.unbounded_counterexamples"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Barry Guiduli for the original conjecture; Lele Liu and Bo Ning for the modified conjecture; Lean and Mathlib communities."
