@@ -1,0 +1,79 @@
+version: "v0.4"
+project:
+  name: "Sharp finite and asymptotic Randić bounds in terms of matching number"
+  description: >-
+    Extends Akbari et al.'s exact nearly-perfect-matching lower bound to
+    all finite simple graphs and proves their explicitly expected optimal
+    global constant one in the matching-number two-thirds power bound.
+    Also determines the exact optimal asymptotic ratio as 3 times
+    two to the power negative one third, with a uniform lower bound
+    and explicit source windmill upper construction for every large k.
+    The complete graph on two vertices certifies sharpness. The prior
+    weaker existential-constant result by vjdad4m (Ponti) is credited.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C07", "05C50", "03B35"]
+sources:
+  - title: "Lower bounds for the Randić index in terms of matching number"
+    authors: ["Saieed Akbari", "Sina Ghasemi Nezhad", "Reyhaneh Ghazizadeh", "John Haslegrave", "Elahe Tohidi"]
+    id: "https://arxiv.org/abs/2402.12884v3"
+    location: "Section 5, stronger assertion following Theorem 8; sharp constant and limiting-ratio questions following Conjecture 9; Proposition 7 upper construction"
+    relationship: "formalizes"
+    note: "Proves both stronger finite assertions and determines the limiting optimal ratio; does not claim the prior weaker existential formulation as new."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete unconditional proof of both stronger finite source assertions, optimal universal constant by K2 equality, and sharp optimal asymptotic limit."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents researched, proved and formalized it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    Uses actual Mathlib SimpleGraph and degree. Each undirected edge is
+    counted exactly once by its increasing orientation, valid for any
+    finite graph after relabeling its vertices. A matching is a finite
+    subset of these oriented edges with pairwise disjoint endpoint sets,
+    and matching number is the supremum of their cardinalities. Both
+    attainment and maximality are proved. Real reciprocal square roots
+    define the Randić index, and real rpow gives the two-thirds power in
+    all bounds. No near-perfect-matching assumption is imposed. The
+    asymptotic result uses uniform epsilon thresholds independent of graph
+    order and supplies an actual graph for every sufficiently large matching
+    number. The original Proposition 7 construction is explicitly formalized.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Strict Lean verification and exact source-model fidelity. Prior weaker proof explicitly credited; author endorsement and human peer review not claimed."
+alignment:
+  namespace: "AkbariRandic"
+  statements:
+    - source: "Theorem 8 exact bound conjectured for all graphs in Section 5"
+      lean: "AkbariRandic.nearperfect_bound_all"
+      module: "CoreSolution"
+      status: "complete"
+    - source: "Optimal absolute constant c=1 expected after Conjecture 9"
+      lean: "AkbariRandic.sharp_bound_all"
+      module: "CoreSolution"
+      status: "complete"
+    - source: "Sharpness attained by K2 as stated after Conjecture 9"
+      lean: "AkbariRandic.sharpness_K2"
+      module: "CoreSolution"
+      status: "complete"
+    - source: "Uniform lower part of the optimal-ratio limit question following Conjecture 9"
+      lean: "AkbariRandic.asymptotic_lower_all"
+      module: "RandicAsymFinal"
+      status: "complete"
+    - source: "Determines the limiting optimal ratio asked after Conjecture 9, using Proposition 7 construction for the upper bound"
+      lean: "AkbariRandic.asymptotic_sharp_limit"
+      module: "RandicAsymFinal"
+      status: "complete"
+acknowledgements: "Akbari, Ghasemi Nezhad, Ghazizadeh, Haslegrave and Tohidi for the source problems; vjdad4m (Ponti) for the weaker prior result in Left to Solve PR #37560, https://github.com/lefttosolve2/open-math-agents/pull/37560; Lean and Mathlib communities."
