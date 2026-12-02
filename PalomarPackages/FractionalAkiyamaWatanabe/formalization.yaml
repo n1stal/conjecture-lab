@@ -1,0 +1,50 @@
+version: "v0.4"
+project:
+  name: "Sharp fractional vertex-arboricity of triangle-free planar graphs"
+  description: >-
+    A twelve-vertex bipartite planar graph has fractional vertex-arboricity
+    exactly 37/23, disproving Conjecture 1.2 of Bonamy, Kardoš, Kelly and Postle.
+    More strongly, a recursively constructed family of bipartite planar
+    graphs has fractional vertex-arboricity arbitrarily close to two.
+    This answers negatively the authors' follow-up question on any uniform
+    bound of the form 2-epsilon, and establishes that the supremum for
+    finite bipartite planar graphs is exactly two.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C10", "05C15", "05C72", "03B35"]
+sources:
+  - title: "Fractional vertex-arboricity of planar graphs"
+    authors: ["Marthe Bonamy", "František Kardoš", "Tom Kelly", "Luke Postle"]
+    id: "https://arxiv.org/abs/2009.12189v1"
+    location: "Section 1, Conjecture 1.2; Section 1.1, follow-up question on a uniform 2-epsilon bound for triangle-free planar graphs; original definition of fractional vertex-arboricity"
+    relationship: "formalizes"
+    note: >-
+      Formalizes and disproves the cited conjecture and resolves the explicit
+      follow-up question negatively, rather than re-proving a result already
+      established in the source. The graphs are bipartite; no claim is made
+      about the unweighted Akiyama–Watanabe conjecture or the source's separate
+      girth-five Conjecture 1.3.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Entire original triangle-free planar fractional conjecture and the
+    follow-up question, for actual finite Mathlib SimpleGraph. Planarity
+    is proved via actual real straight-line embeddings, including recursive
+    geometry for arbitrary tree branching factor and depth. Fractional
+    vertex-arboricity uses the authors' literal infimum over Lebesgue-completion
+    measurable assignments; both lower and upper bounds are proved in that
+    model. Exact 37/23 for a twelve-vertex witness and exact supremum two
+    for the full class of finite bipartite planar graphs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research. AI agents discovered and independently audited the weighted obstructions, exact 12-vertex upper cover, recursive planar family and source-specific measure-theoretic proofs."

@@ -1,0 +1,9 @@
+module
+public import ExactCoverUpper
+public import FamilySolution
+public section
+
+#print axioms FractionalForest.fractional_akiyama_watanabe_false
+#print axioms FractionalForest.fractional_akiyama_watanabe_exact
+#print axioms FractionalForest.triangle_free_planar_no_uniform_gap
+#print axioms FractionalForest.bipartite_planar_arboricity_supremum_two
