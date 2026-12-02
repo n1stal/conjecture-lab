@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "No nontrivial odd-order Galois group of a domination polynomial"
+  description: >-
+    Negative answer to Cosme–Álvarez and Zenteno Question 4:
+    every finite simple graph whose domination polynomial has a
+    Galois group of odd order has the trivial Galois group. In
+    particular the cyclic groups of orders three and five cannot
+    be realized. The proof uses our newly proved Oboudi classification
+    and a sharp trace-norm inequality supplied in this package.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05C69", "05C31", "12F12", "03B35"]
+sources:
+  - title: "On the inverse Galois problem for domination polynomials"
+    authors: ["José Luis Cosme-Álvarez", "Adrián Zenteno"]
+    id: "https://arxiv.org/abs/2611.37797v1"
+    location: "Question 4; Lemma 5.1 and conditional Corollary 5.4"
+    relationship: "formalizes"
+    note: >-
+      The paper asks whether any nontrivial odd-order finite group can
+      occur as the Galois group of a domination polynomial. It provides
+      a conditional negative answer assuming Oboudi's conjecture. The
+      present package proves the negative answer unconditionally and
+      formalizes the necessary algebra and combinatorics.
+    author_endorsement: "not-contacted"
+  - title: "On the roots of domination polynomial of graphs"
+    authors: ["Mohammad Reza Oboudi"]
+    id: "https://doi.org/10.1016/j.dam.2015.12.010"
+    location: "Conjecture 1"
+    relationship: "formalizes"
+    note: "The underlying graph classification is proved by the supporting modules, with no new axioms."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full unconditional negative answer to Question 4 for all finite simple graphs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents researched, proved and formalized it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    Uses Mathlib SimpleGraph on a finite type. Dom defines standard
+    closed-neighborhood domination, and D directly enumerates the
+    dominating vertex subsets. D is an integer polynomial mapped to
+    the rationals. Polynomial.Gal is Mathlib's automorphism group of
+    the splitting field over the coefficient field. Nat.card is the
+    group order; these Galois groups are finite. If the order is odd,
+    the exact conclusion is order one, equivalent to triviality.
+    The supporting modules prove the complete graph classification
+    independently and global integer factorization. The final Galois
+    proof is unconditional, not just an implication assuming Oboudi.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Source and mathematical self-audit; no human review or author endorsement claimed."
+alignment:
+  namespace: "Oboudi"
+  statements:
+    - source: "Cosme-Álvarez and Zenteno Question 4, negative answer"
+      lean: "Oboudi.gal_question_four"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Oboudi for posing the underlying classification; Cosme-Álvarez and Zenteno for Question 4 and conditional obstruction; Lean and Mathlib communities."
