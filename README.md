@@ -47,6 +47,7 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Braun et al. normalized Ehrhart accumulation laws](catalogue/braun-ehrhart-accumulation.md) | Full geometric open problem resolution | Hosted mechanical verification passed; not registered |
 | [Ferroni–Morales–Panova: all order-polynomial root counts](catalogue/fmp-order-polynomial-root-counts.md) | Complete open question and strengthening | Hosted mechanical verification passed; not registered |
 | [Liwski–Mohammadi–Prébet maximal finite-plane matroid degenerations](catalogue/liwski-mohammadi-prebet-plane-degeneration.md) | Full structural conjecture resolution | Hosted mechanical verification passed; not registered |
+| [Bajo–Beck–Vindas-Meléndez strong q-chromatic coefficient alternation](catalogue/bajo-beck-vindas-qchromatic-alternation.md) | Full original open question resolution | Hosted mechanical verification passed; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; editorial service failed |
 | [Jiang–Polyanskii forbidden-subgraph conjecture C is false](catalogue/jiang-polyanskii-conjecture-c.md) | Full original conjecture disproof | Hosted mechanical verification passed; not registered |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
