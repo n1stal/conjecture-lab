@@ -1,8 +1,36 @@
 # Conjecture Lab · Lean-checked proofs in discrete mathematics
 
-Four sources flood a 24-vertex graph in three rounds. Turau’s conjecture predicts that the number of sources times the flooding time is at least 13 for this graph, but **4 × 3 = 12 < 13**.
+Original open-problem research, mathematical proofs and counterexamples checked in Lean 4. Each result has an immutable source pin, exact scope, attribution and verification status. Full resolutions, partial theorems and prior-work formalizations are distinguished.
 
-[Full catalogue](results/README.md) · [Palomar registrations](#palomar-registrations) · [Verification](docs/verification.md)
+[Project page](https://nist.al/projects/conjecture-lab/) · [Citable catalogue](results-index.md) · [JSON](results.json) · [BibTeX](CITATIONS.bib) · [Verification](docs/verification.md)
+
+<!-- BEGIN CITABLE CATALOGUE -->
+
+## Featured and citable research results
+
+[Complete citable catalogue](results-index.md) · [Machine-readable JSON](results.json) · [Agent index](llms.txt) · [BibTeX](CITATIONS.bib)
+
+| Result | Scope kind | Verification |
+| --- | --- | --- |
+| [Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers](catalogue/hare-sidorov-pisot.md) | Full conjecture and sharpness | Lean checked; not registered |
+| [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; awaiting editorial review |
+| [Logarithmically large avoiding sets for matching-restricted sums](catalogue/ouyang-restricted-sumsets.md) | Full open construction | Production mechanical verification passed; awaiting editorial review |
+| [Characteristic-power lengths of mixed-dimensional divisible projective systems](catalogue/kurz-characteristic-power-lengths.md) | Full conjecture | Hosted mechanical verification passed; not registered |
+| [Equality of rounded Kneser bounds and the upper envelope for double stars](catalogue/doublestar-cayley-bounds.md) | Full open problem | Lean checked; not registered |
+| [A counterexample and infinite family for Turau's amnesiac flooding conjecture](catalogue/amnesiac-flooding.md) | Counterexample | Publicly registered in Palomar |
+| [Classification and enumeration of universal sincere positive-Borda drafts](catalogue/borda-drafts-c44.md) | Full conjecture | Production mechanical verification passed; awaiting editorial review |
+| [Cazenave Conjecture 6(iv): adjacency-rank lower bound on the Randić index](catalogue/cazenave-c6iv-rank.md) | Exact clause | Production mechanical verification passed; awaiting editorial review |
+| [Inverse Z-polynomial log-concavity through rank four](catalogue/inverse-z-rank-four.md) | Partial theorem | Publicly registered in Palomar |
+| [Van Cott–Zhang prefix patterns for every length at least eleven](catalogue/van-cott-zhang-521.md) | Counterexample | Publicly registered in Palomar |
+| [Ordered spectral proximity forces adjacency rank at most five](catalogue/spectral-rank-problem-21.md) | Full open problem | Publicly registered in Palomar |
+| [Chen's total-domination conjecture for the delta complement](catalogue/chen-total-domination.md) | Full conjecture | Publicly registered in Palomar |
+| [Reflection of exceptional breakpoints for k-wise independent bits](catalogue/beka-c511.md) | Registered theorem | Publicly registered in Palomar |
+| [Counterexample to Cazenave's second spectral graph conjecture](catalogue/cazenave-c2.md) | Counterexample | Publicly registered in Palomar |
+| [Seven-denomination case of Van Cott–Zhang Conjecture 5.2(1)](catalogue/van-cott-zhang-seven.md) | Partial theorem | Publicly registered in Palomar |
+| [Sharp distance packing for four prescribed terminals](catalogue/four-terminal-packing.md) | Registered theorem | Publicly registered in Palomar |
+| [Strict inverse Z log-concavity for line-preserving projective restrictions](catalogue/inverse-z-projective.md) | Partial theorem | Lean checked; not registered |
+
+<!-- END CITABLE CATALOGUE -->
 
 <!-- BEGIN GENERATED RESULTS -->
 
