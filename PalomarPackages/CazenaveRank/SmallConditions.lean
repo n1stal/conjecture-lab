@@ -1,5 +1,9 @@
-import SmallGraphScore
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+module
+
+public import SmallGraphScore
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+@[expose] public section
+
 namespace CazenaveRank
 open Finset SimpleGraph
 open scoped BigOperators

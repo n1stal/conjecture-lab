@@ -1,5 +1,9 @@
-import PolyCert
-import Mathlib.Data.List.Sort
+module
+
+public import PolyCert
+public import Mathlib.Data.List.Sort
+@[expose] public section
+
 namespace CazenaveRank.SmallCert
 open PolyCert
 def sortedLists (D : ℕ) : ℕ → ℕ → List (List ℕ)

@@ -1,4 +1,8 @@
-import FiniteBridge
+module
+
+public import FiniteBridge
+
+@[expose] public section
 
 namespace CazenaveRank
 set_option linter.unusedSectionVars false

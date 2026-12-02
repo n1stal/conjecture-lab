@@ -1,7 +1,11 @@
-import Large
-import FiniteCoverOrder
-import LowRank
-import EdgeEquality
+module
+
+public import Large
+public import FiniteCoverOrder
+public import LowRank
+public import EdgeEquality
+
+@[expose] public section
 
 namespace CazenaveRank
 open Finset SimpleGraph Matrix

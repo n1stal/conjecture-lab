@@ -1,6 +1,10 @@
-import Charge
-import GraphCharge
-import RankCover
+module
+
+public import Charge
+public import GraphCharge
+public import RankCover
+
+@[expose] public section
 
 namespace CazenaveRank
 set_option linter.unusedSectionVars false

@@ -1,7 +1,11 @@
-import Mathlib.Data.Multiset.MapFold
-import ListMin
-import Mathlib.Data.Multiset.Sort
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Mathlib.Data.Multiset.MapFold
+public import ListMin
+public import Mathlib.Data.Multiset.Sort
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 namespace CazenaveRank
 set_option linter.unusedSectionVars false

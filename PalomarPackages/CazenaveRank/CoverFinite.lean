@@ -1,4 +1,8 @@
-import Hub
+module
+
+public import Hub
+
+@[expose] public section
 
 namespace CazenaveRank
 set_option linter.unusedSectionVars false

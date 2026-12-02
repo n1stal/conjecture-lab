@@ -1,6 +1,10 @@
-import SmallListBound
-import SortedFinset
-import GraphCharge
+module
+
+public import SmallListBound
+public import SortedFinset
+public import GraphCharge
+
+@[expose] public section
 
 namespace CazenaveRank
 open SmallCert PolyCert Finset SimpleGraph

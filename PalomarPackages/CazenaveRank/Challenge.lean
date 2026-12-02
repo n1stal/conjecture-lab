@@ -1,11 +1,15 @@
+module
+
 /-
 # Cazenave Conjecture 6(iv), rank inequality
 Source: arXiv:2611.03879v1, Section 7, Conjecture 6(iv), second inequality.
 -/
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+
+@[expose] public section
 
 namespace CazenaveRank
 open Finset SimpleGraph Matrix

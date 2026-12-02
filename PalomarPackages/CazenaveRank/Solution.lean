@@ -1,5 +1,9 @@
-import RankBound
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import RankBound
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+@[expose] public section
 
 namespace CazenaveRank
 open Finset SimpleGraph Matrix

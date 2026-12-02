@@ -1,5 +1,9 @@
-import Mathlib.Data.List.Sort
-import Mathlib.Algebra.BigOperators.Group.List.Basic
+module
+
+public import Mathlib.Data.List.Sort
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+@[expose] public section
+
 namespace CazenaveRank
 theorem prefix_shift (a : ℕ) (l : List ℕ) (k : ℕ)
     (hs : (a::l).Pairwise (·≤·)) (hk : k≤l.length) :

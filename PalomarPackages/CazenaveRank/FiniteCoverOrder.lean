@@ -1,6 +1,10 @@
-import CoverFinite
-import FiniteNumbers
-import SmallUniversal
+module
+
+public import CoverFinite
+public import FiniteNumbers
+public import SmallUniversal
+
+@[expose] public section
 
 namespace CazenaveRank
 open PolyCert Finset Matrix SimpleGraph

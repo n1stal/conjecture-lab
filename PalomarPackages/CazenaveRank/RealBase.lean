@@ -1,6 +1,10 @@
-import Charge
-import PolyCert
-import Mathlib.Tactic.NormNum
+module
+
+public import Charge
+public import PolyCert
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 namespace CazenaveRank.PolyCert
 

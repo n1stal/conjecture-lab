@@ -1,5 +1,9 @@
-import GraphCharge
-import RealCert2
+module
+
+public import GraphCharge
+public import RealCert2
+
+@[expose] public section
 
 namespace CazenaveRank
 open PolyCert Finset Matrix SimpleGraph

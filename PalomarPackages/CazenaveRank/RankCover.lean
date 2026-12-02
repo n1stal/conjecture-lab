@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace CazenaveRank
 open Finset Matrix Polynomial

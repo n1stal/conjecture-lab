@@ -1,4 +1,8 @@
-import RealBase
+module
+
+public import RealBase
+@[expose] public section
+
 namespace CazenaveRank.PolyCert
 
 theorem base_cast (r n D : ℕ) :

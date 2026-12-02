@@ -1,4 +1,8 @@
-import RealBase
+module
+
+public import RealBase
+@[expose] public section
+
 namespace CazenaveRank.PolyCert
 
 set_option maxHeartbeats 50000 in

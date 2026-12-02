@@ -1,6 +1,10 @@
-import Mathlib.Tactic.IntervalCases
-import SmallCert
-import ListMin
+module
+
+public import Mathlib.Tactic.IntervalCases
+public import SmallCert
+public import ListMin
+
+@[expose] public section
 
 namespace CazenaveRank.SmallCert
 open PolyCert

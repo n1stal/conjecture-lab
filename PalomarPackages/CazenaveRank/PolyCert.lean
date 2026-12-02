@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Nat.Basic
+module
+
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Nat.Basic
+@[expose] public section
+
 namespace CazenaveRank.PolyCert
 def K : ℕ := 100000
 def S : ℕ := 10000000

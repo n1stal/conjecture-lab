@@ -1,9 +1,13 @@
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace CazenaveRank
 open Finset SimpleGraph
@@ -67,6 +71,7 @@ lemma row_marked (hpos : ∀ v : V, 0 < G.degree v) (hD : 0 < D) (hdeg : ∀ v :
     (fun w _ => weight_lower G hpos hdeg v w)
   rw [sum_const, nsmul_eq_mul, Finset.card_erase_of_mem hm, G.card_neighborFinset_eq_degree] at h
   rw [Nat.cast_sub (hpos v)] at h
+  simp only [Nat.cast_succ, Nat.cast_zero, zero_add] at h
   change ((G.degree v : ℝ) - 1) * (1/(root G v * Real.sqrt (D : ℝ))) ≤ _ at h
   have hv := root_sq G v
   rw [← hv] at h

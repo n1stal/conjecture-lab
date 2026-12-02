@@ -1,5 +1,9 @@
-import SmallGraphScore
-import RealBase
+module
+
+public import SmallGraphScore
+public import RealBase
+
+@[expose] public section
 
 namespace CazenaveRank
 set_option linter.unusedSectionVars false

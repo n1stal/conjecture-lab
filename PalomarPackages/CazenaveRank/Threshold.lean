@@ -1,4 +1,8 @@
-import RealBase
+module
+
+public import RealBase
+@[expose] public section
+
 namespace CazenaveRank
 open PolyCert
 theorem threshold_lb (r : ℕ) (hr2 : 2≤r) (hr54 : r≤54) :

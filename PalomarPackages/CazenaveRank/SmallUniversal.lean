@@ -1,6 +1,10 @@
-import SmallConditions
-import IntRealScore
-import Threshold
+module
+
+public import SmallConditions
+public import IntRealScore
+public import Threshold
+
+@[expose] public section
 
 namespace CazenaveRank
 open PolyCert SmallCert Finset SimpleGraph

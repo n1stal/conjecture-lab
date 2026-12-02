@@ -1,4 +1,8 @@
-import GraphCharge
+module
+
+public import GraphCharge
+@[expose] public section
+
 namespace CazenaveRank
 open Finset SimpleGraph
 open scoped BigOperators

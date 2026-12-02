@@ -1,5 +1,9 @@
-import GraphCharge
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+module
+
+public import GraphCharge
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+
+@[expose] public section
 
 namespace CazenaveRank
 open Finset SimpleGraph
