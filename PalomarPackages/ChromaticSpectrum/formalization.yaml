@@ -1,0 +1,64 @@
+version: "v0.4"
+project:
+  name: "Factorial-scale negative-integer chromatic evaluation spectra"
+  description: >-
+    An affirmative resolution of Miyazaki–Pohoata–Zheng Conjecture 6.1,
+    strengthened to every fixed negative integer −d: for all sufficiently
+    large n, n^n is at most |S_n(−d)|^240, hence the evaluation spectrum
+    grows at least exp(n log n / 240). Explicit shared-clique graph
+    construction and elementary prime-factorization argument.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05C31","05C15","11A41","03B35"]
+sources:
+  - title: "Chromatic Polynomial Evaluation Spectra"
+    authors: ["Rafael Miyazaki","Cosmin Pohoata","Michael Zheng"]
+    id: "https://arxiv.org/abs/2512.19600v1"
+    location: "Section 6, Conjecture 6.1"
+    relationship: "formalizes"
+    note: "Full affirmative original superexponential claim at −1, strengthened to every fixed negative integer and quantitative factorial-scale growth."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Actual finite SimpleGraph on Fin n, real Polynomial by all-natural
+    proper-color counts, exact finite set of evaluations, arbitrary n
+    above explicit threshold and every fixed positive integer d.
+    Full injective construction, actual graph relabeling, prime range,
+    elementary central-binomial factorization bound, unique prime
+    products and all-n quantitative growth. No external mathematical
+    assumptions or unproved subproblems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext","Classical.choice","Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research. AI agents developed the shared-clique pair/prime construction, formalized it from exact finite color-count bijections and elementary arithmetic, and independently audited/replayed the result. No author endorsement or human peer review asserted. Prior elementary prime bound and Stanley's chromatic/acyclic orientation correspondence credited."
+fidelity:
+  divergences: "Literal actual finite SimpleGraph and chromatic polynomial from all-natural proper color counts; the spectrum is a finite set of real evaluations. Full source −1 superexponential assertion and strengthened every fixed negative integer quantitative bound."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent exact source audit and 11-module clean strict replay; no human referee or author endorsement."
+alignment:
+  namespace: "ChromaticSpectrum"
+  statements:
+    - source: "Conjecture 6.1"
+      lean: "ChromaticSpectrum.miyazaki_pohoata_zheng_conjecture_6_1"
+      module: "Solution"
+      status: "complete"
+    - source: "Extension to fixed negative integers"
+      lean: "ChromaticSpectrum.fixed_negative_integer_superexponential"
+      module: "Solution"
+      status: "complete"
+    - source: "Quantitative factorial-scale extension"
+      lean: "ChromaticSpectrum.fixed_negative_integer_quantitative"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Miyazaki, Pohoata and Zheng for the conjecture; Lean and Mathlib. Jain's separate Conjecture 6.2 result credited; not a new claim here."
