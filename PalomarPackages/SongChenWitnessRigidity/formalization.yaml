@@ -1,0 +1,71 @@
+version: "v0.4"
+project:
+  name: "Song–Chen Conjectures 12 and 13: extremal negativity and antisymmetric rigidity"
+  description: >-
+    For every positive square local dimension, a trace-one block-positive Hermitian
+    nondecomposable matrix cannot attain the conjectured maximum negativity.
+    Also any subspace of dimension m(m−1)/2 whose unit vectors have largest
+    Schmidt amplitude at most 1/sqrt(2) is locally unitarily equivalent to the
+    antisymmetric subspace. Both original conjectures are proved.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph","math.FA"]
+  msc2020: ["81P40","15A18","46L05","03B35"]
+sources:
+  - title: "Spectral characterizations of entanglement witnesses"
+    authors: ["Zhiwei Song","Lin Chen"]
+    id: "arxiv:2508.11308v2"
+    location: "Conjectures 12 and 13, p.8; see also J. Math. Phys. 67, 072204 (2026), DOI 10.1063/5.0302887"
+    relationship: "formalizes"
+    note: "Proves the two cited open conjectures exactly; source is the publicly accessible arXiv v2."
+    author_endorsement: "not-contacted"
+  - title: "Alice and Bob Meet Banach"
+    authors: ["Guillaume Aubrun","Stanisław Szarek"]
+    id: "https://math.univ-lyon1.fr/~aubrun/ABMB/ABMB.pdf"
+    location: "Lemma 9.16"
+    relationship: "extends"
+    note: "Prior block-positive Frobenius bound, with new equality/rigidity consequences."
+    author_endorsement: "not-contacted"
+  - title: "On extremal positive maps acting between type I factors"
+    authors: ["Marcin Marciniak"]
+    id: "arxiv:0812.2311v3"
+    location: "Theorem 2.2"
+    relationship: "extends"
+    note: "Prior positive rank-one-nonincreasing map classification used in the alternative mathematical proof. Not assumed by Lean."
+    author_endorsement: "not-contacted"
+  - title: "Fundamental limitations on entanglement extraction from purity"
+    authors: ["Tulja Varun Kondra","Pedro Barrios Hita","Justus Neumann","Hermann Kampermann","Dagmar Bruß"]
+    id: "arxiv:2605.29197v1"
+    location: "Supplemental Lemma 1"
+    relationship: "extends"
+    note: "Prior bound only; no attainment/equality theorem was located there."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full square-dimensional source Conjectures 12 and 13; no numerical restriction."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext","Classical.choice","Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI-assisted proof development, formalization and source audit. A prior trureturing formalization of the Gurvits–Barnum inequality (commit 67e0167006da3fc4a2d9e10b5a3489775e208777) informed the finite-moment and block-positive bound formalization; the new equality and reflection rigidity consequences are derived here. Exact upstream source: https://github.com/the-omega-institute/trureturing/tree/67e0167006da3fc4a2d9e10b5a3489775e208777/D5/S3/Quantum/Entanglement/AbsoluteSeparability ; Apache-2.0 Lean code. See NOTICE.md for credit."
+fidelity:
+  divergences: >-
+    Matrices are actual complex matrices on the product basis Fin m × Fin m.
+    Negativity is the sum of negative eigenvalue magnitudes, decomposable means
+    a PSD matrix plus partial transpose of another PSD matrix, and block
+    positivity quantifies all complex product vectors. The first theorem
+    excludes exact equality in normalized nondecomposable witnesses, as asked.
+    The second uses Hermitian idempotent projectors for subspaces, exact
+    matrix rank, normalized squared product overlaps for the largest Schmidt
+    coefficient condition, and pointwise equality of the projector range with
+    the local-unitary image of the tensor flip negative eigenspace. Every
+    finite m is quantified. Additional full Frobenius equality and rectangular
+    negativity arguments in the written proof are not selected Lean claims.
+review:
+  status: "self-assessed"
