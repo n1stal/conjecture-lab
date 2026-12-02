@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "Exact rounded Kneser bounds for double-star Cayley hosts"
+  description: >-
+    Proves the full equality of the arithmetic bounds L_* and U posed as
+    Problem 1 in Section 9 of Fokam Souop and Bitjoka's Minimum abelian
+    Cayley hosts, beyond the source's finite range a,b≤150.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05C25", "11A05", "03B35"]
+sources:
+  - title: "Minimum abelian Cayley hosts: complete multipartite graphs, double stars, and a lower bound for the tree problem of Babai and Sós"
+    authors: ["Rigobert Fokam Souop", "Laurent Bitjoka"]
+    id: "https://arxiv.org/abs/2611.38607v1"
+    location: "Section 9 Problem 1; Theorems 6.4 and 6.8"
+    relationship: "formalizes"
+    note: >-
+      The source explicitly asks whether the arithmetic bounds coincide for
+      arbitrary positive parameters, with equality previously verified only
+      in a finite range. We prove the unrestricted arithmetic identity.
+      The exact Cayley-host length formula is a mathematical consequence
+      of the source's prior bounds, which are credited, not re-formalized.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional complete arithmetic proof of Problem 1, all positive a,b."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  cost:
+    wall_time: "not tracked"
+    spend_usd: "subscription-based"
+    hardware: "cloud workspace"
+  notes: "Jaime directed the research; OpenAI Codex acted as AI research and formalization coauthor/contributor."
+fidelity:
+  divergences: >-
+    None in the selected arithmetic question. Ceiling division is the
+    natural-number formula (n+h−1)/h for h>0. L_* and U are their exact
+    minima represented by Nat.find over the corresponding witness
+    predicates; L_* has a harmless default off the positive domain.
+    The theorem requires both a and b positive, as in the source.
+    Formalization of the source's existing Cayley-host geometric bounds
+    is outside the selected theorem.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Lean verified; no independent human review or source-author endorsement claimed."
+alignment:
+  namespace: "DoubleStarBounds"
+  statements:
+    - source: "Fokam Souop–Bitjoka, arXiv:2611.38607v1, Section 9 Problem 1"
+      lean: "DoubleStarBounds.rounded_bounds_equal"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Rigobert Fokam Souop and Laurent Bitjoka for posing the problem and proving the underlying group-theoretic bounds; Lean and Mathlib communities."
