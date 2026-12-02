@@ -143,8 +143,10 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-abelian-dichotomy</code> | [552cc5b](https://github.com/n1stal/conjecture-lab/tree/552cc5bcab7779a2aeaa4709489a90bdfd956d6b) |
 | <code>palomar/preflight-awan-q4</code> | [00aa10a](https://github.com/n1stal/conjecture-lab/tree/00aa10a6b41bebc610b5935729de3f005af796d9) |
 | <code>palomar/preflight-beka-c511</code> | [61547c5](https://github.com/n1stal/conjecture-lab/tree/61547c5decdee20dd8b049fbc28c45b75caaacd6) |
+| <code>palomar/preflight-binary-merino-welsh-threshold</code> | [0e0268b](https://github.com/n1stal/conjecture-lab/tree/0e0268be711dcb9f309e4a5581ea82d8acb4de29) |
 | <code>palomar/preflight-blanco-pancake-v2</code> | [b4bdbd2](https://github.com/n1stal/conjecture-lab/tree/b4bdbd2fd614dc9fd19a0eb4484e1d1efd362d99) |
 | <code>palomar/preflight-blanco-pancake-v3</code> | [aa2f3fa](https://github.com/n1stal/conjecture-lab/tree/aa2f3fa455a9ba206861f2ddacb3fbac14c60e59) |
+| <code>palomar/preflight-bonin-de-mier-tutte</code> | [1ceff02](https://github.com/n1stal/conjecture-lab/tree/1ceff02948b2be80296bf20d88b52c0960de10bf) |
 | <code>palomar/preflight-borda-drafts</code> | [08540b2](https://github.com/n1stal/conjecture-lab/tree/08540b2bcad897a038a3ab59add99b44300b9a92) |
 | <code>palomar/preflight-brandt-boundary</code> | [9091ad1](https://github.com/n1stal/conjecture-lab/tree/9091ad1945b435646a69bf78e3b19803aada8cf6) |
 | <code>palomar/preflight-braun-ehrhart</code> | [6691aae](https://github.com/n1stal/conjecture-lab/tree/6691aae866d9d02e39b1c95037bd7cc20ff9b556) |
@@ -161,6 +163,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-cdl-zigzag</code> | [741644f](https://github.com/n1stal/conjecture-lab/tree/741644fbb976ec694f05f0e0129417563390084f) |
 | <code>palomar/preflight-ceria-jurrius-54</code> | [cf6948a](https://github.com/n1stal/conjecture-lab/tree/cf6948a67659500ee9f49c5926b3a8b65a4ac05c) |
 | <code>palomar/preflight-chen-c4</code> | [519eaf6](https://github.com/n1stal/conjecture-lab/tree/519eaf69d1aa38f53663759817c66aee8f105698) |
+| <code>palomar/preflight-clarke-effective-dilates-v2</code> | [c85ab62](https://github.com/n1stal/conjecture-lab/tree/c85ab629424449be7e2cb2d0ebf5023759b76997) |
 | <code>palomar/preflight-coin-family</code> | [2be8139](https://github.com/n1stal/conjecture-lab/tree/2be8139b53f316fe27e6dab873febeaae28b4908) |
 | <code>palomar/preflight-coin-family-v2</code> | [8e6457d](https://github.com/n1stal/conjecture-lab/tree/8e6457de04c0712a02123c07af9594ac5a6509d2) |
 | <code>palomar/preflight-coin-seven</code> | [65752dd](https://github.com/n1stal/conjecture-lab/tree/65752ddca94f0e646e4e807cb821bfe540946fee) |
@@ -173,6 +176,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-douai-monotone</code> | [d6e50f9](https://github.com/n1stal/conjecture-lab/tree/d6e50f978cb0fa3b13c3ac3a3fdfda6604856ec2) |
 | <code>palomar/preflight-douai-sharp</code> | [8f5a97a](https://github.com/n1stal/conjecture-lab/tree/8f5a97af8f0d45deba66533918b7a94e7db08cb1) |
 | <code>palomar/preflight-doublestar</code> | [8db951e](https://github.com/n1stal/conjecture-lab/tree/8db951eb02ad185ee4b2a2a0377572dfbcc04708) |
+| <code>palomar/preflight-ducey-superstandard</code> | [10c1383](https://github.com/n1stal/conjecture-lab/tree/10c13838eadf55f36a917f3d11c1f769ebdb7df0) |
 | <code>palomar/preflight-erdos617-pair-bound</code> | [90304d3](https://github.com/n1stal/conjecture-lab/tree/90304d37dd3d5478054e5c3227465a9817fe297d) |
 | <code>palomar/preflight-erdos617-pair-star</code> | [ffd0c62](https://github.com/n1stal/conjecture-lab/tree/ffd0c62d08aa36ec491dce19720ad707dc1536df) |
 | <code>palomar/preflight-erdos617-pair-star-double</code> | [581978b](https://github.com/n1stal/conjecture-lab/tree/581978b88cb7651e02715678c6e073dfc5776748) |
@@ -188,6 +192,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-four-terminal-separators</code> | [99f1d53](https://github.com/n1stal/conjecture-lab/tree/99f1d53ebec3ea23f41e2f3a26b7b11a16b36423) |
 | <code>palomar/preflight-fractional-akiya-v2</code> | [89f94c5](https://github.com/n1stal/conjecture-lab/tree/89f94c54793c1090843a3617dfaa3e20367cd37b) |
 | <code>palomar/preflight-fs-fvector-prefix</code> | [b6e170e](https://github.com/n1stal/conjecture-lab/tree/b6e170e03f8c189c5666482d0168908169fb0ffe) |
+| <code>palomar/preflight-genus-tutte-step-release</code> | [bd09287](https://github.com/n1stal/conjecture-lab/tree/bd09287375479b98901ce4b09e03d1199763f8ef) |
 | <code>palomar/preflight-grid-cayley</code> | [65c236d](https://github.com/n1stal/conjecture-lab/tree/65c236d2cb5c414a8404611b7e7d9645f002332b) |
 | <code>palomar/preflight-guiduli</code> | [1f2824b](https://github.com/n1stal/conjecture-lab/tree/1f2824b9725c6eb76f2f5fbe89644023cc6ba81f) |
 | <code>palomar/preflight-guiduli-v2</code> | [2e1b4b5](https://github.com/n1stal/conjecture-lab/tree/2e1b4b5b6d56b9394d291cbfe266f32e1414facf) |
@@ -197,11 +202,13 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-inverse-z-glued-cycles</code> | [0171bab](https://github.com/n1stal/conjecture-lab/tree/0171bab02e610a7f6ccc679903b6157c152dc5b6) |
 | <code>palomar/preflight-inverse-z-paired-graphs</code> | [c520189](https://github.com/n1stal/conjecture-lab/tree/c520189840961d63786893e54031b08dd81a7100) |
 | <code>palomar/preflight-jiang-polyanskii-c</code> | [23673de](https://github.com/n1stal/conjecture-lab/tree/23673de83ad71f15e0e8ec378597be18496ebdd4) |
+| <code>palomar/preflight-kim-lee-oum-gamma</code> | [3c325f3](https://github.com/n1stal/conjecture-lab/tree/3c325f39a96b984619faec9e322070d8743de030) |
 | <code>palomar/preflight-kurz</code> | [7418586](https://github.com/n1stal/conjecture-lab/tree/741858683d75786b890d8b0a9541ee7bc078f119) |
 | <code>palomar/preflight-ler</code> | [a1c4852](https://github.com/n1stal/conjecture-lab/tree/a1c4852cf17758e910b87c68a808b66ec9b25694) |
 | <code>palomar/preflight-lewis-morales-q-hit</code> | [21231ee](https://github.com/n1stal/conjecture-lab/tree/21231eea94bf4abc074809e5f31d962087746f09) |
 | <code>palomar/preflight-lewis-morales-q-hit-v2</code> | [a756817](https://github.com/n1stal/conjecture-lab/tree/a756817cfcde26994825737afc8a8ed05c316a99) |
 | <code>palomar/preflight-liwski-mohammadi</code> | [9de88c6](https://github.com/n1stal/conjecture-lab/tree/9de88c6caa4b3c92af1747503daa4126aaf0ad3b) |
+| <code>palomar/preflight-lww-chain-algebra</code> | [bee9191](https://github.com/n1stal/conjecture-lab/tree/bee919187e950ad5a2fd714644c6485b68d0ee1b) |
 | <code>palomar/preflight-lww-chain-characteristic</code> | [1ce62dc](https://github.com/n1stal/conjecture-lab/tree/1ce62dc4d9fc7475f1289ad97a3c9cc96d254bf5) |
 | <code>palomar/preflight-lww-finite-field</code> | [18dbd92](https://github.com/n1stal/conjecture-lab/tree/18dbd925635b37fde14ffbe22574d9dad77c1ab9) |
 | <code>palomar/preflight-lww-free-arrangements</code> | [a99c5fd](https://github.com/n1stal/conjecture-lab/tree/a99c5fde54d0a6bcd373ce1b4d35b5a13043310c) |
@@ -218,7 +225,9 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-poset-sqrt</code> | [4ff79c4](https://github.com/n1stal/conjecture-lab/tree/4ff79c40687a458b53ba1ba7367288f892264122) |
 | <code>palomar/preflight-problem-21</code> | [20eac3f](https://github.com/n1stal/conjecture-lab/tree/20eac3fcc461798315a036e3bc4a540840f3db07) |
 | <code>palomar/preflight-projective-inverse-z</code> | [fb5a667](https://github.com/n1stal/conjecture-lab/tree/fb5a6676d72eab20b0ddbc3e9aafd4f68f18af3b) |
+| <code>palomar/preflight-pure-multilinear-nonpappus</code> | [14960f3](https://github.com/n1stal/conjecture-lab/tree/14960f3c7065ef9be1432ce3d73af1688f82d338) |
 | <code>palomar/preflight-qchromatic-alternation</code> | [c7467ac](https://github.com/n1stal/conjecture-lab/tree/c7467acda3ac5605d6e4d896770139335000aac8) |
+| <code>palomar/preflight-qmatroid-direct-sum</code> | [d67be35](https://github.com/n1stal/conjecture-lab/tree/d67be35f8f0fd6ca6fa9a7ce8e70b18801ee3e8f) |
 | <code>palomar/preflight-qmatroid-free-product-v2</code> | [9eefe3f](https://github.com/n1stal/conjecture-lab/tree/9eefe3f375ca7c7e862ffb7a69a4fb0bc80e1b8d) |
 | <code>palomar/preflight-quantum-cover-gap</code> | [5de4a23](https://github.com/n1stal/conjecture-lab/tree/5de4a23107ef3dbc88e7b7636bbac2989ba70d1c) |
 | <code>palomar/preflight-quantum-cover-gap-v2</code> | [f7f0978](https://github.com/n1stal/conjecture-lab/tree/f7f097893586512802ca269c422d33e4e8b7b899) |
@@ -227,6 +236,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-schrijver-seymour</code> | [b83ed97](https://github.com/n1stal/conjecture-lab/tree/b83ed97356035fc13c26ec08e025858cb5c68a5d) |
 | <code>palomar/preflight-stanley-zanello</code> | [fd342d8](https://github.com/n1stal/conjecture-lab/tree/fd342d82b13372a41d92fd246e77983bcb55b44f) |
 | <code>palomar/preflight-strong-arboricity-c3</code> | [d60d653](https://github.com/n1stal/conjecture-lab/tree/d60d653b0066d5bce4c1556abce7b14bc705f1e7) |
+| <code>palomar/preflight-sun-adjacent-product</code> | [9f0ec34](https://github.com/n1stal/conjecture-lab/tree/9f0ec3487a20ac41873478fcf321b5cb5d06e94a) |
 | <code>palomar/preflight-thagomizer-inverse-z</code> | [3a47d1a](https://github.com/n1stal/conjecture-lab/tree/3a47d1ad438850fcf4d69c247fbfc52b71bd04e1) |
 | <code>palomar/preflight-thagomizer-inverse-z-v2</code> | [f70a4b9](https://github.com/n1stal/conjecture-lab/tree/f70a4b985d29f539adcd51e93b9707d2a31e355b) |
 | <code>palomar/preflight-total-annihilation</code> | [bcae720](https://github.com/n1stal/conjecture-lab/tree/bcae720351dd70d7619a148b604ed8d249d8f3ee) |
