@@ -31,6 +31,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Hosted mechanical verification passed; not registered |
 | [Coron–Ferroni–Li flag and complete building-set lattice structure](catalogue/coron-ferroni-li-building-lattice.md) | Full sublattice question resolution | Hosted mechanical verification passed; not registered |
 | [Deb–Sokal ordered phylogenetic-tree total positivity](catalogue/deb-sokal-ordered-tree-tp.md) | Two full conjecture clauses | Hosted mechanical verification passed; not registered |
+| [Liwski–Mohammadi refined maximal X-matroid valuation conjecture is false](catalogue/liwski-mohammadi-refined-valuation.md) | Full original conjecture disproof | Hosted mechanical verification passed; not registered |
 | [Ferroni–Schröter face-vector prefix problem: negative answer](catalogue/ferroni-schroeter-face-prefix.md) | Full open problem resolution | Hosted mechanical verification passed; not registered |
 | [Ferroni–Morales–Panova shifted skew order-polynomial positivity](catalogue/fmp-shifted-skew.md) | Full affirmative conjecture | Hosted mechanical verification passed; not registered |
 | [Braun et al. normalized Ehrhart accumulation laws](catalogue/braun-ehrhart-accumulation.md) | Full geometric open problem resolution | Hosted mechanical verification passed; not registered |
