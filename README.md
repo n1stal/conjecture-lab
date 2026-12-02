@@ -12,25 +12,30 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 
 | Result | Scope kind | Verification |
 | --- | --- | --- |
-| [Three McDiarmid–Penman–Iliopoulos linear-extension conjectures](catalogue/mcdiarmid-penman-iliopoulos-extremal.md) | Three full conjecture clauses | Lean checked; not registered |
+| [Douai's global Ehrhart variance minimizer in every dimension n≥4](catalogue/douai-global-minimizer.md) | Full precise conjecture clause | Hosted mechanical verification passed; not registered |
+| [Cardoso's adverse-graph conjecture is false](catalogue/cardoso-adverse-graphs.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
+| [Three McDiarmid–Penman–Iliopoulos linear-extension conjectures](catalogue/mcdiarmid-penman-iliopoulos-extremal.md) | Three full conjecture clauses | Hosted mechanical verification passed; not registered |
 | [Stanley–Zanello’s 2017 Gaussian-polynomial unimodality conjecture](catalogue/stanley-zanello-unimodality.md) | Full conjecture | Hosted mechanical verification passed; not registered |
-| [Cape–Zemel quadratic monotonicity and cubic counterexample](catalogue/cape-zemel-key-polynomials.md) | Full proof and disproof | Lean checked; not registered |
+| [Cape–Zemel quadratic monotonicity and cubic counterexample](catalogue/cape-zemel-key-polynomials.md) | Full proof and disproof | Hosted mechanical verification passed; not registered |
 | [Douai’s exact optimal universal reflexive-polytope variance gap](catalogue/douai-sharp-variance.md) | Full open problem and sharpness | Hosted mechanical verification passed; not registered |
 | [Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity](catalogue/douai-dimension-monotonicity.md) | Full conjecture clause | Hosted mechanical verification passed; not registered |
+| [Unconditional sharpened Björner–Wachs order-polynomial inequality](catalogue/chan-pak-panova-sharp-bw.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Square-root induced saturation is sharp for a fixed forbidden poset family](catalogue/freschi-poset-saturation-sqrt.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Oboudi’s 2016 conjecture on real-rooted domination polynomials](catalogue/oboudi-domination.md) | Full conjecture | Production mechanical verification passed; awaiting editorial review |
 | [Castaño-Bernard–Luca eventual partition-ratio conjecture is false](catalogue/castano-bernard-luca-partition-monotonicity.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
 | [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Hosted mechanical verification passed; not registered |
 | [Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers](catalogue/hare-sidorov-pisot.md) | Full conjecture and sharpness | Production mechanical verification passed; awaiting editorial review |
+| [Exact reduction to Q-graph recognition](catalogue/cardoso-q-recognition-reduction.md) | Verified structural reduction | Lean checked; not registered |
 | [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Hosted mechanical verification passed; not registered |
-| [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; awaiting editorial review |
+| [Deb–Sokal ordered phylogenetic-tree total positivity](catalogue/deb-sokal-ordered-tree-tp.md) | Two full conjecture clauses | Hosted mechanical verification passed; not registered |
+| [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; editorial service failed |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
 | [Clemen–Dumitrescu–Liu Problem 5.2: zigzag configurations](catalogue/cdl-distance-multiplicity-zigzag.md) | Full open question | Hosted mechanical verification passed; not registered |
-| [Logarithmically large avoiding sets for matching-restricted sums](catalogue/ouyang-restricted-sumsets.md) | Full open construction | Production mechanical verification passed; awaiting editorial review |
+| [Logarithmically large avoiding sets for matching-restricted sums](catalogue/ouyang-restricted-sumsets.md) | Full open construction | Production mechanical verification passed; editorial service failed |
 | [Counterexamples to the inclusive Brandt boundary question](catalogue/brandt-boundary.md) | Counterexample and family | Hosted mechanical verification passed; not registered |
 | [Characteristic-power lengths of mixed-dimensional divisible projective systems](catalogue/kurz-characteristic-power-lengths.md) | Full conjecture | Hosted mechanical verification passed; not registered |
 | [Exact minimum abelian Cayley hosts of square grids](catalogue/grid-cayley-hosts.md) | Full open problem | Hosted mechanical verification passed; not registered |
-| [Sharp inversion bounds excluding arbitrary induced Cartesian ladders](catalogue/verkama-longer-ladders.md) | Full open generalization | Hosted mechanical verification passed; not registered |
+| [Sharp inversion bounds excluding arbitrary induced Cartesian ladders](catalogue/verkama-longer-ladders.md) | Full open generalization | Production mechanical verification passed; awaiting editorial review |
 | [Awan et al. Question 4: failure of the normalized pointwise limit](catalogue/awan-q4-limit.md) | Counterexample | Hosted mechanical verification passed; not registered |
 | [Sharp optimal constant for k-connected inversion graphs](catalogue/verkama-optimal-connectivity.md) | Exact optimization question | Hosted mechanical verification passed; not registered |
 | [Equality of rounded Kneser bounds and the upper envelope for double stars](catalogue/doublestar-cayley-bounds.md) | Full open problem | Hosted mechanical verification passed; not registered |

@@ -4,7 +4,7 @@
 
 **Scope.** For every finite nonnegative integer set A containing zero, |(4A−A)∩ℤ₊|≥4|A|−18433. This resolves Remark 5.2. The separately checked implication to Conjecture 1.3 uses the authors’ established asymptotic theorem as an explicit prior premise, not a standalone Lean proof of that prior theorem.
 
-**Status:** Production mechanical verification passed; awaiting editorial review.
+**Status:** Production mechanical verification passed; editorial service failed.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`4bb774e2152db289c926ec4bfac8de6ce97a77e0`](https://github.com/n1stal/conjecture-lab/tree/4bb774e2152db289c926ec4bfac8de6ce97a77e0)

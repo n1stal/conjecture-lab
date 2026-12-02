@@ -4,7 +4,7 @@
 
 **Scope.** For every rung length r≥3, a 2-connected inversion graph excluding induced P_r □ K₂ has at least ((3r−2)/(2r−2))n−3 inversions, with equality families for all r and positive block counts. The previously established r=3 theorem and reused geometry are credited.
 
-**Status:** Hosted mechanical verification passed; not registered.
+**Status:** Production mechanical verification passed; awaiting editorial review.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`3a08462a77c0a58c0624d533a3c176eac1d8c208`](https://github.com/n1stal/conjecture-lab/tree/3a08462a77c0a58c0624d533a3c176eac1d8c208)
