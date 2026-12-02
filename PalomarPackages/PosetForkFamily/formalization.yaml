@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "The sharp induced poset saturation dichotomy does not extend to forbidden families"
+  description: >-
+    For the family of the two dual three-element forks, induced saturation
+    is unbounded, while the family of all n singleton subsets is saturated
+    and has size n for every n>=2. This refutes the exact n+1 dichotomy for
+    forbidden families, including its eventual version.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "06A07", "03B35"]
+sources:
+  - title: "The induced saturation problem for posets"
+    authors: ["Andrea Freschi", "Simón Piga", "Maryam Sharifzadeh", "Andrew Treglown"]
+    id: "https://arxiv.org/abs/2207.03974"
+    location: "Version 4, Section 3, the question immediately following Theorem 3.3"
+    relationship: "formalizes"
+    note: >-
+      The source asks whether the analogue of its Conjecture 1.2 holds for
+      forbidden families. We answer that exact n+1 extension negatively.
+      The result does not resolve Conjecture 1.2 for a single forbidden poset,
+      nor disprove the weaker bounded-or-linear order-of-growth extension.
+    author_endorsement: "not-contacted"
+  - title: "Induced and non-induced poset saturation problems"
+    authors: ["Balázs Keszegh", "Nathan Lemons", "Ryan R. Martin", "Dömötör Pálvölgyi", "Balázs Patkós"]
+    id: "https://arxiv.org/abs/2003.04282"
+    location: "Section 3, induced saturation dichotomy"
+    relationship: "background"
+    note: "Original single-poset n+1 conjecture and separation method."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full negative answer to the exact n+1 dichotomy extension to forbidden families, not the single-poset conjecture."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the research. AI developed and formalized the counterexample."
+fidelity:
+  divergences: >-
+    The two opposite oriented induced forks are characterized by transitivity
+    of set comparability. The equivalence is proved as a selected theorem.
+    The minimum saturation number is not introduced as a separate numerical
+    function; its boundedness and lower-bound alternatives are expressed
+    directly using universally or existentially quantified saturated families,
+    which are equivalent because the Boolean lattice is finite.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Mechanically checked against Lean and searched for prior literature; no human review or author endorsement is claimed."
+alignment:
+  namespace: "ForkFamily"
+  statements:
+    - source: "Definition of induced saturation for a family of posets (specialized to the two dual forks)"
+      lean: "ForkFamily.forkFree_iff"
+      module: "Solution"
+      status: "complete"
+    - source: "Counterexample to the analogue of Conjecture 1.2 in Section 3"
+      lean: "ForkFamily.counterexample"
+      module: "Solution"
+      status: "complete"
+    - source: "Negation of the exact generalized n+1 dichotomy"
+      lean: "ForkFamily.family_dichotomy_false"
+      module: "Solution"
+      status: "complete"
+    - source: "Negation even with an eventual n+1 lower bound"
+      lean: "ForkFamily.eventual_dichotomy_false"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "The authors of the source question and original conjecture; Lean and Mathlib."
