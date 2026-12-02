@@ -10,6 +10,7 @@ A registry listing is not independent human peer review.
 **Immutable source:** [`89f94c54793c1090843a3617dfaa3e20367cd37b`](https://github.com/n1stal/conjecture-lab/tree/89f94c54793c1090843a3617dfaa3e20367cd37b)
 
 - [Lean source](https://github.com/n1stal/conjecture-lab/blob/89f94c54793c1090843a3617dfaa3e20367cd37b/PalomarPackages/FractionalAkiyamaWatanabe/Solution.lean)
+- [Paper (PDF)](../papers/fractional-planar-arboricity-sharp/paper.pdf) · [LaTeX source](../papers/fractional-planar-arboricity-sharp/paper.tex)
 - [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/89f94c54793c1090843a3617dfaa3e20367cd37b/PalomarPackages/FractionalAkiyamaWatanabe/PROOF.md)
 - [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/46899872730)
 

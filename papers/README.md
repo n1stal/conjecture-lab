@@ -7,7 +7,6 @@ The PDFs are research manuscripts, not claims of human peer review. The [citable
 | Research note | Read | Source | Formal proof and status |
 | --- | --- | --- | --- |
 | An infinite family of counterexamples to Turau's amnesiac flooding conjecture | [PDF](amnesiac-flooding/paper.pdf) | [LaTeX](amnesiac-flooding/paper.tex) | [Catalogue](../catalogue/amnesiac-flooding.md) |
-
 | Sharp lower bounds on the moduli of conjugates of Pisot numbers | [PDF](hare-sidorov-pisot/paper.pdf) | [LaTeX](hare-sidorov-pisot/paper.tex) · [certificate script](hare-sidorov-pisot/verify_certificates.py) | [Catalogue](../catalogue/hare-sidorov-pisot.md) |
 | The degree-zero subalgebra of the one-sided Witt enveloping algebra is not Noetherian | [PDF](witt-euler-centralizer/paper.pdf) | [LaTeX](witt-euler-centralizer/paper.tex) | [Catalogue](../catalogue/witt-euler-centralizer.md) |
 | A uniform one-sided bound for 4A−A and bounded stability of 4-sum-free sets | [PDF](hegarty-ognissanti-dilates/paper.pdf) | [LaTeX](hegarty-ognissanti-dilates/paper.tex) | [Catalogue](../catalogue/hegarty-ognissanti-dilates.md) |

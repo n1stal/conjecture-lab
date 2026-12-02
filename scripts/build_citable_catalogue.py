@@ -122,6 +122,12 @@ def make_items(seeds, registry):
         x["verification_label"]=STATUS[x["verification_status"]]
         x["received_citations"]=seeds.get("received_citations",{}).get(x["id"],[])
         x["statement_credits"]=seeds.get("statement_credits",{}).get(x["id"],[])
+        paper = ROOT / "papers" / x["id"]
+        pdf, tex = paper / "paper.pdf", paper / "paper.tex"
+        assert pdf.is_file() == tex.is_file(), f"Incomplete manuscript: {x['id']}"
+        if pdf.is_file():
+            x["paper_pdf_url"] = f"{BASE}/blob/main/papers/{x['id']}/paper.pdf"
+            x["paper_tex_url"] = f"{BASE}/blob/main/papers/{x['id']}/paper.tex"
     return sorted(items.values(),key=lambda x:(x["priority"],x["id"]))
 
 
@@ -136,7 +142,8 @@ def bib(x):
 def row(x):
     title=x["title"].replace("|","\\|")
     status = f"[{x['verification_label']}]({x['palomar']['url']})" if x["palomar"] else x["verification_label"]
-    return f"| [{title}](catalogue/{x['id']}.md) | {x['kind']} | {status} |"
+    paper = f"[PDF](papers/{x['id']}/paper.pdf) · [LaTeX](papers/{x['id']}/paper.tex)" if x.get("paper_pdf_url") else "—"
+    return f"| [{title}](catalogue/{x['id']}.md) | {x['kind']} | {status} | {paper} |"
 
 
 def render_landing(x):
@@ -145,6 +152,7 @@ def render_landing(x):
          "A registry listing is not independent human peer review.","",
          f"**Immutable source:** [`{x['commit']}`]({x['source_url']})","",
          f"- [Lean source]({x['lean_url']})"]
+    if x.get("paper_pdf_url"): out.append(f"- [Paper (PDF)](../papers/{x['id']}/paper.pdf) · [LaTeX source](../papers/{x['id']}/paper.tex)")
     if x["proof_url"]: out.append(f"- [Written proof or audit]({x['proof_url']})")
     if x["preflight_url"]:out.append(f"- [Hosted preflight]({x['preflight_url']})")
     if x["palomar"]:out.extend([f"- [Public Palomar record]({x['palomar']['url']})",f"- [Registry verification]({x['palomar']['verification_url']})"])
@@ -170,7 +178,7 @@ def output(items):
           "repository":BASE,"license":"Apache-2.0",
           "status_note":"Lean verification and automated registry review are distinct from independent human peer review.",
           "results":items}
-    table="| Result | Scope kind | Verification |\n| --- | --- | --- |\n"+"\n".join(row(x) for x in items)
+    table="| Result | Scope kind | Verification | Paper |\n| --- | --- | --- | --- |\n"+"\n".join(row(x) for x in items)
     front="\n".join([START,"","## Featured and citable research results","","[Complete citable catalogue](results-index.md) · [Machine-readable JSON](results.json) · [Agent index](llms.txt) · [BibTeX](CITATIONS.bib) · [Statement credits](docs/statement-provenance.yaml)","",table,"",END])
     old=(ROOT/"README.md").read_text()
     if START in old:

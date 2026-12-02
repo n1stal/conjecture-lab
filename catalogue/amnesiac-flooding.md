@@ -10,6 +10,7 @@ A registry listing is not independent human peer review.
 **Immutable source:** [`d77d1144fa33ee24ced91f8873f4a1d56567abe3`](https://github.com/n1stal/conjecture-lab/tree/d77d1144fa33ee24ced91f8873f4a1d56567abe3)
 
 - [Lean source](https://github.com/n1stal/conjecture-lab/blob/d77d1144fa33ee24ced91f8873f4a1d56567abe3/Palomar/Turau/Solution.lean)
+- [Paper (PDF)](../papers/amnesiac-flooding/paper.pdf) · [LaTeX source](../papers/amnesiac-flooding/paper.tex)
 - [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/d77d1144fa33ee24ced91f8873f4a1d56567abe3/results/amnesiac-flooding/audit.md)
 - [Public Palomar record](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000065&version=1)
 - [Registry verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45904881660)
