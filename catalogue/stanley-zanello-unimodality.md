@@ -4,7 +4,7 @@
 
 **Scope.** For every fixed k≥5 and all sufficiently large m uniformly over all allowed comparator b, the exact centered Gaussian-polynomial difference is nonnegative and unimodal if and only if the specified shift-one exception does not hold. This resolves original asymptotic Conjecture 1.1(iv), not every separate 1998 finite-parameter conjecture. Prior k=5,6,7 credited.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`fd342d82b13372a41d92fd246e77983bcb55b44f`](https://github.com/n1stal/conjecture-lab/tree/fd342d82b13372a41d92fd246e77983bcb55b44f)

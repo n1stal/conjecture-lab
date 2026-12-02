@@ -4,15 +4,20 @@ Exact scopes, original sources, permanent source commits and verification status
 
 | Result | Scope kind | Verification |
 | --- | --- | --- |
-| [Stanley–Zanello’s 2017 Gaussian-polynomial unimodality conjecture](catalogue/stanley-zanello-unimodality.md) | Full conjecture | Lean checked; not registered |
+| [Three McDiarmid–Penman–Iliopoulos linear-extension conjectures](catalogue/mcdiarmid-penman-iliopoulos-extremal.md) | Three full conjecture clauses | Lean checked; not registered |
+| [Stanley–Zanello’s 2017 Gaussian-polynomial unimodality conjecture](catalogue/stanley-zanello-unimodality.md) | Full conjecture | Hosted mechanical verification passed; not registered |
+| [Cape–Zemel quadratic monotonicity and cubic counterexample](catalogue/cape-zemel-key-polynomials.md) | Full proof and disproof | Lean checked; not registered |
 | [Douai’s exact optimal universal reflexive-polytope variance gap](catalogue/douai-sharp-variance.md) | Full open problem and sharpness | Hosted mechanical verification passed; not registered |
-| [Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity](catalogue/douai-dimension-monotonicity.md) | Full conjecture clause | Lean checked; not registered |
+| [Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity](catalogue/douai-dimension-monotonicity.md) | Full conjecture clause | Hosted mechanical verification passed; not registered |
+| [Square-root induced saturation is sharp for a fixed forbidden poset family](catalogue/freschi-poset-saturation-sqrt.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Oboudi’s 2016 conjecture on real-rooted domination polynomials](catalogue/oboudi-domination.md) | Full conjecture | Production mechanical verification passed; awaiting editorial review |
+| [Castaño-Bernard–Luca eventual partition-ratio conjecture is false](catalogue/castano-bernard-luca-partition-monotonicity.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
 | [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Hosted mechanical verification passed; not registered |
 | [Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers](catalogue/hare-sidorov-pisot.md) | Full conjecture and sharpness | Production mechanical verification passed; awaiting editorial review |
 | [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Hosted mechanical verification passed; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; awaiting editorial review |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
+| [Clemen–Dumitrescu–Liu Problem 5.2: zigzag configurations](catalogue/cdl-distance-multiplicity-zigzag.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Logarithmically large avoiding sets for matching-restricted sums](catalogue/ouyang-restricted-sumsets.md) | Full open construction | Production mechanical verification passed; awaiting editorial review |
 | [Counterexamples to the inclusive Brandt boundary question](catalogue/brandt-boundary.md) | Counterexample and family | Hosted mechanical verification passed; not registered |
 | [Characteristic-power lengths of mixed-dimensional divisible projective systems](catalogue/kurz-characteristic-power-lengths.md) | Full conjecture | Hosted mechanical verification passed; not registered |
@@ -22,7 +27,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Sharp optimal constant for k-connected inversion graphs](catalogue/verkama-optimal-connectivity.md) | Exact optimization question | Hosted mechanical verification passed; not registered |
 | [Equality of rounded Kneser bounds and the upper envelope for double stars](catalogue/doublestar-cayley-bounds.md) | Full open problem | Hosted mechanical verification passed; not registered |
 | [A counterexample and infinite family for Turau's amnesiac flooding conjecture](catalogue/amnesiac-flooding.md) | Counterexample | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000065&version=1) |
-| [Classification and enumeration of universal sincere positive-Borda drafts](catalogue/borda-drafts-c44.md) | Full conjecture | Production mechanical verification passed; awaiting editorial review |
+| [Classification and enumeration of universal sincere positive-Borda drafts](catalogue/borda-drafts-c44.md) | Full conjecture | Production mechanical verification passed; editorial service failed |
 | [Cazenave Conjecture 6(iv): adjacency-rank lower bound on the Randić index](catalogue/cazenave-c6iv-rank.md) | Exact clause | Production mechanical verification passed; editorial service failed |
 | [Inverse Z-polynomial log-concavity through rank four](catalogue/inverse-z-rank-four.md) | Partial theorem | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000061&version=1) |
 | [Van Cott–Zhang prefix patterns for every length at least eleven](catalogue/van-cott-zhang-521.md) | Counterexample | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000001&version=1) |
