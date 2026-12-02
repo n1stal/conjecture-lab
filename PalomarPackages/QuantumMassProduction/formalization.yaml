@@ -1,0 +1,76 @@
+version: "v0.4"
+project:
+  name: "Polynomial amortized exact quantum-state mass production"
+  description: >-
+    Full affirmative answer to the state-preparation form of Kretschmer's
+    unrestricted-copy mass-production question (OQP A33). For every
+    normalized n-qubit state, the actual least clean-ancilla CNOT count
+    for constructing r identical copies divided by r converges to a
+    nonnegative limit at most 284(n+1)^4.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph", "cs.CC"]
+  msc2020: ["81P68", "68Q12", "03B35"]
+sources:
+  - title: "Quantum Mass Production Theorems"
+    authors: ["William Kretschmer"]
+    id: "arXiv:2212.14399v2; doi:10.4230/LIPIcs.TQC.2023.10"
+    location: "Section 1.1 (exact CNOT model), Section 5 p.10 (larger-copy asymptotic question)"
+    relationship: "formalizes"
+    note: "Resolves the state-preparation form, not arbitrary unitary tensor powers, no-ancilla question at moderate r, or approximate discrete-gate models."
+    author_endorsement: "not-contacted"
+  - title: "Quantum mass production: the cost of many copies of a state"
+    authors: ["Open Quantum Problems catalogue"]
+    id: "https://openquantumproblems.com/p/A33"
+    location: "Sharp question A33"
+    relationship: "formalizes"
+    note: "Exact least-CNOT limsup question. The proved limit theorem is stronger."
+  - title: "Efficient Distributed Quantum Computing"
+    authors: ["Robert Beals", "Stephen Brierley", "Oliver Gray", "Aram W. Harrow", "Samuel Kutin", "Noah Linden", "Dan Shepherd", "Mark Stather"]
+    id: "arXiv:1207.2307v2"
+    location: "Theorem 5 and Section 4.3"
+    relationship: "extends"
+    note: "Prior reversible sorting paradigm for parallel finite-bit memory access; credited. Here exact unit-circle phase products use the sentinel-rank telescoping identity."
+status:
+  scope: "Complete affirmative state-preparation theorem for every n, arbitrary normalized state, unrestricted copy count."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI-assisted mathematical derivation, formalization, and source audit."
+fidelity:
+  divergences: >-
+    An n-qubit state is its complex amplitude function on Fin n→Bool with
+    squared norm 1. Tensor copies are actual product amplitudes on
+    Fin r × Fin n→Bool. A gate is either an arbitrary 2×2 complex
+    single-qubit unitary (column orthonormality) or a CNOT on distinct wire
+    labels; their actions are the ordinary local amplitude sum and
+    reversible computational-basis pullback. PrepCost quantifies over
+    actual finite clean-zero ancillary wire types and finite lists of
+    valid gates, with CNOT cost only; both initial and final ancillary
+    amplitudes are required exactly clean. The cost function is the
+    infimum over achievable natural-number cost bounds; nonempty and
+    achieved minimality proved for normalized states. The limit theorem
+    implies the literal limsup bound, with explicit polynomial independent
+    of ψ. No quantum memory oracle, postselection, measurements, approximate
+    amplitude arithmetic or unproved sorting theorem. The unrestricted
+    state-preparation question is distinct from arbitrary unitaries.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Formal verification and independent source/mathematical audit; no original-author endorsement or human referee claim."
+alignment:
+  namespace: "QuantumGate"
+  statements:
+    - source: "OQP A33 / Kretschmer 2023 Section 5 state-preparation unrestricted-copy question"
+      lean: "QuantumGate.mass_production_limit"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "William Kretschmer for the original open question; Open Quantum Problems A33 and IQOQI Problem 16 for cataloguing; Batcher for odd-even merge sorting networks; Beals–Brierley–Gray–Harrow–Kutin–Linden–Shepherd–Stather for prior coherent sorting/memory routing; Lean and Mathlib."
