@@ -10,6 +10,8 @@ set_option linter.unusedSimpArgs false
 
 noncomputable section
 
+universe wittFieldU
+
 namespace WittEuler
 namespace Proof
 
@@ -293,11 +295,11 @@ end Proof
 /-- Over every characteristic-zero field, the Euler centralizer of the
 universal enveloping algebra of the one-sided Witt algebra is not
 right Noetherian. -/
-theorem not_right_noetherian (K : Type*) [kField : Field K] [kCharZero : CharZero K] :
+theorem not_right_noetherian (K : Type wittFieldU) [kField : Field K] [kCharZero : CharZero K] :
     ¬ IsNoetherianRing (MulOpposite (degZero K)) :=
   Proof.failure
 
-theorem conjecture_false (K : Type*) [kField : Field K] [kCharZero : CharZero K] :
+theorem conjecture_false (K : Type wittFieldU) [kField : Field K] [kCharZero : CharZero K] :
     ¬ (IsNoetherianRing (degZero K) ∧ IsNoetherianRing (MulOpposite (degZero K))) :=
   fun h => not_right_noetherian K h.2
 

@@ -16,9 +16,11 @@ public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
+universe wittFieldU
+
 namespace WittEuler
 open Polynomial
-variable (K : Type*) [kField : Field K] [kCharZero : CharZero K]
+variable (K : Type wittFieldU) [kField : Field K] [kCharZero : CharZero K]
 
 /-- Algebraic vector fields on the affine line over K. -/
 abbrev Witt : Type _ := Derivation K K[X] K[X]
@@ -37,16 +39,16 @@ noncomputable def degZero : Subalgebra K (U K) :=
 /-- Over every characteristic-zero field, the Euler centralizer of the
 universal enveloping algebra of the one-sided Witt algebra is not
 right Noetherian. -/
-theorem not_right_noetherian (K : Type*) [kField : Field K] [kCharZero : CharZero K] :
+theorem not_right_noetherian (K : Type wittFieldU) [kField : Field K] [kCharZero : CharZero K] :
     ¬ IsNoetherianRing (MulOpposite (degZero K)) :=
   sorry
 
-theorem conjecture_false (K : Type*) [kField : Field K] [kCharZero : CharZero K] :
+theorem conjecture_false (K : Type wittFieldU) [kField : Field K] [kCharZero : CharZero K] :
     ¬ (IsNoetherianRing (degZero K) ∧ IsNoetherianRing (MulOpposite (degZero K))) :=
   sorry
 
 /-- The canonical antipode preserves degree zero, so left Noetherianity also fails. -/
-theorem not_left_noetherian (K : Type*) [kField : Field K] [kCharZero : CharZero K] :
+theorem not_left_noetherian (K : Type wittFieldU) [kField : Field K] [kCharZero : CharZero K] :
     ¬ IsNoetherianRing (degZero K) := by
   sorry
 

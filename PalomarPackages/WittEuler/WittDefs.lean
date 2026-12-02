@@ -16,9 +16,11 @@ public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
+universe wittFieldU
+
 namespace WittEuler
 open Polynomial
-variable (K : Type*) [kField : Field K] [kCharZero : CharZero K]
+variable (K : Type wittFieldU) [kField : Field K] [kCharZero : CharZero K]
 
 /-- Algebraic vector fields on the affine line over K. -/
 abbrev Witt : Type _ := Derivation K K[X] K[X]

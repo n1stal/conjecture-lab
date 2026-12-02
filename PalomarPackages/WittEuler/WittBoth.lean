@@ -4,6 +4,8 @@ public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.RingTheory.Noetherian.Basic
 @[expose] public section
 
+universe wittFieldU
+
 namespace WittEuler
 open MulOpposite
 noncomputable section
@@ -87,7 +89,7 @@ private theorem antiRing_surjective : Function.Surjective (antiRing (K:=K)) := b
   apply Subtype.ext
   exact anti_twice ((unop x : degZero K) : A)
 
-theorem not_left_noetherian (K : Type*) [kField : Field K] [kCharZero : CharZero K] :
+theorem not_left_noetherian (K : Type wittFieldU) [kField : Field K] [kCharZero : CharZero K] :
     ¬ IsNoetherianRing (degZero K) := by
   intro h
   exact not_right_noetherian K
