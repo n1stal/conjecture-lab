@@ -1,0 +1,53 @@
+version: "v0.4"
+project:
+  name: "Wang's sharp spectral constant for finite regular graphs of large odd girth"
+  description: >-
+    An affirmative solution of the conjectured sharp leading constant π² for
+    the normalized signless spectral gap of regular graphs with large odd girth.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C50", "05C38", "03B35"]
+sources:
+  - title: "Asymptotic Spectral Bounds under Odd-Girth Constraints"
+    authors: ["Chen Wang"]
+    id: "https://arxiv.org/abs/2610.05172v1"
+    location: "Conclusion, p. 45, regular-graph sharp-constant conjecture"
+    relationship: "formalizes"
+    note: "Proves the conjectured limit π², improving Wang's upper constant 12 to match the source's odd-cycle lower bound."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete regular-graph conjecture, all positive odd girth thresholds tending to infinity."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  notes: "Jaime directed the project; OpenAI-assisted proof discovery and formalization."
+fidelity:
+  divergences: >-
+    Finite nonempty simple graphs are represented on Fin n; relabelling
+    preserves order, regularity, spectrum, and odd cycles. Odd girth at least g
+    means every Mathlib closed walk satisfying IsCycle and having odd length
+    has length at least g. The minimum eigenvalue is the infimum over the
+    actual Hermitian eigenvalues of the real adjacency matrix. The limit
+    along odd thresholds is parametrized as g = 2m+1. The supremum covers
+    disconnected and bipartite graphs as well as connected nonbipartite graphs.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Mechanical verification does not constitute human peer review."
+alignment:
+  namespace: "WangRegular"
+  statements:
+    - source: "Wang, p. 45, sharp constant for regular graphs"
+      lean: "WangRegular.wang_regular_sharp_limit"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Chen Wang for the problem, cone method and odd-cycle lower bound; Lean and Mathlib communities."
