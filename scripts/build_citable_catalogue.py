@@ -120,6 +120,7 @@ def make_items(seeds, registry):
         x["project_page_url"]=f"https://nist.al/projects/conjecture-lab/#{x['id']}"
         x["verification_label"]=STATUS[x["verification_status"]]
         x["received_citations"]=seeds.get("received_citations",{}).get(x["id"],[])
+        x["statement_credits"]=seeds.get("statement_credits",{}).get(x["id"],[])
     return sorted(items.values(),key=lambda x:(x["priority"],x["id"]))
 
 
@@ -133,7 +134,8 @@ def bib(x):
 
 def row(x):
     title=x["title"].replace("|","\\|")
-    return f"| [{title}](catalogue/{x['id']}.md) | {x['kind']} | {x['verification_label']} |"
+    status = f"[{x['verification_label']}]({x['palomar']['url']})" if x["palomar"] else x["verification_label"]
+    return f"| [{title}](catalogue/{x['id']}.md) | {x['kind']} | {status} |"
 
 
 def render_landing(x):
@@ -149,6 +151,10 @@ def render_landing(x):
     for s in x["original_sources"]:
         label=s.get("title") or s.get("location") or "Original source"
         out.append(f"- [{label}]({s['url']})"+(f" ({s['location']})" if s.get("location") and s["location"]!=label else ""))
+    if x["statement_credits"]:
+        out.extend(["","## Statement and platform acknowledgements"])
+        for c in x["statement_credits"]:
+            out.append(f"- [{c['name']}]({c['url']}) — {c['role']}. {c['note']}")
     if x["received_citations"]:
         out.extend(["","## External citations received"])
         for c in x["received_citations"]:
@@ -164,7 +170,7 @@ def output(items):
           "status_note":"Lean verification and automated registry review are distinct from independent human peer review.",
           "results":items}
     table="| Result | Scope kind | Verification |\n| --- | --- | --- |\n"+"\n".join(row(x) for x in items)
-    front="\n".join([START,"","## Featured and citable research results","","[Complete citable catalogue](results-index.md) · [Machine-readable JSON](results.json) · [Agent index](llms.txt) · [BibTeX](CITATIONS.bib)","",table,"",END])
+    front="\n".join([START,"","## Featured and citable research results","","[Complete citable catalogue](results-index.md) · [Machine-readable JSON](results.json) · [Agent index](llms.txt) · [BibTeX](CITATIONS.bib) · [Statement credits](docs/statement-provenance.yaml)","",table,"",END])
     old=(ROOT/"README.md").read_text()
     if START in old:
         before,rest=old.split(START,1); _,after=rest.split(END,1); readme=before+front+after
@@ -186,7 +192,11 @@ def main():
     if args.refresh_registry:REGISTRY.write_text(dump(get_public_records()))
     seeds=json.loads(SEEDS.read_text())
     registry=json.loads(REGISTRY.read_text())
-    files=output(make_items(seeds,registry))
+    items=make_items(seeds,registry)
+    files=output(items)
+    # JSON is a strict YAML subset; this machine-readable file keeps credits on main,
+    # while each proof's submission metadata remains at its immutable source pin.
+    files["docs/statement-provenance.yaml"]=dump({"schema":1,"acknowledgements":seeds.get("statement_credits",{})})
     for path,content in files.items():
         p=ROOT/path
         if args.check:
