@@ -1,0 +1,65 @@
+version: "v0.4"
+project:
+  name: "Equality cases of Fajtlowicz's independence-number bound"
+  description: >-
+    Full structural characterization of equality in the classical Fajtlowicz
+    independence-number bound for every nonempty finite simple graph. Equality
+    occurs exactly in the disjoint union of equally sized cliques or in the
+    disjoint union of complements of triangle-free w-regular graphs with
+    independence number w and common order strictly greater than 2w.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C75", "03B35"]
+sources:
+  - title: "Localization of the Caro-Wei bound and its applications to bipartiteness"
+    authors: ["Aida Abiad", "Hitesh Kumar", "Shivaramakrishna Pragada"]
+    id: "https://arxiv.org/abs/2609.00210v1"
+    location: "Section 7, final paragraph, p. 21, citing Remark 3.2"
+    relationship: "formalizes"
+    note: "The authors ask for a complete characterization of equality in the Fajtlowicz bound; Remark 3.2 gives examples, not an exhaustive classification."
+    author_endorsement: "not-contacted"
+  - title: "Independence, clique size and maximum degree"
+    authors: ["Siemion Fajtlowicz"]
+    id: "https://doi.org/10.1007/BF02579154"
+    relationship: "adapts"
+    note: "The original 1984 paper's abstract mentions extreme cases. Its full paywalled text was not accessed; no claim of historical novelty across all earlier literature is made."
+status:
+  scope: "Full unconditional if-and-only-if equality classification for every nonempty finite simple graph."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents developed, formalized and checked it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    Actual Mathlib SimpleGraph on a finite nonempty vertex type with
+    decidable adjacency. Independent and Clique use finite vertex sets
+    and coincide with Mathlib's predicates. alpha and omega are maximum
+    finite-set cardinalities, maxDegree is maximum adjacency-neighborhood
+    cardinality. Tight uses the exact integer cross multiplication
+    alpha*(maxDegree+omega+1)=2*card; denominator positive. GraphPartition
+    is a genuine disjoint cover by nonempty blocks with no cross edges.
+    PairFamily uses exact complement block regular degree w, triangle
+    freeness via independent sets of size at most two in G and existence
+    of a pair, and independence number w of the complement via exact
+    clique maximum in G. Blocks are allowed not to be isomorphic.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Primary source checked; indexed prior-art searches found no complete characterization, but historical paywalled original not read. No human peer review or author endorsement claimed."
+alignment:
+  namespace: "Fajtlowicz"
+  statements:
+    - source: "Abiad, Kumar and Pragada Section 7, equality classification for Fajtlowicz"
+      lean: "Fajtlowicz.fajtlowicz_equality_classification"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Fajtlowicz for the classical bound; Abiad, Kumar and Pragada for the explicit equality question and preceding examples; the Lean and Mathlib communities."
