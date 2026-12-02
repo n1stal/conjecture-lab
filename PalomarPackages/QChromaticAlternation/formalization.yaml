@@ -1,0 +1,65 @@
+version: "v0.4"
+project:
+  name: "Strong coefficient sign alternation of q-chromatic polynomials"
+  description: >-
+    A complete affirmative answer to Bajo–Beck–Vindas-Meléndez, Question (3)
+    of Section 6: every coefficient of the q-factorial-normalized
+    q-chromatic polynomial has the predicted sign coefficientwise in q.
+    The proof constructs explicit positive integer polynomials by marked
+    greedy forest cancellation and weighted stable coloring reciprocity.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C31", "05A30", "03B35"]
+sources:
+  - title: "q-Chromatic polynomials"
+    authors: ["Esme Bajo", "Matthias Beck", "Andrés R. Vindas-Meléndez"]
+    id: "https://arxiv.org/abs/2403.19573v3"
+    location: "Section 6, Open Questions, item (3)"
+    relationship: "formalizes"
+    note: "The source explicitly asks the strong coefficient-alternation question. This package proves the full statement for arbitrary finite simple graphs."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional full affirmative answer to Question (3), including a single bivariate integer polynomial with the source evaluations and exact coefficientwise signs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; pinned Mathlib"
+  notes: "Jaime directed and sponsored the work. AI agents derived and formally verified the proof."
+fidelity:
+  divergences: >-
+    The source's q-chromatic polynomial lies in Q(q)[x]. The Lean target
+    characterizes it uniquely by actual proper-coloring values at q-integers
+    for all real 0<q<1, and gives both an integer polynomial for each signed
+    normalized coefficient independent of q and one bivariate integer
+    polynomial satisfying all the same evaluations. Infinite evaluation
+    uniqueness identifies this with the source rational polynomial. Colors
+    Fin t are shifted by one in the exponent, precisely the source's
+    palette {1,...,t}. Graphs are arbitrary Mathlib SimpleGraph on finite
+    types. The edge-list encoding includes both ordered orientations;
+    proper-coloring equivalence and inclusion-exclusion are proved for
+    labeled edges, preserving parallel labels under contractions. All
+    reciprocity and convergence statements used in the proof are derived.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Exact source statement checked at arXiv v3 §6; targeted prior-art searches found no earlier resolution. Distinguishing trees by leading coefficient is a different open conjecture and is not claimed solved."
+alignment:
+  namespace: "QC"
+  statements:
+    - source: "Question (3): q-factorial-normalized q-chromatic coefficients strongly alternate coefficientwise in q, for all finite graphs"
+      lean: "QC.strong_alternating_exists"
+      module: "Solution"
+      status: "complete"
+    - source: "Same question, equivalent single bivariate integer polynomial formulation"
+      lean: "QC.normalized_qchromatic_bivariate"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Bajo, Beck and Vindas-Meléndez for the source question; Stanley's coloring reciprocity viewpoint; Lean and Mathlib."
