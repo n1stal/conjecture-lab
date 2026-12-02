@@ -1,0 +1,85 @@
+version: "v0.4"
+project:
+  name: "Logarithmically large avoiding sets for matching-restricted sums"
+  description: >-
+    Resolves the open unbounded-avoiding-set construction requested in
+    Section 5 of Minghui Ouyang's On restricted sumsets with bounded degree
+    relations, extending the periodic construction proposed in Remark 4.2
+    to arbitrary shift-set size. For any modulus p ≥ 4·9^k we construct two
+    equal-cardinality subsets of Z/pZ of total size exceeding p and an
+    injective matching between them whose restricted sumset omits at least
+    k+1 residues.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B75", "05D05", "03B35"]
+sources:
+  - title: "On restricted sumsets with bounded degree relations"
+    authors: ["Minghui Ouyang"]
+    id: "https://arxiv.org/abs/2503.09121v3"
+    location: "Remark 4.2; Section 5 Concluding Remarks; Lemma 4.1"
+    relationship: "formalizes"
+    note: >-
+      Ouyang explicitly requests a periodic private-translate construction
+      for at least four shifts with density greater than one half (Remark 4.2),
+      and an example with an avoiding set of unbounded size for matching
+      restrictions above the total-cardinality threshold p (Section 5).
+      We give a recursive construction of arbitrary shift-set size and
+      transfer it to all sufficiently large prime fields; the proof works
+      for composite moduli as well. Ouyang's existing three-point example
+      and the earlier Lev conjecture are not claimed as new results.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional full construction resolving the Section 5 open question; explicit logarithmic lower bound on avoiding-set size and arbitrary-cardinality private translates of periodic sets."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  cost:
+    wall_time: "not tracked"
+    spend_usd: "subscription-based"
+    hardware: "cloud workspace"
+  notes: "Jaime directed the research; OpenAI Codex acted as AI research and formalization coauthor/contributor."
+fidelity:
+  divergences: >-
+    The source describes a restricted sumset by a forbidden binary relation
+    and asks for an unbounded avoiding-set cardinality. Lean defines the
+    relation as a finite set of pairs and verifies that it is the graph of
+    an injective function on the second summand. It explicitly constructs F
+    disjoint from the restricted sumset, hence the full avoiding set is at
+    least as large. The periodic lemma is stated over natural numbers and
+    extends uniquely by periodicity to all integers. The unbounded result
+    includes the prime hypothesis, while the quantitative construction
+    works for every sufficiently large modulus. Neither remaining range of
+    Lev's conjecture nor Ouyang's Conjectures 1.10 and 1.13 are claimed solved.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independently checked by AI research agents and Lean; no independent human peer review or author endorsement."
+alignment:
+  namespace: "OuyangAvoidance"
+  statements:
+    - source: "Ouyang, arXiv:2503.09121v3, Section 5"
+      lean: "OuyangAvoidance.unbounded_avoidance"
+      module: "Solution"
+      status: "complete"
+    - source: "Explicit logarithmic strengthening of the Section 5 construction"
+      lean: "OuyangAvoidance.logarithmic_avoidance"
+      module: "Solution"
+      status: "complete"
+    - source: "Explicit restricted-sumset cardinality bound"
+      lean: "OuyangAvoidance.restricted_bound"
+      module: "Solution"
+      status: "complete"
+    - source: "Arbitrary-cardinality strengthening of Remark 4.2 in the natural-number periodic model"
+      lean: "OuyangAvoidance.periodic_private"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Minghui Ouyang for posing the problem and the three-shift construction; Vsevolod Lev for earlier work on matching-restricted addition; Lean and Mathlib communities."
