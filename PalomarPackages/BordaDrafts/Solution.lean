@@ -1,6 +1,7 @@
 module
 
 public import Classification
+public import OddLabelled
 public import Profiles
 public import Witnesses
 
@@ -42,4 +43,21 @@ theorem conjecture_4_4 (hn : 3 ≤ n) :
   ⟨D.even_classification hn,D.odd_classification hn⟩
 
 #print axioms conjecture_4_4
+/-- Exact number of labelled universal fixed-order drafts for each maximal length,
+with universality quantified over sincere Borda profiles. -/
+theorem conjecture_4_4_counts {n : Nat} (hn : 3 ≤ n) :
+    Nat.card {D : Borda.Draft n (2*n) // D.ProfilesUniversal} = n.factorial * 2^(n-1) ∧
+    Nat.card {D : Borda.Draft n (2*n-1) // D.ProfilesUniversal} = n.factorial := by
+  constructor
+  · rw [Nat.card_congr (Equiv.subtypeEquivRight
+      (fun D : Borda.Draft n (2*n) => D.even_classification hn rfl))]
+    cases n with
+    | zero => omega
+    | succ k => simpa only [Nat.succ_sub_one] using Borda.evenShape_count k
+  · rw [Nat.card_congr (Equiv.subtypeEquivRight
+      (fun D : Borda.Draft n (2*n-1) => D.odd_classification hn (by omega)))]
+    exact Borda.oddShape_count (by omega)
+
+#print axioms conjecture_4_4_counts
+
 end Borda.Draft

@@ -7,6 +7,7 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Tactic.Linarith
+public import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
 
@@ -51,6 +52,13 @@ def OddShape : Prop :=
 theorem conjecture_4_4 (hn : 3 ≤ n) :
     (m = 2*n → (D.ProfilesUniversal ↔ D.EvenShape)) ∧
     (m+1 = 2*n → (D.ProfilesUniversal ↔ D.OddShape))  := by
+  sorry
+
+/-- Exact number of labelled universal fixed-order drafts for each maximal length,
+with universality quantified over sincere Borda profiles. -/
+theorem conjecture_4_4_counts {n : Nat} (hn : 3 ≤ n) :
+    Nat.card {D : Borda.Draft n (2*n) // D.ProfilesUniversal} = n.factorial * 2^(n-1) ∧
+    Nat.card {D : Borda.Draft n (2*n-1) // D.ProfilesUniversal} = n.factorial := by
   sorry
 
 end Draft

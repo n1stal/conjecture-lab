@@ -96,7 +96,9 @@ is empty or a single good worth at most m. This proves universality.
 ## Formal verification and scope
 
 [Solution.lean](Solution.lean) checks both equivalences for every n≥3.
-It uses zero-based positions (the pair bound becomes p+q≤m). The actual
+It also formally counts the labelled universal drafts: n!·2^(n−1) at length 2n and n! at length 2n−1. For the even count, choose the second-half order (n! possibilities). Relative to it, choose a permutation f of zero-based labels satisfying f(i)≤i+1. The first value is 0 or 1. Remove it and reduce the other labels in order: the remaining permutation satisfies the same constraint, and either initial choice can be reconstructed. This gives 2^(n−1) possibilities. In the odd case a choice of ordering of the first n agents determines all remaining turns uniquely. Both parameterizations are verified as bijections in Lean.
+
+The proof uses zero-based positions (the pair bound becomes p+q≤m). The actual
 formal fair-draft predicate quantifies over simultaneous bijective
 valuations of the m goods onto the integers 1 through m, under sincere
 choices at each turn. The ranking witnesses and the bridge from observer

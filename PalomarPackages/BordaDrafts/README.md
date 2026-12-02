@@ -11,9 +11,10 @@ general EFX allocation.
   positive-Borda valuations and sincere choices at every turn.
 - `Witnesses.lean`: necessary tests, adversarial profiles and sufficiency.
 - `Classification.lean`: first-round and position-sum classification.
-- `Solution.lean`: the two equivalences and the combined main theorem.
-- `Challenge.lean`: comparator reference, containing the one intentional
-  placeholder for the statement. The solution does not import it.
+- `Counting.lean`, `Labelled.lean`, `OddLabelled.lean`: exact labelled-word enumerations via bijections.
+- `Solution.lean`: both equivalences and both exact counts.
+- `Challenge.lean`: comparator reference, containing the two intentional
+  placeholders for the statement. The solution does not import it.
 
 With the pinned toolchain and Mathlib:
 
@@ -23,5 +24,5 @@ lake build Solution
 lake env lean -DwarningAsError=true Solution.lean
 ```
 
-The solution theorem `Borda.Draft.conjecture_4_4` uses only
+The solution theorems `Borda.Draft.conjecture_4_4` and `Borda.Draft.conjecture_4_4_counts` use only
 `propext`, `Classical.choice`, and `Quot.sound`.
