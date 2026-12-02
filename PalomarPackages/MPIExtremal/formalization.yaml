@@ -1,0 +1,75 @@
+version: "v0.4"
+project:
+  name: "Proofs of three McDiarmid–Penman–Iliopoulos linear-extension conjectures"
+  description: >-
+    Full finite extremal bounds for all n and k≥2: the balanced ordinal
+    sum of k antichains maximizes linear extensions under its
+    comparable-pair threshold, and the balanced disjoint union of k
+    chains minimizes them under its complementary threshold. Also
+    proves the exact asymptotic minimum at comparable density 1/k.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["06A07", "05A16", "03B35"]
+sources:
+  - title: "Linear Extensions and Comparable Pairs in Partial Orders"
+    authors: ["Colin McDiarmid", "David Penman", "Vasileios Iliopoulos"]
+    id: "https://doi.org/10.1007/s11083-017-9439-y"
+    location: "Section 7, Conjectures 12(b), 13(a), and 13(b)"
+    relationship: "formalizes"
+    note: "Full proofs of three exact original conjecture statements; arXiv:1603.02901. No claim about 12(a) as printed."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional proofs of the two finite extremal statements and exact asymptotic minimum, for all k≥2."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents derived and checked the proof."
+fidelity:
+  divergences: >-
+    A finite poset is represented by a finite set of elements of an
+    arbitrary partial order. Linear extensions are the distinct
+    enumeration lists with no backwards order relation; mem_extensions
+    proves that characterization. ComparableCount sums strict
+    predecessor counts, counting each comparable unordered pair once.
+    For n=kq+r the balanced k blocks contain k-r groups of q and r
+    groups of q+1. The antichain ordinal sum has factorial-product
+    extension count and comparable count (n^2-budget)/2; the disjoint
+    chain union has n! divided by that factorial product and comparable
+    count (budget-n)/2. Both thresholds are verified to be integral and
+    equivalent to the appropriate doubled inequalities. In Conjecture
+    13(a), fminus is the natural minimum over all partial order
+    structures on Fin n whose comparable count c satisfies
+    k*(2*c)≤n*(n-1), exactly the source density 1/k condition. Every
+    minimum is attained, and counts are positive. rootCount n m is
+    exp(log(m)/n), the positive nth root for n>0 and m>0; the n=0
+    convention has no impact on the limit. The balanced residue-chain
+    order and its extension bound are constructed in Lean.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Compared directly to the source's Section 7. Targeted literature search included Fishburn–Trotter 1992, Bochkov–Petrov 2021, and Chan–Pak 2024; no earlier general proof found. Independent AI-agent check; no human review claimed."
+alignment:
+  namespace: "MPI"
+  statements:
+    - source: "McDiarmid–Penman–Iliopoulos (2018), Conjecture 12(b)"
+      lean: "MPI.conjecture_12_b_exact"
+      module: "Solution"
+      status: "complete"
+    - source: "McDiarmid–Penman–Iliopoulos (2018), Conjecture 13(b)"
+      lean: "MPI.conjecture_13_b_exact"
+      module: "Solution"
+      status: "complete"
+    - source: "McDiarmid–Penman–Iliopoulos (2018), Conjecture 13(a)"
+      lean: "MPI.conjecture_13_a_exact"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "McDiarmid, Penman and Iliopoulos for the conjectures and the local insertion observation; Fishburn and Trotter for earlier extremal work; Lean and Mathlib communities."
