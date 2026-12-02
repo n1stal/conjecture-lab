@@ -1,0 +1,78 @@
+version: "v0.4"
+project:
+  name: "General ladder avoidance in two-connected inversion graphs"
+  description: >-
+    For every integer r at least 3, proves that every vertex-2-connected permutation
+    inversion graph having no induced r-rung Cartesian ladder has inversion number
+    at least ((3r-2)/(2r-2))n-3, with exactly attaining families for every rung length. This is a uniform arbitrary-rung extension of the
+    three-rung inequality discussed by Verkama. The original three-rung theorem was
+    previously proved by trureturing and is credited separately.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05C62", "05C40", "03B35"]
+sources:
+  - title: "Permutation patterns and higher connectivity in inversion graphs"
+    authors: ["Emil Verkama"]
+    id: "https://arxiv.org/abs/2611.17237"
+    location: "Section 6, Conjecture 6.2 and the immediately following longer-ladder direction; Sections 2 and 3"
+    relationship: "background"
+    note: >-
+      The source states the exact r=3 bound and asks whether it may generalize
+      to longer ladders. The new result resolves that direction with a uniform
+      explicit coefficient. It retains the ordinary connectivity and induced
+      avoidance requirements, replacing r=3 with arbitrary r at least 3.
+    author_endorsement: "not-contacted"
+  - title: "Verkama Conjecture 6.2 (prior formal proof)"
+    authors: ["the-omega-institute/trureturing"]
+    id: "https://www.trureturing.org/research/verkama-2026-conjecture-62/"
+    location: "Apache-2.0 source commit 1ed0b1ed34a812cf5e301ddb47dc02739ac3e6be, D5/S3/Combinatorics/Permutation/Verkama62*.lean"
+    relationship: "background"
+    note: >-
+      Prior proof of the original r=3 bound; the geometric ear-run construction
+      and increment lemmas are reused with attribution in VerkamaGeometry.lean.
+      The new arbitrary-rung witness, persistence, graph embedding and budget
+      argument extend beyond the earlier result. No priority claim on r=3.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional universal arbitrary-rung lower bound and exact equality for all positive block counts; no finite cutoff or extra hypotheses."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the research. AI agents developed and formalized the new proof; not human peer review."
+fidelity:
+  divergences: >-
+    The exact generalized graph theorem is expressed in terms of the
+    vertex-labelled inversion graph of a finite permutation. Ordinary
+    2-connectivity is precisely graph connectedness and connectedness after
+    deletion of each vertex, with at least three vertices. Induced ladder
+    avoidance forbids an injective adjacency-and-nonadjacency-preserving
+    map from the conventional Cartesian ladder P_r times K_2. The inequality
+    is expressed by clearing its positive denominator. The source asks about a
+    longer-ladder generalization but does not state a specific arbitrary-r
+    coefficient; this is a new theorem, not a claim the source posed this
+    exact formula. Sharpness is formalized as exact equality at every size n=2(r-1)t, t a positive integer.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The theorem and proof were mechanically verified; novelty search is bounded, and author endorsement and human review are not claimed."
+alignment:
+  namespace: "VerkamaGeneral"
+  statements:
+    - source: "Uniform explicit solution to the longer-ladder direction in Verkama §6"
+      lean: "VerkamaGeneral.result"
+      module: "Solution"
+      status: "complete"
+    - source: "Optimality of the arbitrary-rung coefficient and additive constant by an exact infinite equality family"
+      lean: "VerkamaGeneral.sharpness"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Emil Verkama for the source and longer-ladder question, the trureturing project for its prior three-rung proof and reused ear geometry, Lean and Mathlib."
