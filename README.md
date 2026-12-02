@@ -204,6 +204,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-walk-maple-degree-four</code> | [21ea097](https://github.com/n1stal/conjecture-lab/tree/21ea097cf2b99f311e068f983f0b661997f8728a) |
 | <code>palomar/preflight-walk-maple-quartic</code> | [703cfeb](https://github.com/n1stal/conjecture-lab/tree/703cfeb62c92ba58ac9545c963c63788263d79e1) |
 | <code>palomar/preflight-walk-maple-quartic-v2</code> | [10fc3a9](https://github.com/n1stal/conjecture-lab/tree/10fc3a93b8840e9004c6dd37850b5bc567dcd8a8) |
+| <code>palomar/preflight-wang-abstract-moment</code> | [765b6b3](https://github.com/n1stal/conjecture-lab/tree/765b6b371329d7fac4eaced9f7eedd0b2ce3ba5a) |
 | <code>palomar/preflight-wang-regular-odd-girth</code> | [2d493aa](https://github.com/n1stal/conjecture-lab/tree/2d493aa9970ad2a7c798bb9dac01a1e2c8be3b34) |
 | <code>palomar/preflight-weighted-terminal-packing</code> | [0f3cd2b](https://github.com/n1stal/conjecture-lab/tree/0f3cd2bd4eb1a3825e16527d9eee81ec95e7a965) |
 | <code>palomar/preflight-weighted-terminal-packing-v2</code> | [8285dfb](https://github.com/n1stal/conjecture-lab/tree/8285dfb7d714c5ebcb43052a33eb9cf0e0e59017) |
