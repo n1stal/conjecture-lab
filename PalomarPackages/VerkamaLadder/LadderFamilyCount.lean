@@ -1,4 +1,9 @@
-import LadderFamilySeparator
+module
+
+public import LadderFamilySeparator
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 namespace VerkamaSharp

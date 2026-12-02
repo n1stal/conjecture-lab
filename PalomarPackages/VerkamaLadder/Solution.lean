@@ -1,5 +1,10 @@
-import LadderStandard
-import LadderFamilyEquality
+module
+
+public import LadderStandard
+public import LadderFamilyEquality
+
+@[expose] public section
+
 
 set_option autoImplicit false
 namespace VerkamaGeneral

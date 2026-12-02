@@ -1,4 +1,9 @@
-import LadderFamilyCuts
+module
+
+public import LadderFamilyCuts
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 namespace VerkamaSharp

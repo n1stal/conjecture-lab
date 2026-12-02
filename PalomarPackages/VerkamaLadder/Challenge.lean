@@ -1,12 +1,17 @@
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Zify
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Zify
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace D5.S3.Combinatorics.Permutation.Verkama62Local
 

@@ -1,4 +1,9 @@
-import LadderChain
+module
+
+public import LadderChain
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 namespace D5.S3.Combinatorics.Permutation.Verkama62Local

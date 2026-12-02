@@ -1,4 +1,9 @@
-import VerkamaGeometry
+module
+
+public import VerkamaGeometry
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 1800000
 namespace D5.S3.Combinatorics.Permutation.Verkama62Local

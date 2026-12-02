@@ -1,4 +1,9 @@
-import LadderGraph
+module
+
+public import LadderGraph
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace D5.S3.Combinatorics.Permutation.Verkama62Local
 

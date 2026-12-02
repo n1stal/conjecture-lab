@@ -1,16 +1,21 @@
+module
+
 /-
 Adapted from Apache-2.0 code by the-omega-institute/trureturing, commit 1ed0b1ed34a812cf5e301ddb47dc02739ac3e6be, D5/S3/Combinatorics/Permutation/Verkama62*.lean.
 Unchanged geometric ear construction and exact increment lemmas; removed original r=3 pressure argument and unrelated imports, combined modules, exposed cutoff/initial-count lemmas explicitly, adapted to Lean 4.36. Full license accompanies file. Not new research claims.
 -/
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Zify
-import Mathlib.Tactic.IntervalCases
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Zify
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
+
 
 set_option maxHeartbeats 1600000
 /- GID: D5/S3/Combinatorics/Permutation/Verkama62Local

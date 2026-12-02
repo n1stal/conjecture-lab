@@ -1,6 +1,11 @@
-import LadderStandard
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
+module
+
+public import LadderStandard
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 namespace VerkamaSharp

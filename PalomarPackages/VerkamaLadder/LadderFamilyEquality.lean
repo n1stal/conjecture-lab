@@ -1,4 +1,9 @@
-import LadderFamilySharp
+module
+
+public import LadderFamilySharp
+
+@[expose] public section
+
 set_option autoImplicit false
 namespace VerkamaSharp
 open D5.S3.Combinatorics.Permutation.Verkama62Local

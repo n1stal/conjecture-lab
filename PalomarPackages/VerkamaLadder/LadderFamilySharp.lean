@@ -1,5 +1,10 @@
-import LadderFamilyCount
-import LadderFamilyAvoid
+module
+
+public import LadderFamilyCount
+public import LadderFamilyAvoid
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option maxHeartbeats 2500000
 namespace VerkamaSharp
