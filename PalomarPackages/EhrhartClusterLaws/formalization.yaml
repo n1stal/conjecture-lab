@@ -1,0 +1,60 @@
+version: "v0.4"
+project:
+  name: "Accumulation laws for normalized Ehrhart vectors"
+  description: >-
+    A geometric necessary-and-sufficient criterion for every Euclidean
+    accumulation point of fixed-dimensional Ehrhart h*-distributions,
+    with explicit realizing sequences of lattice polytopes and a finite-data
+    closure characterization using only one continuous coordinate.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52B20", "52C07", "03B35"]
+sources:
+  - title: "Ehrhart h*-distributions"
+    authors: ["Benjamin Braun", "Max Hlavacek", "Cesar J. Meza", "Santiago Morales", "Andrés R. Vindas-Meléndez"]
+    id: "https://arxiv.org/abs/2607.15886v1"
+    location: "Section 5, Question 5.3; see Section 3.3 for terminology"
+    relationship: "formalizes"
+    note: "Formalizes and answers the open question through an exact geometric parametrization and an explicit construction, not a finite list of coefficient inequalities."
+    author_endorsement: "not-contacted"
+status:
+  scope: "All dimensions d at least two. Every full-dimensional lattice polytope and every Euclidean accumulation point."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  notes: "Jaime directed the project. OpenAI Codex contributed research, proof, and formalization."
+fidelity:
+  divergences: >-
+    h*-probabilities are spelled out using standard coefficient extraction
+    from the Ehrhart series divided by d! times Euclidean volume.
+    The ambient space is the full real coordinate space; the ordinary
+    accumulation set is unchanged from the probability simplex.
+    The geometric criterion permits general compact convex fibre bodies.
+    The additional theorem proves the closure of the countably parametrized
+    one-continuous-coordinate finite vertex laws, not exact single-interval
+    representability.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Kernel checked. No human peer review or claim of guaranteed novelty."
+alignment:
+  namespace: "BraunQuestion"
+  statements:
+    - source: "Braun et al., Question 5.3, characterization and realizing sequences"
+      lean: "BraunQuestion.braun_question_5_3"
+      module: "Solution"
+      status: "complete"
+    - source: "Question 5.3, additional finite-data closure characterization"
+      lean: "BraunQuestion.braun_question_5_3_interval_closure"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Source authors; foundational Ehrhart and intermediate-sum work identified in PRIOR_ART.md; the Lean and Mathlib communities."
