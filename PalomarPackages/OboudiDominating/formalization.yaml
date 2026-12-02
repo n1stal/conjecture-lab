@@ -1,0 +1,66 @@
+version: "v0.4"
+project:
+  name: "Oboudi's conjecture on real-rooted domination polynomials"
+  description: >-
+    Full proof of Oboudi's 2016 conjecture: every finite simple graph
+    whose domination polynomial has only real roots is obtained from
+    a base graph by attaching either one or two leaves to each vertex
+    and adding any number of isolated vertices. The proof uses a
+    universal minimum dominating-set count and a sharp trace-norm bound.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C31", "11R80", "03B35"]
+sources:
+  - title: "On the roots of domination polynomial of graphs"
+    authors: ["Mohammad Reza Oboudi"]
+    id: "https://doi.org/10.1016/j.dam.2015.12.010"
+    location: "Conjecture 1"
+    relationship: "formalizes"
+    note: "Proves the original conjecture, without restriction on graph size or connectivity."
+    author_endorsement: "not-contacted"
+  - title: "On the inverse Galois problem for domination polynomials"
+    authors: ["José Luis Cosme-Álvarez", "Adrián Zenteno"]
+    id: "https://arxiv.org/abs/2611.37797v1"
+    location: "Conjecture 5.2 (Oboudi)"
+    relationship: "formalizes"
+    note: "Restates the same conjecture for arbitrary finite graphs."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full unconditional affirmative proof of Oboudi's conjecture for arbitrary finite simple graphs, including disconnected, isolated and empty cases."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents researched, proved and formalized it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    Uses Mathlib SimpleGraph on a finite type. Dom defines ordinary
+    closed-neighborhood domination. D directly sums X raised to the
+    size of every dominating subset. Splits after mapping coefficients
+    to the reals is equivalent to all complex roots being real because
+    D is nonzero and monic. Sunlike is a literal graph structural
+    partition into disjoint base and isolated sets and their complement:
+    every complementary vertex has exactly one neighbor in the base;
+    each base vertex has one or two attached leaves. Edges within the
+    base are unrestricted. Thus the statement models the original
+    graph construction, not just a polynomial factorization surrogate.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Original proof and source-fidelity audit; no human review or author endorsement claimed."
+alignment:
+  namespace: "Oboudi"
+  statements:
+    - source: "Oboudi (2016), Conjecture 1; Cosme-Álvarez and Zenteno (2026), Conjecture 5.2"
+      lean: "Oboudi.oboudi_conjecture"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Oboudi for posing the conjecture; Cosme-Álvarez and Zenteno for the recent restatement; Lean and Mathlib communities."
