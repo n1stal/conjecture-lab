@@ -172,6 +172,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-brandt-boundary</code> | [9091ad1](https://github.com/n1stal/conjecture-lab/tree/9091ad1945b435646a69bf78e3b19803aada8cf6) |
 | <code>palomar/preflight-braun-ehrhart</code> | [6691aae](https://github.com/n1stal/conjecture-lab/tree/6691aae866d9d02e39b1c95037bd7cc20ff9b556) |
 | <code>palomar/preflight-braun-ehrhart-v3</code> | [4bd6a35](https://github.com/n1stal/conjecture-lab/tree/4bd6a3530d82100046012f46e28479e16403fb28) |
+| <code>palomar/preflight-brenti-hilbert</code> | [f939e58](https://github.com/n1stal/conjecture-lab/tree/f939e587ecff4fc361a0971a9cf7da469f1958cb) |
 | <code>palomar/preflight-building-lattice</code> | [fcb63de](https://github.com/n1stal/conjecture-lab/tree/fcb63dea4d8502831e49c6c37eca36161e515391) |
 | <code>palomar/preflight-building-lattice-v2</code> | [41dcc5d](https://github.com/n1stal/conjecture-lab/tree/41dcc5d63ee5348ffa2f768bdd9538e43c59c550) |
 | <code>palomar/preflight-cape</code> | [41b53a9](https://github.com/n1stal/conjecture-lab/tree/41b53a984e15cb009f91f163890ecd9a92252e2e) |
@@ -260,6 +261,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-qmatroid-free-product-v2</code> | [9eefe3f](https://github.com/n1stal/conjecture-lab/tree/9eefe3f375ca7c7e862ffb7a69a4fb0bc80e1b8d) |
 | <code>palomar/preflight-quantum-cover-gap</code> | [5de4a23](https://github.com/n1stal/conjecture-lab/tree/5de4a23107ef3dbc88e7b7636bbac2989ba70d1c) |
 | <code>palomar/preflight-quantum-cover-gap-v2</code> | [f7f0978](https://github.com/n1stal/conjecture-lab/tree/f7f097893586512802ca269c422d33e4e8b7b899) |
+| <code>palomar/preflight-quantum-mass-production</code> | [4a24b4e](https://github.com/n1stal/conjecture-lab/tree/4a24b4ef7efecbf85ad2987b968c03e83ea99da4) |
 | <code>palomar/preflight-randic</code> | [79e1d0f](https://github.com/n1stal/conjecture-lab/tree/79e1d0f2859c735a64e3c90770fa8d4f96aad99b) |
 | <code>palomar/preflight-redlin-dowling-extensions</code> | [86b263c](https://github.com/n1stal/conjecture-lab/tree/86b263c709ca09e4d02bba2c18aa86d495843924) |
 | <code>palomar/preflight-saaltink-qrado</code> | [cd3b516](https://github.com/n1stal/conjecture-lab/tree/cd3b51678613a7df31b16a904705069c59b4239c) |
