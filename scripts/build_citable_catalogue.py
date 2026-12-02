@@ -253,7 +253,7 @@ def output(items, seeds):
         if x["verification_status"] == "production_mechanical_pass_review_failed":
             status += "; editorial unavailable"
         elif x["verification_status"] == "production_mechanical_pass":
-            status += "; registration pending"
+            status += "; editorial pending"
         elif not x["palomar"]:
             status += "; not registered"
         paper = f"[PDF](papers/{x['id']}/paper.pdf) · [LaTeX](papers/{x['id']}/paper.tex)" if x.get("paper_pdf_url") else "—"
