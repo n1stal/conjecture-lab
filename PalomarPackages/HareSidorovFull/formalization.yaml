@@ -1,0 +1,82 @@
+version: "v0.4"
+project:
+  name: "Full sharp lower bounds for conjugates of Pisot numbers"
+  description: >-
+    Proves all three lower-bound assertions of Hare–Sidorov Conjecture 1.1,
+    for every Pisot number in (1,2), (2,3), and every (m,m+1) with integer m≥3.
+    The middle constant is exactly the attained minimum modulus of the roots
+    of x^4−3x^3+x^2−2x−1. Also verifies the original sharpness examples in all
+    intervals, with no degree restriction.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11R06", "11K16", "30H10", "03B35"]
+sources:
+  - title: "Conjugates of Pisot numbers"
+    authors: ["Kevin G. Hare", "Nikita Sidorov"]
+    id: "https://arxiv.org/abs/2010.01511"
+    location: "Conjecture 1.1; the three clauses and original sharpness examples"
+    relationship: "formalizes"
+    note: >-
+      The source poses all three clauses and establishes partial results.
+      This package proves all three with no degree restriction, and verifies
+      that the original examples attain the bounds. The formerly omitted
+      middle interval is resolved by an exact reciprocal-trace and Schur
+      interpolation obstruction.
+    author_endorsement: "not-contacted"
+  - title: "The set of limit points for the conjugates of Pisot numbers"
+    authors: ["Wu-Yi Pan"]
+    id: "https://doi.org/10.1142/S1793042125500630"
+    location: "2025; abstract"
+    relationship: "background"
+    note: "Establishes finiteness of potential exceptions in (1,2), not the absence of exceptions."
+    author_endorsement: "not-contacted"
+  - title: "Open Math Agents statement and original proof"
+    authors: ["max-otc", "Jaime Nistal"]
+    id: "https://github.com/lefttosolve2/open-math-agents/pull/177647"
+    location: "statements/arxiv-2010.01511.lean and proof PR #177647"
+    relationship: "background"
+    note: >-
+      Statement by @max-otc and proof of the first and third assertions by
+      n1stal with Codex assistance. This full package extends that earlier
+      proof to the original middle interval and all sharpness witnesses.
+status:
+  scope: "Unconditional exact proof of the full Hare–Sidorov Conjecture 1.1, all three clauses, and sharpness in all intervals."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; OpenAI Codex and Dot AI agents researched, proved and formalized it. Independent AI verification is not human peer review."
+fidelity:
+  divergences: >-
+    IsPisot is a real algebraic integer q>1 whose other complex conjugates,
+    represented as roots of the rational minimal polynomial, have modulus
+    strictly below one. The original three intervals and constants are
+    expressed exactly. For the middle interval the existential constant
+    is constrained by an attained root modulus and a lower bound on every
+    root of the exact source quartic, which uniquely specifies the minimum.
+    The separate sharpness theorem verifies existence of attaining Pisot
+    conjugates using the same exact minimum-modulus characterization.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent AI source and mathematical audit; no human peer review or author endorsement claimed."
+alignment:
+  namespace: "HareSidorov"
+  statements:
+    - source: "Hare–Sidorov, arXiv:2010.01511, Conjecture 1.1, all three clauses"
+      lean: "HareSidorov.conj_1_1_full"
+      module: "Solution"
+      status: "complete"
+    - source: "Sharpness of the three bounds via the source's extremal examples"
+      lean: "HareSidorov.sharpness_all_intervals"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Hare and Sidorov for the conjecture and original sharpness witnesses; Pan for his 2025 progress; @max-otc for the OMA formal statement; Lean and Mathlib communities."
