@@ -1,0 +1,85 @@
+version: "v0.4"
+project:
+  name: "A nonreal Ehrhart numerator for a rank-two matroid independence polytope"
+  description: >-
+    Disproves the separate independence-polytope clause of Ferroni's thesis
+    Conjecture 5.1.2 using a rank-two matroid with three parallel classes
+    of sizes 3, 561, and 600. All integer dilation counts are identified
+    with the exact Ehrhart numerator, and a strict integer Laguerre
+    certificate proves a nonreal complex root of that polynomial.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "52B20", "26C10", "03B35"]
+sources:
+  - title: "The Ehrhart Theory of Matroid Polytopes"
+    authors: ["Luis Ferroni Rivetti"]
+    id: "https://amsdottorato.unibo.it/id/eprint/9945/1/FerroniRivetti_Luis_tesi.pdf"
+    location: "Doctoral thesis, University of Bologna, 2022; Conjecture 5.1.2, printed page 80 (PDF page 94)"
+    relationship: "formalizes"
+    note: >-
+      The thesis explicitly asks for both base and independence polytope
+      Ehrhart h-star real-rootedness. We disprove only the separate
+      independence-polytope assertion; the base-polytope assertion was
+      already disproved by Houshan Fu.
+    author_endorsement: "not-contacted"
+  - title: "Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart h-star-polynomials"
+    authors: ["Houshan Fu"]
+    id: "https://arxiv.org/abs/2609.37439"
+    location: "Version 2, Theorem 1.1 and Section 4"
+    relationship: "adapts"
+    note: >-
+      Fu's existing base-polytope counterexample for classes (4,561,600)
+      and scaled reciprocal Laguerre argument motivate the independence
+      counterexample for classes (3,561,600). The new argument formally
+      derives all actual independence-polytope dilation counts, and
+      independently checks the exact changed numerator. The earlier
+      base result is fully credited, not claimed anew.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Complete negative resolution of the distinct independence-polytope
+    clause. Prior base-polytope disproof acknowledged. No claim about
+    unimodality, nor an unresolved conjunction already made false by Fu.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; Codex/AI developed and formalized the proof."
+fidelity:
+  divergences: >-
+    The matroid is the actual Mathlib finite matroid obtained from
+    independent sets of at most two elements in distinct classes.
+    MatroidLattice uses the standard rank-inequality description of an
+    independence polytope, where rank is the largest independent subset
+    cardinality; rank attainment and equivalence to the class-sum and
+    total-sum inequalities are proved. The numerator is defined by
+    the literal coefficient identity for every integral dilation q with
+    denominator (1-t)^(ground-cardinality+1); uniqueness, all dilation
+    counts and coefficient formula are proved. Both selected statements
+    establish an actual complex root of the genuine numerator with
+    nonzero imaginary part. No assumption about real-rootedness beyond
+    the contradiction is built into the definitions.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or source-author endorsement is claimed."
+alignment:
+  namespace: "FerroniIndependence"
+  statements:
+    - source: "Ferroni thesis Conjecture 5.1.2, independence-polytope clause"
+      lean: "FerroniIndependence.ferroni_independence_counterexample"
+      module: "Solution"
+      status: "complete"
+    - source: "Every Ehrhart numerator for the explicit counterexample has a nonreal complex root"
+      lean: "FerroniIndependence.ferroni_independence_all_numerators"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Luis Ferroni for the conjecture; Houshan Fu for the earlier base-polytope disproof and evaluation method; Lean and Mathlib."
