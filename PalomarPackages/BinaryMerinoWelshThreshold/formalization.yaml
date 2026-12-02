@@ -1,0 +1,54 @@
+version: "v0.4"
+project:
+  name: "Sharp binary Merino-Welsh axis threshold"
+  description: >-
+    Shows that for every y at least 2 below the largest root of y^3=9(y-1), one
+    finite loopless coloopless binary matroid violates the multiplicative inequality
+    for all nonnegative axis parameters up to y. Combined with the established
+    universal upper theorem, this identifies the exact binary threshold.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05C31", "05A16", "03B35"]
+sources:
+  - title: "The Merino-Welsh conjecture is false for matroids"
+    authors: ["Csongor Beke", "Gergely Kál Csáji", "Péter Csikvári", "Sára Pituk"]
+    id: "doi:10.1016/j.aim.2024.109674"
+    location: "Published paper, section 4, p. 9, final explicit question on smallest x in each matroid class"
+    relationship: "formalizes"
+    note: "Derives the sharp lower threshold for the binary class and a uniform interval counterexample; upper threshold is previously established."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full new sharp binary lower threshold for every parameter, as an actual binary matroid; the exact threshold follows using separately cited prior upper theorem."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI agents derived and formalized the proof."
+fidelity:
+  divergences: >-
+    Uses actual Mathlib finite Matroid, a binary vector independence representation,
+    no loops or coloops, and the literal real-valued rank-subset polynomial sum.
+    The ground Fin n times Bool is precisely the doubled finite ground, not a surrogate.
+    The selected theorem proves new sharp lower threshold, not the already known general
+    upper theorem. Its cubic condition specifies the interval [2,c*) and each witness
+    works for all nonnegative x up to y. The prior x=2 result is explicitly credited.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or original-author endorsement is claimed."
+alignment:
+  namespace: "BinaryMW"
+  statements:
+    - source: "Beke et al. published §4 final smallest-axis question, binary matroid class: sharp lower threshold"
+      lean: "BinaryMW.binary_merino_welsh_sharp_lower"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Beke, Csáji, Csikvári and Pituk for the source question; ProbXiv binary x=2 random-doubling solution; Liu and Chen–Xie for prior universal upper threshold; Lean and Mathlib."
