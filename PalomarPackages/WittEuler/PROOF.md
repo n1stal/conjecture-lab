@@ -1,10 +1,10 @@
-# The Euler centralizer in the enveloping algebra of the one-sided Witt algebra is not right Noetherian
+# The Euler centralizer in the enveloping algebra of the one-sided Witt algebra is neither left nor right Noetherian
 
 Jaime Nistal, with Codex (OpenAI) assistance.
 
 ## Result
 
-We refute Conjecture 3.4 of Tuan Anh Pham and James Timmins, [*The Kernel and Image of Orbit Homomorphisms for the Witt Algebra*](https://arxiv.org/abs/2510.00756v1) (2025), in its general characteristic-zero scope. In fact the degree-zero subalgebra of the universal enveloping algebra of polynomial vector fields on the affine line over **every** characteristic-zero field has an infinite strictly ascending chain of right ideals.
+We refute Conjecture 3.4 of Tuan Anh Pham and James Timmins, [*The Kernel and Image of Orbit Homomorphisms for the Witt Algebra*](https://arxiv.org/abs/2510.00756v1) (2025), in its general characteristic-zero scope. In fact the degree-zero subalgebra of the universal enveloping algebra of polynomial vector fields on the affine line over **every** characteristic-zero field has infinite strictly ascending chains of both left and right ideals.
 
 The proof uses a representation on a pair consisting of a one-variable polynomial and a two-variable polynomial. One family of weight-zero elements isolates individual coefficients in the second component after specialization. Its coefficients distinguish consecutive members of the chain.
 
@@ -96,10 +96,15 @@ Clearly \(I_n\subseteq I_{n+1}\). For \(d=n+4\), the formula for \(R_d\) shows t
 \[
  I_0\subsetneq I_1\subsetneq I_2\subsetneq\cdots .
 \]
-The right ascending chain condition fails, proving the theorem. In particular, the conjunction of left and right Noetherianity asserted in Conjecture 3.4 is false.
+The right ascending chain condition fails.
+
+## Transferring to left ideals
+
+The Lie map sending each vector field \(D\) to \(-D\) in the opposite enveloping algebra is compatible with brackets, since reversing multiplication negates the commutator. The enveloping universal property gives an algebra homomorphism \(U\to U^{\mathrm{op}}\) sending each generator to its negative. Applied twice (using the opposite homomorphism on the second pass), it is the identity on generators and hence on all of \(U\). It is therefore an anti-involution of \(U\). In particular, it sends the Euler element \(E\) to \(-E\) and preserves its centralizer. Thus it restricts to an anti-isomorphism of \(U_0\) with itself. The right-ideal chain transports to a strictly ascending left-ideal chain, and left Noetherianity fails as well. This proves that neither of the two assertions in Conjecture 3.4 holds, over every characteristic-zero field.
 
 ## Formal verification and provenance
 
+* `WittEuler.not_left_noetherian` proves the additional left-sided failure via the canonical enveloping antipode.
 * `WittEuler.not_right_noetherian` proves the stronger universal statement for every characteristic-zero field.
 * `WittEuler.conjecture_false` explicitly negates the conjunction of the two Noetherianity assertions, for every such field.
 * The earlier concrete complex-field proof was independently replayed from [Open Math Agents PR #177964](https://github.com/lefttosolve2/open-math-agents/pull/177964), head `53b23b4ec5c326f1cff3949aa1da74771dcb636f`. We credit Sudharsan Rajendiran for the original OMA statement and Jaime Nistal's Codex-assisted submission for the original proof. The present formalization is the characteristic-zero generalization of that construction; it is not an independent priority claim against the earlier PR.

@@ -45,4 +45,9 @@ theorem conjecture_false (K : Type*) [kField : Field K] [kCharZero : CharZero K]
     ¬ (IsNoetherianRing (degZero K) ∧ IsNoetherianRing (MulOpposite (degZero K))) :=
   sorry
 
+/-- The canonical antipode preserves degree zero, so left Noetherianity also fails. -/
+theorem not_left_noetherian (K : Type*) [kField : Field K] [kCharZero : CharZero K] :
+    ¬ IsNoetherianRing (degZero K) := by
+  sorry
+
 end WittEuler

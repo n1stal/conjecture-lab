@@ -4,9 +4,9 @@ project:
   description: >-
     Refutes Pham and Timmins Conjecture 3.4 (2025), proving that the
     degree-zero subalgebra of the universal enveloping algebra of the
-    one-sided Witt algebra over every characteristic-zero field is not
-    right Noetherian. The proof constructs a strictly ascending chain
-    of right ideals via a polynomial-module representation.
+    one-sided Witt algebra over every characteristic-zero field is neither
+    left nor right Noetherian. The proof constructs a strictly ascending chain
+    of right ideals via a polynomial-module representation, and transports it to left ideals via the canonical antipode.
   authors: ["Jaime Nistal"]
   license: "Apache-2.0"
   responsible_maintainers: ["Jaime Nistal"]
@@ -19,7 +19,7 @@ sources:
     id: "https://arxiv.org/abs/2510.00756v1"
     location: "Conjecture 3.4; Definition 2.12"
     relationship: "formalizes"
-    note: "Disproves the conjecture by showing failure of right Noetherianity over every characteristic-zero field."
+    note: "Disproves the conjecture by showing failure of both left and right Noetherianity over every characteristic-zero field."
     author_endorsement: "not-contacted"
   - title: "Open Math Agents formalization and disproof, PR 177964"
     authors: ["Jaime Nistal", "Sudharsan Rajendiran"]
@@ -29,7 +29,7 @@ sources:
     note: "Credits Rajendiran for the statement and Nistal's Codex-assisted PR for the original complex-field construction; this package generalizes that proof."
     author_endorsement: "not-contacted"
 status:
-  scope: "Full unconditional disproof of the source conjecture, with a stronger all-characteristic-zero non-right-Noetherianity theorem."
+  scope: "Full unconditional disproof of the source conjecture, with stronger all-characteristic-zero left- and right-sided non-Noetherianity theorems."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -50,7 +50,8 @@ fidelity:
     and the paper's direct grading and characteristic zero give the equality.
     That elementary grading identification is not a separate Lean theorem in
     this package. A chain of right ideals in the actual centralizer is
-    mechanized, so its non-right-Noetherianity and the direct negation of the
+    mechanized, and the canonical enveloping antipode restricts to an anti-isomorphism,
+    so its left and right non-Noetherianity and the direct negation of the
     conjectured pair of Noetherianity assertions are unconditional.
 review:
   status: "self-assessed"
@@ -65,6 +66,10 @@ alignment:
       status: "complete"
     - source: "Pham–Timmins (2025), Conjecture 3.4, stronger right-sided refutation"
       lean: "WittEuler.not_right_noetherian"
+      module: "Solution"
+      status: "complete"
+    - source: "Pham–Timmins (2025), Conjecture 3.4, stronger left-sided refutation"
+      lean: "WittEuler.not_left_noetherian"
       module: "Solution"
       status: "complete"
 acknowledgements: "Tuan Anh Pham and James Timmins for the conjecture; Sudharsan Rajendiran and the Open Math Agents / Left to Solve project for the original formal statement; Jaime Nistal's separate Codex-assisted PR 177964 for the original complex-field proof; Lean and Mathlib communities."
