@@ -6,6 +6,8 @@ on:
       - 'results/**'
       - README.md
       - docs/palomar-registrations.md
+      - 'docs/catalogue-seeds.json'
+      - scripts/build_citable_catalogue.py
       - scripts/check_publication.py
       - scripts/sync_index_sources.py
       - .github/workflows/refresh-index.yml
@@ -37,7 +39,9 @@ jobs:
             base=$(git rev-parse HEAD)
             python3 scripts/sync_index_sources.py
             python3 scripts/check_publication.py --write-catalogue --metadata-only
-            git add -- README.md results/README.md docs/palomar-registrations.md docs/research-branches.md
+            python3 scripts/build_citable_catalogue.py --refresh-registry
+            python3 scripts/build_citable_catalogue.py --check
+            git add -- README.md results/README.md docs/palomar-registrations.md docs/research-branches.md docs/public-registry.json results.json results-index.md llms.txt CITATIONS.bib catalogue
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'Refresh the public result index'
             if git push origin HEAD:main; then exit 0; fi

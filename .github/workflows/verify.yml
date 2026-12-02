@@ -26,6 +26,9 @@ jobs:
         run: lake build --wfail
       - name: Check catalogue and theorem axioms
         run: python3 scripts/check_publication.py --write-catalogue
+      - name: Verify citable catalogue
+        if: hashFiles('scripts/build_citable_catalogue.py') != ''
+        run: python3 scripts/build_citable_catalogue.py --check
       - name: Install bubblewrap
         run: |
           sudo apt-get update -qq
