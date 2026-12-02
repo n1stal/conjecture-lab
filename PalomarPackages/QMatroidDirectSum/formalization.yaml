@@ -1,0 +1,96 @@
+version: "v0.4"
+project:
+  name: "A finite linear signature characterization of representable direct sums of q-matroids"
+  description: >-
+    Gives a necessary-and-sufficient finite linear-algebraic test, computed
+    separately from the two summand rank functions, for existence of a
+    representation of their actual q-matroid direct sum over some finite
+    extension. Each summand has a canonical irredundant family of linear
+    hulls of its determinant-equation feature set. Mixed full-basis
+    determinants are bilinear on pairs of hulls, and separate richness
+    makes their nonvanishing simultaneous. Includes the exact criterion over
+    any specified common representation field.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05B25", "15A03", "12E20", "03B35"]
+sources:
+  - title: "Representability of the Direct Sum of q-Matroids"
+    authors: ["Heide Gluesing-Luerssen", "Benjamin Jany"]
+    id: "arXiv:2211.11626v2"
+    location: "Journal of Algebraic Combinatorics 61 (2025), article 51, DOI 10.1007/s10801-025-01438-y; Theorem 2.3, Theorem 2.7 formula (2.4), Open Problem 3.10(a)"
+    relationship: "formalizes"
+    note: >-
+      Establishes an exact compositional characterization of representability
+      in terms of the two independent factor rank-equation models, answering
+      the open question in part (a). The specified-field criterion also
+      provides a test relevant to part (b), without claiming a universal
+      closed formula for the least extension degree.
+    author_endorsement: "not-contacted"
+  - title: "The direct sum of q-matroids"
+    authors: ["Michela Ceria", "Relinde Jurrius"]
+    id: "arXiv:2109.13637"
+    location: "J. Algebraic Combinatorics 59 (2024), direct sum rank definition"
+    relationship: "uses"
+    note: "The literal minimum rank formula and coordinate projections agree with the original construction."
+  - title: "Representability of the direct sum of uniform q-matroids"
+    authors: ["Gianira N. Alfarano", "Relinde Jurrius", "Alessandro Neri", "Ferdinando Zullo"]
+    id: "arXiv:2408.00630v2"
+    location: "Combinatorial Theory 6(1) (2026), DOI 10.5070/C66165691"
+    relationship: "related"
+    note: "Prior representability theorem for sums of uniform factors. The present criterion treats all factors, including nonuniform ones."
+status:
+  scope: >-
+    Complete necessary-and-sufficient finite signature characterization for
+    Open Problem 3.10(a), with actual arbitrary finite base fields, coordinate
+    ground spaces, and arbitrary q-matroid rank functions. The two signatures
+    are formed from finite determinant equations of each summand considered
+    alone, over a fixed algebraic closure; the exact compatibility test
+    checks only those component spans and full mixed basis determinants.
+    The same theorem over any specified common extension is included.
+    This is an algebraic-linear characterization, not a claimed simple
+    combinatorial classification or optimal-degree formula.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI agents derived, formalized, and red-teamed the proof."
+fidelity:
+  divergences: >-
+    Coordinate ground vector spaces on arbitrary finite types are equivalent
+    to the source's F_q^n. The product of two coordinate spaces is identified
+    with sum-labelled coordinates by the explicit inputSplit equivalence.
+    Source matrix rank is the dimension of the K-span of all represented
+    vectors in a ground-field subspace, which is equivalently rank of the
+    matrix times any basis matrix. The direct rank is literally the minimum
+    in (2.4), using Nat-valued dim U−dim X since X≤U. Arbitrary q-rank axioms
+    are included, and all three are proved for directRank. The finite rank
+    equation feature set for each factor is equivalent to its actual
+    representations, and all source matrix/semilinear and finite-extension/
+    algebraic-closure bridges are proved. Irreducible component methods
+    provide a standard computational interpretation; no complexity claim
+    or algorithm implementation is asserted. The finite hull decomposition
+    and exact criterion themselves are fully formalized.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent internal mathematical red-team found no gap; no human peer review or author endorsement is claimed."
+alignment:
+  namespace: "QDirectSum"
+  statements:
+    - source: "Gluesing-Luerssen--Jany Open Problem 3.10(a), representability characterization of a direct sum in terms of its summands."
+      lean: "QDirectSum.gluesing_luerssen_jany_open_problem_3_10a"
+      module: "SourceCover"
+      status: "complete"
+    - source: "Companion exact fixed-common-field criterion, relevant to Open Problem 3.10(b) but not a simple minimum-degree formula."
+      lean: "QDirectSum.source_matrix_finite_cover_iff"
+      module: "SourceCover"
+      status: "complete"
+acknowledgements: "Gluesing-Luerssen and Jany for the open question; Ceria and Jurrius for direct sum; Alfarano, Jurrius, Neri and Zullo for prior uniform-factor representability; Lean and Mathlib; the project's earlier q-matroid linear-rank modules."
