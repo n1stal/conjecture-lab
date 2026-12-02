@@ -4,6 +4,7 @@ Exact scopes, original sources, permanent source commits and verification status
 
 | Result | Scope kind | Verification |
 | --- | --- | --- |
+| [Dangniam–Han–Zhu: unbounded local measurement cover separation](catalogue/dangniam-han-zhu-unbounded-gap.md) | Full original conjecture disproof and stronger theorem | Hosted mechanical verification passed; not registered |
 | [Douai's global Ehrhart variance minimizer in every dimension n≥4](catalogue/douai-global-minimizer.md) | Full precise conjecture clause | Hosted mechanical verification passed; not registered |
 | [Sharp finite and asymptotic Randić bounds in terms of matching number](catalogue/akbari-randic-sharp.md) | Full conjecture and optimal asymptotic | Hosted mechanical verification passed; not registered |
 | [Cardoso's adverse-graph conjecture is false](catalogue/cardoso-adverse-graphs.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
@@ -18,12 +19,15 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Oboudi’s 2016 conjecture on real-rooted domination polynomials](catalogue/oboudi-domination.md) | Full conjecture | Production mechanical verification passed; awaiting editorial review |
 | [Castaño-Bernard–Luca eventual partition-ratio conjecture is false](catalogue/castano-bernard-luca-partition-monotonicity.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
 | [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Hosted mechanical verification passed; not registered |
+| [Ferroni independence-polytope real-rootedness is false](catalogue/ferroni-independence-realrootedness.md) | Disproof of a distinct source clause | Hosted mechanical verification passed; not registered |
 | [Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers](catalogue/hare-sidorov-pisot.md) | Full conjecture and sharpness | Production mechanical verification passed; awaiting editorial review |
 | [Davis–Kohl odd-cycle Ehrhart conjecture](catalogue/davis-kohl-odd-cycle-ehrhart.md) | Complete missing case of original conjecture | Hosted mechanical verification passed; not registered |
 | [Exact reduction to Q-graph recognition](catalogue/cardoso-q-recognition-reduction.md) | Verified structural reduction | Hosted mechanical verification passed; not registered |
+| [Chan–Pak–Panova geometric Kahn–Saks antiblocking speculation is false](catalogue/cpp-geometric-antiblocking.md) | Full geometric speculation disproof | Hosted mechanical verification passed; not registered |
 | [Deb–Sokal higher-order Stirling subset obstructions](catalogue/deb-sokal-subset-obstructions.md) | Two full source assertions | Hosted mechanical verification passed; not registered |
 | [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Hosted mechanical verification passed; not registered |
 | [Deb–Sokal ordered phylogenetic-tree total positivity](catalogue/deb-sokal-ordered-tree-tp.md) | Two full conjecture clauses | Hosted mechanical verification passed; not registered |
+| [Ferroni–Morales–Panova: all order-polynomial root counts](catalogue/fmp-order-polynomial-root-counts.md) | Complete open question and strengthening | Hosted mechanical verification passed; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; editorial service failed |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
 | [Dense counterexamples to Liu–Ning's modified Guiduli conjecture](catalogue/guiduli-dense-spectral-counterexample.md) | Full conjecture disproof (nonvacuous density) | Hosted mechanical verification passed; not registered |
