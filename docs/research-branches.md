@@ -26,6 +26,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-inverse-z-paired-graphs</code> | [c520189](https://github.com/n1stal/conjecture-lab/tree/c520189840961d63786893e54031b08dd81a7100) |
 | <code>palomar/preflight-kurz</code> | [7418586](https://github.com/n1stal/conjecture-lab/tree/741858683d75786b890d8b0a9541ee7bc078f119) |
 | <code>palomar/preflight-oboudi</code> | [dd038ea](https://github.com/n1stal/conjecture-lab/tree/dd038eab1f3585dd51de93d2a60410765345168e) |
+| <code>palomar/preflight-oboudi-galois</code> | [0a6286d](https://github.com/n1stal/conjecture-lab/tree/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08) |
 | <code>palomar/preflight-ouyang</code> | [d727033](https://github.com/n1stal/conjecture-lab/tree/d727033b29d0ef82b321ff59592e17416562b6ec) |
 | <code>palomar/preflight-pisot-full</code> | [e0ee6a5](https://github.com/n1stal/conjecture-lab/tree/e0ee6a5765de3b3b4145657eec94c40d8591ddb2) |
 | <code>palomar/preflight-problem-21</code> | [20eac3f](https://github.com/n1stal/conjecture-lab/tree/20eac3fcc461798315a036e3bc4a540840f3db07) |
@@ -42,7 +43,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-walk-maple-quartic-v2</code> | [10fc3a9](https://github.com/n1stal/conjecture-lab/tree/10fc3a93b8840e9004c6dd37850b5bc567dcd8a8) |
 | <code>palomar/preflight-weighted-terminal-packing</code> | [0f3cd2b](https://github.com/n1stal/conjecture-lab/tree/0f3cd2bd4eb1a3825e16527d9eee81ec95e7a965) |
 | <code>palomar/preflight-weighted-terminal-packing-v2</code> | [8285dfb](https://github.com/n1stal/conjecture-lab/tree/8285dfb7d714c5ebcb43052a33eb9cf0e0e59017) |
-| <code>palomar/preflight-witt-euler</code> | [b6f22bd](https://github.com/n1stal/conjecture-lab/tree/b6f22bd5bbfeccae829a39662d7b38ae36e20999) |
+| <code>palomar/preflight-witt-euler</code> | [b8ec3b6](https://github.com/n1stal/conjecture-lab/tree/b8ec3b68fdb9de0e918bae8244f0da4f24c29170) |
 | <code>results/delta-complement-total-domination</code> | [4c7e0ef](https://github.com/n1stal/conjecture-lab/tree/4c7e0efd1d7c34c99a9fb4e1a7845cbc9cc6ad76) |
 | <code>results/spectral-conjecture-20</code> | [c634850](https://github.com/n1stal/conjecture-lab/tree/c63485076f9cc5d5026151184a2f3ec81a6aa781) |
 | <code>results/spectral-conjecture-20-squared</code> | [505a52b](https://github.com/n1stal/conjecture-lab/tree/505a52b9fa98f8ea66bf26406e12a009a6f604de) |
