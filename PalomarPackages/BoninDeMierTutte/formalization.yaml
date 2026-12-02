@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "No-mixed-pair lattice path matroids need not be Tutte unique"
+  description: >-
+    Two connected ten-element rank-four lattice path matroids with identical
+    literal Tutte polynomials, but nonisomorphic; the first has no mixed
+    pair in the Bonin--de Mier sense. Fully answers the open Tutte-uniqueness
+    question negatively, not a numerical partial case.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05C31", "05A15", "03B35"]
+sources:
+  - title: "A Construction that Preserves the Configuration of a Matroid, with Applications to Lattice Path Matroids"
+    authors: ["Joseph E. Bonin", "Anna de Mier"]
+    id: "arXiv:2506.06109v2"
+    location: "EJC 33(1) (2026), #P1.11, Section 4 and Corollary 4.2"
+    relationship: "formalizes"
+    note: >-
+      Exact definitions and no-mixed-pair class. The actual open Tutte-uniqueness
+      question is explicitly posed by Joseph E. Bonin in Cyclic flats of
+      matroids: an overview and new applications, slide 24:
+      https://bpb-us-e1.wpmucdn.com/blogs.gwu.edu/dist/3/152/files/2025/02/Eindhoven.pdf#page=24
+      The source article proves configuration uniqueness, not the stronger
+      Tutte uniqueness. The present theorem refutes only the latter.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete negative answer to the explicit slide 24 question, with an actual no-mixed-pair lattice path matroid and a nonisomorphic Tutte-equivalent lattice path matroid."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI assistance discovered and formally verified the witnesses."
+fidelity:
+  divergences: >-
+    Paths encode north-step positions as zero-based finite sets. Their exact
+    bases are sets whose prefix heights lie between the two boundaries.
+    Connected paths meet only at their initial and terminal vertices.
+    Mixed corners are precisely an EN corner of upper and an NE corner of
+    lower with the strict crossed coordinate inequalities in source §4.
+    Both matroids are actual Mathlib Matroid objects. Tutte polynomial is
+    the literal two-variable polynomial over integers, and nonisomorphism
+    excludes all ground-set equivalences preserving independent subsets.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or author endorsement is claimed."
+alignment:
+  namespace: "BoninTutte"
+  statements:
+    - source: "Bonin slide 24: Tutte uniqueness of no-mixed-pair lattice path matroids"
+      lean: "BoninTutte.bonin_de_mier_tutte_uniqueness_false"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Joseph E. Bonin and Anna de Mier for the source class, corner criterion and open question; Bonin, de Mier and Noy for lattice path matroids; Lean and Mathlib."
