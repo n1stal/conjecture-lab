@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: "Ambient and intrinsic joins and meets of flag and complete building sets"
+  description: >-
+    Flag building sets are closed under ambient joins on all finite
+    lattices, but need not be ambient meet-closed. Complete building sets
+    can fail ambient meet and join closure and may lack an intrinsic least
+    upper bound. This answers the precise sublattice part of
+    Coron–Ferroni–Li Question 9.4 and supplies a general structural
+    theorem on the flag subposet.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.AG"]
+  msc2020: ["05B35", "06B05", "06A07", "03B35"]
+sources:
+  - title: "Matroid analogues of Gal's conjecture"
+    authors: ["Basile Coron", "Luis Ferroni", "Shiyue Li"]
+    id: "https://arxiv.org/abs/2604.04550"
+    location: "Version 3, Section 9.2, Question 9.4; Definitions 2.1, 3.1, 3.13, Lemma 3.15, Example 3.7"
+    relationship: "formalizes"
+    note: >-
+      This gives a negative answer to the ambient sublattice question for
+      both classes, and a universal positive ambient join-closure theorem
+      for flag building sets. For complete building sets it also proves
+      failure of an intrinsic join in a Boolean example. It does not
+      exhaust all related convex-geometry questions.
+    author_endorsement: "not-contacted"
+  - title: "Convex Geometry of Building Sets"
+    authors: ["Spencer Backman", "Rick Danner"]
+    id: "https://arxiv.org/abs/2403.05514"
+    location: "Version 2, Proposition 2.2 and lattice/convex-geometry results"
+    relationship: "adapts"
+    note: >-
+      Prior general characterization of building sets and their ambient
+      lattice. We prove the needed extension and least-upper-bound facts
+      within Lean and claim novelty only for the flag/complete subposet
+      behavior.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Complete answer to whether either subposet is always an ambient
+    sublattice, including universal flag ambient joins, explicit ambient
+    meet and join counterexamples, and a separate complete intrinsic
+    join failure. No claim about all convex-geometry structures, flag
+    intrinsic meets, or neighboring Chow-ring conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; Codex/AI derived and formalized the proof."
+fidelity:
+  divergences: >-
+    Building is expressed by the two inverse identities of the canonical
+    join map; Iso.lean proves equivalence to its product-of-intervals order
+    isomorphism, with the zero-padded product identified with the actual
+    dependent product. Flag is the exact antichain criterion of source
+    Lemma 3.15; FlagIso.lean verifies equivalence with the nested set complex
+    being flag. CompleteBoolean is the source Example 3.7 prefix
+    characterization, with CompleteIso.lean verifying full Definition 3.1
+    on Boolean lattices. All ambient joins are actual least upper bounds
+    over Building, not union or intrinsic joins. The meet examples use
+    literal intersections proved to be building sets, hence ambient meets.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or original-author endorsement is claimed."
+alignment:
+  namespace: "BuiltSets"
+  statements:
+    - source: "Question 9.4, flag ambient join closure"
+      lean: "BuiltSets.flag_ambient_join_closed"
+      module: "Solution"
+      status: "complete"
+    - source: "Question 9.4, flag ambient meet obstruction"
+      lean: "BuiltSets.flag_ambient_meet_failure"
+      module: "Solution"
+      status: "complete"
+    - source: "Question 9.4, complete ambient meet obstruction"
+      lean: "BuiltSets.complete_ambient_meet_failure"
+      module: "Solution"
+      status: "complete"
+    - source: "Question 9.4, complete ambient join obstruction"
+      lean: "BuiltSets.complete_ambient_join_failure"
+      module: "Solution"
+      status: "complete"
+    - source: "Question 9.4, stronger intrinsic join obstruction for the complete subposet"
+      lean: "BuiltSets.complete_intrinsic_join_failure"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Coron, Ferroni, Li; Backman, Danner; foundational theory of building and nested sets, Lean and Mathlib."

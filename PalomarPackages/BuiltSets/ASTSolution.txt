@@ -1,0 +1,660 @@
+def BuiltSets.factors : {L : Type} →
+  [Lattice.{0} L] → [DecidableEq.{1} L] → (G : Finset.{0} L) → (x : L) → Finset.{0} L :=
+fun {L : Type} [inst : Lattice.{0} L] [inst_1 : DecidableEq.{1} L] (G : Finset.{0} L) (x : L) =>
+  @Finset.filter.{0} L
+    (fun (y : L) =>
+      And
+        (@LE.le.{0} L
+          (@Preorder.toLE.{0} L
+            (@PartialOrder.toPreorder.{0} L
+              (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+          y x)
+        (∀ (z : L),
+          @Membership.mem.{0, 0} L (Finset.{0} L)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) G z →
+            @LE.le.{0} L
+                (@Preorder.toLE.{0} L
+                  (@PartialOrder.toPreorder.{0} L
+                    (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                y z →
+              @LE.le.{0} L
+                  (@Preorder.toLE.{0} L
+                    (@PartialOrder.toPreorder.{0} L
+                      (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                  z x →
+                @Eq.{1} L z y))
+    (fun (a : L) =>
+      @instDecidableAnd
+        (@LE.le.{0} L
+          (@Preorder.toLE.{0} L
+            (@PartialOrder.toPreorder.{0} L
+              (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+          a x)
+        (∀ (z : L),
+          @Membership.mem.{0, 0} L (Finset.{0} L)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) G z →
+            @LE.le.{0} L
+                (@Preorder.toLE.{0} L
+                  (@PartialOrder.toPreorder.{0} L
+                    (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                a z →
+              @LE.le.{0} L
+                  (@Preorder.toLE.{0} L
+                    (@PartialOrder.toPreorder.{0} L
+                      (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                  z x →
+                @Eq.{1} L z a)
+        (Classical.propDecidable
+          (@LE.le.{0} L
+            (@Preorder.toLE.{0} L
+              (@PartialOrder.toPreorder.{0} L
+                (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+            a x))
+        (@Finset.decidableDforallFinset.{0} L G
+          (fun (z : L)
+              (a_1 :
+                @Membership.mem.{0, 0} L (Finset.{0} L)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) G z) =>
+            @LE.le.{0} L
+                (@Preorder.toLE.{0} L
+                  (@PartialOrder.toPreorder.{0} L
+                    (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                a z →
+              @LE.le.{0} L
+                  (@Preorder.toLE.{0} L
+                    (@PartialOrder.toPreorder.{0} L
+                      (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                  z x →
+                @Eq.{1} L z a)
+          fun (a_1 : L)
+            (h :
+              @Membership.mem.{0, 0} L (Finset.{0} L)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) G a_1) =>
+          (fun (a a_2 : L) =>
+              @forall_prop_decidable
+                (@LE.le.{0} L
+                  (@Preorder.toLE.{0} L
+                    (@PartialOrder.toPreorder.{0} L
+                      (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                  a a_2)
+                (fun
+                    (a_3 :
+                      @LE.le.{0} L
+                        (@Preorder.toLE.{0} L
+                          (@PartialOrder.toPreorder.{0} L
+                            (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                        a a_2) =>
+                  @LE.le.{0} L
+                      (@Preorder.toLE.{0} L
+                        (@PartialOrder.toPreorder.{0} L
+                          (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                      a_2 x →
+                    @Eq.{1} L a_2 a)
+                (Classical.propDecidable
+                  (@LE.le.{0} L
+                    (@Preorder.toLE.{0} L
+                      (@PartialOrder.toPreorder.{0} L
+                        (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                    a a_2))
+                fun
+                  (h :
+                    @LE.le.{0} L
+                      (@Preorder.toLE.{0} L
+                        (@PartialOrder.toPreorder.{0} L
+                          (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                      a a_2) =>
+                (fun (a a_3 : L) =>
+                    @forall_prop_decidable
+                      (@LE.le.{0} L
+                        (@Preorder.toLE.{0} L
+                          (@PartialOrder.toPreorder.{0} L
+                            (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                        a_3 x)
+                      (fun
+                          (a_4 :
+                            @LE.le.{0} L
+                              (@Preorder.toLE.{0} L
+                                (@PartialOrder.toPreorder.{0} L
+                                  (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                              a_3 x) =>
+                        @Eq.{1} L a_3 a)
+                      (Classical.propDecidable
+                        (@LE.le.{0} L
+                          (@Preorder.toLE.{0} L
+                            (@PartialOrder.toPreorder.{0} L
+                              (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                          a_3 x))
+                      fun
+                        (h :
+                          @LE.le.{0} L
+                            (@Preorder.toLE.{0} L
+                              (@PartialOrder.toPreorder.{0} L
+                                (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                            a_3 x) =>
+                      (fun (a a_4 : L) => inst_1 a_4 a) a a_3)
+                  a a_2)
+            a a_1))
+    G
+def BuiltSets.Decomp : {L : Type} →
+  [inst : Lattice.{0} L] →
+    [@OrderBot.{0} L
+          (@Preorder.toLE.{0} L
+            (@PartialOrder.toPreorder.{0} L
+              (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))] →
+      (x : L) → (F : Finset.{0} L) → Prop :=
+fun {L : Type} [inst : Lattice.{0} L]
+    [inst_1 :
+      @OrderBot.{0} L
+        (@Preorder.toLE.{0} L
+          (@PartialOrder.toPreorder.{0} L
+            (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))]
+    (x : L) (F : Finset.{0} L) =>
+  And
+    (∀ (f : L),
+      @Membership.mem.{0, 0} L (Finset.{0} L)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) F f →
+        @LE.le.{0} L
+          (@Preorder.toLE.{0} L
+            (@PartialOrder.toPreorder.{0} L
+              (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+          f x)
+    (And
+      (∀ (z : L),
+        @LE.le.{0} L
+            (@Preorder.toLE.{0} L
+              (@PartialOrder.toPreorder.{0} L
+                (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+            z x →
+          @Eq.{1} L
+            (@Finset.sup.{0, 0} L L (@Lattice.toSemilatticeSup.{0} L inst) inst_1 F fun (f : L) =>
+              @Min.min.{0} L (@SemilatticeInf.toMin.{0} L (@Lattice.toSemilatticeInf.{0} L inst)) z f)
+            z)
+      (∀ (p : L → L),
+        (∀ (f : L),
+            @Membership.mem.{0, 0} L (Finset.{0} L)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) F f →
+              @LE.le.{0} L
+                (@Preorder.toLE.{0} L
+                  (@PartialOrder.toPreorder.{0} L
+                    (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                (p f) f) →
+          ∀ (f : L),
+            @Membership.mem.{0, 0} L (Finset.{0} L)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) F f →
+              @Eq.{1} L
+                (@Min.min.{0} L (@SemilatticeInf.toMin.{0} L (@Lattice.toSemilatticeInf.{0} L inst))
+                  (@Finset.sup.{0, 0} L L (@Lattice.toSemilatticeSup.{0} L inst) inst_1 F p) f)
+                (p f)))
+def BuiltSets.Building : {L : Type} →
+  [inst : Lattice.{0} L] →
+    [@OrderBot.{0} L
+          (@Preorder.toLE.{0} L
+            (@PartialOrder.toPreorder.{0} L
+              (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))] →
+      [DecidableEq.{1} L] → (G : Finset.{0} L) → Prop :=
+fun {L : Type} [inst : Lattice.{0} L]
+    [inst_1 :
+      @OrderBot.{0} L
+        (@Preorder.toLE.{0} L
+          (@PartialOrder.toPreorder.{0} L
+            (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))]
+    [inst_2 : DecidableEq.{1} L] (G : Finset.{0} L) =>
+  And
+    (Not
+      (@Membership.mem.{0, 0} L (Finset.{0} L)
+        (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) G
+        (@Bot.bot.{0} L
+          (@OrderBot.toBot.{0} L
+            (@Preorder.toLE.{0} L
+              (@PartialOrder.toPreorder.{0} L
+                (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+            inst_1))))
+    (∀ (x : L), @BuiltSets.Decomp L inst inst_1 x (@BuiltSets.factors L inst inst_2 G x))
+def BuiltSets.Flag : {L : Type} →
+  [inst : Lattice.{0} L] →
+    [@OrderBot.{0} L
+          (@Preorder.toLE.{0} L
+            (@PartialOrder.toPreorder.{0} L
+              (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))] →
+      (G : Finset.{0} L) → Prop :=
+fun {L : Type} [inst : Lattice.{0} L]
+    [inst_1 :
+      @OrderBot.{0} L
+        (@Preorder.toLE.{0} L
+          (@PartialOrder.toPreorder.{0} L
+            (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))]
+    (G : Finset.{0} L) =>
+  ∀ (S : Finset.{0} L),
+    @LE.le.{0} (Finset.{0} L)
+        (@Preorder.toLE.{0} (Finset.{0} L)
+          (@PartialOrder.toPreorder.{0} (Finset.{0} L) (@Finset.instPartialOrder.{0} L)))
+        S G →
+      (∀ (u : L),
+          @Membership.mem.{0, 0} L (Finset.{0} L)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) S u →
+            ∀ (v : L),
+              @Membership.mem.{0, 0} L (Finset.{0} L)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) S v →
+                @Ne.{1} L u v →
+                  Not
+                    (@LE.le.{0} L
+                      (@Preorder.toLE.{0} L
+                        (@PartialOrder.toPreorder.{0} L
+                          (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))
+                      u v)) →
+        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (@Finset.card.{0} L S) →
+          @Membership.mem.{0, 0} L (Finset.{0} L)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) G
+              (@Finset.sup.{0, 0} L L (@Lattice.toSemilatticeSup.{0} L inst) inst_1 S (@id.{1} L)) →
+            @Exists.{1} L fun (u : L) =>
+              And
+                (@Membership.mem.{0, 0} L (Finset.{0} L)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) S u)
+                (@Exists.{1} L fun (v : L) =>
+                  And
+                    (@Membership.mem.{0, 0} L (Finset.{0} L)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) S v)
+                    (And (@Ne.{1} L u v)
+                      (@Membership.mem.{0, 0} L (Finset.{0} L)
+                        (@SetLike.instMembership.{0, 0} (Finset.{0} L) L (@Finset.instSetLike.{0} L)) G
+                        (@Max.max.{0} L (@SemilatticeSup.toMax.{0} L (@Lattice.toSemilatticeSup.{0} L inst)) u v))))
+def BuiltSets.BuildingJoin : {L : Type} →
+  [inst : Lattice.{0} L] →
+    [@OrderBot.{0} L
+          (@Preorder.toLE.{0} L
+            (@PartialOrder.toPreorder.{0} L
+              (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))] →
+      [DecidableEq.{1} L] → (G H J : Finset.{0} L) → Prop :=
+fun {L : Type} [inst : Lattice.{0} L]
+    [inst_1 :
+      @OrderBot.{0} L
+        (@Preorder.toLE.{0} L
+          (@PartialOrder.toPreorder.{0} L
+            (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst))))]
+    [inst_2 : DecidableEq.{1} L] (G H J : Finset.{0} L) =>
+  And (@BuiltSets.Building L inst inst_1 inst_2 J)
+    (And
+      (@LE.le.{0} (Finset.{0} L)
+        (@Preorder.toLE.{0} (Finset.{0} L)
+          (@PartialOrder.toPreorder.{0} (Finset.{0} L) (@Finset.instPartialOrder.{0} L)))
+        G J)
+      (And
+        (@LE.le.{0} (Finset.{0} L)
+          (@Preorder.toLE.{0} (Finset.{0} L)
+            (@PartialOrder.toPreorder.{0} (Finset.{0} L) (@Finset.instPartialOrder.{0} L)))
+          H J)
+        (∀ (K : Finset.{0} L),
+          @BuiltSets.Building L inst inst_1 inst_2 K →
+            @LE.le.{0} (Finset.{0} L)
+                (@Preorder.toLE.{0} (Finset.{0} L)
+                  (@PartialOrder.toPreorder.{0} (Finset.{0} L) (@Finset.instPartialOrder.{0} L)))
+                G K →
+              @LE.le.{0} (Finset.{0} L)
+                  (@Preorder.toLE.{0} (Finset.{0} L)
+                    (@PartialOrder.toPreorder.{0} (Finset.{0} L) (@Finset.instPartialOrder.{0} L)))
+                  H K →
+                @LE.le.{0} (Finset.{0} L)
+                  (@Preorder.toLE.{0} (Finset.{0} L)
+                    (@PartialOrder.toPreorder.{0} (Finset.{0} L) (@Finset.instPartialOrder.{0} L)))
+                  J K)))
+def BuiltSets.CompleteBoolean : {n : Nat} → (G : Finset.{0} (Finset.{0} (Fin n))) → Prop :=
+fun {n : Nat} (G : Finset.{0} (Finset.{0} (Fin n))) =>
+  @Exists.{1} (Equiv.{1, 1} (Fin n) (Fin n)) fun (e : Equiv.{1, 1} (Fin n) (Fin n)) =>
+    ∀ (s : Finset.{0} (Fin n)),
+      @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+            (@Finset.instSetLike.{0} (Finset.{0} (Fin n))))
+          G s →
+        ∀
+          (k :
+            Fin
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))),
+          @Finset.Nonempty.{0} (Fin n)
+              (@Finset.filter.{0} (Fin n)
+                (fun (a : Fin n) =>
+                  @LT.lt.{0} Nat instLTNat
+                    (@Fin.val n
+                      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (Fin n) (Fin n)) (Fin n) (fun (x : Fin n) => Fin n)
+                        (@EquivLike.toFunLike.{1, 1, 1} (Equiv.{1, 1} (Fin n) (Fin n)) (Fin n) (Fin n)
+                          (@Equiv.instEquivLike.{1, 1} (Fin n) (Fin n)))
+                        e a))
+                    (@Fin.val
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      k))
+                (fun (a : Fin n) =>
+                  Nat.decLt
+                    (@Fin.val n
+                      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (Fin n) (Fin n)) (Fin n) (fun (x : Fin n) => Fin n)
+                        (@EquivLike.toFunLike.{1, 1, 1} (Equiv.{1, 1} (Fin n) (Fin n)) (Fin n) (Fin n)
+                          (@Equiv.instEquivLike.{1, 1} (Fin n) (Fin n)))
+                        e a))
+                    (@Fin.val
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      k))
+                s) →
+            @Membership.mem.{0, 0} (Finset.{0} (Fin n)) (Finset.{0} (Finset.{0} (Fin n)))
+              (@SetLike.instMembership.{0, 0} (Finset.{0} (Finset.{0} (Fin n))) (Finset.{0} (Fin n))
+                (@Finset.instSetLike.{0} (Finset.{0} (Fin n))))
+              G
+              (@Finset.filter.{0} (Fin n)
+                (fun (a : Fin n) =>
+                  @LT.lt.{0} Nat instLTNat
+                    (@Fin.val n
+                      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (Fin n) (Fin n)) (Fin n) (fun (x : Fin n) => Fin n)
+                        (@EquivLike.toFunLike.{1, 1, 1} (Equiv.{1, 1} (Fin n) (Fin n)) (Fin n) (Fin n)
+                          (@Equiv.instEquivLike.{1, 1} (Fin n) (Fin n)))
+                        e a))
+                    (@Fin.val
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      k))
+                (fun (a : Fin n) =>
+                  Nat.decLt
+                    (@Fin.val n
+                      (@DFunLike.coe.{1, 1, 1} (Equiv.{1, 1} (Fin n) (Fin n)) (Fin n) (fun (x : Fin n) => Fin n)
+                        (@EquivLike.toFunLike.{1, 1, 1} (Equiv.{1, 1} (Fin n) (Fin n)) (Fin n) (Fin n)
+                          (@Equiv.instEquivLike.{1, 1} (Fin n) (Fin n)))
+                        e a))
+                    (@Fin.val
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n
+                        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      k))
+                s)
+BuiltSets.flag_ambient_join_closed {L : Type} [Lattice.{0} L]
+  [@OrderBot.{0} L
+      (@Preorder.toLE.{0} L
+        (@PartialOrder.toPreorder.{0} L
+          (@SemilatticeInf.toPartialOrder.{0} L (@Lattice.toSemilatticeInf.{0} L inst✝))))]
+  [DecidableEq.{1} L] [Fintype.{0} L] (G H : Finset.{0} L) (hG : @BuiltSets.Building L inst✝ inst✝¹ inst✝² G)
+  (hH : @BuiltSets.Building L inst✝ inst✝¹ inst✝² H) (hfG : @BuiltSets.Flag L inst✝ inst✝¹ G)
+  (hfH : @BuiltSets.Flag L inst✝ inst✝¹ H) :
+  @Exists.{1} (Finset.{0} L) fun (J : Finset.{0} L) =>
+    And (@BuiltSets.BuildingJoin L inst✝ inst✝¹ inst✝² G H J) (@BuiltSets.Flag L inst✝ inst✝¹ J)
+BuiltSets.flag_ambient_meet_failure :
+  @Exists.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    fun (G : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))) =>
+    @Exists.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      fun (H : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))) =>
+      And
+        (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+            @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+          G)
+        (And
+          (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+              @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+            H)
+          (And
+            (@BuiltSets.Flag (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+              (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) G)
+            (And
+              (@BuiltSets.Flag (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) H)
+              (And
+                (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                  (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                  (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                  (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+                    @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+                  (@Min.min.{0}
+                    (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+                    (@Finset.instMin.{0}
+                      (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                      fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+                      @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+                    G H))
+                (Not
+                  (@BuiltSets.Flag (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                    (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                    (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                    (@Min.min.{0}
+                      (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+                      (@Finset.instMin.{0}
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                        fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+                        @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+                      G H)))))))
+BuiltSets.complete_ambient_meet_failure :
+  @Exists.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+    fun (G : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))) =>
+    @Exists.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+      fun (H : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))) =>
+      And
+        (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+          (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+            @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+          G)
+        (And
+          (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+            (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+              @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+            H)
+          (And (@BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) G)
+            (And (@BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) H)
+              (And
+                (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                  (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                    (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                  (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                  (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+                    @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+                  (@Min.min.{0}
+                    (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+                    (@Finset.instMin.{0}
+                      (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                      fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+                      @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+                    G H))
+                (Not
+                  (@BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                    (@Min.min.{0}
+                      (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))))
+                      (@Finset.instMin.{0}
+                        (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))
+                        fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))) =>
+                        @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                          (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) a b)
+                      G H)))))))
+BuiltSets.complete_ambient_join_failure :
+  @Exists.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+    fun (G : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))) =>
+    @Exists.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+      fun (H : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))) =>
+      @Exists.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+        fun (J : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))) =>
+        And
+          (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+            (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+            (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+            (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))) =>
+              @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) a b)
+            G)
+          (And
+            (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+              (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+              (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+              (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))) =>
+                @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) a b)
+              H)
+            (And (@BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) G)
+              (And (@BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) H)
+                (And
+                  (@BuiltSets.BuildingJoin
+                    (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                    (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                    (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                    (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))) =>
+                      @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) a b)
+                    G H J)
+                  (Not (@BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) J))))))
+BuiltSets.complete_intrinsic_join_failure :
+  @Exists.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+    fun (G : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))) =>
+    @Exists.{1} (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+      fun (H : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))) =>
+      And
+        (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+          (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+          (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+          (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))) =>
+            @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) a b)
+          G)
+        (And
+          (@BuiltSets.Building (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+            (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+            (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+            (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))) =>
+              @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) a b)
+            H)
+          (And (@BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) G)
+            (And (@BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) H)
+              (Not
+                (@Exists.{1}
+                  (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                  fun
+                    (J : Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))) =>
+                  And
+                    (@BuiltSets.Building
+                      (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                      (@Finset.instLattice.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                      (@Finset.instOrderBot.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                      (fun (a b : Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))) =>
+                        @Finset.decidableEq.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                          (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) a b)
+                      J)
+                    (And (@BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) J)
+                      (And
+                        (@LE.le.{0}
+                          (Finset.{0} (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                          (@Preorder.toLE.{0}
+                            (Finset.{0}
+                              (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                            (@PartialOrder.toPreorder.{0}
+                              (Finset.{0}
+                                (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                              (@Finset.instPartialOrder.{0}
+                                (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))))
+                          G J)
+                        (And
+                          (@LE.le.{0}
+                            (Finset.{0}
+                              (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                            (@Preorder.toLE.{0}
+                              (Finset.{0}
+                                (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                              (@PartialOrder.toPreorder.{0}
+                                (Finset.{0}
+                                  (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                (@Finset.instPartialOrder.{0}
+                                  (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))))
+                            H J)
+                          (∀
+                            (K :
+                              Finset.{0}
+                                (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))),
+                            @BuiltSets.Building
+                                (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                                (@Finset.instLattice.{0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                                (@Finset.instOrderBot.{0}
+                                  (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+                                (fun
+                                    (a b :
+                                      Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))) =>
+                                  @Finset.decidableEq.{0}
+                                    (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                                    (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) a
+                                    b)
+                                K →
+                              @BuiltSets.CompleteBoolean (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                                  K →
+                                @LE.le.{0}
+                                    (Finset.{0}
+                                      (Finset.{0} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                    (@Preorder.toLE.{0}
+                                      (Finset.{0}
+                                        (Finset.{0}
+                                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                      (@PartialOrder.toPreorder.{0}
+                                        (Finset.{0}
+                                          (Finset.{0}
+                                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                        (@Finset.instPartialOrder.{0}
+                                          (Finset.{0}
+                                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))))
+                                    G K →
+                                  @LE.le.{0}
+                                      (Finset.{0}
+                                        (Finset.{0}
+                                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                      (@Preorder.toLE.{0}
+                                        (Finset.{0}
+                                          (Finset.{0}
+                                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                        (@PartialOrder.toPreorder.{0}
+                                          (Finset.{0}
+                                            (Finset.{0}
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                          (@Finset.instPartialOrder.{0}
+                                            (Finset.{0}
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))))
+                                      H K →
+                                    @LE.le.{0}
+                                      (Finset.{0}
+                                        (Finset.{0}
+                                          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                      (@Preorder.toLE.{0}
+                                        (Finset.{0}
+                                          (Finset.{0}
+                                            (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                        (@PartialOrder.toPreorder.{0}
+                                          (Finset.{0}
+                                            (Finset.{0}
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))
+                                          (@Finset.instPartialOrder.{0}
+                                            (Finset.{0}
+                                              (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))))))
+                                      J K)))))))))
