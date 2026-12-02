@@ -4,7 +4,7 @@
 
 **Scope.** For finite fields of order q=p^e, all h≥2 and Δ=p^k, the positive lengths of Δ-divisible projective systems with block dimensions 1 through h are precisely n with n mod Δ=0 or n>q(n mod Δ). This concerns mixed-dimensional systems, not faithful codes.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`741858683d75786b890d8b0a9541ee7bc078f119`](https://github.com/n1stal/conjecture-lab/tree/741858683d75786b890d8b0a9541ee7bc078f119)

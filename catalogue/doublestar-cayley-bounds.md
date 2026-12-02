@@ -7,11 +7,11 @@
 **Status:** Lean checked; not registered.
 A registry listing is not independent human peer review.
 
-**Immutable source:** [`4253a8d3d02045e918faaa1f0ddc102b98c7941e`](https://github.com/n1stal/conjecture-lab/tree/4253a8d3d02045e918faaa1f0ddc102b98c7941e)
+**Immutable source:** [`8db951eb02ad185ee4b2a2a0377572dfbcc04708`](https://github.com/n1stal/conjecture-lab/tree/8db951eb02ad185ee4b2a2a0377572dfbcc04708)
 
-- [Lean source](https://github.com/n1stal/conjecture-lab/blob/4253a8d3d02045e918faaa1f0ddc102b98c7941e/PalomarPackages/DoubleStarBounds/Solution.lean)
-- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/4253a8d3d02045e918faaa1f0ddc102b98c7941e/PalomarPackages/DoubleStarBounds/PROOF.md)
-- [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/46801457144)
+- [Lean source](https://github.com/n1stal/conjecture-lab/blob/8db951eb02ad185ee4b2a2a0377572dfbcc04708/PalomarPackages/DoubleStarBounds/Solution.lean)
+- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/8db951eb02ad185ee4b2a2a0377572dfbcc04708/PalomarPackages/DoubleStarBounds/PROOF.md)
+- [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/46802671642)
 
 ## Original source and attribution
 - [Problem 1](https://arxiv.org/html/2611.38607v1#S9)
@@ -27,8 +27,8 @@ A registry listing is not independent human peer review.
   author = {Nistal, Jaime},
   title = {{Equality of rounded Kneser bounds and the upper envelope for double stars}},
   year = {2026},
-  url = {https://github.com/n1stal/conjecture-lab/tree/4253a8d3d02045e918faaa1f0ddc102b98c7941e},
-  note = {Conjecture Lab, source commit 4253a8d3d02045e918faaa1f0ddc102b98c7941e; AI-assisted research and Lean formalization with OpenAI Codex}
+  url = {https://github.com/n1stal/conjecture-lab/tree/8db951eb02ad185ee4b2a2a0377572dfbcc04708},
+  note = {Conjecture Lab, source commit 8db951eb02ad185ee4b2a2a0377572dfbcc04708; AI-assisted research and Lean formalization with OpenAI Codex}
 }
 ```
 
