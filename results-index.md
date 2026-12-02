@@ -16,7 +16,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Sharp fractional vertex-arboricity of triangle-free planar graphs](catalogue/fractional-planar-arboricity-sharp.md) | Full conjecture disproof and sharp universal bound | Hosted mechanical verification passed; not registered |
 | [Chan–Pak unrestricted relative linear-extension size bound is false](catalogue/chan-pak-relative-gap.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity](catalogue/douai-dimension-monotonicity.md) | Full conjecture clause | Hosted mechanical verification passed; not registered |
-| [Abelian power–antipower dichotomy and finite Ramsey threshold](catalogue/abelian-power-antipower-dichotomy.md) | Full long-standing original problem and finite-threshold resolution | Hosted mechanical verification passed; not registered |
+| [Abelian power–antipower dichotomy and finite Ramsey threshold](catalogue/abelian-power-antipower-dichotomy.md) | Full original problem and uniform finite threshold | Hosted mechanical verification passed; not registered |
 | [Unconditional sharpened Björner–Wachs order-polynomial inequality](catalogue/chan-pak-panova-sharp-bw.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Square-root induced saturation is sharp for a fixed forbidden poset family](catalogue/freschi-poset-saturation-sqrt.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Abdallah–McDaniel complex Hodge–Riemann conjecture fails](catalogue/abdallah-mcdaniel-hrr.md) | Full disproof of complex HRR clause | Hosted mechanical verification passed; not registered |
