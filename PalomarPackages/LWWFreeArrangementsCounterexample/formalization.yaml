@@ -1,0 +1,56 @@
+version: "v0.4"
+project:
+  name: "Free-arrangement chain characteristic counterexample"
+  description: >-
+    Two free essential rank-four graphic arrangements have identical
+    homogeneous logarithmic basis degrees and identical graded minimal
+    Jacobian ideal resolutions, yet distinct second chain characteristic
+    evaluations. Negative answer to the determination question of
+    Lazzaro–Wakefield–Weiss Problem 4.4.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.AC"]
+  msc2020: ["52C35", "05B35", "13D02", "03B35"]
+sources:
+  - title: "Chain characteristic polynomials of matroids"
+    authors: ["Gary Lazzaro", "Max Wakefield", "Jason Weiss"]
+    id: "https://arxiv.org/abs/2508.04789v1"
+    location: "Definition 1.1 and Problem 4.4, final determination question"
+    relationship: "formalizes"
+    note: "Disproves determination from basis degrees or graded Jacobian Betti data, not arbitrary decomposition using full generators."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Actual two-arrangement disproof of the universally quantified
+    determination claim. Real MvPolynomial logarithmic derivation modules,
+    actual minimal Jacobian gradient ideal resolutions, actual represented
+    finite rank-four Mathlib matroids. Exact finite profile certificate
+    refutes the universal determination claim; no synthetic data or
+    external freeness/Betti/rank assertions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research. AI derived, formalized, and checked the proof."
+
+fidelity:
+  divergences: "Actual free logarithmic derivation modules, explicit minimal graded Jacobian resolutions with equal graded Betti data, actual real represented rank-four matroids. The determination by exponent degrees or graded Betti numbers is refuted; arbitrary structural decompositions involving full generator data are not excluded."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent strict local/mechanical verification is not human peer review."
+alignment:
+  namespace: "LWWFreeClaim"
+  statements:
+    - source: "lazzaro wakefield weiss problem 4 4"
+      lean: "LWWFreeClaim.lazzaro_wakefield_weiss_problem_4_4"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Lazzaro, Wakefield and Weiss for the question; foundational Orlik–Solomon and free arrangement theory as cited in source audit; Lean and Mathlib."
