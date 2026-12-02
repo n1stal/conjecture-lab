@@ -1,0 +1,69 @@
+version: "v0.4"
+project:
+  name: "A sharp gap for relative linear-extension ratios"
+  description: >-
+    A sharp universal lower bound for any nonunit ratio of linear extension
+    counts under deletion of one vertex. For every positive integer c,
+    nu(c,c+1)=c+1, which gives a negative answer to Chan and Pak's question
+    about dropping the ratio restriction in their asymptotic size bound.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "06A07", "03B35"]
+sources:
+  - title: "Linear extensions and continued fractions"
+    authors: ["Swee Hong Chan", "Igor Pak"]
+    id: "https://doi.org/10.1016/j.ejc.2024.104018"
+    location: "arXiv:2401.09723v2, section 1.5, Theorem 1.8, equations (1.5)-(1.6), immediately following open question"
+    relationship: "formalizes"
+    note: "Answers the unrestricted version of the question negatively with a sharp minimum-size theorem, not the fixed-gap or original restricted versions."
+    author_endorsement: "not-contacted"
+  - title: "An overlap construction for relative linear extension ratios"
+    authors: ["Maseeh Ghodsi"]
+    id: "https://arxiv.org/abs/2607.10084"
+    location: "Theorem 1.2 and Proposition 1.3"
+    relationship: "background"
+    note: "Credits prior fixed-gap result and method-specific near-one obstruction; the new theorem is a universal lower bound on all possible posets."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete sharp arbitrary-c theorem and unrestricted bound disproof."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents derived and checked the proof."
+fidelity:
+  divergences: >-
+    The ground set is an arbitrary finite partially ordered type. The exact
+    linear-extension count filters all permutations of the finite ground set
+    by absence of inversions of comparable distinct elements. The ratio
+    equality is expressed by cross multiplication of positive natural counts;
+    positivity is itself proved. The lower bound quantifies all finite posets
+    and all distinguished elements. The existence clause supplies a concrete
+    finite poset attaining both specified counts. The second endpoint refutes
+    each absolute nonnegative error constant along d=c+1 using real logarithms.
+    This is equivalent to the unrestricted asymptotic question and makes
+    no claim on the original domain d>=3c.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Primary source and 2026 follow-up checked; targeted searches found no prior universal lower gap. No human peer review or author endorsement claimed."
+alignment:
+  namespace: "LER"
+  statements:
+    - source: "Sharp size family nu(c,c+1)=c+1; Chan-Pak (2024) section 1.5"
+      lean: "LER.chan_pak_sharp"
+      module: "Solution"
+      status: "complete"
+    - source: "Negative answer to fully dropping d>=3c in equation (1.5)"
+      lean: "LER.chan_pak_unrestricted_false"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Swee Hong Chan and Igor Pak for posing the question; Maseeh Ghodsi for the fixed-gap theorem and construction-specific obstruction; Lean and Mathlib communities."
