@@ -8,6 +8,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-awan-q4</code> | [00aa10a](https://github.com/n1stal/conjecture-lab/tree/00aa10a6b41bebc610b5935729de3f005af796d9) |
 | <code>palomar/preflight-beka-c511</code> | [61547c5](https://github.com/n1stal/conjecture-lab/tree/61547c5decdee20dd8b049fbc28c45b75caaacd6) |
 | <code>palomar/preflight-blanco-pancake-v2</code> | [b4bdbd2](https://github.com/n1stal/conjecture-lab/tree/b4bdbd2fd614dc9fd19a0eb4484e1d1efd362d99) |
+| <code>palomar/preflight-blanco-pancake-v3</code> | [aa2f3fa](https://github.com/n1stal/conjecture-lab/tree/aa2f3fa455a9ba206861f2ddacb3fbac14c60e59) |
 | <code>palomar/preflight-borda-drafts</code> | [08540b2](https://github.com/n1stal/conjecture-lab/tree/08540b2bcad897a038a3ab59add99b44300b9a92) |
 | <code>palomar/preflight-brandt-boundary</code> | [9091ad1](https://github.com/n1stal/conjecture-lab/tree/9091ad1945b435646a69bf78e3b19803aada8cf6) |
 | <code>palomar/preflight-braun-ehrhart</code> | [6691aae](https://github.com/n1stal/conjecture-lab/tree/6691aae866d9d02e39b1c95037bd7cc20ff9b556) |
