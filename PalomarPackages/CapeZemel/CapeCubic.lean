@@ -79,9 +79,8 @@ def character (word : List (Fin n × Fin n)) (highest : Content n) (η : Content
 def hw2 (k l : ℕ) : Content n := fun i => (if i.val<k then 1 else 0)+(if i.val<l then 1 else 0)
 def hw3 (p k l : ℕ) : Content n := fun i => (if i.val<p then 1 else 0)+hw2 k l i
 
-def wordPermutation : List (Fin n × Fin n) → Equiv.Perm (Fin n)
-  | [] => Equiv.refl _
-  | (i,j)::xs => (wordPermutation xs).trans (Equiv.swap i j)
+def wordPermutation {n : ℕ} (word : List (Fin n × Fin n)) : Equiv.Perm (Fin n) :=
+  word.foldr (fun ij w => w.trans (Equiv.swap ij.1 ij.2)) (Equiv.refl _)
 
 def inversionCount (w : Equiv.Perm (Fin n)) : ℕ :=
   (Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2 ∧ w p.2 < w p.1)).card
