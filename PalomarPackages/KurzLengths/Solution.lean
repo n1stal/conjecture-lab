@@ -1,5 +1,6 @@
 module
 
+
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.Algebra.Ring.GeomSum
@@ -9,6 +10,23 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
+
+namespace KurzLengths
+open Module
+noncomputable section
+open Classical
+universe u
+
+/-- The exact hyperplane definition of divisibility in Kurz Section 2. -/
+def RealizesHyperplanes (F : Type u) [hF : Field F] [hFin : Finite F] (v h Δ n : ℕ) : Prop :=
+  ∃ blocks : Multiset (Submodule F (Fin v → F)), blocks.card=n ∧
+    (∀ U∈blocks, 1≤finrank F U ∧ finrank F U≤h) ∧
+    ∀ H : Submodule F (Fin v → F), finrank F H+1=v →
+      Δ ∣ n-(blocks.filter fun U => U≤H).card
+
+end
+end KurzLengths
+
 
 set_option linter.unusedSectionVars false
 open scoped BigOperators
@@ -936,13 +954,6 @@ theorem kernel_hyperplane {v : ℕ} (f : (Fin v → F) →ₗ[F] F) (hf : f ≠ 
   rw [he] at h
   omega
 
-/-- The exact hyperplane definition of divisibility in Kurz Section 2. -/
-def RealizesHyperplanes (F : Type*) [Field F] [Finite F] (v h Δ n : ℕ) : Prop :=
-  ∃ blocks : Multiset (Submodule F (Fin v → F)), blocks.card=n ∧
-    (∀ U∈blocks, 1≤finrank F U ∧ finrank F U≤h) ∧
-    ∀ H : Submodule F (Fin v → F), finrank F H+1=v →
-      Δ ∣ n-(blocks.filter fun U => U≤H).card
-
 theorem realizes_hyperplanes_iff (v h Δ n : ℕ) :
     Realizes F (Fin v → F) h Δ n ↔ RealizesHyperplanes F v h Δ n := by
   constructor
@@ -1092,7 +1103,7 @@ theorem characteristic_power_characterization (F : Type*) [Field F] [Finite F] [
 
 
 /-- Exact hyperplane formulation, including the source's ambient dimension ≥ 2. -/
-theorem characteristic_power_hyperplane_characterization (F : Type*) [Field F] [Finite F] [CharP F p]
+theorem characteristic_power_hyperplane_characterization_internal (F : Type*) [Field F] [Finite F] [CharP F p]
     (k h n : ℕ) (he : 0<e) (hq : Nat.card F=p^e) (hh : 2≤h) (hn : 0<n) :
     (∃ v, 2≤v ∧ RealizesHyperplanes F v h (p^k) n) ↔
       n%(p^k)=0 ∨ Nat.card F*(n%(p^k))<n := by
@@ -1107,4 +1118,17 @@ theorem characteristic_power_hyperplane_characterization (F : Type*) [Field F] [
 end
 end KurzLengths
 
+
+
+namespace KurzLengths
+
+theorem characteristic_power_hyperplane_characterization
+    (p e : ℕ) [hPrime : Fact p.Prime] (F : Type u)
+    [hF : Field F] [hFin : Finite F] [hChar : CharP F p]
+    (k h n : ℕ) (he : 0<e) (hq : Nat.card F=p^e) (hh : 2≤h) (hn : 0<n) :
+    (∃ v, 2≤v ∧ RealizesHyperplanes F v h (p^k) n) ↔
+      n%(p^k)=0 ∨ Nat.card F*(n%(p^k))<n := by
+  exact characteristic_power_hyperplane_characterization_internal p e F k h n he hq hh hn
+
+end KurzLengths
 #print axioms KurzLengths.characteristic_power_hyperplane_characterization
