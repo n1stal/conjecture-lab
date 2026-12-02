@@ -1,0 +1,61 @@
+version: "v0.4"
+project:
+  name: "Classification of universal Borda drafts at lengths 2n and 2n−1"
+  description: >-
+    Characterizes every fixed picking order that guarantees envy-freeness up to
+    any item for every positive-Borda profile on a complete comparison graph,
+    at both lengths in Conjecture 4.4 and for every number of agents n ≥ 3.
+    This is a classification of fixed drafts, not the general existence problem for EFX.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "cs.GT"]
+  msc2020: ["91B32", "05A05", "03B35"]
+sources:
+  - title: "How long can a draft be fair? Picking orders that guarantee EFX for every Borda profile"
+    authors: ["Marcin Anholcer", "Maciej Bartkowiak", "Bartłomiej Bosek", "Jarosław Grytczuk"]
+    id: "https://arxiv.org/abs/2611.41596v1"
+    location: "Section 4, Conjecture 4.4; Section 8, Problem 8.2"
+    relationship: "formalizes"
+    note: >-
+      Formalizes and proves the full conjectured classification for both lengths.
+      The source already established sufficiency and the family sizes in
+      Propositions 4.2–4.3. We use its chronological-floor and promoted-good
+      witness ideas (Lemmas 2.2–2.3 and Corollary 6.2) and prove the converse.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Both structural equivalences, every n ≥ 3; enumerative totals follow using the source's count."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  cost:
+    wall_time: "not tracked"
+    spend_usd: "subscription-based"
+    hardware: "cloud workspace"
+  notes: "Jaime directed the research; Codex developed and formalized the proof."
+fidelity:
+  divergences: >-
+    Times are indexed from 0. Goods are relabelled by pick time. A draft
+    is the partition of turn indices into labelled agents' bundles. The public
+    statement quantifies over all simultaneous bijections to the actual positive
+    Borda scores. Each pick must strictly outrank every remaining good; EFX
+    is tested after removing every possible target good.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No independent human peer review or author endorsement."
+alignment:
+  namespace: "Borda.Draft"
+  statements:
+    - source: "Anholcer, Bartkowiak, Bosek and Grytczuk, arXiv:2611.41596v1, Conjecture 4.4"
+      lean: "Borda.Draft.conjecture_4_4"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "The four authors for the conjecture, the sufficiency and counting bounds, and their observer-witness framework; the Lean and Mathlib communities."
