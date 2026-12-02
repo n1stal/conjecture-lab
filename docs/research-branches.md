@@ -11,6 +11,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-borda-drafts</code> | [08540b2](https://github.com/n1stal/conjecture-lab/tree/08540b2bcad897a038a3ab59add99b44300b9a92) |
 | <code>palomar/preflight-brandt-boundary</code> | [9091ad1](https://github.com/n1stal/conjecture-lab/tree/9091ad1945b435646a69bf78e3b19803aada8cf6) |
 | <code>palomar/preflight-braun-ehrhart</code> | [6691aae](https://github.com/n1stal/conjecture-lab/tree/6691aae866d9d02e39b1c95037bd7cc20ff9b556) |
+| <code>palomar/preflight-braun-ehrhart-v3</code> | [4bd6a35](https://github.com/n1stal/conjecture-lab/tree/4bd6a3530d82100046012f46e28479e16403fb28) |
 | <code>palomar/preflight-building-lattice</code> | [fcb63de](https://github.com/n1stal/conjecture-lab/tree/fcb63dea4d8502831e49c6c37eca36161e515391) |
 | <code>palomar/preflight-building-lattice-v2</code> | [41dcc5d](https://github.com/n1stal/conjecture-lab/tree/41dcc5d63ee5348ffa2f768bdd9538e43c59c550) |
 | <code>palomar/preflight-cape</code> | [41b53a9](https://github.com/n1stal/conjecture-lab/tree/41b53a984e15cb009f91f163890ecd9a92252e2e) |
