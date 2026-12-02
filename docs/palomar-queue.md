@@ -10,6 +10,9 @@ This is the durable queue for verified research. It records only public GitHub s
 | Cazenave Conjecture 2 | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/45991715671) | [Registered](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000045&version=1) |
 | Strong Arboricity Conjecture 3 | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/45990004344) | On hold: reframe as a distinct explicit Lean witness and credit [Axenovich et al., Theorem 7](https://arxiv.org/abs/1803.02152) |
 
+| [Cazenave 6(iv), rank inequality](https://github.com/n1stal/conjecture-lab/blob/b3df77d871e2ef0702b26219c9bc060c37897c32/PalomarPackages/CazenaveRank/PROOF.md) | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/46789958347) | Filed; registry verification pending |
+| [Borda draft Conjecture 4.4](https://github.com/n1stal/conjecture-lab/blob/08540b2bcad897a038a3ab59add99b44300b9a92/PalomarPackages/BordaDrafts/PROOF.md) | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/46790867189) | Awaiting intake capacity |
+
 The JSON is the operational source of truth. A successful preflight checks an exact commit but does not file anything, start editorial review, or register a result. A separate production run can still fail.
 
 ## Run or repeat a preflight
@@ -20,6 +23,6 @@ The JSON is the operational source of truth. A successful preflight checks an ex
 
 ## File or register
 
-Use the official Palomar form for the final filing if Palomar requires GitHub confirmation. Copy the repository, full commit, explicitly named **project folder**, and both `comparator.json` and `formalization.yaml` paths within that folder. Do not reuse a private review decision across different commits. Do not retry rapidly when Palomar limits submissions. After actual editorial review, separately confirm its findings and registration; mark a result registered only when its public entry is visible.
+Human submitters use the official form. Agents use Palomar’s [documented agent intake protocol](https://submit.palomar-registry.org/llms.txt), with exact user authorization and only the temporary GitHub verification artifacts it specifies. Copy the repository, full commit, explicitly named **project folder**, and both `comparator.json` and `formalization.yaml` paths within that folder. Do not reuse a private review decision across different commits. Do not retry rapidly when Palomar limits submissions. After actual editorial review, separately confirm its findings and registration; mark a result registered only when its public entry is visible.
 
 No long-lived token and no secrets are needed for GitHub Actions preflights. The workflow does not store Palomar login or attempt to bypass its rate limit.
