@@ -1,0 +1,85 @@
+version: "v0.4"
+project:
+  name: "Jiang–Polyanskii forbidden-subgraph conjecture C is false"
+  description: >-
+    A refutation of the entire quantified spectral-radius forbidden-subgraph
+    conjecture. An explicit positive irrational parameter of infinite
+    spectral-radius order is realized as the exact second eigenvalue of
+    connected finite simple graphs whose bounded-order subgraphs all have
+    spectral radius at most 100. The infinite family is proved to exist
+    by finite probabilistic counting of graph lifts.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["05C50", "05C80", "05D40", "52C35", "03B35"]
+sources:
+  - title: "Forbidden subgraphs for graphs of bounded spectral radius, with applications to equiangular lines"
+    authors: ["Zilin Jiang", "Alexandr Polyanskii"]
+    id: "https://arxiv.org/abs/1708.02317v3"
+    location: "Definition 1 and Conjecture C (PDF p.16), Israel Journal of Mathematics 236 (2020), 393–421"
+    relationship: "formalizes"
+    note: >-
+      The entire universally quantified Conjecture C is refuted. The
+      selected parameter lambda=(4001-sqrt(5))/2 has infinite spectral-radius
+      order because its larger algebraic conjugate is a root of every
+      rational characteristic polynomial having lambda as a root.
+      Proposition 23 in the source already notes this infinite-order
+      mechanism; the new contribution is the obstruction to every
+      proposed finite forbidden-subgraph family.
+    author_endorsement: "not-contacted"
+  - title: "Equiangular lines with a fixed angle"
+    authors: ["Zilin Jiang", "Jonathan Tidor", "Yuan Yao", "Shengtong Zhang", "Yufei Zhao"]
+    id: "https://arxiv.org/abs/1907.12466"
+    location: "Resolution of the asymptotic equiangular-lines conjecture"
+    relationship: "adapts"
+    note: >-
+      Related prior result resolving the equiangular-lines problem to
+      which Conjecture C was meant to apply. No novelty claimed for that
+      result; Conjecture C is a different and stronger assertion.
+    author_endorsement: "not-contacted"
+  - title: "Equiangular lines and large multiplicity of fixed second eigenvalue"
+    authors: ["Carl Schildkraut"]
+    id: "https://arxiv.org/abs/2302.12230"
+    location: "Theorem 5.8 and Corollary 6.3"
+    relationship: "adapts"
+    note: >-
+      Prior use of graph lifts in spectral-radius-order and multiplicity
+      questions. The present proof establishes a simultaneous local
+      sparsity and exact two-block spectrum obstruction without importing
+      any random lift, expansion, or asymptotic theorem.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Full disproof of the original universal Conjecture C, taking its
+    spectral radius to mean largest adjacency eigenvalue and subgraphs
+    to mean not necessarily induced. No restriction on the number or
+    orders of the forbidden family. Uses actual Mathlib SimpleGraph and
+    actual sorted Hermitian eigenvalues. Every probabilistic argument is
+    finite counting over independent permutations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed this research. The AI agents independently derived, audited and formalized the proof."
+fidelity:
+  divergences: >-
+    Finite forbidden graphs are labelled by Fin of their orders; the
+    test graph ranges over every finite vertex type. Relabelling does
+    not affect adjacency spectrum or containment. The positive spectral
+    radius order is Nat.sInf of the sizes of finite simple graphs with
+    that radius; an empty set has infimum zero, and Nat division by zero
+    represents the source's convention v(G)/infinity=0 exactly. For
+    positive finite spectral radius order, natural-number division is
+    precisely equivalent to the source's real-valued upper bound on
+    integer multiplicity. Eigenvalues and multiplicities use the
+    ordinary sorted Mathlib Hermitian eigenvalue list.
+review:
+  status: "self-assessed"
+  reviewers: []
