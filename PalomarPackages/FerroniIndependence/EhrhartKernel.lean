@@ -1,4 +1,5 @@
 module
+public import Model
 public import Mathlib.Data.Nat.Choose.Vandermonde
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Tactic.Ring
@@ -7,8 +8,6 @@ public import Mathlib.Tactic.NormNum
 @[expose] public section
 open Finset
 namespace FerroniIndependence
-
-def K (D q j : ℕ) : ℕ := (q+D-j).choose D
 
 theorem K_zero {D q j : ℕ} (hD : 0<D) (h : q<j) : K D q j=0 := by
   unfold K

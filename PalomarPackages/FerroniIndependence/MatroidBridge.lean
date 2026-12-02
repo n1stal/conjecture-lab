@@ -5,44 +5,6 @@ public import Mathlib.Combinatorics.Matroid.IndepAxioms
 open Finset
 namespace FerroniIndependence
 
-def cls {a b c:ℕ} : Ground a b c → Fin 3
-  | .inl _ => 0
-  | .inr (.inl _) => 1
-  | .inr (.inr _) => 2
-
-def rankTwoIndep {a b c:ℕ} (I : Finset (Ground a b c)) : Prop :=
-    I.card≤2 ∧ (I.image cls).card=I.card
-
-theorem rankTwoIndep_empty (a b c:ℕ) : rankTwoIndep (∅:Finset (Ground a b c)) := by simp [rankTwoIndep]
-
-theorem rankTwoIndep_subset {a b c:ℕ} {I J:Finset (Ground a b c)} (hJ:rankTwoIndep J) (hIJ:I⊆J) :
-    rankTwoIndep I := by
-  exact ⟨(card_le_card hIJ).trans hJ.1,card_image_of_injOn ((card_image_iff.mp hJ.2).mono hIJ)⟩
-
-theorem rankTwoIndep_augment {a b c:ℕ} {I J:Finset (Ground a b c)}
-    (hI:rankTwoIndep I) (hJ:rankTwoIndep J) (hcard:I.card<J.card) :
-    ∃ e∈J,e∉I ∧ rankTwoIndep (insert e I) := by
-  have hlt : (I.image cls).card<(J.image cls).card := by rw [hI.2,hJ.2]; exact hcard
-  obtain ⟨v,hvJ,hvI⟩ := exists_mem_notMem_of_card_lt_card hlt
-  obtain ⟨e,heJ,rfl⟩ := mem_image.mp hvJ
-  have heI : e∉I := fun h => hvI (mem_image.mpr ⟨e,h,rfl⟩)
-  refine ⟨e,heJ,heI,?_,?_⟩
-  · rw [card_insert_of_notMem heI]; have := hJ.1; omega
-  · rw [image_insert,card_insert_of_notMem hvI,card_insert_of_notMem heI,hI.2]
-
-noncomputable def rankTwoMatroid (a b c:ℕ) : Matroid (Ground a b c) :=
-    (IndepMatroid.ofFinset Set.univ rankTwoIndep (rankTwoIndep_empty a b c)
-      (fun _ _ => rankTwoIndep_subset) (fun _ _ => rankTwoIndep_augment)
-      (by intro; simp)).matroid
-
-theorem rankTwoMatroid_indep (a b c:ℕ) (I:Finset (Ground a b c)) :
-    (rankTwoMatroid a b c).Indep I ↔ rankTwoIndep I := by
-  unfold rankTwoMatroid
-  change (IndepMatroid.ofFinset Set.univ rankTwoIndep (rankTwoIndep_empty a b c)
-      (fun _ _ => rankTwoIndep_subset) (fun _ _ => rankTwoIndep_augment)
-      (by intro; simp)).Indep I ↔ rankTwoIndep I
-  apply IndepMatroid.ofFinset_indep
-
 def rankTwoRank {a b c:ℕ} (S:Finset (Ground a b c)) : ℕ := min 2 (S.image cls).card
 
 theorem rankTwoRank_upper {a b c:ℕ} {I S:Finset (Ground a b c)} (hI:rankTwoIndep I) (hIS:I⊆S) :

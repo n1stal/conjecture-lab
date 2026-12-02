@@ -5,13 +5,6 @@ public import MatroidBridge
 open Finset Polynomial
 namespace FerroniIndependence
 
-/-- The integer points of the dilated independence polytope of a full-ground
-finite matroid, in its usual rank-inequality description. We express the rank
-bound by an independent subset of the given set, since the rank is the maximal
-such cardinality. -/
-def MatroidLattice {α:Type} [Fintype α] [DecidableEq α] (M : Matroid α) (q:ℕ) :=
-    { f : α→ℕ // ∀ S : Finset α, ∃ I⊆S, M.Indep I ∧ (∑ i∈S,f i)≤q*I.card }
-
 noncomputable def matroidLatticeEquiv (a b c q:ℕ) :
     Lattice a b c q ≃ MatroidLattice (rankTwoMatroid a b c) q :=
   (Equiv.refl (Ground a b c→ℕ)).subtypeEquiv (by
@@ -27,12 +20,6 @@ noncomputable def matroidLatticeEquiv (a b c q:ℕ) :
     · intro h S
       obtain ⟨I,hIS,hI,hineq⟩ := h S
       exact hineq.trans (Nat.mul_le_mul_left q (rankTwoRank_upper ((rankTwoMatroid_indep _ _ _ _).1 hI) hIS)))
-
-/-- Ehrhart series numerator for the literal finite matroid independence polytope.
-The denominator is (1-t)^(card ground+1). -/
-def IsMatroidEhrhartNumerator {α:Type} [Fintype α] [DecidableEq α] (M : Matroid α) (p : ℝ[X]) : Prop :=
-  ∀ q:ℕ, (Nat.card (MatroidLattice M q):ℝ) =
-    ∑ j ∈ range (p.natDegree+1), p.coeff j*(K (Fintype.card α) q j:ℝ)
 
 theorem actual_matroid_numerator (a b c:ℕ) (h:0<a+b+c) :
     IsMatroidEhrhartNumerator (rankTwoMatroid a b c) (independenceHstar [a,b,c]) := by

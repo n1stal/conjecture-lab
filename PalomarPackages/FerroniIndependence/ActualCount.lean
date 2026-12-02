@@ -4,7 +4,6 @@ public import LatticeCounts
 open Finset
 namespace FerroniIndependence
 
-abbrev Ground (a b c : ℕ) := Fin a ⊕ Fin b ⊕ Fin c
 abbrev Aug (a b c : ℕ) := Fin a ⊕ Fin b ⊕ Fin c ⊕ Unit
 
 noncomputable def sumA {a b c : ℕ} (f : Aug a b c→ℕ) : ℕ := ∑ i:Fin a, f (.inl i)
