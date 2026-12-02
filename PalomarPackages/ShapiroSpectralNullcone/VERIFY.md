@@ -1,0 +1,3 @@
+# Reproducibility
+
+Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Full fresh source-only replay of the eighteen modules in MODULES with warnings treated as errors, no working-project .olean dependencies. All three selected theorems use exactly propext, Classical.choice, Quot.sound. The standalone Challenge has only the three intentional theorem placeholders. Raw recursive model and selected statement outputs are byte-identical, SHA256 145aea33d9da2c95925a71bf3c239851404eb785c3382fb575b11a587ee56d6e. This was a fresh replay by the producing agent; independent human peer review is not claimed. Source fidelity and novelty caveats are documented in PROOF.md and PRIOR.md.
