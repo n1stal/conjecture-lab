@@ -1,0 +1,492 @@
+structure PlaneDeg.Plane (P L : Type) [Fintype.{0} P] [DecidableEq.{1} P] [Fintype.{0} L] [DecidableEq.{1} L] : Type
+number of parameters: 6
+fields:
+  PlaneDeg.Plane.q : Nat
+  PlaneDeg.Plane.q_ge : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@PlaneDeg.Plane.q P L inst✝³ inst✝² inst✝¹ inst✝ self)
+  PlaneDeg.Plane.pts : L → Finset.{0} P
+  PlaneDeg.Plane.line_card : ∀ (l : L),
+      @Eq.{1} Nat (@Finset.card.{0} P (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self l))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@PlaneDeg.Plane.q P L inst✝³ inst✝² inst✝¹ inst✝ self)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+  PlaneDeg.Plane.point_card : @Eq.{1} Nat (@Fintype.card.{0} P inst✝³)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+            (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+            (@PlaneDeg.Plane.q P L inst✝³ inst✝² inst✝¹ inst✝ self)
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@PlaneDeg.Plane.q P L inst✝³ inst✝² inst✝¹ inst✝ self))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+  PlaneDeg.Plane.through_card : ∀ (x : P),
+      @Eq.{1} Nat
+        (@Finset.card.{0} L
+          (@Finset.filter.{0} L
+            (fun (l : L) =>
+              @Membership.mem.{0, 0} P (Finset.{0} P)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+                (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self l) x)
+            (fun (a : L) =>
+              @Finset.decidableMem.{0} P inst✝² x (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self a))
+            (@Finset.univ.{0} L inst✝¹)))
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@PlaneDeg.Plane.q P L inst✝³ inst✝² inst✝¹ inst✝ self)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+  PlaneDeg.Plane.join_exists : ∀ (x y : P),
+      @Ne.{1} P x y →
+        @Exists.{1} L fun (l : L) =>
+          And
+            (@Membership.mem.{0, 0} P (Finset.{0} P)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+              (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self l) x)
+            (@Membership.mem.{0, 0} P (Finset.{0} P)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+              (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self l) y)
+  PlaneDeg.Plane.join_unique : ∀ (x y : P),
+      @Ne.{1} P x y →
+        ∀ (l m : L),
+          @Membership.mem.{0, 0} P (Finset.{0} P)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+              (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self l) x →
+            @Membership.mem.{0, 0} P (Finset.{0} P)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+                (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self l) y →
+              @Membership.mem.{0, 0} P (Finset.{0} P)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+                  (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self m) x →
+                @Membership.mem.{0, 0} P (Finset.{0} P)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+                    (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self m) y →
+                  @Eq.{1} L l m
+  PlaneDeg.Plane.meet_exists : ∀ (l m : L),
+      @Ne.{1} L l m →
+        @Exists.{1} P fun (x : P) =>
+          And
+            (@Membership.mem.{0, 0} P (Finset.{0} P)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+              (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self l) x)
+            (@Membership.mem.{0, 0} P (Finset.{0} P)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+              (@PlaneDeg.Plane.pts P L inst✝³ inst✝² inst✝¹ inst✝ self m) x)
+constructor:
+  PlaneDeg.Plane.mk {P L : Type} [Fintype.{0} P] [DecidableEq.{1} P] [Fintype.{0} L] [DecidableEq.{1} L] (q : Nat)
+    (q_ge : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) q)
+    (pts : L → Finset.{0} P)
+    (line_card :
+      ∀ (l : L),
+        @Eq.{1} Nat (@Finset.card.{0} P (pts l))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) q
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (point_card :
+      @Eq.{1} Nat (@Fintype.card.{0} P inst✝)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+              (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid))) q
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            q)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (through_card :
+      ∀ (x : P),
+        @Eq.{1} Nat
+          (@Finset.card.{0} L
+            (@Finset.filter.{0} L
+              (fun (l : L) =>
+                @Membership.mem.{0, 0} P (Finset.{0} P)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) (pts l) x)
+              (fun (a : L) => @Finset.decidableMem.{0} P inst✝¹ x (pts a)) (@Finset.univ.{0} L inst✝²)))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) q
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (join_exists :
+      ∀ (x y : P),
+        @Ne.{1} P x y →
+          @Exists.{1} L fun (l : L) =>
+            And
+              (@Membership.mem.{0, 0} P (Finset.{0} P)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) (pts l) x)
+              (@Membership.mem.{0, 0} P (Finset.{0} P)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) (pts l) y))
+    (join_unique :
+      ∀ (x y : P),
+        @Ne.{1} P x y →
+          ∀ (l m : L),
+            @Membership.mem.{0, 0} P (Finset.{0} P)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) (pts l) x →
+              @Membership.mem.{0, 0} P (Finset.{0} P)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) (pts l) y →
+                @Membership.mem.{0, 0} P (Finset.{0} P)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) (pts m) x →
+                  @Membership.mem.{0, 0} P (Finset.{0} P)
+                      (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) (pts m) y →
+                    @Eq.{1} L l m)
+    (meet_exists :
+      ∀ (l m : L),
+        @Ne.{1} L l m →
+          @Exists.{1} P fun (x : P) =>
+            And
+              (@Membership.mem.{0, 0} P (Finset.{0} P)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) (pts l) x)
+              (@Membership.mem.{0, 0} P (Finset.{0} P)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) (pts m) x)) :
+    @PlaneDeg.Plane P L inst✝ inst✝¹ inst✝² inst✝³
+inductive PlaneDeg.Tag : (P L : Type) → Type
+number of parameters: 2
+constructors:
+PlaneDeg.Tag.uniform : {P L : Type} → PlaneDeg.Tag P L
+PlaneDeg.Tag.loop : {P L : Type} → (x : P) → PlaneDeg.Tag P L
+PlaneDeg.Tag.line : {P L : Type} → (l : L) → PlaneDeg.Tag P L
+PlaneDeg.Tag.coloop : {P L : Type} → (x : P) → PlaneDeg.Tag P L
+def PlaneDeg.weakLE.{u_1} : {P : Type u_1} → (M N : Matroid.{u_1} P) → Prop :=
+fun {P : Type u_1} (M N : Matroid.{u_1} P) =>
+  ∀ (I : Set.{u_1} P), @Matroid.Indep.{u_1} P M I → @Matroid.Indep.{u_1} P N I
+def PlaneDeg.maxBelow.{u_1} : {P : Type u_1} → (M N : Matroid.{u_1} P) → Prop :=
+fun {P : Type u_1} (M N : Matroid.{u_1} P) =>
+  And (@Eq.{u_1 + 1} (Set.{u_1} P) (@Matroid.E.{u_1} P N) (@Matroid.E.{u_1} P M))
+    (And (@PlaneDeg.weakLE.{u_1} P N M)
+      (And (@Ne.{u_1 + 1} (Matroid.{u_1} P) N M)
+        (∀ (K : Matroid.{u_1} P),
+          @Eq.{u_1 + 1} (Set.{u_1} P) (@Matroid.E.{u_1} P K) (@Matroid.E.{u_1} P M) →
+            @PlaneDeg.weakLE.{u_1} P N K →
+              @PlaneDeg.weakLE.{u_1} P K M →
+                @Ne.{u_1 + 1} (Matroid.{u_1} P) K M → @Eq.{u_1 + 1} (Matroid.{u_1} P) K N)))
+def PlaneDeg.Plane.visible : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) → (inf : Option.{0} L) → Finset.{0} P :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L) =>
+  @PlaneDeg.Plane.visible.match_1.{1} L (fun (inf : Option.{0} L) => Finset.{0} P) inf
+    (fun (_ : Unit) => @Finset.univ.{0} P inst) fun (i : L) =>
+    @SDiff.sdiff.{0} (Finset.{0} P) (@Finset.instSDiff.{0} P inst_1) (@Finset.univ.{0} P inst)
+      (@PlaneDeg.Plane.pts P L inst inst_1 inst_2 inst_3 G i)
+def PlaneDeg.Plane.active : {L : Type} → (inf : Option.{0} L) → (l : L) → Prop :=
+fun {L : Type} (inf : Option.{0} L) (l : L) => @Ne.{1} (Option.{0} L) inf (@Option.some.{0} L l)
+def PlaneDeg.Plane.slice : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) → (inf : Option.{0} L) → (l : L) → Finset.{0} P :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L) (l : L) =>
+  @Min.min.{0} (Finset.{0} P) (@Finset.instMin.{0} P inst_1) (@PlaneDeg.Plane.pts P L inst inst_1 inst_2 inst_3 G l)
+    (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf)
+def PlaneDeg.Plane.valid : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) → (inf : Option.{0} L) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L) =>
+  Or (@Eq.{1} (Option.{0} L) inf (@Option.none.{0} L))
+    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      (@PlaneDeg.Plane.q P L inst inst_1 inst_2 inst_3 G))
+def PlaneDeg.Plane.collinear : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) → (inf : Option.{0} L) → (x y z : P) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L) (x y z : P) =>
+  @Exists.{1} L fun (l : L) =>
+    And (@PlaneDeg.Plane.active L inf l)
+      (And
+        (@Membership.mem.{0, 0} P (Finset.{0} P)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+          (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l) x)
+        (And
+          (@Membership.mem.{0, 0} P (Finset.{0} P)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+            (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l) y)
+          (@Membership.mem.{0, 0} P (Finset.{0} P)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+            (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l) z)))
+def PlaneDeg.Plane.origIndep : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) → (inf : Option.{0} L) → (I : Finset.{0} P) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (I : Finset.{0} P) =>
+  And
+    (@LE.le.{0} (Finset.{0} P)
+      (@Preorder.toLE.{0} (Finset.{0} P) (@PartialOrder.toPreorder.{0} (Finset.{0} P) (@Finset.instPartialOrder.{0} P)))
+      I (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf))
+    (Or (@LE.le.{0} Nat instLENat (@Finset.card.{0} P I) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (And (@Eq.{1} Nat (@Finset.card.{0} P I) (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+        (∀ (l : L),
+          @PlaneDeg.Plane.active L inf l →
+            Not
+              (@LE.le.{0} (Finset.{0} P)
+                (@Preorder.toLE.{0} (Finset.{0} P)
+                  (@PartialOrder.toPreorder.{0} (Finset.{0} P) (@Finset.instPartialOrder.{0} P)))
+                I (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l)))))
+def PlaneDeg.Plane.orig : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) → (inf : Option.{0} L) → (M : Matroid.{0} P) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (M : Matroid.{0} P) =>
+  And
+    (@Eq.{1} (Set.{0} P) (@Matroid.E.{0} P M)
+      (@SetLike.coe.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)
+        (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf)))
+    (∀ (I : Finset.{0} P),
+      Iff (@Matroid.Indep.{0} P M (@SetLike.coe.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P) I))
+        (@PlaneDeg.Plane.origIndep P L inst inst_1 inst_2 inst_3 G inf I))
+def PlaneDeg.Plane.tagValid : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) → (inf : Option.{0} L) → PlaneDeg.Tag P L → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (x : PlaneDeg.Tag P L) =>
+  @PlaneDeg.Plane.tagValid.match_1.{1} P L (fun (x : PlaneDeg.Tag P L) => Prop) x (fun (_ : Unit) => True)
+    (fun (x : P) =>
+      @Membership.mem.{0, 0} P (Finset.{0} P)
+        (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+        (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf) x)
+    (fun (l : L) => @PlaneDeg.Plane.active L inf l) fun (x : P) =>
+    @Membership.mem.{0, 0} P (Finset.{0} P)
+      (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+      (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf) x
+def PlaneDeg.Plane.tagIndep : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) →
+            (inf : Option.{0} L) → (t : PlaneDeg.Tag P L) → (I : Finset.{0} P) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (t : PlaneDeg.Tag P L) (I : Finset.{0} P) =>
+  And
+    (@LE.le.{0} (Finset.{0} P)
+      (@Preorder.toLE.{0} (Finset.{0} P) (@PartialOrder.toPreorder.{0} (Finset.{0} P) (@Finset.instPartialOrder.{0} P)))
+      I (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf))
+    (@PlaneDeg.Plane.tagValid.match_1.{1} P L (fun (t : PlaneDeg.Tag P L) => Prop) t
+      (fun (_ : Unit) =>
+        @LE.le.{0} Nat instLENat (@Finset.card.{0} P I) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (fun (x : P) =>
+        And
+          (Not
+            (@Membership.mem.{0, 0} P (Finset.{0} P)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)) I x))
+          (@PlaneDeg.Plane.origIndep P L inst inst_1 inst_2 inst_3 G inf I))
+      (fun (l : L) =>
+        And
+          (@LE.le.{0} Nat instLENat
+            (@Finset.card.{0} P
+              (@Min.min.{0} (Finset.{0} P) (@Finset.instMin.{0} P inst_1) I
+                (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@LE.le.{0} Nat instLENat
+            (@Finset.card.{0} P
+              (@SDiff.sdiff.{0} (Finset.{0} P) (@Finset.instSDiff.{0} P inst_1) I
+                (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l)))
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+      fun (x : P) =>
+      And
+        (@LE.le.{0} Nat instLENat (@Finset.card.{0} P (@Finset.erase.{0} P inst_1 I x))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (∀ (y : P),
+          @Membership.mem.{0, 0} P (Finset.{0} P)
+              (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+              (@Finset.erase.{0} P inst_1 I x) y →
+            ∀ (z : P),
+              @Membership.mem.{0, 0} P (Finset.{0} P)
+                  (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+                  (@Finset.erase.{0} P inst_1 I x) z →
+                @Ne.{1} P y z → Not (@PlaneDeg.Plane.collinear P L inst inst_1 inst_2 inst_3 G inf x y z)))
+def PlaneDeg.Plane.isTag : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) →
+            (inf : Option.{0} L) → (t : PlaneDeg.Tag P L) → (N : Matroid.{0} P) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (t : PlaneDeg.Tag P L) (N : Matroid.{0} P) =>
+  And
+    (@Eq.{1} (Set.{0} P) (@Matroid.E.{0} P N)
+      (@SetLike.coe.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P)
+        (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf)))
+    (∀ (I : Finset.{0} P),
+      Iff (@Matroid.Indep.{0} P N (@SetLike.coe.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P) I))
+        (@PlaneDeg.Plane.tagIndep P L inst inst_1 inst_2 inst_3 G inf t I))
+def PlaneDeg.Plane.candidate : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) → (inf : Option.{0} L) → (N : Matroid.{0} P) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (N : Matroid.{0} P) =>
+  @Exists.{1} (PlaneDeg.Tag P L) fun (t : PlaneDeg.Tag P L) =>
+    And (@PlaneDeg.Plane.tagValid P L inst inst_1 inst_2 inst_3 G inf t)
+      (@PlaneDeg.Plane.isTag P L inst inst_1 inst_2 inst_3 G inf t N)
+def PlaneDeg.Plane.rainbowFree : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) →
+            (inf : Option.{0} L) → (c : P → Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (c : P → Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) =>
+  ∀ (l : L),
+    @PlaneDeg.Plane.active L inf l →
+      ∀ (x : P),
+        @Membership.mem.{0, 0} P (Finset.{0} P)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+            (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l) x →
+          ∀ (y : P),
+            @Membership.mem.{0, 0} P (Finset.{0} P)
+                (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+                (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l) y →
+              ∀ (z : P),
+                @Membership.mem.{0, 0} P (Finset.{0} P)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+                    (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l) z →
+                  Or (@Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (c x) (c y))
+                    (Or (@Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (c x) (c z))
+                      (@Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (c y) (c z)))
+def PlaneDeg.Plane.usesAll : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) →
+            (inf : Option.{0} L) → (c : P → Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (c : P → Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) =>
+  ∀ (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))),
+    @Exists.{1} P fun (x : P) =>
+      And
+        (@Membership.mem.{0, 0} P (Finset.{0} P)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+          (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf) x)
+        (@Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (c x) i)
+def PlaneDeg.Plane.colorClass : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) →
+            (inf : Option.{0} L) →
+              (c : P → Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) →
+                (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) → Finset.{0} P :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (c : P → Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+    (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) =>
+  @Finset.filter.{0} P
+    (fun (x : P) => @Eq.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) (c x) i)
+    (fun (a : P) => instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) (c a) i)
+    (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf)
+def PlaneDeg.Plane.colorShape : {P L : Type} →
+  [inst : Fintype.{0} P] →
+    [inst_1 : DecidableEq.{1} P] →
+      [inst_2 : Fintype.{0} L] →
+        [inst_3 : DecidableEq.{1} L] →
+          (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) →
+            (inf : Option.{0} L) → (c : P → Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) → Prop :=
+fun {P L : Type} [inst : Fintype.{0} P] [inst_1 : DecidableEq.{1} P] [inst_2 : Fintype.{0} L]
+    [inst_3 : DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst inst_1 inst_2 inst_3) (inf : Option.{0} L)
+    (c : P → Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) =>
+  Or
+    (@Exists.{1} P fun (x : P) =>
+      And
+        (@Membership.mem.{0, 0} P (Finset.{0} P)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+          (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf) x)
+        (@Eq.{1} (Finset.{0} P) (@PlaneDeg.Plane.colorClass P L inst inst_1 inst_2 inst_3 G inf c (c x))
+          (@Singleton.singleton.{0, 0} P (Finset.{0} P) (@Finset.instSingleton.{0} P) x)))
+    (@Exists.{1} L fun (l : L) =>
+      And (@PlaneDeg.Plane.active L inf l)
+        (@Exists.{1} (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) =>
+          @Eq.{1} (Finset.{0} P) (@PlaneDeg.Plane.colorClass P L inst inst_1 inst_2 inst_3 G inf c i)
+            (@SDiff.sdiff.{0} (Finset.{0} P) (@Finset.instSDiff.{0} P inst_1)
+              (@PlaneDeg.Plane.visible P L inst inst_1 inst_2 inst_3 G inf)
+              (@PlaneDeg.Plane.slice P L inst inst_1 inst_2 inst_3 G inf l))))
+PlaneDeg.liwski_mohammadi_prebet_conjecture_7_5 {P L : Type} [Fintype.{0} P] [DecidableEq.{1} P] [Fintype.{0} L]
+  [DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst✝ inst✝¹ inst✝² inst✝³) (inf : Option.{0} L)
+  (hv : @PlaneDeg.Plane.valid P L inst✝ inst✝¹ inst✝² inst✝³ G inf) :
+  And
+    (@Exists.{1} (Matroid.{0} P) fun (M : Matroid.{0} P) => @PlaneDeg.Plane.orig P L inst✝ inst✝¹ inst✝² inst✝³ G inf M)
+    (And
+      (∀ (t : PlaneDeg.Tag P L),
+        @PlaneDeg.Plane.tagValid P L inst✝ inst✝¹ inst✝² inst✝³ G inf t →
+          @Exists.{1} (Matroid.{0} P) fun (N : Matroid.{0} P) =>
+            @PlaneDeg.Plane.isTag P L inst✝ inst✝¹ inst✝² inst✝³ G inf t N)
+      (∀ (M : Matroid.{0} P),
+        @PlaneDeg.Plane.orig P L inst✝ inst✝¹ inst✝² inst✝³ G inf M →
+          And
+            (∀ (N : Matroid.{0} P),
+              Iff (@PlaneDeg.maxBelow.{0} P M N) (@PlaneDeg.Plane.candidate P L inst✝ inst✝¹ inst✝² inst✝³ G inf N))
+            (@Eq.{1} Nat
+              (Nat.card.{0} (@Subtype.{1} (Matroid.{0} P) fun (N : Matroid.{0} P) => @PlaneDeg.maxBelow.{0} P M N))
+              (@ite.{1} Nat (@Eq.{1} Bool (@Option.isSome.{0} L inf) Bool.true)
+                (instDecidableEqBool (@Option.isSome.{0} L inf) Bool.true)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                      (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                        (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                        (@PlaneDeg.Plane.q P L inst✝ inst✝¹ inst✝² inst✝³ G)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                    (@PlaneDeg.Plane.q P L inst✝ inst✝¹ inst✝² inst✝³ G))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                    (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                        (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+                          (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+                          (@PlaneDeg.Plane.q P L inst✝ inst✝¹ inst✝² inst✝³ G)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                        (@PlaneDeg.Plane.q P L inst✝ inst✝¹ inst✝² inst✝³ G))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))))
+PlaneDeg.liwski_mohammadi_prebet_affine_order_two {P L : Type} [Fintype.{0} P] [DecidableEq.{1} P] [Fintype.{0} L]
+  [DecidableEq.{1} L] (G : @PlaneDeg.Plane P L inst✝ inst✝¹ inst✝² inst✝³) (i : L)
+  (hq :
+    @Eq.{1} Nat (@PlaneDeg.Plane.q P L inst✝ inst✝¹ inst✝² inst✝³ G)
+      (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) :
+  And
+    (@Exists.{1} (Matroid.{0} P) fun (M : Matroid.{0} P) =>
+      @PlaneDeg.Plane.orig P L inst✝ inst✝¹ inst✝² inst✝³ G (@Option.some.{0} L i) M)
+    (∀ (M : Matroid.{0} P),
+      @PlaneDeg.Plane.orig P L inst✝ inst✝¹ inst✝² inst✝³ G (@Option.some.{0} L i) M →
+        And
+          (∀ (N : Matroid.{0} P),
+            Iff (@PlaneDeg.maxBelow.{0} P M N)
+              (@Exists.{1} P fun (x : P) =>
+                And
+                  (@Membership.mem.{0, 0} P (Finset.{0} P)
+                    (@SetLike.instMembership.{0, 0} (Finset.{0} P) P (@Finset.instSetLike.{0} P))
+                    (@PlaneDeg.Plane.visible P L inst✝ inst✝¹ inst✝² inst✝³ G (@Option.some.{0} L i)) x)
+                  (@PlaneDeg.Plane.isTag P L inst✝ inst✝¹ inst✝² inst✝³ G (@Option.some.{0} L i)
+                    (@PlaneDeg.Tag.coloop P L x) N)))
+          (@Eq.{1} Nat
+            (Nat.card.{0} (@Subtype.{1} (Matroid.{0} P) fun (N : Matroid.{0} P) => @PlaneDeg.maxBelow.{0} P M N))
+            (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))

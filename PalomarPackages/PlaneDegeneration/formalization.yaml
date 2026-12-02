@@ -1,0 +1,91 @@
+version: "v0.4"
+project:
+  name: "Maximal matroid degenerations of finite affine and projective planes"
+  description: >-
+    A full structural classification of maximal proper weak degenerations
+    of finite projective planes and finite affine planes of order at least
+    three, proving the four-family description in Liwski–Mohammadi–Prébet
+    Conjecture 7.5 in its intended Steiner-system setting. We also give the
+    exact corrected order-two affine classification and labelled counts.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.AG"]
+  msc2020: ["05B35", "51E15", "03B35"]
+sources:
+  - title: "Efficient Algorithms for Maximal Matroid Degenerations and Irreducible Decompositions of Circuit Varieties"
+    authors: ["Emiliano Liwski", "Fatemeh Mohammadi", "Rémi Prébet"]
+    id: "https://arxiv.org/abs/2504.16632"
+    location: "Version 2, Definitions 3.1, 3.21, 6.6, 7.1, Example 7.3, Conjecture 7.5"
+    relationship: "formalizes"
+    note: >-
+      Full four-family classification beyond the four finite planes in
+      Theorem 7.4. In the original dependent-hyperplane Steiner setup the
+      affine order is at least three. Since Conjecture 7.5 does not state
+      this order explicitly, the exact affine order-two exception is also
+      classified. The count of labelled degenerations is formalized.
+    author_endorsement: "not-contacted"
+  - title: "Rainbow triangles and the Erdős-Hajnal problem in projective geometries"
+    authors: ["Carolyn Chun", "James Dylan Douthitt", "Wayne Ge", "Tony Huynh", "Matthew E. Kroeker", "Peter Nelson"]
+    id: "https://arxiv.org/abs/2505.13781"
+    location: "Version 3, Lemma 5.7 and Theorem 6.9"
+    relationship: "adapts"
+    note: >-
+      Prior projective-plane three-color classification. The needed
+      specialization is reproved within Lean by perspective bijections
+      and double counting. No novelty claim to that classification.
+    author_endorsement: "not-contacted"
+  - title: "Collinearity-preserving functions between Desarguesian planes"
+    authors: ["David S. Carter", "Andrew Vogt"]
+    id: "https://doi.org/10.1073/pnas.77.7.3756"
+    location: "1980, affine-to-projective lineation extension and projective classification"
+    relationship: "adapts"
+    note: >-
+      Related earlier Desarguesian theory. Our needed three-color affine
+      extension is proved elementary from arbitrary finite plane
+      incidence axioms, with no assumed coordinatization or field.
+    author_endorsement: "not-contacted"
+  - title: "Projective colorings"
+    authors: ["A. W. Hales", "E. G. Straus"]
+    id: "https://msp.org/pjm/1982/99-1/pjm-v99-n1-p03-s.pdf"
+    location: "1982, projective three-color classification"
+    relationship: "adapts"
+    note: "Earlier Desarguesian projective classification; credited, not claimed novel."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Full actual-matroid weak-order classification for every finite
+    projective plane of order q>=2 and every finite affine plane of
+    order q>=3, including non-Desarguesian planes. Exact affine order-two
+    correction: only the four coloop degenerations are maximal.
+    All four candidate families exist as actual Mathlib matroids.
+    Labelled maximal-degeneration counts are 3(q^2+q+1)+1 in projective
+    order q and 3q^2+q+1 in affine order q>=3; count four at order two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; Codex/AI derived and formalized the complete proof."
+fidelity:
+  divergences: >-
+    Finite projective planes use incidence axioms together with their
+    standard order formulas (q+1 points on every line, q+1 lines through
+    every point, q^2+q+1 points). Affine planes are represented by deleting
+    a line and its points from the projective completion, exactly as in
+    Example 7.3. The finite independence predicates specify the ordinary
+    incidence matroid and each of the four degenerations; their
+    existence is proved using actual Mathlib Matroid constructors.
+    Weak order is inclusion of independent sets on the equal ground.
+    Maximality is quantified over every actual Matroid on the ground.
+    The condition q>=3 for affine slices reflects the source's
+    dependent-hyperplane Steiner construction; the second selected
+    theorem covers the otherwise ambiguous order-two exception.
+review:
+  status: "self-assessed"
+  reviewers: []

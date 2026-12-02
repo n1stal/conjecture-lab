@@ -1,0 +1,9 @@
+# Exact verification and prior-art audit
+
+- Original source: Liwski–Mohammadi–Prébet arXiv:2504.16632v2 (J. Algebra 691, 2026), Definitions 3.1, 3.21, 6.6, 7.1, Example 7.3, Conjecture 7.5. Independent source comparison: loop deletion, line-collapse, coloop pencil-partition, rank-two uniform tags match exactly. The source explicitly describes affine planes as projective completion minus an entire line; no Desarguesian restriction. Its tested cases start affine order 3 and its dependent-hyperplane interpretation excludes order 2, but the conjecture text does not expressly restrict order. The exact small affine correction therefore appears as a separate selected theorem.
+- No prior full resolution located in searches for exact title, authors, conjecture number, matroid degeneration of affine/projective planes. Prior projective three-color classification (Carter–Vogt, Hales–Straus, Chun–Douthitt–Ge–Huynh–Kroeker–Nelson) credited, independently reproved in ProjColor. The affine extension here is proved from general finite incidence axioms without external theorem assumptions.
+- Lean v4.36.0; Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+- Solution module strict build (-DwarningAsError=true), 21 reachable modules, no sorry or nonstandard axioms.
+- Both selected theorem axiom audits: [propext, Classical.choice, Quot.sound].
+- Independent Challenge only imports Mathlib and contains the exactly duplicated model definitions and two intended placeholders. It compiled standalone; the fully expanded pp.all statements of the two selected theorems and all public model definitions were byte-identical between Challenge and Solution, SHA256 2730bec9576c5ccb59f7e661fd9f704a930d0250f217d8a6f59782e5db4c9c0f.
+- Reproduce with lake update, lake build Solution. Challenge must never be imported into the solution. The order count is of labelled actual matroids, not isomorphism classes.
