@@ -1,0 +1,71 @@
+version: "v0.4"
+project:
+  name: "Brenti's Hilbert polynomial conjecture for Schur principal specializations"
+  description: "Complete proof of Conjecture 5.7 (1998), for every partition of size at least seven, using the exact numerical Hilbert polynomial criterion of the source."
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.AC"]
+  msc2020: ["05E05", "13D40", "05A19"]
+sources:
+  - title: "Hilbert Polynomials in Combinatorics"
+    authors: ["Francesco Brenti"]
+    id: "DOI:10.1023/A:1008656320759"
+    location: "J. Algebraic Combin. 7 (1998), p.154 Conjecture 5.7; p.131 Theorem 2.5"
+    relationship: "formalizes"
+    note: "The conjecture is proved; the numerical characterization in the published theorem is used as established background rather than independently formalized in terms of graded algebras."
+    author_endorsement: "not-contacted"
+  - title: "On the Set of Hilbert Polynomials"
+    authors: ["Alexander B. Levin"]
+    id: "DOI:10.1017/S0004972700039952"
+    location: "Theorems 3.1 and 3.2"
+    relationship: "adapts"
+    note: "Closely related signed-binomial residual induction, adapted and verified as a variant with changed hypotheses; no novelty claim for the mechanism."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Both directions of Conjecture 5.7, all partition sizes at least seven."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "AI assistance generated and checked the complete proof and documentation."
+fidelity:
+  divergences: >-
+    Hilbertness is the Macaulay expansion predicate of the exact published
+    Theorem 2.5 of Brenti. This classical equivalence with Hilbert polynomials
+    of standard graded algebras is external background. The theorem separately
+    verifies that the polynomial is integer-valued at every integer, has exact
+    degree equal to the partition size, and agrees at every natural argument
+    with the cardinality of the actual Mathlib semistandard Young tableaux
+    whose entries are at most that argument. Equality with the principal
+    Schur specialization follows from its standard tableau definition.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Strict mechanical checking; no human peer review or author endorsement claimed."
+alignment:
+  namespace: "BrentiHilbert"
+  statements:
+    - source: "Principal Schur specialization evaluated at x+1 ones via semistandard tableaux"
+      lean: "BrentiHilbert.specialization_eval_all"
+      module: "Solution"
+      status: "complete"
+    - source: "Integer-valuedness required by Theorem 2.5"
+      lean: "BrentiHilbert.specialization_integer"
+      module: "Solution"
+      status: "complete"
+    - source: "Degree required by Theorem 2.5"
+      lean: "BrentiHilbert.specialization_degree"
+      module: "Solution"
+      status: "complete"
+    - source: "Conjecture 5.7, p.154, iff first two parts sum to at least four"
+      lean: "BrentiHilbert.brenti_conjecture_5_7"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Francesco Brenti for the conjecture and numerical characterization; Levin for related signed-binomial methods for chromatic Hilbert polynomials; Lean and Mathlib."
