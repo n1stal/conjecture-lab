@@ -1,0 +1,70 @@
+version: "v0.4"
+project:
+  name: "A counterexample to the linear robust sumset sampling question"
+  description: >-
+    Disproves Bollobás–Leader–Tiba's published Question 7 on sampling translates
+    to reach the smallest sumset of half-sized subsets, even for A=B finite
+    sets of integers. A family of ternary-encoded Boolean cubes requires
+    polynomially more translates than the conjectured linear scale.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "05D40", "60C05"]
+sources:
+  - title: "Large sumsets from small subsets"
+    authors: ["Béla Bollobás", "Imre Leader", "Marius Tiba"]
+    id: "doi:10.1007/s11856-025-2736-z"
+    location: "Israel Journal of Mathematics 268 (2025), 253–314, Section 9, Question 7, p.305"
+    relationship: "formalizes"
+    note: "The published Question 7 asks whether an absolute c exists such that for equal-size finite integer sets A,B of size n, a subset of B of size at most c S(A,B)/n attains sumset size at least S(A,B), the minimum of the sumsets of half-sized subsets of A,B. The answer is negative."
+  - title: "Small subsets with large sumset: Beyond the Cauchy–Davenport bound"
+    authors: ["Jacob Fox", "Sammy Luo", "Huy Tuan Pham", "Yunkun Zhou"]
+    id: "arXiv:2210.07196"
+    location: "Theorem 1.8 and Section 6"
+    relationship: "related"
+    note: "Previously disproves a distinct question (published Question 6) about near-saturation when only one set is pruned. Their related product and niveau constructions are credited; the present proof concerns the robust minimum over both half-sized subsets, and the required translate count as a function of that minimum."
+status:
+  scope: >-
+    Complete negative answer to published Question 7, with an infinite family
+    and an explicit exponential factor in its dimension parameter. Both selected
+    statements use literal finite integer sets, subset cardinalities and sumsets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; AI agents developed and independently audited the proof."
+fidelity:
+  divergences: >-
+    The common size n is the cardinality of A, with A.card=B.card and A.card>0.
+    The source notation |X|,|Y|>=n/2 means 2*X.card>=A.card and
+    2*Y.card>=B.card, which implements exact half rounding for odd as well as even n.
+    The candidates explicitly include X⊆A and Y⊆B, as required by the definition
+    in the surrounding source discussion. Their minimum is Nat.sInf over the
+    actual sumset cardinalities, and attainment is proved. The real bound
+    |B'|<=c*s/n uses the same positive common cardinality. The quantitative
+    strengthening asserts actual integer witnesses at every k, without numerical
+    case restrictions or asymptotic probability assumptions. An auxiliary exact
+    Chebyshev estimate is also supplied separately from the main proof.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent internal mathematical and source audit, complete clean Lean replay; no human peer review or author endorsement is claimed."
+alignment:
+  namespace: "RobustSumset"
+  statements:
+    - source: "Published Section 9, Question 7: does a universal constant c exist?"
+      lean: "RobustSumset.blt_question7_false"
+      module: "Solution"
+      status: "complete"
+    - source: "Quantitative strengthening: an explicit family requiring more than the proposed sampling scale by an exponentially growing factor"
+      lean: "RobustSumset.blt_question7_quantitative"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Bollobás, Leader and Tiba for the published question; Fox, Luo, Pham and Zhou for related prior work; Lean and Mathlib."
