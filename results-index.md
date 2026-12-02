@@ -24,6 +24,8 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Castaño-Bernard–Luca eventual partition-ratio conjecture is false](catalogue/castano-bernard-luca-partition-monotonicity.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
 | [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Hosted mechanical verification passed; not registered |
 | [Ferroni independence-polytope real-rootedness is false](catalogue/ferroni-independence-realrootedness.md) | Disproof of a distinct source clause | Hosted mechanical verification passed; not registered |
+| [Alfarano–Degen non-Pappus q-matroid is purely multilinear over every finite field](catalogue/alfarano-degen-pure-nonpappus.md) | Two full original questions and strengthening | Hosted mechanical verification passed; not registered |
+| [Alfarano–Degen §7(c): subcritical almost-uniform q-matroid code classification](catalogue/alfarano-degen-subcritical.md) | Full precise parameter question | Hosted mechanical verification passed; not registered |
 | [Sharp lower threshold for binary Merino–Welsh inequality](catalogue/binary-merino-welsh-threshold.md) | Sharp threshold lower bound | Hosted mechanical verification passed; not registered |
 | [Bonin–de Mier: Tutte polynomial does not determine no-mixed-pair lattice path matroids](catalogue/bonin-de-mier-tutte-uniqueness.md) | Counterexample to open question | Hosted mechanical verification passed; not registered |
 | [Clarke odd effective dilates and balanced realization](catalogue/clarke-effective-dilates.md) | General proof and counterexample | Hosted mechanical verification passed; not registered |
@@ -31,6 +33,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers](catalogue/hare-sidorov-pisot.md) | Full conjecture and sharpness | Production mechanical verification passed; awaiting editorial review |
 | [Kim–Lee–Oum Conjecture 1.9: necessary cardinality obstruction](catalogue/kim-lee-oum-gamma-graphic.md) | Missing necessity of original conjecture | Hosted mechanical verification passed; not registered |
 | [Lazzaro–Wakefield–Weiss Problem 4.2: graded chain algebra](catalogue/lww-chain-algebra.md) | Corrected original problem proof | Hosted mechanical verification passed; not registered |
+| [Miezaki et al.: consecutive genus separation and sublinear matroid reconstruction](catalogue/miezaki-genus-tutte.md) | Two full original problems | Hosted mechanical verification passed; not registered |
 | [Gluesing-Luerssen–Jany Open Problem 3.10(a): representability of q-matroid direct sums](catalogue/qmatroid-direct-sum.md) | Full original open problem (a) | Hosted mechanical verification passed; not registered |
 | [Saaltink Conjecture 1: the q-Rado theorem](catalogue/saaltink-q-rado.md) | Full original conjecture proof | Hosted mechanical verification passed; not registered |
 | [Sun Conjecture 4.8(i): adjacent-product permutations](catalogue/sun-adjacent-product.md) | Full original clause and partial second clause | Hosted mechanical verification passed; not registered |

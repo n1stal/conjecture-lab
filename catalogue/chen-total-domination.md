@@ -17,6 +17,9 @@ A registry listing is not independent human peer review.
 - [Refined Nordhaus–Gaddum-Type Bounds for Roman and Total Domination on δ-Complement Graphs](https://doi.org/10.3390/math14111797) (Mathematics 14(11), 1797 (2026), Section 6.2, Conjecture 4)
 - [Total domination in graphs](https://doi.org/10.1002/net.3230100304) (Networks 10(3), 211–219 (1980), ordinary-complement sum bound; see also Chen's Theorem 5)
 
+## External citations received
+- [Delta-Complement, Wolfram MathWorld](https://mathworld.wolfram.com/DeltaComplement.html) (verified 2026-12-02). The entry credits Nistal’s proof of Chen’s bound by degree classes. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000025&version=1).
+
 ## Lean declarations
 
 - `DeltaNordhaus.conjecture4`

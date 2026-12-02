@@ -17,6 +17,9 @@ A registry listing is not independent human peer review.
 - [The change-making problem for six coin values and beyond](https://doi.org/10.1016/j.disc.2025.114669) (Conjecture 5.2(1), specifically seven denominations; Theorems 2.7 and 2.15.)
 - [Canonical Coin Systems for Change-Making Problems](https://arxiv.org/abs/0809.0400) (Theorem 11)
 
+## External citations received
+- [Change-Making Problem, Wolfram MathWorld](https://mathworld.wolfram.com/Change-MakingProblem.html) (verified 2026-12-02). The same entry separately credits Nistal’s seven-denomination impossibility result. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000034&version=1).
+
 ## Lean declarations
 
 - `CoinOrder.SevenRegistry.seven_denominations_no_pattern`
