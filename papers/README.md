@@ -11,7 +11,7 @@ The PDFs are research manuscripts, not claims of human peer review. The [citable
 | The degree-zero subalgebra of the one-sided Witt enveloping algebra is not Noetherian | [PDF](witt-euler-centralizer/paper.pdf) | [LaTeX](witt-euler-centralizer/paper.tex) | [Catalogue](../catalogue/witt-euler-centralizer.md) |
 | A uniform one-sided bound for 4A−A and bounded stability of 4-sum-free sets | [PDF](hegarty-ognissanti-dilates/paper.pdf) | [LaTeX](hegarty-ognissanti-dilates/paper.tex) | [Catalogue](../catalogue/hegarty-ognissanti-dilates.md) |
 | The sharp fractional vertex-arboricity bound for bipartite planar graphs | [PDF](fractional-planar-arboricity-sharp/paper.pdf) | [LaTeX](fractional-planar-arboricity-sharp/paper.tex) | [Catalogue](../catalogue/fractional-planar-arboricity-sharp.md) |
-| Polynomial amortized exact quantum-state mass production | [PDF](quantum-mass-production/paper.pdf) | [LaTeX](quantum-mass-production/paper.tex) | [Catalogue](../catalogue/quantum-mass-production.md) |
+| Polynomial amortized exact quantum-state mass production without extra qubits | [PDF](quantum-mass-production/paper.pdf) | [LaTeX](quantum-mass-production/paper.tex) | [Catalogue](../catalogue/quantum-mass-production.md) |
 
 To rebuild an article with a standard TeX Live installation:
 

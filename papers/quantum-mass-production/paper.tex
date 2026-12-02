@@ -8,14 +8,14 @@
 \newcommand{\T}{\mathbb T}
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\diag}{\operatorname{diag}}
-\title[Exact quantum mass production]{Polynomial amortized CNOT complexity of exact quantum state preparation}
+\title[Exact quantum mass production without extra qubits]{Polynomial amortized CNOT complexity of exact quantum state preparation without extra qubits}
 \author{Jaime Nistal}
 \date{2 December 2026. Research manuscript---no human peer review.}
 \subjclass[2020]{81P68, 68Q12}
 \keywords{quantum circuits, mass production, exact state preparation, diagonal unitaries, sorting networks}
 \begin{document}
 \begin{abstract}
-In the gate model consisting of arbitrary single-qubit gates and CNOTs, with clean ancillary qubits allowed and complexity measured by CNOT count, we show that the amortized cost of preparing arbitrarily many copies of an arbitrary \(m\)-qubit pure state is at most \(284(m+1)^4\). This answers affirmatively the unrestricted-copy state-preparation question posed in Kretschmer's \emph{Quantum Mass Production Theorems} (TQC 2023, Section 5), also formulated as OpenQuantumProblems A33. The key construction implements \(2^m\) parallel uses of any diagonal \(m\)-qubit unitary using \(O(2^m m^3)\) CNOTs. A reversible sorting network computes threshold counts in superposition; a telescoping identity encodes the required continuous phases as powers attached to the threshold ranks. All temporary qubits are uncomputed. This result concerns exact, not approximate, preparation and does not assume an oracle for the target state.
+In the gate model consisting of arbitrary single-qubit gates and CNOTs, with clean ancillary qubits allowed and complexity measured by CNOT count, we show that the amortized cost of preparing arbitrarily many copies of an arbitrary \(m\)-qubit pure state is at most \(284(m+1)^4\). For every positive \(m\), the same limit is attained asymptotically using only the output qubits, with no additional wires. This answers affirmatively the unrestricted-copy state-preparation question posed in Kretschmer's \emph{Quantum Mass Production Theorems} (TQC 2023, Section 5), also formulated as OpenQuantumProblems A33. The key construction implements \(2^m\) parallel uses of any diagonal \(m\)-qubit unitary using \(O(2^m m^3)\) CNOTs. A reversible sorting network computes threshold counts in superposition; a telescoping identity encodes the required continuous phases as powers attached to the threshold ranks. All temporary qubits are uncomputed. This result concerns exact, not approximate, preparation and does not assume an oracle for the target state.
 \end{abstract}
 \maketitle
 
@@ -38,7 +38,7 @@ More concretely, \(2^m\) copies can be prepared with at most \(284\,2^m(m+1)^4\)
 where \(K(m)\) is finite and independent of \(r\) and \(\psi\). The limit exists.
 \end{theorem}
 
-The result is a worst-case asymptotic per-copy bound. It uses exponential batch size and auxiliary space as functions of \(m\), which is permitted here; it does not give an efficient algorithm for one arbitrary state. It does not address the separate no-ancilla question, synthesis over a fixed finite gate alphabet, the IQOQI rotation-angle cost, or polynomial amortization for arbitrary (not necessarily diagonal) unitary transformations.
+The result is a worst-case asymptotic per-copy bound. The clean-ancilla construction uses exponential batch size and auxiliary space as functions of \(m\), which is permitted here; it does not give an efficient algorithm for one arbitrary state. We then show in Section~\ref{sec:noanc} that no additional qubits are needed to attain even the optimal amortized cost in the unrestricted-copy state-preparation regime. We do not address synthesis over a fixed finite gate alphabet, the IQOQI rotation-angle cost, the no-extra-qubit optimum for moderate copy counts, or polynomial amortization for arbitrary (not necessarily diagonal) unitary transformations.
 
 \section{A reversible sorting primitive}\label{sec:sort}
 We first specify all reversible circuit costs that will be used. A Toffoli gate is charged at most eight CNOTs, a deliberately conservative bound: it can in fact be implemented exactly using six CNOTs, two Hadamards and seven one-qubit \(T,T^\dagger\) gates. For completeness, write \(\omega=(1+i)/\sqrt2\). Applying \(T=\diag(1,\omega)\) to the three bits and phases with exponents
@@ -108,7 +108,7 @@ Each forward comparison costs at most \(50k+1+10k=60k+1\) CNOTs, including the k
 The auxiliary registers are finite: \(O(Dk)\) key and payload bits, \(O(Dk^2)\) flags, and \(O(k)\) reusable carries suffice. The remaining operations cost no CNOTs.
 \end{proof}
 
-\section{From diagonal mass production to arbitrary states}
+\section{From diagonal mass production to arbitrary states}\label{sec:state}
 We use standard conditional-rotation synthesis (cf.~\cite{SBM}). Write a normalized state as \(\psi=\sum_x\psi_x\ket{x}\), where the basis is labeled by binary words of length \(m\). For every prefix \(u\), let
 \[
  P(u)=\sum_{x:\,x\text{ begins with }u}|\psi_x|^2.
@@ -140,12 +140,62 @@ To see that the limit exists, set \(a_r=C(\psi^{\otimes r})\) and \(a_0=0\). Dis
 \]
 Consequently the limsup is at most \(\inf_{t\ge1}a_t/t\), and the liminf is at least the same number by its definition. This proves the existence and upper bound claimed in Theorem~\ref{thm:main}.
 
+\section{Eliminating extra qubits asymptotically}\label{sec:noanc}
+For positive \(m\), let \(C_0(\psi^{\otimes r})\) denote the minimum CNOT count with the same exact gates but only the \(rm\) output wires available. In particular no additional ancillary wires may be introduced at any stage of the circuit. The output wires may temporarily serve as workspace before their final preparation.
+
+\begin{theorem}\label{thm:noanc}
+For every \(m\ge1\) and every normalized \(m\)-qubit state \(\psi\), both optimal amortized costs exist and are equal:
+\[
+ \lim_{r\to\infty}\frac{C_0(\psi^{\otimes r})}{r}
+ =\lim_{r\to\infty}\frac{C(\psi^{\otimes r})}{r}
+ \le 284(m+1)^4.
+\]
+\end{theorem}
+
+We first recall a finite exact synthesis on just the prescribed output wires; see Welch, Greenbaum, Mostame and Aspuru-Guzik \cite{Welch} for the standard Walsh-phase construction.
+
+\begin{lemma}\label{lem:bare}
+For \(m\ge1\), every \(m\)-qubit diagonal unitary and every \(m\)-qubit pure state admit finite exact circuit synthesis with no additional wires.
+\end{lemma}
+\begin{proof}
+Let the desired diagonal factors be \(f_x=e^{i\theta_x}\) for real \(\theta_x\) and binary words \(x\). On the finite set \(\{0,1\}^m\), the real Walsh characters are a basis, so there exist real \(\alpha_S\), indexed by subsets \(S\subseteq\{1,\ldots,m\}\), such that
+\[
+ \theta_x=\sum_S\alpha_S\chi_S(x),
+ \qquad
+ \chi_S(x)=(-1)^{\sum_{j\in S}x_j}.
+\]
+For instance \(\alpha_S=2^{-m}\sum_x\theta_x\chi_S(x)\); the formula follows because the characters are pairwise orthogonal. Each nonempty \(S\) has a pivot \(t\in S\). CNOTs from each \(j\in S\setminus\{t\}\) into \(t\) compute the parity of the bits in \(S\) into that pivot. Apply \(\diag(e^{i\alpha_S},e^{-i\alpha_S})\) on \(t\), then reverse these CNOTs. The resulting diagonal factor is \(e^{i\alpha_S\chi_S(x)}\), with every bit restored. The empty-subset term is a scalar unitary applied to any one output wire (here \(m\ge1\)). Composing all the finitely many terms produces exactly the requested diagonal. This uses neither approximation nor additional wires.
+
+The conditional-rotation factorization of Section~\ref{sec:state} then supplies an exact finite circuit for the state \(\psi\) on those same \(m\) wires. In particular \(C_0(\psi)\) is finite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noanc}]
+The lower bound follows directly from the definitions: every circuit counted by \(C_0\) is also allowed in \(C\), so \(C(\psi^{\otimes r})\le C_0(\psi^{\otimes r})\).
+
+Fix an arbitrary positive batch size \(d\). Choose a circuit attaining \(C(\psi^{\otimes d})\); it uses a finite number \(a\) of clean ancillary wires. Since \(m\ge1\), choose a fixed nonnegative integer \(b\) with \(bm\ge a\). For example \(b=a\) suffices. Among the eventual \(r\) output copies, reserve \(b\) copies (\(bm\) initially zero wires) as temporary workspace. Implement the clean-ancilla batch circuit by assigning its ancillary wires to a subset of these reserved output wires. Thus no wires beyond the full output register are needed. The borrowed wires return to zero after every batch, so the very same \(b\) output registers can be reused repeatedly.
+
+For \(r\ge b\), write \(r-b=qd+j\), \(0\le j<d\). Prepare \(q\) batches of size \(d\), reusing the reserved output wires after each batch; these leave the completed data blocks in the exact product state and the reserved registers disentangled and zero. Then prepare each of the remaining \(b+j\) copies, including the formerly reserved registers, using the finite circuit of Lemma~\ref{lem:bare}. The final state is exactly \(\psi^{\otimes r}\) on its \(rm\) wires, and
+\[
+ C_0(\psi^{\otimes r})\le q\,C(\psi^{\otimes d})+(b+j)C_0(\psi).
+\]
+The integer \(b\) can depend on \(d,m,\psi\), but not on \(r\). Consequently
+\[
+ \limsup_{r\to\infty}\frac{C_0(\psi^{\otimes r})}{r}
+ \le \frac{C(\psi^{\otimes d})}{d}.
+\]
+Take the infimum over all \(d\ge1\); Section~\ref{sec:state} showed this infimum equals the clean-ancilla limit. The lower bound already gives the reverse inequality for the liminf, proving equality of the optimal limits.
+\end{proof}
+
+Notice that the argument eliminates the extra wires from the actual circuit, not merely their cost from the accounting. It uses a fixed stock of future output registers and prepares those registers at the end. It applies to state preparation because all outputs start in the zero state; it is not an argument for removing the ancillas from an arbitrary-input unitary circuit. Its conclusion is asymptotic, not a claim that the same optimum holds at a fixed small copy count.
+
 \section{Related work, model, and verification status}
 Reversible networks for parallel coherent memory access precede the present work. In particular Beals, Brierley, Gray, Harrow, Kutin, Linden, Shepherd and Stather \cite[Theorem~5 and Section~4.3]{Beals} use sorted request and data packets, recorded comparison bits, and reversible routing to perform simultaneous lookups of finite-width registers, including repeated addresses. We make no novelty claim for reversible sorting or parallel addressing. The present use of the network is to compute sentinel ranks; the multiplicative threshold identity \eqref{eq:telescoping} encodes arbitrary exact continuous phases through a finite list of one-qubit phase gates, without loading an approximation of their values into binary registers. A finite-width classical-data lookup alone does not implement arbitrary continuous phase values exactly. The source model explicitly allows these prescribed one-qubit gates, rather than charging the number of bits used to describe them.
 
 Gosset, Kothari and Wu \cite[Section~2.2, Fact~2.6 and Theorem~1.4]{GKW} provide a particularly close conceptual precursor: to mass-produce a single-qubit diagonal unitary they compute the Hamming weight of the repeated input exactly, apply the corresponding phase, and uncompute. Their phase-synthesis bound concerns approximation in the Clifford+\(T\) gate set. Our threshold counts generalize the binary-alphabet Hamming weight to arbitrary \(m\)-bit labels while controlling the cost of computing all counts through sorting. The phase gates are exact in the present arbitrary-one-qubit-gate model; the result is not an approximate \(T\)-count claim.
 
 Huggins, Khattar and Wiebe \cite[Theorem~1, Proposition~3, Appendix~B.5]{Huggins} develop a recursive mass-production method for QROM, based on Kretschmer's and Uhlig's approaches. Their large-copy proposition gives a total cost of order \(\widetilde\Theta(3^n)\) for \(2^{n-a}\) queries of an \(n\)-bit-address oracle with fixed output width; their state-preparation extraction concerns approximation with an explicit error parameter. The construction here gives a different, polynomial-amortized bound in the unrestricted-copy exact CNOT state-preparation model. It does not claim improved small-batch implementations, or an improvement in a fault-tolerant fixed-gate cost model.
+
+The absence of extra output wires also has important conceptual antecedents. Gui, Dalzell, Achille, Suchara and Chong \cite[Section~4]{Gui} discuss clean ancillas becoming future data or ancilla registers and pipelining many preparations with shared ancillary space to improve depth. We make no novelty claim for returning or reusing clean workspace. The distinct statement in Theorem~\ref{thm:noanc} is equality of the optimal asymptotic CNOT costs with and without any extra output wires, obtained by a general optimal-batch argument. The finite no-extra-wire synthesis used at the end is the standard Walsh construction, not a new single-copy synthesis theorem.
 
 \textbf{Formal verification.} The formal development in Lean 4.36.0 with Mathlib uses actual complex amplitudes and a list of the allowed elementary gates with proved unitary validity. It verifies the fixed network, rank formula, exact phase product, clean auxiliary-wire preparation and restoration, normalized-state factorization, and finite block composition. The exact exported declaration \texttt{QuantumGate.mass\_production\_limit} proves the existence of the limit of the minimum CNOT count per copy and its bound in Theorem~\ref{thm:main}, using only the standard Lean axioms. Two supporting declarations are \texttt{QuantumGate.mass\_production\_all} and \texttt{MassProduction.diagonal\_bound}. Three strict local source-only replays passed all 31 modules; the challenge/solution statement and recursively reachable model definitions matched exactly. The selected theorem uses only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The hosted source is pinned to commit
 \begin{center}
@@ -156,7 +206,14 @@ The local sealed archive SHA-256 is
 \texttt{\small 89bafe3a801add74755300b627dc3e386e}\\[-1pt]
 \texttt{\small 091ce7a312807b452a4391d3186ca8}.
 \end{center}
-Independent hosted verification at this exact source pin passed (Lean, nanoda, and con-ron, with zero errors); see \href{https://github.com/n1stal/conjecture-lab/actions/runs/46954988591}{verification run 46954988591}. No human peer review or editorial acceptance is claimed.
+Independent hosted verification of the original clean-ancilla package at its exact source pin passed (Lean, nanoda, and con-ron, with zero errors); see \href{https://github.com/n1stal/conjecture-lab/actions/runs/46954988591}{verification run 46954988591}.
+
+The no-extra-wire strengthening is exported as \texttt{NoAncilla.no\_extra\_ancilla\_polynomial}. Its model includes the least cost over circuits whose wire type is exactly the set of output qubits, and proves the equality of the two optimal limits in Theorem~\ref{thm:noanc}. Two independent fresh source-only replays of all 37 modules passed, with all 40 protected source hashes and the recursive challenge/solution definitions matching; only the three standard Lean axioms are used. The strengthened local sealed archive SHA-256 is
+\begin{center}
+\texttt{\small 07ba2cdcb015671e0d1319d13dfe03ed5}\\[-1pt]
+\texttt{\small 1d1caa5d02b28298eaaf1673c247f5f}.
+\end{center}
+The strengthened hosted source is pinned to commit\par\begin{center}\small\href{https://github.com/n1stal/conjecture-lab/tree/60325f624539f17a8d3999413ace9ab75f5ff14c/PalomarPackages/QuantumMassNoAncilla}{\texttt{60325f624539f17a8d3999413ace9ab75f5ff14c}}\end{center} Independent hosted verification of this strengthened form at its exact source pin passed (Lean, nanoda, and con-ron, with zero errors); see \href{https://github.com/n1stal/conjecture-lab/actions/runs/46958177357}{verification run 46958177357}. No human peer review or editorial acceptance is claimed.
 
 \section*{Acknowledgements}
 The mass-production problem is due to William Kretschmer, and reversible parallel memory routing is due to Beals et al. The author directed this research with mathematical and formalization assistance from OpenAI Codex and Dot agents.
@@ -197,6 +254,18 @@ V.~V. Shende, S.~S. Bullock and I.~L. Markov,
 \emph{Synthesis of quantum-logic circuits},
 IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst. \textbf{25} (2006), 1000--1010.
 \href{https://arxiv.org/abs/quant-ph/0406176}{arXiv:quant-ph/0406176}.
+
+\bibitem{Welch}
+J. Welch, D. Greenbaum, S. Mostame and A. Aspuru-Guzik,
+\emph{Efficient quantum circuits for diagonal unitaries without ancillas},
+New J. Phys. \textbf{16} (2014), 033040.
+\href{https://doi.org/10.1088/1367-2630/16/3/033040}{doi:10.1088/1367-2630/16/3/033040}.
+
+\bibitem{Gui}
+K. Gui, A.~M. Dalzell, A. Achille, M. Suchara and F.~T. Chong,
+\emph{Spacetime-efficient low-depth quantum state preparation with applications},
+Quantum \textbf{8} (2024), 1257.
+\href{https://doi.org/10.22331/q-2024-02-15-1257}{doi:10.22331/q-2024-02-15-1257}.
 
 \bibitem{A33}
 OpenQuantumProblems,

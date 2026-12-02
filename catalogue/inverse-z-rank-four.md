@@ -19,6 +19,9 @@ A registry listing is not independent human peer review.
 - [The inverse Z-polynomial of a matroid](https://arxiv.org/abs/2507.01332v1) (Conjecture 1.5 and Theorem 1.6)
 - [Inverse Kazhdan–Lusztig polynomials of matroids under deletion](https://arxiv.org/abs/2510.01086v2) (Theorem 2.2)
 
+## Related proofs of the same original problem
+- [Combined problem record](problems/inverse-z-log-concavity.md)
+
 ## External citations received
 - [Inverse Z-Polynomial, Wolfram MathWorld](https://mathworld.wolfram.com/InverseZ-Polynomial.html) (verified 2026-12-02). The entry reports the rank-four Lean result and cites the immutable original audit; this is an external reference, not a human peer-review determination. [Original citation target](https://github.com/RokaSwK/conjecture-lab/blob/fba1c28396deea5482f5f38f077c6117c49dbf8e/results/inverse-z-rank-four/audit.md).
 

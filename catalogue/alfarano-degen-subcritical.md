@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Section 7(c)](https://arxiv.org/abs/2605.15780v1)
 
+## Related proofs of the same original problem
+- [Combined problem record](problems/alfarano-degen-section-7.md)
+
 ## Lean declarations
 
 - `PureMulti.alfarano_degen_open_question_c`

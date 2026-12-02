@@ -19,6 +19,9 @@ A registry listing is not independent human peer review.
 ## Statement and platform acknowledgements
 - [Prior geometry, variance, lattice and Brunn–Minkowski work](https://github.com/n1stal/conjecture-lab/blob/d6e50f978cb0fa3b13c3ac3a3fdfda6604856ec2/PalomarPackages/DouaiMonotone/THIRD_PARTY.md) — Original mathematical and formalization sources. Source citations and reused formalization licenses are preserved; no external volume theorem is assumed in the formal statement.
 
+## Related proofs of the same original problem
+- [Combined problem record](problems/douai-conjecture-3-12.md)
+
 ## Lean declarations
 
 - `DouaiProblem.douai_conjecture_3_12_1`
