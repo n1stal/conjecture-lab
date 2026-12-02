@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "Exact subcritical-width classification for almost-uniform q-matroids"
+  description: >-
+    Resolves the explicit width n−1 parameter question in Alfarano–Degen
+    Section 7(c), and classifies all positive widths m<n. Matrix rank-metric
+    representations exist exactly at width n−1 and ranks one or n−1;
+    these boundary cases already have scalar extension-field representations.
+    No interior rank admits any subcritical-width matrix code.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["05B35", "94B05", "15A03", "12E20"]
+sources:
+  - title: "Representability of q-matroids via rank-metric codes"
+    authors: ["Gianira N. Alfarano", "Sebastian Degen"]
+    id: "arXiv:2605.15780v1"
+    location: "Definition 2.12; Definition 2.13; Definition 4.4; Theorem 4.6; Remark 4.7; Section 7(c)"
+    relationship: "formalizes"
+    note: >-
+      The authors prove that the only potentially admissible positive
+      subcritical width for interior ranks is n−1, and ask exactly which
+      parameters permit representation at that width. The present result
+      excludes all interior ranks by a structural linear-algebra argument,
+      constructs the two boundary-rank codes, and independently classifies
+      every positive m<n.
+status:
+  scope: >-
+    Complete resolution of the explicit m=n−1 parameter classification in
+    Section 7(c), with a stronger all-positive-m<n characterization and no
+    pure multilinearity for m<n. Does NOT decide the broader possibility of
+    pure multilinearity at m≥n, which Remark 4.7 leaves unaddressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; AI agents developed, formalized, and audited the proof."
+fidelity:
+  divergences: >-
+    The source field is any finite Field in Lean and X is an arbitrary
+    k-dimensional subspace of the coordinate space F^n, 0<k<n.
+    The rank is exactly the source almost-uniform rank: k−1 at X and
+    min(k,dimension) elsewhere. All q-rank axioms are proved. Matrix
+    rank-metric codes are actual F-linear submodules of n×m matrices.
+    The source quotient rank numerator is expressed as an integer
+    equality with m times the rank. Shortened subcodes use ordinary
+    dot-product orthogonality of all columns. Scalar vector codes are
+    actual K-linear subspaces of K^n over a finite extension of degree m;
+    their shortened subspaces use the orthogonal complement of the
+    K-span of the embedded base subspace, which is exactly equivalent to
+    dot products with all base-field vectors. All source/code linear
+    equivalences and exact-degree extension existence are proved.
+    A finite extension field represented in the small universe suffices
+    because a finite field has a small representative.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent mathematical and source audit; no human peer review or author endorsement claimed."
+alignment:
+  namespace: "PureMulti"
+  statements:
+    - source: "Section 7(c), explicit parameter classification at m=n−1"
+      lean: "PureMulti.alfarano_degen_open_question_c"
+      module: "AUSource"
+      status: "complete"
+    - source: "Stronger classification for every positive m<n, including impossibility of pure multilinearity"
+      lean: "PureMulti.au_subcritical_classification"
+      module: "AUSource"
+      status: "complete"
+acknowledgements: "Alfarano and Degen for the original questions and rank definitions; prior q-matroid and rank-metric code literature; Lean and Mathlib."
