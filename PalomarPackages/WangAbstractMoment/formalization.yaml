@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "Wang's sharp abstract odd-moment asymptotic"
+  description: >-
+    Complete proof of the conjectured leading constant one in the
+    abstract odd-moment problem for finite real lists, matching the
+    known lower bound and sharpening the previous upper constant 10/7.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.SP"]
+  msc2020: ["05C50", "44A60", "03B35"]
+sources:
+  - title: "Asymptotic Spectral Bounds under Odd-Girth Constraints"
+    authors: ["Chen Wang"]
+    id: "https://arxiv.org/abs/2610.05172v1"
+    location: "Section 6, p. 45, abstract odd-moment sharp-constant conjecture"
+    relationship: "formalizes"
+    note: >-
+      Proves Wang's conjectured limit coefficient one. The new bound is
+      the sharp upper constant; the lower constant one was established by
+      Wang in Theorem 4.1 and is fully formalized here as well. The
+      irregular-graph problem is a distinct statement not claimed here.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete abstract finite-list moment conjecture; all odd g tending to infinity."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  notes: "Jaime directed the project; OpenAI-assisted proof discovery and formalization."
+fidelity:
+  divergences: >-
+    The source finite real lists are represented on Fin N, with separate
+    maximum and minimum indices. The source supremum ranges over all
+    list lengths and vanishing odd moments of orders 1 through g-2,
+    subject to the original quadratic constraint. The odd thresholds are
+    parametrized as g=2n+1; this preserves the exact limiting conjecture.
+    The upper argument drops the first moment as a relaxation, but the
+    final selected source theorem includes it. The lower construction
+    yields actual finite lists with integral multiplicities.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Mechanical verification does not constitute human peer review."
+alignment:
+  namespace: "WangMomentSharp"
+  statements:
+    - source: "Wang, Section 6, sharp abstract odd-moment constant"
+      lean: "WangMomentSharp.wang_abstract_sharp_limit"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Chen Wang for the conjecture, source structural optimizer and splitting arguments, and lower asymptotic; Lean and Mathlib communities."
