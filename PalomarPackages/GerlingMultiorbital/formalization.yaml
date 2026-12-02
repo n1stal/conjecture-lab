@@ -1,0 +1,60 @@
+version: "v0.4"
+project:
+  name: "Multiorbital bivariate chromatic agreement without orbital agreement"
+  description: >-
+    Two nonisomorphic simple eight-vertex graphs under the same faithful
+    C2-action have identical multiorbital bivariate chromatic polynomials,
+    but distinct ordinary orbital bivariate chromatic polynomials.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "math.GR"]
+  msc2020: ["05C31", "05C15", "20B25", "03B35"]
+sources:
+  - title: "The Multiorbital Bivariate Chromatic Polynomial: A Subgroup-Lattice Refinement"
+    authors: ["Melanie Gerling"]
+    id: "arXiv:2609.01866v5"
+    location: "Conclusion, p.25: converse implication and completeness questions; Section 2.1–2.2; Eq. (1)"
+    relationship: "formalizes"
+    note: "Negative answer to both open questions in the conclusion, using nonisomorphic graphs with identical F but distinct OP."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full disproof of the universal converse implication, and disproof that F is a complete invariant of graph actions; same finite acting group C2."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "AI agents developed the computation, proof, and Lean checking."
+fidelity:
+  divergences: >-
+    Graph is a symmetric Boolean adjacency on Fin 8 with zero diagonal.
+    The faithful C2 action is a nonidentity involutive permutation preserving
+    adjacency. The source generalized colorings use y constrained colors and
+    z=x−y unconstrained colors, modeled with the disjoint sum Fin y ⊕ Fin z.
+    Actual coloring counts are cardinalities of subtype functions. Fixed
+    colorings correspond to loop-retaining quotient colorings by a verified
+    equivalence. Twice the F-polynomial and twice the OP-polynomial are,
+    respectively, 3P+Q and P+Q for this exact two-element group, since it has
+    only its trivial and full subgroup. Equality at every natural y,z gives
+    polynomial equality in x,y; uniqueness of a polynomial on the natural
+    grid and the source's polynomial interpretation are elementary
+    background, while the entire counting identity is checked for every
+    natural parameter and the orbital inequality is checked at y=z=1.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Formal verification and source audit; no human review or author endorsement claimed."
+alignment:
+  namespace: "Gerling"
+  statements:
+    - source: "Conclusion, p.25: equality of multiorbital implies ordinary orbital equality? Complete graph-action invariant?"
+      lean: "Gerling.gerling_multiorbital_converse_false"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Melanie Gerling for the open questions and subgroup-lattice refinement; Dohmen and Lange-Geisler for the orbital bivariate chromatic polynomial; Lean and Mathlib."
