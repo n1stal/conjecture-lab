@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "Ehrhart numerators of complements of odd cycles"
+  description: >-
+    Proves the missing odd-cycle case of Davis and Kohl's Conjecture 3.15.
+    Every odd cycle of length at least five has the stipulated Ehrhart
+    h-star numerator, with exactly one extra monomial beyond its perfectly
+    matchable set polynomial. The original article already establishes the
+    even-cycle case.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C31", "05C70", "52B20", "03B35"]
+sources:
+  - title: "Perfectly Matchable Set Polynomials and h*-polynomials for Stable Set Polytopes of Complements of Graphs"
+    authors: ["Robert Davis", "Florian Kohl"]
+    id: "https://doi.org/10.1016/j.disc.2024.114018"
+    location: "arXiv:2207.14759, Section 3, Conjecture 3.15 (odd-cycle case)"
+    relationship: "formalizes"
+    note: "Proves the originally conjectural odd-cycle case, and credits the article's established even-cycle case."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete odd-cycle case, the missing part of Conjecture 3.15."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents derived and checked the proof."
+fidelity:
+  divergences: >-
+    Fin N labels the vertices of the cycle, with cyclic successor finRotate.
+    Stable S demands that every two different vertices of S be adjacent in
+    the cycle, exactly the stable-set condition for its complement.
+    stableFeasible is literal nonnegative barycentric membership in the
+    t-dilate of the convex hull of all stable-set incidence vectors.
+    All lattice points are nonnegative because they are such combinations.
+    The polytope is full-dimensional because it contains 0 and the N unit
+    vectors. stableHStar is its Ehrhart series multiplied by (1-X)^(N+1),
+    with actual lattice-point cardinalities. Match represents cycle-edge
+    sets with disjoint endpoints; cover is the union of those endpoints,
+    and PerfectlyMatchable ranges over all covered vertex sets. pSeries
+    sums X^(|S|/2) over those sets, and is a polynomial viewed in the formal
+    power series ring. The selected statement uses N=n+1 and Even n,
+    exactly odd N, and requires N>=4 (hence N>=5).
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Primary source and 2024 publication checked; targeted searches found no subsequent proof of odd-cycle case. No human peer review or author endorsement claimed."
+alignment:
+  namespace: "DK"
+  statements:
+    - source: "Davis-Kohl, Conjecture 3.15, all odd lengths N>=5 (remaining open case)"
+      lean: "DK.davis_kohl_conjecture_odd"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Robert Davis and Florian Kohl for posing the conjecture and proving the even-cycle case; the Lean and Mathlib communities."
