@@ -1,0 +1,52 @@
+version: "v0.4"
+project:
+  name: "Monotonicity of the minimum Ehrhart variance excess of reflexive polytopes"
+  description: >-
+    The minimum excess in each positive dimension is attained, is a positive rational,
+    and is weakly decreasing in the dimension. Every n-dimensional polytope for n≥2
+    dominates an explicit (n+1)-dimensional Sylvester example.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52B20", "05E14", "03B35"]
+sources:
+  - title: "On the lower bounds of the variance of a reflexive polytope"
+    authors: ["Antoine Douai"]
+    id: "https://arxiv.org/abs/2611.41076v1"
+    location: "Conjecture 3.12(1)"
+    relationship: "formalizes"
+    note: "Formalizes and proves the monotonicity conjecture posed, not proved, in the cited paper. Does not resolve 3.12(2)."
+    author_endorsement: "not-contacted"
+status:
+  scope: "All dimensions n≥1; ordinary count-defined Ehrhart variance over all reflexive lattice polytopes."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  notes: "Jaime directed the project; AI agents contributed the research, proof, and formalization."
+fidelity:
+  divergences: >-
+    Index m=0 denotes positive dimension one. Each least value is the infimum of all
+    excesses in that dimension, and the theorem also proves it is attained and is a
+    positive rational. No finite-dimensional list, global volume theorem, or bound
+    on a numerator or denominator is assumed. The companion uniform-gap theorem is
+    an ingredient, not the selected result.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Kernel checked; no human review, priority guarantee, or source-author endorsement claimed."
+alignment:
+  namespace: "DouaiProblem"
+  statements:
+    - source: "Douai (2026), Conjecture 3.12(1)"
+      lean: "DouaiProblem.douai_conjecture_3_12_1"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Douai; Batyrev and Schaller; Izmestiev; Averkov, Krümpelmann and Nill; Balletti, Kasprzyk and Nill; Hensley; Lagarias and Ziegler; Jonathan Ho; and the Lean/Mathlib community. See THIRD_PARTY.md."
