@@ -1,0 +1,61 @@
+version: "v0.4"
+project:
+  name: "Nonexistence of the proposed sumset multiplicity limit"
+  description: >-
+    Answers the universal pointwise-limit assertion of Awan et al.,
+    Section 5.2 Question 4, negatively. For h=2, k=3, sigma=1,
+    the normalized source multiplicity count nu_q(q)/q^2 is at least
+    3/4 on large multiples of six and at most 2/3 when 3 does not
+    divide q. The theorem proves actual nonconvergence as q tends to infinity.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "05A15", "03B35"]
+sources:
+  - title: "Gaps in the Most Frequent Sizes of Integer Sumsets"
+    authors: ["Saad A. Awan", "Steven J. Miller", "Linh Nguyen", "Steven Senger", "Elvis Wong"]
+    id: "https://arxiv.org/abs/2611.07303"
+    location: "Proposition 5.7 and Section 5.2, Question 4"
+    relationship: "formalizes"
+    note: >-
+      The source poses the pointwise-limit question. This package
+      formalizes its multiplicity count at h=2, k=3, sigma=1 and
+      proves the universal limit assertion false using two unbounded
+      subsequences with disjoint bounds.
+    author_endorsement: "not-contacted"
+status:
+  scope: "Unconditional negative answer to the universal limit assertion in Question 4; not a full residue-dependent profile or a claim about Questions 1–3."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; OpenAI Codex and Dot AI agents researched, proved and formalized it. Independent AI verification is not human peer review."
+fidelity:
+  divergences: >-
+    The selected theorem uses h=2, k=3, sigma=1, a valid counterexample
+    to the original universal pointwise limit assertion. Source subsets
+    and weights are counted exactly; weights are functions on the
+    element subtype of A rather than on increasing-enumeration
+    positions. All such weights lie in Fin 4 because their sum is
+    three. The multiset count used in the proof is explicitly
+    proved equal to this source count. Since sigma=1 the floor
+    argument is exactly q; the normalizing power is exactly q^2.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human review or source-author endorsement claimed."
+alignment:
+  namespace: "Awan"
+  statements:
+    - source: "arXiv:2611.07303v1, Section 5.2 Question 4, universal pointwise limit assertion (negative answer)"
+      lean: "Awan.question4_no_limit"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Awan, Miller, Nguyen, Senger and Wong for posing the question and defining the multiplicity function; Lean and Mathlib communities."
