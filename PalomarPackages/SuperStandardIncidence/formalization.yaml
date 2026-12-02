@@ -1,0 +1,70 @@
+version: "v0.4"
+project:
+  name: "Canonical super-standard inclusion matrices and the sharp size threshold"
+  description: >-
+    Full affirmative resolution of Ducey, Engelthaler, Gathje, Jones,
+    Pfaff and Plute's Conjecture E.3. For every pair of admissible
+    parameters, the literal zero-one inclusion matrix has the predicted
+    dimensions, full rational rank and index one. In the square case the
+    matrix has an integral two-sided inverse. The asserted row cardinality
+    holds if and only if n >= 3k-1 within the range 2k <= n.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05E10", "15B36", "03B35"]
+sources:
+  - title: "Integer diagonal forms for subset intersection relations"
+    authors: ["Joshua E. Ducey", "Lauren Engelthaler", "Jacob Gathje", "Brant Jones", "Isabel Pfaff", "Jenna Plute"]
+    id: "https://arxiv.org/abs/2310.09227v2"
+    location: "Definitions E.1 and E.2, Conjecture E.3; Section 2.2 index of an integer matrix"
+    relationship: "formalizes"
+    note: "Full affirmative resolution of original conjecture, sharpened to an exact dimension threshold. Published DOI 10.5802/alco.406."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Exact original finite-subset matrix with sorted standard and super-standard
+    inequalities, actual Mathlib Matrix.rank over the rationals, and integer
+    row lattice saturation precisely source Section 2.2's index one. Also
+    exact integral two-sided inverse and sharpness of source cardinality
+    range. The general Boolean evaluation basis is fully proved for arbitrary
+    commutative rings, with credit to order shattering and lex standard-monomial
+    literature in PROOF.md. No source theorem or conjecture is assumed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research. AI agents discovered and checked the ballot-game characterization, integral evaluation basis, exact source matrix and sharpness. Independent replay and source audit by separate AI agents; the reflection counting module is adapted from earlier checked project work."
+
+fidelity:
+  divergences: "Exact sorted source subsets, integer inclusion matrix, rational rank and integral lattice saturation, plus integral inverse and sharp range threshold. Generic Boolean shattering and evaluation-basis machinery credited."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent strict local and mechanical verification is not human peer review."
+alignment:
+  namespace: "SuperStandardIncidence"
+  statements:
+    - source: "ducey conjecture E3"
+      lean: "SuperStandardIncidence.ducey_conjecture_E3"
+      module: "Solution"
+      status: "complete"
+    - source: "source square inverse"
+      lean: "SuperStandardIncidence.source_square_inverse"
+      module: "Solution"
+      status: "complete"
+    - source: "source rows excess"
+      lean: "SuperStandardIncidence.source_rows_excess"
+      module: "Solution"
+      status: "complete"
+    - source: "source sharp threshold"
+      lean: "SuperStandardIncidence.source_sharp_threshold"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Ducey–Engelthaler–Gathje–Jones–Pfaff–Plute for E.3; prior order-shattering and standard monomial methods cited in proof; Lean and Mathlib."

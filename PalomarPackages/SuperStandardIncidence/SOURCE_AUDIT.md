@@ -1,0 +1,7 @@
+# Exact source and priority audit
+
+- Primary source arXiv:2310.09227v2 Appendix E and the published Algebraic Combinatorics paper DOI10.5802/alco.406. E.1 super-standard upper bound is strict, E.2 matrices stack all sizes up to i, E.3 independently allows i and j satisfying 3i,3j<=n+1.
+- Source Section 2.2 index one means every integer vector in rational row span is in integer row span. IndexOne is this exact condition; the theorem additionally states actual rational matrix rank equals minimum dimensions.
+- 0-based Lean Fin n converted to source 1-based by i.val+1; selected entry's rank in its subset is card of filter at <=i. SourceFidelity proves exactly the two-sided prefix/suffix formulation is equivalent to literal formulas, and uses reflection for mu.
+- Search Dec2 2026 across primary source title/arXiv id, all authors, exact E.3 phrase, super-standard inclusion matrix, MathDB, itsdavis, trureturing and related standard-complex literature. No explicit prior resolution located. Generic downshifts/order-shattering and lexicographic standard-monomial basis are prior machinery; credit Anstee–Rónyai–Sali 2002 DOI10.1007/s003730200003, Engström–Sanyal–Stump 2022 DOI10.1007/s10013-021-00546-z, and arXiv2603.18708 Theorem2.2. Our claimed new ingredient is the exact super-standard ballot characterization and sharp range.
+- Independent mathematical audit by a separate AI worker verified game intervals, boundary n=3k−1,r=2k−1, source strict inequalities, generic integral interpolation, and all rectangular cases.
