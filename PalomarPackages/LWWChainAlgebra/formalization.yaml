@@ -1,10 +1,33 @@
-title: "A graded broken-circuit algebra for normalized chain characteristic polynomials"
-source: "https://arxiv.org/abs/2508.04789v1"
-problem: "Problem 4.2 (ordinary Hilbert normalization)"
-status: "affirmative construction for corrected ordinary normalization"
-theorem: "LWWAlgebraClaim.lazzaro_wakefield_weiss_problem_4_2_corrected"
-scope: "all finite matroids, all chain lengths; genuine finite commutative graded rational algebra and exact polynomial equality. Printed expression lacks the rank monomial factor; no literal Laurent equality or classical Orlik-Solomon multiplication claim."
-
+version: "v0.4"
+project:
+  name: "A graded broken-circuit algebra for normalized chain characteristic polynomials"
+  description: "A finite-dimensional graded commutative rational algebra has the normalized chain-characteristic polynomial as its Hilbert series, for all finite matroids and chain lengths; the printed Laurent expression requires the explicit monomial normalization."
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05B35", "03B35"]
+sources:
+  - title: "Chain characteristic polynomials of matroids"
+    authors: ["Gary Lazzaro", "Max Wakefield", "Jason Weiss"]
+    id: "https://arxiv.org/abs/2508.04789v1"
+    location: "Problem 4.2"
+    relationship: "formalizes"
+    note: "Full construction for normalized ordinary Hilbert expression; no literal unnormalized Laurent equality."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full construction for normalized ordinary Hilbert expression; no literal unnormalized Laurent equality."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; AI-assisted proof discovery and formalization."
 fidelity:
   divergences: "Actual finite-dimensional graded commutative rational algebra via relative NBC flag states. The literal Laurent expression requires the explicitly accounted monomial normalization product t_i^r; no claim of the same unnormalized Hilbert series or an Orlik–Solomon multiplication."
 review:
