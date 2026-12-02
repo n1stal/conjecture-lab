@@ -32,8 +32,14 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Castaño-Bernard–Luca eventual partition-ratio conjecture is false](catalogue/castano-bernard-luca-partition-monotonicity.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
 | [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Hosted mechanical verification passed; not registered |
 | [Ferroni independence-polytope real-rootedness is false](catalogue/ferroni-independence-realrootedness.md) | Disproof of a distinct source clause | Hosted mechanical verification passed; not registered |
+| [Sharp lower threshold for binary Merino–Welsh inequality](catalogue/binary-merino-welsh-threshold.md) | Sharp threshold lower bound | Hosted mechanical verification passed; not registered |
+| [Bonin–de Mier: Tutte polynomial does not determine no-mixed-pair lattice path matroids](catalogue/bonin-de-mier-tutte-uniqueness.md) | Counterexample to open question | Hosted mechanical verification passed; not registered |
+| [Clarke odd effective dilates and balanced realization](catalogue/clarke-effective-dilates.md) | General proof and counterexample | Hosted mechanical verification passed; not registered |
+| [Ducey et al. Conjecture E.3: super-standard incidence matrices](catalogue/ducey-super-standard-incidence.md) | Full original conjecture proof | Hosted mechanical verification passed; not registered |
 | [Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers](catalogue/hare-sidorov-pisot.md) | Full conjecture and sharpness | Production mechanical verification passed; awaiting editorial review |
+| [Lazzaro–Wakefield–Weiss Problem 4.2: graded chain algebra](catalogue/lww-chain-algebra.md) | Corrected original problem proof | Hosted mechanical verification passed; not registered |
 | [Saaltink Conjecture 1: the q-Rado theorem](catalogue/saaltink-q-rado.md) | Full original conjecture proof | Hosted mechanical verification passed; not registered |
+| [Sun Conjecture 4.8(i): adjacent-product permutations](catalogue/sun-adjacent-product.md) | Full original clause and partial second clause | Hosted mechanical verification passed; not registered |
 | [Davis–Kohl odd-cycle Ehrhart conjecture](catalogue/davis-kohl-odd-cycle-ehrhart.md) | Complete missing case of original conjecture | Hosted mechanical verification passed; not registered |
 | [Alfarano–Byrne–Fulcher: representability is closed under q-matroid free products](catalogue/qmatroid-free-product-representability.md) | Full closure theorem and exact evasiveness criterion | Hosted mechanical verification passed; not registered |
 | [Exact reduction to Q-graph recognition](catalogue/cardoso-q-recognition-reduction.md) | Verified structural reduction | Hosted mechanical verification passed; not registered |
