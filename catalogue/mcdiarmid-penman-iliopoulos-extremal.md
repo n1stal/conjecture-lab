@@ -4,7 +4,7 @@
 
 **Scope.** For every n and k≥2, balanced antichain ordinal sums and disjoint chain unions attain the exact extremal linear-extension bounds under their comparable-pair thresholds. The minimum at density 1/k has nth root tending to k. Proves original 12(b), 13(b), and 13(a), without claiming 12(a) as printed.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`d9bf7ec33d4c6ab56fa0c8031c225852036874c3`](https://github.com/n1stal/conjecture-lab/tree/d9bf7ec33d4c6ab56fa0c8031c225852036874c3)

@@ -4,7 +4,7 @@
 
 **Scope.** For every modulus p≥4·9^k, equal-cardinality sets A,B of total size greater than p and a matching have a restricted sumset omitting at least k+1 residues. In particular the avoiding-set size grows without bound over primes. The remaining Lev conjecture is not claimed.
 
-**Status:** Production mechanical verification passed; awaiting editorial review.
+**Status:** Production mechanical verification passed; editorial service failed.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`d727033b29d0ef82b321ff59592e17416562b6ec`](https://github.com/n1stal/conjecture-lab/tree/d727033b29d0ef82b321ff59592e17416562b6ec)
