@@ -1,0 +1,59 @@
+version: "v0.4"
+project:
+  name: "Nonexistence of maximal-rank binary 2-clubs"
+  description: >-
+    A uniform determinant and interpolation obstruction proves that PG(1,2^n)
+    admits no 2-club of rank n whenever n is at least six. This resolves the
+    explicit longstanding Problem 5.0.7 in the finite geometry lecture notes.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["51E20", "51E15", "05B25", "03B35"]
+sources:
+  - title: "Finite Geometry and its Applications, complete lecture notes"
+    id: "https://euclides.ugent.be/fgaf/resources2019/notes/FGaF-complete-lecture-notes.pdf#page=215"
+    location: "Printed p. 207, Problem 5.0.7, maximal-rank binary 2-club existence for field degree greater than five"
+    relationship: "formalizes"
+    note: "Proves nonexistence for every n>5, not a finite enumeration."
+    author_endorsement: "not-contacted"
+  - title: "Translation KM-arcs in PG(2,q)"
+    authors: ["Maarten De Boeck", "Geertrui Van de Voorde"]
+    id: "arXiv:1512.04818"
+    location: "Theorems 2.1 and 2.2, known equivalence between clubs and translation KM-arcs"
+    relationship: "adapts"
+    note: "The classical equivalence gives the interpretation for translation KM-arcs of type four; it is not a selected Lean claim."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete exact binary maximal-rank question for every n>5. The settled n=5 case is credited to earlier work."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; AI agents derived, formalized, and independently audited the proof."
+fidelity:
+  divergences: >-
+    The model is the literal F2-submodule of K×K of dimension n, where K is a
+    finite field of cardinality 2^n. Every rank-one K-subspace is an actual
+    projective point. The unique point of weight two is specified by its F2
+    intersection dimension; every other point has dimension at most one.
+    This is precisely a 2-club, not a numerical or relaxation model. The class
+    of finite fields is parameterized by a field and its F2-algebra structure.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent mathematical and Lean source replay; no human peer review or original-author endorsement claimed."
+alignment:
+  namespace: "BinaryTwoClub"
+  statements:
+    - source: "Finite Geometry and its Applications lecture notes, Problem 5.0.7"
+      lean: "BinaryTwoClub.no_binary_two_club"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Limbupasiriporn for the original translation KM-arc conjecture; De Boeck and Van de Voorde for the club equivalence and prior rank-five result; the finite geometry lecture notes for the explicit question; Lean and Mathlib."
