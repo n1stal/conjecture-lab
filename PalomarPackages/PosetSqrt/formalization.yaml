@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Square-root induced saturation is sharp for a fixed forbidden family of posets"
+  description: >-
+    Constructs a single fixed finite family of posets with induced saturation
+    number of order sqrt(n) for every sufficiently large n. Every saturated
+    family has size at least sqrt(n), and for n>=9 there is one of size
+    at most 8 floor(sqrt(n))+2. This answers the exact open question following
+    Theorem 3.3 of Freschi, Piga, Sharifzadeh and Treglown (2023):
+    their square-root lower bound is sharp in order for forbidden families,
+    and even a bounded-or-linear analogue fails.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "06A07", "03B35"]
+sources:
+  - title: "The induced saturation problem for posets"
+    authors: ["Andrea Freschi", "Simón Piga", "Maryam Sharifzadeh", "Andrew Treglown"]
+    id: "https://arxiv.org/abs/2207.03974"
+    location: "Version 4, Section 3, Example 3.1 and question immediately following Theorem 3.3"
+    relationship: "formalizes"
+    note: >-
+      The source explicitly asks whether the n+1 dichotomy extends to
+      forbidden families or whether its square-root bound is best possible
+      up to a constant. We establish the latter with a fixed finite
+      forbidden family, disproving even a bounded-or-linear extension.
+      Example 3.1's row/column singleton-difference construction is the
+      inspiration for our richer grid and complement family. We do not
+      resolve Conjecture 1.2 for a single forbidden poset.
+    author_endorsement: "not-contacted"
+  - title: "The saturation number of induced subposets of the Boolean lattice"
+    authors: ["Michael Ferrara", "Bill Kay", "Lucas Kramer", "Ryan R. Martin", "Benjamin Reiniger", "Heather C. Smith", "Eric Sullivan"]
+    id: "https://arxiv.org/abs/1701.03010"
+    location: "Unique cover twin property and separation"
+    relationship: "background"
+    note: "The UCTP and separation argument motivate the forbidden-class construction and lower bound."
+    author_endorsement: "not-contacted"
+  - title: "Induced and non-induced poset saturation problems"
+    authors: ["Balázs Keszegh", "Nathan Lemons", "Ryan R. Martin", "Dömötör Pálvölgyi", "Balázs Patkós"]
+    id: "https://arxiv.org/abs/2003.04282"
+    location: "Section 3, induced saturation dichotomy"
+    relationship: "background"
+    note: "Original single-poset conjecture and UCTP context; not claimed resolved here."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full answer to the forbidden-family sharp-order question following Theorem 3.3, for all n>=9; not the single-poset conjecture."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the research. AI developed and formalized the argument. This is not human peer review."
+fidelity:
+  divergences: >-
+    Forbidden posets are represented by finite Boolean relation matrices
+    on at most 45 labelled vertices; the selected theorem requires each
+    relation to be reflexive, transitive and antisymmetric. Containment
+    requires an injective map preserving and reflecting the relation.
+    The finite set of codes is quantified once before all n and all
+    saturated families, so the forbidden family is fixed and not dependent
+    on n. The minimum saturation number is expressed using universal
+    lower bounds on saturated families and existence of a family of the
+    stated upper size. This is equivalent to the minimum definition in
+    the source because the Boolean lattice is finite. The weaker lower
+    constant 1 instead of the source's constant 2 suffices for exact
+    order-of-growth sharpness and is proved independently.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Mechanically checked in a fresh package and literature searched; no human review or author endorsement is claimed."
+alignment:
+  namespace: "SatSquare"
+  statements:
+    - source: "Question after Theorem 3.3: sharpness of square-root lower bound for families"
+      lean: "SatSquare.result"
+      module: "Solution"
+      status: "complete"
+    - source: "Question after Theorem 3.3: analogue of the bounded-or-n+1 alternative"
+      lean: "SatSquare.dichotomy_false"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Freschi, Piga, Sharifzadeh and Treglown for the question and the grid separation example; Ferrara et al. and Keszegh et al. for UCTP and separation techniques; Lean and Mathlib."
