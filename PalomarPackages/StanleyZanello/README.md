@@ -1,0 +1,10 @@
+# A proof of Stanley–Zanello Conjecture 1.1(iv)
+
+For every fixed width \(k\ge5\), all sufficiently large \(m\), and all allowed parameters \(b\), the centered difference of Gaussian polynomials conjectured by Stanley and Zanello is coefficientwise nonnegative and unimodal except at the single specified shift. The proof applies to every width; the threshold in \(m\) depends only on \(k\), exactly as in the original statement.
+
+- **Original conjecture:** Richard P. Stanley and Fabrizio Zanello, *A generalization of a 1998 unimodality conjecture of Reiner and Stanton*, Journal of Combinatorics 11 (2020), 111–126, Conjecture 1.1(iv), p. 112 ([DOI](https://doi.org/10.4310/JOC.2020.v11.n1.a5); [arXiv:1711.10033v2](https://arxiv.org/abs/1711.10033v2)).
+- **Prior work:** Victor Reiner and Dennis Stanton, *Unimodality of Differences of Specialized Schur Functions*, Journal of Algebraic Combinatorics 7 (1998), 91–107 ([DOI](https://doi.org/10.1023/A:1008623312887)), Conjecture 9, motivated the 2017 generalization. Stanley–Zanello handled widths up to five; Christoph Koutschan, Ali K. Uncu, and Elaine Wong handled widths six and seven in *A Unified Approach to Unimodality of Gaussian Polynomials* ([arXiv:2302.04067v2](https://arxiv.org/abs/2302.04067v2), 2023). The present solution is the full original asymptotic Conjecture 1.1(iv), not the different all-parameter assertion of Reiner–Stanton Conjecture 9.
+- **Proof:** [PROOF.md](PROOF.md)
+- **Selected theorem:** `SZ.conjecture_1_1_iv` in `Solution.lean`. It is an unconditional theorem about actual `Polynomial ℤ` objects. The polynomial is defined by q-Pascal and its exact product formula, symmetry, and coefficient first differences are proved in Lean.
+- **Verification:** `lake build Solution`, Lean 4.36.0, pinned Mathlib. No sorry or extra assumptions in the solution; Challenge contains the expected placeholder only.
+- **Authors:** Jaime Nistal directed and sponsored the project; OpenAI Codex AI agents developed, formalized and checked the argument. No claim of human peer review or original authors' endorsement.

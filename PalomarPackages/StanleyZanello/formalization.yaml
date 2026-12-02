@@ -1,0 +1,66 @@
+version: "v0.4"
+project:
+  name: "Stanley–Zanello's conjecture on symmetric Gaussian-polynomial differences"
+  description: >-
+    Full proof of Conjecture 1.1(iv) from Stanley and Zanello's 2017
+    generalization of Reiner and Stanton's 1998 conjecture. For every fixed
+    k at least five and all sufficiently large m, the exact centered
+    Gaussian-polynomial differences are nonnegative and unimodal for
+    every allowed comparator b, except the single specified shift.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A15", "05A17", "05A19", "03B35"]
+sources:
+  - title: "A generalization of a 1998 unimodality conjecture of Reiner and Stanton"
+    authors: ["Richard P. Stanley", "Fabrizio Zanello"]
+    id: "https://doi.org/10.4310/JOC.2020.v11.n1.a5"
+    location: "Conjecture 1.1(iv), page 112"
+    relationship: "formalizes"
+    note: "Original 2017 version arXiv:1711.10033v2. The exact published asymptotic quantifiers and the shift-one exception are preserved. The source proves k=5; Koutschan, Uncu and Wong (2023) prove k=6,7. This proves all k>=5 without numerical restriction."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full unconditional affirmative resolution of the outstanding Conjecture 1.1(iv), including the exact exceptional failure. Threshold depends only on fixed k, uniformly all b."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents developed the new proof, formalized it and verified it. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    Gaussian polynomials are defined by the standard q-Pascal recurrence
+    in Polynomial Z, with the exact rational product formula proved as
+    a denominator-cleared identity. The source top arguments m,b
+    correspond to rectangle widths m-k and b-(k-2). The original parity
+    requirement is expressed by Even over the integers; the rational
+    upper bound on b and exceptional rational equality are cleared of
+    the positive denominator k-2. The shift is the source's exact signed
+    integer formula, proved nonnegative and integral under those
+    hypotheses. NonnegativeUnimodal expresses nonnegative coefficients
+    and one peak with nondecreasing left and nonincreasing right
+    coefficients, with zero extension outside the polynomial support.
+    The theorem quantifies a single threshold m0 for every fixed k>=5,
+    uniform in all allowed b, and states an iff excluding precisely
+    the shift-one case. Actual polynomial symmetry, support and
+    first-difference identities are formalized. No conjecture is
+    assumed in any proof. The original 1998 Reiner–Stanton conjecture's
+    separate finite-parameter regime is not claimed.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Source-fidelity audit against published page 112 and arXiv v2; no human review or endorsement claimed."
+alignment:
+  namespace: "SZ"
+  statements:
+    - source: "Stanley and Zanello (2020), Conjecture 1.1(iv)"
+      lean: "SZ.conjecture_1_1_iv"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Reiner and Stanton (1998) for the motivating conjecture; Stanley and Zanello (2017/2020) for this generalization and known widths through five; Koutschan, Uncu and Wong (2023) for widths six and seven; the Lean and Mathlib communities."
