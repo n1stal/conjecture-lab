@@ -1,0 +1,53 @@
+version: "v0.4"
+project:
+  name: "The sharp universal variance gap for reflexive lattice polytopes"
+  description: >-
+    The optimal uniform positive excess of the normalized Ehrhart h-star variance above dimension/12 is
+    (1 minus the sum of the reciprocal squares of the Sylvester sequence) divided by 12.
+    The infimum is strict for each individual positive-dimensional reflexive lattice polytope
+    and is approached by an explicit family of reflexive simplices.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52B20", "05E14", "03B35"]
+sources:
+  - title: "On the lower bounds of the variance of a reflexive polytope"
+    authors: ["Antoine Douai"]
+    id: "https://arxiv.org/abs/2611.41076v1"
+    location: "Remark 3.13, following Conjecture 3.12"
+    relationship: "formalizes"
+    note: "Answers the uniform gap question with the exact sharp constant, without claiming to settle the fixed-dimension conjecture."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Exact dimension-independent strict positive lower bound and nonattained infimum among all positive-dimensional reflexive lattice polytopes."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  notes: "Jaime directed the project; AI agents contributed the research, proof, and formalization."
+fidelity:
+  divergences: >-
+    The model uses actual finite integral H/V presentations with all support heights equal to one,
+    rather than an abstract variance or Hessian certificate. Counts are ordinary lattice counts
+    in every dilate; they determine the unique h-star polynomial coefficientwise.
+    The selected theorem includes a universal strict inequality, exact infimum, and epsilon sharpness.
+    It does not claim the conjectured monotonicity or the minimizing polytope in each fixed dimension.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Kernel checked; no human review, priority guarantee, or source-author endorsement claimed."
+alignment:
+  namespace: "DouaiProblem"
+  statements:
+    - source: "Douai (2026), Remark 3.13"
+      lean: "DouaiProblem.sharp_douai_variance"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Douai; Batyrev and Schaller; Izmestiev; Averkov, Krümpelmann and Nill; Jonathan Ho; and the Lean/Mathlib community. See THIRD_PARTY.md."
