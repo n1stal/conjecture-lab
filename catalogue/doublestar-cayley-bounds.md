@@ -4,7 +4,7 @@
 
 **Scope.** The exact arithmetic functions L*(a,b) and U(a,b) in the source coincide for all positive integers a,b. The formula for the minimum abelian Cayley host follows using the source's graph-theoretic bounds, which are not separately formalized here.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`8db951eb02ad185ee4b2a2a0377572dfbcc04708`](https://github.com/n1stal/conjecture-lab/tree/8db951eb02ad185ee4b2a2a0377572dfbcc04708)

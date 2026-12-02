@@ -119,6 +119,7 @@ def make_items(seeds, registry):
         x["landing_url"]=f"{BASE}/blob/main/catalogue/{x['id']}.md"
         x["project_page_url"]=f"https://nist.al/projects/conjecture-lab/#{x['id']}"
         x["verification_label"]=STATUS[x["verification_status"]]
+        x["received_citations"]=seeds.get("received_citations",{}).get(x["id"],[])
     return sorted(items.values(),key=lambda x:(x["priority"],x["id"]))
 
 
@@ -148,6 +149,10 @@ def render_landing(x):
     for s in x["original_sources"]:
         label=s.get("title") or s.get("location") or "Original source"
         out.append(f"- [{label}]({s['url']})"+(f" ({s['location']})" if s.get("location") and s["location"]!=label else ""))
+    if x["received_citations"]:
+        out.extend(["","## External citations received"])
+        for c in x["received_citations"]:
+            out.append(f"- [{c['title']}]({c['url']}) (verified {c['verified_on']}). {c['note']} [Original citation target]({c['cited_source']}).")
     out.extend(["","## Lean declarations","",*(f"- `{n}`" for n in x["theorems"]),"","## Cite this result","","```bibtex",bib(x),"```","","[All results](../results-index.md) · [Machine-readable index](../results.json)"])
     return "\n".join(out)+"\n"
 
