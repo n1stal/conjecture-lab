@@ -1,0 +1,4 @@
+# Reproducibility
+
+Pinned Lean 4.36.0 and Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+`lake build Solution` followed by `./verify.sh` rebuilds the 54 checked modules listed in MODULES with warnings as errors. The clean source-only replay in REPLAY.log used only mathlib dependencies and the exact copied source, no prior project oleans. All eight selected theorem axioms are exactly propext, Classical.choice, Quot.sound. Challenge.lean is separate standalone and intentionally contains eight sorries; its public models and selected declarations are raw-identical to the actual checked solution. The audit scripts extract level params, type, and values of all relevant declared model constants. Both raw outputs have SHA256 60914a76c6e9c32630ee32ac912ac2274c07c9c3ed8dbdab8c51bbbea7f9b01a. No human peer review or venue registration is implied. The V1 archive was preserved; V2 adds the exact coordinate construction and unconditional reduction.

@@ -1,0 +1,107 @@
+version: "v0.4"
+project:
+  name: "Coordinate q-matroid multilinear representation and undecidability"
+  description: >-
+    An exact matrix-code representability criterion for every coordinate q-matroid:
+    ordinary multilinear representation of its classical matroid over the same
+    finite field. Includes the explicit coordinate lift for every finite matroid
+    and uniform matrix-code nonrepresentation for the Vámos, Fano (odd
+    characteristic), and non-Fano (characteristic two) q-matroids. This yields
+    an undecidability consequence using the published Kühne–Yashfe theorem.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO", "cs.IT", "math.LO"]
+  msc2020: ["05B35", "94B35", "03D35"]
+sources:
+  - title: "q-Polymatroids and Their Relation to Rank-Metric Codes"
+    authors: ["Heide Gluesing-Luerssen", "Benjamin Jany"]
+    id: "arXiv:2104.06570v3"
+    location: "Section 4, Example 4.8 and following open question (p. 13)"
+    relationship: "formalizes"
+    note: "Negative cases of the exact explicit question; the positive non-Pappus case was checked separately."
+    author_endorsement: "not-contacted"
+  - title: "A cyclic flat embedding theorem for transversal q-matroids"
+    authors: ["Andrew Fulcher"]
+    id: "arXiv:2603.13550v1"
+    location: "Section 3, coordinate cyclic-flat embedding"
+    relationship: "adapts"
+    note: "Defines the geometric correspondence used in the new multilinear lifting theorem."
+    author_endorsement: "not-contacted"
+  - title: "Representability of matroids by c-arrangements is undecidable"
+    authors: ["Lukas Kühne", "Geva Yashfe"]
+    id: "arXiv:1912.06123v2"
+    location: "Theorem 1.3, p. 2"
+    relationship: "adapts"
+    note: "Published ordinary undecidability theorem used in an explicitly external mathematical corollary; not claimed formalized."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full all-field all-positive-width GLJ negative examples and exact general multilinear coordinate equivalence. Computational undecidability corollary uses prior theorem as noted."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI agents derived the proof and checked mathematical construction and exact source model."
+fidelity:
+  divergences: >-
+    Actual Mathlib Matroid and Submodule definitions. Coordinate cyclic flats
+    are defined by rank-flatness and hyperplane cyclicity; the earlier
+    connectivity and correspondence modules prove relevant rank reconstruction.
+    Actual normalized column rank of matrix rank-metric linear codes is used.
+    The block representation is equivalent to ordinary c-arrangement
+    representation by taking spans of the block columns (zero blocks for loops)
+    and conversely choosing subspace bases. Width may grow, and no
+    fixed-width equality is claimed. The undecidability corollary uses a finite
+    enumeration argument and the published theorem; no Turing-machine semantics
+    or formalization of the prior undecidability proof is claimed.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Exact source model, fresh source-only strict verification and raw type/model comparison; no human review or original-author endorsement claimed."
+alignment:
+  namespace: "CoordinateMulti"
+  statements:
+    - source: "Multilinear coordinate representability criterion"
+      lean: "CoordinateMulti.coordinate_multilinear_iff"
+      module: "Solution"
+      status: "complete"
+    - source: "GLJ Example 4.8 Vámos"
+      lean: "CoordinateMulti.vamos_q_not_multilinear"
+      module: "Solution"
+      status: "complete"
+    - source: "GLJ Example 4.8 Fano in odd characteristic"
+      lean: "CoordinateMulti.fano_q_not_multilinear"
+      module: "Solution"
+      status: "complete"
+    - source: "GLJ Example 4.8 non-Fano in characteristic two for every omitted line"
+      lean: "CoordinateMulti.nonfano_q_not_multilinear_any_line"
+      module: "Solution"
+      status: "complete"
+    - source: "Explicit rank lift is an actual q-rank"
+      lean: "CoordinateMulti.liftRank_qrank"
+      module: "Solution"
+      status: "complete"
+    - source: "Explicit rank lift recovers every ordinary coordinate rank"
+      lean: "CoordinateMulti.liftRank_coordinate"
+      module: "Solution"
+      status: "complete"
+    - source: "Explicit rank lift realizes exact coordinate cyclic-flat correspondence"
+      lean: "CoordinateMulti.liftRank_coordinateCorresponds"
+      module: "Solution"
+      status: "complete"
+    - source: "Unconditional ordinary to q-matroid multilinear representability reduction"
+      lean: "CoordinateMulti.liftRank_multilinear_iff"
+      module: "Solution"
+      status: "complete"
+acknowledgements: >-
+  Gluesing-Luerssen and Jany for posing the explicit matrix-code question,
+  Fulcher for coordinate cyclic-flat embedding theory; Rozhon and Zamecnik
+  Project Diderot OA:953fb228 for prior scalar compatible coordinate lifting;
+  Kühne and Yashfe for the published ordinary undecidability theorem;
+  the classical multilinear nonrepresentation obstructions and Lean/Mathlib.
