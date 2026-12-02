@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "The cardinality obstruction completing the Γ-graphic delta-matroid conjecture"
+  description: >-
+    Proves the missing necessity in Kim–Lee–Oum Conjecture 1.9: universal
+    representability over a finite field requires the elementary abelian
+    group rank not exceed the field extension degree. More strongly, an
+    arbitrary finite abelian group larger than the field's projective line
+    has a nonrepresentable labelled ordinary cycle.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05C22", "15B33", "03B35"]
+sources:
+  - title: "Γ-graphic delta-matroids and their applications"
+    authors: ["Donggyu Kim", "Duksang Lee", "Sang-il Oum"]
+    id: "arXiv:2104.11383v2"
+    location: "Conjecture 1.9, Theorems 1.6–1.7 and Corollary 1.8; graph definition §3, representations §2"
+    relationship: "formalizes"
+    note: >-
+      Establishes the previously missing power-rank necessity for the exact
+      source class, and a stronger field-cardinality obstruction with an
+      explicit labelled cycle. The source's already-proved sufficiency and
+      type necessity are credited and used in the written argument concluding
+      the named conjecture, not assumed in any checked theorem.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Complete proof of the new missing implication and stronger universal
+    cardinality bound, including arbitrary finite groups, fields, multigraphs,
+    principal-minor twists, and the source's zero-labelled-component exception.
+    The mathematical combination with previously published Theorems 1.6–1.7
+    resolves Conjecture 1.9. The earlier source theorems are not re-formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI developed the mathematical proof, Lean formalization, and independent replays."
+fidelity:
+  divergences: >-
+    Fin v and Fin e index arbitrary finite multigraphs; an endpoint map to
+    unordered pairs includes loops and parallel edges. Acyclicity excludes
+    loop and parallel-edge cycles, then uses actual SimpleGraph.IsAcyclic.
+    The component-sum conditions reproduce source G1 and G2, and all twists
+    are quantified. The new obstruction requires only cardinal sizes, not
+    the same-prime hypothesis except in the separate power-rank corollary.
+    The submitted selected statements are the novel missing implication and
+    stronger theorem, not a fresh formalization of parts already proved in
+    the original paper.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or original-author endorsement is claimed."
+alignment:
+  namespace: "GammaDelta"
+  statements:
+    - source: "Conjecture 1.9, missing implication k≤ell in the same-prime group and field types of Corollary 1.8."
+      lean: "GammaDelta.kim_lee_oum_conj19_missing_necessity"
+      module: "Solution"
+      status: "complete"
+    - source: "Stronger new implication: universal Γ-graphic representability forces |Γ|≤|F|+1."
+      lean: "GammaDelta.gamma_graphic_cardinality_necessity"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Kim, Lee and Oum for the source conjecture, definitions, and two earlier implications; Lean and Mathlib."
