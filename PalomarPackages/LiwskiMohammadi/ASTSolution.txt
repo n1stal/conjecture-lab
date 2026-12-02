@@ -1,0 +1,318 @@
+@[reducible] def LM.Ground : Type :=
+Fin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+@[reducible] def LM.F : Type :=
+Finset.{0} LM.Ground
+@[reducible] def LM.Val : Type :=
+LM.F → Int
+def LM.U : LM.F :=
+@Insert.insert.{0, 0} LM.Ground LM.F
+  (@Finset.instInsert.{0} LM.Ground (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+  (@OfNat.ofNat.{0} LM.Ground (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 0)))
+  (@Singleton.singleton.{0, 0} LM.Ground LM.F (@Finset.instSingleton.{0} LM.Ground)
+    (@OfNat.ofNat.{0} LM.Ground (nat_lit 1)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 1))))
+def LM.A : LM.F :=
+@Insert.insert.{0, 0} LM.Ground LM.F
+  (@Finset.instInsert.{0} LM.Ground (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+  (@OfNat.ofNat.{0} LM.Ground (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 0)))
+  (@Insert.insert.{0, 0} LM.Ground LM.F
+    (@Finset.instInsert.{0} LM.Ground
+      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (@OfNat.ofNat.{0} LM.Ground (nat_lit 1)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 1)))
+    (@Insert.insert.{0, 0} LM.Ground LM.F
+      (@Finset.instInsert.{0} LM.Ground
+        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      (@OfNat.ofNat.{0} LM.Ground (nat_lit 2)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 2)))
+      (@Singleton.singleton.{0, 0} LM.Ground LM.F (@Finset.instSingleton.{0} LM.Ground)
+        (@OfNat.ofNat.{0} LM.Ground (nat_lit 3)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 3))))))
+def LM.B : LM.F :=
+@Insert.insert.{0, 0} LM.Ground LM.F
+  (@Finset.instInsert.{0} LM.Ground (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+  (@OfNat.ofNat.{0} LM.Ground (nat_lit 0)
+    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 0)))
+  (@Insert.insert.{0, 0} LM.Ground LM.F
+    (@Finset.instInsert.{0} LM.Ground
+      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (@OfNat.ofNat.{0} LM.Ground (nat_lit 1)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 1)))
+    (@Insert.insert.{0, 0} LM.Ground LM.F
+      (@Finset.instInsert.{0} LM.Ground
+        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      (@OfNat.ofNat.{0} LM.Ground (nat_lit 4)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 4)))
+      (@Singleton.singleton.{0, 0} LM.Ground LM.F (@Finset.instSingleton.{0} LM.Ground)
+        (@OfNat.ofNat.{0} LM.Ground (nat_lit 5)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 5))))))
+def LM.X : Finset.{0} LM.F :=
+@Insert.insert.{0, 0} LM.F (Finset.{0} LM.F)
+  (@Finset.instInsert.{0} LM.F fun (a b : LM.F) =>
+    @Finset.decidableEq.{0} LM.Ground (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      a b)
+  (@Insert.insert.{0, 0} LM.Ground LM.F
+    (@Finset.instInsert.{0} LM.Ground
+      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+    (@OfNat.ofNat.{0} LM.Ground (nat_lit 0)
+      (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 0)))
+    (@Insert.insert.{0, 0} LM.Ground LM.F
+      (@Finset.instInsert.{0} LM.Ground
+        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      (@OfNat.ofNat.{0} LM.Ground (nat_lit 2)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 2)))
+      (@Singleton.singleton.{0, 0} LM.Ground LM.F (@Finset.instSingleton.{0} LM.Ground)
+        (@OfNat.ofNat.{0} LM.Ground (nat_lit 3)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 3))))))
+  (@Insert.insert.{0, 0} LM.F (Finset.{0} LM.F)
+    (@Finset.instInsert.{0} LM.F fun (a b : LM.F) =>
+      @Finset.decidableEq.{0} LM.Ground
+        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))) a b)
+    (@Insert.insert.{0, 0} LM.Ground LM.F
+      (@Finset.instInsert.{0} LM.Ground
+        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+      (@OfNat.ofNat.{0} LM.Ground (nat_lit 1)
+        (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 1)))
+      (@Insert.insert.{0, 0} LM.Ground LM.F
+        (@Finset.instInsert.{0} LM.Ground
+          (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+        (@OfNat.ofNat.{0} LM.Ground (nat_lit 2)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 2)))
+        (@Singleton.singleton.{0, 0} LM.Ground LM.F (@Finset.instSingleton.{0} LM.Ground)
+          (@OfNat.ofNat.{0} LM.Ground (nat_lit 3)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 3))))))
+    (@Insert.insert.{0, 0} LM.F (Finset.{0} LM.F)
+      (@Finset.instInsert.{0} LM.F fun (a b : LM.F) =>
+        @Finset.decidableEq.{0} LM.Ground
+          (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))) a b)
+      (@Insert.insert.{0, 0} LM.Ground LM.F
+        (@Finset.instInsert.{0} LM.Ground
+          (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+        (@OfNat.ofNat.{0} LM.Ground (nat_lit 0)
+          (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 0)))
+        (@Insert.insert.{0, 0} LM.Ground LM.F
+          (@Finset.instInsert.{0} LM.Ground
+            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+          (@OfNat.ofNat.{0} LM.Ground (nat_lit 4)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 4)))
+          (@Singleton.singleton.{0, 0} LM.Ground LM.F (@Finset.instSingleton.{0} LM.Ground)
+            (@OfNat.ofNat.{0} LM.Ground (nat_lit 5)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1
+                (nat_lit 5))))))
+      (@Insert.insert.{0, 0} LM.F (Finset.{0} LM.F)
+        (@Finset.instInsert.{0} LM.F fun (a b : LM.F) =>
+          @Finset.decidableEq.{0} LM.Ground
+            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))) a b)
+        (@Insert.insert.{0, 0} LM.Ground LM.F
+          (@Finset.instInsert.{0} LM.Ground
+            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+          (@OfNat.ofNat.{0} LM.Ground (nat_lit 1)
+            (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 1)))
+          (@Insert.insert.{0, 0} LM.Ground LM.F
+            (@Finset.instInsert.{0} LM.Ground
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+            (@OfNat.ofNat.{0} LM.Ground (nat_lit 4)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 4)))
+            (@Singleton.singleton.{0, 0} LM.Ground LM.F (@Finset.instSingleton.{0} LM.Ground)
+              (@OfNat.ofNat.{0} LM.Ground (nat_lit 5)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1
+                  (nat_lit 5))))))
+        (@Singleton.singleton.{0, 0} LM.F (Finset.{0} LM.F) (@Finset.instSingleton.{0} LM.F)
+          (@Insert.insert.{0, 0} LM.Ground LM.F
+            (@Finset.instInsert.{0} LM.Ground
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+            (@OfNat.ofNat.{0} LM.Ground (nat_lit 2)
+              (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1 (nat_lit 2)))
+            (@Insert.insert.{0, 0} LM.Ground LM.F
+              (@Finset.instInsert.{0} LM.Ground
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+              (@OfNat.ofNat.{0} LM.Ground (nat_lit 3)
+                (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1
+                  (nat_lit 3)))
+              (@Insert.insert.{0, 0} LM.Ground LM.F
+                (@Finset.instInsert.{0} LM.Ground
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                (@OfNat.ofNat.{0} LM.Ground (nat_lit 4)
+                  (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1
+                    (nat_lit 4)))
+                (@Singleton.singleton.{0, 0} LM.Ground LM.F (@Finset.instSingleton.{0} LM.Ground)
+                  (@OfNat.ofNat.{0} LM.Ground (nat_lit 5)
+                    (@Fin.instOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) LM.U._proof_1
+                      (nat_lit 5)))))))))))
+def LM.fam : (M : Matroid.{0} LM.Ground) → Prop :=
+fun (M : Matroid.{0} LM.Ground) =>
+  And (@Eq.{1} (Set.{0} LM.Ground) (@Matroid.E.{0} LM.Ground M) (@Set.univ.{0} LM.Ground))
+    (∀ (C : LM.F),
+      @Membership.mem.{0, 0} LM.F (Finset.{0} LM.F)
+          (@SetLike.instMembership.{0, 0} (Finset.{0} LM.F) LM.F (@Finset.instSetLike.{0} LM.F)) LM.X C →
+        @Matroid.IsCircuit.{0} LM.Ground M (@SetLike.coe.{0, 0} LM.F LM.Ground (@Finset.instSetLike.{0} LM.Ground) C))
+def LM.Greatest : (M : Matroid.{0} LM.Ground) → Prop :=
+fun (M : Matroid.{0} LM.Ground) =>
+  And (LM.fam M)
+    (∀ (N : Matroid.{0} LM.Ground),
+      LM.fam N → ∀ (I : Set.{0} LM.Ground), @Matroid.Indep.{0} LM.Ground N I → @Matroid.Indep.{0} LM.Ground M I)
+def LM.Proper : List.{0} LM.F → Prop :=
+fun (x : List.{0} LM.F) => @List.brecOn.{1, 0} LM.F (fun (x : List.{0} LM.F) => Prop) x LM.Proper._f
+def LM.seqVal : (D : LM.F) → (s : List.{0} LM.F) → Int :=
+fun (D : LM.F) (s : List.{0} LM.F) =>
+  @HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+    (@Nat.cast.{0} Int instNatCastInt
+      (@Finset.card.{0} LM.Ground
+        (@Max.max.{0} LM.F
+          (@Finset.instMax.{0} LM.Ground
+            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+          D
+          (@List.foldr.{0, 0} LM.F LM.F
+            (fun (x1 x2 : LM.F) =>
+              @Max.max.{0} LM.F
+                (@Finset.instMax.{0} LM.Ground
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                x1 x2)
+            (@EmptyCollection.emptyCollection.{0} LM.F (@Finset.instEmptyCollection.{0} LM.Ground)) s))))
+    (@Nat.cast.{0} Int instNatCastInt (@List.length.{0} LM.F s))
+def LM.Initial : (v : LM.Val) → Prop :=
+fun (v : LM.Val) =>
+  ∀ (D : LM.F),
+    And (∀ (s : List.{0} LM.F), LM.Proper s → @LE.le.{0} Int Int.instLEInt (v D) (LM.seqVal D s))
+      (@Exists.{1} (List.{0} LM.F) fun (s : List.{0} LM.F) => And (LM.Proper s) (@Eq.{1} Int (v D) (LM.seqVal D s)))
+def LM.Rule1 : (v w : LM.Val) → Prop :=
+fun (v w : LM.Val) =>
+  @Exists.{1} LM.F fun (C : LM.F) =>
+    @Exists.{1} LM.F fun (D : LM.F) =>
+      @Exists.{1} LM.F fun (E : LM.F) =>
+        And
+          (@Membership.mem.{0, 0} LM.F (Finset.{0} LM.F)
+            (@SetLike.instMembership.{0, 0} (Finset.{0} LM.F) LM.F (@Finset.instSetLike.{0} LM.F)) LM.X E)
+          (And
+            (@LE.le.{0} LM.F
+              (@Preorder.toLE.{0} LM.F (@PartialOrder.toPreorder.{0} LM.F (@Finset.instPartialOrder.{0} LM.Ground)))
+              (@Min.min.{0} LM.F
+                (@Finset.instMin.{0} LM.Ground
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                C D)
+              E)
+            (And
+              (@GT.gt.{0} Int Int.instLTInt
+                (v
+                  (@Max.max.{0} LM.F
+                    (@Finset.instMax.{0} LM.Ground
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                    C D))
+                (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                  (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (v C) (v D))
+                  (@Min.min.{0} Int Int.instMin
+                    (@Nat.cast.{0} Int instNatCastInt
+                      (@Finset.card.{0} LM.Ground
+                        (@Min.min.{0} LM.F
+                          (@Finset.instMin.{0} LM.Ground
+                            (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                          C D)))
+                    (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                      (@Nat.cast.{0} Int instNatCastInt (@Finset.card.{0} LM.Ground E))
+                      (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1)))))))
+              (@Eq.{1} LM.Val w
+                (@Function.update.{1, 1} LM.F (fun (a : LM.F) => Int)
+                  (fun (a b : LM.F) =>
+                    @Finset.decidableEq.{0} LM.Ground
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))) a b)
+                  v
+                  (@Max.max.{0} LM.F
+                    (@Finset.instMax.{0} LM.Ground
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                    C D)
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                    (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (v C) (v D))
+                    (@Min.min.{0} Int Int.instMin
+                      (@Nat.cast.{0} Int instNatCastInt
+                        (@Finset.card.{0} LM.Ground
+                          (@Min.min.{0} LM.F
+                            (@Finset.instMin.{0} LM.Ground
+                              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                            C D)))
+                      (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                        (@Nat.cast.{0} Int instNatCastInt (@Finset.card.{0} LM.Ground E))
+                        (@OfNat.ofNat.{0} Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))))
+def LM.Rule2 : (v w : LM.Val) → Prop :=
+fun (v w : LM.Val) =>
+  @Exists.{1} LM.F fun (C : LM.F) =>
+    @Exists.{1} LM.F fun (D : LM.F) =>
+      And
+        (@LT.lt.{0} LM.F
+          (@Preorder.toLT.{0} LM.F (@PartialOrder.toPreorder.{0} LM.F (@Finset.instPartialOrder.{0} LM.Ground))) C D)
+        (And (@GT.gt.{0} Int Int.instLTInt (v C) (v D))
+          (@Eq.{1} LM.Val w
+            (@Function.update.{1, 1} LM.F (fun (a : LM.F) => Int)
+              (fun (a b : LM.F) =>
+                @Finset.decidableEq.{0} LM.Ground
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))) a b)
+              v C (v D))))
+def LM.Rule3 : (v w : LM.Val) → Prop :=
+fun (v w : LM.Val) =>
+  @Exists.{1} LM.F fun (C : LM.F) =>
+    @Exists.{1} LM.F fun (D : LM.F) =>
+      And
+        (@LT.lt.{0} LM.F
+          (@Preorder.toLT.{0} LM.F (@PartialOrder.toPreorder.{0} LM.F (@Finset.instPartialOrder.{0} LM.Ground))) D C)
+        (And
+          (@GT.gt.{0} Int Int.instLTInt (v C)
+            (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (v D)
+              (@Nat.cast.{0} Int instNatCastInt
+                (@Finset.card.{0} LM.Ground
+                  (@SDiff.sdiff.{0} LM.F
+                    (@Finset.instSDiff.{0} LM.Ground
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                    C D)))))
+          (@Eq.{1} LM.Val w
+            (@Function.update.{1, 1} LM.F (fun (a : LM.F) => Int)
+              (fun (a b : LM.F) =>
+                @Finset.decidableEq.{0} LM.Ground
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))) a b)
+              v C
+              (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (v D)
+                (@Nat.cast.{0} Int instNatCastInt
+                  (@Finset.card.{0} LM.Ground
+                    (@SDiff.sdiff.{0} LM.F
+                      (@Finset.instSDiff.{0} LM.Ground
+                        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+                      C D)))))))
+def LM.Step : (v w : LM.Val) → Prop :=
+fun (v w : LM.Val) =>
+  Or (LM.Rule1 v w)
+    (Or (And (Not (@Exists.{1} LM.Val fun (w' : LM.Val) => LM.Rule1 v w')) (LM.Rule2 v w))
+      (And (Not (@Exists.{1} LM.Val fun (w' : LM.Val) => LM.Rule1 v w'))
+        (And (Not (@Exists.{1} LM.Val fun (w' : LM.Val) => LM.Rule2 v w')) (LM.Rule3 v w))))
+def LM.Terminal : (v : LM.Val) → Prop :=
+fun (v : LM.Val) => Not (@Exists.{1} LM.Val fun (w : LM.Val) => LM.Step v w)
+def LM.Submod : (v : LM.Val) → Prop :=
+fun (v : LM.Val) =>
+  ∀ (C D : LM.F),
+    @LE.le.{0} Int Int.instLEInt
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+        (v
+          (@Max.max.{0} LM.F
+            (@Finset.instMax.{0} LM.Ground
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+            C D))
+        (v
+          (@Min.min.{0} LM.F
+            (@Finset.instMin.{0} LM.Ground
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))))
+            C D)))
+      (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd) (v C) (v D))
+def LM.Refined : (v : LM.Val) → Prop :=
+fun (v : LM.Val) =>
+  @Exists.{1} LM.Val fun (v₀ : LM.Val) =>
+    And (LM.Initial v₀) (And (@Relation.ReflTransGen.{0} LM.Val LM.Step v₀ v) (LM.Terminal v))
+LM.liwski_mohammadi_conjecture_6_11_false :
+  And (@Exists.{1} (Matroid.{0} LM.Ground) fun (M : Matroid.{0} LM.Ground) => LM.Greatest M)
+    (And
+      (@ExistsUnique.{1} (Matroid.{0} LM.Ground) fun (M : Matroid.{0} LM.Ground) =>
+        And (LM.fam M)
+          (∀ (N : Matroid.{0} LM.Ground),
+            LM.fam N →
+              (∀ (I : Set.{0} LM.Ground), @Matroid.Indep.{0} LM.Ground M I → @Matroid.Indep.{0} LM.Ground N I) →
+                ∀ (I : Set.{0} LM.Ground), @Matroid.Indep.{0} LM.Ground N I → @Matroid.Indep.{0} LM.Ground M I))
+      (And (@Exists.{1} LM.Val fun (v : LM.Val) => And (LM.Initial v) (LM.Terminal v))
+        (And (@Exists.{1} LM.Val fun (v : LM.Val) => LM.Refined v) (∀ (v : LM.Val), LM.Refined v → Not (LM.Submod v)))))

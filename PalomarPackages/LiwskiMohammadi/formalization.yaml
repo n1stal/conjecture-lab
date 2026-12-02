@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "A counterexample to the refined valuation conjecture for maximal X-matroids"
+  description: >-
+    Six elements and five prescribed circuits give a unique greatest
+    X-matroid in weak order, but the proper-sequence valuation is already
+    a fixed point of all three refinement rules and is not submodular.
+    This disproves Liwski–Mohammadi Conjecture 6.11.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.AG"]
+  msc2020: ["05B35", "90C27", "03B35"]
+sources:
+  - title: "Minimal matroids in dependency posets: algorithms and applications to computing irreducible decompositions of circuit varieties"
+    authors: ["Emiliano Liwski", "Fatemeh Mohammadi"]
+    id: "https://arxiv.org/abs/2502.00799"
+    location: "Version 1, Section 6, Definitions 6.3 and 6.6, Conjecture 6.11"
+    relationship: "formalizes"
+    note: >-
+      The counterexample is to the refined conjecture 6.11, not the original
+      Jackson–Tanigawa conjecture already disproved in Example 6.5 of this
+      source. All three prioritized refinement rules are modeled explicitly.
+    author_endorsement: "not-contacted"
+  - title: "Maximal matroids in weak order posets"
+    authors: ["Bill Jackson", "Shin-ichi Tanigawa"]
+    id: "https://arxiv.org/abs/2102.09901"
+    location: "Lemma 1.1, Lemma 1.2 and Conjecture 1.3"
+    relationship: "adapts"
+    note: "Original proper-sequence valuation and maximal X-matroid setup; no novelty claim to the already disproved original conjecture."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Full counterexample to the general equivalence in Conjecture 6.11.
+    The greatest X-matroid and unique maximal X-matroid quantify over
+    actual Mathlib Matroid objects on the entire six-element ground,
+    with the five specified sets required to be circuits. The initial
+    valuation is attained and minimal over every proper sequence;
+    it is already terminal and every reachable terminal value fails
+    submodularity. The example has both three- and four-element circuits,
+    permitted by the stated conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; Codex/AI derived and formalized the counterexample."
+fidelity:
+  divergences: >-
+    Finite subsets are represented by Finset (Fin 6). Proper lists are
+    stored in reverse chronological order so that the union of the
+    already chosen circuits is the union of the tail; this is the same
+    proper-sequence condition and does not change the union or length.
+    Initial specifies the attained minimum exactly rather than choosing a
+    particular minimizer. The three priority rules are represented by
+    Function.update, with strict decrease and lower-priority exclusion.
+    Reflexive transitive reachability from the initial function to a
+    terminal function is exactly the finite refinement procedure.
+    Greatest and the explicit unique-maximal statement use the source's
+    weak order (the reverse of the dependency order).
+review:
+  status: "self-assessed"
+  reviewers: []
