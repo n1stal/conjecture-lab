@@ -1,0 +1,69 @@
+version: "v0.4"
+project:
+  name: "Verkama's optimal additive constant for k-connected inversion graphs"
+  description: >-
+    Resolves the conjectured constant C=k in Theorem A of Verkama's
+    2026 paper, proving inv(pi) >= ((k+1)/2)n-k for every k>=1.
+    The complete bipartite inversion graph K_{k,k} attains equality,
+    so the constant is optimal for each k.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05C62", "05C40", "03B35"]
+sources:
+  - title: "Permutation patterns and higher connectivity in inversion graphs"
+    authors: ["Emil Verkama"]
+    id: "https://arxiv.org/abs/2611.17237"
+    location: "Theorem A, Construction 4, Lemma 4.1, Section 6 (prose immediately before Problem 6.1)"
+    relationship: "formalizes"
+    note: >-
+      The source proves a general bound with additive constant binomial(k+1,2)
+      and explicitly suggests C=k. We prove that proposed constant and its
+      sharpness. We do not claim to optimize the two other theorems also
+      mentioned in Problem 6.1.
+    author_endorsement: "not-contacted"
+  - title: "Finite set-form Menger certificates"
+    authors: ["Juan Pablo Traverso Gianini", "trureturing project"]
+    id: "https://www.trureturing.org/knowledge/node/bb6d65aaba42198a6b5b27bec7fdce17da8d4c1a7d00488a13abd92f7d71c3f7/"
+    location: "trureturing commit 1ed0b1ed34a812cf5e301ddb47dc02739ac3e6be, MengerCertificates.lean; adapted from jtraverso/menger-hamiltonian 35c5f684f9bfbd244bd0999ce725623ab571adb6"
+    relationship: "background"
+    note: "Previously checked finite set-form Menger dependency copied with Apache 2.0 attribution."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Exact proposed constant of Theorem A, all positive integer connectivity parameters, with matching sharpness."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the research. AI agents developed and formalized the new bound and sharpness; not human peer review."
+fidelity:
+  divergences: >-
+    The inequality is expressed by clearing its denominator. Ordinary
+    k-connectivity is n>k and connectedness after deletion of any fewer
+    than k vertices; the latter includes the empty deletion. Inversions
+    are counted by increasing value pair and decreasing inverse-position.
+    Sharpness demonstrates exact equality on the standard complete bipartite
+    inversion graph for each k.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The mathematical result was mechanically checked and novelty searched; no human peer review or author endorsement is claimed."
+alignment:
+  namespace: "VerkamaKConnected"
+  statements:
+    - source: "Theorem A proposed sharp C=k in Section 6"
+      lean: "VerkamaKConnected.result"
+      module: "Solution"
+      status: "complete"
+    - source: "Sharpness at n=2k for each k"
+      lean: "VerkamaKConnected.sharpness"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Emil Verkama for the research question and disjoint-path strategy; Juan Pablo Traverso Gianini and trureturing for the Menger formalization; Lean and Mathlib."
