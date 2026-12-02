@@ -9,9 +9,8 @@ This is the durable queue for verified research. It records only public GitHub s
 | BEKA Conjecture 5.11 | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/45991319706) | [Registered](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000041&version=1) |
 | Cazenave Conjecture 2 | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/45991715671) | [Registered](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000045&version=1) |
 | Strong Arboricity Conjecture 3 | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/45990004344) | On hold: reframe as a distinct explicit Lean witness and credit [Axenovich et al., Theorem 7](https://arxiv.org/abs/1803.02152) |
-
-| [Cazenave 6(iv), rank inequality](https://github.com/n1stal/conjecture-lab/blob/b3df77d871e2ef0702b26219c9bc060c37897c32/PalomarPackages/CazenaveRank/PROOF.md) | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/46789958347) | Filed; registry verification pending |
-| [Borda draft Conjecture 4.4](https://github.com/n1stal/conjecture-lab/blob/08540b2bcad897a038a3ab59add99b44300b9a92/PalomarPackages/BordaDrafts/PROOF.md) | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/46790867189) | Awaiting intake capacity |
+| [Cazenave 6(iv), rank inequality](https://github.com/n1stal/conjecture-lab/blob/b3df77d871e2ef0702b26219c9bc060c37897c32/PalomarPackages/CazenaveRank/PROOF.md) | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/46789958347) | Verification passed; awaiting editorial review |
+| [Borda draft Conjecture 4.4](https://github.com/n1stal/conjecture-lab/blob/08540b2bcad897a038a3ab59add99b44300b9a92/PalomarPackages/BordaDrafts/PROOF.md) | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/46790867189) | Filed; registry verification pending |
 
 The JSON is the operational source of truth. A successful preflight checks an exact commit but does not file anything, start editorial review, or register a result. A separate production run can still fail.
 
