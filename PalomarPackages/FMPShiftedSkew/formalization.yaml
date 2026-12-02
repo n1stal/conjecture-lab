@@ -1,0 +1,64 @@
+version: "v0.4"
+project:
+  name: "Nonnegative order polynomials of arbitrary shifted skew shapes"
+  description: >-
+    Full affirmative resolution of Ferroni–Morales–Panova Conjecture 7.10 (also Conjecture 1.5(3)),
+    including shifted straight/skew diagrams, empty rows, and disconnected diagrams.
+    The factorial-scaled coefficients of the ordinary weak order polynomial
+    are nonnegative integers; existence of that polynomial is also proved.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A17", "05A19", "06A07", "52B20", "03B35"]
+sources:
+  - title: "Skew shapes, Ehrhart positivity, and beyond"
+    authors: ["Luis Ferroni", "Alejandro H. Morales", "Greta Panova"]
+    id: "https://doi.org/10.1112/plms.70204"
+    location: "Conjecture 7.10, §7.3; also Conjecture 1.5(3), arXiv:2503.16403v3"
+    relationship: "formalizes"
+    note: "Proves the literal factorial-scaled conjecture for arbitrary shifted skew shapes. The shifted-straight subcase was previously proved by Marberg–Morales–Yu (arXiv:2611.19371, Theorem 6.16) and is credited."
+    author_endorsement: "not-contacted"
+status:
+  scope: "All pairs of included strict partitions and every coefficient, including empty diagrams. Unconditional."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0; pinned Mathlib"
+  notes: "Jaime directed and sponsored the work. AI agents derived and formally verified the mathematical proof."
+fidelity:
+  divergences: >-
+    RawShape represents the two included strict partitions by their finite lengths and
+    row lengths. RawShape.Cell consists precisely of the shifted diagram difference
+    with absolute column row+relative-column−1 (zero-indexed). Empty rows and the empty
+    diagram are allowed. RawShape.cellLE is the coordinatewise cell order; the support
+    module FMPRawFilling proves its equivalence with all adjacent row-and-column filling
+    inequalities, and gives an explicit Fin.rev bijection to the source's weakly
+    decreasing shifted plane partitions with t possible values. RawShape.IsOrderPolynomial
+    requires the exact count at every natural t, so it determines the ordinary order
+    polynomial uniquely. The selected scaled assertion is the literal |lambda/mu|!
+    times every coefficient belongs to the nonnegative integers, as in Conjecture 7.10.
+    The proof builds the counting polynomial via order-ideal splitting and proves all
+    coefficient positivity without taking source Theorem 3.4 as an assumption.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Primary source and later papers checked December 2, 2026; no prior arbitrary shifted-skew proof was located. Straight case credited; no human peer review or exclusive priority claimed."
+alignment:
+  namespace: "FMPShifted"
+  statements:
+    - source: "Ferroni–Morales–Panova Conjecture 7.10: factorial-scaled order polynomial of shifted skew shapes has nonnegative integer coefficients"
+      lean: "FMPShifted.conjecture_7_10_scaled_exact"
+      module: "Solution"
+      status: "complete"
+    - source: "Existence of the same counting polynomial with all factorial-scaled coefficients nonnegative integral"
+      lean: "FMPShifted.conjecture_7_10_exists_exact"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Luis Ferroni, Alejandro H. Morales, Greta Panova for the conjecture and order-ideal reduction; Marberg–Morales–Yu for the previously solved straight case; Lindström–Gessel–Viennot; Lean and Mathlib."
