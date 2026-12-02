@@ -1,0 +1,56 @@
+version: "v0.4"
+project:
+  name: "Saaltink's q-analogue of Rado's theorem"
+  description: >-
+    Proves the full q-Rado conjecture for every finite-dimensional vector
+    space over any field and every q-matroid. Establishes the exact bar-nullity
+    formula and a common-independent-space theorem for two q-matroids.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05B25", "15A03", "03B35"]
+sources:
+  - title: "A theory of q-transversals"
+    authors: ["Mark Saaltink"]
+    id: "arXiv:2503.12201v1"
+    location: "Section 4, Conjecture 1, immediately after Theorem 18"
+    relationship: "formalizes"
+    note: "Proves the original conjecture for arbitrary fields and finite-dimensional spaces. Uses literal source definitions of bar-nullity and q-transversal."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete original Conjecture 1, both directions, no representability requirement, no numeric restriction."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI agents derived and formalized the proof."
+fidelity:
+  divergences: >-
+    Q-matroids are expressed by their literal three q-rank axioms on actual
+    Mathlib submodules. Basis means independent of full total rank; bar-nullity
+    is the natural-number infimum of actual basis intersection dimensions.
+    Q-transversal quantifies every actual vector basis, indexed by Fin |I|,
+    requiring an injective avoiding assignment, equivalent to a bijection
+    because both finite index sets have equal cardinality. Indexed
+    intersections are finite meets including the empty meet equal to top.
+    The proof independently derives the source Hall equivalence and does
+    not use source statements as axioms.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or original-author endorsement is claimed."
+alignment:
+  namespace: "QMatroidConnectivity"
+  statements:
+    - source: "Saaltink Conjecture 1 (q-analogue of Rado's theorem)"
+      lean: "QMatroidConnectivity.saaltink_qrado"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Mark Saaltink for the q-transversal theory and source conjecture; Hall's marriage theorem; Lean and Mathlib."
