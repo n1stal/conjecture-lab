@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "Cape–Zemel quadratic and cubic multiplicities"
+  description: >-
+    Proves Cape and Zemel Conjecture 6.2 on quadratic multiplicities in key-polynomial
+    generating-series numerators, in stronger form for arbitrary ordered label pairs
+    and without the simple-reflection ascent hypothesis. The proof uses harmonic
+    Boolean-layer spaces, ballot bracket matchings, and an exact Demazure recurrence.
+    Refutes Conjecture 6.4 even for distinct heights, by an explicit exact witness.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO", "math.RT"]
+  msc2020: ["05E05", "05E10", "17B10", "03B35"]
+sources:
+  - title: "Generating Series of Key Polynomials and Bounded Ascending Sequences of Integers"
+    authors: ["Noah Cape", "Shaul Zemel"]
+    id: "https://arxiv.org/abs/2411.08465v1"
+    location: "Conjectures 6.2 and 6.4; Definition 1.1, Proposition 2.11, Theorem 3.9, Proposition 3.10"
+    relationship: "formalizes"
+    note: "Proves the previously conjectured quadratic inequality in full, removing the adjacent-label and permutation-ascent requirements; refutes the conjectured cubic support bound even with distinct heights."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full unconditional proof of Conjecture 6.2 with the stronger arbitrary-label comparison; full refutation of Conjecture 6.4; not Conjecture 6.1."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents researched, proved and formalized the result. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    Represents quadratic content as a finite function with values at most two; column
+    presentations are unordered pairs of bounded finite sets (heights distinguish unequal
+    sizes). Boundedness is the equivalent cumulative-prefix count form. The source
+    multiplicity is defined as allowed presentation count minus the exact isobaric
+    Demazure coefficient for the two-column highest weight, as follows directly by
+    extracting the quadratic term from the source's Theorem 3.9 and Proposition 3.10.
+    The finite coefficient-operator table, reduced-word character equality and all
+    harmonic-vector dimensions are proved in Lean. The written proof explains the
+    generating-series coefficient extraction; it is not a separately formalized
+    multivariate power-series theorem. There are no assumed Schubert, standard
+    monomial or other geometric bridge identities. For the cubic witness the heights are strictly distinct, so presentations are ordered by height. The exact cubic coefficient extraction and the source candidate-set definition are described in the written proof; the 4-by-4 isobaric operator kernel is mechanically identified by its polynomial identity and the numeric witness is kernel-reduced. Finite n suffices for all source
+    finite data by extending a permutation with fixed points.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent proof components and exact source-fidelity checks; no author endorsement or human review claimed."
+alignment:
+  namespace: "CapeZemel"
+  statements:
+    - source: "Cape–Zemel (2024), Conjecture 6.2, stronger all ordered label pairs"
+      lean: "CapeZemel.source_conjecture62"
+      module: "Solution"
+      status: "complete"
+    - source: "Source Definition 3.1, reduced-word coefficient independence for quadratic contents"
+      lean: "CapeZemel.sourceMultiplicity_independent"
+      module: "Solution"
+      status: "complete"
+    - source: "Cape–Zemel (2024), Conjecture 6.4, necessary cubic support assertion for distinct heights"
+      lean: "CapeCubic.not_source_conjecture64"
+      module: "CapeCubic"
+      status: "complete"
+    - source: "Explicit cubic coefficient at w=465231, heights (1,4,5), content (1,1,2,2,2,2)"
+      lean: "CapeCubic.witness_cubic"
+      module: "CapeCubic"
+      status: "complete"
+    - source: "Same content is outside the conjectured candidate set"
+      lean: "CapeCubic.witness_not_candidate"
+      module: "CapeCubic"
+      status: "complete"
+acknowledgements: "Noah Cape and Shaul Zemel for the conjecture; classical bracket matching and Boolean-layer harmonic analysis; Reiner and Shimozono's standard monomial theory as related geometric background; Lean and Mathlib communities."
