@@ -33,12 +33,14 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Deb–Sokal ordered phylogenetic-tree total positivity](catalogue/deb-sokal-ordered-tree-tp.md) | Two full conjecture clauses | Hosted mechanical verification passed; not registered |
 | [Hansen–Lucas conjectured maximum spectral ratio is false](catalogue/hansen-lucas-spectral-ratio.md) | Full ratio clause disproof | Hosted mechanical verification passed; not registered |
 | [Liwski–Mohammadi refined maximal X-matroid valuation conjecture is false](catalogue/liwski-mohammadi-refined-valuation.md) | Full original conjecture disproof | Hosted mechanical verification passed; not registered |
+| [Hansen–Lucas spectral product and sum conjectures](catalogue/hansen-lucas-spectral-products.md) | Full Conjecture 23 disproof and Conjecture 22 product clause disproof | Hosted mechanical verification passed; not registered |
 | [Ferroni–Schröter face-vector prefix problem: negative answer](catalogue/ferroni-schroeter-face-prefix.md) | Full open problem resolution | Hosted mechanical verification passed; not registered |
 | [Ferroni–Morales–Panova shifted skew order-polynomial positivity](catalogue/fmp-shifted-skew.md) | Full affirmative conjecture | Hosted mechanical verification passed; not registered |
 | [Braun et al. normalized Ehrhart accumulation laws](catalogue/braun-ehrhart-accumulation.md) | Full geometric open problem resolution | Hosted mechanical verification passed; not registered |
 | [Ferroni–Morales–Panova: all order-polynomial root counts](catalogue/fmp-order-polynomial-root-counts.md) | Complete open question and strengthening | Hosted mechanical verification passed; not registered |
 | [Liwski–Mohammadi–Prébet maximal finite-plane matroid degenerations](catalogue/liwski-mohammadi-prebet-plane-degeneration.md) | Full structural conjecture resolution | Hosted mechanical verification passed; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; editorial service failed |
+| [Jiang–Polyanskii forbidden-subgraph conjecture C is false](catalogue/jiang-polyanskii-conjecture-c.md) | Full original conjecture disproof | Hosted mechanical verification passed; not registered |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
 | [Dense counterexamples to Liu–Ning's modified Guiduli conjecture](catalogue/guiduli-dense-spectral-counterexample.md) | Full conjecture disproof (nonvacuous density) | Hosted mechanical verification passed; not registered |
 | [Clemen–Dumitrescu–Liu Problem 5.2: zigzag configurations](catalogue/cdl-distance-multiplicity-zigzag.md) | Full open question | Hosted mechanical verification passed; not registered |
