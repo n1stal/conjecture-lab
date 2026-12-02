@@ -18,6 +18,7 @@ STATUS = {
     "hosted_mechanical_pass": "Hosted mechanical verification passed; not registered",
     "filed": "Submitted; not registered",
     "production_mechanical_pass": "Production mechanical verification passed; awaiting editorial review",
+    "production_mechanical_pass_review_failed": "Production mechanical verification passed; editorial service failed",
     "registered": "Publicly registered in Palomar",
 }
 START = "<!-- BEGIN CITABLE CATALOGUE -->"

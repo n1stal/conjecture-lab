@@ -4,7 +4,7 @@
 
 **Scope.** For every connected finite simple graph on at least two vertices, R(G)≥(3/2)√rank(A)+1−(3/2)√2. This is the second (adjacency-rank) inequality of Conjecture 6(iv), not both clauses.
 
-**Status:** Production mechanical verification passed; awaiting editorial review.
+**Status:** Production mechanical verification passed; editorial service failed.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`b3df77d871e2ef0702b26219c9bc060c37897c32`](https://github.com/n1stal/conjecture-lab/tree/b3df77d871e2ef0702b26219c9bc060c37897c32)
