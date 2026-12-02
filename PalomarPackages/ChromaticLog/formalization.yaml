@@ -1,0 +1,57 @@
+version: "v0.4"
+project:
+  name: "Second-logarithmic-derivative counterexamples for chromatic polynomials"
+  description: >-
+    Refutations of both Dong–Ge–Gong–Ning–Ouyang–Tay 2021 Conjectures 2
+    and 3. The connected 95-vertex theta graph with three 32-edge paths
+    has strictly positive second logarithmic derivative at -1/12,
+    whereas the complete graph's second derivative is strictly negative.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C31","05C15","26A24","03B35"]
+sources:
+  - title: "Proving a conjecture on chromatic polynomials by counting the number of acyclic orientations"
+    authors: ["Fengming Dong","Jun Ge","Helin Gong","Bo Ning","Zhangdong Ouyang","Eng Guan Tay"]
+    id: "https://arxiv.org/abs/1803.08658v3"
+    location: "Section 6, Conjectures 2 and 3"
+    relationship: "formalizes"
+    note: "Both full original universal claims are refuted already at derivative order 2; C3 upper comparison is strictly reversed."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Actual connected finite SimpleGraph, actual Polynomial ℝ via
+    all-palette proper-color counts, actual iteratedDeriv real logarithm
+    at a negative real point, positive signed polynomial values.
+    Complete graph color counts and comparison included. No external
+    mathematical theorem is assumed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext","Classical.choice","Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research. AI agents found the explicit order-two theta counterexample, formalized graph coloring and calculus, and independently audited and replayed the result. Prior theta polynomial and negative-real-part chromatic-root results are credited. No author endorsement or human peer review claimed."
+fidelity:
+  divergences: "Actual finite simple graph, literal chromatic polynomial through all natural color counts, and actual real logarithm derivatives. Exact order-two counterexample; complete graph comparison as stated. Earlier negative-real chromatic roots yield an all-orders obstruction by classical Pringsheim; the explicit second-order violation is stronger."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent source audit and 9-module clean strict replay; no human peer review or endorsement."
+alignment:
+  namespace: "ChromaticLog"
+  statements:
+    - source: "Conjecture 2"
+      lean: "ChromaticLog.dong_conjecture_2_false"
+      module: "Solution"
+      status: "complete"
+    - source: "Conjecture 3"
+      lean: "ChromaticLog.dong_conjecture_3_false"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Dong et al. for the original conjectures; Brown and Hickman for negative-real-part theta chromatic roots; classical Pringsheim theorem; Lean and Mathlib."
