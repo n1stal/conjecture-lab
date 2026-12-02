@@ -1,0 +1,83 @@
+version: "v0.4"
+project:
+  name: "Every number of simple order-polynomial roots occurs below one half"
+  description: >-
+    Answers the unrestricted finite-poset root-count question in Section 8.6 of
+    Ferroni–Morales–Panova: every nonnegative integer occurs as the exact number
+    of roots of an order polynomial in (0,1), even requiring every root to be
+    distinct and simple. All these roots can be confined to any prescribed
+    interval (a,1/2) with 0<a<1/2.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["06A07", "05A15", "26C10", "03B35"]
+sources:
+  - title: "Skew shapes, Ehrhart positivity and beyond"
+    authors: ["Luis Ferroni", "Alejandro H. Morales", "Greta Panova"]
+    id: "https://arxiv.org/abs/2503.16403"
+    location: "Version 3, Section 8.6, Linear terms and roots"
+    relationship: "formalizes"
+    note: >-
+      Answers the closing unrestricted finite-poset question about possible
+      numbers of roots in (0,1). The distinct-simple and arbitrary
+      near-half interval requirements are strengthenings. The source mentions
+      a separate parity observation when the linear coefficient is negative;
+      we do not claim the construction has a negative linear coefficient or
+      is connected. No claim is made that the standard Bernoulli-root facts
+      used for motivation are new.
+    author_endorsement: "not-contacted"
+  - title: "NIST Digital Library of Mathematical Functions, Chapter 24, Bernoulli and Euler Polynomials"
+    id: "https://dlmf.nist.gov/24.12"
+    location: "Section 24.12(i), classical real zeros and asymptotics, including references to Inkeri (1959), Leeming (1989), Delange (1991)"
+    relationship: "adapts"
+    note: >-
+      Classical Bernoulli/Faulhaber root facts already supply the analytic
+      mechanism. The package gives a self-contained elementary proof of
+      the required shifted odd-polynomial signs and comparison bound;
+      neither these classical root facts nor power-sum formulas are
+      asserted to be novel.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Complete answer to the unrestricted root-count question, including all k
+    and every lower threshold a in (0,1/2). The result is about arbitrary
+    finite posets, not the additional restrictions of connectedness or
+    negative linear coefficient.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; Codex/AI developed and formalized the proof."
+fidelity:
+  divergences: >-
+    Finite posets are literal finite types equipped with a reflexive,
+    antisymmetric, transitive relation. The order polynomial is defined by
+    equality of its evaluation at every natural q with the cardinality of
+    all weakly order-preserving maps to the q-element chain (Fin q). The
+    theorem counts roots of the polynomial itself, requiring nonzero
+    derivative at each root. The star and disjoint-union counting identities
+    are proved by explicit equivalences; no formula for the underlying
+    order polynomial is assumed.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or source-author endorsement is claimed."
+alignment:
+  namespace: "FMPOrderRoots"
+  statements:
+    - source: "Ferroni–Morales–Panova, Section 8.6, unrestricted possible root counts in (0,1)"
+      lean: "FMPOrderRoots.fmp_all_simple_root_counts"
+      module: "Solution"
+      status: "complete"
+    - source: "Strengthening: all distinct simple roots lie within any prescribed (a,1/2)"
+      lean: "FMPOrderRoots.fmp_all_simple_root_counts_near_half"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Ferroni, Morales, and Panova for the question; the classical Bernoulli/Faulhaber literature (especially Inkeri, Leeming, Delange, summarized in DLMF §24.12); Lean and Mathlib."
