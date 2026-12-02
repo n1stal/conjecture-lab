@@ -1,0 +1,89 @@
+version: "v0.4"
+project:
+  name: "Representability and fixed-field evasiveness of q-matroid free products"
+  description: >-
+    Given any two full-rank representation matrices of q-matroids over finite
+    extensions of a common finite field, one finite common further extension
+    and one upper-right block realize the exact free-product rank on every
+    ground-field subspace. Includes the q-rank axioms and full row rank.
+    Also proves the fixed-field evasive-space criterion for every pair of uniform factors.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05B25", "15A03", "12E20", "03B35"]
+sources:
+  - title: "A cyclic flat embedding theorem for transversal q-matroids"
+    authors: ["Andrew Fulcher"]
+    id: "arXiv:2603.13550v1"
+    location: "Introduction (explicit open representability-closure question)"
+    relationship: "formalizes"
+    note: >-
+      Proves closure under free product for all representable factors, not only
+      the transversal subclass treated by the source.
+    author_endorsement: "not-contacted"
+  - title: "The Free Product of q-Matroids"
+    authors: ["Gianira N. Alfarano", "Eimear Byrne", "Andrew Fulcher"]
+    id: "arXiv:2412.13025v1"
+    location: "EJC 32(3) (2025) #P3.52, Theorem 23, section 6 questions (2) and (3), Definitions 79–81 and Theorem 85; arXiv Theorems 3.6 and 5.14"
+    relationship: "formalizes"
+    note: >-
+      Uses the exact published source rank formula and prescribed upper
+      triangular shape. Establishes existence over a sufficiently large finite
+      extension. Separately proves the fixed-field evasiveness criterion of question (3).
+      Does not claim an optimal extension degree or answer question (4).
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Full positive answer to the question whether representability is closed
+    under free product of q-matroids, for arbitrary finite field and both
+    possibly unequal finite extension fields. Retains both prescribed full
+    rank input matrices after compatible embeddings; a single upper-right
+    block attains the literal rank on every actual ground-field subspace.
+    Full positive answer to section 6(3): for the uniform factors, every fixed
+    triangular representation is the free product exactly when its actual
+    q-system is evasive for hyperplanes avoiding the left summand.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI agents derived, formalized, and independently checked the proof."
+fidelity:
+  divergences: >-
+    Ground spaces are coordinate vector spaces on arbitrary finite types
+    (equivalent to F_q^n). Direct sum is the vector-space product, canonically
+    linearly equivalent to sum-labelled coordinates. Ranks are natural numbers.
+    Factor and output representation rank is actual dimension of the extension
+    span of matrix images of the base-field subspace, equivalent to rank
+    times its basis matrix. Full row counts exactly equal factor ranks,
+    and the output matrix has full total rank. Field homomorphisms specify
+    actual injective embeddings of finite extension fields and are compatible
+    on F. Existence of an extension, not representability over the original
+    fixed field, is the exact explicit 2026 open question. For the second theorem, the source
+    weight dim_F(S∩H) is equivalently the set cardinal bound |S∩H|≤q^(k−1),
+    proved via injection of positive-rank uniform factors and rank-nullity.
+    The compared q-system is the actual matrix image, and the hyperplane
+    family is exactly Definitions 79–81. The theorem covers the source finite
+    extension case and, more generally, arbitrary extension fields.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or original-author endorsement is claimed."
+alignment:
+  namespace: "QFreeProduct"
+  statements:
+    - source: "Closure of representable q-matroids under free product (Fulcher 2026 introduction; Alfarano--Byrne--Fulcher 2025 rank formula and open representation question)."
+      lean: "QFreeProduct.alfarano_byrne_fulcher_free_product_matrix"
+      module: "Solution"
+      status: "complete"
+    - source: "EJC 2025 #P3.52 section 6(3): sufficiency of (Λ_{k−1,k1},k−1)-evasiveness for uniform free products (Theorem 85). Necessity is credited prior work."
+      lean: "QFreeProduct.evasive_uniform_free_product_iff"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Alfarano, Byrne, Fulcher for the free product, rank formula and source open question; Lean and Mathlib."
