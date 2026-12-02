@@ -1,0 +1,9 @@
+# Verification and source fidelity
+
+- Lean 4.36.0; Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+- All seven solution support modules and Solution.lean rebuilt in dependency order using `lean -DwarningAsError=true -o <module>.olean <module>.lean`, no warnings or placeholders. An independent agent also rebuilt the original seven-module proof from fresh source and no original .olean import path. The sole package-specific change to the mathematics model is writing the same primitive list recursion explicitly, to avoid private auxiliary names; the complete packaged proof was rebuilt after that change.
+- Both selected theorems have axioms [propext, Classical.choice, Quot.sound].
+- All seven modules and both entry points use the Lean module system; Challenge imports only Mathlib, and intentionally has exactly two placeholder theorem bodies.
+- Raw Lean AST comparison: both theorem types and universe parameters, and all five named model definition values, types and universe parameters, were byte-identical on independent Challenge/Solution elaboration. Only file/line diagnostic prefixes were normalized. SHA-256 of both normalized dumps: `098868f14fa762d1ad7750fca59b6b8eae8a53e07eda026b74dd3a08df16b432`.
+- Exact source statement checked against Section 4, Conjecture 1, arXiv:2011.14601v1; its published bibliographic record is IJNT 17 (2021), 1365–78, DOI 10.1142/S1793042121500408. It is universally quantified in A and k; the k=0 counterexample suffices. The stronger selected theorem has arbitrarily late strictly log-convex triples. The finite partition model is justified by the multiplicity-vector enumeration theorem in CBLFidelity.lean.
+- Targeted literature discovery on December 2, 2026 did not find a previous full disproof. This is not a guarantee of novelty. No human review or endorsement claimed.

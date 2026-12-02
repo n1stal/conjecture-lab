@@ -1,0 +1,68 @@
+version: "v0.4"
+project:
+  name: "A counterexample to Castaño-Bernard–Luca's eventual monotonicity conjecture"
+  description: >-
+    Disproves Conjecture 1 of Castaño-Bernard and Luca's paper
+    On Petersson's partition limit formula, already at k=0. Constructs
+    one infinite subset of positive integers containing one and
+    satisfying every Bateman–Erdős property P_j, whose ordinary
+    restricted partition function violates non-strict log-concavity
+    at arbitrarily large indices.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11P82", "05A17", "05A20", "03B35"]
+sources:
+  - title: "On Petersson's partition limit formula"
+    authors: ["Carlos Castaño-Bernard", "Florian Luca"]
+    id: "https://doi.org/10.1142/S1793042121500408"
+    location: "Section 4, Conjecture 1"
+    relationship: "formalizes"
+    note: "Preprint arXiv:2011.14601v1; the conjecture is universally quantified in A and k. A counterexample at k=0 fully disproves it. No claim about Petersson's theorem or Grosswald's distinct conjecture."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Full unconditional disproof of the original universal conjecture, by one infinite positive set satisfying all required properties and failing even eventual non-strict log-concavity."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed and sponsored the work; AI agents developed, formalized and checked the proof."
+fidelity:
+  divergences: >-
+    Since the disproving subset contains one, the ordinary restricted
+    partition count is defined by the finite multiplicities of the
+    allowed parts at least two, with the residual weight filled uniquely
+    by copies of one. The allowed parts are filtered from all values at
+    most n without duplication. CBLFidelity proves exact enumeration
+    cardinality and membership of these multiplicity vectors. PropertyP
+    is expressed by the existence of j+1 distinct members and the
+    condition that every natural common divisor of the surviving set
+    after deleting j members equals one. This is exactly the gcd
+    condition in the source. rhoZero is the k=0 specialization
+    (p(n)-p(n-1))/p(n), with p(-1)=0 and positive denominators.
+    The main result gives the negation of eventual strict decrease,
+    with the original full hypotheses on A. A stronger result proves
+    strict log-convexity at arbitrarily large adjacent indices.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Compared directly to the arXiv source, checked related literature with no prior full disproof found. No human peer review or endorsement claimed."
+alignment:
+  namespace: "CBL"
+  statements:
+    - source: "Castaño-Bernard and Luca (2021), Conjecture 1 (k=0 counterexample)"
+      lean: "CBL.conjecture_1_false"
+      module: "Solution"
+      status: "complete"
+    - source: "Stronger failure of non-strict log-concavity at arbitrarily large indices"
+      lean: "CBL.infinitely_many_logconvex_indices"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Castaño-Bernard and Luca for the conjecture; Bateman and Erdős for the partition monotonicity framework; Lean and Mathlib communities."
