@@ -24,6 +24,7 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Sharp fractional vertex-arboricity of triangle-free planar graphs](catalogue/fractional-planar-arboricity-sharp.md) | Full conjecture disproof and sharp universal bound | Hosted mechanical verification passed; not registered |
 | [Chan–Pak unrestricted relative linear-extension size bound is false](catalogue/chan-pak-relative-gap.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity](catalogue/douai-dimension-monotonicity.md) | Full conjecture clause | Hosted mechanical verification passed; not registered |
+| [Abelian power–antipower dichotomy and finite Ramsey threshold](catalogue/abelian-power-antipower-dichotomy.md) | Full long-standing original problem and finite-threshold resolution | Hosted mechanical verification passed; not registered |
 | [Unconditional sharpened Björner–Wachs order-polynomial inequality](catalogue/chan-pak-panova-sharp-bw.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Square-root induced saturation is sharp for a fixed forbidden poset family](catalogue/freschi-poset-saturation-sqrt.md) | Full open question | Hosted mechanical verification passed; not registered |
 | [Abdallah–McDaniel complex Hodge–Riemann conjecture fails](catalogue/abdallah-mcdaniel-hrr.md) | Full disproof of complex HRR clause | Hosted mechanical verification passed; not registered |
@@ -36,6 +37,7 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Exact reduction to Q-graph recognition](catalogue/cardoso-q-recognition-reduction.md) | Verified structural reduction | Hosted mechanical verification passed; not registered |
 | [Chan–Pak–Panova geometric Kahn–Saks antiblocking speculation is false](catalogue/cpp-geometric-antiblocking.md) | Full geometric speculation disproof | Hosted mechanical verification passed; not registered |
 | [Deb–Sokal higher-order Stirling subset obstructions](catalogue/deb-sokal-subset-obstructions.md) | Two full source assertions | Hosted mechanical verification passed; not registered |
+| [Lewis–Morales Conjecture 6.3: q-hit positivity for arbitrary boards](catalogue/lewis-morales-q-hit.md) | Full original conjecture proof | Hosted mechanical verification passed; not registered |
 | [Brignall–Marchant increasing-oscillation Möbius formula and Conjecture 21](catalogue/oscillation-mobius.md) | Full conjecture disproof and general formula | Hosted mechanical verification passed; not registered |
 | [Pham–Timmins Conjecture 3.4 is false: non-Noetherianity of the Witt Euler centralizer](catalogue/witt-euler-centralizer.md) | Full conjecture refutation | Hosted mechanical verification passed; not registered |
 | [Lazzaro–Wakefield–Weiss Conjecture 4.7: chain-characteristic log-concavity fails](catalogue/lazzaro-wakefield-weiss-chain-characteristic.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
@@ -51,11 +53,13 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Braun et al. normalized Ehrhart accumulation laws](catalogue/braun-ehrhart-accumulation.md) | Full geometric open problem resolution | Hosted mechanical verification passed; not registered |
 | [Ferroni–Morales–Panova: all order-polynomial root counts](catalogue/fmp-order-polynomial-root-counts.md) | Complete open question and strengthening | Hosted mechanical verification passed; not registered |
 | [Liwski–Mohammadi–Prébet maximal finite-plane matroid degenerations](catalogue/liwski-mohammadi-prebet-plane-degeneration.md) | Full structural conjecture resolution | Hosted mechanical verification passed; not registered |
+| [Mehrabian–Mitsche–Prałat unique-monotone-path density conjecture is false](catalogue/unique-monotone-path-density.md) | Full conjecture disproof and infinite separation | Hosted mechanical verification passed; not registered |
 | [Bajo–Beck–Vindas-Meléndez strong q-chromatic coefficient alternation](catalogue/bajo-beck-vindas-qchromatic-alternation.md) | Full original open question resolution | Hosted mechanical verification passed; not registered |
 | [A uniform one-sided dilate bound and bounded stability of 4-sum-free sets](catalogue/hegarty-ognissanti-dilates.md) | Full open problem | Production mechanical verification passed; editorial service failed |
 | [Jiang–Polyanskii forbidden-subgraph conjecture C is false](catalogue/jiang-polyanskii-conjecture-c.md) | Full original conjecture disproof | Hosted mechanical verification passed; not registered |
 | [Wang’s sharp regular odd-girth spectral constant is π²](catalogue/wang-regular-odd-girth-sharp-limit.md) | Full original asymptotic conjecture resolution | Hosted mechanical verification passed; not registered |
 | [Blanco’s complete colored pancake spectral-gap equality classification](catalogue/blanco-pancake-spectral-gap-classification.md) | Full original structural conjecture resolution | Hosted mechanical verification passed; not registered |
+| [Ceria–Jurrius Conjecture 54: q-matroid circuit connectivity need not be transitive in either dual](catalogue/ceria-jurrius-c54.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered |
 | [Both Mizzi graph double-cover conjectures](catalogue/mizzi-graph-double-covers.md) | Full two-clause conjecture | Hosted mechanical verification passed; not registered |
 | [Wang’s sharp abstract odd-moment constant is one](catalogue/wang-abstract-odd-moment-sharp-limit.md) | Full original asymptotic conjecture resolution | Hosted mechanical verification passed; not registered |
 | [Dense counterexamples to Liu–Ning's modified Guiduli conjecture](catalogue/guiduli-dense-spectral-counterexample.md) | Full conjecture disproof (nonvacuous density) | Hosted mechanical verification passed; not registered |
@@ -68,6 +72,7 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Exact minimum abelian Cayley hosts of square grids](catalogue/grid-cayley-hosts.md) | Full open problem | Hosted mechanical verification passed; not registered |
 | [Sharp inversion bounds excluding arbitrary induced Cartesian ladders](catalogue/verkama-longer-ladders.md) | Full open generalization | Production mechanical verification passed; awaiting editorial review |
 | [Awan et al. Question 4: failure of the normalized pointwise limit](catalogue/awan-q4-limit.md) | Counterexample | Hosted mechanical verification passed; not registered |
+| [Lazzaro–Wakefield–Weiss Problem 4.1: real arrangement face towers](catalogue/lww-real-face-towers.md) | Full original diagonal interpretation question | Hosted mechanical verification passed; not registered |
 | [Sharp optimal constant for k-connected inversion graphs](catalogue/verkama-optimal-connectivity.md) | Exact optimization question | Hosted mechanical verification passed; not registered |
 | [Equality of rounded Kneser bounds and the upper envelope for double stars](catalogue/doublestar-cayley-bounds.md) | Full open problem | Hosted mechanical verification passed; not registered |
 | [A counterexample and infinite family for Turau's amnesiac flooding conjecture](catalogue/amnesiac-flooding.md) | Counterexample | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000065&version=1) |
