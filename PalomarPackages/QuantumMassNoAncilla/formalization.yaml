@@ -1,0 +1,76 @@
+version: "v0.4"
+project:
+  name: "Exact quantum-state mass production without extra ancillas"
+  description: >-
+    For every normalized positive-n-qubit pure state the actual least
+    clean-ancilla and the actual least no-extra-ancilla CNOT costs per
+    copy converge to the same nonnegative limit at most 284(n+1)^4.
+    This resolves the unrestricted exact state-preparation clauses of
+    quantum mass production in OQP A33.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph", "cs.CC"]
+  msc2020: ["81P68", "68Q12", "03B35"]
+sources:
+  - title: "Quantum Mass Production Theorems"
+    authors: ["William Kretschmer"]
+    id: "arXiv:2212.14399v2; doi:10.4230/LIPIcs.TQC.2023.10"
+    location: "Section 1.1 and Section 5, p.10"
+    relationship: "formalizes"
+    note: "Resolves unrestricted state-preparation asymptotic cost including no-extra-ancilla equivalence; does not resolve arbitrary unitary tensor powers or moderate-copy optimality without ancillas."
+    author_endorsement: "not-contacted"
+  - title: "Quantum mass production: the cost of many copies of a state"
+    authors: ["Open Quantum Problems catalogue"]
+    id: "https://openquantumproblems.com/p/A33"
+    location: "Sharp question A33; what remains open"
+    relationship: "formalizes"
+    note: "Exact CNOT limsup question and need for ancillas in unrestricted-copy state preparation."
+  - title: "Efficient Distributed Quantum Computing"
+    authors: ["Robert Beals", "Stephen Brierley", "Oliver Gray", "Aram W. Harrow", "Samuel Kutin", "Noah Linden", "Dan Shepherd", "Mark Stather"]
+    id: "arXiv:1207.2307v2"
+    location: "Theorem 5 and Section 4.3"
+    relationship: "extends"
+    note: "Prior coherent reversible sorting and parallel finite-bit lookup; our exact arbitrary phase telescope uses sorted sentinel ranks."
+status:
+  scope: "Complete unrestricted-copy state-preparation polynomial asymptotics for positive n and exact equivalence of optimum clean and bare asymptotic CNOT counts."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI-assisted mathematical derivation, formalization, and source audits."
+fidelity:
+  divergences: >-
+    An n-qubit pure state is its normalized complex amplitude function on
+    Fin n→Bool. Tensor copies have exact product amplitudes on the Boolean
+    functions indexed by Fin r × Fin n. Gates are either arbitrary exact
+    2×2 complex single-qubit unitary matrices or CNOT on distinct labels;
+    ordinary amplitude semantics and CNOT-only costs are explicit.
+    PrepCost allows finite clean-zero ancillary wires. BarePrep has no
+    ancillary type: its circuit acts only on the rn final output wire
+    labels. Both cost functions are natural infima of achieved cost
+    bounds, with nonemptiness and actual minimum verified. Reserved
+    output qubits are initially zero, return to zero after each batch,
+    and are eventually prepared as final copies. Thus no qubits outside
+    the final output register remain available. No measurement, memory
+    oracle, approximation, dirty-ancilla or postselection assumption.
+    The positive-n restriction avoids the exact global scalar phase
+    convention of zero-wire circuits; zero-qubit physical rays trivial.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Formal verification, source and mathematical audit; no original-author endorsement or human-referee claim."
+alignment:
+  namespace: "NoAncilla"
+  statements:
+    - source: "OQP A33 / Kretschmer 2023 Section 5 unrestricted exact state-preparation cost and no-extra-ancilla question"
+      lean: "NoAncilla.no_extra_ancilla_polynomial"
+      module: "NoAncillaMain"
+      status: "complete"
+acknowledgements: "Kretschmer for the original question; Open Quantum Problems A33 and IQOQI Problem 16 for cataloguing; Batcher for sorting networks, Beals et al. for coherent sorting/memory routing, Shende–Bullock–Markov for standard circuit synthesis; Welch–Greenbaum–Mostame–Aspuru-Guzik (arXiv:1306.3991, doi:10.1088/1367-2630/16/3/033040) for prior exact Walsh/parity ancilla-free diagonal synthesis; Gui–Dalzell–Achille–Suchara–Chong (arXiv:2303.02131v3 §4) for prior pipelining/reuse of returned clean workspace; Lean and Mathlib."
