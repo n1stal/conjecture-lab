@@ -4,7 +4,7 @@
 
 **Scope.** All three original intervals: for 1<q<2, every conjugate has modulus at least (√5−1)/2; for 2<q<3, at least the minimum root modulus of x⁴−3x³+x²−2x−1; for every integer m≥3 and m<q<m+1, at least (m+1−√((m+1)²−4))/2. Each bound is attained.
 
-**Status:** Lean checked; not registered.
+**Status:** Production mechanical verification passed; awaiting editorial review.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`e0ee6a5765de3b3b4145657eec94c40d8591ddb2`](https://github.com/n1stal/conjecture-lab/tree/e0ee6a5765de3b3b4145657eec94c40d8591ddb2)
