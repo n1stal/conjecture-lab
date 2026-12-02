@@ -1,5 +1,5 @@
 module
-public import Counterexamples
+public import BuiltCounterexamples
 @[expose] public section
 open Finset
 namespace BuiltSets
