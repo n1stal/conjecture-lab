@@ -1,10 +1,33 @@
-title: "Sun's adjacent-product power-plus-one conjecture and exact attainable interval"
-source: "https://arxiv.org/abs/1811.10503v6"
-problem: "Conjecture 4.8(i)"
-status: "proved; stronger exact full interval; only uniqueness half of (ii)"
-theorem: "SunAdjacentClaim.sun_conjecture_4_8_i"
-scope: "every n>1, actual permutations of 1..n; complete spectrum n>=6. Separate (ii) existence NOT claimed."
-
+version: "v0.4"
+project:
+  name: "Sun's adjacent-product conjecture and exact attainable interval"
+  description: "For every n>1 an actual permutation of 1..n has adjacent-product sum equal to a power of two plus one. For n≥6 the entire interval of integer sums is attained, and part (ii) has at most one such power; existence in part (ii) is not claimed."
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05B35", "03B35"]
+sources:
+  - title: "Some conjectures on permutations of integers"
+    authors: ["Zhi-Wei Sun"]
+    id: "https://arxiv.org/abs/1811.10503v6"
+    location: "Conjecture 4.8(i); adjacency spectrum; uniqueness part of (ii)"
+    relationship: "formalizes"
+    note: "Complete part (i) and exact interval, part (ii) only uniqueness."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete part (i) and exact interval, part (ii) only uniqueness."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed the research; AI-assisted proof discovery and formalization."
 fidelity:
   divergences: "Exact original Conjecture 4.8(i) for every n>1, actual permutations; exact attainable interval for n≥6. Part (ii) only uniqueness, not existence."
 review:
