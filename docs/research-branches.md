@@ -22,6 +22,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-coin-seven</code> | [65752dd](https://github.com/n1stal/conjecture-lab/tree/65752ddca94f0e646e4e807cb821bfe540946fee) |
 | <code>palomar/preflight-cpp</code> | [80f0ab5](https://github.com/n1stal/conjecture-lab/tree/80f0ab59282d69f70e261f6c2cef7351256c68d5) |
 | <code>palomar/preflight-deb</code> | [eeeed0d](https://github.com/n1stal/conjecture-lab/tree/eeeed0d95935f9d639051ad48f39a32eaccd34ff) |
+| <code>palomar/preflight-deb-subset</code> | [6b3fa57](https://github.com/n1stal/conjecture-lab/tree/6b3fa57ee711132501037161e982ef42513e6b98) |
 | <code>palomar/preflight-douai-minimizer</code> | [dd17aad](https://github.com/n1stal/conjecture-lab/tree/dd17aad1b48ea738b5b00fbd76f9c58afc5205c2) |
 | <code>palomar/preflight-douai-monotone</code> | [d6e50f9](https://github.com/n1stal/conjecture-lab/tree/d6e50f978cb0fa3b13c3ac3a3fdfda6604856ec2) |
 | <code>palomar/preflight-douai-sharp</code> | [8f5a97a](https://github.com/n1stal/conjecture-lab/tree/8f5a97af8f0d45deba66533918b7a94e7db08cb1) |
@@ -33,10 +34,12 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-four-terminal-packing</code> | [a82e9bf](https://github.com/n1stal/conjecture-lab/tree/a82e9bfeaf6622cf3cfcbaffe29c8cdfda3ee3f7) |
 | <code>palomar/preflight-four-terminal-separators</code> | [99f1d53](https://github.com/n1stal/conjecture-lab/tree/99f1d53ebec3ea23f41e2f3a26b7b11a16b36423) |
 | <code>palomar/preflight-grid-cayley</code> | [65c236d](https://github.com/n1stal/conjecture-lab/tree/65c236d2cb5c414a8404611b7e7d9645f002332b) |
+| <code>palomar/preflight-guiduli</code> | [1f2824b](https://github.com/n1stal/conjecture-lab/tree/1f2824b9725c6eb76f2f5fbe89644023cc6ba81f) |
 | <code>palomar/preflight-hegarty</code> | [dc30622](https://github.com/n1stal/conjecture-lab/tree/dc3062288653272dea87425e04696817cfa0094d) |
 | <code>palomar/preflight-inverse-z-glued-cycles</code> | [0171bab](https://github.com/n1stal/conjecture-lab/tree/0171bab02e610a7f6ccc679903b6157c152dc5b6) |
 | <code>palomar/preflight-inverse-z-paired-graphs</code> | [c520189](https://github.com/n1stal/conjecture-lab/tree/c520189840961d63786893e54031b08dd81a7100) |
 | <code>palomar/preflight-kurz</code> | [7418586](https://github.com/n1stal/conjecture-lab/tree/741858683d75786b890d8b0a9541ee7bc078f119) |
+| <code>palomar/preflight-ler</code> | [a1c4852](https://github.com/n1stal/conjecture-lab/tree/a1c4852cf17758e910b87c68a808b66ec9b25694) |
 | <code>palomar/preflight-mizzi</code> | [370e32f](https://github.com/n1stal/conjecture-lab/tree/370e32fb5b877fb440871c29d6cd188608770932) |
 | <code>palomar/preflight-mpi</code> | [d9bf7ec](https://github.com/n1stal/conjecture-lab/tree/d9bf7ec33d4c6ab56fa0c8031c225852036874c3) |
 | <code>palomar/preflight-oboudi</code> | [dd038ea](https://github.com/n1stal/conjecture-lab/tree/dd038eab1f3585dd51de93d2a60410765345168e) |
@@ -46,6 +49,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-poset-sqrt</code> | [4ff79c4](https://github.com/n1stal/conjecture-lab/tree/4ff79c40687a458b53ba1ba7367288f892264122) |
 | <code>palomar/preflight-problem-21</code> | [20eac3f](https://github.com/n1stal/conjecture-lab/tree/20eac3fcc461798315a036e3bc4a540840f3db07) |
 | <code>palomar/preflight-projective-inverse-z</code> | [fb5a667](https://github.com/n1stal/conjecture-lab/tree/fb5a6676d72eab20b0ddbc3e9aafd4f68f18af3b) |
+| <code>palomar/preflight-randic</code> | [79e1d0f](https://github.com/n1stal/conjecture-lab/tree/79e1d0f2859c735a64e3c90770fa8d4f96aad99b) |
 | <code>palomar/preflight-stanley-zanello</code> | [fd342d8](https://github.com/n1stal/conjecture-lab/tree/fd342d82b13372a41d92fd246e77983bcb55b44f) |
 | <code>palomar/preflight-strong-arboricity-c3</code> | [d60d653](https://github.com/n1stal/conjecture-lab/tree/d60d653b0066d5bce4c1556abce7b14bc705f1e7) |
 | <code>palomar/preflight-thagomizer-inverse-z</code> | [3a47d1a](https://github.com/n1stal/conjecture-lab/tree/3a47d1ad438850fcf4d69c247fbfc52b71bd04e1) |
