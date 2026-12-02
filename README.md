@@ -37,7 +37,9 @@ Original open-problem research, mathematical proofs and counterexamples checked 
 | [Clarke odd effective dilates and balanced realization](catalogue/clarke-effective-dilates.md) | General proof and counterexample | Hosted mechanical verification passed; not registered |
 | [Ducey et al. Conjecture E.3: super-standard incidence matrices](catalogue/ducey-super-standard-incidence.md) | Full original conjecture proof | Hosted mechanical verification passed; not registered |
 | [Hare–Sidorov Conjecture 1.1: sharp bounds for conjugates of Pisot numbers](catalogue/hare-sidorov-pisot.md) | Full conjecture and sharpness | Production mechanical verification passed; awaiting editorial review |
+| [Kim–Lee–Oum Conjecture 1.9: necessary cardinality obstruction](catalogue/kim-lee-oum-gamma-graphic.md) | Missing necessity of original conjecture | Hosted mechanical verification passed; not registered |
 | [Lazzaro–Wakefield–Weiss Problem 4.2: graded chain algebra](catalogue/lww-chain-algebra.md) | Corrected original problem proof | Hosted mechanical verification passed; not registered |
+| [Gluesing-Luerssen–Jany Open Problem 3.10(a): representability of q-matroid direct sums](catalogue/qmatroid-direct-sum.md) | Full original open problem (a) | Hosted mechanical verification passed; not registered |
 | [Saaltink Conjecture 1: the q-Rado theorem](catalogue/saaltink-q-rado.md) | Full original conjecture proof | Hosted mechanical verification passed; not registered |
 | [Sun Conjecture 4.8(i): adjacent-product permutations](catalogue/sun-adjacent-product.md) | Full original clause and partial second clause | Hosted mechanical verification passed; not registered |
 | [Davis–Kohl odd-cycle Ehrhart conjecture](catalogue/davis-kohl-odd-cycle-ehrhart.md) | Complete missing case of original conjecture | Hosted mechanical verification passed; not registered |

@@ -18,6 +18,10 @@ A registry listing is not independent human peer review.
 - [Amnesiac flooding counterexample and infinite family](https://github.com/n1stal/conjecture-lab/tree/a282890470a9900a0eb3822227b7c49d31a42d45/results/amnesiac-flooding) (Proofs/Amnesiac.lean and Proofs/AmnesiacFamily.lean in the same pinned tree)
 - [Analysis of Amnesiac Flooding](https://arxiv.org/abs/2002.10752v4) (Definition 1 and Section 8)
 
+## External citations received
+- [The exact radius bound for multi-source amnesiac flooding and Turau’s conjecture, Scott Schubr, 2026 (Zenodo preprint)](https://doi.org/10.5281/zenodo.24578019) (verified 2026-12-02). Reference [4] names J. Nistal and Section 1 credits the independent 24-vertex counterexample and the family for every k≥4; the preprint extends the problem to exact extremal radii. It also credits Blair’s independent work; not a claim of first discovery or peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/a282890470a9900a0eb3822227b7c49d31a42d45/results/amnesiac-flooding).
+- [Amnesiac Flooding, Wolfram MathWorld](https://mathworld.wolfram.com/AmnesiacFlooding.html) (verified 2026-12-02). MathWorld describes Nistal’s formalized counterexamples for every k≥4 and cites the Palomar record directly. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-26-000065&version=1).
+
 ## Lean declarations
 
 - `ConjectureLab.TurauSubmission.conjecture_false`
