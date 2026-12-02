@@ -8,6 +8,44 @@
   "status_note": "Lean verification and automated registry review are distinct from independent human peer review.",
   "results": [
     {
+      "id": "douai-sharp-variance",
+      "title": "Douai’s exact optimal universal reflexive-polytope variance gap",
+      "statement": "The normalized Ehrhart h*-variance exceeds dimension/12 by strictly more than c=(1−Σ 1/s_j²)/12≈0.05149496554046 for every positive-dimensional reflexive lattice polytope, where s_j are the Sylvester denominators. The infimum is approached by explicit reflexive simplices and is never attained. Resolves Remark 3.13, not the separate fixed-dimension conjecture.",
+      "kind": "Full open problem and sharpness",
+      "original_sources": [
+        {
+          "url": "https://arxiv.org/html/2611.41076v1",
+          "location": "Remark 3.13"
+        }
+      ],
+      "commit": "8f5a97af8f0d45deba66533918b7a94e7db08cb1",
+      "project": "PalomarPackages/DouaiSharpVariance",
+      "publication_date": "2026-12-02",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/8f5a97af8f0d45deba66533918b7a94e7db08cb1/PalomarPackages/DouaiSharpVariance/PROOF.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/8f5a97af8f0d45deba66533918b7a94e7db08cb1/PalomarPackages/DouaiSharpVariance/Solution.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/8f5a97af8f0d45deba66533918b7a94e7db08cb1",
+      "theorems": [
+        "DouaiProblem.sharp_douai_variance"
+      ],
+      "verification_status": "local_lean_checked",
+      "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46809123360",
+      "palomar": null,
+      "priority": 5,
+      "citation_key": "nistal2026douaisharpvariance",
+      "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/douai-sharp-variance.md",
+      "project_page_url": "https://nist.al/projects/conjecture-lab/#douai-sharp-variance",
+      "verification_label": "Lean checked; not registered",
+      "received_citations": [],
+      "statement_credits": [
+        {
+          "name": "Prior mathematical and formalization work",
+          "role": "Original geometry, variance identity, lattice and BM sources",
+          "url": "https://github.com/n1stal/conjecture-lab/blob/8f5a97af8f0d45deba66533918b7a94e7db08cb1/PalomarPackages/DouaiSharpVariance/THIRD_PARTY.md",
+          "note": "Exact attribution and Apache-2.0 credits for reused proof material; original uniform sharp constant and proof are distinguished."
+        }
+      ]
+    },
+    {
       "id": "oboudi-domination",
       "title": "Oboudi’s 2016 conjecture on real-rooted domination polynomials",
       "statement": "Every finite simple graph whose domination polynomial has only real roots consists of an arbitrary base graph with exactly one or two pendant leaves attached to each base vertex, together with isolated vertices. Includes disconnected and empty graphs.",
@@ -27,14 +65,14 @@
       "theorems": [
         "Oboudi.oboudi_conjecture"
       ],
-      "verification_status": "hosted_mechanical_pass",
+      "verification_status": "filed",
       "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46806595744",
       "palomar": null,
       "priority": 8,
       "citation_key": "nistal2026oboudidomination",
       "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/oboudi-domination.md",
       "project_page_url": "https://nist.al/projects/conjecture-lab/#oboudi-domination",
-      "verification_label": "Hosted mechanical verification passed; not registered",
+      "verification_label": "Submitted; not registered",
       "received_citations": [],
       "statement_credits": []
     },
@@ -58,14 +96,14 @@
       "theorems": [
         "Oboudi.gal_question_four"
       ],
-      "verification_status": "local_lean_checked",
+      "verification_status": "hosted_mechanical_pass",
       "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46807488052",
       "palomar": null,
       "priority": 9,
       "citation_key": "nistal2026dominationgaloisodd",
       "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/domination-galois-odd.md",
       "project_page_url": "https://nist.al/projects/conjecture-lab/#domination-galois-odd",
-      "verification_label": "Lean checked; not registered",
+      "verification_label": "Hosted mechanical verification passed; not registered",
       "received_citations": [],
       "statement_credits": []
     },
@@ -137,14 +175,14 @@
         "WittEuler.not_right_noetherian",
         "WittEuler.conjecture_false"
       ],
-      "verification_status": "local_lean_checked",
+      "verification_status": "hosted_mechanical_pass",
       "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46807610289",
       "palomar": null,
       "priority": 12,
       "citation_key": "nistal2026witteulercentralizer",
       "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/witt-euler-centralizer.md",
       "project_page_url": "https://nist.al/projects/conjecture-lab/#witt-euler-centralizer",
-      "verification_label": "Lean checked; not registered",
+      "verification_label": "Hosted mechanical verification passed; not registered",
       "received_citations": [],
       "statement_credits": [
         {
@@ -197,6 +235,38 @@
       "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/hegarty-ognissanti-dilates.md",
       "project_page_url": "https://nist.al/projects/conjecture-lab/#hegarty-ognissanti-dilates",
       "verification_label": "Production mechanical verification passed; awaiting editorial review",
+      "received_citations": [],
+      "statement_credits": []
+    },
+    {
+      "id": "mizzi-graph-double-covers",
+      "title": "Both Mizzi graph double-cover conjectures",
+      "statement": "If two non-isomorphic connected non-bipartite graphs have isomorphic canonical double covers, one contains two disjoint odd k-cycles and the other a 2k-cycle, for some odd k. Every unstable asymmetric graph in the standing source scope contains both an odd k-cycle and a 2k-cycle. Both general clauses are proved.",
+      "kind": "Full two-clause conjecture",
+      "original_sources": [
+        {
+          "url": "https://arxiv.org/html/2603.27559v5#S7",
+          "location": "Section 7 Conjecture"
+        }
+      ],
+      "commit": "370e32fb5b877fb440871c29d6cd188608770932",
+      "project": "PalomarPackages/MizziCousins",
+      "publication_date": "2026-12-02",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/370e32fb5b877fb440871c29d6cd188608770932/PalomarPackages/MizziCousins/PROOF.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/370e32fb5b877fb440871c29d6cd188608770932/PalomarPackages/MizziCousins/Solution.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/370e32fb5b877fb440871c29d6cd188608770932",
+      "theorems": [
+        "Mizzi.mizzi_cousins_conjecture",
+        "Mizzi.mizzi_unstable_conjecture"
+      ],
+      "verification_status": "local_lean_checked",
+      "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/46809157018",
+      "palomar": null,
+      "priority": 25,
+      "citation_key": "nistal2026mizzigraphdoublecovers",
+      "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/mizzi-graph-double-covers.md",
+      "project_page_url": "https://nist.al/projects/conjecture-lab/#mizzi-graph-double-covers",
+      "verification_label": "Lean checked; not registered",
       "received_citations": [],
       "statement_credits": []
     },

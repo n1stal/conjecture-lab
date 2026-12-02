@@ -4,7 +4,7 @@
 
 **Scope.** Over every characteristic-zero field, the Euler centralizer in the universal enveloping algebra of the one-sided Witt algebra is neither left nor right Noetherian. The written proof identifies the centralizer with the degree-zero subalgebra using the source grading; that identification is not a separate Lean theorem.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`b8ec3b68fdb9de0e918bae8244f0da4f24c29170`](https://github.com/n1stal/conjecture-lab/tree/b8ec3b68fdb9de0e918bae8244f0da4f24c29170)
