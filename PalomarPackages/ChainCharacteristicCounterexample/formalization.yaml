@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "A rank-four counterexample to the logarithmic concavity of second chain characteristic polynomials"
+  description: >-
+    A finite rank-four matroid formed by tagging explicit families of affine planes has a
+    second diagonal chain characteristic polynomial whose degree-2 coefficient squared
+    is strictly smaller than the product of the degree-1 and degree-3 coefficients.
+    This refutes Lazzaro, Wakefield, and Weiss Conjecture 4.7.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35", "05B25", "05A20", "03B35"]
+sources:
+  - title: "Chain characteristic polynomials of matroids"
+    authors: ["Gary Lazzaro", "Max Wakefield", "Jason Weiss"]
+    id: "arXiv:2508.04789v1"
+    location: "Definition 1.1, Theorem 1.2, Conjecture 4.7 on p.16"
+    relationship: "formalizes"
+    note: >-
+      Formalizes the literal second diagonal chain characteristic polynomial and refutes
+      the source's universal logarithmic concavity conjecture with an actual rank-four
+      matroid. The subset-pair sum and coefficient identities are proved directly.
+    author_endorsement: "not-contacted"
+  - title: "Chow polynomials and chain polynomials of matroids are not log-concave"
+    authors: ["Gergely Bérczi", "Basile Coron", "Christopher Eur", "Shiyue Li"]
+    id: "arXiv:2610.17135v2"
+    location: "Section 3 and Appendix A (hyperplane coalescence and finite-geometry constructions)"
+    relationship: "adapts"
+    note: >-
+      Credits the hyperplane-coalescence method. The construction here is an explicit
+      partial-spread variant using a rotation over F_1019, leaves vertical lines unmerged,
+      and addresses the distinct chain characteristic polynomial rather than the source's
+      Chow, chain f-, or order-complex h-polynomials.
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Complete disproof of Conjecture 4.7 by an explicit finite rank-four Mathlib Matroid
+    on F_1019^4 disjoint union F_1019^2. No numeric-case restriction is imposed on the
+    conjecture; a strict violation witnesses its universal negation. The literal subset
+    chain polynomial and all geometric and counting bridges are proved, not assumed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Dot and Codex"
+  tool_setup: "Lean 4.36.0, pinned Mathlib"
+  notes: "Jaime directed research; AI derived the construction, mathematical proof, and Lean formalization with independent subagent checks."
+fidelity:
+  divergences: >-
+    The source polynomial is implemented literally as an integer polynomial over all
+    A ⊆ B ⊆ E, with actual Mathlib eRk and eRank. The selected theorem exhibits a finite
+    full-ground rank-four matroid witnessing the negation. Sign-alternating coefficient
+    magnitudes and signed product inequalities are equivalent at this witness; the
+    selected strict inequality is the exact ordinary log-concavity failure. The ground
+    is the explicit finite type (ZMod 1019)^4 ⊕ (ZMod 1019)^2.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No human peer review or original-author endorsement is claimed."
+alignment:
+  namespace: "ChainChar"
+  statements:
+    - source: "Conjecture 4.7: any matroid has log-concave coefficients in its second diagonal chain characteristic polynomial."
+      lean: "ChainChar.lazzaro_wakefield_weiss_conj47_false"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "Lazzaro, Wakefield, and Weiss for the conjecture; Bérczi, Coron, Eur, and Li for the hyperplane-coalescence approach; Lean and Mathlib."
