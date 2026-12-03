@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PR}{\mathsf{PR}}
+\newcommand{\upbad}{\mathcal B}
+\title{Every partially entangled pure qubit pair\\requires more than one PR box}
+\author{Jaime Nistal}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single Popescu--Rohrlich box and shared randomness suffice to reproduce
+all projective-measurement statistics of a maximally entangled qubit pair.
+It has been known since 2005 that one box is insufficient for weakly
+entangled pairs, but Gisin asked in 2007 whether this holds for every
+strictly partially entangled pure pair. We answer affirmatively.
+We construct finite-setting linear inequalities valid for every one-box
+wiring. On a Hardy steering ladder, zero directed mismatch probabilities
+force monotone local marginals. A balanced wiring then takes values in
+an eight-cycle, where a column-path displacement is invariant under the
+grid's four-cycle moves but is negated by antipodal outcome reversal.
+This contradiction gives a simple Bell-like bound. A rational grid of
+projective measurements makes its quantum right-hand side arbitrarily
+small while the left-hand side stays positive, for every nontrivial
+Schmidt parameter. The result concerns non-signalling PR resources,
+not the distinct open problem of one bit of classical communication.
+\end{abstract}
+
+\section{Introduction and statement}
+A Popescu--Rohrlich box is a binary-input, binary-output non-signalling
+resource: on input bits $f,g$, its local output bits $U,V$ are uniformly
+distributed subject to
+\[
+ U\oplus V=fg.
+\]
+The classical correlation advantages of this resource need not be
+monotone in the entanglement of the state to be simulated. Cerf, Gisin,
+Massar and Popescu \cite{cerf} showed that a single PR box, together
+with shared randomness, simulates all local projective measurements on a
+maximally entangled qubit pair. Brunner, Gisin and Scarani \cite{bgs}
+proved a one-box obstruction for a range of weakly entangled pairs.
+In his 2007 essay \cite[\S III.C, question 2]{gisin}, Gisin explicitly
+asked whether the obstruction applies to every partially entangled qubit
+pair. The 2014 review \cite{rbg} explicitly retained the question for
+intermediate entanglement. The two-setting CHSH case is different: Ur\'ias and M\'endez Mart\'inez \cite{urias} showed in 2018 that
+one PR box suffices for any such setup. Our many-setting witness
+concerns the whole measurement family. Subsequent work includes generalized machines and associated
+inequalities \cite{bsg}, protocols using continuous comparison
+resources \cite{bgps}, the maximal local-content decomposition
+\cite{pbg}, and finite state-dependent PR-box upper bounds
+\cite{twb}. We give a finite witness for every intermediate Schmidt
+parameter, answering the original one-box question.
+
+\begin{theorem}\label{thm:main}
+Let $0<q<1$ and
+\[
+ |\psi_q\rangle=\frac{|00\rangle+q|11\rangle}{\sqrt{1+q^2}}.
+\]
+There are finite sets of local binary projective measurements on
+$|\psi_q\rangle$ whose joint probability table cannot be reproduced
+using shared randomness, arbitrary local stochastic processing, at most
+one PR box, and no communication.
+\end{theorem}
+
+By Schmidt decomposition, Theorem~\ref{thm:main} covers every pure
+two-qubit state that is neither a product nor maximally entangled.
+The finite measurement sets depend on the known state.
+We do not claim that two PR boxes are sufficient, nor that two bits of
+classical communication are needed. The latter resource is different
+from a PR box, and the one-bit simulation question is not settled here.
+
+\section{Deterministic one-box wirings}
+In a finite scenario all shared and private classical randomness can be
+sampled in advance. Conditioned on this seed, each local setting
+determines a bit input to the box and a deterministic Boolean map of
+the returned bit. A strategy not using the box can query a dummy input
+and ignore its output. Thus the allowed behaviour is a convex mixture of
+finitely many deterministic local wirings of one PR box.
+
+Use signs $+,-$ for final outputs. For any deterministic wiring, its
+local plus probability $m(v)$ at a setting $v$ is $0$, $1/2$ or $1$.
+Every joint event probability is also $0$, $1/2$ or $1$, since the
+underlying PR pair has two equally likely outcomes. The marginals are
+independent of the distant setting. Thus, for opposite-party settings
+$u,v$,
+\begin{equation}\label{eq:mono}
+ P(u=+,v=-)=0\quad\Longrightarrow\quad m(u)\leq m(v).
+\end{equation}
+If both marginals are $1/2$, the same zero implies perfect equality.
+
+Call a local setting active when its output map is nonconstant. It then
+has local plus probability $1/2$ and may be specified by an input bit $f$
+and an output sign $\sigma$: Alice returns $\sigma(-1)^U$.
+For Bob's type $(g,\tau)$ the joint output product is
+$\sigma\tau(-1)^{fg}$. Hence the bipartite graph of perfectly equal
+active types has eight vertices and is exactly the cycle
+\begin{equation}\label{eq:cycle}
+\begin{split}
+ A(0,+),\ B(0,+),\ A(1,+),\ B(1,-),\\
+ A(0,-),\ B(0,-),\ A(1,-),\ B(1,+)
+\end{split}
+\end{equation}
+in the displayed cyclic order. Each vertex has precisely the two
+listed neighbors. Reversing the outcome sign while keeping the input
+bit and party sends a type to its antipodal cycle vertex.
+
+Orient the cycle, and define the integer displacement $D(P)$ of a path
+$P$ to be the sum of its directed steps, each $+1$ or $-1$.
+If one replaces a single internal path vertex, preserving adjacency
+to both its neighbors, displacement does not change:
+the two length-two paths form a closed walk of length four, whose
+displacement is a multiple of eight of magnitude at most four.
+The displacement of a path between antipodal vertices is congruent
+to four modulo eight and is nonzero.
+
+\section{A finite one-box inequality}
+Fix positive integers $N,C$. Use grid vertices
+\[
+ v_{r,j},\qquad 0\le r\le 2N,\quad 0\le j\le C,
+\]
+with even rows assigned to Alice and odd rows to Bob. Also use a Bob
+setting $z$ and the same setting with its output reversed, denoted
+$-z$. The last-column setting $v_{r,C}$ is the first-column setting
+$v_{2N-r,0}$ with its output reversed. Row reflection preserves party.
+These are relabelings of the same measurements, not independent
+free inputs. The actual representative finite scenario is
+\[
+ \{0,\ldots,N\}\times\{0,\ldots,C-1\}
+ \quad\text{and}\quad
+ (\{0,\ldots,N-1\}\times\{0,\ldots,C-1\})\sqcup\{z\}.
+\]
+For each adjacent row pair, include edges from every column to the
+same column above, and both diagonals across every adjacent column
+pair. Direct these edges upward; their endpoints may belong to either
+party in either order. Also include the end edges from $-z$ to each
+$v_{0,j}$ and each $v_{2N,j}$ to $z$. All edges are bipartite.
+
+Let $\upbad$ be the sum of $P(\text{lower}=+,\text{upper}=-)$ over all
+upward edges, together with the sum of ordinary mismatch probabilities
+over all end edges. This is a linear functional of the representative
+probability table (reversed copies are read with the corresponding
+outcomes exchanged).
+
+\begin{lemma}[The one-box grid bound]\label{lem:grid}
+Every behaviour simulable with one PR box and shared randomness obeys
+\begin{equation}\label{eq:ineq}
+ 1-P(B_z=+)\ \leq\ 2\upbad.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It is enough to prove the inequality on a deterministic wiring.
+If any summand in $\upbad$ is positive, then $\upbad\ge1/2$, which
+immediately gives \eqref{eq:ineq}. Suppose instead $\upbad=0$.
+The end equalities and \eqref{eq:mono} imply, for every column $j$,
+\[
+ 1-m(z)=m(-z)=m(v_{0,j})
+ \le \cdots \le m(v_{2N,j})=m(z).
+\]
+In particular $m(z)\ge1/2$. If $m(z)=1$, the claimed inequality
+holds. Otherwise $m(z)=1/2$, and every grid vertex and both poles are
+active. Every grid and end edge is therefore a positive correlation,
+and each column defines a path $P_j$ in the cycle \eqref{eq:cycle}
+from the common south-pole type to the common north-pole type.
+
+For adjacent columns, replace the internal vertices of the first
+path one at a time by their partners in the next column. The
+same-column and diagonal edges ensure that all intermediate paths
+remain valid, including the end edges. By the four-step observation,
+$D(P_0)=\cdots=D(P_C)$.
+Yet the imposed outcome reversals identify $P_C$ with the antipodal
+translation of the reversal of $P_0$. Translation preserves
+displacement and reversal negates it, so $D(P_C)=-D(P_0)$.
+Their common value must vanish. This is impossible because the two
+fixed pole types are antipodal, and a path between them has displacement
+four modulo eight. Hence the balanced case was impossible, completing
+the proof.
+\end{proof}
+
+The combinatorial argument does not use continuity of a simulator.
+In particular all settings in Lemma~\ref{lem:grid} are finite.
+
+\section{The quantum witness}
+For the given $q$ write
+\[
+ s=\frac{1-q^2}{1+q^2},\qquad t=\frac{2q}{1+q^2}.
+\]
+Here $s,t>0$, $s<1$, $t\le1$ and $s^2+t^2=1$.
+For unit Bloch vectors $x,y$ and outcome signs $a,b$, local
+Pauli projectors on $|\psi_q\rangle$ give
+\begin{equation}\label{eq:born}
+ p(a,b\mid x,y)=\frac{1+a s x_3+b s y_3+
+ ab(t x_1y_1-t x_2y_2+x_3y_3)}4.
+\end{equation}
+This is the ordinary joint Born table, not a projected correlation
+relaxation.
+
+For $i\in\Z$ set $Q_i=q^i$ and
+\[
+ h_i=\frac{1-Q_i^2}{1+Q_i^2},\qquad
+ u_i=\frac{2Q_i}{1+Q_i^2}.
+\]
+We have $u_i>0$, $h_i^2+u_i^2=1$, $h_{-i}=-h_i$ and $u_{-i}=u_i$.
+The steering step towards the north pole satisfies
+\begin{equation}\label{eq:hardy}
+ h_{i+1}=\frac{h_i+s}{1+s h_i},\qquad
+ u_{i+1}=\frac{t u_i}{1+s h_i}.
+\end{equation}
+This follows directly from $Q_{i+1}=qQ_i$ and is the usual Hardy
+latitude relation.
+
+Choose unit circle vectors $w_0,\ldots,w_C\in\R^2$ with
+$w_C=-w_0$. At row $r$, put $i=r-N$. The Bloch vector is
+\[
+ (u_i w_{j,1},u_i w_{j,2},h_i)
+\]
+on Alice's rows and $(u_i w_{j,1},-u_i w_{j,2},h_i)$ on Bob's rows.
+Bob's pole is $z=(0,0,1)$. The antipodal identifications of the
+previous section hold exactly. The reflection in the second
+coordinate ensures that the same formula applies to either party
+orientation of an upward edge.
+
+The directed probability for an edge from columns $j$ to $k$ at
+successive latitude indices $i,i+1$ is
+\[
+ \frac{1+s(h_i-h_{i+1})-h_i h_{i+1}-t u_i u_{i+1} w_j\cdot w_k}{4}.
+\]
+By \eqref{eq:hardy},
+\[
+ h_i h_{i+1}+t u_i u_{i+1}
+ =1-\frac{s^2u_i^2}{1+s h_i}=1+s(h_i-h_{i+1}).
+\]
+Thus each same-column upward edge contributes zero, and a diagonal
+edge contributes exactly
+\[
+ \frac{t u_i u_{i+1}(1-w_j\cdot w_k)}4.
+\]
+Every end edge contributes mismatch probability $(1-h_N)/2$.
+Writing $C=2m$, the right-hand side of \eqref{eq:ineq} is therefore
+\begin{equation}\label{eq:R}
+ R=t\left(\sum_{i=-N}^{N-1} u_i u_{i+1}\right)
+       \left(\sum_{j=0}^{2m-1}(1-w_j\cdot w_{j+1})\right)
+       +2(2m+1)(1-h_N).
+\end{equation}
+Its left-hand side is
+\begin{equation}\label{eq:L}
+ L=\frac{1-s}{2}=\frac{q^2}{1+q^2}>0.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $j=0,\ldots,m$, use the rational unit circle grid
+\[
+ w_j=\left(\frac{1-(j/m)^2}{1+(j/m)^2},
+           \frac{2(j/m)}{1+(j/m)^2}\right).
+\]
+For $j=m,\ldots,2m$, use the 90-degree rotation of the same
+formula at $j-m$. Both definitions agree at $j=m$; the final
+vector is $-w_0$. Two stereographic circle points at real parameters
+$a,b$ have dot deficiency
+\[
+ 1-w(a)\cdot w(b)=\frac{2(a-b)^2}{(1+a^2)(1+b^2)}.
+\]
+Thus the azimuth sum in \eqref{eq:R} is at most $4/m$.
+The Hardy step also gives the elementary telescoping identity
+\[
+ s u_i u_{i+1}=t(h_{i+1}-h_i).
+\]
+Consequently $\sum_{i=-N}^{N-1}u_i u_{i+1}
+=(t/s)(h_N-h_{-N})\le 2/s$. Finally
+$1-h_N=2q^{2N}/(1+q^{2N})\le2(q^2)^N$. Combining the estimates,
+\[
+ R\le\frac{8}{s m}+4(2m+1)(q^2)^N.
+\]
+First choose a positive integer $m>16/(sL)$. Then choose $N\ge1$
+large enough that $4(2m+1)(q^2)^N<L/2$, which is possible because
+$0<q^2<1$. The resulting finite projective-measurement scenario has
+$R<L$ and violates Lemma~\ref{lem:grid}. Therefore no one-PR
+simulation can reproduce its joint probabilities.
+\end{proof}
+
+\section{Scope}
+The proof resolves the complete pure-state intermediate-entanglement
+question posed by Gisin, rather than establishing one more range of
+Schmidt parameters. It also constructs finite separating inequalities.
+Their size is state-dependent, and the bounds used here are not
+optimized for experiment. The maximally entangled endpoint is not a
+counterexample: its steering shift is zero, and $s>0$ is essential to
+the latitude estimate. A product state is local and has $L=0$.
+The eight-cycle argument is specific to a single PR box; no conclusion
+for arbitrary two-box wirings follows from it.
+
+\section*{Exact formal verification}
+The accompanying Lean 4.36 source gives the theorem
+\begin{quote}\small\ttfamily
+AllPartialPR.all\_partial\_no\_one\_PR
+\end{quote}
+for every real $q$ with $0<q<1$. Its conclusion is the existence of
+positive integers $N,m$ such that the actual finite complex Born table
+\texttt{target q N m} is not in \texttt{OnePR}, the convex-mixture
+model of arbitrary local Boolean wire maps of the two PR outputs.
+The source verifies Hermiticity, idempotence and completeness of the
+qubit projectors, the unnormalized ket norm and Born expectation,
+and the entire finite wiring and geometry argument. The trusted
+axioms are only Lean's standard \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The file
+\texttt{PRSolution.lean} has the SHA-256 digest beginning
+\texttt{0993bc382ee14f7c0}. See the source archive's exact replay
+log and pinned toolchain for independently reproducible checks.
+
+\paragraph{AI disclosure.}
+The mathematical investigation, proof development and formalization
+were carried out with OpenAI's Codex and related AI reasoning tools.
+The exact proof and source are provided to permit independent checks.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{cerf}
+N. J. Cerf, N. Gisin, S. Massar and S. Popescu,
+\emph{Simulating maximal quantum entanglement without communication},
+Phys. Rev. Lett. \textbf{94}, 220403 (2005).
+\href{https://doi.org/10.1103/PhysRevLett.94.220403}{doi:10.1103/PhysRevLett.94.220403}.
+
+\bibitem{bgs}
+N. Brunner, N. Gisin and V. Scarani,
+\emph{Entanglement and non-locality are different resources},
+New J. Phys. \textbf{7}, 88 (2005).
+\href{https://arxiv.org/abs/quant-ph/0412109}{arXiv:quant-ph/0412109}.
+
+\bibitem{bsg}
+N. Brunner, V. Scarani and N. Gisin,
+\emph{Bell-type inequalities for non-local resources},
+J. Math. Phys. \textbf{47}, 112101 (2006).
+\href{https://arxiv.org/abs/quant-ph/0603094}{arXiv:quant-ph/0603094}.
+
+\bibitem{gisin}
+N. Gisin,
+\emph{Bell inequalities: many questions, a few answers},
+arXiv (2007), \S III.C, question 2; published in W. C. Myrvold
+and J. Christian (eds.), \emph{Quantum Reality, Relativistic Causality,
+and Closing the Epistemic Circle}, Springer (2009), pp.125--138.
+\href{https://arxiv.org/abs/quant-ph/0702021}{arXiv:quant-ph/0702021}.
+\href{https://doi.org/10.1007/978-1-4020-9107-0_9}{doi:10.1007/978-1-4020-9107-0\_9}.
+
+\bibitem{rbg}
+D. Rosset, J.-D. Bancal and N. Gisin,
+\emph{Classifying 50 years of Bell inequalities},
+J. Phys. A: Math. Theor. \textbf{47}, 424022 (2014).
+\href{https://doi.org/10.1088/1751-8113/47/42/424022}{doi:10.1088/1751-8113/47/42/424022}.
+
+\bibitem{urias}
+J. Ur\'ias and J. M. M\'endez Mart\'inez,
+\emph{Maximally nonlocal Clauser--Horne--Shimony--Holt scenarios},
+Sci. Rep. \textbf{8}, 7128 (2018), Section 5.
+\href{https://doi.org/10.1038/s41598-018-24970-3}{doi:10.1038/s41598-018-24970-3}.
+
+\bibitem{bgps}
+N. Brunner, N. Gisin, S. Popescu and V. Scarani,
+\emph{Simulation of partial entanglement with nonsignaling resources},
+Phys. Rev. A \textbf{78}, 052111 (2008).
+\href{https://arxiv.org/abs/0803.2359}{arXiv:0803.2359}.
+
+\bibitem{pbg}
+S. Portmann, C. Branciard and N. Gisin,
+\emph{Local content of all pure two-qubit states},
+Phys. Rev. A \textbf{86}, 012104 (2012).
+\href{https://arxiv.org/abs/1204.2982}{arXiv:1204.2982}.
+
+\bibitem{twb}
+Z. Tang, X. Wang and G. Bai,
+\emph{Finite nonsignalling resources suffice to simulate entangled qubits},
+preprint (2026).
+\href{https://arxiv.org/abs/2610.32319}{arXiv:2610.32319}.
+\end{thebibliography}
+\endgroup
+\end{document}
