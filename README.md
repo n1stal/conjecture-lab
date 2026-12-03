@@ -6,6 +6,10 @@ Open mathematical research in discrete mathematics and quantum science. We pursu
 
 [Open research notebooks](research/README.md) · [Research papers](papers/README.md) · [Complete catalogue](results-index.md) · [Project page](https://nist.al/projects/conjecture-lab/) · [Citation guide](docs/provenance.md)
 
+## Latest research milestone
+
+**[Frankl’s union-closed families](research/frankl-union-closed.md):** every family has an element of frequency strictly greater than 0.38318; the universal infimum is at least 0.38318. The full 1/2 conjecture remains open. [Mathematical paper](papers/frankl-union-closed/paper.pdf) · [LaTeX](papers/frankl-union-closed/paper.tex) · [Strict Lean certificate and independent archive audit](research/frankl-bound-38318/README.md). Not registered or peer reviewed.
+
 <!-- BEGIN CITABLE CATALOGUE -->
 
 ## Featured and citable research results
