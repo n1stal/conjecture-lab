@@ -17,6 +17,17 @@ We aim for full solutions to consequential problems. A notebook stays available 
 | [Bipartite Bell facets and quantum advantage](bell-facet-violation.md) | Quantum foundations | Open | Physical coherent-block perturbations and facet geometry |
 | [IDP lattice simplex unimodality](idp-simplex-unimodality.md) | Discrete geometry | Open | Zero-sum codes, residue enumerators, structural decompositions |
 
+## Additional checked investigations
+
+These are existing citable results with precise scopes, retained in the full catalogue rather than featured on the front page. They are **not** being reclassified as open or deleted.
+
+| Investigation | Scope and status |
+| --- | --- |
+| [Hegarty–Ognissanti dilate stability](../catalogue/hegarty-ognissanti-dilates.md) | The uniform positive dilate bound is proved; the stability implication uses the published asymptotic result as an explicit premise. [Paper](../papers/hegarty-ognissanti-dilates/paper.pdf). |
+| [Fractional planar vertex-arboricity](../catalogue/fractional-planar-arboricity-sharp.md) | Full counterexample and sharp bipartite planar supremum; a completed specialist result, not an open notebook. [Paper](../papers/fractional-planar-arboricity-sharp/paper.pdf). |
+
+The [complete catalogue](../results-index.md) preserves all existing checked results, including scoped progress, prior-work formalizations and full resolutions.
+
 ## How to read these notebooks
 
 - **Working argument / proof sketch:** mathematical reasoning recorded for further scrutiny. It is not automatically formalized, externally reviewed or a new theorem in the literature.
