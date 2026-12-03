@@ -2,7 +2,7 @@
 
 **Jaime Nistal · AI research and formalization: OpenAI Codex**
 
-**Scope.** Full four-family maximal proper weak-order degeneration classification for every finite projective plane and affine plane of order≥3; includes non-Desarguesian planes, exact labelled counts and order-two affine correction (four coloop degenerations).
+**Scope.** Full four-family maximal proper weak-order degeneration classification for every finite projective plane and affine plane of order≥3; includes non-Desarguesian planes, exact labelled counts and order-two affine correction (four coloop degenerations). The projective no-rainbow three-color lemma is earlier work (Bérczi–Schwarcz–Yamaguchi, Theorem 3.7); the affine extension and maximal weak-degeneration argument are separate.
 
 **Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
@@ -15,6 +15,9 @@ A registry listing is not independent human peer review.
 
 ## Original source and attribution
 - [Conjecture 7.5](https://arxiv.org/abs/2504.16632v2)
+
+## Statement and platform acknowledgements
+- [Kristóf Bérczi, Tamás Schwarcz and Yutaro Yamaguchi](https://arxiv.org/html/1911.10485v2#S3.SS3) — Prior projective-plane classification. Theorem 3.7 already proves the no-rainbow three-color singleton or line-complement classification in arbitrary finite projective planes; our Section 2 is an independent reproof, not a new projective coloring theorem. The affine extension is separately proved. Thanks to Fatemeh Mohammadi for pointing to this reference.
 
 ## Lean declarations
 
