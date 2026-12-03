@@ -8,7 +8,7 @@ Open mathematical research in discrete mathematics and quantum science. We pursu
 
 ## Latest research milestone
 
-**[Frankl’s union-closed families](research/frankl-union-closed.md):** every family has an element of frequency strictly greater than 0.38318; the universal infimum is at least 0.38318. The full 1/2 conjecture remains open. [Mathematical paper](papers/frankl-union-closed/paper.pdf) · [LaTeX](papers/frankl-union-closed/paper.tex) · [Strict Lean certificate and independent archive audit](research/frankl-bound-38318/README.md). Not registered or peer reviewed.
+**[Frankl’s union-closed families](research/frankl-union-closed.md):** every family has an element of frequency strictly greater than 0.38318; the universal infimum is at least 0.38318. The full 1/2 conjecture remains open. A same-day independent preprint by Xuyang Peng reports a stronger bound, 0.384521259966797796…, with [Lean source](https://github.com/Galuisss/frankl-verification); our result is not a current record. [Mathematical paper](papers/frankl-union-closed/paper.pdf) · [LaTeX](papers/frankl-union-closed/paper.tex) · [Strict Lean certificate and independent archive audit](research/frankl-bound-38318/README.md). Not registered or peer reviewed.
 
 **[Absolute Schmidt-number-two purity ball](papers/schmidt-two-purity-ball/paper.pdf):** for every finite bipartite system of total dimension D>2, purity ≤1/(D−2) guarantees Schmidt number ≤2 after all global unitaries. [Exact Lean certificate](research/schmidt-two-purity-ball/README.md). Independently mathematically audited; not registered or peer reviewed. No sharpness claim.
 

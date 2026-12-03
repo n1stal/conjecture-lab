@@ -236,3 +236,7 @@ The argument combines independent, sequentially coupled, and status-conditioned 
 - [Reproducibility instructions and exact source archive](frankl-bound-38318/README.md)
 
 The [November 2026 Quantavane announcement](https://quantavane.com/major-results/union-closed-sets-conjecture/) gives 0.38317525996679…; our rational bound is slightly larger than that announced value. This is a comparison to the identified public announcement, not a claim of global priority or a proof of the full Frankl conjecture. The new theorem has not yet undergone Palomar or human peer review. The open notebook remains the primary location for further strengthening and unresolved approaches.
+
+### Same-day literature update (3 December 2026)
+
+Xuyang Peng, [*Frequent elements in union-closed families via random prefixes and coupled unions*](https://hexagonmath.org/2612.00255), reports a universal bound above 0.384521259966797796…, with [accompanying Lean proof](https://github.com/Galuisss/frankl-verification). This exceeds the bound established here. We preserve our original 0.38318 theorem, manuscript and certificate as an independently developed approach, without claiming a record. Current research is investigating the random-prefix coupling and its possible strengthening; we have not independently cold-replayed Peng’s full formal proof.
