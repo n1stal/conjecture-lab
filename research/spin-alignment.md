@@ -103,3 +103,13 @@ The same orbit also gives the equality cases in the [known global purity compari
 ## 3 December 2026: reducing qubit spin alignment to real singlets
 
 [Detailed reduction to completely mixed erased noise and real singlets](spin-alignment-singlet-reduction-20261203.md). The tensor-and-reference construction reduces the original qubit entropy question to a narrower family of physical retained states with only sublinear entropy overhead; it leaves arbitrary singlet multiplicity states and does not solve the global inequality. This is a working mathematical reduction, not Lean-verified.
+
+### 3 December 2026: exact subsingleton-mask entropy
+
+For the source-model family in Leditzky et al., [arXiv:2202.08380v2](https://arxiv.org/abs/2202.08380v2), section 6, when the retained mask has at most one qubit (including an optional empty mask), the exact minimum is \(h(rq)+rqH(p)\), where \(q\) is the smaller eigenvalue of the common qubit background state, \(r\) the total singleton probability, and \(p\) the conditional singleton distribution. Arbitrary mixed retained states and common spectator registers are included. Aligned products attain the bound. The actual finite complex matrix formulation and attainment passed a fresh strict 24-module Lean replay with the three standard axioms only.
+
+- [Written proof](spin-singleton-exact/PROOF-SINGLETON.md)
+- [Formalization and replay](spin-singleton-exact/FORMALIZATION.md)
+- [Source and scope audit](spin-singleton-exact/SOURCE-AUDIT.md)
+
+This is a restricted-family theorem in the ongoing spin-alignment research programme; the unrestricted conjecture remains open. It is not an additional full-conjecture resolution.
