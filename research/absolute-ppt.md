@@ -85,3 +85,13 @@ The [ordinary-PPT sharp distance proof](ppt-ball-contact-replay/PROOF-NOTES.md) 
 The earlier ordinary-PPT distance theorem now has a complete independently replayed contact classification. For every finite complex bipartite system with both local dimensions at least three, the nearest points in the closure of the PPT-entangled states, at the classical Gurvits–Barnum radius, are exactly the normalized complements of product rays. The same holds for the closure of states whose own matrix and partial transpose are positive definite. Entangled-ray complements instead have a relative separable neighborhood in the positive semidefinite cone.
 
 Read the [six-page mathematical manuscript](../papers/ppt-ball-contact/paper.pdf) ([LaTeX](../papers/ppt-ball-contact/paper.tex)), the [complete mathematical contact proof](ppt-ball-contact-complete/CONTACT-CLASSIFICATION.md), and the [57-module formal proof and replay](ppt-ball-contact-complete/README.md). A fresh independent replay passed on all 57 modules, including the literal physical Hilbert–Schmidt contact theorem, with only the standard three axioms. Sources, witness and formalization predecessors are explicitly credited. This supersedes the earlier note's informal-only converse; it does not settle the 2×n case or absolute PPT versus absolute separability. No registry or human-review claim.
+
+## 3 December 2026: universal Schmidt-number-two purity ball
+
+A completed related theorem establishes that every positive semidefinite complex operator X on a finite bipartite Hilbert space satisfies Schmidt number ≤2 whenever its squared Frobenius distance from the identity is ≤2. Thus any density operator of total dimension D>2 and purity at most 1/(D−2) has Schmidt number at most two after every global unitary transformation.
+
+The physical finite-sum cone, separation argument, radius theorem and absolute-purity corollary have passed strict Lean verification with only the three standard axioms; the five new modules were also freshly replayed against previously verified dependencies. This is a sufficient universal bound, not an optimality result or a solution of the absolute-PPT conjecture.
+
+- [Paper (PDF)](../papers/schmidt-two-purity-ball/paper.pdf) · [LaTeX](../papers/schmidt-two-purity-ball/paper.tex)
+- [Exact Lean source, prior-work credit and reproduction instructions](schmidt-two-purity-ball/README.md)
+- [Verification checkpoint](schmidt-two-purity-ball/REPLAY-RECEIPT.md)
