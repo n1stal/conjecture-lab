@@ -1,0 +1,14 @@
+# Linear stability for the union-closed size problem at every cardinality
+This portable source package proves a dimension-independent linear bound on the actual set symmetric difference from a literal minimum-weight family of the same size on the same ground. There is no EKL hypothesis and the family is not replaced by its weights or degrees.
+
+## Verification
+The final strict staged Lean run used only the standard axioms (propext, Classical.choice, Quot.sound). MANIFEST.json records the local source graph in topological order and selected checked object hashes, including the eleven pinned previously checked base modules. The archive has no compiled objects. The first stage did not rebuild those earlier modules. Raw logs are preserved except for FRRising, for which the independently pinned source/object digest pair is recorded. Object hashes need not agree across absolute paths/tool invocation details.
+
+To independently rebuild all project modules from source, first prepare Lean 4.36.0 and the already built matching mathlib/lake packages at the exact revision in the manifest. Run python3 replay.py --lean /path/to/lean --packages /path/to/.lake/packages --out /new/empty/replay-output on Linux with adequate physical memory. The output must initially not exist. This fresh replay is a different operation from the staged green receipt. No network request or solver is made by the checker.
+
+## Scope
+UCSizeFinal.lean proves all_cardinality_linear_stability. For every nonempty finite union-closed F, it supplies an actual union-closed G on the same ambient coordinates, same size, a coordinate-permuted explicit minimum family, globally least weight even against competitors on other finite grounds, and actual two-sided symmetric difference bounded by an absolute constant times the exact weight excess. It covers m=1 and arbitrary growth of both ambient dimension and m. The one-sided hereditary edge stability theorem used in the argument is proved locally, not assumed. This is not a proof of Frankl's half-frequency conjecture. The mathematical sharpness construction and the separate dense pure-cube corollary in the notes/manuscript are not statements certified by this particular Lean endpoint.
+
+The notes are archived mathematical development. In particular, the historical initial derivation records the status before formalization and uses the earlier published EKL theorem as an input; it is not the dependency manifest for the checked Lean theorem. The actual dependency graph below rebuilds the hereditary theorem from source.
+
+Attribution: Balla--Bollobas--Eccles, the exact minimizer; Reimer, rising intervals; Eccles, rooted compression and the open direction on general stability (arXiv:1311.2298 Section 7); Ellis--Keller--Lifshitz, the edge-isoperimetric stability theorem and method (DOI 10.19086/da.3668). No priority determination or publication follows solely from verification.

@@ -1,0 +1,747 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\setfam}{\mathcal}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\diff}{\mathbin{\triangle}}
+\newcommand{\wt}{w}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\I}{\mathcal I}
+\newcommand{\loss}{\operatorname{loss}}
+\title{Linear stability for the union-closed size problem\\at every cardinality}
+\author{Jaime Nistal}
+\date{3 December 2026\\[2mm]\small Private manuscript; main theorem formally verified}
+\begin{document}
+\maketitle
+\begin{abstract}
+Balla, Bollob\'as and Eccles determined the minimum total size of a
+union-closed family with a prescribed number of members, including
+its unique extremal shape. We prove a dimension-independent linear
+stability theorem for that minimum: for an absolute constant \(K\),
+every nonempty union-closed family of \(m\) sets is within \(K\) times
+its weight excess of a coordinate-permuted minimum-weight family of
+the same cardinality, in symmetric difference. The linear dependence
+is best possible even as the relative excess tends to zero.
+The proof uses a first rising compression to localize the support,
+a second rise with the exterior coordinates first to control the
+weight of discarded rows, and a rooted compression to align the
+literal extremizer. We give an elementary downset-specific reconstruction
+of the needed edge-isoperimetric stability input. An additional
+dense-configuration criterion implies the exact Frankl half-frequency
+property for all families sufficiently close to the minimum in weight.
+This last conclusion is restricted to the near-minimum class.
+\end{abstract}
+
+\section{Introduction and statement}
+
+For a finite family \(\F\) of finite sets, write
+\[
+m=|\F|,\qquad \wt(\F)=\sum_{A\in\F}|A|.
+\]
+A family is union-closed if \(A\cup B\in\F\) whenever \(A,B\in\F\).
+Let \(\I(t)\) denote the first \(t\) sets in colexicographic order
+(on an adequate ordered ground), and let
+\[
+W(t)=\wt(\I(t))=\sum_{j=0}^{t-1}\operatorname{popcount}(j).
+\]
+Write \(f(m)\) for the least possible weight of a union-closed
+family of \(m\) sets, with no restriction on its ambient dimension.
+Balla, Bollob\'as and Eccles \cite{BBE} determined \(f(m)\) and
+the extremal shape. For \(k=\lceil\log_2 m\rceil\), \(M=2^k\), their formula is
+\begin{equation}
+f(m)=(k+1)m-W(m)-M. \label{eq:f}
+\end{equation}
+For \(m\ge2\), on a \(k\)-coordinate ground \(J\), choose a distinguished
+coordinate \(x\in J\). The extremizer is
+\begin{equation}
+\F_m=\Pow(J)\setminus\bigl(\{x\}+\I(M-m)\bigr),
+\label{eq:canonical}
+\end{equation}
+where the colex order in \(\I(M-m)\) uses the \(k-1\) remaining
+coordinates, and \(x+\mathcal H=\{\,\{x\}\cup A:A\in\mathcal H\,\}\).
+For \(m=1\) the minimizer is \(\{\varnothing\}\).
+Only coordinate permutations and unused coordinates are involved
+in this description, not coordinate complementation.
+
+Eccles \cite[Section 7]{Eccles} discusses general size stability
+for the unique minimizer as an open direction in the author preprint,
+without proposing a separate precise conjecture for all cardinalities.
+His stability theorem for simply rooted families is an important
+precursor. Our main result is the following.
+
+\begin{theorem}[All-cardinality linear stability]\label{thm:main}
+There is an absolute constant \(K\) such that, for every nonempty
+union-closed family \(\F\) of \(m\) sets in a finite ambient cube,
+there is an embedding \(\F_m\) of the actual extremal family
+\eqref{eq:canonical} in that same ambient ground satisfying
+\[
+|\F\diff\F_m|\le K\bigl(\wt(\F)-f(m)\bigr).
+\]
+The linear order of the right-hand side cannot be improved, even
+along sequences with \((\wt(\F)-f(m))/m\to0\).
+\end{theorem}
+
+In particular this is a stability result with no lower bound on
+ambient density and no dyadic restriction. It is not the general
+union-closed sets (Frankl) conjecture. We will also prove an exact
+half-frequency corollary for families in a fixed relative neighbourhood
+of the size optimum.
+
+\section{Combinatorial inputs}
+
+A family \(\D\) is a downset if every subset of every member of
+\(\D\) is again in \(\D\). The classical edge-isoperimetric inequality
+on the cube says that the number of edges induced by a family of
+\(t\) vertices is at most \(W(t)\); for a downset its induced edge
+count equals its weight. We use the consequences
+\begin{align}
+\wt(\D)&\le W(|\D|),\label{eq:edge}\\
+W(a+b)&\ge W(a)+W(b)+\min(a,b),\label{eq:super}\\
+W(2^j+c)&=W(2^j)+W(c)+c\qquad(0\le c\le2^j),\label{eq:dyadic}\\
+W(2^j-h)&=W(2^j)-jh+W(h)\qquad(0\le h\le2^j).\label{eq:reflect}
+\end{align}
+These are standard finite cube or binary-digit identities.
+We also use \(W(2a)=2W(a)+a\) and
+\(W(2a+1)=W(a)+W(a+1)+a\).
+
+The full edge-isoperimetric stability theorem of Ellis, Keller and
+Lifshitz \cite[Theorem 1.5]{EKL} implies the following hereditary
+form. Appendix \ref{app:hered} provides a direct elementary
+reconstruction of precisely this form, to make the proof independent
+of a black-box stability theorem.
+
+\begin{lemma}[Hereditary edge stability]\label{lem:hered}
+There is an absolute constant \(L\) such that for every downset
+\(\D\) of \(t\) rows in \(2^{[n]}\), there is an origin-anchored
+coordinate-permuted colex segment \(G\) of \(t\) rows for which
+\[
+|\D\setminus G|\le L\bigl(W(t)-\wt(\D)\bigr).
+\]
+One may take \(L=2^{32769}\). In particular \(G\) is supported on
+\(\lceil\log_2 t\rceil\) coordinates when \(t>0\).
+\end{lemma}
+
+The explicit constant is intentionally generous. Its exact value
+is not the point of the theorem.
+
+Our other inputs are the following standard compression results.
+Reimer's rising map, applied in any ordering of the \(n\) coordinates,
+is a bijection \(A\mapsto u(A)\) from a union-closed family onto an
+upset \(\U\), with \(A\subseteq u(A)\); the intervals
+\([A,u(A)]=\{B:A\subseteq B\subseteq u(A)\}\) are pairwise disjoint
+\cite{Reimer,BBE}. The bitwise complements of the upper endpoints
+form a downset. We will use this construction twice, in different
+orders.
+
+A family \(\B\subseteq\Pow(J)\) is simply rooted if every nonempty
+\(A\in\B\) has an element \(x\in A\) for which the full interval
+\([\{x\},A]\) lies in \(\B\). Write \(\B_x\) for all rows with
+this genuine interval root \(x\). Complements in a cube of
+union-closed families are simply rooted \cite{BBE}.
+For a full downward compression \(d\) of a simply rooted family,
+the image is a downset, every original row loses at most one element,
+and the family weight is at most \(W(|\B|)+|\B|\).
+We will need a little more of Eccles's proof \cite[Section 4]{Eccles}:
+if
+\[
+\Delta=W(|\B|)+|\B|-\wt(\B),
+\]
+the number of unchanged rows and the number of rows with their
+entire immediate lower shadow in \(\B\) are separately at most
+\(\Delta\). We call their union the bad rows. Its cardinality is
+at most \(2\Delta\). A nonbad row belongs to a unique missing-shadow
+direction and, under compression of any simply rooted subfamily
+containing it, has the same compressed image as in the whole family.
+These properties follow from the one-deletion property and
+monotonicity of downward compression (Eccles's Lemmas 4.2--4.8).
+The usual Harris--Kleitman inequality for two downsets in a cube of
+\(Q\) points says that their intersection has size at least the
+product of their sizes divided by \(Q\).
+
+\section{Localization and the second rise}
+
+Let \(\F\subseteq\Pow([n])\) be union-closed of size \(m\ge2\), and put
+\[
+k=\lceil\log_2 m\rceil,\quad M=2^k,\quad
+E=\wt(\F)-f(m).
+\]
+For any full rise set \(T_A=[n]\setminus u(A)\) and
+\(\D=\{T_A:A\in\F\}\). This downset has \(m\) members. Put
+\(e_A=k-|A|-|T_A|\), an integer. Since the intervals are disjoint,
+\[
+\sum_{A\in\F}2^{e_A}\le M.
+\]
+The elementary function \(\psi(e)=2^e-1-e\) is nonnegative on
+integers. Equation \eqref{eq:f} therefore gives the exact deficit
+decomposition
+\begin{equation}
+E=\bigl[W(m)-\wt(\D)\bigr]
+ +\left[M-m-\sum_{A\in\F}e_A\right],
+\qquad
+\sum_{A\in\F}\psi(e_A)\le E.                 \label{eq:split}
+\end{equation}
+Both brackets are nonnegative. This also recovers the weight lower
+bound \eqref{eq:f} from rising intervals and \eqref{eq:edge}.
+
+Apply Lemma \ref{lem:hered} to the first rising downset. There is a
+\(k\)-coordinate set \(J\subseteq[n]\) such that all but at most
+\(LE\) of the upper complements \(T_A\) lie in \(\Pow(J)\).
+For any two such original rows, their projections on \(J\) must
+be distinct: if they were equal, the common projected row together
+with every exterior coordinate would lie in both rising intervals.
+Hence the actual union-closed projection
+\[
+\C=\{A\cap J:A\in\F\},\qquad c=|\C|=m-h
+\]
+satisfies \(0\le h\le LE\).
+
+Keep this \(J\), but perform the rising compression anew, with all
+exterior coordinates \([n]\setminus J\) first. Within each fixed
+original \(J\)-trace, the exterior fibre is union-closed, and after
+the exterior rises it is an upset. Each nonempty such fibre has
+exactly one exterior-top row. The remaining rises, in coordinates
+of \(J\), do not change the exterior trace. Thus precisely one
+original representative per member of \(\C\) has final \(T_A\subseteq J\).
+Call these \(c\) rows good and the remaining \(h\) rows bad.
+Importantly, we use the second rising downset in what follows;
+it need not equal the first one.
+
+Write \(S=\sum_{\text{good }A}|A\setminus J|\), the spill of these
+actual representatives. The bad upper complements form exactly
+\(\D\setminus\Pow(J)\). This family is simply rooted: any outsider
+has an exterior element, and every subset retaining that element
+is still an outsider in the downset. Hence
+\[
+\sum_{\text{bad }A}|T_A|\le W(h)+h.
+\]
+For every integer \(e\), \(e\le1+\psi(e)\) (equivalently \(2^e\ge2e\)).
+Using \eqref{eq:split} for the second rise yields
+\[
+\sum_{\text{bad }A}|A|
+=kh-\sum_{\text{bad }A}|T_A|-\sum_{\text{bad }A}e_A
+\ge(k-2)h-W(h)-E.                                  \tag{3.1}
+\]
+
+Let \(\B=\Pow(J)\setminus\C\) and \(b=M-c=M-m+h\).
+Its rooted deficit is
+\(\Delta=W(b)+b-\wt(\B)\ge0\). Set
+\(\widehat f_k(t)=(k+1)t-W(t)-M\), with the fixed \(k\) from the
+original family. Binary reflection \eqref{eq:reflect} gives
+\[
+\wt(\C)=\widehat f_k(c)+\Delta.
+\]
+We deliberately use \(\widehat f_k(c)\), not \(f(c)\), so that there
+is no assumption about remaining in the same dyadic interval.
+The representative decomposition of the weight, (3.1), and
+superadditivity \eqref{eq:super} now give
+\begin{align*}
+S+\Delta+\sum_{\text{bad }A}|A|
+ &=E+(k+1)h-[W(m)-W(c)],\\
+S+\Delta
+ &\le 2E+3h+W(h)-[W(m)-W(c)]\\
+ &\le 2E+3h.                                        \tag{3.2}
+\end{align*}
+This is the key weight-scale estimate: the rare exterior rows cost
+only \(O(E)\) in the excess comparison, not \(O(nE)\).
+When \(\C\) is viewed as a pure family on \(J\) in the original
+ambient ground, at most \(h+S\) original rows fail to be in \(\C\):
+there are \(h\) bad rows, and each good representative that is not
+pure contributes at least one to \(S\). Thus
+\begin{equation}
+|\F\setminus\C|\le h+S.                             \label{eq:pure}
+\end{equation}
+
+\section{Concentration at one genuine root}
+
+\begin{lemma}[Linear rooted majority]\label{lem:root}
+Let \(\B\subseteq\Pow(J)\) be simply rooted and let \(J\) be nonempty.
+With \(b=|\B|\) and \(\Delta=W(b)+b-\wt(\B)\), there is \(x\in J\)
+for which
+\[
+b-|\B_x|\le R\Delta,\qquad R=129+8L.
+\]
+\end{lemma}
+
+\begin{proof}
+The empty family is immediate. Put \(r_0=\max_i|\B_i|\).
+Choose one actual root for each nonempty row and partition the
+root labels into two classes by successively placing each label's
+assigned rows into the lighter class. The resulting assigned
+counts \(a,d\) satisfy \(a+d+u=b\) and
+\(|a-d|\le r_0\), where \(u=\mathbf 1_{\varnothing\in\B}\le\Delta\).
+Let \(\B_1,\B_2\) contain all rows rooted in the respective class
+(include the empty row in both if it occurs). They are simply
+rooted subfamilies of \(\B\) with sizes at least \(a,d\).
+Every intersection row has full lower shadow. For any full downward
+compression, let \(D,D_1,D_2\) be their images. Monotonicity gives
+\(D_i\subseteq D\). If a row of \(D_1\cap D_2\) has nonbad
+preimages in both subfamilies, its two preimages must coincide;
+that shared original row would have full lower shadow, a
+contradiction. Thus every overlap row is the image of a bad row
+in one of the two subfamilies, and the compression facts give
+\[
+|D_1\cap D_2|\le4\Delta.
+\]
+Since \(W(b)-\wt(D)\le\Delta\), Lemma \ref{lem:hered}
+provides an origin cube \(Q\) with at most \(2b\) points and
+\(\ell=|D\setminus Q|\le L\Delta\).
+Put \(p_1=|D_1\cap Q|\), \(p_2=|D_2\cap Q|\).
+Harris--Kleitman on this cube gives \(p_1p_2\le8b\Delta\), while
+\(a\le p_1+\ell\) and \(d\le p_2+\ell\).
+
+Assume \(a\le d\), exchanging names if necessary.
+If \(b\le2u\) or \(b\le8\ell\), then
+\(b-r_0\le129\Delta+8\ell\) directly.
+Otherwise \(d\ge(b-u)/2>b/4\), so \(p_2\ge d-\ell>b/8\).
+The product inequality gives \(p_1\le64\Delta\).
+Consequently
+\[
+b-r_0=a+d+u-r_0\le2a+u
+\le129\Delta+2\ell\le R\Delta.
+\]
+\end{proof}
+
+\section{Aligning the actual extremizer}
+
+Apply Lemma \ref{lem:root} to the complement \(\B\) of the projected
+family. Write \(r=b-|\B_x|\le R\Delta\) for the resulting marked root.
+The true root portion has the form \(x+D_x\), where \(D_x\) is a downset
+avoiding \(x\), of size \(b-r\).
+Perform a full downward compression of \(\B\) with \(x\) first.
+Every member of \(D_x\) enters the \(x\)-absent slice on the first
+compression, or was already there; its downset property ensures it
+remains under the subsequent compressions. Thus \(D_x\subseteq D\),
+where \(D\) is the resulting downset of size \(b\).
+
+Use Lemma \ref{lem:hered} again to get an actual colex segment
+\(G\subseteq\Pow(J)\), \(|G|=b\), with
+\[
+|D\setminus G|=|G\setminus D|\le L\Delta.
+\]
+In particular \(|D_x\setminus G|\le L\Delta\) and
+\(\deg_G(x)\le |G\setminus D_x|\le L\Delta+r\).
+Let \(t=M-m=b-h\), and truncate this same colex order to its initial
+\(t\) members \(H\). Then \(|D_x\setminus H|\le L\Delta+h\).
+Since \(t\le M/2\), \(H\) has an unused coordinate. If that
+coordinate is not \(x\), swap it with \(x\). The new colex segment
+\(H'\) is supported on \(J\setminus\{x\}\), and
+\[
+|H\setminus H'|\le\deg_H(x)\le L\Delta+r.
+\]
+Indeed the swap fixes every original row not containing \(x\), since
+the other swapped coordinate was unused. Thus the literal rooted
+colex cone satisfies
+\begin{align*}
+|\B\setminus(x+H')|
+ &\le |\B\setminus\B_x|+|D_x\setminus H'|\\
+ &\le 2r+2L\Delta+h.                                  \tag{5.1}
+\end{align*}
+
+Let \(G_*=\Pow(J)\setminus(x+H')\).
+This is precisely the canonical family \eqref{eq:canonical},
+of size \(m\). It is genuinely union-closed: if the union of two
+rows were in the removed cone, at least one original row would
+contain \(x\), and its \(x\)-stripped subset would lie in the
+downset \(H'\), so that row too would be in the cone.
+The weight identity \eqref{eq:f} follows by subtracting
+\(W(t)+t\) from the full cube weight, using \eqref{eq:reflect}.
+It is therefore a global minimum-weight comparator, not just an
+approximation in cardinality.
+
+Since \(|x+H'|=t\le b=|\B|\), we have
+\(|\C\setminus G_*|=|(x+H')\setminus\B|
+\le|\B\setminus(x+H')|\).
+Combine \eqref{eq:pure}, (5.1), (3.2), and \(h\le LE\) to obtain
+\[
+|\F\setminus G_*|
+\le2h+S+2r+2L\Delta
+\le \bigl[2L+(2R+2L+1)(2+3L)\bigr]E.
+\]
+The two families have the same cardinality. Their symmetric
+difference is twice the one-sided difference. Thus Theorem
+\ref{thm:main} holds, for example, with
+\[
+K=2\bigl(2L+(2R+2L+1)(2+3L)+1\bigr).
+\]
+For \(m=1\) compare to \(\{\varnothing\}\); a nonempty singleton
+row has distance two and weight excess at least one. This completes
+the proof for every positive cardinality, including all dyadic
+boundaries.
+
+\section{Sharp order of dependence}
+
+Let \(J\) have \(k\ge2\) elements and let \(x,y\) be fresh coordinates.
+The family
+\[
+\F=\Pow(J)\cup\{J+x,J+x+y\}
+\]
+is union-closed, with \(m=2^k+2\).
+The canonical minimizer has the same pure cube and the two extra
+rows \(J+x\) and \((J\setminus\{a\})+x\) for some \(a\in J\).
+The weight excess is exactly two, and the displayed comparison
+has symmetric difference two. No minimizer can have distance zero:
+the original uses \(k+2\) active coordinates while every minimizer
+uses \(k+1\).
+
+Tensor with a free \(t\)-coordinate cube on fresh coordinates.
+The weight excess and this comparison distance scale by \(2^t\);
+the canonical segment tensor identity follows directly from binary
+colex with the free bits least significant. Any competing minimizer
+omits at least one active original coordinate, which occurs in at
+least \(2^t\) rows, so the symmetric difference is at least
+\(2^{t+1}\). Hence the distance is exactly the excess \(2^{t+1}\).
+Take both \(k\) and \(t\) to infinity to get excess tending to
+infinity and relative excess tending to zero.
+
+\section{An exact half-frequency neighbourhood of the optimum}
+
+The following independent criterion uses the actual absorption of
+pure-cube rows into every exterior fibre.
+
+\begin{theorem}[Dense pure-cube configuration]\label{thm:dense}
+Let \(J\) be nonempty. If a union-closed family \(\F\) contains at
+least \(3\cdot2^{|J|}/4\) of the pure rows in \(\Pow(J)\), then
+\[
+\sum_{A\in\F}|A\cap J|\ge |J||\F|/2.
+\]
+In particular one element of \(J\) occurs in at least half of \(\F\).
+\end{theorem}
+
+\begin{proof}
+Put \(n=|J|\), \(M=2^n\), and
+\(\C=\F\cap\Pow(J)\), a union-closed family missing at most \(M/4\)
+cube rows. In any fixed exterior trace, the stripped nonempty family
+\(D\subseteq\Pow(J)\) is union-closed, and for every \(A\in D\)
+and \(S\in\C\) we have \(A\cup S\in D\).
+It suffices to show \(2\wt(D)\ge n|D|\).
+
+For every nonempty upset \(U\) in this cube, there is a coupling of
+two fair product rows \(S,T\) whose union is uniform on \(U\).
+Indeed, induct on the dimension. If the uniform \(U\)-bit has
+presence probability \(p\ge1/2\), assign joint bit probabilities
+\[
+(00,10,01,11)=(1-p,p-1/2,p-1/2,1-p),
+\]
+and use the inductive coupling on the remaining upset slice
+specified by the union bit. The absent slice is omitted if empty.
+Both complete input marginals are fair products and the union
+has the required slice law. Therefore
+\(|U\setminus\C|\le |U|/2\) by closure and the union bound.
+
+Rise \(D\) onto an upset \(U\) with \(m=|D|\).
+Write \(r_A=|u(A)\setminus A|\), \(d=\sum_A r_A\), \(s=\#\{A:r_A>0\}\).
+Every noninitial point of every rising interval lies outside \(\C\):
+otherwise absorption by its own lower endpoint would make it
+a second \(D\)-row in that interval, impossible. Hence
+\[
+H=\sum_A(2^{r_A}-1)\le M/4,\qquad d\le H.
+\]
+Every shifted top is outside \(\C\), so \(2s\le m\). Also
+\(\wt(D)=\wt(U)-d\).
+
+If \(m\le M/2\), put \(q=2^r\le m<2q\), \(m=q+c\), and
+\(j=n-r-1\ge0\).
+For \(j=0\), \(m=M/2\) and \(2d\le M/2=m\).
+For \(j\ge1\), \(2^j r_A\le(j-1)2^j+2^{r_A}\) on every shifted row.
+Sum and use \(2s\le m\), \(H\le M/4=2^{j-1}q\) to get
+\[
+2^j(2d)\le((j-1)2^j+1)m+2^jq
+\le2^j((j-1)m+2q),
+\]
+since \(m<2q\le2^jq\).
+The reflected upset is a downset of \(m\) rows; also
+\(W(m)=W(q)+W(c)+c\le rm/2+c\).
+Thus \(2\wt(U)-nm\ge nm-2W(m)\ge(j-1)m+2q\), which pays \(2d\).
+At \(j=0\) the margin is exactly \(m\).
+
+If \(M/2<m<2M/3\), the set complement of \(U\) is a downset of
+size \(b=M-m=M/4+c\), with \(0\le c\le M/4\).
+Equation \eqref{eq:dyadic} implies
+\(nb-2W(b)=M/2+(n-2)c-2W(c)\ge M/2\).
+Consequently \(2\wt(U)-nm\ge M/2\ge2d\).
+
+For \(m\ge2M/3\), \(b=M-m\le M/3\), and
+\(2W(b)\le(n-2)b\). To see it, if \(b\le M/4\) use the
+ordinary downset half-coordinate bound on an \(n-2\)-cube.
+Otherwise write \(b=M/4+c\), \(c\le M/12\), and induct in
+dimension by two using \eqref{eq:dyadic}; the small dimensions
+are immediate. The complement of \(D\) is simply rooted,
+so its weight is at most \(W(b)+b\le nb/2\), giving the
+claim for this final band. Summing over exterior traces proves
+the assertion.
+\end{proof}
+
+\begin{corollary}
+There is an absolute \(c_0>0\) such that every nontrivial
+union-closed family \(\F\) with
+\[
+\wt(\F)-f(|\F|)\le c_0|\F|
+\]
+satisfies the exact Frankl half-frequency conclusion.
+\end{corollary}
+\begin{proof}
+For \(m\ge3\), the minimizer contains a pure \((k-1)\)-cube of
+size \(M/2\ge m/2\). Theorem \ref{thm:main} and equality of the
+two family sizes show that at most \(KE/2\) such pure rows are
+missing from \(\F\). For \(E\le m/(4K)\), at least three quarters
+of this nonempty cube remain. Apply Theorem \ref{thm:dense}.
+The cases with at most two rows are immediate.
+\end{proof}
+
+\appendix
+\section{Elementary hereditary edge stability}\label{app:hered}
+
+We supply the hereditary version of the Ellis--Keller--Lifshitz
+argument. In the downset setting both the qualitative localization
+and the exact deficit budget can be expressed with elementary
+integer shifts. This appendix reconstructs a known structural
+input, not a separate claim of novelty.
+
+Let \(D\) be a downset in an \(n\)-cube, \(m=|D|\), and
+\(e(D)=W(m)-\wt(D)\ge0\). A coordinate split has nested sections
+\(U\subseteq L_0\), of sizes \(b\le a\), respectively; the degree
+of the splitting coordinate is \(b\). The deficit decomposition is
+\begin{equation}
+e(D)=e(L_0)+e(U)+W(a+b)-W(a)-W(b)-b.        \label{eq:edge-split}
+\end{equation}
+All terms on the right are nonnegative by \eqref{eq:super}.
+Reflection after set complementation, \(D^*=\{[n]\setminus A:
+A\notin D\}\), preserves the deficit and produces a downset of
+size \(2^n-m\). Its degree satisfies
+\[
+d_i(D)=m-2^{n-1}+d_i(D^*).
+\]
+
+\subsection{Two exact restriction budgets}
+
+Write \(m=P+c\) with \(P=2^k\), \(0\le c\le P\).
+If a coordinate has degree \(b\le c/2\), then
+\eqref{eq:dyadic} and \eqref{eq:super} imply
+\begin{equation}
+e(D)\ge e(L_0)+b.                              \label{eq:onepay}
+\end{equation}
+Next suppose two distinct coordinates have degrees
+\(b_i\le b_j\le m/16\), and \(b_i>c/2\).
+Let the four section sizes be \(a,b,d,f\) for \(00,10,01,11\),
+and put \(h=b+d+f\). Nesting gives \(f\le b\le d\).
+The outside-row weight is at most
+\[
+W(b)+W(d)+W(f)+h+f\le W(h)+h-b
+\]
+by two applications of \eqref{eq:super}.
+Also \(h\le2b_j\le P/4\). Define
+\(G=W(m)-W(m-h)-W(h)-h\). For \(h\le c\), \(G\ge0\).
+For \(h>c\), put \(v=h-c\). Then
+\[
+G=(k-1)v+W(c)-W(v)-W(c+v)\ge v,
+\]
+since \(c+v\le2^{k-2}\), and reflecting an interval of \(v\)
+consecutive binary labels in that \((k-2)\)-cube gives
+\(W(c+v)-W(c)\le(k-2)v-W(v)\).
+Thus
+\begin{equation}
+e(D)\ge e(D_{00})+(h-c)_++b_i/2
+\ge e(D_{00})+h/4.                            \label{eq:twopay}
+\end{equation}
+For the last inequality use \(c<2b_i\) and split at \(b_i=h/2\).
+These two exact integer budgets also hold at dyadic boundaries.
+
+\subsection{Large density localization}
+
+Fix \(\eta=2^{-12}\), \(N=32768\), and \(\kappa=2^{-32769}\).
+We show that for \(M=2^n\),
+\begin{equation}
+1/4+\eta\le m/M\le1/2,\qquad e(D)\le\kappa M
+\quad\Longrightarrow\quad
+\exists i:\ d_i(D)\le e(D),\
+2d_i(D)\le m-M/4.                              \label{eq:large}
+\end{equation}
+Use induction on \(n\). For \(n\le N\), the integer deficit is
+zero. An exact downset optimum of positive size at most half a cube
+has an unused coordinate: induct on \(n\), since if both split
+sections are nonempty and \(a>M/4\), \eqref{eq:dyadic} shows that
+the last term in \eqref{eq:edge-split} is at least
+\(\min(a-M/4,b)>0\); otherwise \(a\le M/4\), and the larger
+section is optimal on at most half of its own ground and has an
+unused coordinate, also unused in the nested smaller section.
+The one-coordinate base is immediate.
+
+For \(n>N\) put \(c=m-M/4\ge\eta M\).
+Choose a coordinate \(j\) with minimum pivot count
+\(p_j=|L_0\setminus U|=m-2d_j(D)\).
+The sum of all pivot counts is \(nm-2\wt(D)\le M+2e(D)\le2M\).
+The elementary bound \(nt-2W(t)\le2^n\) used here follows
+by reflection and induction from the smaller half-cube.
+Thus \(p_j\le2M/n\).
+
+Shift each coordinate \(i\ne j\) towards \(j\): replace a row
+\(A=T+i\) not containing \(j\) by \(T+j\) if the latter is missing.
+Ordinary coordinate shifts preserve a downset, its size and its
+weight. In the \(j\)-sections they only shrink \(L_0\) and expand
+\(U\); each move reduces the pivot count by two. Previously
+established shift-stability persists. At most \(p_j/2\le M/n\)
+rows are changed in each direction.
+
+At the resulting stable family, every pivot \(T\in L_0\setminus U\)
+is maximal in \(L_0\), and every immediate predecessor lies in
+\(U\): otherwise a shift towards \(j\) could still act.
+If at least two distinct pivots \(T,T'\) remain, with
+\(|T|\le|T'|\), remove \(T\) from \(L_0\) and add \(T'\) to \(U\).
+This is a valid downset-preserving, size-preserving trade.
+It increases weight by \(1+|T'|-|T|\ge1\), reduces pivot count by
+two and preserves stability. Repeat until there are at most one
+pivot. All improving trades together change at most \(e(D)\) rows
+in each direction, by the integrality of the true weight deficit.
+The two final sections now differ by at most one row and have
+sizes \(\lfloor m/2\rfloor,\lceil m/2\rceil\).
+The parity identities in \eqref{eq:edge-split} give zero split
+penalty, hence one section has deficit at most \(e(D)/2\).
+Both smaller-cube densities remain in \([1/4+\eta,1/2]\);
+the dyadic endpoints times \(2^{n-1}\) are integers for \(n>N\).
+Apply induction to that section.
+Its rare coordinate has degree at most \(e(D)/2\), so in the
+whole final family its degree is at most \(e(D)+1\).
+Transport back to the original family. The degree increases by
+at most the number of changed rows, giving at most
+\[
+2e(D)+1+M/n\le c/2
+\]
+by the chosen constants. Now \eqref{eq:onepay}, with base \(M/4\),
+pays that degree by the original deficit. This proves
+\eqref{eq:large}.
+
+\subsection{Small density localization}
+
+A generalized shift can remove any fixed coordinate \(i\) from a
+downset of size at most half a cube, without decreasing its weight
+or the degrees of any other coordinate. For each nonempty
+\(S\subseteq[n]\setminus\{i\}\), in increasing cardinality,
+replace every eligible row \(A\) containing \(i\) and disjoint
+from \(S\) by \((A-i)\cup S\) whenever that target is absent.
+The replacement is injective, never decreases weight, and only
+deletes \(i\)-containing rows and adds \(i\)-absent rows; thus all
+previously achieved shift-stability persists.
+The downset condition persists: a predecessor of an added target
+in a coordinate of \(S\) is already present by a smaller shift,
+and one outside \(S\) follows from the corresponding smaller source.
+If a removed source had a retained immediate superset, a smaller
+shift (when the added element is in \(S\)), or downset closure of
+the superset's target (otherwise), would force the missing target
+of the source to have been present. Finally, if any row still
+contains \(i\), the singleton \(\{i\}\) remains, and stability
+forces every \(i\)-absent row, contradicting the half-cube size.
+This proves the claim.
+
+If \(0<m/M<1/4+\eta\) and \(e(D)\le\kappa m\), repeatedly choose
+a minimum-degree coordinate and remove it by this shift.
+Each removal doubles the density, keeps \(m\) fixed, never
+increases deficit, and never decreases any remaining degree.
+At the first terminal density at least \(1/4+\eta\), the density
+is less than \(1/2+2\eta\). At least one coordinate was removed.
+If the terminal density is at most \(1/2\), \eqref{eq:large}
+gives a degree at most \(e(D)\). Otherwise apply
+\eqref{eq:large} to the reflected complement and use the degree
+identity above. In either case the terminal family has a coordinate
+of degree at most \((8\eta+\kappa)m<m/16\).
+The original degree of that surviving coordinate was no larger,
+and the first removed coordinate had minimum degree originally.
+Hence the original family has two distinct degrees at most \(m/16\).
+Combining with \eqref{eq:onepay} or \eqref{eq:twopay} yields a
+one- or two-coordinate restriction \(D_0\) losing \(h\) rows with
+\(e(D_0)+h/4\le e(D)\).
+
+\subsection{Induction to the literal colex shape}
+
+Take \(L=1/\kappa=2^{32769}\).
+Induct on \(n\), first treating all families of size at most half
+the cube in that dimension; larger sizes follow by reflected
+complement, which preserves the deficit and the colex shape.
+If \(e(D)\ge\kappa m\), any size-\(m\) colex comparator has
+one-sided distance at most \(m\le Le(D)\).
+Otherwise the large or small density localization supplies a
+restriction \(D_0\) on one or two fewer coordinates with
+\(e(D_0)+h/4\le e(D)\), \(|D_0|=m-h\).
+Inductively choose its comparator \(G_0\) with
+\(|D_0\setminus G_0|\le Le(D_0)\). Extend its coordinate order
+by putting removed coordinates last, as the most significant
+bits. The resulting colex segment \(G\) of size \(m\) contains
+\(G_0\), so
+\[
+|D\setminus G|\le h+Le(D_0)\le Le(D)
+\]
+as \(L\ge4\). Empty and full cubes are immediate. This proves
+Lemma \ref{lem:hered}.
+
+\section*{Verification and attribution statement}
+The stability assertion of Theorem \ref{thm:main}, the hereditary
+input and the exact comparison to the literal extremizer are
+formally verified in Lean 4.36.0. The final declaration is
+\path{UCSizeStability.all_cardinality_linear_stability}.
+It applies to actual finite union-closed families and asserts a
+same-ground, same-cardinality canonical competitor of globally
+minimum weight even among families on other finite grounds, with the
+stated bound on the actual set symmetric difference.
+There is no external stability axiom or numerical approximation.
+All 33 project modules were rebuilt in a fresh isolated source-only
+replay against the pinned Mathlib dependency; the kernel reports
+only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The portable source archive and exact replay receipts accompany this
+manuscript. The sharpness example and the additional dense-configuration
+theorem and its half-frequency corollary are proved mathematically in
+this manuscript, but are not separate statements of this formal
+endpoint. No peer review, publication or full Frankl resolution is
+claimed here.
+Jaime Nistal acknowledges substantial assistance from OpenAI Codex
+AI systems in developing, auditing, drafting and formalizing the
+arguments. The prior results and methods of Reimer, Balla--Bollob\'as--
+Eccles, Eccles, and Ellis--Keller--Lifshitz are essential inputs or
+precedents and are explicitly credited. A bounded literature search
+did not locate a prior statement identical to Theorem \ref{thm:main};
+this is not an exhaustive priority certification.
+
+\begin{thebibliography}{9}
+\bibitem{BBE}
+I. Balla, B. Bollob\'as and T. Eccles,
+\emph{Union-closed families of sets},
+Journal of Combinatorial Theory, Series A 120 (2013), 531--544.
+\href{https://doi.org/10.1016/j.jcta.2012.10.005}{doi:10.1016/j.jcta.2012.10.005}.
+Author preprint: \href{https://igorballa.com/nov-30-UC.pdf}{30 November 2011}.
+
+\bibitem{Eccles}
+T. Eccles, \emph{A stability result for the union-closed size problem},
+Combinatorics, Probability and Computing 25 (2016), 399--418.
+\href{https://doi.org/10.1017/S0963548315000176}{doi:10.1017/S0963548315000176}.
+Author preprint: \href{https://arxiv.org/abs/1311.2298}{arXiv:1311.2298}.
+
+\bibitem{EKL}
+D. Ellis, N. Keller and N. Lifshitz,
+\emph{On the structure of subsets of the discrete cube with small edge boundary},
+Discrete Analysis 2018:9 (2018), 29 pp.
+\href{https://doi.org/10.19086/da.3668}{doi:10.19086/da.3668}.
+\href{https://arxiv.org/abs/1612.06680}{arXiv:1612.06680}.
+
+\bibitem{Reimer}
+D. Reimer, \emph{An average set size theorem},
+Combinatorics, Probability and Computing 12 (2003), 89--93.
+\href{https://doi.org/10.1017/S0963548302005230}{doi:10.1017/S0963548302005230}.
+
+\bibitem{Harris}
+T. E. Harris, \emph{A lower bound for the critical probability in a
+certain percolation process}, Proceedings of the Cambridge
+Philosophical Society 56 (1960), 13--20.
+\end{thebibliography}
+\end{document}
+
