@@ -1,0 +1,12 @@
+module
+public import ClarisseII2Complete
+public import ClarisseII2AllK
+public import ClarisseII2RankTwo
+
+#print axioms ClarisseII2.clarisse_conjecture_II2_false
+#print axioms ClarisseII2.clarisse_II2_witness_counterexample
+#print axioms ClarisseII2.exact_conjectured_bound
+#print axioms ClarisseII2All.two_amplitude_counterexample
+#print axioms ClarisseII2All.clarisse_II2_normalized_counterexample_all_k
+#print axioms ClarisseII2All.two_pair_rank_two_counterexample
+#print axioms ClarisseII2All.clarisse_II2_rank_two_counterexample

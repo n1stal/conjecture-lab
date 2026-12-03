@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=24mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}\newcommand{\Rr}{\mathcal R}\newcommand{\D}{\mathcal D}
+\newcommand{\wt}{w_\ell}
+\title{\bfseries The critical weight of separating union-closed families}
+\author{Conjecture Lab\\[-1pt]\small Research draft for Jaime Nistal}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the first-order minimum of the $\ell$-fold weight of a separating union-closed family of $m$ subsets of an $n$-element ground set, for every fixed positive integer $\ell$, uniformly in $n$. In the critical range, the two known lower bounds contribute additively. A trimmed version of Reimer's bound applies to the rows left after a prescribed subfamily is removed, even though those rows need not be union-closed. Removing the staircase rows first resolves Conjectures 2 and 4 of Falgas-Ravry in their positive-order scope.
+\end{abstract}
+\section{The result and the conjectures}
+Let $\F$ be a family of $m$ distinct subsets of a specified $n$-element set $\Omega$. It is \emph{union-closed} if $A\cup B\in\F$ whenever $A,B\in\F$, and \emph{separating} if any distinct elements of $\Omega$ are distinguished by some member. We do not assume that $\emptyset$ belongs to $\F$ or that every element occurs. Put $\wt(\F)=\sum_{A\in\F}\binom{|A|}{\ell}$ and $d=\log_2m$.
+\begin{theorem}\label{main}
+For each fixed positive integer $\ell$, uniformly over separating union-closed families as $m\to\infty$,
+\begin{equation}\label{mainbd}
+ \wt(\F)\ge(1-o_\ell(1))\left\{\frac{m(d/2)^\ell}{\ell!}+
+                \frac{n^{\ell+1}}{(\ell+1)!}\right\}.
+\end{equation}
+The relative loss may be taken to be $3\ell(\ell+1)/d$ when $d\ge2$ and $m\ge d^3$.
+\end{theorem}
+Falgas-Ravry's constructions achieve the sum to leading order, but his lower bound is the maximum of the two terms \cite[Theorems 5 and 9]{fr}. Together these results determine the first-order minimum for every realizable pair. The upper construction is his; the lower bound here does not depend on it.
+
+For $\ell=1$ and $n=(c+o(1))\sqrt{md}$ at fixed $c>0$, \eqref{mainbd} gives $w_1(\F)\ge(1+c^2)md/2+o(md)$, \cite[Conjecture 2, p.~9]{fr}. For fixed $\ell\ge1$, let $n=c(m)m^{1/(\ell+1)}d^{\ell/(\ell+1)}(1+o(1))$. Then
+\[
+ \wt(\F)\ge (1-o_\ell(1))m d^\ell
+ \left(\frac{1}{2^\ell\ell!}+\frac{c(m)^{\ell+1}}{(\ell+1)!}\right),
+\]
+as proposed in \cite[Conjecture 4, p.~13]{fr}. The scale is the one identified after Theorem~9 there. No uniform positive lower bound or uniform upper bound on $c(m)$ is needed: a relative error on one nonnegative summand is at most the same relative error on their sum.
+
+\newpage
+\section{Trimming a union-closed family}
+\begin{lemma}[Trimmed Reimer inequality]\label{trim}
+Let $\F$ be union-closed with $m$ members. Every $\Rr\subseteq\F$ with $r$ members satisfies
+\[
+ \sum_{A\in\Rr}|A|\ge r\log_2r-\tfrac12 m\log_2m ,
+\]
+where $0\log_2 0=0$. The subfamily $\Rr$ need not be union-closed.
+\end{lemma}
+\begin{proof}
+Reimer's rising map \cite{reimer} gives a bijection $A\mapsto U_A$ onto an up-set, with $A\subseteq U_A$ and pairwise disjoint intervals $[A,U_A]$. See also \cite[Theorem 4]{bbe}; we recall the proof on page~\pageref{compress}. The complements $D_A=\Omega\setminus U_A$ form a down-set $\D$ of size $m$. In the fair Boolean cube $[A,U_A]$ has mass $2^{-|A|-|D_A|}$. For $r>0$, disjointness and arithmetic-geometric mean give
+\[
+ 1\ge\sum_{A\in\Rr}2^{-|A|-|D_A|}
+ \ge r\,2^{-\sum_{A\in\Rr}(|A|+|D_A|)/r}.
+\]
+Thus $\sum_{\Rr}(|A|+|D_A|)\ge r\log_2r$.
+
+For completeness, a down-set satisfies $\sum_{D\in\D}|D|\le m\log_2m/2$. Split on one coordinate, deleting that coordinate from the upper slice. The resulting down-sets have sizes $m_0\ge m_1$. By induction their total sizes sum to at most $(m_0\log_2m_0+m_1\log_2m_1)/2$; restoring the coordinate costs $m_1$. The resulting bound is precisely the inequality $h_2(m_1/m)\ge2m_1/m$, with binary entropy in bits. This is its concavity chord on $[0,1/2]$. The empty family and empty ground set are immediate. The complements indexed by $\Rr$ are distinct members of $\D$, so their total size is likewise at most $m\log_2m/2$. Subtract.
+\end{proof}
+\begin{lemma}[Staircase, {\cite[Lemma 2]{fr}}]\label{stair}
+A separating union-closed family contains $n-1$ distinct rows of total $\ell$-fold weight at least $\binom n{\ell+1}$, for $n\ge1$.
+\end{lemma}
+\begin{proof}
+Order the coordinates by nondecreasing frequency. For $i<j$, some row contains $j$ but not $i$: otherwise the incidence column of $j$ is contained in that of $i$, and the frequency order gives equality, contrary to separation. For $i<n$ let $A_i$ be the union of the rows missing $i$. At least one exists, so $A_i\in\F$. It misses $i$ and contains all larger coordinates. The $A_i$ are therefore distinct and $|A_i|\ge n-i$. Sum $\binom{n-i}{\ell}$ over $1\le i<n$.
+\end{proof}
+Delete exactly these $n-1$ rows. Their staircase contribution has already been paid; only the remaining rows will support the other term. This is how double counting is avoided. The case $n=0$ cannot occur as $m\to\infty$.
+
+\newpage
+\section{A finite estimate and its uniform error}
+Write $L=d/2$ and $c_0=1/\ln2$. The tangent to $r\log_2 r$ at $r=m$, together with Lemma~\ref{trim}, yields
+\begin{equation}\label{res}
+ \sum_{A\in\Rr}|A|\ge mL-(m-r)(d+c_0),\qquad m-r=n-1 .
+\end{equation}
+At $r=0$ the right side is nonpositive. Pad the residual size list to length $m$ with zeros. Neither its total size nor its $\ell$-fold weight changes. For $k\ge0$ integral, the falling factorial bound and the tangent to $x^\ell$ at $L$ imply
+\[
+ \ell!\binom{k}{\ell}\ge(k-\ell+1)_+^\ell
+ \ge\ell L^{\ell-1}(k-\ell+1)-(\ell-1)L^\ell .
+\]
+For $\ell=1$ take $L^0=1$. Sum over the padded list and restore the staircase:
+\begin{equation}\label{finite}
+ \wt(\F)\ge\binom{n}{\ell+1}+\frac{mL^\ell}{\ell!}
+ -\frac{L^{\ell-1}}{(\ell-1)!}\big[(\ell-1)m+(n-1)(d+c_0)\big].
+\end{equation}
+
+Let $P=mL^\ell/\ell!$ and $Q=n^{\ell+1}/(\ell+1)!$. Since $m\le2^n$, $n\ge d$. The same tangent bound at order $\ell+1$ and $L=n$ shows that replacing $\binom n{\ell+1}$ by $Q$ costs at most $\ell(\ell+1)Q/n$. The first term in square brackets costs $2\ell(\ell-1)P/d$. For $d\ge2\ge c_0$, the remaining cost is at most $2ndL^{\ell-1}/(\ell-1)!$.
+
+If $n\le m/d$, this last quantity is at most $4\ell P/d$. Otherwise $n>m/d\ge d^2$ for $m\ge d^3$. Its ratio to $Q$ is at most
+\[
+ 2\ell(\ell+1)(d/n)^\ell\le 2\ell(\ell+1)/d .
+\]
+In either case the total loss is at most $3\ell(\ell+1)(P+Q)/d$. As $m\to\infty$, $d\to\infty$ and $d^3/m\to0$. This proves Theorem~\ref{main}.
+
+\paragraph{Scope.} The substantive weight orders are $\ell\ge1$. The first sentence of Conjecture~4 describes $\ell$ merely as an integer. If one includes degree zero literally, the formula is false: the $m$ nonempty initial segments of $[m]$ form a separating union-closed chain with $n=m$, $c=1$, and $w_0=m$, not $(2-o(1))m$. This boundary case is checked separately in Lean. Theorem~\ref{main} concerns neither Frankl's half-frequency conjecture nor Falgas-Ravry's Conjecture~3, which asks about one particular $\ell$-subset.
+
+\newpage
+\section*{The classical rising construction}\label{compress}
+For completeness, send each row $X$ to $X+i$ if $X+i$ is absent and otherwise keep $X$. This is injective inside each lower--upper pair. Process all coordinates once, tracking the row $U_A$ coming from $A$. The image of the $i$-step is up-closed in $i$. Up-closure in earlier coordinates is preserved: membership of an upper row of an $i$-pair is the disjunction of the old pair memberships, and membership of its lower row is the conjunction. Both are monotone. Hence the final rows form an up-set and $A\subseteq U_A$.
+
+Union with any fixed \emph{original} $B\in\F$ preserves the current image family at every stage. Initially this is union closure. If $X$ stays because $X$ and $X+i$ are both old, induction puts $X\cup B$ and $(X\cup B)+i$ in the old family, so $X\cup B$ stays. If $X$ moves, the new upper row $(X+i)\cup B$ is present because the old row $X\cup B$ was present. This proves the invariant.
+
+If $B\not\subseteq A$, no rise of $A$ can first cover $B$. Immediately before such a rise from $X$ one would have $X\cup B=X+i$, an old row by the invariant, contradicting the rule for moving. Thus $B\subseteq U_A$ implies $B\subseteq A$. Intersecting intervals $[A,U_A]$, $[B,U_B]$ would give both $B\subseteq A$ and $A\subseteq B$, hence $A=B$.
+
+\paragraph{Related work.} Rodaro's local use of rising intervals \cite[\S5]{rodaro} treats unions of principal upward ideals. The staircase-deleted residual need not be such an ideal. Bouchard's extremal theorem \cite{bouchard} counts chains of sets, not the weights defined here. A database entry marked unresolved is not evidence of bibliographic priority on its own.
+
+\paragraph{Verification and attribution.} The accompanying Lean formalization builds the rising map and staircase on actual finite sets. It checks \eqref{finite}, the uniform rate, both parametrized conjectures, and the degree-zero qualification. The matching upper bounds are cited, not claimed as new formal results. The argument and formalization were developed with AI assistance in Jaime Nistal's Conjecture Lab research programme. Kernel verification is not editorial acceptance or human peer review.
+
+\begin{thebibliography}{9}\small
+\bibitem{fr} V. Falgas-Ravry, \emph{Minimal weight in union-closed families}, Electron. J. Combin. \textbf{18} (2011), P95. \href{https://doi.org/10.37236/582}{doi:10.37236/582}.
+\bibitem{reimer} D. Reimer, \emph{An average set size theorem}, Combin. Probab. Comput. \textbf{12} (2003), 89--93. \href{https://doi.org/10.1017/S0963548302005230}{doi:10.1017/S0963548302005230}.
+\bibitem{bbe} I. Balla, B. Bollob\'as and T. Eccles, \emph{Union-closed families of sets}, J. Combin. Theory Ser. A \textbf{120} (2013), 531--544. \href{https://doi.org/10.1016/j.jcta.2012.10.005}{doi:10.1016/j.jcta.2012.10.005}.
+\bibitem{rodaro} E. Rodaro, \emph{Union-closed vs upward-closed families of finite sets}, \href{https://arxiv.org/abs/1208.5371}{arXiv:1208.5371} (2012).
+\bibitem{bouchard} C. Bouchard, \emph{Supersaturation in union-closed families of sets}, \href{https://arxiv.org/abs/2607.26425}{arXiv:2607.26425} (2026).
+\end{thebibliography}
+\end{document}

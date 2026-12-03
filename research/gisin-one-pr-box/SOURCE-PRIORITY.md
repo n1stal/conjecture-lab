@@ -1,0 +1,17 @@
+# Source and priority check (3 December 2026)
+The exact original question is Gisin, arXiv:quant-ph/0702021v2, *Bell inequalities: many questions, a few answers*, §III.C (III.3) item 2, p.5, published Springer 2009 DOI https://doi.org/10.1007/978-1-4020-9107-0_9, accessible via https://arxiv.org/html/quant-ph/0702021 (lines 145–155). It asks whether single PR fails for all partially entangled pure qubit pairs, distinguishing the known weak-entanglement obstruction and the then-open high-entanglement regime. The corresponding IQOQI Vienna catalogue Problem32 https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-many-questions-a-few-answers lists item J (one classical bit), K (two PR), L (finite-alphabet) but omits the original single-PR item2. Thus cite the original 2007 question and do not mislabel the result as 32-J/K or full 32.
+
+Primary sequence reviewed:
+- Brunner/Gisin/Scarani 2005 NJP7,88 arXiv quant-ph/0412109v5, intro and §III–IV: weak range θ≲π/7.8, not all θ.
+- Brunner/Scarani/Gisin 2006 JMP47,112101 arXiv quant-ph/0603094v1: generalized PR_N machines/M_NN22 inequalities, distinct resource budgets.
+- Brunner/Gisin/Popescu/Scarani 2008 PRA78,052111 arXiv 0803.2359: continuous-input M-box+PR protocols, Hardy latitude setting transforms.
+- Portmann/Branciard/Gisin 2012 PRA86,012104 arXiv1204.2982, conclusion lines 163–165: maximal local weight cos(2θ), one-PR insufficiency cited for weak states only, no whole intermediate result. 
+- Rosset/Bancal/Gisin 2014 *Classifying 50 years of Bell inequalities*, arXiv:1404.1306v1 https://arxiv.org/html/1404.1306v1 intro line65 explicitly says medium-entangled qubits still open and separates the one-bit question.
+- Christensen/Liang/Brunner/Gisin/Kwiat 2015 PRX5,041052, experiments for selected states/measurements, not a universal intermediate no-go.
+- Urías/Méndez Martínez 2018 Scientific Reports 8,7128, DOI https://doi.org/10.1038/s41598-018-24970-3 §5 proves a single PR suffices for every CHSH (two settings per party) setup of any partially entangled pure qubit pair. This is fully compatible with our many-setting violation and shows the setting count cannot in general be reduced to a CHSH test.
+- Renner/Quintino 2023 Quantum7,1149 arXiv2207.12457v2 intro line48 cites single PR insufficiency only for weak entanglement, then solves one-bit for a weak range and trit for all.
+- Sidajaya/Lim/Yu/Scarani 2023 Quantum7,1150 arXiv2305.19935v3 discusses exact open one-bit question and previous PR bounds. Its model is approximate, not a solution of Q1.
+- Tang/Wang/Bai arXiv2610.32319v1 Oct23 2026 intro lines46–51 cites only selected-state one-PR lower bounds; proves finite state-dependent PR count, explicitly leaves uniform/optimal cost open.
+- QIQCOP Zoo https://qiqc-op.com/problem/op_452fc7d8cc44b728 confirms two-PR question open; cited lower bounds selected states only. Its finite-alphabet entry appears stale after Tang et al.
+
+Targeted searches Dec3 for “one PR box,” all/nonmaximally/partially entangled pure qubit pairs, exact simulation, Hardy ladders and topology found no earlier complete all-angle theorem. This is evidence from primary source review, not a proof of world priority. Independent APPT audit confirmed source and complete finite argument. The strongest exact conclusion is full all-partial pure-state single-PR obstruction, with the additional single-PR content upper derived in separate grouped note. No claim for one-bit classical communication or two PR boxes.

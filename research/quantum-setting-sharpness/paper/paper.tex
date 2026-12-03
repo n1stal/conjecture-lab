@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Loc}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\detword}{\mathsf D}
+\title{The bipartite Bell setting cutoff is quantum-sharp}
+\author{Jaime Nistal}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cruzeiro and Gisin recently determined the exact nonsignalling
+measurement-setting cutoff $K=A^X-X(A-1)$ for a bipartite Bell
+scenario with $X$ Alice settings, $A$ Alice outcomes and $B$
+Bob outcomes. They left open whether this same cutoff is necessary
+for quantum behaviours for every $X,A,B\ge2$. We answer this
+question affirmatively. A two-qubit projective strategy violates
+each of their explicit maximal facets, by an elementary double-tie
+criterion. Mixing a sufficiently small amount of the violating
+strategy with a uniform mixture of the tight deterministic words
+gives a genuine finite-dimensional quantum behaviour which is
+nonlocal, but local upon removal of any one of its $K$ Bob settings.
+The argument applies to the full joint probability tables, rather
+than to a projected correlation relaxation. A complete formal
+proof in Lean is provided.
+\end{abstract}
+
+\section{Statement and setup}
+For finite setting sets $I,J$ and outcome sets $C,D$, a bipartite
+behaviour is a table $p(a,b\mid x,y)$ for $x\in I$, $y\in J$,
+$a\in C$ and $b\in D$. The local polytope $\Loc$ is the convex hull
+of deterministic tables
+\[
+ \detword(\alpha,\beta)_{xyab}
+ =\ind[a=\alpha_x]\ind[b=\beta_y],
+ \qquad \alpha:I\to C,\quad \beta:J\to D.
+\]
+Quantum behaviours are probabilities obtained from a shared finite-dimensional
+tensor-product state and local measurements according to the Born rule.
+We will use pure states and projective measurements only; grouping
+basis outcomes is permitted, including empty groups (zero projectors).
+
+Let $X=|I|$, $A=|C|$ and $B=|D|$. Cruzeiro and Gisin
+\cite[Theorem~1 and the following discussion]{cruzeiro}
+proved that if a nonsignalling behaviour is nonlocal, then it has
+a nonlocal restriction to at most
+\[
+ K=A^X-X(A-1)
+\]
+Bob settings. They exhibited nonsignalling behaviours making this
+bound sharp, and explicitly asked whether it is also sharp within
+the quantum set, for every $X,A,B\ge2$. We prove the remaining
+quantum existence statement.
+
+\begin{theorem}[Quantum sharpness]\label{thm:main}
+For every triple of integers $X,A,B\ge2$, there exists a
+finite-dimensional tensor-product quantum behaviour with $X$ Alice
+settings, $A$ Alice outcomes, precisely
+$K=A^X-X(A-1)$ Bob settings and $B$ Bob outcomes,
+which is nonlocal on the full scenario and local on each proper
+subset of the Bob settings. Real pure states and grouped real
+orthonormal projective bases suffice.
+\end{theorem}
+
+Together with the previously proved upper bound in
+\cite{cruzeiro}, Theorem~\ref{thm:main} establishes the exact
+worst-case cutoff for quantum behaviours as well.
+
+\section{A physical double-tie criterion}
+Initially Bob has two outcomes, denoted $0,1$. On deterministic
+words $s=(\alpha,b)$, any affine Bell expression (in the normalized
+nonsignalling coordinates) can be put in the form
+\begin{equation}\label{eq:score}
+ F(s)=h(\alpha)+\sum_{y\in J}b_y\ell_y(\alpha),\qquad
+ \ell_y(\alpha)=c_y+\sum_{x\in I}u_{xy}(\alpha_x),
+\end{equation}
+where $h$ is additive in the individual Alice outputs. This
+expression extends to an affine functional of the normalized raw
+probabilities: put Alice-only terms in an arbitrary opposite marginal,
+Bob-only terms similarly, and the mixed terms in their corresponding
+joint events. When convenient regard the functional as linear on all
+raw tables by representing its constant by the mass of a single
+joint table.
+
+\begin{lemma}[Double tie]\label{lem:qubit}
+Suppose $F\ge0$ on all deterministic words, and suppose two tight
+words $s=(\alpha,b)$ and $t=(\alpha',b')$ satisfy, for some
+$x_0\in I$, $y_0\in J$,
+\[
+ F(s)=F(t)=0,\qquad b_{y_0}=0,\quad b'_{y_0}=1,
+ \quad \ell_{y_0}(\alpha)=\ell_{y_0}(\alpha')=0,
+\]
+and
+$u_{x_0y_0}(\alpha_{x_0})\ne
+u_{x_0y_0}(\alpha'_{x_0})$.
+Then a two-qubit projective behaviour has $F<0$.
+\end{lemma}
+\begin{proof}
+Use the normalized state
+$\lvert\Phi_2\rangle=(\lvert00\rangle+\lvert11\rangle)/\sqrt2$.
+At a setting with real parameter $r$, take the orthonormal basis
+\[
+ v_0(r)=\frac{(1,r)}{\sqrt{1+r^2}},
+ \qquad
+ v_1(r)=\frac{(-r,1)}{\sqrt{1+r^2}}.
+\]
+Alice at $x$ reports $\alpha_x$ on basis outcome $0$ and
+$\alpha'_x$ on basis outcome $1$; Bob at $y$ reports $b_y,b'_y$
+respectively. If the two labels coincide, the two projections are
+grouped. All other outputs have zero projections. Let $r_x,q_y$
+be the two parties' parameters. Direct squaring of
+$\langle v_i(r_x),v_j(q_y)\rangle/\sqrt2$ gives the two
+equal-index probabilities $(1-d_{xy})/2$ and the two cross-index
+probabilities $d_{xy}/2$, with
+\[
+ d_{xy}=\frac{(r_x-q_y)^2}{(1+r_x^2)(1+q_y^2)}.
+\]
+Consequently the additive one-party terms in \eqref{eq:score}
+are unchanged from the average of the two tight words. The total
+score of this behaviour is
+\begin{equation}\label{eq:quantum-score}
+ F(p)=\frac12\sum_{x,y}J_{xy}d_{xy},
+ \quad
+ J_{xy}=(b'_y-b_y)
+  \bigl(u_{xy}(\alpha_x)-u_{xy}(\alpha'_x)\bigr).
+\end{equation}
+The formula remains valid for coincident reported labels.
+
+The double tie implies $\sum_x J_{xy_0}=0$, and
+$\kappa:=J_{x_0y_0}\ne0$. Set $q_{y_0}=1$, $q_y=0$ for other
+$y$, $r_{x_0}=z$, and $r_x=0$ for other $x$. Put
+$E=\sum_{y\ne y_0}J_{x_0y}$. Then $d(z,1)=1/2-z/(1+z^2)$,
+$d(z,0)=z^2/(1+z^2)$, and the column sum cancels the terms
+$1/2$ at $y_0$. Thus \eqref{eq:quantum-score} becomes
+\[
+ F(p)=\frac{Ez^2-\kappa z}{2(1+z^2)}.
+\]
+Choosing $z=\kappa/(\abs E+1)$ makes its numerator
+\[
+ \frac{\kappa^2(E-\abs E-1)}{(\abs E+1)^2}<0.
+\]
+This is an exact finite-dimensional physical violation.
+\end{proof}
+
+\section{The maximal-facet constructions}
+The following explicit families are those of Cruzeiro and Gisin
+\cite[Secs.~6--9, Eqs.~(65)--(69), (83)--(89)]{cruzeiro}.
+We recall their structure and prove the exact normal criterion
+needed for the quantum argument.
+
+Set $m_y(\alpha)=\min(0,\ell_y(\alpha))$. Suppose
+\begin{enumerate}
+ \item $h(\alpha)=-\sum_y m_y(\alpha)$ for every Alice word.
+ \item For each $y$, every additive function vanishing at all ties
+       $\ell_y(\alpha)=0$ is a real scalar multiple of $\ell_y$.
+ \item If $\sum_y\lambda_y m_y$ is additive, then all $\lambda_y$
+       are equal.
+ \item No $\ell_y$ is identically zero.
+\end{enumerate}
+The first condition makes $F$ valid, with a tight response for every
+$\alpha$ (choose each bit to minimize its term independently).
+If another expression $H=h'+\sum_y b_y\ell'_y$ vanishes on every
+tight word, switching a Bob bit at a tie forces $\ell'_y$ to vanish
+there. The second condition gives $\ell'_y=\lambda_y\ell_y$.
+Evaluating $H$ at a minimizing response for each $\alpha$ gives
+$h'=-\sum_y\lambda_y m_y$. By the third condition all coefficients
+are one scalar $\lambda$, and $H=\lambda F$ on every deterministic
+word. The fourth condition ensures that no nonzero multiple of this
+expression can ignore a Bob setting: compare two words which differ
+only in that bit at an Alice word where its slope is nonzero.
+This is the usual full ordinary Bell facet criterion in normalized
+nonsignalling coordinates, and is also enough for the direct linear
+span argument in Section~\ref{sec:mix}.
+
+\subsection{At least three Alice settings}
+Let $I=\mathbb Z/X\mathbb Z$, $C=\{0,1,\dots,A-1\}$
+with $X\ge3$. For each $i\in I$ take a line $L_i$ consisting
+of the $A$ words with coordinate $i$ free, predecessor $i-1$
+fixed to $1$, and all others fixed to $0$.
+These lines are disjoint: if $j\ne i$ and $j\ne i-1$,
+the coordinate $i-1$ has prescribed label $1$ in $L_i$ and
+$0$ in $L_j$. If $j=i-1$, use the coordinate $j-1$,
+which is distinct from both $i,j$ since $X\ge3$.
+The lines, together with all remaining singleton words, partition
+the $A^X$ words into $A^X-XA+X=K$ nonempty cells. Use one Bob
+setting per cell $T$.
+
+If $J_T$ is the set of coordinates fixed in $T$ and $c_x$ its
+prescribed symbols, put
+\[
+ \ell_T(\alpha)=\sum_{x\in J_T}\ind[\alpha_x\ne c_x]-1,
+ \qquad h=1.
+\]
+Then $m_T=-\ind[\alpha\in T]$, giving condition 1 and condition 4.
+
+For condition 2, fix a word $c$ in the cell, extending its
+prescribed values to the free coordinates. Normalize any additive
+$H$ as
+$H(\alpha)=H(c)+\sum_x(v_x(\alpha_x)-v_x(c_x))$.
+Changing a single fixed coordinate $x$ from $c_x$ to any different
+symbol gives a tie, hence its additive change is $-H(c)$.
+At a free coordinate, make one fixed mismatch elsewhere and vary
+the free coordinate arbitrarily; both words remain ties, hence
+its additive change is zero. Thus $H=-H(c)\ell_T$. Each cell has
+at least one fixed coordinate, as required.
+
+For condition 3, the weighted sum of the $m_T$ is constant on each
+cell. If additive, its separate coordinate-$i$ term must be constant
+because $L_i$ contains every value of that coordinate while the
+others are held fixed. Hence the function is constant globally.
+Since each cell is nonempty, all weights are equal.
+
+Finally any line fixes at least two distinct coordinates. Choose
+two Alice words with exactly one fixed mismatch, in different
+fixed coordinates. Both tie at that line, and one of the
+individual mismatch coefficients differs by $1$ between them.
+Choose minimizing Bob words for the two Alice words, selecting
+bits $0$ and $1$ respectively at this tied setting. They meet
+Lemma~\ref{lem:qubit}.
+
+\subsection{Exactly two Alice settings}
+Let nonzero outputs $i,j$ range over $\{1,\dots,A-1\}$. On a
+word $\alpha$ define
+$r_i=\ind[\alpha_1=i]$, $c_j=\ind[\alpha_2=j]$,
+$r=\sum_i r_i$ and $c=\sum_j c_j$. Use every pair $(i,j)$
+and one additional setting $*$, a total of
+$(A-1)^2+1=A^2-2(A-1)=K$ settings. Set
+\[
+ \ell_{ij}=-r_i+c_j,\qquad \ell_*=r+c-1,
+ \qquad h=1+(A-2)r-c.
+\]
+Here
+\[
+ m_{ij}=-r_i+r_ic_j,\qquad m_*=-1+r+c-rc.
+\]
+Their sum is $-h$, and each slope is nonzero.
+
+Any additive function $H$ on two coordinates can be normalized as
+$H(u,v)=H(0,0)+f(u)+g(v)$ with $f(0)=g(0)=0$.
+For the pair setting $(i,j)$ the ties include all
+$(u,v)$ with $u\ne i,v\ne j$, as well as $(i,j)$.
+Vanishing at the first set forces $H(0,0)=0$,
+$f(u)=0$ for $u\ne i$, and $g(v)=0$ for $v\ne j$.
+The last tie forces $f(i)=-g(j)$, giving the requisite scalar
+multiple. At $*$, the ties are exactly $(u,0)$ and $(0,v)$
+with $u,v\ne0$. Vanishing there forces all nonzero normalized
+coordinate contributions to equal $-H(0,0)$; hence
+$H=-H(0,0)\ell_*$.
+
+The four-point cross difference
+\[
+ \Delta_{ij}f=f(i,j)-f(i,0)-f(0,j)+f(0,0)
+\]
+vanishes on additive functions. Directly
+$\Delta_{ij}m_{kl}=\ind[(i,j)=(k,l)]$ and
+$\Delta_{ij}m_*=-1$, so additivity of $\sum_y\lambda_y m_y$
+forces $\lambda_{ij}=\lambda_*$ for every pair.
+
+At the star setting choose Alice words $(1,0)$ and $(0,1)$.
+They both tie, and their coordinate-$1$ slope contributions
+differ by $1$. Tight minimizing Bob responses with opposite
+bits there give the double tie, including $A=2$.
+
+\section{Locality after every deletion}\label{sec:mix}
+Fix either constructed expression $F$ and a violating
+qubit behaviour $q$ from Lemma~\ref{lem:qubit}.
+Let $T$ denote the finite nonempty set of all tight full
+deterministic words, and put
+\[
+ p_0=\frac1N\sum_{s\in T}\detword(s),\qquad N=|T|>0.
+\]
+Write $\pi_y$ for removal of Bob setting $y$. We will use
+actual raw probability tables throughout, so there are no
+hidden assumptions about the dimensions of projected quantum
+sets.
+
+\begin{lemma}\label{lem:span}
+For each $y$, the raw table $\pi_y(q)$ belongs to the
+real linear span of $\{\pi_y(\detword(s)):s\in T\}$.
+\end{lemma}
+\begin{proof}
+Any linear functional $L$ annihilating these projected tight
+tables pulls back along $\pi_y$ to an expression of form
+\eqref{eq:score} on deterministic words. This is immediate by
+expanding linear functionals as weighted sums of joint events
+and separating the two possible Bob bits. It vanishes on all
+tight words, so the normal criterion implies it equals
+$\lambda F$ on every deterministic word. As it ignores $y$
+and $\ell_y$ is not zero, $\lambda=0$. Therefore $L\pi_y$
+annihilates every deterministic table.
+
+It remains to see that this also annihilates $q$, without
+assuming any affine-hull characterization. Use the two words
+$s=(\alpha,b),t=(\alpha',b')$ of Lemma~\ref{lem:qubit}.
+Let $\alpha^{(x)}$ be $\alpha$ with coordinate $x$ changed
+to $\alpha'_x$, and $b^{(y)}$ be the analogous change of $b$.
+The raw four-word contrast
+\[
+ C_{xy}=\detword(\alpha,b)+\detword(\alpha^{(x)},b^{(y)})
+          -\detword(\alpha,b^{(y)})-\detword(\alpha^{(x)},b)
+\]
+vanishes at every setting pair except $(x,y)$. On that pair it
+is the difference between diagonal and cross-index deterministic
+events. Thus the actual Born probabilities give the raw-table
+identity
+\begin{equation}\label{eq:raw-expansion}
+ q=\tfrac12\detword(s)+\tfrac12\detword(t)
+    -\tfrac12\sum_{x,y}d_{xy}C_{xy}.
+\end{equation}
+It is a real linear combination of full ordinary deterministic
+tables. Therefore $L\pi_y(q)=0$. By finite-dimensional linear
+duality, membership in the asserted span follows.
+\end{proof}
+
+By Lemma~\ref{lem:span} choose real coefficients
+$\gamma_{y,s}$ with
+$\pi_y(q)=\sum_{s\in T}\gamma_{y,s}\pi_y(\detword(s))$.
+There is at least one remaining Bob setting, since $K\ge2$.
+Taking the total probability at any remaining setting pair
+shows $\sum_s\gamma_{y,s}=1$.
+
+Let $M=\sum_{y,s}\abs{\gamma_{y,s}}$ and choose
+\[
+ \varepsilon=\frac{1}{1+N(M+1)},\qquad
+ p=(1-\varepsilon)p_0+\varepsilon q.
+\]
+Then $0<\varepsilon<1$ and
+$(1-\varepsilon)/N=\varepsilon(M+1)$. For each deletion the
+coefficients
+\[
+ \frac{1-\varepsilon}{N}+\varepsilon\gamma_{y,s}
+  =\varepsilon(M+1+\gamma_{y,s})
+\]
+are positive and sum to $1$. They give an explicit finite local
+decomposition of $\pi_y(p)$, in all the raw joint coordinates.
+On the other hand $F(p)=\varepsilon F(q)<0$, so $p$ itself is
+nonlocal. A proper subset of Bob settings is contained in some
+one-setting deletion and hence also has a local model.
+
+\section{Physical realization and arbitrary Bob outcome count}
+The mixture just used is itself quantum. On both sides take
+a Hilbert space with mutually orthogonal one-dimensional
+flag spaces indexed by $T$, plus a two-dimensional block.
+Use the normalized pure state
+\[
+ \lvert\Psi\rangle=
+  \sum_{s\in T}\sqrt{(1-\varepsilon)/N}\,\lvert s,s\rangle
+  +\sqrt{\varepsilon}\,\lvert\Phi_2\rangle_{\mathrm{qubit}}.
+\]
+At each setting the projectors are block-diagonal: on flag $s$
+report the corresponding deterministic label, and on the qubit
+block use the grouped bases of Lemma~\ref{lem:qubit}. The
+orthogonal blocks have no cross-amplitudes, giving exactly $p$
+by the Born rule. In particular no correlation relaxation or
+infinite-dimensional limit is needed.
+
+For any $B>2$ keep Bob labels $0,1$ and give the remaining
+$B-2$ labels zero projections and probabilities. This
+embedding preserves every deletion's local model. A local
+model for the full enlarged table would induce a local model
+for the binary table by coarse-graining Bob's output to zero
+versus nonzero, contradiction. This proves
+Theorem~\ref{thm:main} for every $X,A,B\ge2$.
+
+\section*{Formal verification and attribution}
+The complete proof is formalized in Lean 4.36.0, with Mathlib
+commit \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\texttt{fc4f59e577fe}}.
+The main theorem is
+\texttt{SettingSharp.quantum\_cutoff\_sharp}. It quantifies
+over every natural $X,A,B\ge2$ and constructs a full raw
+probability function indexed by the exact finite setting and
+outcome types. The physical representation explicitly requires
+a normalized finite pure state, orthonormal local bases and
+grouped Born probabilities, and the local representation requires
+a nonnegative finite weighted deterministic mixture summing to
+one. The kernel reports only the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The original facet constructions and
+nonsignalling upper bound are credited to Cruzeiro and Gisin.
+The proof search, formalization and manuscript preparation were
+carried out with substantial OpenAI Codex assistance; no claim of
+human peer review is made.
+
+\begin{thebibliography}{9}
+\bibitem{cruzeiro} E. Zambrini Cruzeiro and N. Gisin,
+\emph{How many settings can a tight Bell inequality require?},
+\href{https://arxiv.org/abs/2611.37893v1}{arXiv:2611.37893v1}, 27 November 2026.
+\end{thebibliography}
+\end{document}

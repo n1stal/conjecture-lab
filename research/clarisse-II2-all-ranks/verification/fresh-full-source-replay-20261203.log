@@ -1,0 +1,322 @@
+Fresh source-only replay for Clarisse II.2 all-k family.
+Lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+===== 1/125 Statement.lean =====
+===== 2/125 Physical.lean =====
+===== 3/125 SparseBlocks.lean =====
+===== 4/125 SparseStates.lean =====
+'PPTBoundary.raw_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBoundary.raw_pt_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 5/125 SparseWitness.lean =====
+'PPTBoundary.raw_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 6/125 SparseDensity.lean =====
+'PPTBoundary.density_PPT_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 7/125 PurityContact.lean =====
+'PPTBoundary.PPT_entangled_purities_tend_to_GurvitsBarnum' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 8/125 StrongContact.lean =====
+'PPTBoundary.fullrank_PPT_entangled_purities_tend_to_GurvitsBarnum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+===== 9/125 SharpDistance.lean =====
+'PPTBoundary.fullrank_PPT_entangled_HS_distance_tends_to_GurvitsBarnum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+===== 10/125 ConeBridge.lean =====
+'PPTBoundary.mixedProducts_imp_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 11/125 RadiusIdentity.lean =====
+'PPTBoundary.within_scaled_ball_of_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 12/125 OmegaImports.lean =====
+===== 13/125 D5/S3/Resource/CompositeCones.lean =====
+'D5.S3.Resource.CompositeCones.separable_isPosSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S3.Resource.CompositeCones.posSemidef_blockPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 14/125 D5/S3/Resource/CompositeConeDuality.lean =====
+===== 15/125 D5/S3/Resource/EntanglementWitness.lean =====
+===== 16/125 D5/S3/Resource/SeparableConeClosed.lean =====
+===== 17/125 D5/S3/Resource/EntanglementWitnessExists.lean =====
+===== 18/125 D5/S3/Quantum/GNSMatrix.lean =====
+===== 19/125 D5/S3/Quantum/Information/PartialTraceMutualInformation.lean =====
+===== 20/125 D5/S3/Resource/SeparableConeResidualWitness.lean =====
+===== 21/125 D5/S3/Quantum/Entanglement/AbsoluteSeparability/GurvitsBarnumMoments.lean =====
+'D5.S3.Quantum.Entanglement.AbsoluteSeparability.GurvitsBarnumMoments.quadratic_product_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+===== 22/125 D5/S3/Quantum/Entanglement/AbsoluteSeparability/GurvitsBarnumBall.lean =====
+'D5.S3.Quantum.Entanglement.AbsoluteSeparability.GurvitsBarnumBall.frobSq_le_trace_sq_of_blockPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D5.S3.Quantum.Entanglement.AbsoluteSeparability.GurvitsBarnumBall.separableCone_of_frob_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+===== 23/125 BallInfimum.lean =====
+'PPTBoundary.classical_separable_of_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBoundary.actual_PPT_entangled_purity_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBoundary.actual_PPT_entangled_HS_distance_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 24/125 TangentIdentity.lean =====
+'PPTBoundary.normalized_witness_proximity' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 25/125 Detector.lean =====
+'PPTBoundary.normalized_detector_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 26/125 LimitNormal.lean =====
+'PPTBoundary.tangency_normal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 27/125 LocalContact.lean =====
+'PPTBoundary.product_hole_orbit_is_strictPPT_entangled_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 28/125 ContactNormal.lean =====
+'PPTBoundary.contact_unique_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 29/125 ModelDefs.lean =====
+===== 30/125 Moments.lean =====
+===== 31/125 Frob.lean =====
+===== 32/125 Averaged.lean =====
+===== 33/125 RankOne.lean =====
+===== 34/125 CompressionFrame.lean =====
+Matrix.IsHermitian.spectral_theorem.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) :
+  A = ((Unitary.conjStarAlgAut 𝕜 (Matrix n n 𝕜)) hA.eigenvectorUnitary) (diagonal (RCLike.ofReal ∘ hA.eigenvalues))
+Unitary.coe_star_mul_self.{u_1} {R : Type u_1} [Monoid R] [StarMul R] (U : ↥(unitary R)) : star ↑U * ↑U = 1
+Matrix.vecMulVec_mul.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalSemiring α]
+  [Fintype m] (x : l → α) (y : m → α) (M : Matrix m n α) : vecMulVec x y * M = vecMulVec x (y ᵥ* M)
+Matrix.vecMulVec_mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalSemiring α] [Fintype n]
+  (u : m → α) (v w : n → α) : vecMulVec u v *ᵥ w = MulOpposite.op (v ⬝ᵥ w) • u
+Matrix.col_diagonal.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] (d : n → α) (i : n) :
+  (diagonal d).col i = Pi.single i (d i)
+===== 35/125 EveryCompression.lean =====
+'PPTBoundary.every_compression_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 36/125 PairForms.lean =====
+===== 37/125 PairFactor.lean =====
+'PPTBoundary.form_pair_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 38/125 PairTrace.lean =====
+'PPTBoundary.pure_pair_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 39/125 Tiles.lean =====
+'PPTBoundary.tile_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 40/125 TileCoordinates.lean =====
+===== 41/125 OneOrientation.lean =====
+'PPTBoundary.phaseGram_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 42/125 SaturatingTiles.lean =====
+'PPTBoundary.saturating_tiles_dyad_or_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 43/125 SaturatingNormal.lean =====
+'PPTBoundary.saturating_blockPositive_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBoundary.physical_saturating_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 44/125 ContactShapes.lean =====
+'PPTBoundary.contact_pure_or_transpose_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 45/125 ChartPolar.lean =====
+===== 46/125 HoleChart.lean =====
+===== 47/125 ChartSpan.lean =====
+'PPTBoundary.pure_hyperplane_chart_detector_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 48/125 HoleMoments.lean =====
+===== 49/125 SymConditional.lean =====
+===== 50/125 ChartQuadratic.lean =====
+===== 51/125 KernelFace.lean =====
+===== 52/125 MovingKernel.lean =====
+===== 53/125 KernelDetector.lean =====
+===== 54/125 EntangledHole.lean =====
+'PPTBoundary.entangled_hole_psd_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 55/125 ContactNecessity.lean =====
+'PPTBoundary.contact_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 56/125 QubitStrictGap.lean =====
+'QubitCollar.uniform_gap_of_product_holes_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 57/125 QubitFrobeniusBall.lean =====
+'QubitCollar.separable_hermitian_unit_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.atMostOneSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 58/125 QubitProductFaces.lean =====
+'QubitCollar.finite_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.polar_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 59/125 QubitSchur.lean =====
+'QubitCollar.physical_qubit_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.schur_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 60/125 QubitSparseDetector.lean =====
+'QubitCollar.realBlock_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.realBlock_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.frob_localize_from_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 61/125 QubitReservoir.lean =====
+'QubitCollar.separable_reservoir' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 62/125 QubitLocalMaps.lean =====
+'QubitCollar.arbitrary_unit_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.bobExtend_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 63/125 SN2Frame.lean =====
+'SchmidtTwo.pair_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.product_frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 64/125 QubitNullSection.lean =====
+'QubitCollar.hermitian_null_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 65/125 QubitNullRigidity.lean =====
+'QubitCollar.null_identity_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 66/125 QubitEllipsoid.lean =====
+'QubitCollar.physical_ellipsoid_PPT_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 67/125 QubitSpectralBuffer.lean =====
+'QubitCollar.reserve_keeps_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 68/125 QubitCoreSplit.lean =====
+'QubitCollar.compensated_core_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 69/125 QubitRadialEndpoint.lean =====
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'QubitCollar.radial_nonsep_on_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 70/125 QubitHermitianQuadratic.lean =====
+'QubitCollar.quadratic_le_for_PPT' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 71/125 QubitKernelVectors.lean =====
+'QubitCollar.physical_first_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.physical_second_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 72/125 QubitBoundaryReduction.lean =====
+'QubitCollar.radial_double_kernel_of_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 73/125 QubitPhysicalBoundary.lean =====
+'QubitCollar.first_physical_singular_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 74/125 QubitFaceSeparation.lean =====
+'QubitCollar.separable_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.normalized_face_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 75/125 SN2Rank.lean =====
+'SchmidtTwo.unitRankTwo_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 76/125 SNkRank.lean =====
+'SchmidtTwo.unitRankK_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 77/125 SNkGammaAlgebra.lean =====
+'SchmidtTwo.balanced_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 78/125 SN2SpectralReal.lean =====
+'SchmidtTwo.spectral_radius_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 79/125 QubitWhitening.lean =====
+'QubitCollar.physical_whitening' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 80/125 QubitLocalFrame.lean =====
+'QubitCollar.frame_ppt_nonsep' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 81/125 QubitUnitaryMetric.lean =====
+'QubitCollar.frame_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 82/125 SN2SpectralBridge.lean =====
+'SchmidtTwo.witness_spectral_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.twoBP_ball_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 83/125 SNkFrame.lean =====
+'SchmidtTwo.gamma_product_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.witness_gamma_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 84/125 SNkPolyRoot.lean =====
+'SchmidtTwo.last_critical_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.repeated_critical_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 85/125 SNkGammaRoot.lean =====
+'SchmidtTwo.gamma_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.gamma_strict_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.gamma_effective_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 86/125 SNkScalarTransform.lean =====
+'SchmidtTwo.unclipped_spectral_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 87/125 SNkClipping.lean =====
+'SchmidtTwo.closest_clip_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 88/125 SNkSpectral.lean =====
+'SchmidtTwo.gamma_spectral_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 89/125 QubitGapNormalization.lean =====
+'QubitCollar.normalized_gap_from_unnormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.normalized_distance_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 90/125 SN2Complete.lean =====
+'SchmidtTwo.radial_iff_SN2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.radial_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.strict_twoBP_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.schmidtTwo_frobenius_radius_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.absolute_schmidtTwo_purity_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 91/125 SNkPhysical.lean =====
+'SchmidtTwo.kBP_ball_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 92/125 SNkCone.lean =====
+'SchmidtK.radial_iff_SNk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.radialK_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.strict_kBP_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 93/125 SNkComplete.lean =====
+'SchmidtK.PSD_SNk_of_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.schmidtK_frobenius_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.absolute_schmidtK_purity_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 94/125 ClarisseConeOps.lean =====
+'ClarisseK2.SN2_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 95/125 ClarisseScalar.lean =====
+'ClarisseK2.budgetA_low_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.budgetA_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.budgetB_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 96/125 ClarisseBudgetPointwise.lean =====
+'ClarisseK2.capBudget_A_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.capBudget_A_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.capBudget_B_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 97/125 ClarisseBudgetSum.lean =====
+'ClarisseK2.alpha_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.capBudget_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 98/125 ClarisseGram.lean =====
+'ClarisseK2.corrMatrix_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.corrMatrix_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 99/125 ClarisseBloch.lean =====
+'ClarisseK2.bloch_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.bloch_inner_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 100/125 ClarisseTwirl.lean =====
+'ClarisseK2.rayTwirl_SN2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.rayTwirl_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 101/125 ClarissePerturb.lean =====
+'ClarisseK2.symmetric_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.realPSD_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.rotate_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 102/125 ClarisseRankThree.lean =====
+'ClarisseK2.realPSD_rankThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 103/125 ClarisseAzimuth.lean =====
+'ClarisseK2.azim_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.azim_avg_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.azim_avg_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 104/125 ClarisseEnvelopeSmall.lean =====
+'ClarisseK2.small_active_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 105/125 ClarisseStar.lean =====
+'ClarisseK2.root_blochEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 106/125 ClarisseSparse.lean =====
+'ClarisseK2.sparse_block_SN2' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 107/125 ClarisseResidual.lean =====
+'ClarisseK2.residual_block_SN2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.diagonal_pure_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 108/125 ClarisseLocalFrame.lean =====
+'ClarisseK2.local_SN2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.lift_diagonal_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 109/125 ClarisseSchmidtLift.lean =====
+'ClarisseK2.pure_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 110/125 ClarisseComplete.lean =====
+'ClarisseK2.clarisse_schmidt_two_white_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.one_copy_distillability_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 111/125 ClarisseSharpness.lean =====
+'ClarisseK2.clarisse_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.trace_rankK_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.maxEntFour_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.sharp_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 112/125 ClarisseWernerEquality.lean =====
+'ClarisseK2.one_copy_equality_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 113/125 ClarisseSpectrum.lean =====
+'ClarisseK2.threshold_spectrum_SN2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.absolute_SN2_of_spectral_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseK2.abms_conjecture_one_chi_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 114/125 ClarisseLargeSharpness.lean =====
+'ClarisseK2.clarisse_sharpness_each_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 115/125 ClarisseII2Scalar.lean =====
+'ClarisseII2.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2.optimal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2.impossible_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 116/125 ClarisseII2Face.lean =====
+'ClarisseII2.saturated_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2.saturated_alternating_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 117/125 ClarisseII2Physical.lean =====
+'ClarisseII2.counter_not_SN3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2.all_filters_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2.face_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 118/125 ClarisseII2Complete.lean =====
+'ClarisseII2.clarisse_conjecture_II2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2.clarisse_II2_witness_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2.exact_conjectured_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 119/125 ClarisseII2GeneralFace.lean =====
+'ClarisseII2All.saturated_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.saturated_alternating_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 120/125 ClarisseII2GroupAlgebra.lean =====
+'ClarisseII2All.two_group_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.two_group_unscaled_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 121/125 ClarisseII2GeneralPhysical.lean =====
+'ClarisseII2All.two_group_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.face_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 122/125 ClarisseII2GeneralOptimize.lean =====
+'ClarisseII2All.choose_optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 123/125 ClarisseII2GeneralKKT.lean =====
+'ClarisseII2All.stationarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.optimum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.equal_amplitude_optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 124/125 ClarisseII2GeneralRobust.lean =====
+'ClarisseII2All.selected_max_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.robustness_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== 125/125 ClarisseII2AllK.lean =====
+'ClarisseII2All.two_amplitude_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.clarisse_II2_false_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.clarisse_II2_normalized_counterexample_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Solution.lean =====
+'ClarisseII2.clarisse_conjecture_II2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2.clarisse_II2_witness_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2.exact_conjectured_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.two_amplitude_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClarisseII2All.clarisse_II2_normalized_counterexample_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS all 125 proof/interface modules + Solution, standard axioms.
