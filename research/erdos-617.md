@@ -1,5 +1,7 @@
 # Erdős Problem 617 — balanced edge colourings
 
+**Prior work correction (3 December 2026).** Robert Sneiderman and OpenAI GPT-6.2 Astra’s [27 November 2026 cutoff manuscript](https://github.com/Robby955/erdos-617-fixed-cases/blob/cutoff-2026-11-27/cutoff/README.md) already establishes a stronger explicit cutoff, $r\ge 2^{143}$, with an [end-to-end Lean statement](https://github.com/Robby955/erdos-617-fixed-cases/blob/cutoff-2026-11-27/cutoff/proof/ThirdPruningCutoff.lean) and reports replay in three kernels. It reports fixed cases through $r=12$, including Winter/Kara and Terpstra’s contributions. Thus the eventual-$r$ theorem is **not new**; this notebook preserves an alternative candidate argument, not a new solved claim. The remaining finite interval is $13\le r<2^{143}$ according to that source. We have not independently replayed their complete proof.
+
 **Research log: 2026-12-03.**
 
 **Status: open in general; research in progress.** No complete solution or counterexample is claimed. The arguments below are mathematical derivations and proof sketches from an ongoing investigation; they have not been independently peer reviewed or formally verified in Lean. No priority or novelty claim is made for these partial observations.
