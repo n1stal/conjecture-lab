@@ -1,0 +1,10 @@
+module
+public import ClarisseLargeSharpness
+
+#print axioms ClarisseK2.clarisse_schmidt_two_white_noise
+#print axioms ClarisseK2.clarisse_sharpness
+#print axioms ClarisseK2.one_copy_distillability_strict
+#print axioms ClarisseK2.one_copy_equality_counterexample
+#print axioms ClarisseK2.absolute_SN2_of_spectral_threshold
+#print axioms ClarisseK2.abms_conjecture_one_chi_two
+#print axioms ClarisseK2.clarisse_sharpness_each_dim

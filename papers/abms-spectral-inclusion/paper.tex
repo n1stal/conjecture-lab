@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\NEG}{\mathrm{NEGFS}}
+\newcommand{\PRED}{\mathrm{PREDFS}}
+\title{Absolute negativity does not imply absolute $k$-reduction}
+\author{Jaime Nistal\thanks{AI-assisted mathematical research and formalization with OpenAI Codex. This is a research manuscript, not a peer-reviewed publication.}}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Abellanet-Vidal, M\"uller-Rigat, Rico and Sanpera asked whether
+the states whose negativity cannot exceed $(k-1)/2$ under any
+global unitary necessarily satisfy the $k$-reduction criterion
+under every global unitary. We show that this containment is
+false in every nontrivial parameter range $2\leq k<m\leq n$,
+and even for strictly positive definite states. Our construction
+mixes one Schmidt-rank-$(k+1)$ maximally entangled ray with
+orthogonal product rays. Its purity yields a uniform upper bound
+on negativity throughout the entire unitary orbit, while an
+explicit quadratic form violates reduction. More generally, no
+strictly positive dimension-independent cap on absolute
+negativity can imply absolute $k$-reduction, for any fixed
+$k\geq1$. The arguments are formalized in Lean on the actual
+finite-dimensional complex matrix spaces.
+\end{abstract}
+
+\section{Spectral entanglement criteria}
+
+For a density operator $\rho$ on $\C^m\otimes\C^n$,
+write $\Gamma_B$ for partial transposition of the second
+factor and $\rho_A=\tr_B\rho$ for its first marginal.
+The negativity~\cite{VW} is
+\[
+       \mathcal N(\rho)=\frac{\|\rho^{\Gamma_B}\|_1-1}{2},
+       \qquad \|H\|_1=\tr\sqrt{H^*H}.
+\]
+The $k$-reduction operator is
+\[
+       \Xi_k(\rho)=\rho_A\otimes I_n-\frac1k\rho .
+\]
+The negativity bound $\mathcal N(\rho)\leq(k-1)/2$ and
+positivity of $\Xi_k(\rho)$ are both necessary for Schmidt
+number at most $k$~\cite{TH,ABMS}. The spectral versions are
+\begin{align*}
+\NEG_\gamma
+ &=\{\rho:\mathcal N(U\rho U^*)\leq\gamma
+                          \text{ for every global unitary }U\},\\
+\PRED_k
+ &=\{\rho:\Xi_k(U\rho U^*)\succeq0
+                          \text{ for every global unitary }U\}.
+\end{align*}
+In both cases $\rho$ ranges over all density matrices on the specified
+space. The definitions do not require attainment of the threshold.
+
+The recent work of Abellanet-Vidal et al.~\cite[Sec.~5.4, p.~13]{ABMS}
+explicitly leaves the inclusion
+\[
+                   \NEG_{(k-1)/2}\subseteq\PRED_k
+\]
+unresolved, for the nontrivial range $2\leq k<m\leq n$.
+A prior counterexample in the ordinary, non-spectral setting
+was formalized by the Omega Institute~\cite{Omega}. Its own
+scope assessment specifically leaves the all-global-unitary
+version open. We address this latter question.
+
+\section{A uniform-projection counterexample in every dimension}
+
+\begin{theorem}\label{thm:main}
+For all integers $2\leq k<m\leq n$, the inclusion
+$\NEG_{(k-1)/2}\subseteq\PRED_k$ is false.
+There is a density matrix $\rho$ in $\C^m\otimes\C^n$ with
+\[
+ \mathcal N(U\rho U^*)\leq
+       \frac{\sqrt{m/(m-k)}-1}{2}<\frac{k-1}{2}
+ \quad\text{for every unitary }U,
+ \qquad \Xi_k(\rho)\not\succeq0.
+\]
+\end{theorem}
+\begin{proof}
+Index the product basis from zero and put
+\[
+ \psi=\frac1{\sqrt{k+1}}\sum_{i=0}^{k}\ket{ii},
+ \qquad P=\ket\psi\bra\psi .
+\]
+Let $Q$ be the product-basis projection
+\[
+ Q=\sum_{i=k}^{m-1}\sum_{j=0}^{n-1}
+       \ket{ij}\bra{ij}-\ket{kk}\bra{kk}.
+\]
+The removed vector is the only product basis vector in the sum
+that has nonzero overlap with $\psi$. Thus $P,Q$ are orthogonal
+projections. With $s=n(m-k)$,
+\[
+ X=P+Q,\qquad \rho=\frac1sX
+\]
+is a density operator; $X^2=X$ and $\tr X=s$ give
+$\tr\rho^2=1/s$.
+
+For every unitary $U$, let $H=(U\rho U^*)^{\Gamma_B}$.
+Partial transpose permutes the matrix entries, so it preserves
+the Frobenius norm. Unitary conjugation does as well.
+The Hermitian spectral theorem and Cauchy--Schwarz give
+\[
+ \|H\|_1
+  =\sum_{i=1}^{mn}|\lambda_i(H)|
+  \leq\sqrt{mn}\,\|H\|_F
+  =\sqrt{\frac{mn}{s}} .
+\]
+Consequently
+\begin{equation}\label{eq:neg}
+ \mathcal N(U\rho U^*)\leq
+  \frac{\sqrt{m/(m-k)}-1}{2}
+  \leq\frac{\sqrt{k+1}-1}{2}<\frac{k-1}{2}.
+\end{equation}
+The last inequality is strict because $k^2>k+1$ for $k\geq2$.
+
+To exhibit the failure of reduction, let
+\[
+ t=\frac1{n(k+1)},\qquad
+ v=\sum_{i=0}^{k-1}\ket{ii}+t\ket{kk}.
+\]
+Then $Qv=0$ and the diagonal entries of $X_A=\tr_B X$ are
+\[
+ (X_A)_{ii}=
+ \begin{cases}
+    1/(k+1),&i<k,\\
+    n-1+1/(k+1),&i=k,\\
+    n,&i>k.
+ \end{cases}
+\]
+All off-diagonal entries vanish. We therefore have
+\begin{align*}
+ \langle v,(X_A\otimes I_n)v\rangle
+    &=\frac{k}{k+1}
+        +\left(n-1+\frac1{k+1}\right)t^2,\\
+ \langle v,Xv\rangle&=\frac{(k+t)^2}{k+1}.
+\end{align*}
+Subtracting $1/k$ times the latter expression yields
+\begin{equation}\label{eq:failure}
+ \langle v,\Xi_k(X)v\rangle
+  =-\frac{2t}{k+1}
+   +\left(n-1+\frac{k-1}{k(k+1)}\right)t^2
+  <-\frac{t}{k+1}<0.
+\end{equation}
+Here the coefficient of $t^2$ is strictly smaller than $n$,
+and $nt^2=t/(k+1)$. Division by $s$ preserves the sign.
+The identity unitary already violates the reduction criterion,
+which proves the claimed failure of the spectral inclusion.
+\end{proof}
+
+\begin{remark}
+The construction works at the smallest admissible dimension. For
+$k=2$ and $m=n=3$, take
+\[
+ \rho=\frac13\left(\ket{\Phi_3}\bra{\Phi_3}
+                    +\ket{20}\bra{20}+\ket{21}\bra{21}\right),
+ \quad \Phi_3=\frac{\ket{00}+\ket{11}+\ket{22}}{\sqrt3}.
+\]
+Its spectrum consists of three eigenvalues $1/3$ and six zeros.
+Equation~\eqref{eq:neg} bounds its absolute negativity by
+$(\sqrt3-1)/2<1/2$. The choice
+$v=\ket{00}+\ket{11}+\ket{22}/9$ gives the exact reduction
+quadratic form $-23/1458$. This is an illustrative instance
+of the preceding universal theorem, not a separate result.
+\end{remark}
+
+\section{Full rank and an arbitrarily small negativity cap}
+
+\begin{corollary}\label{cor:full}
+For every $2\leq k<m\leq n$ there is a strictly positive
+definite density in $\NEG_{(k-1)/2}\setminus\PRED_k$.
+\end{corollary}
+\begin{proof}
+Use the state $\rho$ and test $v$ from Theorem~\ref{thm:main}.
+Write $D=mn$, $s=n(m-k)$, and set
+\[
+ \delta=\frac{1}{sn(k+1)^2},\qquad
+ \varepsilon=\frac\delta4,\qquad
+ \tilde\rho=(1-\varepsilon)\rho+\varepsilon\frac{I_D}{D}.
+\]
+Here $0<\delta\leq1$, so $0<\varepsilon<1$ and
+$\tilde\rho$ is a positive definite density.
+Its purity is
+\[
+ \tr\tilde\rho^2=\frac{(1-\varepsilon)^2}{s}
+                      +\frac{2\varepsilon-\varepsilon^2}{D}
+                  \leq\frac1s,
+\]
+and the same absolute-negativity bound~\eqref{eq:neg}
+continues to hold. By~\eqref{eq:failure},
+$\langle v,\Xi_k(\rho)v\rangle<-\delta$.
+Since $\|v\|^2=k+t^2\leq m$,
+\[
+ \left\langle v,\Xi_k\left(\frac{I_D}{D}\right)v\right\rangle
+   =\left(\frac1m-\frac1{kD}\right)\|v\|^2\leq1.
+\]
+Consequently
+\[
+ \langle v,\Xi_k(\tilde\rho)v\rangle
+       <-(1-\varepsilon)\delta+\varepsilon
+       \leq-\frac\delta2<0.
+\]
+\end{proof}
+
+\begin{corollary}
+Fix any integer $k\geq1$ and any $\gamma>0$. There is a
+square finite bipartite system and a density matrix in
+$\NEG_\gamma\setminus\PRED_k$.
+\end{corollary}
+\begin{proof}
+The projection construction and~\eqref{eq:failure} work
+without change for $k=1$. For any fixed $k\geq1$, let
+$m=n$ tend to infinity. The first bound in~\eqref{eq:neg}
+tends to zero, while the strict reduction failure persists.
+Thus for sufficiently large $m$ the absolute negativity of the
+constructed state is below $\gamma$.
+\end{proof}
+
+The latter assertion distinguishes any strictly positive
+dimension-independent negativity cap from the classical
+zero-negativity implication at $k=1$. It does not claim that
+arbitrarily small caps fail in one fixed local dimension.
+
+\section{Formal verification and scope}
+
+The Lean development uses the actual partial transpose, partial
+trace and finite complex unitary group. On Hermitian matrices its
+trace-norm definition is the sum of absolute real eigenvalues,
+with a separate theorem constructing the positive square root of
+$H^*H$ and proving that its trace equals this sum.
+The normalization, projection identities, Frobenius invariance,
+marginal formula and negative quadratic form are all exact
+finite-dimensional calculations. The four selected endpoints
+give the universal spectral counterexample, positive definite
+extension, strict all-unitary bound, and positive-cap obstruction.
+All use only the standard three Lean axioms.
+An independent AI mathematical audit checked the source proof;
+this is not human peer review or a guarantee of exhaustive priority.
+The prior ordinary non-spectral refutation is explicitly credited,
+and no assertion is made concerning the reverse containment or a
+complete characterization of absolute Schmidt number.
+
+\begin{thebibliography}{9}
+\bibitem{ABMS}
+J. Abellanet-Vidal, G. M\"uller-Rigat, A. Rico and A. Sanpera,
+\emph{Bounding the entanglement of a state from its spectrum},
+Quantum (2026), article 2260.
+\href{https://doi.org/10.22331/q-2026-11-06-2260}{DOI};
+\href{https://arxiv.org/abs/2604.02420v4}{arXiv:2604.02420v4}.
+
+\bibitem{Omega}
+The Omega Institute (trureturing),
+\emph{Negativity at most $(\chi-1)/2$ does not imply positivity
+under the $\chi$-reduction map}, issue 17440 and associated
+ordinary non-spectral refutation dossier.
+\href{https://www.trureturing.org/research/abellanet-vidal-muller-rigat-rico-sanpera-2026-negativity-reduction-inclusion/}{Research dossier}.
+
+\bibitem{VW}
+G. Vidal and R. F. Werner,
+\emph{A computable measure of entanglement},
+Phys. Rev. A \textbf{65} (2002), 032314.
+\href{https://doi.org/10.1103/PhysRevA.65.032314}{DOI}.
+
+\bibitem{TH}
+B. M. Terhal and P. Horodecki,
+\emph{Schmidt number for density matrices},
+Phys. Rev. A \textbf{61} (2000), 040301.
+\href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\AS}{\mathsf{AS}}
+\newcommand{\APPT}{\mathsf{APPT}}
+\newcommand{\CAS}{\mathsf{CAS}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ind}{\mathbf 1}
+\title{Exact asymptotic volumes of absolutely separable and absolutely PPT spectra}
+\author{Jaime Nistal}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exact fixed-small-dimension asymptotics of the uniform spectral
+volumes of absolutely separable and absolutely positive-partial-transpose states.
+For fixed $m\geq 2$ and $n\to\infty$, both volumes divided by the volume of
+completely absolutely separable spectra converge to
+$q^q p^p/(q!p!)$, where $q=m(m-1)/2$ and $p=m(m+1)/2$.
+In particular, the ratio of the absolutely separable and absolutely
+positive-partial-transpose spectral volumes tends to one.
+This gives the asymptotic alternative of the volume question posed by
+Tran, beyond the previously established common order. The proof uses a
+dimension-uniform stability estimate for the trace norm of block-positive
+operators, followed by an exact affine change of variables on the eigenvalue
+simplex. No equality of the two sets at fixed finite dimensions is asserted.
+\end{abstract}
+
+\section{Statement and context}
+
+Let $m,n\geq 2$ with $m\leq n$, and write $D=mn$. A density matrix on
+$\C^m\otimes\C^n$ is absolutely separable if every global unitary conjugate
+is separable, and absolutely PPT if every global unitary conjugate has positive
+partial transpose. These properties depend only on the spectrum. We use
+$V_{\AS}(m,n)$ and $V_{\APPT}(m,n)$ for the normalized Euclidean volumes of
+the corresponding sets of eigenvalues in the probability simplex
+\[
+  \Delta_{D-1}=\{x\in\R^D:x_i\geq0,\ \textstyle\sum_i x_i=1\}.
+\]
+The completely absolutely separable set $\CAS$ is the spectral inner region
+characterized by Kondra et al.\ \cite{Kondra}: for an ordered spectrum,
+\[
+  x_1\leq \frac{m+1}{m-1}x_D.
+\]
+Denote its normalized spectral volume by $V_{\CAS}(m,n)$.
+
+Tran's Theorem D \cite{Tran} proves a common asymptotic order for these
+three volumes at every fixed $m$, and Section 8 asks for the exact
+$\AS$ and $\APPT$ volumes or their asymptotics relative to $\CAS$.
+The exact $\CAS$ volume and the relevant outer polytope asymptotics are
+known from \cite{AKW,Tran}. The new assertion here is that both physical
+sets asymptotically fill the latter outer region in relative volume.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $m\geq2$, with
+\[
+ q=\frac{m(m-1)}2,\qquad p=\frac{m(m+1)}2,
+\]
+as $n\to\infty$,
+\begin{align*}
+ \frac{V_{\AS}(m,n)}{V_{\CAS}(m,n)}
+ &\longrightarrow \frac{q^q p^p}{q!p!},
+ &\frac{V_{\APPT}(m,n)}{V_{\CAS}(m,n)}
+ &\longrightarrow \frac{q^q p^p}{q!p!},\\
+ \frac{V_{\AS}(m,n)}{V_{\APPT}(m,n)}&\longrightarrow 1.
+\end{align*}
+\end{theorem}
+This is a statement about a uniform \emph{eigenvalue} simplex, not the
+distribution of eigenvalues induced by Hilbert--Schmidt or other matrix
+measures. In particular, it neither implies nor assumes the finite-dimensional
+conjecture $\AS=\APPT$.
+
+\section{Stability of the block-positive trace-norm bound}
+
+Write $\|\cdot\|_1$ for the nuclear norm, $\|\cdot\|_\infty$ for the
+operator norm, and $\|\cdot\|_F$ for the Frobenius norm. A Hermitian matrix
+$W$ is block positive if
+$\langle a\otimes b,W(a\otimes b)\rangle\geq0$ for all local vectors
+$a,b$.
+
+\begin{lemma}\label{lem:rigid}
+If $W$ is block positive, $\Tr W=1$, and $m\geq2$, then
+\[
+ \|W\|_1\leq m,\qquad
+ \|W\|_\infty\leq\frac1m+4m\sqrt{m-\|W\|_1}.
+\]
+The constants do not depend on $n$.
+\end{lemma}
+\begin{proof}
+In a local product basis write $W=(W_{ij})_{1\leq i,j\leq m}$ in
+$n\times n$ blocks, and put $t_i=\Tr W_{ii}$. Block positivity gives
+$W_{ii}\succeq0$, $t_i\geq0$ and $\sum_i t_i=1$. Restricting $W$ to
+$\C^m\otimes b$ gives a positive semidefinite matrix, so
+\[
+ |\langle b,W_{ij}b\rangle|^2
+ \leq \langle b,W_{ii}b\rangle\langle b,W_{jj}b\rangle.
+\]
+Given a unitary $U$ on $\C^n$, diagonalize it in an orthonormal basis
+$(b_\ell)$. The triangle and Cauchy--Schwarz inequalities give
+\[
+ |\Tr(UW_{ij})|
+ \leq\sum_\ell\sqrt{\langle b_\ell,W_{ii}b_\ell\rangle
+                         \langle b_\ell,W_{jj}b_\ell\rangle}
+ \leq\sqrt{t_it_j}.
+\]
+Choose unitary polar extensions $W_{ij}=U_{ij}A_{ij}$ with
+$A_{ij}\succeq0$, and set $a_{ij}=\Tr A_{ij}$. Thus
+$a_{ij}\leq\sqrt{t_it_j}$, and
+\begin{equation}\label{eq:tracebound}
+ \|W\|_1\leq\sum_{ij}a_{ij}\leq
+ \left(\sum_i\sqrt{t_i}\right)^2\leq m.
+\end{equation}
+The standard trace-norm bound is used in \cite{Kondra}; we need a
+stability version.
+
+Let $S=\operatorname{sign}(W)$, with sign $+1$ on its kernel, so
+$S=S^*$ is unitary and $SW=|W|$. Write $J_i:\C^n\to\C^{mn}$ for
+the coordinate embedding. Define
+\[
+ \delta=m-\|W\|_1,\qquad
+ \gamma_{ij}=a_{ij}-\Re\Tr(S_{ji}U_{ij}A_{ij}).
+\]
+Since the blocks of a unitary are contractions, $\gamma_{ij}\geq0$.
+Summing the traces gives
+\begin{equation}\label{eq:deficit}
+ \sum_{ij}\gamma_{ij}=\sum_{ij}a_{ij}-\|W\|_1\leq\delta.
+\end{equation}
+Both $SJ_iU_{ij}$ and $J_j$ are isometries. Expanding their weighted
+difference gives
+\[
+ \big\|(SJ_iU_{ij}-J_j)A_{ij}^{1/2}\big\|_F^2=2\gamma_{ij}.
+\]
+Hence, putting $G=\sum_j J_j(\sum_i A_{ij})J_j^*$ and
+$E=\sum_{ij}\sqrt{2\gamma_{ij}a_{ij}}$, we have
+\begin{equation}\label{eq:diag}
+ \||W|-G\|_\infty\leq E\leq\sqrt{2m\delta}.
+\end{equation}
+Indeed the first inequality follows by summing
+$SJ_iU_{ij}A_{ij}J_j^*-J_jA_{ij}J_j^*$ and using the product
+operator-norm bound and $\|A_{ij}^{1/2}\|_\infty\leq\sqrt{a_{ij}}$.
+The second follows from \eqref{eq:tracebound} and \eqref{eq:deficit}.
+
+For each column $j$, set $D_{ij}=S_{ij}^*S_{ij}$.
+These are positive contractions with $\sum_iD_{ij}=I$. A second expansion
+gives the exact identity
+\[
+ \big\|(S_{ij}-U_{ij})A_{ij}^{1/2}\big\|_F^2
+ =2\gamma_{ij}-\Tr((I-D_{ij})A_{ij}).
+\]
+Consequently $\Tr((I-D_{ij})A_{ij})\leq2\gamma_{ij}$.
+For positive $A$ and $0\preceq D\preceq I$, put $Q=I-D$.
+Then $Q^2\preceq Q$, and
+\[
+ A-DAD=QA+DAQ,\qquad
+ \|QA^{1/2}\|_\infty^2\leq\Tr(Q^2 A)\leq\Tr(QA).
+\]
+It follows that
+$\|A-DAD\|_\infty\leq2\sqrt{\Tr(A)\Tr(QA)}$.
+With $b_0=\max_i t_i$ we have $A_{ij}\preceq b_0I$, hence
+$D_{ij}A_{ij}D_{ij}\preceq b_0D_{ij}^2\preceq b_0D_{ij}$.
+The preceding estimates imply
+\[
+ A_{ij}\preceq b_0D_{ij}+2\sqrt{2\gamma_{ij}a_{ij}}I.
+\]
+Summing within a column and using \eqref{eq:diag},
+$\|G\|_\infty\leq b_0+2E$ and
+$\|W\|_\infty\leq b_0+3\sqrt{2m\delta}$.
+
+To bound $b_0$, put $u_i=\sqrt{t_i}$ and
+$\bar u=m^{-1}\sum_i u_i$. From \eqref{eq:tracebound},
+\[
+ \sum_i(u_i-\bar u)^2
+   =1-\frac{(\sum_i u_i)^2}{m}\leq\frac\delta m.
+\]
+Since $\bar u\leq m^{-1/2}$, $u_i\leq1$ and $m\geq2$,
+we obtain $t_i\leq m^{-1}+2\sqrt\delta$.
+Thus
+\[
+ \|W\|_\infty\leq m^{-1}+2\sqrt\delta+3\sqrt{2m\delta}
+ \leq m^{-1}+4m\sqrt\delta,
+\]
+as desired.
+\end{proof}
+
+\section{A deterministic spectral shell}
+
+For an ordered, possibly unnormalized spectrum $x_1\geq\cdots\geq x_D\geq0$,
+write $b=x_D$ and $g_j=x_j-x_{j+1}$ for $1\leq j<D$. Put
+$\alpha=(m-1)/2=q/m$ and
+\[
+ h_j=\begin{cases}
+ j,&j<q,\\
+ q,&q\leq j\leq D-p,\\
+ D-j-m,&j>D-p,
+ \end{cases}
+\quad
+ \begin{aligned}
+ B&=\frac1m\sum_{j<D}h_jg_j,\\
+ L&=\sum_{q\leq j\leq D-p}g_j,\\
+ M&=\sum_{j<q}jg_j+\sum_{j>D-p}(D-j)g_j.
+ \end{aligned}
+\]
+The ranges are valid because $p+q=m^2\leq D$.
+
+\begin{proposition}\label{prop:shell}
+Every $\APPT$ spectrum satisfies $b\geq B$. If $L>0$, the condition
+\begin{equation}\label{eq:asbound}
+ b\geq0,\qquad b\geq B+\frac{8m^2 M^2}{L}
+\end{equation}
+is sufficient for $\AS$.
+\end{proposition}
+\begin{proof}
+Let $\psi=m^{-1/2}\sum_{i=1}^m|ii\rangle$ in the first $m$ coordinates
+of each subsystem. The partial transpose of $|\psi\rangle\langle\psi|$
+has eigenvalues $-1/m$ with multiplicity $q$, $0$ with multiplicity
+$D-m^2$, and $+1/m$ with multiplicity $p$. This follows from the
+symmetric and antisymmetric subspaces of the swap on $\C^m\otimes\C^m$.
+Place $x$ in the opposite spectral order by a global unitary. The trace
+pairing is $b-B$ because the cumulative sum of the $j$ smallest
+eigenvalues of the witness is $-h_j/m$. Positivity of the partial
+transpose implies that pairing is nonnegative. Thus $b\geq B$.
+
+For sufficiency, recall that the cone generated by complex product
+rank-one projectors is closed. One way to see this is to normalize the
+generators to trace one; their convex hull is compact, and the trace
+controls the radial coordinate of the cone. By finite-dimensional
+separation, the cone is exactly the set with nonnegative trace pairing
+against every Hermitian block-positive witness. Any nonzero such witness
+has positive trace: if its trace were zero, all product-basis diagonals
+would be zero in every product orthonormal basis. Separate polarization
+in the two factors would then give the zero matrix. We may therefore
+test only $\Tr W=1$.
+
+Every matrix with spectrum $x$ can be written as
+$X=bI+\sum_{j<D}g_jP_j$, where $P_j$ is the orthogonal projection
+onto its first $j$ eigenvectors. Write $\delta=m-\|W\|_1$.
+For a rank-$j$ projection, the following three bounds hold:
+\[
+ -\Tr(WP_j)\leq j\|W\|_\infty,\qquad
+ -\Tr(WP_j)\leq\tfrac12(\|W\|_1-1),\qquad
+ -\Tr(WP_j)\leq(D-j)\|W\|_\infty-1.
+\]
+The middle bound is the total negative spectral mass; the last is
+the operator-norm estimate applied to $I-P_j$ using $\Tr W=1$.
+Use the first for $j<q$, the middle for $q\leq j\leq D-p$,
+and the last for $j>D-p$. Lemma~\ref{lem:rigid} gives
+\begin{align*}
+ \Tr(WX)&\geq b-B+\tfrac12 L\delta-4mM\sqrt\delta\\
+ &\geq b-B-\frac{8m^2 M^2}{L}.
+\end{align*}
+The second inequality is completion of the square in $\sqrt\delta$.
+Under \eqref{eq:asbound}, this is nonnegative for the entire unitary
+orbit and every block-positive witness. Hence $x$ is absolutely
+separable.
+\end{proof}
+
+\section{Affine simplex volumes and concentration}
+
+By permutation invariance, relative volumes can be computed on the
+ordered simplex. Indeed each of the $D!$ chambers has the same
+measure after permutation, and intersections between different
+chambers lie on equality hyperplanes of measure zero.
+In the ordered chamber, introduce the barycentric coordinates
+\[
+ z_j=jg_j\quad (j<D),\qquad z_D=Db.
+\]
+They are nonnegative and sum to one. The map from ordered spectra to
+$z$ is an invertible affine map on the trace-one hyperplane, so
+ratios of Euclidean volumes are unchanged.
+
+Set
+\[
+ r_j=j+\frac{D h_j}{m},\qquad
+ Z_D=\prod_{j=1}^{D-1}\frac{j}{r_j}.
+\]
+All rates are positive: they are respectively
+$j(1+n)$, $j+\alpha D$, and $(n-1)(D-j)$ in the head, central,
+and tail ranges. Make a second affine change
+\[
+ w_j=r_jg_j=\frac{r_j}{j}z_j\ (j<D),\qquad
+ w_D=D(b-B).
+\]
+Again the coordinates sum to one. In the first $D-1$ independent
+coordinates this map is diagonal, with determinant $Z_D^{-1}$.
+The inverse image of the full $w$-simplex thus has volume $Z_D$
+relative to the standard $z$-simplex. It need not itself have
+$b\geq0$, but Proposition~\ref{prop:shell} puts every $\APPT$
+spectrum inside it. In particular $V_{\APPT}\leq Z_D$.
+
+Fix any $c>0$ independent of $D$, and write
+\[
+ K_m=32m^8(m+1).
+\]
+Consider points of the $w$-simplex for which every noncentral coordinate
+($j<q$, $j>D-p$, or $j=D$) is at most $c/D$, and additionally
+$w_D\geq K_mc^2/D^2$. There are $m^2-1$ noncentral coordinates.
+For sufficiently large $D$, their total is at most $1/2$.
+Since every central rate is at most $(m+1)D/2$, it follows that
+\[
+ L\geq\frac1{(m+1)D}.
+\]
+For each noncentral gap the ratio of its coefficient in $M$ to $r_j$
+is at most $2/n=2m/D$: it is $1/(1+n)$ at the head and $1/(n-1)$
+at the tail. Hence
+\[
+ M\leq\frac{2m^3c}{D^2}.
+\]
+Also $B\geq\alpha L-M$ directly from the piecewise coefficients,
+so $B>0$ for sufficiently large $D$.
+As a result,
+\[
+ \frac{8m^2M^2}{L}\leq\frac{K_mc^2}{D^3}
+ \leq\frac{w_D}{D}=b-B.
+\]
+Every point in this good region therefore gives a nonnegative
+$z$-spectrum satisfying \eqref{eq:asbound}.
+
+For the uniform simplex in $D$ barycentric coordinates, the relative
+volume of $\{w_i\geq s\}$ is exactly $(1-s)^{D-1}$ for
+$0\leq s<1$, by the affine bijection
+$w=se_i+(1-s)y$. Bernoulli's inequality gives, for large $D$,
+\[
+ (1-c/D)^{D-1}\leq\frac1{1+c/2},\qquad
+ 1-(1-K_mc^2/D^2)^{D-1}\leq\frac{K_mc^2}{D}.
+\]
+For the first inequality one can use
+$(1-x)(1+x)\leq1$ and $(1+x)^{D-1}\geq1+(D-1)x$
+with $x=c/D$. The second is the usual Bernoulli lower bound.
+
+A union bound over the noncentral coordinates and the lower slack
+condition now shows
+\begin{equation}\label{eq:sandwich}
+ 1-\frac{m^2-1}{1+c/2}-\frac{K_mc^2}{D}
+ \leq \frac{V_{\AS}}{Z_D}
+ \leq \frac{V_{\APPT}}{Z_D}\leq1
+\end{equation}
+for sufficiently large $D$ at fixed $m,c$. Given any positive error
+tolerance, first choose $c$ sufficiently large and then $D$ sufficiently
+large. This proves both ratios to $Z_D$ converge to one; in particular
+$V_{\AS}/V_{\APPT}\to1$.
+
+\section{The exact constant}
+
+The source $\CAS$ condition is exactly
+$b\geq\alpha\sum_{j<D}g_j$. Applying the same diagonal affine map
+with rates $j+\alpha D$ gives its known relative volume
+\[
+ V_{\CAS}=\prod_{j=1}^{D-1}\frac{j}{j+\alpha D}.
+\]
+In $Z_D/V_{\CAS}$ all central factors cancel. The $q-1$ head factors
+and $p-1$ tail factors are respectively
+\[
+ \frac{j+qn}{j(1+n)}\longrightarrow\frac qj,\qquad
+ \frac{pn-\ell}{\ell(n-1)}\longrightarrow\frac p\ell
+ \quad (\ell=D-j).
+\]
+Taking the finite products gives
+\[
+ \frac{Z_D}{V_{\CAS}}\longrightarrow
+ \frac{q^{q-1}}{(q-1)!}\frac{p^{p-1}}{(p-1)!}
+ =\frac{q^q p^p}{q!p!}.
+\]
+Combining with \eqref{eq:sandwich} proves Theorem~\ref{thm:main}.
+
+\section*{Scope, verification, and disclosure}
+
+The theorem addresses the exact asymptotic ratios in Tran's question;
+the finite-dimensional exact volumes and the equality of absolutely
+separable and absolutely PPT sets at fixed dimensions remain separate
+questions. The proof uses only finite-dimensional matrix inequalities,
+convex separation, volume of affine simplex images, and elementary
+limits. The associated Lean development checks the actual complex
+product-ray separable cone, the global unitary orbits, partial
+transpose, and the literal trace-one eigenvalue coordinates; no
+replacement by a proxy cone is used. The pinned toolchain is
+Lean 4.36.0 with Mathlib revision\par
+\noindent\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+
+The research and formal proof were produced with substantial OpenAI
+Codex assistance. An independent AI-assisted mathematical audit found
+no gap in the main argument. No human peer review is claimed.
+A bounded search of the cited primary sources did not identify a
+previous proof of the exact ratios for all fixed $m$; this is not a
+guarantee of priority. Formal dependencies derived from the Omega
+Institute's Apache-2.0 formal development are credited in the
+accompanying source notices.
+
+\begin{thebibliography}{9}
+\bibitem{Tran}
+A.~T. Tran, \emph{Purity maxima, absolute separability, and spectral
+volumes of absolutely PPT states}, arXiv:2611.01492v1 (2026).
+\url{https://arxiv.org/abs/2611.01492}.
+
+\bibitem{AKW}
+J.~Ahiable, N.~B.~T. Kothakonda, and A.~Winter,
+\emph{The geometry of absolute separability and other convex matrix
+properties from spectrum}, arXiv:2608.03390v2 (2026).
+\url{https://arxiv.org/abs/2608.03390}.
+
+\bibitem{Kondra}
+T.~V. Kondra, P.~Barrios Hita, J.~Neumann, H.~Kampermann, and D.~Bru\ss,
+\emph{Fundamental limitations on entanglement extraction from purity},
+arXiv:2605.29197v1 (2026).
+\url{https://arxiv.org/abs/2605.29197}.
+\end{thebibliography}
+\end{document}

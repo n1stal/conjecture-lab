@@ -1,0 +1,157 @@
+version: "v0.4"
+project:
+  name: "The sharp Schmidt-two white-noise bound and a spectral entanglement conjecture"
+  description: >-
+    The complete k=2 case of Lieven Clarisse's 2005/2006 Conjecture II.1
+    is established for every finite complex bipartite system: for every
+    positive trace-one matrix rho and every -1 <= beta <= 14, the operator
+    I+beta rho has Schmidt number at most two. The universal endpoint 14
+    is sharp in every system whose two local dimensions are at least four,
+    with an explicit embedded four-level maximally entangled pure state.
+    The same theorem proves both exact spectral conditions of
+    Abellanet-Vidal et al. (2026) Conjecture 1 at chi=2, for all
+    finite local dimensions and every global unitary.
+    A partial-transpose eigenvalue strictly below -1/14 guarantees a
+    negative quadratic form on a vector of Schmidt rank at most two.
+    At equality an explicit 4-by-4-local Werner state is an exact
+    one-copy counterexample. The conjecture for k>=3 and multiple-copy
+    distillability remain unresolved by this proof.
+  authors:
+    - name: "Jaime Nistal"
+      github: "n1stal"
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph", "math-ph", "math.FA"]
+  msc2020: ["81P40", "81P45", "15A60", "47A60", "03B35"]
+sources:
+  - title: "On the Schmidt robustness of pure states"
+    authors: ["Lieven Clarisse"]
+    id: "https://arxiv.org/abs/quant-ph/0512012v1"
+    type: "article"
+    location: "Conjecture II.1 and Section II.B; arXiv preprint titled Schmidt balls around the identity; DOI 10.1088/0305-4470/39/16/010, J. Phys. A 39 (2006), 4239-4249"
+    relationship: "formalizes"
+    note: >-
+      Formalizes and proves the original conjectured unitary-independent
+      Schmidt-number-two white-noise bound on all actual finite bipartite
+      density operators, including sharpness and the strict one-copy
+      distillability threshold. This is the entire k=2 branch of the
+      statement as posed, not a reproof of an already established
+      result and not a proof of the conjecture for all k.
+    author_endorsement: "not-contacted"
+  - title: "Largest separable balls around the maximally mixed bipartite quantum state"
+    authors: ["Leonid Gurvits", "Howard Barnum"]
+    id: "https://doi.org/10.1103/PhysRevA.66.062311"
+    type: "article"
+    location: "Unnormalized Frobenius radius-one separable ball"
+    relationship: "adapts"
+    note: "Prior separable-ball proof input for the negative interval; included formal proof is explicitly attributed."
+    author_endorsement: "not-contacted"
+  - title: "Bounding the entanglement of a state from its spectrum"
+    authors: ["Jofre Abellanet-Vidal", "Guillem Müller-Rigat", "Albert Rico", "Anna Sanpera"]
+    id: "https://arxiv.org/abs/2604.02420v4"
+    type: "article"
+    location: "Section 5.1, Conjecture 1, Equations (26)-(27); Quantum 10, 2260 (2026), DOI 10.22331/q-2026-11-06-2260"
+    relationship: "formalizes"
+    note: >-
+      Formalizes and proves both exact spectral sufficient conditions of
+      the cited conjecture at Schmidt number chi=2. Their convex-hull
+      spectral inference is given a direct finite eigenprojector
+      decomposition. The authors explicitly report unsuccessful proof
+      and counterexample attempts, including extensive numerical tests.
+      This is not a proof for chi>=3.
+    author_endorsement: "not-contacted"
+  - title: "Robustness of entanglement"
+    authors: ["Guifré Vidal", "Rolf Tarrach"]
+    id: "https://arxiv.org/abs/quant-ph/9806094"
+    type: "article"
+    location: "Phys. Rev. A 59, 141-155 (1999), pure-state random robustness"
+    relationship: "background"
+    note: "Known positive k=1 white-noise ray bound, explicitly cited in Clarisse."
+    author_endorsement: "not-contacted"
+  - title: "Schmidt number for density matrices"
+    authors: ["Barbara M. Terhal", "Paweł Horodecki"]
+    id: "https://arxiv.org/abs/quant-ph/9911117"
+    type: "article"
+    location: "Phys. Rev. A 61, 040301 (2000), isotropic-state Schmidt number"
+    relationship: "background"
+    note: "Prior isotropic obstruction and Schmidt rank/number notions; the sharpness example is not claimed as novel."
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/n1stal/conjecture-lab/tree/43726ec99d331b8840eed765c07cfa0e2832be7b"
+    relationship: "builds-on"
+    note: "Shared finite Schmidt-number cone, spectral and product-vector definitions, and separable-ball infrastructure; the current positive white-noise proof is distinct."
+status:
+  scope: >-
+    Complete universal k=2 case of Clarisse Conjecture II.1 for all
+    finite complex bipartite dimensions, all mixed density states and
+    the whole conjectured interval [-1,14], with exact physical
+    dimensionwise sharpness, strict one-copy criterion and one-copy equality
+    counterexample, together with both actual ordered-spectrum conditions
+    of the 2026 Abellanet-Vidal et al. conjecture at chi=2. The source's k>=3 cases and distinct Conjecture
+    II.2 are not resolved. No multiple-copy conclusion or
+    exhaustive priority claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; constructive finite ensemble arguments, strict source compilation, independent AI mathematical audit and independent source-closure replay."
+  notes: "Jaime directed and sponsored the research. Codex agents developed, audited and formalized the proof. Kernel verification is not human peer review."
+fidelity:
+  divergences: >-
+    The source's Schmidt-number-two assertion is expressed over matrices
+    indexed by a product of arbitrary finite types. The Schmidt rank
+    predicate is the literal sum of two product tensors, and the cone
+    is a finite nonnegative sum of their complex outer products. Mathlib
+    Matrix.PosSemidef and trace equal to one give exactly density operators.
+    Pure-state Schmidt reduction is derived inside the proof from the
+    spectral theorem, not assumed. One-copy distillability is expressed
+    by the standard negative quadratic-form characterization on actual
+    Schmidt-rank-at-most-two vectors, using the first-factor partial
+    transpose. The coefficient is strictly less than -1/14, not inclusive;
+    the equality example demonstrates why this distinction matters.
+    The spectral theorem additionally uses Mathlib's actual Hermitian
+    eigenvalues, reverses its canonical decreasing indexing to increasing
+    indexing, and quantifies over all actual global unitary matrices.
+    For D>0 the source's ceil((D-1)/15) cut has the exact natural
+    representation (D+13)/15; the proof establishes existence of that
+    cut. No general-k or multiple-copy assertion is encoded.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent AI mathematical audit found no gap; the physical endpoint code passed strict Lean. No human peer review, author endorsement, or priority guarantee."
+alignment:
+  namespace: "ClarisseK2"
+  statements:
+    - source: "Clarisse Conjecture II.1: full k=2 branch, -1<=beta<=14, every finite bipartite density matrix"
+      lean: "ClarisseK2.clarisse_schmidt_two_white_noise"
+      module: "Solution"
+      status: "complete"
+    - source: "Sharpness: there exists a physical state ruling out every beta>14"
+      lean: "ClarisseK2.clarisse_sharpness"
+      module: "Solution"
+      status: "complete"
+    - source: "Strict one-copy distillability threshold from Section II.B"
+      lean: "ClarisseK2.one_copy_distillability_strict"
+      module: "Solution"
+      status: "complete"
+    - source: "Explicit normalized equality counterexample for one-copy distillability"
+      lean: "ClarisseK2.one_copy_equality_counterexample"
+      module: "Solution"
+      status: "complete"
+    - source: "White-noise theorem is optimal individually for all local dimensions at least four"
+      lean: "ClarisseK2.clarisse_sharpness_each_dim"
+      module: "Solution"
+      status: "complete"
+    - source: "Arbitrary spectral threshold suffices for absolute Schmidt number two"
+      lean: "ClarisseK2.absolute_SN2_of_spectral_threshold"
+      module: "Solution"
+      status: "complete"
+    - source: "Abellanet-Vidal et al. 2026 Conjecture 1, Eqs. (26)-(27), full chi=2 branch, arbitrary finite dimensions and all unitaries"
+      lean: "ClarisseK2.abms_conjecture_one_chi_two"
+      module: "Solution"
+      status: "complete"

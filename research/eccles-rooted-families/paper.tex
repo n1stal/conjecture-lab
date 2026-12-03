@@ -1,0 +1,259 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\newcommand{\w}{\mathrm w}
+\newcommand{\pow}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\title{Two conjectures on the weight of simply rooted set families}
+\author{Jaime Nistal\\\small With substantial AI assistance from OpenAI Codex}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We address two distinct questions in the final section of Eccles's 2013 preprint on the union-closed size problem. The numbered root-count conjecture fails on seven sets, and the counterexample admits an infinite product amplification. In contrast, the dimension-free stability conjecture holds: a simply rooted family of $m$ sets, no more than $m/16$ of which are rooted at any individual coordinate, has weight at most $\w(\I(m))+(1-10^{-4})m$. An elementary asymmetric subcube approximation lemma for downsets, together with the rooted compression framework and positive correlation, proves this statement without any ambient-density assumption. Both assertions, including the infinite counterexample and the explicit constants in the dimension-free theorem, are verified in Lean~4 for the actual rooted-interval predicate and literal colexicographic initial families.
+\end{abstract}
+
+\section{The questions}
+All ground sets in this note are finite. Write $\w(\mathcal A)=\sum_{A\in\mathcal A}|A|$, and let $\I(m)$ be the first $m$ sets in binary (colexicographic) order. A set $A\in\B$ is \emph{rooted at} $i$ if $i\in A$ and $[\{i\},A]\subseteq\B$. Let $\B_i$ denote all such sets. The family is simply rooted if each of its nonempty members has a root; the empty set is allowed and has no root. The weight of $\I(m)$ is the sum of the binary digit counts of the integers $0,\ldots,m-1$.
+
+In Section~7 (p.~19) of \cite{EcclesPreprint}, the numbered Conjecture~1 asks whether every simply rooted family of $m$ members satisfies
+\begin{equation}\label{eq:strong}
+ \w(\B)\le \w(\I(m))+\max_i|\B_i|.
+\end{equation}
+A different conjecture at the end of that section asks whether there are absolute $\eps,\delta>0$ such that
+\begin{equation}\label{eq:weak}
+ \max_i|\B_i|\le\eps m\quad\Longrightarrow\quad \w(\B)\le\w(\I(m))+(1-\delta)m.
+\end{equation}
+We disprove \eqref{eq:strong} and prove \eqref{eq:weak}. The statements are checked in the author's preprint; the journal publication is \cite{EcclesJournal}. The root count in \eqref{eq:strong} is not the ordinary number of sets containing $i$. These results do not settle the union-closed sets conjecture.
+
+\section{A counterexample to the root-count bound}
+\begin{theorem}\label{thm:counter}
+Equation~\eqref{eq:strong} is false. For each $c\ge0$ there is a simply rooted family $\B$ of $m=7\cdot2^c$ sets for which
+\[
+ \w(\B)-\w(\I(m))-\max_i|\B_i|=2^c=m/7.
+\]
+\end{theorem}
+\begin{proof}
+On $\{1,2,3,4\}$ take
+\[\B=\{1,2,12,13,24,123,124\},\]
+where concatenation denotes a set. This is the union of the intervals $[\{1\},\{1,2,3\}]$ and $[\{2\},\{1,2,4\}]$. Its root incidences are
+\begin{center}
+\begin{tabular}{c|ccccccc}\toprule
+member&1&2&12&13&24&123&124\\
+roots&1&2&1,2&1&2&1&2\\\bottomrule
+\end{tabular}
+\end{center}
+The singletons $3,4$ are absent, and the pairs $14,23$ are absent, so the displayed root table is exact. Thus $m=7$, $\w(\B)=14$ and $\max_i|\B_i|=4$. The seven initial colex sets are $\varnothing,1,2,12,3,13,23$, of total weight $9$. This would give $14\le13$ in \eqref{eq:strong}.
+
+For amplification adjoin $c$ independent free coordinates $C$, forming $\B'=\{A\cup T:A\in\B,\ T\subseteq C\}$. The old roots lift precisely, while a new coordinate is not a root since its singleton is absent. All root counts multiply by $2^c$. The family size and weight become $2^cm$ and $2^c\w(\B)+cm2^{c-1}$, respectively (with the latter added term zero if $c=0$). Give the new coordinates the lowest binary places. The initial colex segment of length $2^cm$ is the same product lift of $\I(m)$, so its weight increases by exactly the same additive term. The stated violation follows.
+\end{proof}
+The maximum ordinary degree of the seven-set witness is $5$, so it has equality in the inequality obtained by replacing the maximum root count with the maximum ordinary degree. It does not refute Conjecture~22 of \cite{BBE}.
+
+\section{Compression and overlap}
+We give the ingredients from the rooted compression framework of \cite[Section~4]{EcclesPreprint} in the form needed here. Define $\Delta=\w(\I(m))+m-\w(\B)$. For any coordinate $i$, replace a row $A$ by $A\setminus\{i\}$ if the latter is absent from the current family, and keep it otherwise. Call this down-compression $d_i$; denote by $d(\B)$ the result of applying all coordinate compressions in a fixed order, and by $d_{\B}(A)$ the tracked image of $A$.
+\begin{lemma}\label{lem:compress}
+For a simply rooted family $\B$ the compressed family $\D=d(\B)$ is a downset with $|\D|=m$, and the tracked bijection deletes at most one element of each row. Moreover, if $\mathcal C\subseteq\B$ then $d(\mathcal C)\subseteq d(\B)$.
+\end{lemma}
+\begin{proof}
+At a single coordinate the resulting occupied positions of a two-element fibre are its lowest positions, preserving the number of rows. In particular the row map is injective, and the family operation is monotone. A down-compression preserves closure under deletion at every other coordinate, as that deletion commutes with deletion at the compressed coordinate. After the full sequence we have a downset.
+
+If a rooted row has root $j\ne i$, both the row and its $j$-rooted interval survive compression at $i$: the lower neighbour of every set in that interval belongs to the original interval. If a row $A$ rooted at $i$ shifts, then every lower subset $T\subseteq A\setminus\{i\}$ lies in the new family because $T\cup\{i\}$ was in the original rooted interval. This entire lower cone persists under later compressions. Such a shifted row therefore never shifts again.
+
+For completeness, simply rootedness is also preserved at a single compression. An unchanged row absent $i$ retains any old root. A newly appearing row absent $i$ has its whole lower cone present. For a retained row containing $i$ rooted at $i$, its lower neighbour was present. If that neighbour is nonempty, any root of the neighbour becomes a root of the retained row: the sets containing both roots have both their upper and lower positions originally occupied; the sets containing only the new root come from the lower neighbour's rooted interval. If the lower neighbour is empty, the retained row is the singleton $i$. Retained rows with roots other than $i$ were already covered. This proves preservation and the single-deletion assertion inductively.
+\end{proof}
+
+Call a row a \emph{full-shadow row} if every immediate lower neighbour belongs to $\B$ (the condition is vacuous for the empty row). Call a row bad if it has full shadow or is unchanged by the full compression. Otherwise call it good.
+\begin{lemma}\label{lem:bad}
+Each of the full-shadow and unchanged classes has size at most $\Delta$. In particular there are at most $2\Delta$ bad rows. For any simply rooted subfamily $\mathcal C\subseteq\B$, a good row $A\in\mathcal C$ has $d_{\mathcal C}(A)=d_{\B}(A)$.
+\end{lemma}
+\begin{proof}
+Write $e(\B)$ for the number of internal cube edges. Each is counted once as a pair $A,A\setminus\{i\}$. A simply rooted row can lack at most one immediate lower neighbour, namely deletion of its root. Thus, if the number of full-shadow rows is $v$, we have $\w(\B)=e(\B)+m-v$. The ordinary edge-isoperimetric inequality $e(\B)\le\w(\I(m))$ gives $v\le\Delta$. If $f$ rows remain unchanged, Lemma~\ref{lem:compress} gives $\w(\B)=\w(\D)+m-f$, and $\w(\D)=e(\D)\le\w(\I(m))$ gives $f\le\Delta$.
+
+A row $A$ lacking an immediate lower neighbour $A\setminus\{i\}$ has the unique root $i$. Prior to compression at $i$ its rooted interval persists, so it remains unchanged. At compression at $i$ it either shifts to $A\setminus\{i\}$ permanently, or the lower neighbour has appeared. In the latter case this is a newly appearing row from a prior compression, hence it has its entire lower cone present. Every $i$-containing set in the original rooted interval is retained at the $i$ compression: it and its lower neighbour are both present. The rooted interval therefore persists, and the row remains unchanged. The same reasoning applies to any simply rooted subfamily containing $A$. Also, if a tracked row stays unchanged in a subfamily, it stays unchanged in the larger family by monotonicity of every intermediate family. A good row in $\B$ must shift in each such subfamily, and the shift is necessarily in the same unique missing direction $i$.
+\end{proof}
+
+\begin{lemma}\label{lem:overlap}
+If $\mathcal C,\mathcal E\subseteq\B$ are simply rooted subfamilies and every member of $\mathcal C\cap\mathcal E$ has full shadow in $\B$, then
+\[|d(\mathcal C)\cap d(\mathcal E)|\le4\Delta.\]
+\end{lemma}
+\begin{proof}
+For a row in the compressed intersection, take its two original rows. If both are good, Lemma~\ref{lem:bad} identifies their tracked images with their images in the common larger family. Injectivity implies that they are the same original row, contradicting that any shared row has full shadow. Thus each compressed overlap is an image of a bad row on at least one side. Each side accounts for at most $2\Delta$ such rows.
+\end{proof}
+
+\section{A dimension-free downset approximation}
+Let $P(0)=0$ and on $[1,2]$ let $P$ be the polygon with vertices
+$(1,0),(4/3,5/9),(2,2)$. Extend it to positive arguments by
+the dyadic scaling identity
+\[
+ P(2x)=2P(x)+2x.
+\]
+More explicitly, if $x=2^k u$ with $1\le u<2$, then
+$P(x)=2^k(P(u)+ku)$, for $k\in\mathbb Z$. The values agree at
+the scale boundaries. The two slopes on scale $k$ are
+$k+5/3$ and $k+13/6$; these increase across both internal vertices
+and scale boundaries. The resulting function is convex, including
+at zero by continuity. At the integer arguments used below it has
+the exact formula
+\[
+ P(m)=km+\frac53(m-2^k)+\frac12(m-\tfrac43 2^k)_+,
+ \qquad k=\lfloor\log_2m\rfloor,\quad m\ge1.
+\]
+Thus only rational arithmetic with the highest binary place is needed.
+
+\begin{lemma}[Polygon inequalities]\label{lem:polygon}
+For $a\ge b\ge0$,
+\[
+ P(a+b)-P(a)-P(b)-2b\ge
+ \min\{b,5(a-b)/8\}.
+\]
+For $A=2^k$ with $k\ge0$ and $0\le t\le A$,
+\[
+ P(A+t)\le(k+5/12)A+P(t)+2t.
+\]
+\end{lemma}
+\begin{proof}
+For the first inequality put $m=a+b$. For fixed $m$ the function
+$G_m(x)=P(m)-P(m-x)-P(x)-2x$ is concave on $[0,m/2]$ and
+vanishes at both endpoints. It suffices to check its value at
+$5m/18$, the vertex of the tent
+$\min(x,5(m-2x)/8)$. In other words, we need
+\[
+ P(18b/5)-P(13b/5)-P(b)-3b\ge0.
+\]
+By dyadic scaling it suffices to check $1\le b\le2$.
+The expression is affine between the following successive
+breakpoints, at which its values are displayed:
+\[
+\begin{array}{c|ccccccc}
+ b&1&40/39&10/9&4/3&40/27&20/13&2\\\hline
+ \text{value}&2/15&5/39&0&1/15&1/27&5/39&4/15 .
+\end{array}
+\]
+All are nonnegative. The claim for $b=0$ follows directly.
+For the second inequality use convexity at
+$A+t=(3/4)(4A/3)+(1/4)(4t)$ and the scaling identity twice:
+\[
+ P(A+t)\le\tfrac34P(4A/3)+\tfrac14P(4t)
+ = (k+5/12)A+P(t)+2t.
+\]
+\end{proof}
+
+For a nonempty downset $\D$ of $m$ sets put
+\[
+ K(\D)=P(m)-2\w(\D),\qquad
+ a(\D)=\min_Q\bigl(|\D\setminus Q|+\tfrac14|Q\setminus\D|\bigr),
+\]
+where $Q$ ranges over the origin subcubes $\pow(S)$.
+\begin{lemma}\label{lem:container}
+For every nonempty downset, $a(\D)\le K(\D)$.
+\end{lemma}
+\begin{proof}
+Induct on ground size. Dimension zero is immediate. Split the
+downset into nested sections $\D_1\subseteq\D_0$ by the last
+coordinate. Put $m_i=|\D_i|$, $m=m_0+m_1$. If $m_1=0$, keep the
+last coordinate fixed at zero and use the induction hypothesis.
+Otherwise let $a_i=a(\D_i)$ and $K_i=K(\D_i)$, and choose minimizing
+origin cubes $Q_i$. Holding the last coordinate fixed at zero
+and using $Q_0$ costs at most $a_0+m_1$. Making it free and using
+$Q_0$ in both layers costs at most $2a_0+(m_0-m_1)/4$. The analogous
+extension of $Q_1$ costs at most $2a_1+(m_0-m_1)$.
+The better of the two free options is at most their arithmetic
+mean, so
+\[
+ a(\D)\le a_0+a_1+\min\{m_1,5(m_0-m_1)/8\}.
+\]
+On the other hand
+\[
+ K(\D)-K_0-K_1=P(m)-P(m_0)-P(m_1)-2m_1.
+\]
+Apply Lemma~\ref{lem:polygon} and induction.
+\end{proof}
+
+\begin{lemma}\label{lem:colex}
+For every nonnegative integer $m$, $K(\I(m))\le5m/12$, with
+$K(\varnothing)=0$.
+\end{lemma}
+\begin{proof}
+Write $W(m)=\w(\I(m))$. Split at the highest binary place:
+$m=A+t$, $A=2^k$, $0\le t<A$. The elementary digit identities
+$2W(A)=kA$, $W(A+t)=W(A)+W(t)+t$ and the second polygon
+inequality imply
+\[
+ P(m)-2W(m)\le 5A/12+P(t)-2W(t).
+\]
+The result follows by induction on $m$.
+\end{proof}
+
+\section{The dimension-free stability conjecture}
+\begin{theorem}\label{thm:stable}
+Equation~\eqref{eq:weak} holds with $\eps=1/16$ and $\delta=1/10000$.
+\end{theorem}
+\begin{proof}
+The empty family is immediate. Suppose $m>0$, $\max_i|\B_i|\le m/16$ and $\Delta<m/10000$. Since the compressed downset $\D$ has weight at least $\w(\B)-m$, Lemmas~\ref{lem:container} and \ref{lem:colex} provide an origin cube $Q$ with
+\begin{align*}
+ |\D\setminus Q|+\tfrac14|Q\setminus\D|&\le K(\D)\le K(\I(m))+2\Delta\\
+ &< (5/12+1/5000)m<417m/1000.
+\end{align*}
+In particular $|\D\setminus Q|<.417m$ and $|Q|<2.668m<3m$.
+
+Let $u\in\{0,1\}$ record whether the empty row is present; it is a full-shadow row, so $u\le\Delta$. Assign each of the $m-u$ nonempty rows one of its roots. Split the root coordinates into two groups by adding each assigned population to the currently smaller group. The final two assigned populations $a,b$ satisfy $a+b=m-u$ and $|a-b|\le m/16$. Thus each exceeds $.468m$.
+
+Let $\mathcal C,\mathcal E$ be the subfamilies of all rows rooted at any coordinate in the respective groups, including the empty row in both if present. They are simply rooted, have sizes at least $a,b$, and any shared nonempty row has two distinct roots, hence full shadow. Therefore Lemma~\ref{lem:overlap} yields
+\[ |d(\mathcal C)\cap d(\mathcal E)|\le4\Delta<.0004m.\]
+On the other hand the two compressed families are downsets inside $\D$, so their restrictions to $Q$ each have more than $(.468-.417)m>.05m$ rows. The Harris--Kleitman inequality for two decreasing families on the fair cube $Q$ now gives
+\[ |d(\mathcal C)\cap d(\mathcal E)|\ge\frac{|d(\mathcal C)\cap Q|\,|d(\mathcal E)\cap Q|}{|Q|}>\frac{(.05)^2m}{3}>.0004m,\]
+a contradiction.
+\end{proof}
+
+\section*{Verification and scope}
+The source archive contains an 18-module Lean~4.36.0 development
+against mathlib revision
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+The main conclusions are the finite and infinite counterexamples
+in \texttt{EcclesConj1Counterexample} and
+\texttt{EcclesConj1Infinite}, and the literal positive endpoint
+\texttt{EcclesDimensionFree.PolygonFinal.original\_dimension\_free\_literal}
+in \texttt{EcclesPolygonLiteralEndpoint}. In particular the
+latter theorem quantifies over every finite ground size $n$ and every
+actual simply rooted family of subsets of $\{0,\ldots,n-1\}$,
+and uses the weight of the actual first $m$ binary subsets.
+The exact inequality is established at $\varepsilon=1/16$ and
+$\delta=1/10000$, without a conditional analytic or compression
+premise. All three conclusions have been checked with exactly
+the ordinary Lean axioms \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}.
+
+The proof of the downset approximation in the formalization uses
+the integer-size rational formula for $P$ and six dyadic split
+cases (with elementary estimates for widely separated scales).
+It requires neither a real logarithm theory nor an external
+arbitrary-cardinality stability theorem.
+The proof also verifies the digit-sum description of literal colex
+and the cube edge maximum.
+
+\paragraph{Provenance.}
+The contributor is Jaime Nistal. Substantial OpenAI Codex AI
+assistance was used in the mathematical discovery, independent
+proof audits, source development, and exposition. Independent
+human peer review is not claimed. The precise statements are
+verified in Eccles's 2013 author preprint; the cited journal
+publication exists, but its full text has not been independently
+compared to the preprint. The original rooted compression
+framework is credited to Eccles. The arguments settle the two
+stated questions in the preprint, not the union-closed sets
+conjecture itself. No exhaustive priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{EcclesPreprint} T. Eccles, \emph{A stability result for the union-closed size problem}, \href{https://arxiv.org/abs/1311.2298}{arXiv:1311.2298}, 2013.
+\bibitem{EcclesJournal} T. Eccles, \emph{A stability result for the union-closed size problem}, Combin. Probab. Comput. \textbf{25} (2016), 399--418, \href{https://doi.org/10.1017/S0963548315000176}{doi:10.1017/S0963548315000176}.
+\bibitem{BBE} I. Balla, B. Bollob\'as and T. Eccles, \emph{Union-closed families of sets}, J. Combin. Theory Ser. A \textbf{120} (2013), 531--544, \href{https://doi.org/10.1016/j.jcta.2012.10.005}{doi:10.1016/j.jcta.2012.10.005}.
+\end{thebibliography}
+\end{document}

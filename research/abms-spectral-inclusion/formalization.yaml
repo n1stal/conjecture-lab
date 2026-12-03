@@ -1,0 +1,127 @@
+version: v0.4
+project:
+  name: Absolute negativity does not imply absolute k-reduction
+  description: A full negative answer to the explicitly pending spectral containment in Abellanet-Vidal,
+    Müller-Rigat, Rico and Sanpera, Quantum (2026), Section 5.4. For every 2<=k<m<=n an explicit physical
+    density on C^m⊗C^n has negativity strictly below (k-1)/2 after every global unitary while its k-reduction
+    is not positive semidefinite. Its construction is a uniform mixture of one maximally entangled rank-(k+1)
+    ray and orthogonal product rays, with purity 1/[n(m-k)]. An explicit negative quadratic form proves
+    the exact reduction failure. Strictly positive definite counterexamples also exist in every such dimension.
+    More generally for every k>=1 and every positive cap gamma, in some square finite dimension the absolute
+    negativity is at most gamma while positive k-reduction fails. This addresses the spectral question,
+    not the earlier solved ordinary non-FS inclusion.
+  authors:
+  - name: Jaime Nistal
+    github: n1stal
+  responsible_maintainers:
+  - Jaime Nistal
+  license: Apache-2.0
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - 81P40
+  - 81P45
+  - 15A60
+  - 47A60
+  - 03B35
+sources:
+- title: Bounding the entanglement of a state from its spectrum
+  authors:
+  - J. Abellanet-Vidal
+  - G. Müller-Rigat
+  - A. Rico
+  - A. Sanpera
+  id: https://arxiv.org/abs/2604.02420v4
+  type: article
+  location: Quantum DOI 10.22331/q-2026-11-06-2260, p.13 §5.4; Definition 2 (negativity), Definition 6
+    (EFS sets omit attainability), Eq.37 and Definition 9 (exact spectral reduction)
+  relationship: formalizes
+  note: Refutes the explicitly open spectral NEGFS_(k-1)/2 ⊆ PREDFS_k inclusion for all 2<=k<m<=n, strictly
+    below the negativity cap and even for full-rank states.
+  author_endorsement: not-contacted
+- title: Negativity at most (χ − 1)/2 does not imply positivity under the χ-reduction map
+  authors:
+  - The Omega Institute (trureturing)
+  id: https://www.trureturing.org/research/abellanet-vidal-muller-rigat-rico-sanpera-2026-negativity-reduction-inclusion/
+  type: formalization
+  location: 'Issue #17440 and scope assessment, explicitly leaves global-unitary FS case unaddressed'
+  relationship: background
+  note: Prior ordinary non-FS refutation. We do not claim novelty for that solved question. This proof
+    was independently developed for the all-global-unitary question.
+  author_endorsement: not-contacted
+- title: A computable measure of entanglement
+  authors:
+  - Guifré Vidal
+  - Reinhard F. Werner
+  id: https://doi.org/10.1103/PhysRevA.65.032314
+  type: article
+  relationship: background
+  note: Prior negativity as half of the trace norm excess of a partial transpose.
+- title: Schmidt number for density matrices
+  authors:
+  - Barbara M. Terhal
+  - Paweł Horodecki
+  id: https://arxiv.org/abs/quant-ph/9911117
+  type: article
+  relationship: background
+  note: Prior Schmidt-number and k-positive-map framework.
+status:
+  scope: Full disproof of the original spectral inclusion in every nontrivial parameter range 2<=k<m<=n,
+    including strict negativity inequalities and positive-definite counterexamples. The dimension-free
+    strengthening permits k=1 and any strictly positive cap, allowing the dimensions to grow. No claim
+    about the exact zero threshold k=1, reverse containment, or a characterization of absolute Schmidt
+    number.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2-Astra
+  framework: OpenAI Codex and Dot
+  tool_setup: Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; finite complex matrix spectral
+    theorem, exact Frobenius isometries, finite-basis counts and normalized orthogonal projection, explicit
+    reduced-marginal test; independent AI mathematical audit.
+  notes: Jaime directed and sponsored research; AI agents developed and audited mathematics and Lean proof.
+    No human peer review.
+fidelity:
+  divergences: The actual physical Bob partial transpose and partial trace are entrywise definitions on
+    the finite tensor-product basis. The Hermitian trace norm is the sum of absolute real eigenvalues,
+    and a separate strict theorem proves this equals the trace of its actual positive square root of H†H.
+    NEGFS quantifies over every unitary in Mathlib’s actual unitary group and requires Hermiticity and
+    the original negativity threshold for every conjugate. PREDFS is the actual id⊗RED_k map and the same
+    universal orbit quantifier. The published source’s sets omit attainability; we prove strict below-cap
+    membership, not an altered equality hypothesis. No proxy or numerical case.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Independent AI mathematical audit of exact source proof and scope passed, including full-rank
+    and dimension-free extension. Fresh strict Lean compilation uses standard axioms only. No human peer
+    review or exhaustive novelty assertion.
+alignment:
+  namespace: AbsoluteNegativity
+  statements:
+  - source: '§5.4 explicitly pending spectral NEGFS to PREDFS inclusion: false for every 2<=k<m<=n'
+    lean: AbsoluteNegativity.spectral_inclusion_false_every_dim
+    module: Solution
+    status: complete
+  - source: Strengthened full-rank counterexamples for same spectral inclusion
+    lean: AbsoluteNegativity.full_rank_spectral_counterexample
+    module: Solution
+    status: complete
+  - source: Strict inequality for every global-unitary negativity value
+    lean: AbsoluteNegativity.state_absolute_negativity_strict
+    module: Solution
+    status: complete
+  - source: 'Dimension-free strengthening of the same negative inclusion: every positive cap can fail'
+    lean: AbsoluteNegativity.no_positive_dimension_free_cap
+    module: Solution
+    status: complete
+acknowledgements: Lean and Mathlib; explicit prior non-FS result by The Omega Institute is acknowledged
+  in sources; no third-party proof code copied into this standalone package.
