@@ -4,7 +4,7 @@
 
 **Scope.** For every positive n and every normalized n-qubit pure state, the actual optimal CNOT cost per prepared copy converges to the SAME limit L≤284(n+1)^4 with or without extra ancillary qubits. Original clean-ancilla theorem also covers n=0. Arbitrary exact single-qubit gates, all-to-all CNOTs; not arbitrary unitaries, unknown-state cloning, finite-copy optimality or hardware performance.
 
-**Status:** Production mechanical verification passed; awaiting editorial review.
+**Status:** Publicly registered in Palomar.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`60325f624539f17a8d3999413ace9ab75f5ff14c`](https://github.com/n1stal/conjecture-lab/tree/60325f624539f17a8d3999413ace9ab75f5ff14c)
@@ -13,6 +13,8 @@ A registry listing is not independent human peer review.
 - [Paper (PDF)](../papers/quantum-mass-production/paper.pdf) · [LaTeX source](../papers/quantum-mass-production/paper.tex)
 - [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/60325f624539f17a8d3999413ace9ab75f5ff14c/PalomarPackages/QuantumMassNoAncilla/EXTENSION.md)
 - [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/46958177357)
+- [Public Palomar record](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000021&version=1)
+- [Registry verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46989180498)
 
 ## Original source and attribution
 - [Section 5, p.10 (larger-copy regime), Section 1.1 circuit model; OQP A33](https://arxiv.org/abs/2212.14399v2)
@@ -31,7 +33,7 @@ A registry listing is not independent human peer review.
   author = {Nistal, Jaime},
   title = {{Polynomial amortized exact quantum-state mass production without extra qubits}},
   year = {2026},
-  url = {https://github.com/n1stal/conjecture-lab/tree/60325f624539f17a8d3999413ace9ab75f5ff14c},
+  url = {https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000021&version=1},
   note = {Conjecture Lab, source commit 60325f624539f17a8d3999413ace9ab75f5ff14c; AI-assisted research and Lean formalization with OpenAI Codex}
 }
 ```
