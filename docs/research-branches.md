@@ -97,6 +97,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-oboudi</code> | [dd038ea](https://github.com/n1stal/conjecture-lab/tree/dd038eab1f3585dd51de93d2a60410765345168e) |
 | <code>palomar/preflight-oboudi-galois</code> | [0a6286d](https://github.com/n1stal/conjecture-lab/tree/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08) |
 | <code>palomar/preflight-oscillation-mobius</code> | [4af38f6](https://github.com/n1stal/conjecture-lab/tree/4af38f67a85cdbf9891760c92c762218040e4d1a) |
+| <code>palomar/preflight-outcome-equality-bell-facet</code> | [daf2b18](https://github.com/n1stal/conjecture-lab/tree/daf2b180970173e11e36ebd1ae2feb3169833804) |
 | <code>palomar/preflight-ouyang</code> | [d727033](https://github.com/n1stal/conjecture-lab/tree/d727033b29d0ef82b321ff59592e17416562b6ec) |
 | <code>palomar/preflight-pisot-full</code> | [e0ee6a5](https://github.com/n1stal/conjecture-lab/tree/e0ee6a5765de3b3b4145657eec94c40d8591ddb2) |
 | <code>palomar/preflight-plane-degeneration</code> | [d0cb5a8](https://github.com/n1stal/conjecture-lab/tree/d0cb5a8a4659eec8ed8fd198ea05f70bfa0372da) |
@@ -148,5 +149,3 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>verification/amnesiac-flooding</code> | [a282890](https://github.com/n1stal/conjecture-lab/tree/a282890470a9900a0eb3822227b7c49d31a42d45) |
 | <code>verification/inverse-z-rank-four</code> | [fba1c28](https://github.com/n1stal/conjecture-lab/tree/fba1c28396deea5482f5f38f077c6117c49dbf8e) |
 | <code>verification/palomar-preflight</code> | [b3f8427](https://github.com/n1stal/conjecture-lab/tree/b3f84276ee45b7820ada843aa81b13543bd99211) |
-
-| <code>palomar/preflight-outcome-equality-bell-facet</code> | [daf2b18](https://github.com/n1stal/conjecture-lab/tree/daf2b180970173e11e36ebd1ae2feb3169833804) |
