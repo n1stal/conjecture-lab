@@ -34,3 +34,13 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 - [An entanglement-breaking Pauli channel producing magic](eb-pauli-magic/paper.pdf) · [LaTeX](eb-pauli-magic/paper.tex) · [Full Lean proof and verification](../research/eb-pauli-magic/README.md).
 
 - [Strict dimension-uniform purity balls (v3)](schmidt-k-strict-purity-ball/paper.pdf) · [LaTeX](schmidt-k-strict-purity-ball/paper.tex) · [Exact pinned proof and appendix](../research/schmidt-k-strict-purity-ball/README.md).
+
+- [Gisin’s 2007 single-PR-box simulation question](gisin-one-pr-box/paper.pdf) · [LaTeX](gisin-one-pr-box/paper.tex) · [Exact source and verification](../catalogue/gisin-one-pr-box.md). Locally Lean-verified; not registered or peer reviewed.
+
+- [Exact adaptive PPT-preserving-assisted capacity of general Platypus channels](platypus-ppt-capacity/paper.pdf) · [LaTeX](platypus-ppt-capacity/paper.tex) · [Exact source and verification](../catalogue/platypus-ppt-capacity.md). Locally Lean-verified; not registered or peer reviewed.
+
+- [Sharp quantum nonlocality measurement-setting cutoff](quantum-setting-sharpness/paper.pdf) · [LaTeX](quantum-setting-sharpness/paper.tex) · [Exact source and verification](../catalogue/quantum-setting-sharpness.md). Locally Lean-verified; not registered or peer reviewed.
+
+- [The critical weight of separating union-closed families](falgas-ravry-critical-weight/paper.pdf) · [LaTeX](falgas-ravry-critical-weight/paper.tex) · [Exact source and verification](../catalogue/falgas-ravry-critical-weight.md). Locally Lean-verified; not registered or peer reviewed.
+
+- [Clarisse Conjecture II.2: optimal Schmidt witnesses](clarisse-ii2-all-ranks/paper.pdf) · [LaTeX](clarisse-ii2-all-ranks/paper.tex) · [Exact source and verification](../catalogue/clarisse-ii2-all-ranks.md). Locally Lean-verified; not registered or peer reviewed.
