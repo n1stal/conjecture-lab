@@ -1,0 +1,178 @@
+version: v0.4
+project:
+  name: A complementary-projection obstruction to optimal Schmidt witnesses
+  description: A full disproof of Lieven Clarisse's 2005/2006 Conjecture II.2 on symmetric diagonal filtered
+    reduction witnesses, in every Schmidt rank k>=2. For k>=3, in local dimension k+1, the positive unit
+    Schmidt amplitudes (2,2,1,...,1)/sqrt(k+7) yield actual random Schmidt-k robustness strictly greater
+    than the optimized normalized conjectured witness bound. More generally any two distinct positive
+    amplitudes x,y with multiplicities u,v>=2, u+v=k+1, u*x^2+v*y^2=1, and max(x^2,y^2)<k(k-1)min(x^2,y^2)
+    are counterexamples. At k=2 the four-level amplitudes (4,4,1,1)/sqrt(34) have exact proposed optimum
+    4/119, strictly below the actual robustness; the continuum x,x,y,y with 7y<2x and x<7y has conjectured
+    optimum 2xy/7 and likewise strict excess. The proof uses equality in the rank-trace inequality, complementary
+    rank-one projection moments or nonnegative principal minors, and exact filter optimization. For k=3
+    the optimum is explicitly 2(1-t)/(5(6+5t)), t=(sqrt(4801)-15)/88; a physical Hermitian 3-block-positive
+    witness detects that exact noise operator while all proposed filters fail.
+  authors:
+  - name: Jaime Nistal
+    github: n1stal
+  responsible_maintainers:
+  - Jaime Nistal
+  license: Apache-2.0
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  - math.FA
+  msc2020:
+  - 81P40
+  - 81P45
+  - 15A60
+  - 47A60
+  - 03B35
+sources:
+- title: On the Schmidt robustness of pure states
+  authors:
+  - Lieven Clarisse
+  id: https://arxiv.org/abs/quant-ph/0512012v1
+  type: article
+  location: Section II.B, Conjecture II.2, equations (22) and (37)-(40), arXiv preprint titled Schmidt
+    balls around the identity; DOI 10.1088/0305-4470/39/16/010, J. Phys. A 39 (2006), 4239-4249.
+  relationship: formalizes
+  note: Formalizes and disproves the conjectured optimality of the normalized symmetric diagonal filtered
+    reduction witness family for every k>=2. The mathematical counterexample concerns the physically meaningful
+    trace-normalized bound of equations (38)-(39), not merely the apparent additional d^2 factor in equation
+    (40). The four-level k=3 result also excludes that literal factor-sixteen reading. This is a refutation
+    of the original universal claim, not a reproof of an established theorem.
+  author_endorsement: not-contacted
+- title: 'Entanglement distillation: A discourse on bound entanglement in quantum information theory'
+  authors:
+  - Lieven Clarisse
+  id: https://arxiv.org/abs/quant-ph/0612072
+  type: thesis
+  location: Section 2.4.2, printed pages 65-66, Conjecture 2.4.2, equations (2.11)-(2.12), 2006
+  relationship: formalizes
+  note: The same original conjecture restated in Clarisse’s PhD thesis. The thesis describes numerical
+    checking of symmetric diagonal versus arbitrary local filters for n=2,3 and d=3,4. The thesis identity-noise
+    convention and isotropic value determine the normalization; equation (2.12) repeats the printed factor
+    d² discrepancy. The theorem disproves the substantive equality under either consistent noise normalization.
+  author_endorsement: not-contacted
+- title: Largest separable balls around the maximally mixed bipartite quantum state
+  authors:
+  - Leonid Gurvits
+  - Howard Barnum
+  id: https://doi.org/10.1103/PhysRevA.66.062311
+  type: article
+  location: Unnormalized Frobenius radius-one separable ball
+  relationship: adapts
+  note: Prior separable-ball proof input and nonempty feasible-noise domain. Shared formal infrastructure
+    explicitly credits the original result and included third-party source adaptation.
+  author_endorsement: not-contacted
+- title: Schmidt number for density matrices
+  authors:
+  - Barbara M. Terhal
+  - Paweł Horodecki
+  id: https://arxiv.org/abs/quant-ph/9911117
+  type: article
+  location: Phys. Rev. A 61, 040301 (2000)
+  relationship: background
+  note: Prior Schmidt-rank/Schmidt-number and block-positive witness framework.
+  author_endorsement: not-contacted
+- title: Robustness of entanglement
+  authors:
+  - Guifré Vidal
+  - Rolf Tarrach
+  id: https://arxiv.org/abs/quant-ph/9806094
+  type: article
+  location: Phys. Rev. A 59, 141-155 (1999), pure-state random robustness
+  relationship: background
+  note: Classical k=1 random robustness equals the largest pairwise Schmidt-amplitude product; not claimed
+    as a new result.
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/n1stal/conjecture-lab/tree/43726ec99d331b8840eed765c07cfa0e2832be7b
+  relationship: builds-on
+  note: Shared actual finite Schmidt-number cone, spectral and product-vector definitions, and separable-ball
+    infrastructure. The full earlier Schmidt-two white-noise proof is included in the source closure for
+    the nonempty noise slice and optional comparison with the literal printed normalization.
+status:
+  scope: Full disproof of Clarisse Conjecture II.2 in every nontrivial Schmidt rank k>=2, with explicit
+    normalized positive trace-one states and continua of spectra. At k=2 the local dimension is four;
+    for all k>=3 the dimension is k+1. The exact k=3 instance proves both the strict robustness inequality
+    against the physically intended bound and the strict upper inequality against the literal factor-sixteen
+    printed expression; it includes an actual Hermitian 3-block-positive separating witness. No conclusion
+    about the separate universal Conjecture II.1 at k>=3, and no novelty claim for the classical k=1 formula.
+    No human peer review or exhaustive priority assertion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.2-Astra
+  framework: OpenAI Codex and Dot
+  tool_setup: Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; exact compact optimization,
+    complex finite Gram-Schmidt, complementary projection moment rigidity, actual finite convex cone separation,
+    independently audited mathematical proof and strict source replay.
+  notes: Jaime directed and sponsored the research. Codex agents developed, independently audited, and
+    formalized the proof. Kernel verification is not human peer review.
+fidelity:
+  divergences: The formalization uses the literal unnormalized identity-noise robustness from Eq. (22),
+    defined as sInf of nonnegative coefficients whose actual pure-state projector plus identity noise
+    has Schmidt number at most k. The conjectured bound is sSup of Eq. (39)'s negative trace-normalized
+    witness expectation, with all nonnegative real filter weights a and exact normalization sum_i a_i^2=1.
+    The source's family is symmetric diagonal filtering D_a on both parties, where D_a=diag(sqrt(a_i)).
+    The rank-k predicate is an actual sum of k complex product tensors, not a numerical or combinatorial
+    proxy, and schmidtK is the finite nonnegative sum of complex outer products of such vectors. The source's
+    printed Eq. (40) seems to multiply the intended bound by d^2. The formal four-level result proves
+    L_3<R_3<16L_3 and therefore rejects both readings independently. The general complementary rank-one
+    theorem refutes the intended witness optimality for every k>=3, and a separate principal-minor obstruction
+    proves the k=2 branch in dimension four; explicit states are normalized and the strict inequality
+    uses an attained closed-cone infimum, not merely a failed decomposition. The equivalent thesis Conjecture
+    2.4.2 and its equations (2.11)-(2.12) use the same family and repeat the displayed normalization discrepancy.
+    Consistent use of I/d² instead of I multiplies both sides by d² and preserves the strict inequality.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Independent AI mathematical audits found no gap in the exact k=3 certificate, all-k>=3 family,
+    or k=2 extension. Strict Lean replay verifies the actual original definitions and endpoints. No human
+    peer review or author endorsement.
+alignment:
+  namespace: ClarisseII2All
+  statements:
+  - source: 'Conjecture II.2: the original normalized diagonal-filter optimality equality is false, for
+      a continuum of spectra with u+v=k+1 and u,v>=2'
+    lean: ClarisseII2All.two_amplitude_counterexample
+    module: Solution
+    status: complete
+  - source: For every k>=3, an explicit physical unit pure state has actual robustness strictly above
+      the positive conjectured optimum
+    lean: ClarisseII2All.clarisse_II2_normalized_counterexample_all_k
+    module: Solution
+    status: complete
+  - source: Explicit four-level normalized-family optimum at the algebraic t and lambda
+    lean: ClarisseII2.exact_conjectured_bound
+    module: Solution
+    status: complete
+  - source: Strict four-level robustness inequality, including exclusion of the printed normalization
+      factor
+    lean: ClarisseII2.clarisse_conjecture_II2_false
+    module: Solution
+    status: complete
+  - source: Physical Hermitian 3-block-positive separating witness not supplied by the conjectured family
+    lean: ClarisseII2.clarisse_II2_witness_counterexample
+    module: Solution
+    status: complete
+  - source: Conjecture II.2 fails at k=2 for every normalized two-pair spectrum with 7y<2x and x<7y, with
+      exact optimized normalized bound 2xy/7
+    lean: ClarisseII2All.two_pair_rank_two_counterexample
+    module: Solution
+    status: complete
+  - source: Explicit k=2 normalized pure physical counterexample (4,4,1,1)/sqrt(34) with conjectured optimum
+      4/119 strictly below real robustness
+    lean: ClarisseII2All.clarisse_II2_rank_two_counterexample
+    module: Solution
+    status: complete
