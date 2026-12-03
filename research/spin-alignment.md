@@ -63,3 +63,37 @@ We are investigating a still stronger positive-definite color-covariance determi
 where $M$ is an arbitrary positive definite branch-label matrix. The rank-one update $M=I+t\sqrt w\sqrt w^{\,*}$ specializes to the shifted determinant goal. This is a proposed inequality, not a theorem. Exploratory finite operator and numerical checks have not resolved it. All-scale positivity of the resulting branch-symmetric exterior operator is the current bottleneck. A proof for uniform qubit noise would also handle the arbitrary qubit spectrum by expanding $Q=q_{\min}I+(q_{\max}-q_{\min})P_0$; repeated retained subsets can be treated as mixed states using concavity of log determinant. General qudit spectra need further work.
 
 **Verification status.** Arguments in the first three items above are mathematical working proofs, not Lean-certified results. The counting-statistics and covariance reformulations are exact identities; their proposed inequalities remain unproved. There is no claimed resolution of the full entropy conjecture.
+
+---
+
+## Spin alignment: aligned states are strict local entropy minimizers
+
+**Working note, 3 December 2026.** This is a local theorem about the original entropy question, not a proof of the global conjecture. The argument below has not been independently reviewed or checked in Lean. No priority claim is made.
+
+In [Leditzky et al., §6.4](https://arxiv.org/abs/2202.08380), a branch retains a subset of spins and replaces the other sites with fixed noise. Fix finite-dimensional sites, independent site noise densities $Q_s$, and any fixed probability distribution on retained sets $I$. Let $H$ be the resulting mixture when each branch can independently choose any pure vector on its retained sites, and let $H_0$ be the aligned mixture that always chooses a product of top noise eigenvectors.
+
+**What the local result says.** A counterexample for these fixed data cannot approach the aligned states arbitrarily closely. The only flat directions near alignment are exact symmetries:
+
+- Group sites that are retained or erased together in every positive-probability branch into *atoms*.
+- In an atom that is sometimes erased, all branches retaining it may jointly use the same arbitrary ray in the top eigenspace of its product noise. In an always-retained atom, they may use any shared ray.
+- Take their tensor products in each branch. Call this orbit of aligned choices $O$.
+
+For some $c,r>0$ depending on the fixed data, if the tuple of retained rays $P$ has product Fubini–Study distance less than $r$ from $O$, then
+$$
+S(H)-S(H_0)\ \ge\ c\,\operatorname{dist}(P,O)^2.
+$$
+This allows singular noise and singular $H_0$. Neither $c$ nor $r$ is claimed uniform in the number of spins or the branch weights. In particular it does not rule out a better state far from alignment.
+
+**Proof sketch.** Diagonalize each noise state with a selected top eigenvector labelled $0$. At an aligned basis string $y$, write $h_y$ for the output eigenvalue. Perturb each branch ray as $|0_I\rangle+t\eta_I$ and normalize, where $\eta_I\perp |0_I\rangle$. A first-order off-diagonal entry joins a string $y$ to $y'$ obtained by changing zero labels on a nonempty set $T$. The contributing branches $I$ contain $T$ and satisfy $y|_I=0$. Let $w_I=\mu_I\prod_{s\notin I}q_{s,y_s}$ and let $a_I$ be the corresponding coordinate of $\eta_I$. These branches disappear from the diagonal on moving from $y$ to $y'$, and no other branch can gain mass, so $\Delta=h_y-h_{y'}\ge\sum_I w_I$ (sum over contributing branches).
+
+For $g(x)=-x\log x$, the coefficient of $t^2$ in $\operatorname{Tr}g(H)$ is a sum over these pairs, each counted once, with summand
+$$
+\bigl(g'(h_{y'})-g'(h_y)\bigr)
+\left(\sum_I w_I |a_I|^2-
+\frac{|\sum_I w_I a_I|^2}{\Delta}\right).
+$$
+A zero $\Delta$ contributes zero. The first term in parentheses comes from diagonal mass transfer at order two, the second from the off-diagonal derivative via the divided difference of $g'$. Each summand is nonnegative by Cauchy–Schwarz. If $H_0$ is singular, use a smooth $g$ agreeing with entropy near its positive eigenvalues, but linear through zero with slope larger than any of the positive-eigenvalue derivatives. This lower-bounds the true entropy near the orbit and gives the same signs.
+
+At $y=0$ all branch weights are positive. If $T$ crosses two atoms, a branch meeting but not containing $T$ gives strict slack in $\Delta\ge\sum_I w_I$ and forces every corresponding $a_I$ to vanish in a null direction. A submaximal noise label in a sometimes-erased atom forces the same conclusion. For the remaining coordinates, equality requires identical amplitudes across all branches containing that atom. These are precisely tangent directions to $O$; the atom unitaries act by exact conjugacy. Thus the smooth lower bound has positive-definite Hessian transverse to the compact orbit. Taylor expansion in its normal directions proves the claim.
+
+The same orbit also gives the equality cases in the [known global purity comparison](https://arxiv.org/abs/2307.06894). Purity alone does not determine entropy, so equality classification is not the missing global comparison. The target remains open for unrestricted, independently chosen multipartite retained states.

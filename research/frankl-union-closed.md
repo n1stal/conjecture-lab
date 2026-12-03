@@ -180,3 +180,40 @@ All four bullets are written research observations or proposed routes, not forma
 4. Formalize any complete argument in Lean and obtain independent mathematical and source review before making a resolution claim.
 
 **The conjecture is not solved.**
+
+---
+
+## Frankl: ordinary and monotone-weighted abundance have the same sharp constant
+
+**3 December 2026 · Jaime Nistal with Codex · research notebook**
+
+Frankl’s union-closed sets conjecture is still open. This entry settles a comparison between two formulations; it does not prove that the common abundance is one half.
+
+### What the proof establishes
+
+Fix a real number $c$. The following universal assertions are equivalent:
+
+1. In every finite union-closed family with nonempty ground support, some element occurs in at least a $c$ fraction of its sets.
+2. In every such family with probability masses $\mu(A)$ satisfying $\mu(A)\leq\mu(B)$ whenever $A\subseteq B$, some element occurs with probability at least $c$.
+
+The equivalence holds both when the empty set is permitted as a row and when it is forbidden, treating the conventions separately. Consequently the two optimal constants, $c_{\mathrm{mon}}$ and $c_{\mathrm{UC}}$, coincide. Neither constant is evaluated here. The exact Lean 4.36.0 theorem is `FranklWeighted.monotone_iff_uniform` in `FranklEquivalenceWF.lean`; its finite approximation is `FranklWeighted.finite_reduction` in `WeightedProductWF.lean`. Both replayed with only `propext`, `Classical.choice`, and `Quot.sound` (mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
+
+### Why it works
+
+Take $m$ independent sets with law $\mu$. A tuple $(A_1,\ldots,A_m)$ is an ordinary set on $m$ disjoint copies of the original ground set. For every $t>0$, the nonempty levels
+
+$$U_t=\left\{(A_1,\ldots,A_m):\prod_{j=1}^m\mu(A_j)\geq t\right\}$$
+
+are upper sets in the product family, hence union-closed; they are also symmetric under permuting copies. The product distribution is a mixture of uniform distributions on these levels: a tuple of mass $u$ belongs to the levels for exactly $0<t\leq u$.
+
+Let $p_i$ be the original occurrence probability of coordinate $i$ and $H_i$ its empirical frequency among the $m$ copies. For a ground set of size $n$, independence gives
+
+$$\mathbb E\sum_i(H_i-p_i)^2=\frac1m\sum_i p_i(1-p_i)\leq\frac{n}{4m}.$$
+
+At least one nonempty level has mean squared error no greater than this. By its block symmetry, the uniform frequency of coordinate $(j,i)$ equals the level mean of $H_i$; Cauchy–Schwarz bounds its distance from $p_i$ by $\sqrt{n/(4m)}$. Thus, if *all* weighted abundances were strictly below $c$, a sufficiently large $m$ would give an ordinary nontrivial union-closed family whose *every* abundance is below $c$. The converse is immediate by taking uniform weights.
+
+### Scope and credit
+
+[The 2016 Polymath11 discussion](https://gowers.wordpress.com/2016/02/22/func4-further-variants/) explicitly records the ordinary-to-monotone-weighted implication as unresolved there (Tobias Fritz, comment of 18 March). [Lluis Eriksson, §7, question 1](https://airr.science/papers/ARR-2026-21G0J109ZB9CASZE/versions/v1/ARR-2026-21G0J109ZB9CASZE-v1.pdf#page=12) asks about equality of the optimal constants. Monotonicity on the support is essential to this construction: [Yimeng Wang’s counterexamples](https://arxiv.org/abs/2609.25101) concern the weaker minimum-on-unions condition, not this question. This is a notebook record, not a claim to have resolved Frankl or established historical priority.
+
+Wang explicitly notes the characterization by union-closed positive superlevel families and uses disjoint-ground-set powers for the empty-set convention. The step here is the symmetric product-law variance selection for isotone masses. [Pinned Lean evidence and replay instructions](frankl-weighted-evidence/README.md).
