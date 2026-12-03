@@ -1,0 +1,974 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pos}[1]{[#1]_+}
+\title{A universal abundance bound of \(0.38318\)\\for union-closed families}
+\author{Jaime Nistal\thanks{Conjecture Lab. This work was developed with substantial research, proof-development, computational-certification, and formal-verification assistance from OpenAI Codex (Asri). See the provenance statement below.}}
+\date{3 December 2026 --- manuscript for review}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(\mathcal F\) be a finite union-closed family containing a nonempty set.
+We prove that some element belongs to strictly more than \(19159/50000=0.38318\)
+of its members. The argument combines independent sampling, sequentially
+coupled sampling and sampling conditionally on an auxiliary status vector.
+A recovery inequality for the auxiliary vector and a bound for the entropy
+lost on revealing it share a relative-entropy budget. A positive semidefinite
+binary-entropy kernel and a finite, directed-rounding profile certificate
+then give a uniform estimate. The numerical part is an exact computational
+proof; the entire theorem, including the finite-profile certificate, is
+kernel-checked in Lean. The bound is uniform in both the size of the family
+and its ground set. It does not establish Frankl's conjectured value \(1/2\).
+\end{abstract}
+
+\section{Introduction}
+For a finite union-closed family \(\mathcal F\), put
+\[
+ c(\mathcal F)=\max_{x\in \bigcup\mathcal F}
+ \frac{|\{A\in\mathcal F:x\in A\}|}{|\mathcal F|}.
+\]
+Here and throughout we exclude families with empty union. Frankl's
+union-closed sets conjecture asserts \(c(\mathcal F)\geq 1/2\). Write
+\(c_{\mathrm{UC}}=\inf_{\mathcal F}c(\mathcal F)\).
+
+\begin{theorem}\label{thm:main}
+Every finite nonempty family \(\mathcal F\) of finite sets, closed under
+binary union and containing a nonempty member, satisfies
+\[
+       c(\mathcal F)>\frac{19159}{50000}=0.38318 .
+\]
+In particular, \(c_{\mathrm{UC}}\geq 0.38318\).
+\end{theorem}
+
+Gilmer's entropy method \cite{gilmer} gave the first constant positive
+lower bound in 2022. The independent-sampling estimate was sharpened to
+\((3-\sqrt5)/2\) by several groups, including Sawin \cite{sawin},
+Chase and Lovett \cite{chase}, and Alweiss, Huang and Sellke \cite{ahs}.
+Liu \cite{liu} used conditional couplings to obtain stronger estimates.
+In 2026, Jiang \cite{jiang} and Costa--Sadhu \cite{costa} established
+bounds close to \(0.38288526\). Costa--Sadhu identify an upper limit
+\(c_*\simeq0.38288525996679\) for the particular pointwise entropy
+inequality they optimize. Bhattacharjee--Bhattacharya \cite{bb}
+report attainment of this limit and a size-dependent improvement.
+An announcement by Quantavane in November 2026 \cite{quantavane}
+reports a uniform bound \(c_*+0.00029\simeq0.38317525996679\) and
+credits an earlier preprint of Sadhu--Ursin. The value proved in
+Theorem~\ref{thm:main} is slightly larger than that announced number.
+We do not claim historical priority or current record status: such a
+claim would require assessment of the corresponding papers and any
+other concurrent work.
+
+Our proof makes use of a global auxiliary vector. A useful distinction is
+between the elementary entropy of drawing the status label at a coordinate
+and the information carried by the full vector about that coordinate.
+The same excess information appears in two different couplings. This
+allows it to be eliminated by combining inequalities, rather than
+estimated separately at each local step.
+
+\section{Entropy and scalar ingredients}\label{sec:scalar}
+All logarithms are natural. Let
+\[
+ h(s)=-s\log s-(1-s)\log(1-s),\qquad
+ \KL(s\Vert t)=-h(s)-s\log t-(1-s)\log(1-t).
+\]
+We use continuous entropy conventions and the usual support conventions
+for the divergence. In particular, all binary divergences below have
+either an interior reference parameter or equal supported endpoint
+parameters. Write \(h'(s)=\log((1-s)/s)\) on the open interval.
+
+The following function measures the independent-sampling defect:
+\[
+ J(s)=s h(s)-\tfrac12 h(s^2).
+\]
+\begin{lemma}[Gram bound]\label{lem:gram}
+For \(s,t\in[0,1]\),
+\[
+ J(s)\geq0,\qquad
+ h(st)\geq s h(t)+t h(s)-2\sqrt{J(s)J(t)}.
+\]
+\end{lemma}
+\begin{proof}
+For \(0<s,t\leq1\), set \(s=e^{-u}\), \(t=e^{-v}\).
+Expanding the logarithm in the entropy function gives
+\[
+ G(u):=\frac{h(e^{-u})}{e^{-u}}
+ =u+1-\sum_{j\geq1}\frac{e^{-ju}}{j(j+1)} .
+\]
+Consequently
+\[
+ G(u)+G(v)-G(u+v)=
+ \sum_{j\geq1}\frac{(1-e^{-ju})(1-e^{-jv})}{j(j+1)}
+\]
+is a Gram kernel. Multiplying by \(st\), and applying Cauchy--Schwarz
+to this sum, gives the asserted inequality, since its diagonal at
+\(s=t\), multiplied by \(s^2\), equals \(2J(s)\). Endpoint cases
+follow by continuity.
+\end{proof}
+
+For future use define the following exact constants:
+\[
+\begin{gathered}
+ m=\frac{30841}{50000},\quad a=\frac{231477}{10000},
+ \quad b=\frac{235047}{50000},\quad C=\frac{51}{50},\quad
+ G=\frac{6891}{5000},\\
+ \lambda=12,\quad \gamma=(G-C)/2=\frac{1791}{10000},
+ \quad v_0=\frac{21}{25},\quad \ell_0=\frac{31}{25},\\
+ q=\frac{69090773872541}{10^{14}},\qquad
+ c_q=\frac{h(q^2)}{2h(q)},\qquad
+ A=\frac{q h'(q^2)-c_qh'(q)}{h(q)},\quad B=c_q-Aq,\\
+ A_1=\frac{46467}{50000},\quad B_1=-\frac{183}{2000},
+ \qquad \mathcal A=[9/20,9/10].
+\end{gathered}
+\]
+These constants are fixed for the whole proof. In particular \(q\) is
+rational, not an implicitly specified optimizer.
+
+We use the following certified scalar estimates. Their verification and
+the finite proof data are described in Sections~\ref{sec:scalarcert}
+and~\ref{sec:reproduce}.
+\begin{lemma}[Scalar estimates]\label{lem:scalar}
+For \(s,t\in[0,1]\), the following inequalities hold.
+\begin{enumerate}
+\item \(0\leq J(s)\leq (4/25)h(s)\), and \(\sqrt{J(s)}\leq 143/500\).
+\item For \((\alpha,\beta)=(A,B)\) and for
+\((\alpha,\beta)=(A_1,B_1)\),
+\begin{equation}\label{eq:tangent}
+ h(st)\geq(\alpha t+\beta)h(s)+(\alpha s+\beta)h(t).
+\end{equation}
+Here \(A<1\), \(B<0\). On the square \(\mathcal A^2\) the slack
+in \eqref{eq:tangent} for \(A,B\) is at most
+\begin{equation}\label{eq:slack}
+  \frac{77}{100}\bigl((s-q)^2+(t-q)^2\bigr).
+\end{equation}
+\item Let
+\[
+ \mathcal T=\left\{0,\tfrac14,\tfrac{198629907}{400000000},
+                 \tfrac12,\tfrac{13}{20},\tfrac45,1\right\},\quad
+ r_\tau(s,t)=st(1+\tau(1-s)(1-t)),\quad
+ \psi_\tau(s)=\sqrt{h(r_\tau(s,s))}.
+\]
+For each \(\tau\in\mathcal T\),
+\(\psi_\tau\) is concave and
+\begin{equation}\label{eq:dep}
+ h(r_\tau(s,t))\geq\psi_\tau(s)\psi_\tau(t).
+\end{equation}
+If \(\tau_*={198629907}/{400000000}\), then also
+\[
+ \sqrt{J(s)}\leq\frac{159}{500}\psi_{\tau_*}(s)
+                     +\frac{21}{500}h(s).
+\]
+\item \(2(A_1v_0+B_1)\geq G\) and \(2A_1h(m)\leq\ell_0\).
+\end{enumerate}
+\end{lemma}
+
+\section{A necessary inequality on native profiles}\label{sec:coupling}
+By replacing the ground set by \(\bigcup\mathcal F\), we may identify
+the family with a subset of \(\{0,1\}^n\). Let \(X\) be uniform on
+\(\mathcal F\). Denote its entropy by \(\mathcal H=\log|\mathcal F|\).
+For every coupling of two copies of \(X\), the union \(Z=X\vee Y\)
+is supported on \(\mathcal F\); hence \(H(Z)\leq\mathcal H\).
+When \(|\mathcal F|=1\), a nonempty member contains an element of frequency
+one. Thus we may assume \(\mathcal H>0\).
+
+Suppose, towards a contradiction, every element has frequency at most
+\(1-m\). Fix any order of the ground coordinates. At coordinate \(i\)
+define the native random conditional zero probability
+\[
+ S_i=\Prob(X_i=0\mid X_{<i}),\qquad P_i=\mathcal L(S_i).
+\]
+Then \(\mu_i=\E S_i\geq m\), and the entropy chain rule gives
+\(\sum_i H_i=\mathcal H\), where \(H_i=\E h(S_i)\). A profile \(P\)
+below means an arbitrary finite probability law of a variable \(S\) in
+\([0,1]\). Let \(T\) be an independent copy of \(S\), and abbreviate
+\[
+ \mu=\E S,\quad H=\E h(S),\quad j=\E\sqrt{J(S)},\quad
+ D_0(P)=\E h(ST),\quad U(P)=\max_{\tau\in\mathcal T}(\E\psi_\tau(S))^2.
+\]
+The notation \(D_0(P)\) here describes an independent entropy lower
+bound, not a relative entropy or an auxiliary vector.
+
+\subsection{Two basic couplings}
+Independent sampling of \(X,Y\) gives
+\(\sum_iD_0(P_i)\leq\mathcal H\): condition on the original
+histories of both samples in the entropy chain for their union.
+Lemma~\ref{lem:gram} gives
+\begin{equation}\label{eq:ind}
+ D_0(P)\geq 2\mu H-2j^2.
+\end{equation}
+
+For the second coupling choose \(\tau_i\in\mathcal T\) that maximizes
+\(U(P_i)\). Generate the two copies sequentially, each time selecting
+an independent fair sign \(\sigma_i\in\{-1,1\}\). Given their own
+histories with native zero probabilities \(s,t\), generate the two
+bits independently with respective zero probabilities
+\[
+ s+\sigma_i\sqrt{\tau_i}s(1-s),\qquad
+ t+\sigma_i\sqrt{\tau_i}t(1-t).
+\]
+Both samples retain their prescribed marginal laws. Conditional on
+the previous signs, their histories are independent and identically
+distributed. If the current sign is averaged out, the union bit has
+zero probability \(r_{\tau_i}(s,t)\).
+Conditioning on both earlier histories and earlier signs,
+using \eqref{eq:dep}, and then the inequality
+\(\E V^2\geq(\E V)^2\) for the conditional expectations of
+\(\psi_{\tau_i}\), we obtain
+\begin{equation}\label{eq:basic}
+ \sum_iD_0(P_i)\leq\mathcal H,\qquad
+ \sum_iU(P_i)\leq\mathcal H .
+\end{equation}
+
+\subsection{Status labels}
+For each coordinate choose a function \(\pi\) from the following list:
+\[
+ \pi(s)=1
+ \qquad\text{or}\qquad
+ \pi(s)=f+(1-f)\min(1,(10/3)s),\quad
+ f\in\{0,1/50,1/20,1/10\}.
+\]
+Each satisfies \(\pi(s)\geq s\). A label vector \(D\in\{0,1\}^n\)
+is generated conditionally on \(X\), independently over coordinates
+given \(X\). At coordinate \(i\), if \(X_i=0\), set \(D_i=0\);
+otherwise set \(D_i=0\) with probability
+\((\pi(S_i)-S_i)/(1-S_i)\). Values on null events do not matter.
+Then
+\[
+ \Prob(D_i=0\mid X_{<i})=\pi(S_i),\qquad
+ \Prob(X_i=0\mid X_{<i},D_i=0)=S_i/\pi(S_i),
+\]
+with the latter expression used only on positive-probability events.
+Furthermore \(D_i=1\) forces \(X_i=1\).
+
+For a profile and its chosen status map set
+\[
+ v=\E\pi(S),\quad E_D=\E h(\pi(S)),\quad
+ L=\E\bigl[h(S)-\pi(S)h(S/\pi(S))\bigr],\quad
+ \ell=\ell_0\pos{v_0-v}.
+\]
+Interpret the perspective term as zero at \(\pi=0\).
+Define \(I_i=I(X_i;D\mid X_{<i})\) and
+\(I_g=\sum_i(I_i-L_i)\). Here \(L_i=I(X_i;D_i\mid X_{<i})\),
+so each \(I_i-L_i\geq0\).
+The entropy chain rule and the product law of labels given \(X\) yield
+the exact identity
+\begin{equation}\label{eq:status-id}
+ H(D)=I_g+\sum_i E_{D,i}.
+\end{equation}
+Indeed, \(H(D\mid X)=\sum_i (E_{D,i}-L_i)\), and
+\(I(X;D)=\sum_i I_i\).
+
+\subsection{Independent labels and recovery}\label{sec:recovery}
+Take independent copies \((X,D_X),(Y,D_Y)\) of the augmented sample.
+Write \(Z=X\vee Y\) and \(K=D_X\vee D_Y\). Applying
+\eqref{eq:tangent} with \(A_1,B_1\) to the independent union of the
+label vectors gives
+\[
+ H(K)\geq
+ \sum_i2(A_1v_i+B_1) H(D_i\mid D_{<i}).
+\]
+As \(v_i\geq\mu_i\geq m>1/2\), the conditional entropy on the right
+is at most \(h(v_i)\leq h(m)\). By Lemma~\ref{lem:scalar},
+\begin{equation}\label{eq:status-growth}
+ H(K)\geq G H(D)-\sum_i\ell_i .
+\end{equation}
+
+For a nonconstant status map with floor \(f\), choose one of
+\(k\in\{6,8,10,12\}\), and set
+\(\rho(p)=1-(1-f)(1-p)^k\).
+The constant map has no status-recovery cost.
+Given two original histories with native zero parameters \(s,t\), set
+\(r=st\), \(w=\pi(s)\pi(t)\). The conditional distribution
+of \((K_i,Z_i)\), in zero/one notation, is
+\[
+\begin{array}{c|cccc}
+ (K_i,Z_i)&(0,0)&(0,1)&(1,1)&(1,0)\\ \hline
+ \Prob&r&w-r&1-w&0.
+\end{array}
+\]
+Let \(p=\Prob(Z_i=0\mid Z_{<i})\); it equals the conditional expectation
+of \(r\) given \(Z_{<i}\). Predict \(K_i=0\) with certainty if
+\(Z_i=0\), and with probability \(\rho(p)\) if \(Z_i=1\).
+Define the upper recovery function for this status/classifier pair by
+\begin{equation}\label{eq:T}
+ T_{f,k}(r,w)=\sup_{0<p<1}
+ \bigl[-(w-r)\log\rho(p)-(1-w)\log(1-\rho(p))
+           -\lambda\KL(r\Vert p)\bigr].
+\end{equation}
+At supported endpoints the predictor score is included by the
+corresponding continuous support limit. The finite certificate below
+bounds all allowed predictor values, including the endpoint cases.
+For the constant map put \(T=0\).
+
+Write \(\mathcal R(P)=\E T_{f,k}(ST,\pi(S)\pi(T))\)
+(with independent \(S,T\)). The binary cross-entropy upper estimate
+and chain rule for \(H(K\mid Z)\) give
+\[
+ H(K\mid Z)
+ \leq \sum_i \E\bigl[-(w-r)\log\rho(p)-(1-w)\log(1-\rho(p))\bigr].
+\]
+The conditional KL mixture identity gives
+\(\E\KL(r\Vert p)=\E h(p)-\E h(r)\).
+Therefore
+\begin{equation}\label{eq:recover}
+ H(K\mid Z)\leq
+ \lambda\Bigl(H(Z)-\sum_iD_0(P_i)\Bigr)+\sum_i\mathcal R(P_i).
+\end{equation}
+
+\subsection{Information lost on revealing the labels}\label{sec:reveal}
+Use the global tangent \eqref{eq:tangent} with \(A,B\).
+For a native profile define
+\[
+ H_A=\E[h(S)\one_{\mathcal A}(S)],\quad
+ d=2\E[((1-A)S-B)\one_{\mathcal A}(S)],\quad
+ s_\ell=\frac{154}{100}\E[(S-q)^2\one_{\mathcal A}(S)].
+\]
+Condition on two independent original histories with zero parameters
+\(s,t\). Let \(s',t'\) be the corresponding posterior zero
+probabilities when the full labels of each sample are revealed.
+They are independent conditional on the two histories, with means
+\(s,t\). Put \(I_s=h(s)-\E h(s')\), \(I_t=h(t)-\E h(t')\).
+If both histories are active, \eqref{eq:tangent} and
+\eqref{eq:slack} give
+\[
+ h(st)-\E h(s't')\leq (At+B)I_s+(As+B)I_t
+                  +\tfrac{77}{100}\big((s-q)^2+(t-q)^2\big).
+\]
+Otherwise we use the erasure bound \(tI_s+sI_t\) instead.
+To prove this bound, reveal the side information in two steps.
+The information about the union obtained by revealing the first
+sample's label can only increase if the second bit is known. If the
+second bit is one, the union is fixed, and otherwise it equals the
+first bit. This bounds the first step by \(tI_s\). For the second
+step similarly reveal the first bit; its posterior zero probability
+averages to \(s\), giving \(sI_t\).
+
+Average over the two independent histories. For active first histories
+the coefficient of \(I_s\), accounting for both samples, is \(2\mu-d\);
+for inactive ones it is \(2\mu\). The expected slack is at most
+\(s_\ell\). Since \(0\leq I_s\leq h(s)\), \(d\geq0\), and
+\(2\mu-C>0\), the total loss at this coordinate is bounded by
+\[
+ C I_i+\operatorname{Res}(P_i),
+ \quad
+ \operatorname{Res}(P)=(2\mu-C)H-\min(d,2\mu-C)H_A+s_\ell .
+\]
+A pure-erasure version valid at every profile is
+\(\operatorname{Res}(P)=(2\mu-C)H\), by taking no active histories.
+Conditioning additionally on the two original histories in the chain
+rule for the union with both full labels revealed yields
+\begin{equation}\label{eq:reveal}
+ H(Z\mid K)\geq H(Z\mid D_X,D_Y)
+ \geq\sum_i D_0(P_i)-C\sum_i I_i-\sum_i\operatorname{Res}(P_i).
+\end{equation}
+Combining \eqref{eq:status-id}, \eqref{eq:status-growth},
+\eqref{eq:recover} and \eqref{eq:reveal} in the identity
+\(H(Z)=H(K)+H(Z\mid K)-H(K\mid Z)\), and using \(H(Z)\leq\mathcal H\),
+gives
+\begin{equation}\label{eq:budget}
+\begin{split}
+ (\lambda+1)\mathcal H\ \geq\
+  &(\lambda+1)\sum_iD_0(P_i)+(G-C)I_g\\
+  &+\sum_i\bigl[G E_{D,i}-C L_i-\ell_i-\mathcal R(P_i)
+                         -\operatorname{Res}(P_i)\bigr].
+\end{split}
+\end{equation}
+
+\subsection{A common-side coupling}\label{sec:shared}
+Now sample one vector \(D\), and conditionally on it sample \(X,Y\)
+independently from the conditional law of \(X\) given \(D\).
+This is a different coupling of the original two uniform samples;
+both still have the original marginal law. Its union is still supported
+on \(\mathcal F\).
+
+Fix a reference \(u\in(0,1)\) with \(u^2\leq1/2\).
+For a profile define
+\[
+ W_u(P)=\E\left[\pi(S)h(u^2)+2u h'(u^2)(S-\pi(S)u)
+                  -2\pi(S)\KL(S/\pi(S)\Vert u)\right].
+\]
+If \(s'=\Prob(X_i=0\mid X_{<i},D)\), then the binary KL mixture identity
+relative to the fixed reference \(u\) gives
+\[
+ \E[\one_{\{D_i=0\}}\KL(s'\Vert u)]
+ =I_i-L_i+\E[\pi(S_i)\KL(S_i/\pi(S_i)\Vert u)].
+\]
+Conditional on \(D\) and on the two histories, the union has
+zero probability \(s't'\). Product KL data processing under the binary
+AND map gives
+\(\KL(s't'\Vert u^2)\leq\KL(s'\Vert u)+\KL(t'\Vert u)\).
+Also, conditional independence and Jensen's inequality imply
+\[
+ \E[\one_{\{D_i=0\}}s't']\geq\mu_i^2/v_i
+                         \geq 2u\mu_i-v_i u^2 .
+\]
+Because \(h'(u^2)\geq0\), use these estimates in the exact tangent
+identity for \(h(s't')\) at \(u^2\). The resulting local conditional
+union entropy lower bound is \(W_u(P_i)-2(I_i-L_i)\).
+The value zero can alternatively replace \(W_u\) by nonnegativity
+of conditional entropy.
+
+We allow the finite list
+\[
+ \mathcal U=\{0.615,0.620,\ldots,0.705,35355339/50000000\},
+ \qquad W(P)=\max\bigl(0,\max_{u\in\mathcal U}W_u(P)\bigr).
+\]
+All choices may be made separately for each coordinate before
+constructing the coupling, since the proof applies to any finite set
+of chosen references. Summing the conditional entropy lower bound
+and applying union closure proves
+\begin{equation}\label{eq:shared}
+              \mathcal H\geq \sum_i W(P_i)-2 I_g.
+\end{equation}
+
+\subsection{The remaining scalar condition}
+Eliminate \(I_g\) between \eqref{eq:budget} and \eqref{eq:shared},
+and add the nonpositive multiples \(a-\lambda-1\) and \(b\)
+of the two necessary inequalities in \eqref{eq:basic}. The permitted
+status maps and classifiers can be chosen independently at each
+coordinate. Set
+\[
+ M(P)=\max_{\pi,k}
+    \{\gamma W(P)+G E_D-C L-\ell-\mathcal R(P)\},
+\]
+where for \(\pi=1\) the expression is just \(\gamma W(P)\).
+In particular \(M(P)\geq0\). Apply \eqref{eq:ind}.
+The necessary consequence is
+\begin{equation}\label{eq:sumscore}
+ \sum_i F(P_i)\leq0,\qquad
+ \begin{aligned}
+ F(P)={}&[2(a-1)\mu+C-a-b-\gamma]H
+      +\min(d,2\mu-C)H_A-s_\ell\\
+      &-2a j^2+b U(P)+M(P).
+ \end{aligned}
+\end{equation}
+If desired, at any coordinate we may instead use the pure-erasure
+version of \(F\), dropping the active compensation and slack.
+
+It suffices to prove that an allowed choice gives \(F(P)>0\) for
+every profile of mean \(\mu\geq m\) and entropy \(H>0\), and
+\(F(P)\geq0\) for \(H=0\). Indeed, \(\sum H_i=\mathcal H>0\).
+
+\section{Small native entropies}\label{sec:low}
+Choose the constant map and the pure-erasure bound. Then \(M\geq0\).
+Let \(\theta=\sqrt{b/(2a)}\); the rational parameters satisfy
+\(0.318<\theta<0.320\).
+By Lemma~\ref{lem:scalar} and Jensen,
+\[
+ j\leq 0.4\sqrt H,\qquad
+ j-\theta\E\psi_{\tau_*}(S)\leq 0.042H .
+\]
+The entropy of a binary union with the two original marginals of the
+same parameter is at most their joint entropy, hence
+\(h(r_{\tau_*}(s,s))\leq2h(s)\) and
+\(\E\psi_{\tau_*}(S)\leq\sqrt{2H}\).
+It follows, whether or not the left difference is positive, that
+\[
+ 2a j^2-b U(P)
+ \leq 2a\,(0.042)(0.4+0.320\sqrt2) H^{3/2}.
+\]
+The coefficient of \(H\) in \eqref{eq:sumscore}, before the active
+terms, is at least
+\[
+ (2m-1)a-b-\gamma-(2m-C)=0.314548628.
+\]
+An exact comparison using \(\sqrt2<1.415\) and
+\(\sqrt{0.021}<0.146\) now gives \(F(P)\geq0.01H\) for
+\(H\leq0.021\). This also includes \(H=0\), with nonnegative score.
+It remains only to handle profiles of entropy \(H>0.021\).
+
+\section{Rounding an arbitrary profile to a finite grid}\label{sec:grid}
+We use mean-preserving randomized rounding to adjacent rational
+knots. These knots consist of a finite list of 1,023 rational
+numbers containing \(0,1,0.3,0.45,0.9,0.62,0.8\), with
+fine subdivisions near the ends. The complete list is included
+in the certificate. Duplicate the two boundaries \(0.45,0.9\)
+as labelled active and inactive atoms, according to the interval
+from which a point is rounded. There are 1,025 labelled atoms.
+Every status map is affine on each cell.
+
+Let \(P'\) denote the rounded law. Means of affine cell functions
+are preserved. Since \(h,\psi_\tau\), and their appropriate
+perspective functions are concave, each of \(H,H_A,\E h(\pi),\E
+\psi_\tau,W_u\) does not increase under rounding (with the active
+label preserved); the active quadratic \(s_\ell\) does not decrease.
+The mean \(\mu\), status mean \(v\), and active \(d\) are preserved.
+If \(H-H'=\Delta_h\), then the loss from the information term \(L\)
+is bounded by \(C\Delta_h\), because
+\(L=H-\E[\pi h(S/\pi)]\).
+The recovery term admits a similar controlled rounding inequality.
+
+Indeed, \(T_{f,k}(r,w)-\lambda h(r)\) is a supremum of affine
+functions in \(r,w\), by \eqref{eq:T}. Thus it is convex.
+Independent adjacent rounding of each of \(s,t\), with \(\pi\)
+affine on cells, preserves the conditional means of both
+\(r=st\) and \(w=\pi(s)\pi(t)\). Convexity therefore bounds the
+unrounded recovery term by the rounded one plus
+\(\lambda\) times the product-entropy Jensen gap. The latter gap is
+at most the sum of the two single-coordinate entropy gaps: apply
+binary product KL data processing, then the KL mixture identity.
+In expectation the recovery rounding error is at most
+\(2\lambda\Delta_h\).
+
+For each cell \([l,r]\) the certificate gives upper bounds \(e_h,e_j\)
+on the positive gaps between \(h,\sqrt J\) and their affine chords.
+For an interior cell the former bound is
+\((r-l)^2/[8l(1-r)]\); the latter is obtained from the formula for
+\((\sqrt J)''\), a directed interval bound on \(J,J',J''\), and
+a positive lower bound for \(J\). The end cells use the elementary
+bounds \(h(x)\leq x(1-\log x)\) near zero (and symmetry), and
+\(J(x)\leq x^2/2\) near zero and \(J(x)\leq(1-x)\log2\) near one.
+The value \(j\) is bounded by \(0.286\). A cell loss bound is thus
+\[
+ e_{\mathrm{cell}}
+ =4(30)(0.286)e_j+(2(14)+1.1)e_h.
+\]
+The knot penalty \(e(x)\) is the maximum of the incident cell loss
+bounds, rounded upward to denominator \(10^{12}\).
+The verified maximum entropy gap is less than \(6.119\cdot10^{-6}\).
+The verified maximum penalty is less than \(0.0002\).
+Since \(a\leq30\), \(\lambda\leq14\), and \(C\leq1.1\), these
+bounds prove
+\begin{equation}\label{eq:rounding}
+       F(P)\geq F(P')-\E_{P'}e.
+\end{equation}
+To see the square loss explicitly, the difference of the two
+nonnegative \(j\)-moments squared is bounded by
+\(2(0.286)(j-j')_+\), which is multiplied by \(2a\).
+The other positive coefficients and monotonicities above prove
+\eqref{eq:rounding} term by term. The active labels handle the
+discontinuities without changing any measure of an interior cell.
+Since \(H>0.021\), the rounded entropy exceeds \(0.02\).
+
+\section{The finite certificate}\label{sec:finite}
+The rest of the proof is a finite statement about arbitrary probability
+vectors on the labelled knots, not about a bounded number of elements
+of a union-closed family.
+
+\subsection{Directed data and recovery envelopes}
+All scalar columns are directed rational values at denominator
+\(10^{12}\). Use lower columns for \(\mu,H,H_A,d,\E\psi,v,E_D,W_u\),
+and upper columns for \(j,s_\ell,L\) and the penalty.
+Scalar enclosures have error less than \(10^{-9}\); the actual
+bound on each column is checked in the formal certificate.
+In the rest of this section the symbols for these moments designate
+the directed values. The admissible profile has
+\(\mu\geq m-10^{-9}\), \(H\geq0.02-10^{-9}\).
+
+There are four status floors, four classifier powers, and two
+upper-envelope alternatives for each pair. Define three nonnegative
+weight columns \(w_a,w_b,w_o\) on the knots. For \(s\in[0.62,0.8]\),
+let \(w_b\) be \((s-0.62)/0.18\) rounded downward to the tick,
+\(w_a=1-w_b\), and \(w_o=0\). Outside that band let
+\(w_a=w_b=0\) and
+\(w_o\) be \(0.1+0.9\min(1,3s)\) rounded downward.
+Then \(w_a+w_b+w_o\leq1\). Write their expectations as
+\(\alpha,\beta,\omega\).
+
+Each of the 32 directed recovery envelopes consists of three
+nonnegative knot columns \(V_a,V_b,V_o\). The exact verified claim
+for every pair of knots \(s,t\), every allowed interior or supported
+endpoint predictor, and each envelope alternative, is
+\begin{equation}\label{eq:pair-envelope}
+\begin{split}
+ T_{f,k}(st,\pi(s)\pi(t))\leq
+ &w_a(s)V_a(t)+w_b(s)V_b(t)+w_o(s)V_o(t)\\
+ &+w_a(t)V_a(s)+w_b(t)V_b(s)+w_o(t)V_o(s)
+       +8\cdot10^{-6}.
+\end{split}
+\end{equation}
+In particular,
+\(\mathcal R(P')\leq
+ 2(\alpha\E V_a+\beta\E V_b+\omega\E V_o)+8\cdot10^{-6}\).
+The recovery slack is uniform and is paid at the very end by a
+strictly larger verified LP margin.
+
+\subsection{Rational box bounds and linear duality}
+The boxes bracket six directed moments
+\((j,d,\omega,\alpha,\beta,\mu)\) and the five possible nested sign
+patterns of the four status means relative to \(v_0=0.84\).
+A box is a list of lower and upper endpoints, each at rational
+denominator \(10^9\). Initial boxes cover
+\(0\leq j\leq0.288\), \(0\leq d\leq0.334\), each weight expectation
+in \([0,1]\), and \(\mu\in[m-10^{-9},1]\), with
+\(\alpha+\beta+\omega\leq1\).
+They include the moment inequalities and the lower bound
+\[
+ H\geq H_l=\max\left(0.02-10^{-9},
+   \frac{\pos{j_l-10^{-9}}^2}{0.16}-10^{-9}\right),
+\]
+which follows from \(J\leq0.16h\), Cauchy--Schwarz and the directed
+enclosures.
+
+Each box admits a conservative linear lower score.
+Replace \(j^2\) by the upper secant
+\((j_l+j_h)j-j_lj_h\), and
+\(\mu H\) by \(\mu_l H+H_l(\mu-\mu_l)\).
+Replace the active coefficient by \(\min(d_l,2\mu_l-C)\).
+For each envelope, the recovery cost at an atom is bounded above
+by maximizing the linear form in the weights over their box
+bounds and sum at most one. This three-variable maximum is computed
+by filling the remaining weight in decreasing order of its
+column value; the directed upper result is checked exactly.
+
+Introduce two nonnegative epigraph variables \(z,y\).
+The first imposes linear tangent lower bounds to the squared moments:
+\[
+ z\geq 2t_0\E\psi_\tau-t_0^2
+\]
+for the finite prescribed list of nonnegative rational \(t_0\)
+and each of the seven protocols. Initially that list consists of
+the multiples of \(0.03\) from \(0\) to \(0.84\); added rational
+tangents are included in the recorded branch proof. The second
+epigraph variable bounds all conservative status-expression
+linear forms, using the chosen box's sign pattern for
+\(\ell=\ell_0\pos{v_0-v}\), and the recovery cost upper bound
+just described; it also bounds the constant-map values
+\(\gamma\E W_u\) and zero.
+These constraints are feasible for \(z=U(P')\) using directed
+columns, and \(y\) equal to the maximum of the conservative
+status expressions before the common recovery slack.
+
+For \(\eta=10^{-4}\), the linear objective to be bounded below is
+therefore
+\[
+\begin{aligned}
+ & [2(a-1)\mu_l+C-a-b-\gamma-\eta]H
+  +2(a-1)H_l(\mu-\mu_l)
+  +\min(d_l,2\mu_l-C)H_A\\
+ &\hspace{12mm}{}-s_\ell-\E e
+     -2a\bigl((j_l+j_h)j-j_lj_h\bigr)+b z+y .
+\end{aligned}
+\]
+It is a lower bound for \(F(P')-\E e-\eta H\), apart from the
+common recovery slack. Each atom moment is a linear form in
+a probability vector of length 1,025.
+
+Here is the numerical proof rule. For an objective \(c^\top x+c_0\)
+with atom probabilities nonnegative summing to one, nonnegative
+auxiliary variables, and upper constraints \(A x\leq v\), any
+nonnegative multipliers \(u\) for which the auxiliary coefficients
+of \(c^\top+u^\top A\) are nonnegative give the lower bound
+\begin{equation}\label{eq:dual}
+       c_0-u^\top v+\min_{\text{atom }i}(c+u^\top A)_i.
+\end{equation}
+This is simply weak duality: add nonpositive quantities
+\(u^\top(Ax-v)\) to the objective, and lower-bound the resulting
+atom average by its smallest coefficient. The multipliers are
+rational, at denominator \(10^{12}\); their signs, all auxiliary
+conditions and all 1,025 atom coefficients are checked.
+The same rule with an artificial phase-I slack proves
+infeasibility when needed. Splits cover their parent box exactly,
+and any tightening is itself justified by such a dual certificate.
+No assertion of feasibility or optimality by a floating-point solver
+is part of the proof.
+
+\begin{lemma}[Verified finite margin]\label{lem:finite-margin}
+Every admissible directed profile satisfies the score lower bound
+above with margin at least \(81/10^7=8.1\cdot10^{-6}\), before the
+common \(8\cdot10^{-6}\) recovery slack.
+\end{lemma}
+\begin{proof}
+The source certificate records the complete rational branch covering:
+1,172 processed boxes, 605 positive dual leaves, 8 infeasible
+terminal boxes, 553 splits, and 2,391 tightening proofs.
+The finite dual and coverage checks are performed by the kernel;
+the named final margin lemma is
+\path{EntropyGridMargin38318WF.grid_margin_checked}.
+The rational bound of Lemma~\ref{lem:finite-margin} is the
+one checked for the final theorem (the original independent
+integer replay gives a slightly larger minimum
+\(8.1101472205\cdot 10^{-6}\)). The verification rule is
+\eqref{eq:dual}; all row definitions, atom values, and the
+branch data are included in the accompanying artifact.
+\end{proof}
+
+\subsection{Conclusion of the proof}
+The common recovery slack in \eqref{eq:pair-envelope} costs at
+most \(8\cdot10^{-6}\) in the maximum status lower score.
+Thus Lemma~\ref{lem:finite-margin} and \eqref{eq:rounding}
+give
+\[
+ F(P)\geq\eta H'+(8.1-8)\cdot10^{-6}>0
+\]
+in the positive-entropy high branch (where \(H'\) denotes the
+nonnegative directed rounded entropy column).
+Section~\ref{sec:low} handles all other profiles.
+At least one native entropy is positive because
+\(\sum_i H_i=\mathcal H>0\).
+This contradicts \eqref{eq:sumscore}, and proves
+Theorem~\ref{thm:main}.
+
+\section{Verification of the analytic and recovery inequalities}
+\label{sec:scalarcert}
+This section describes the exact certificate used for Lemma~\ref{lem:scalar}
+and \eqref{eq:pair-envelope}; it also specifies how the many finite
+comparisons are represented. This is a computer-assisted argument:
+the numerical enclosures are proved by finite, exact arithmetic
+rather than asserted on the basis of sampled evaluations.
+
+\subsection{Scalar entropy bounds}
+For each of the two tangent pairs \((\alpha,\beta)\), the diagonal
+inequality
+\[
+  J(s)\leq[(1-\alpha)s-\beta]h(s)
+\]
+implies \eqref{eq:tangent}, by the Gram estimate and the
+arithmetic--geometric mean inequality. The two coefficients are
+nonnegative on \([0,1]\), as verified by the given constants.
+For the first pair the scalar deficit
+\(\tfrac12h(s^2)-(As+B)h(s)\) has value and derivative zero
+at \(s=q\) by construction. The proof uses derivative bounds
+near this tangency, outward interval comparisons away from it,
+and the endpoint entropy estimates. The second tangent is
+checked in the same one-dimensional framework.
+The bound \eqref{eq:slack} follows by exact two-variable mean-value
+and curvature estimates on the active square.
+
+For the adaptive protocol, write
+\[
+ W=1+\tau(1-s)(1-t),\quad
+ V_s=1+\tau(1-2s)(1-t),\quad
+ V_t=1+\tau(1-s)(1-2t).
+\]
+In the interior the kernel parameter is increasing in each variable,
+and
+\[
+ \frac{\partial_{st}r_\tau}
+      {(\partial_s r_\tau)(\partial_t r_\tau)}
+     =\frac1{r_\tau}+\frac{\tau}{W V_s V_t}.
+\]
+For each of the seven choices of \(\tau\), a rational threshold
+\(b_\tau\) satisfies \(r_\tau(b_\tau,b_\tau)>1/2\), and the
+polynomial \(W V_s V_t-\tau(1-r_\tau)\) is nonnegative on
+\([0,b_\tau]^2\). Its Bernstein coefficients of degree
+\((3,3)\) after rescaling the square give a finite exact check.
+The thresholds, listed in order of increasing \(\tau\), are:
+\[
+\begin{array}{c|rrrrrrr}
+ \tau&0&1/4&0.4965747675&1/2&13/20&4/5&1\\
+ b_\tau&.708&.700&.692&.692&.686&.681&.673
+\end{array}
+\]
+All terminating decimals in this article denote exact rationals.
+The mixed logarithmic derivative estimate for \(\log h(r_\tau)\)
+on the lower square, and the monotonicity of
+\(u h'(u)/h(u)\) on the upper region, give the geometric
+two-point inequality \eqref{eq:dep} by integrating along the
+segment between the two arguments and the diagonal. This is the
+analytic protocol comparison in the spirit of Costa--Sadhu
+\cite{costa}, with the needed derivative inequalities and the
+seven polynomial certificates proved in the supplied formal
+modules. Concavity of \(\psi_\tau\) follows from its differentiated
+expression, with a verified nonpositive second derivative and
+continuous endpoints. The same scalar proof corpus checks the
+small-entropy diagonal estimates in Lemma~\ref{lem:scalar}.
+
+The logarithm bounds used in the mathematical certificate are
+obtained by dyadic rescaling and the convergent identity
+\[
+ \log x
+ =2\sum_{j=0}^{N-1}\frac{z^{2j+1}}{2j+1}+\mathrm{remainder},
+ \quad z=\frac{x-1}{x+1},\quad
+ |\mathrm{remainder}|\leq
+ \frac{2|z|^{2N+1}}{(2N+1)(1-z^2)} .
+\]
+Only rational calculations after endpoint rescaling enter their
+acceptance. The formal reflection routines use directed rational
+bounds for this series and square roots, together with analytic
+endpoint tails and exact mean-value estimates. The finite grid
+and all the directed scalar node comparisons are also checked.
+
+\subsection{All-predictor recovery checks}
+For completeness we give the principal arithmetic reduction that
+certifies \eqref{eq:pair-envelope}. For an interior predictor
+\(p\), put \(z=1-p\). Since \(\rho(p)=f+(1-f)p\sum_{j=0}^{k-1}z^j\),
+the logarithm of this positive sum has a global lower supporting
+bound obtained by weighted AM--GM at any interior support \(p_0\).
+Set \(z_0=1-p_0\),
+\[
+ R_0=f+(1-f)p_0\sum_{j=0}^{k-1}z_0^j ,
+ \quad \theta_j=(1-f)p_0 z_0^j/R_0,\quad
+ \delta_0=\sum_j\theta_j,\quad \ell_1=\sum_j j\theta_j .
+\]
+The fixed term \(f/R_0\), when positive, completes the weights.
+Then
+\[
+ \log\rho(p)\geq \log R_0+
+      \delta_0\log(p/p_0)+\ell_1\log(z/z_0).
+\]
+Inserting this into \eqref{eq:T} leaves a beta-log objective
+\(A'\log p+B'\log(1-p)\) plus an explicit constant.
+Its maximum is evaluated or upper-bounded without solving an
+optimization problem. In particular, for \(A',B'>0\), its excess
+above its value at any interior \(p_0\) is
+\[
+ (A'+B')\KL\!\left(\frac{A'}{A'+B'}\,\middle\Vert\,p_0\right)
+ \leq\frac{(A'(1-p_0)-B'p_0)^2}{(A'+B')p_0(1-p_0)} .
+\]
+The last estimate is the elementary Bernoulli chi-square upper
+bound for KL. Binary entropy is similarly upper-bounded by a
+cross-entropy tangent at an interior reference.
+Only a finite set of one-dimensional log and slope enclosures
+is needed; all remaining point checks are integer inequalities.
+Endpoint and small-product cases use separate support-valid
+crude comparisons. No optimizer root or numerical sampling
+assumption is needed for the acceptance of any point.
+
+It is unnecessary to replay each of the \(525825\) unordered labelled
+pairs separately for every classifier. The proof uses:
+
+\begin{itemize}
+\item For fixed \(w\), convexity of the recovery supremum in \(r\),
+proved by fixing predictor odds and using the concavity of the
+logarithm of the classifier. This justifies row chords when the
+second status probability is one.
+\item On the high--high region \(s,t\geq0.3\), geometric Jensen for
+the recovery score at \(w=1\): two diagonal all-predictor bounds
+give the bound at the product by their mean. The envelope has the
+corresponding mean identity within the central band and within
+the high outside band.
+\item Between the central band and its outside, two endpoint
+checks suffice by the fixed-status chord, with an explicit tick
+rounding guard on the central affine weights. Outside high-right
+bands are covered by checked contiguous row intervals and
+integer affine upper lines.
+\item On the low--low region, both status maps are affine. Convexity
+of \(T_{f,k}-\lambda h(r)\) in \((r,w)\) gives a four-corner
+comparison; the binary product-entropy Jensen gap is bounded
+by the sum of the two single-coordinate gaps. Exact chord
+losses and a checked rectangular partition give coverage.
+\end{itemize}
+The complete compressed recovery proof uses 131,188 distinct
+point records across 16 classifier configurations, accounting for
+both envelope modes. Signed integer vectors are compared in
+radix \(2^{128}\). Each residual is certified strictly between
+\(-2^{127}\) and \(2^{127}\); packed sign-bit masks, together with
+the exact injectivity of signed positional packing, verify
+nonnegativity of all selected digits. Outside offsets do not
+alter inside comparisons. On outside--outside rows the central
+weight columns vanish, so the packed expression can be reduced
+to its three nonzero column terms. Every structural covering
+and every integer comparison is checked, so \eqref{eq:pair-envelope}
+is a consequence of a finite proof, not a fitted envelope
+assumed to be valid.
+
+\section{Reproducibility and provenance}\label{sec:reproduce}
+The exact theorem is stated on arbitrary finite families of finite
+sets, with no bound on ground dimension. The following is its
+Lean identification, and the hypotheses match Theorem~\ref{thm:main}:
+\begin{center}
+ \path{FranklEntropy.Packed38318.union_closed_frequency_gt_38318}
+\end{center}
+The source file is \path{EntropyFinal38318WF.lean}. The definition
+\path{setFrequency F x} is \((F.\mathrm{filter}\ (x\in\cdot)).\mathrm{card}/F.\mathrm{card}\)
+cast to \(\mathbb R\).
+On 3 December 2026 at 09:31 UTC the entire dependency closure
+compiled strictly with Lean 4.36.0 and Mathlib commit
+\begin{center}
+\path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+\end{center}
+The final axiom inspection returned exactly
+\[
+       [\texttt{propext},\ \texttt{Classical.choice},\
+          \texttt{Quot.sound}].
+\]
+There is no assumed analytical or numerical checker correctness,
+\texttt{sorry}, \texttt{native\_decide}, or solver-status premise
+in the final theorem. The proof development includes an
+independent exact mathematical and numerical audit in addition
+to the formal compilation. We distinguish that audit and the
+incremental dependency replay from a new independent clean
+build from the archive.
+
+The source-only archive is
+\path{frankl-formal-38318-final-20261203.tar.gz},
+36,691,332 bytes. Its SHA--256 is
+\begin{center}
+\small\texttt{e419a77431200c9a7e0027daf385d0f39649edaede5ef48577211299f4fdfa04}.
+\end{center}
+It contains 3,280 Lean source modules from the exact final import
+closure, the mathematical proof and recovery-compression notes,
+the axiom output, toolchain specification, complete SHA--256
+manifest, and a strict fresh-replay script. The manifest check
+accepted all 3,286 entries. To reproduce, unpack the archive,
+supply the stated Lean version and compiled Mathlib dependency
+paths, and run
+\begin{verbatim}
+python replay.py --fresh --jobs 2 --lean /path/to/lean \
+  --lean-path "$LEAN_PATH"
+\end{verbatim}
+The script builds the source closure topologically, refuses any
+compiler failure, and prints the final axiom inspection.
+This is a large exact certificate and a clean replay requires
+substantial computation; compiled objects need not be trusted
+or distributed.
+
+\paragraph{Provenance.}
+This manuscript, the new auxiliary-status coupling argument,
+the exploratory optimization, the numerical certificate generation,
+and the formal verification were developed with extensive assistance
+from OpenAI Codex (Asri), using AI research and independent checking
+agents. The human project owner is Jaime Nistal. The AI participation
+is disclosed explicitly rather than described as unaided human
+research. The cited earlier results and their authors are credited
+above. The result has not yet received external editorial or
+human peer review. This manuscript describes the checked
+\(0.38318\) theorem only; it does not claim any stronger candidate
+as a formal theorem.
+
+\begin{thebibliography}{99}
+\bibitem{gilmer} J. Gilmer,
+\emph{A constant lower bound for the union-closed sets conjecture},
+arXiv:2211.09055, 2022.
+\href{https://arxiv.org/abs/2211.09055}{arXiv}.
+\bibitem{sawin} W. Sawin,
+\emph{An improved lower bound for the union-closed set conjecture},
+arXiv:2211.11504, 2022 (revised 2023).
+\href{https://arxiv.org/abs/2211.11504}{arXiv}.
+\bibitem{chase} Z. Chase and S. Lovett,
+\emph{Approximate union closed conjecture},
+arXiv:2211.11689, 2022.
+\href{https://arxiv.org/abs/2211.11689}{arXiv}.
+\bibitem{ahs} R. Alweiss, B. Huang and M. Sellke,
+\emph{Improved lower bound for Frankl's union-closed sets conjecture},
+arXiv:2211.11731, 2022 (revised 2024).
+\href{https://arxiv.org/abs/2211.11731}{arXiv}.
+\bibitem{liu} J. Liu,
+\emph{Improving the lower bound for the union-closed sets conjecture via
+conditionally IID coupling}, arXiv:2306.08824, 2023.
+\href{https://arxiv.org/abs/2306.08824}{arXiv}.
+\bibitem{jiang} Y. Jiang,
+\emph{Entropy bounds and global couplings for union-closed families},
+arXiv:2609.08291, 2026.
+\href{https://arxiv.org/abs/2609.08291}{arXiv}.
+\bibitem{costa} S. Costa and A. Sadhu,
+\emph{Beyond Liu's 0.382709 threshold for the union-closed sets conjecture},
+arXiv:2610.02295v1, 2026.
+\href{https://arxiv.org/abs/2610.02295}{arXiv}.
+\bibitem{bb} D. Bhattacharjee and U. Bhattacharya,
+\emph{Attaining the entropy limit for union-closed families: paper,
+interval verification and checks}, Zenodo, 25 October 2026.
+\href{https://doi.org/10.5281/zenodo.23645724}{DOI:10.5281/zenodo.23645724}.
+\bibitem{quantavane} Quantavane,
+\emph{The union-closed sets conjecture: a record lower bound, 0.38317...},
+announcement, November 2026, accessed 3 December 2026.
+\href{https://quantavane.com/major-results/union-closed-sets-conjecture/}
+{Project announcement}. This is cited as an announcement, not an
+independently assessed journal publication.
+\end{thebibliography}
+\end{document}
+
