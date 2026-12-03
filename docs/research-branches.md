@@ -6,6 +6,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | --- | --- |
 | <code>palomar/preflight-abdallah-hrr</code> | [91643a9](https://github.com/n1stal/conjecture-lab/tree/91643a91c4efed3099d2067206ab6106d8567d8a) |
 | <code>palomar/preflight-abelian-dichotomy</code> | [552cc5b](https://github.com/n1stal/conjecture-lab/tree/552cc5bcab7779a2aeaa4709489a90bdfd956d6b) |
+| <code>palomar/preflight-abms-spectral-20261203</code> | [8331bc4](https://github.com/n1stal/conjecture-lab/tree/8331bc4520cd913083b6597d58aeb7ec9c20340c) |
 | <code>palomar/preflight-almost-uniform-subcritical</code> | [20f56ed](https://github.com/n1stal/conjecture-lab/tree/20f56ed7a5fac22d89042c208d75a63808c33775) |
 | <code>palomar/preflight-awan-q4</code> | [00aa10a](https://github.com/n1stal/conjecture-lab/tree/00aa10a6b41bebc610b5935729de3f005af796d9) |
 | <code>palomar/preflight-beka-c511</code> | [61547c5](https://github.com/n1stal/conjecture-lab/tree/61547c5decdee20dd8b049fbc28c45b75caaacd6) |
@@ -108,6 +109,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-pisot-full</code> | [e0ee6a5](https://github.com/n1stal/conjecture-lab/tree/e0ee6a5765de3b3b4145657eec94c40d8591ddb2) |
 | <code>palomar/preflight-plane-credit-20261203</code> | [6d731b4](https://github.com/n1stal/conjecture-lab/tree/6d731b415b8ff4ca5aeaea04d2777006dd12523d) |
 | <code>palomar/preflight-plane-degeneration</code> | [d0cb5a8](https://github.com/n1stal/conjecture-lab/tree/d0cb5a8a4659eec8ed8fd198ea05f70bfa0372da) |
+| <code>palomar/preflight-platypus-all-20261203</code> | [f907bda](https://github.com/n1stal/conjecture-lab/tree/f907bda05cb2fa4a40ab213443139dceffd6444c) |
 | <code>palomar/preflight-poset-sqrt</code> | [4ff79c4](https://github.com/n1stal/conjecture-lab/tree/4ff79c40687a458b53ba1ba7367288f892264122) |
 | <code>palomar/preflight-problem-21</code> | [20eac3f](https://github.com/n1stal/conjecture-lab/tree/20eac3fcc461798315a036e3bc4a540840f3db07) |
 | <code>palomar/preflight-projective-inverse-z</code> | [fb5a667](https://github.com/n1stal/conjecture-lab/tree/fb5a6676d72eab20b0ddbc3e9aafd4f68f18af3b) |
@@ -120,6 +122,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-quantum-cover-gap-v2</code> | [f7f0978](https://github.com/n1stal/conjecture-lab/tree/f7f097893586512802ca269c422d33e4e8b7b899) |
 | <code>palomar/preflight-quantum-mass-no-ancilla</code> | [60325f6](https://github.com/n1stal/conjecture-lab/tree/60325f624539f17a8d3999413ace9ab75f5ff14c) |
 | <code>palomar/preflight-quantum-mass-production</code> | [4a24b4e](https://github.com/n1stal/conjecture-lab/tree/4a24b4ef7efecbf85ad2987b968c03e83ea99da4) |
+| <code>palomar/preflight-quantum-setting-20261203</code> | [eb7f102](https://github.com/n1stal/conjecture-lab/tree/eb7f1020635b1a00a308cf35d8c1ec24d97e2e4b) |
 | <code>palomar/preflight-randic</code> | [79e1d0f](https://github.com/n1stal/conjecture-lab/tree/79e1d0f2859c735a64e3c90770fa8d4f96aad99b) |
 | <code>palomar/preflight-redlin-dowling-extensions</code> | [86b263c](https://github.com/n1stal/conjecture-lab/tree/86b263c709ca09e4d02bba2c18aa86d495843924) |
 | <code>palomar/preflight-saaltink-qrado</code> | [cd3b516](https://github.com/n1stal/conjecture-lab/tree/cd3b51678613a7df31b16a904705069c59b4239c) |
