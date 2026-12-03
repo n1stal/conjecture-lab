@@ -1,0 +1,595 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\title{A $38.5\%$ frequency bound for union-closed families via random-cut mutual information}
+\author{Jaime Nistal\\\small With substantial AI assistance from OpenAI Codex}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the universal maximum frequency of an element in a finite
+union-closed family. We develop a quantitative entropy loss from the
+dependence between a random set of held coordinates and the union of two
+conditional completions. Unlike an auxiliary product-law calculation,
+the bound concerns genuine members of the original family and the
+actual conditional fibres of a uniform random member. Combining this
+information term with the random-cut and coherent-coupling framework
+of Peng gives the universal bound
+$\max_x\Pp(x\in X)>0.385000001$.
+The theorem is proved for arbitrary finite nontrivial union-closed
+families in Lean~4, including the exact finite scalar certificate,
+with no extra axioms beyond the ordinary Lean axioms.
+The half-frequency conjecture remains open.
+\end{abstract}
+
+\section{Introduction}
+For a finite union-closed family $\calF$ containing a nonempty set, put
+\[
+ c(\calF)=\max_x\frac{|\{A\in\calF:x\in A\}|}{|\calF|},
+ \qquad c_{\mathrm{UC}}=\inf_{\calF}c(\calF).
+\]
+Frankl's conjecture asks whether $c_{\mathrm{UC}}\ge1/2$.
+Gilmer \cite{Gilmer} introduced the entropy method that established
+the first positive universal constant. Sawin \cite{Sawin} and
+Pebody \cite{Pebody} reached the golden-ratio-related bound, and
+subsequent refinements using conditional couplings and exact scalar
+estimates include Liu \cite{Liu} and Costa--Sadhu \cite{CostaSadhu}.
+Recent bounds use the law of the union of two random members,
+including correlated couplings and random coordinate orders. We use the approach and
+the explicitly tabulated potentials of Peng \cite{Peng}, whose December 3, 2026 result gives a
+bound of approximately $0.3845212599668$. Our additional step
+is a lower bound for the entropy defect of a random-cut union using
+mutual information of the *actual cut* and the resulting member.
+
+\begin{theorem}[Frequency bound]
+For every finite union-closed family $\calF$ of distinct finite sets
+containing a nonempty member, there is an element $x$ such that
+\[
+ \frac{|\{A\in\calF:x\in A\}|}{|\calF|}
+ >\frac{385}{1000}+10^{-9}.
+\]
+In particular $c_{\mathrm{UC}}\ge0.385000001$.
+The pointwise strict inequality does not by itself imply strictness
+for the infimum.
+\end{theorem}
+
+The proof below separates the finite-family argument from a
+certificate of scalar inequalities. The computer-assisted part does
+not enumerate families or bound the size of the ground set: each
+checked scalar interval applies to all real posterior probabilities
+in that interval. As of the date of this manuscript, Peng's result
+is the strongest earlier universal frequency bound we located.
+The present result improves that bound by about $0.000478741$,
+or $0.0478741$ percentage points.
+
+\section{Native conditional laws and physical couplings}
+Let $X$ be uniform on a finite family, encoded in a fixed order of
+membership coordinates. Work with zero probabilities (absence).
+In coordinate $i$, write $s_i=\Pp(X_i=0)$ and let $x_i$ be the
+conditional absence probability given all earlier native bits. Its
+actual law is $P_i$. Let
+\begin{align*}
+ h(x)&=-x\log x-(1-x)\log(1-x), &e_i&=\E h(x_i),\\
+ D(x,y)&=y h(x)+x h(y)-h(xy), &\overline D_i&=\E D(x_i,x_i').
+\end{align*}
+where $x_i'$ is an independent copy of $x_i$.
+The entropy chain rule gives $\sum_i e_i=\log|\calF|$.
+A union of two independent members again belongs to $\calF$. Conditioning
+on the two native histories rather than just earlier union bits gives
+\begin{equation}
+ \sum_i [(2s_i-1)e_i-\overline D_i]\le0.
+ \label{eq:ind}
+\end{equation}
+
+For an admissible response $0\le f(x)\le\min(x,1-x)$, choose a fresh
+shared fair sign in each coordinate. Given a pair of native histories,
+sample the two incoming bits independently conditional on the sign,
+with absence probabilities $x\pm f(x)$ and $y\pm f(y)$. The joint
+absence probability of their union in this coordinate is
+\[
+ I_f(x,y)=xy+f(x)f(y).
+\]
+Each full member retains exactly its original marginal law. Moreover,
+conditional on the entire sequence of signs (and on any fixed
+coordinate order), the two native histories are independent with
+identical laws. We use this conditional-i.i.d. property, not an
+arbitrary coupling with the right marginals.
+
+The function $D$ has the nonnegative Gram expansion
+\[
+ D(x,y)=\sum_{k\ge1}
+ \frac{x(1-x^k)y(1-y^k)}{k(k+1)}.
+\]
+Consequently a conditional-i.i.d. coupling has
+$\E D(x,y)\ge\overline D$ and, for any real feature $g$,
+$\E[g(x)g(y)]\ge(\E g(x))^2$. The former follows from the latter
+term by term, and the latter from conditional independence and Jensen.
+
+Use the rational constants
+\[
+ \tau=\frac{198629907}{400000000},\quad
+ q=\frac{23423}{100000},\quad m=\frac{1+q}{2},\quad
+ Q=q\log2.
+\]
+Put
+\[
+ u=x^2(1+\tau(1-x)^2),\quad
+ \phi(x)=\sqrt{h(u)/\log2},\quad
+ W(x)=q h(u)-D(x,x),\quad d(x)=W(x)/\phi(x)
+\]
+with zero defined at the endpoints when $\phi=0$. The certified
+scalar relations include
+\[
+ 0\le d\le Q\phi,\qquad D(x,x)=\phi(x)(Q\phi(x)-d(x)),
+ \qquad h(x)\le\tfrac45\phi(x)+\tfrac{27}{400}.
+\]
+By the Gram inequality and Cauchy--Schwarz,
+\begin{equation}
+ \overline D\le (\E\phi)(Q\E\phi-\E d).
+ \label{eq:diag}
+\end{equation}
+
+We use three coherent responses built from Peng's scalar construction.
+The base response is $f_0(x)=\sqrt\tau\,x(1-x)$.
+Define
+\[
+ f_c(x)=
+ \begin{cases}
+ x,&2/5\le x\le1/2,\\
+ \sqrt{1/2-x^2},&1/2<x\le67/100,\\
+ f_0(x),&\text{otherwise},
+ \end{cases}
+\qquad
+ f_a(x)=
+ \begin{cases}
+ \sqrt{1/2-x^2},&57/100\le x\le139/200,\\
+ f_c(x),&\text{otherwise}.
+ \end{cases}
+\]
+The third response $f_T$ and its feature $T$ linearly interpolate the
+59 rational knots of Peng's construction, reproduced as mathematical
+data in the accompanying certificate (\texttt{RecoveredFeatureDefs}).
+For the arc response put
+\[
+ A(x)=\frac{58}{100}\max\left(0,
+ \sqrt{\frac{h(x^2+f_c(x)^2)}{\log2}}-\phi(x)\right),
+\]
+\[
+ B(x)=
+ \begin{cases}
+ \sqrt{Q-D(x,x)},&57/100\le x\le139/200,\\
+ \sqrt{W(x)+2Q\phi(x)A(x)},&\text{otherwise}.
+ \end{cases}
+\]
+All three responses are admissible. The scalar inequalities
+certified over the full unit square are
+\begin{align*}
+ qh(I_{\rm base}(x,y))&\ge Q\phi(x)\phi(y),\\
+ qh(I_{\rm knot}(x,y))&\ge QT(x)T(y),\\
+ qh(I_{\rm arc}(x,y))&\ge D(x,y)+B(x)B(y)-\delta,
+ \qquad\delta=1/1250.
+\end{align*}
+The base and knot inequalities have no tolerance. The arc inequality
+has the stated uniform additive tolerance. The rational $\tau,q$
+above are the actual parameters in our verification, not rounded
+values silently substituted for Peng's contact parameters.
+The corresponding all-domain scalar inequalities, including the
+arc error and the tail inequality below, are checked anew for these
+rational parameters.
+
+\section{Entropy peeling}
+Set $z_0=11/50$. Remove a coordinate whenever its entropy
+conditional on all other remaining coordinates is less than $z_0$.
+Order the remaining $n$ core coordinates arbitrarily, then the
+removed coordinates in reverse removal order. Conditioning
+monotonicity shows that every core coordinate has $e_i\ge z_0$,
+and every tail coordinate has $e_i\le z_0$ in this full order.
+This works for every ordering of the core.
+
+On the core define
+\[
+ g_i=\max\bigl\{(\E B)^2,Q(\E T)^2-\overline D_i\bigr\},
+\]
+and on the tail define $g_i=Q(\E\phi)^2-\overline D_i$.
+For each fixed order select the better certified response at each
+core coordinate and the base response at each tail coordinate.
+The union of the two actual coupled rows has entropy at most
+$H(X)$. Using the Gram inequality above and then \eqref{eq:ind}
+gives
+\begin{equation}
+ \sum_i[g_i-2(m-s_i)e_i]\le\delta n.
+ \label{eq:coh}
+\end{equation}
+With the rational weights
+\[
+ \lambda=\frac{275413261}{100000000},\qquad
+ \mu=\frac{1925267403}{500000000},
+\]
+we retain the sum of $\lambda$ times \eqref{eq:ind} and
+$\mu$ times \eqref{eq:coh}. This is the native global score.
+
+\section{Mutual information of the actual random cut}
+Choose, independently with probability $t$, each of the core
+coordinates to be held. Denote the resulting mask by $S$ and
+the trace of a uniform member on the held coordinates by $Y$.
+In the actual fibre $\calF_Y$, choose two completions and take their
+union. Their agreement on the held coordinates ensures that the
+union is still in the same fibre. We use an independent-completion
+union $U$ and a coherent-completion union $V$ (arc on surviving
+core coordinates, base on the tail). For $W=U,V$ put
+\[
+ \Delta_W=H(X)-H(W\mid S)
+ =\E_{S,Y}\bigl[H(X\mid S,Y)-H(W\mid S,Y)\bigr].
+\]
+The equality holds because the trace can be read from $W$ and
+its conditional law given $S$ is the original trace law. In each
+nonempty fibre the native conditional distribution is uniform on
+its actual rows, so these are true nonnegative entropy deficits.
+
+\begin{lemma}[Random-mask information]
+Let $W$ be any such joined completion, with held-bit marginals
+unchanged. For coordinate $i$ let the absent probability
+when unheld be $s_i-\eta_i$, and when held be $s_i$. Then
+\[
+ \Delta_W\ge 2t(1-t)\sum_{i\,\mathrm{core}}\eta_i^2.
+\]
+For every nonnegative real $b$, this implies
+\[
+ \frac{\Delta_W}{2}\ge
+ 2tb\sum_{i\,\mathrm{core}}\E[\text{maskwise absence displacement}_i]
+ -nt(1-t)b^2 .
+\]
+\end{lemma}
+\begin{proof}
+Since $W$ lies in the original finite family, the divergence from
+the independent reference law is
+\[
+ \KL(P_{S,W}\Vert P_S\otimes P_X)=H(X)-H(W\mid S)=\Delta_W.
+\]
+The divergence is at least $I(S;W)$. Independence of the mask bits
+gives $H(S)=\sum_iH(S_i)$, whereas
+$H(S\mid W)\le\sum_i H(S_i\mid W_i)$.
+Therefore
+\[
+ I(S;W)\ge\sum_i I(S_i;W_i).
+\]
+Binary entropy satisfies $h''\le-4$ on $(0,1)$, hence by continuity
+on the closed unit interval its Jensen gap is at least
+$2t(1-t)\eta_i^2$. Finally
+$\eta_i^2\ge 2b\eta_i-b^2$, and the unconditional displacement
+is $(1-t)\eta_i$, because the held displacement is zero.
+\end{proof}
+
+For independent completions the unheld displacement, conditional
+on the earlier trace, is $a(1-a)$ with $a=\Pp(X_i=0\mid Y)$.
+For the coherent completion, using the very same response as in
+its entropy lower bound,
+\[
+ I_f(x,y)\le\frac{x^2+f(x)^2+y^2+f(y)^2}{2}.
+\]
+Thus the corresponding displacement is at least the actual native
+mean of the function $k_{\rm arc}(x)=x-x^2-f_{\rm arc}(x)^2$.
+
+For a fixed trace, apply the independent and coherent entropy
+inequalities inside the actual uniform conditional fibre. Let
+$e_{i,Y}$ be the later conditional entropy,
+$\overline B_{i,Y}$ its feature mean, and
+$a_i(Y)=\Pp(X_i=0\mid Y)$. Adding the two inequalities and averaging
+the genuine fibres gives
+\begin{equation}
+ \E_Y\sum_i
+ \left[(a_i(Y)-m)e_{i,Y}
+ +\mathbf1_{\rm core}\overline B_{i,Y}^{\,2}/2\right]
+ +\frac{\Delta_U+q\Delta_V}{2}
+ \le \frac{\delta n}{2}.
+ \label{eq:local}
+\end{equation}
+For the tail, the base response dominates the defect by \eqref{eq:diag},
+so no arc error is incurred there. Held coordinates contribute zero.
+Notice that the information
+term is extensive in the number of coordinates. No assertion
+about a rare output prefix or any concentration of set sizes
+is needed.
+
+\section{Exact rank integration}
+Generate the iid mask equivalently by taking a uniformly random
+core permutation and an independent binomial cut size
+$K\sim\mathrm{Bin}(n,t)$, holding the first $K$ positions.
+For zero-based rank $k$, put
+\[
+ r_k(t)=n\binom{n-1}k t^k(1-t)^{n-1-k},\qquad
+ S_k(t)=\Pp(K\le k).
+\]
+Then $S_k'=-r_k$, $\int_0^1r_k=1$ and $\sum_kr_k=n$.
+Also $(n-k)\Pp(K=k)=(1-t)r_k(t)$.
+Conditioning on the actual mask leaves many possible orders:
+any per-order physical budget is averaged using the conditional
+uniform order distribution, not by assuming the mask determines
+the order. This is justified by applying the budget to every
+deterministic mask-to-order selector and then averaging.
+
+The independent information contribution from the lemma is at least
+\[
+ \sum_k r_k(t)t(1-t)(2b_U\E[x(1-x)]-b_U^2),
+\]
+where at rank $k$ the moment is averaged over true permutation
+profiles. The coherent contribution, before its factor $q$, is at least
+\[
+ 2tb_V\sum_k S_k(t)\E[k_{\rm arc}(x)]-nt(1-t)b_V^2.
+\]
+For the earlier and later actual entropy term in \eqref{eq:local},
+use Peng's 39-knot functions $E,N_m$ satisfying, for every
+finite conditional law of $x$ of mean $a$,
+\[
+ E(a)+\E N_m(x)\le(a-m)\E h(x).
+\]
+For completeness, write the 39 anchor triples as $(y_j,F_j,K_j)$,
+with the exact rational entries in
+\texttt{RecoveredFeatureDefs}. The functions are
+\[
+ N_m(x)=\min_j\{(y_j-m)h(x)-F_j-K_j(x-y_j)\},
+\]
+and, for $a=(1-\theta)y_j+\theta y_{j+1}$, $0\le\theta\le1$,
+\[
+ E(a)=(1-\theta)F_j+\theta F_{j+1}
+ +\theta(1-\theta)(y_{j+1}-y_j)(K_j-K_{j+1}).
+\]
+Take the indicated convex combination of the two affine-in-moment
+upper bounds for $N_m$ and then expectations to obtain the comparison.
+This comparison is applied within true evolving conditional
+histories. Coarse-fibre averaging recovers the actual later
+native moments; Jensen supplies $(\E B)^2/2$.
+
+Let $f(t)\ge0$ be the rational piecewise-constant density on twelve
+equal cells, with $\int f=1$, and let $b_U,b_V$ be the fixed
+nonnegative rational anchors in each cell. Put
+\[
+ F(t)=\int_0^t f(u)\,du,\qquad
+ G(t)=\int_0^t u f(u)b_V(u)\,du,\qquad
+ C_V=\int_0^1t(1-t)f(t)b_V(t)^2\,dt.
+\]
+Since $S_k(1)=0$ and $F(0)=G(0)=0$, integration by parts
+gives $\int f S_k=\int F r_k$ and
+$\int t f b_V S_k=\int G r_k$.
+The exact integrated core score per rank can therefore be represented by
+\begin{align}
+ L_t(P)={}&\lambda[(2s-1)e-\overline D]
+ +\mu[g-2(m-s)e]\notag\\
+ &+f(t)(1-t)\E E(x)
+ +F(t)\left(\E N_m(x)+(\E B)^2/2\right)\notag\\
+ &+f(t)t(1-t)(2b_U\E[x(1-x)]-b_U^2)
+ +2qG(t)\E k_{\rm arc}(x)-qC_V.
+ \label{eq:score}
+\end{align}
+$P$ is the arbitrary actual native law at this rank; there is
+no restriction on its support size.
+
+\section{The one-sided marginal and the tail}
+Assume towards a contradiction that every coordinate has
+$s\ge s_0-\varepsilon$, where $s_0=123/200$ and
+$\varepsilon=10^{-9}$. It is essential that this is a one-sided
+condition, not a near-regularity hypothesis.
+
+For a core strip, the numerical certificate constructs an affine
+lower score $P^*$ using a mean-price $M$ at $s_0$.
+All 552 mean-prices satisfy $M\le2$. For the same profile with
+only its mean slot changed to $s_0$, write $P_0$.
+Algebraically
+\[
+ P^*(P)-P^*(P_0)=M(s-s_0),\quad
+ L_t(P)-L_t(P_0)=2(\lambda+\mu)(s-s_0)e.
+\]
+Every core has $e\ge z_0$ and $2(\lambda+\mu)z_0>2$.
+Thus the positive excess mean-price is paid whenever $s\ge s_0$.
+For $s_0-\varepsilon\le s\le s_0$ the exact certificate uses
+a conservative $10^{-6}$ allowance. No product regularization
+is required.
+
+For a tail coordinate let $A=\E_Y a_i(Y)e_{i,Y}$.
+Peng's clipped conditional inequality and scalar square-root
+comparison yield, by weighted Cauchy--Schwarz and the actual
+entropy threshold $z_0$,
+\[
+ C(s)\overline D\le A+\mu Q(\E\phi)^2,\qquad
+ C(s)=\frac{13/2}{
+ (1-s+(9/4)z_0)/(4\cdot167/200)+(111/40)/\mu}.
+\]
+Here is the payment calculation. With
+$c(x)=\min(\sqrt{x h(x)},3h(x)/2)$, the verified pointwise inequality is
+\[
+ \sqrt{(13/2)D(x,x)}
+ \le \frac{c(x)}{2\sqrt{167/200}}
+       +\sqrt{111/40}\sqrt Q\,\phi(x).
+\]
+For each earlier fibre of mean $a$ and later entropy $e_Y$,
+Cauchy--Schwarz and $c\le3h/2$ give
+$(\E[c\mid Y])^2\le\min(a e_Y,9e_Y^2/4)
+\le(1-a+9e_Y/4)a e_Y$.
+Averaging fibres by weighted Cauchy--Schwarz gives
+$(\E c)^2\le(1-s+9e/4)A$.
+The Gram bound $\overline D\le(\E\sqrt{D(x,x)})^2$ and a
+second weighted Cauchy--Schwarz give the displayed formula for
+$C(s)$. The actual entropy cutoff $z_0=0.22$ is used in this
+calculation.
+The function $C$ increases with $s$ and exact rational arithmetic
+gives $C(s_0-\varepsilon)>\lambda+\mu$.
+Since $\overline D\ge0$, the tail part of the combined score,
+including the earlier trace term, is at least
+\[
+ [\lambda(2s-1)-2\mu(m-s)-m]e\ge e/25000.
+\]
+In particular a tail retains a positive contribution whenever its
+native entropy is nonzero.
+
+\section{Finite scalar certificate}
+For each of the 24 endpoints of the twelve integration cells, use
+23 exact strips for $p=\E\phi$. Since $e\ge z_0$ and
+$h\le(4/5)\phi+27/400$, these strips cover $p\in[61/320,1]$.
+For a strip $a\le p\le b$, \eqref{eq:diag} implies
+\[
+ \overline D\le Q_{\mathrm{hi}}[(a+b)p-ab]-a\E d.
+\]
+Choose a nonnegative convex combination of the two terms of $g$,
+lower tangent planes to the two squared means, and nonnegative
+multipliers for the strip and entropy constraints. With the
+mean-price described above, this leaves a linear combination of
+25 scalar features on $[0,1]$:
+\[
+ 1,x,h,\phi,d,E,N_m,T,B,x(1-x),k_{\rm arc},
+ \quad (x-a_j)_+\ (12\text{ hinges}),\quad \log2-h,x^2 .
+\]
+Here the twelve hinge anchors, in units of $1/100$, are
+$10,20,30,40,50,55,60,65,70,75,80,90$.
+For clarity, the linear certificate for one strip is obtained as
+follows. Write $p=\E\phi$, $D_0=\E d$, $t_0=\E T$ and $b_0=\E B$.
+For the time-endpoint coefficients $(c_E,c_N,c_U,c_V,C_U,C_V')$,
+use nonnegative $\rho\le\mu$, tangent centers $u_0,v_0$,
+nonnegative multipliers $\kappa,\ell,r$, and mean-price $M$.
+Set $w=\lambda+\rho$ and $H_0=\mu-\rho+c_N/2$.
+With directed rational numbers
+$Q_-={162355864102}/{10^{12}}$ and
+$Q_+={162355864103}/{10^{12}}$, the affine lower expression is
+\begin{align*}
+ &-w[Q_+((a+b)p-ab)-aD_0]
+ +[\lambda(2s_0-1)-2\mu(m-s_0)]e\\
+ &\quad+\rho Q_-(2u_0t_0-u_0^2)
+ +H_0(2v_0b_0-v_0^2)\\
+ &\quad+c_E\E E+c_N\E N_m+c_U\E[x(1-x)]
+ +c_V\E k_{\rm arc}-C_U-C_V'\\
+ &\quad+\kappa(z_0-e)+\ell(a-p)+r(p-b)
+ +M(s-s_0)+\text{probe prices}.
+\end{align*}
+The maximum in $g$ dominates its weighted convex combination
+and $z^2\ge2u z-u^2$ supplies each quadratic tangent.
+The mean-price allowance is as above, and the other last-line
+multipliers are nonpositive contributions on the applicable strip.
+All coefficients are fixed exact rationals. Every feature is
+outward enclosed over the entire relevant interval, and the
+minimum signed linear product at each interval corner is checked.
+No optimizer is trusted as a proof of a linear inequality.
+
+An additional family of nonnegative adjacent cell price flows uses
+the fourteen convex probes in the last line. For each probe, its
+expected native posterior moment averaged over uniform permutations
+is nondecreasing with rank (swap the target into a later position and
+apply conditional Jensen). Its Bernstein rank mixture is thus
+nondecreasing with $t$. A price charged positively in one time
+cell and negatively in its adjacent later cell has nonpositive
+integrated value. Consequently these price flows can be added to
+\eqref{eq:score} when proving a positive lower bound.
+
+On a time cell of width $\Delta=1/12$, the negative part of the
+independent information quadratic requires a downward chord
+correction of $f b_U^2\Delta^2/4$; the convex coherent primitive
+requires a downward chord correction of
+$2q f b_V\Delta^2\E k_{\rm arc}/8$. The positive independent-displacement term is concave in time,
+so its endpoint chord is a lower bound. The remaining terms are affine. The corrected endpoint lower bounds therefore imply
+an integrated lower bound of $n$ times the average of the 24
+endpoint lower bounds.
+
+In the rational witness the scalar data consists of 552 planes,
+one for every endpoint and strip. An independent exact-arithmetic
+verification on 38,400 directed boxes provides a separate
+certificate audit. The Lean verification uses 5,376 adaptive
+directed boxes partitioned into 200 geometric pieces. Each
+coefficient is outward enclosed at integer scale $10^8$ and
+each feature at scale $10^7$. The signed integer corner check
+uses scale $10^{15}$, permitting exact computation without
+floating-point assumptions. A hull tree can certify many boxes
+at once; its soundness requires verified enclosure of its child
+hulls. All leaf covers, hulls and 552 endpoint-plane bounds
+are kernel checked. If $L_j$ denotes a certified common
+lower bound for all 23 strips at endpoint $j$, before the
+$10^{-6}$ mean-price allowance, the exact endpoint ledger gives
+\[
+ \frac1{24}\sum_{j=0}^{23}L_j >
+ \frac{544}{100000}.
+\]
+The integrated core lower bound therefore exceeds
+$(0.00544-10^{-6})n=0.005439n$. The source files
+\texttt{RecoveredLinearPlane}, \texttt{RecoveredCellData},
+\texttt{RecoveredPlaneData00} through \texttt{23}, and the
+200 certified packed pieces contain the exact constants and
+the above proof obligations. All of these obligations have
+been discharged in the Lean kernel.
+
+\section{Contradiction and scope}
+Combining \eqref{eq:ind}, \eqref{eq:coh} and \eqref{eq:local},
+the true physical integrated score is at most
+$(\mu+1/2)\delta n<0.004n$.
+The tail score is nonnegative. If $n>0$, the preceding lower
+bound exceeds $0.005439n$, a strict contradiction.
+If $n=0$ and $|\calF|>1$, the sum of the tail entropies is
+$\log|\calF|>0$, again a strict contradiction.
+If $\calF$ is a singleton containing a nonempty set, its
+elements have frequency one. Thus the theorem follows. \qed
+
+\section*{Reproducibility and attribution}
+The mathematical construction builds on the previously developed
+entropy and correlated-coupling methods; in particular we use
+Peng's random-cut, exact knot tables, arc and clipping framework.
+The additional information inequality is applied to the actual
+random cut and the actual uniform-family outputs. The implementation
+of the numerical certificate is independent and uses the published
+mathematical data with attribution. The formal proof consists
+of the full finite-family statement, native conditional entropy,
+shared-seed coupling, physical trace, peeling, exact rank integration,
+convex-order flows and finite directed scalar certificate. The final theorem is
+\texttt{FranklRecovery.Final.union\_closed\_frequency\_gt\_385},
+in \texttt{RecoveredFinal385.lean}. Its exact statement uses
+\texttt{Finset (Finset X)} over an arbitrary type with decidable
+equality, with assumptions of nonemptiness, closure under
+binary union, and the existence of a nonempty member.
+It requires no scalar premises, numerical or analytic hypotheses,
+or bound on the size of the family or ground. The final Lean
+4.36.0 kernel check reports exactly
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+All 672 adaptive scalar row blocks, all 200 packed hull pieces,
+their aggregate, the analytic and conditional probability bridges,
+and the final finite-set endpoint were checked. The pinned mathlib
+revision is \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+The companion source archive provides the exact import closure and
+a replay script; the development does not rely on a native or
+floating-point decision oracle. No independent second cold replay
+of this whole final archive is claimed.
+
+\paragraph{Provenance.}
+The contributor is Jaime Nistal. The research program uses OpenAI
+Codex with high-reasoning AI agents for mathematical exploration,
+the proof and its exposition, independent mathematical and
+exact-arithmetic auditing by separate agents, and Lean 4
+formalization. The main improvement is the actual random-mask
+mutual-information debit and its rank integration; the preceding
+coupling, response, and random-prefix framework and mathematical
+tabulations are due to Peng and the earlier works cited here.
+Independent human peer review is not claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Peng} X. Peng, Frequent elements in union-closed families
+via random prefixes and coupled unions, Hexagon preprint
+2612.00255v1, December 3, 2026.
+\url{https://hexagonmath.org/2612.00255v1}.
+Mathematical verification data:
+\url{https://github.com/Galuisss/frankl-verification}.
+\bibitem{CostaSadhu} S. Costa and A. Sadhu, Beyond Liu's $0.382709$
+threshold for the union-closed sets conjecture, September 2026.
+\url{https://doi.org/10.5281/zenodo.22727713}.
+\bibitem{Liu} J. Liu, Improved lower bound for Frankl's
+union-closed sets conjecture, arXiv:2306.08824, 2023.
+\bibitem{Sawin} W. Sawin, An improved lower bound for the
+union-closed sets conjecture, arXiv:2211.11504.
+\bibitem{Pebody} L. Pebody, Extension of a method of Gilmer,
+arXiv:2211.13139.
+\bibitem{Gilmer} J. Gilmer, A constant lower bound for the
+union-closed sets conjecture, arXiv:2211.09055.
+\end{thebibliography}
+\end{document}
