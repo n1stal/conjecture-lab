@@ -4,7 +4,7 @@
 
 **Scope.** A single explicit ten-input, four-output bipartite equality-only Bell inequality is a facet of both the projected local polytope (dimension 100, tight face 99) and the ordinary full local polytope (dimension 960, tight face 959). Its attained maxima are L=5, Q=NS=S=6, refuting the universal strict quantum-to-no-signalling gap. The quantum witness is an actual normalized two-ququart projective strategy. The graph-coloring gadget and quaternion strategy are prior work; this is not a solution of Gill’s separate question.
 
-**Status:** Lean checked; not registered.
+**Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`daf2b180970173e11e36ebd1ae2feb3169833804`](https://github.com/n1stal/conjecture-lab/tree/daf2b180970173e11e36ebd1ae2feb3169833804)
@@ -12,6 +12,7 @@ A registry listing is not independent human peer review.
 - [Lean source](https://github.com/n1stal/conjecture-lab/blob/daf2b180970173e11e36ebd1ae2feb3169833804/PalomarPackages/OutcomeEquality/Solution.lean)
 - [Paper (PDF)](../papers/outcome-equality-bell-facet/paper.pdf) · [LaTeX source](../papers/outcome-equality-bell-facet/paper.tex)
 - [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/daf2b180970173e11e36ebd1ae2feb3169833804/PalomarPackages/OutcomeEquality/PROOF.md)
+- [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/47035410776)
 
 ## Original source and attribution
 - [Unnumbered bipartite facet conjecture following equation (8) and no-signalling saturation](https://arxiv.org/html/2603.17030v2)
