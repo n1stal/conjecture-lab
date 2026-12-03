@@ -1,0 +1,180 @@
+version: "v0.4"
+project:
+  name: "Exact adaptive PPT-preserving-assisted quantum capacity of general platypus channels"
+  description: >-
+    Determines the complete operational, vanishing-error, completely PPT-preserving-assisted
+    quantum communication capacity of every finite normalized nonnegative probability
+    profile of the general platypus channel. For the unique scalar root lambda>0,
+    T=sum_i max(0,q_i-lambda)>0 satisfying
+    ln(1+lambda/T)=sum_i q_i ln(q_i/min(q_i,lambda)), the exact capacity
+    and strong-converse threshold are ln(1+lambda/T)/ln(2) bits per use.
+    The compared theorem uses the original finite complex matrix Kraus channel, actual
+    arbitrary finite adaptive PPT-preserving CPTP protocols, all rate tolerances and
+    block lengths, and a uniform strong-converse bound tending to zero. Zero-probability
+    labels are covered by exact two-way local CPTP support simulations.
+    No claim is made about ordinary unassisted quantum capacity or unrestricted spin
+    alignment. The original uniform rank-two resource-state theorem is credited.
+  authors:
+    - name: "Jaime Nistal"
+      github: "n1stal"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaime Nistal"
+classification:
+  arxiv: ["quant-ph", "math-ph", "cs.IT"]
+  msc2020: ["81P40", "81P45", "94A17", "94A40", "03B35"]
+sources:
+  - title: "The platypus of the quantum channel zoo"
+    authors: ["Felix Leditzky", "Debbie Leung", "Vikesh Siddhu", "Graeme Smith", "John A. Smolin"]
+    id: "arXiv:2202.08380v2"
+    type: "paper"
+    location: "https://arxiv.org/abs/2202.08380v2"
+    relationship: "background"
+    note: >-
+      Equation (30) defines the general O-channel family, with the uniform subfamily
+      in Eq.(120). The physical Kraus map in this formalization is exactly the source
+      isometry after basis relabeling. The source's unassisted quantum-capacity and
+      spin-alignment questions are outside the new assisted theorem.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Amortization does not enhance the max-Rains information of a quantum channel"
+    authors: ["Mario Berta", "Mark M. Wilde"]
+    id: "arXiv:1709.04907v2"
+    type: "paper"
+    location: "https://arxiv.org/abs/1709.04907"
+    relationship: "background"
+    note: >-
+      Standard adaptive completely PPT-preserving assistance model and max-Rains
+      strong-converse bound. The new direct counter/tilt proof does not assume
+      equality with this upper bound.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A semidefinite program for distillable entanglement"
+    authors: ["Eric M. Rains"]
+    id: "arXiv:quant-ph/0008047"
+    type: "paper"
+    location: "https://arxiv.org/abs/quant-ph/0008047"
+    relationship: "adapts"
+    note: "Prior PPT isotropic distillation construction; the new contribution is the exact physical type test and adaptive strong converse."
+    author_endorsement: "not-contacted"
+  - title: "On the power of PPT-preserving and non-signalling codes"
+    authors: ["Debbie Leung", "William Matthews"]
+    id: "arXiv:1406.7142"
+    type: "paper"
+    location: "https://arxiv.org/abs/1406.7142"
+    relationship: "background"
+    note: "Prior PPT-preserving coding framework."
+    author_endorsement: "not-contacted"
+  - title: "Irreversibility of asymptotic entanglement manipulation under quantum operations completely preserving positivity of partial transpose"
+    authors: ["Xin Wang", "Runyao Duan"]
+    id: "arXiv:1606.09421v3"
+    type: "paper"
+    location: "https://arxiv.org/abs/1606.09421v3"
+    relationship: "adapts"
+    note: >-
+      Proposition 3 already gives exact PPT distillation and regularized Rains
+      value log2(1+1/sqrt(2)) for the balanced uniform rank-two qutrit resource.
+      Together with the later platypus transpose upper bound this yields the
+      uniform m=2 assisted rate. No novelty claim for that prior case.
+    author_endorsement: "not-contacted"
+  - title: "Super-additivity of quantum capacity in simple channels"
+    authors: ["Zhen Wu", "Qi Zhao", "Zhihao Ma"]
+    id: "arXiv:2505.24661"
+    type: "paper"
+    location: "https://arxiv.org/abs/2505.24661"
+    relationship: "background"
+    note: >-
+      Prior generalized-platypus transpose-norm bound log2(1+sqrt(max q)).
+      The accompanying mathematical comparison proves the new assisted rate
+      strictly smaller on every nonuniform positive-support profile; this
+      comparison and the max-Rains calculation are not part of the compared
+      Lean theorem.
+    author_endorsement: "not-contacted"
+  - title: "On PPT entanglement distillation"
+    authors: ["Ludovico Lami"]
+    id: "arXiv:2610.12454v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.12454"
+    relationship: "background"
+    note: "Recent general PPT distillation context and standard isotropic construction. No claim of general equality with regularized Rains."
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    The compared theorem gives the exact unrestricted finite-profile completely
+    PPT-preserving-assisted capacity and uniform strong converse, with root
+    uniqueness and exact zero-support handling. This is a complete assisted
+    communication result for the general O family, not a resolution of the
+    unassisted quantum-capacity question, LOCC-only capacity, or unrestricted spin
+    alignment. Away from uniform profiles the result concerns vanishing error
+    and strong converse, not a zero-error rate or exact finite-block expression.
+    The source collection also includes the earlier strictly verified uniform
+    finite-block companion. The cross-state distillation/cost extensions and
+    mathematical max-Rains and Schur-convexity consequences are not included in
+    the compared theorem. No human peer review or exhaustive priority claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: >-
+        AI-assisted mathematical discovery, independent AI mathematical/source review,
+        Lean 4.36.0 and pinned Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842;
+        explicit complex matrix linear maps, exact coherent counter identities,
+        positive trace budgets, scalar entropy and combinatorial type estimates,
+        and exact physical protocol construction. The underlying 38-module
+        source completed a full fresh isolated source-only strict kernel replay.
+      cost:
+        wall_time: "Not separately tracked; work completed 2026-12-03."
+        spend_usd: "Not tracked"
+        hardware: "Computer-based Lean verification"
+      prompting_notes: "Develop and verify substantive quantum mathematical results using exact original physical definitions and independent mathematical/source audits."
+  spend_usd: "Not tracked"
+  notes: "Substantial AI assistance for discovery, proof, formalization, independent review and mathematical writing. Jaime Nistal directed the research."
+fidelity:
+  divergences: >-
+    The independent Challenge defines the actual O channel as a sum of conjugations
+    by Kraus operators sqrt(q_i)|i><f|+|f><i| on finite complex matrices. Its
+    Choi-positive trace-preserving free maps must also be CP after Bob-partial-transpose
+    conjugation. Protocol is an honest typed sequence of arbitrary finite PPT
+    initial density, free maps, local basis relabelings, and physical sends moving
+    one Alice label subsystem through O to Bob. AchievableRate quantifies all
+    sufficiently large integer block lengths, target dimensions, and errors, using
+    explicit maximally-entangled overlap. The root condition uses q_i/min(q_i,lambda)
+    so zero q_i vanish under the standard real-log convention, and T>0 ensures
+    lambda<max q. The precise finite polynomial/exponential bound is established
+    in the proof source; the compared strong-converse assertion quantifies a common
+    bound tending to zero. No spectral, numerical, or combinatorial proxy replaces
+    the physical state/channel/protocol definitions.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent Codex mathematical and primary-source audit (AI; no human peer review claimed)"]
+  notes: >-
+    Exact all-profile mathematical manuscript independently audited, including the
+    coherent counters, local tilt of actual channel, type rows, entropy identity,
+    and exact support simulation. Underlying 38 module source freshly replayed with
+    warnings as errors and 119 standard-three-axiom checks. The standalone
+    Challenge/solution packaging and registry verification are separate steps.
+    No registry editorial review or external endorsement is claimed here.
+alignment:
+  namespace: "PlatypusPPT.General"
+  statements:
+    - source: "New exact completely PPT-preserving-assisted capacity theorem for the O family of Leditzky et al., arXiv:2202.08380v2 Eq.(30)"
+      lean: "PlatypusPPT.General.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Existence and uniqueness of the scalar water-filling root, the iff for
+        every operational rate, and a uniform adaptive strong-converse limit
+        for arbitrary nonnegative normalized profiles, including zero entries.
+        The underlying endpoints are independently verified; validate this
+        wrapper and standalone comparator before filing.
+acknowledgements: >-
+  Leditzky, Leung, Siddhu, Smith and Smolin for the original general channel;
+  Berta and Wilde for the assisted model; Rains and Leung–Matthews for the PPT
+  distillation framework; Wang and Duan for the known uniform rank-two resource;
+  Wu, Zhao and Ma for the prior generalized transpose bound; Lami for recent
+  PPT-distillation context; Lean and Mathlib; substantial AI assistance from Codex.
