@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{mathtools}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\FN}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title{A purity ball of absolute Schmidt number two}
+\author{Jaime Nistal\\\small Assisted by AI (Codex)}
+\date{3 December 2026\\\small Version 1; formally verified, not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every positive semidefinite operator \(X\) on a finite-dimensional complex bipartite Hilbert space has Schmidt number at most two if \(\FN{X-I}^{2}\le2\). Thus a density operator of total dimension \(D>2\) has Schmidt number at most two under every global unitary whenever its purity is at most \(1/(D-2)\). The proof uses the ordinary Gurvits--Barnum radius-one separable ball and a spectral concentration inequality for two-block-positive witnesses. Both the theorem and purity corollary have been verified in Lean. The dimension-independent guarantee is relative to the positive semidefinite cone; we do not establish its optimality.
+\end{abstract}
+
+\section{Introduction and statement}
+A positive semidefinite operator on \(\mathbb C^m\otimes\mathbb C^n\) has Schmidt number at most \(k\) if it is a finite nonnegative sum of pure-state projectors whose vectors have Schmidt rank at most \(k\) \cite{TH}. The corresponding cone is denoted \(C_k\). The cones \(C_k\) interpolate between the separable and positive semidefinite cones. For density operators, the condition \(\rho\in C_k\) is absolute if \(U\rho U^\dagger\in C_k\) for every global unitary \(U\). Recent work asks for quantitative balls of states with bounded absolute Schmidt number \cite[Section VI]{MMGM} and develops related spectral criteria \cite{AMRS}.
+
+Write \(I\) for the identity and \(\FN X^2=\Tr(X^\dagger X)\). The classical Gurvits--Barnum theorem \cite{GB} gives \(I+E\in C_1\) for every Hermitian \(E\) with \(\FN E\le1\). We establish the following enlargement, valid relative to the positive semidefinite cone.
+\begin{theorem}\label{thm:main}
+For all finite local dimensions \(m,n\ge1\) and all positive semidefinite \(X\) on \(\mathbb C^m\otimes\mathbb C^n\),
+\[
+ \FN{X-I}^2\le2\quad\Longrightarrow\quad \SN(X)\le2.
+\]
+\end{theorem}
+\begin{corollary}\label{cor:purity}
+If \(\rho\) is a density operator of total dimension \(D=mn>2\), then
+\[
+  \Tr(\rho^2)\le\frac1{D-2}\quad\Longrightarrow\quad
+    \SN(U\rho U^\dagger)\le2\quad\text{for all global unitaries }U.
+\]
+\end{corollary}
+Indeed, \(c=1/\Tr(\rho^2)\) gives
+\(\FN{c\rho-I}^2=D-1/\Tr(\rho^2)\le2\).
+The hypothesis and the Frobenius distance from the identity are invariant under conjugation, and \(C_2\) is invariant under positive rescaling.
+
+This is not a claim about the entire unconstrained Hermitian trace-one ball, nor a claim about the largest possible radius. In normalized states, the usual separability purity estimate is \(1/(D-1)\); the new threshold therefore certifies an absolute Schmidt-number bound over a larger set of physical states. Bounds for the white-noise robustness along particular rays, considered by Clarisse \cite{Clarisse} and \cite{AMRS}, are distinct questions.
+
+\section{A product-frame inequality}
+The set of unit vectors of Schmidt rank at most two is compact, since the condition is the vanishing of all \(3\times3\) minors of the coefficient matrix. Its projectors have trace one, and their convex hull is compact in finite dimension. This hull is a base for \(C_2\), which is therefore closed. Finite-dimensional separation implies that \(X\notin C_2\) admits a Hermitian witness \(H\) with \(\Tr(HX)<0\) and
+\[
+  \bra z H\ket z\ge0\quad\text{for every vector }z
+  \text{ of Schmidt rank at most two.}
+\]
+Such \(H\) will be called two-block-positive.
+
+\begin{lemma}\label{lem:frame}
+If \(H\) is Hermitian and two-block-positive, and \(B\) is separable, then
+\[
+  \Tr(HB)\ge0,\qquad \Tr(HBHB)\le \Tr(HB)^2.
+\]
+\end{lemma}
+\begin{proof}
+Write \(B=\sum_i w_i\ket{v_i}\bra{v_i}\) with product vectors \(v_i\) and \(w_i\ge0\). Every vector in the span of \(v_i,v_j\) has Schmidt rank at most two, so the corresponding \(2\times2\) matrix of the form \(H\) is positive semidefinite. If \(a_i=\bra{v_i}H\ket{v_i}\), then \(a_i\ge0\) and \(\lvert\bra{v_i}H\ket{v_j}\rvert^2\le a_i a_j\). Consequently,
+\[
+ \Tr(HBHB)
+ =\sum_{i,j}w_iw_j\lvert\bra{v_i}H\ket{v_j}\rvert^2
+ \le\Big(\sum_iw_i a_i\Big)^2=\Tr(HB)^2.
+\]
+\end{proof}
+
+Taking \(B=I\) gives \(\FN H\le\Tr H\), so a nonzero witness has positive trace. Normalize it from now on to \(\Tr H=1\). Set
+\[
+ s=\FN H,\qquad a=\lambda_{\max}(H),\qquad
+ P=\ket q\bra q,\qquad R=H-aP,\qquad r=\FN R,
+\]
+where \(q\) is a unit eigenvector of \(H\) at \(a\). Thus \(a>0\), \(a\le s\le1\), \(Rq=0\) and \(r^2=s^2-a^2\).
+
+The separable ball of \cite{GB} permits \(B=I-H/s\). In a common eigenbasis of \(H,B\), each factor \(1-\lambda_i(H)/s\) is at least \(1-a/s\ge0\). Lemma~\ref{lem:frame} gives
+\[
+ s-a\le\sqrt{\Tr(HBHB)}\le\Tr(HB)=1-s,
+ \qquad\text{hence }a\ge2s-1.
+\tag{1}\label{eq:first}
+\]
+The same lemma with the separable \(B=I-P\) gives
+\[
+ r\le1-a.
+\tag{2}\label{eq:second}
+\]
+These estimates already imply that spectral mass outside the largest eigenvalue is controlled. A third perturbation sharpens them at a critical threshold.
+
+\section{Spectral concentration}
+\begin{lemma}\label{lem:concentration}
+If a trace-one two-block-positive Hermitian \(H\) satisfies
+\(\FN H^2>\tfrac12\), then \(\lambda_{\max}(H)>\tfrac12\).
+\end{lemma}
+\begin{proof}
+Suppose \(s^2>1/2\) and \(a\le1/2\). Equation~\eqref{eq:first} gives
+\(a>\sqrt2-1>2/5\). Equation~\eqref{eq:second} excludes \(a=1/2\), since then \(a^2+r^2\le1/2\). Set
+\[
+ d=1-2a\in(0,1/5),\qquad x=\sqrt{1-d^2},\qquad
+ r_0=\sqrt{1/2-a^2}.
+\]
+Then \(x\ge4/5\) and \(r>r_0\ge1/2\). Consider
+\[
+ B=I-xP-\frac d rR.
+\]
+Because \(P,R\) are orthogonal in the Frobenius inner product, \(\FN{B-I}^2=x^2+d^2=1\); hence \(B\) is separable by \cite{GB}. It commutes with \(H\), and on \(q^\perp\) its eigenvalues are \(1-(d/r)\lambda_i(H)\ge1-(d/r)a\ge0\). Lemma~\ref{lem:frame} therefore implies
+\[
+ a^2(1-x)^2+(r-ad)^2\le(1-ax-rd)^2.
+\]
+For fixed \(a,d,x\), define
+\begin{align*}
+ F(u)
+ &= (1-ax-ud)^2-a^2(1-x)^2-(u-ad)^2\\
+ &=1-a^2-u^2-2a(1-a)x-2u(1-a-ax)d
+     +(u^2-a^2)d^2.
+\end{align*}
+The preceding inequality says \(F(r)\ge0\). Since \(d<1\), \(1-a-ax\ge d>0\), \(F(u)\) is decreasing on \(u\ge0\). At \(r_0\) we have
+\[
+ \frac12-2a(1-a)=\frac{d^2}{2},\qquad
+ 1-x=\frac{d^2}{1+x}\le\frac{5d^2}{9},\qquad
+ r_0^2-a^2=d-\frac{d^2}2\le\frac15.
+\]
+Using also \(2a(1-a)\le1/2\) and \(r_0\ge1/2\), it follows that
+\begin{align*}
+ 0\le F(r)\le F(r_0)
+ &=\frac{d^2}{2}+2a(1-a)(1-x)
+   -2r_0(1-a-ax)d+(r_0^2-a^2)d^2\\
+ &\le d^2\left(\frac12+\frac5{18}-1+\frac15\right)
+ =-\frac{d^2}{45}<0.
+\end{align*}
+This contradiction proves the lemma.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+Assume \(X\ge0\) and \(\FN{X-I}^2\le2\), but \(X\notin C_2\). Take a normalized witness \(H\) as above. Then \(0>\Tr(HX)=1+\Tr(H(X-I))\). Frobenius Cauchy--Schwarz gives \(s^2>1/2\), hence \(a>1/2\) by Lemma~\ref{lem:concentration}. Write
+\[
+ H=(2a-1)P+H',\qquad H'=(1-a)P+R.
+\]
+The first term is positive semidefinite. By \eqref{eq:second},
+\[
+ \Tr H'=2(1-a),\qquad
+ \FN{H'}^2=(1-a)^2+r^2\le2(1-a)^2.
+\]
+Since \(X\ge0\) and \(1-a\ge0\),
+\[
+ \Tr(HX)\ge\Tr(H'X)
+   \ge\Tr H'-\FN{H'}\,\FN{X-I}\ge0.
+\]
+This contradicts the detecting inequality.
+
+\section{Limitations and verification}
+Our argument establishes the radius lower bound and does not determine the maximal radius, either in fixed local dimensions or uniformly across all dimensions. It also does not settle the general \(k\)-Schmidt-number ball question or the white-noise robustness conjecture. The proof uses the prior separable ball theorem explicitly. Both Theorem~\ref{thm:main} and Corollary~\ref{cor:purity} have passed an independent mathematical audit and Lean 4.36.0 kernel verification. The exact formal statements use arbitrary finite complex matrix coordinates, finite nonnegative sums of vectors each expressed as a sum of two physical product tensors, and every global unitary; the proofs require only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The kernel proof reuses the prior Gurvits--Barnum formal development from the Omega Institute (revision \texttt{421806efbc64}, Apache-2.0); that prior theorem and its formalization are credited explicitly. Human peer review has not occurred.
+
+\begin{thebibliography}{9}
+\bibitem{TH} B.~M.~Terhal and P.~Horodecki, Schmidt number for density matrices, \emph{Phys. Rev. A} \textbf{61}, 040301(R) (2000).
+\bibitem{GB} L.~Gurvits and H.~Barnum, Largest separable balls around the maximally mixed bipartite quantum state, \emph{Phys. Rev. A} \textbf{66}, 062311 (2002), \href{https://arxiv.org/abs/quant-ph/0204159}{arXiv:quant-ph/0204159}.
+\bibitem{MMGM} B.~Mallick, S.~Mukherjee, N.~Ganguly, A.~S.~Majumdar, Absolute Schmidt number: characterization, detection and resource-theoretic quantification, \href{https://arxiv.org/abs/2604.02439}{arXiv:2604.02439} (2026), Section VI.
+\bibitem{AMRS} J.~Abellanet-Vidal, G.~M\"uller-Rigat, A.~Rico, A.~Sanpera, Bounding the entanglement of a state from its spectrum, \href{https://arxiv.org/abs/2604.02420v4}{arXiv:2604.02420v4} (2026).
+\bibitem{Clarisse} L.~Clarisse, Schmidt balls around the identity, \emph{J. Phys. A: Math. Gen.} \textbf{39}, 4239--4249 (2006), \href{https://arxiv.org/abs/quant-ph/0512012}{arXiv:quant-ph/0512012}.
+\end{thebibliography}
+\end{document}
+
