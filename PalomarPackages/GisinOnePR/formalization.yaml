@@ -1,0 +1,114 @@
+version: v0.4
+project:
+  name: Every partially entangled pure qubit pair requires more than one PR box
+  description: >-
+    For every real Schmidt parameter 0<q<1, there exist finite sets of
+    actual binary local complex qubit projective measurements on the pure
+    state (|00>+q|11>)/sqrt(1+q^2) whose joint Born probability table has no
+    exact simulation using shared randomness, at most one binary-input
+    binary-output Popescu--Rohrlich (PR) box and no communication.
+    This answers Nicolas Gisin's original 2007 question in Section III.C,
+    item 2. The finite setting functional bounds all raw deterministic
+    Boolean one-box wirings and arbitrary convex mixtures. A Hardy
+    latitude ladder and antipodal half-circle grid force contradictory
+    signed eight-cycle displacements for any balanced tight wiring.
+    A rational stereographic grid gives arbitrarily small upward and
+    endpoint mismatch score on the physical state at fixed positive pole
+    marginal, for every strictly intermediate entanglement strength.
+  authors:
+    - name: Jaime Nistal
+      github: n1stal
+  responsible_maintainers: ["Jaime Nistal"]
+  license: Apache-2.0
+classification:
+  arxiv: ["quant-ph", "math-ph"]
+  msc2020: ["81P40", "81P45", "03B35"]
+sources:
+  - title: "Bell inequalities: many questions, a few answers"
+    authors: ["Nicolas Gisin"]
+    id: "arXiv:quant-ph/0702021v2"
+    type: paper
+    location: "https://arxiv.org/abs/quant-ph/0702021v2"
+    relationship: formalizes
+    note: >-
+      Formalizes and proves the complete explicitly open Section III.C
+      item 2 (p.5), also the published chapter DOI 10.1007/978-1-4020-9107-0_9.
+      The source states a weak-entanglement obstruction and asks for all
+      strictly partially entangled pure qubit pairs; it does not supply
+      the full result. This resolves Q2, not Q1 (one classical bit) or
+      Q3 (two PR boxes). The known weak-entanglement bound, maximal-state
+      one-PR simulation, Hardy steering, local-content decomposition and
+      finite PR-budget theorem are cited as prior work.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: Every partially entangled pure qubit pair requires more than one PR box
+    type: original-proof
+    relationship: other
+    note: Accompanying original AI-assisted exact finite-setting proof and formalization.
+related_formalizations: []
+status:
+  scope: >-
+    Full all-parameter affirmative answer to Gisin's original Q2. The
+    independent actual physical model uses finite complex Pauli PVMs,
+    real Schmidt q in (0,1), their normalized Born expectation, and all
+    raw local Boolean input/output wire functions for a fair PR pair.
+    All shared/private randomness in a finite setting scenario reduces
+    by conditioning to a finite convex mixture. Schmidt decomposition
+    and local unitaries give the statement for every nonproduct,
+    nonmaximally entangled pure two-qubit state. The separate one-bit,
+    two-PR and mixed-state questions are not claimed resolved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2-Astra"]
+      framework: OpenAI Codex and Dot
+      tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; actual complex matrix Born probabilities, finite integer winding and real rational algebra; independent AI mathematical and raw physical-model audits."
+      cost:
+        wall_time: "Not separately metered; fresh strict canonical replay 54 seconds"
+        spend_usd: "Not tracked"
+        hardware: "CPU, serial Lean proof replay"
+  notes: Jaime directed the research; AI agents developed and independently audited the argument, formal proof and manuscript. No human peer review or source-author endorsement.
+fidelity:
+  divergences: >-
+    The Lean theorem uses the canonical ordered Schmidt parameter q with
+    0<q<1 and an explicit finite representative projective-measurement
+    family. Since local unitaries may be absorbed into the choice of
+    PVMs, this covers every strictly partially entangled pure qubit
+    pair. Failure of a finite subset implies failure to simulate the
+    full family. The projected scalar expression is derived from actual
+    raw complex Hermitian idempotent complete projectors and the Born
+    matrix expectation; it is not assumed as an abstract proxy.
+    The finite one-box model is exact, including arbitrary input bit and
+    both entries of each local Boolean map. Neither communication nor
+    postselection is allowed, as in the source.
+review:
+  status: self-assessed
+  reviewers: ["Independent AI mathematical and literal raw physical-model audits"]
+  notes: >-
+    The eleven canonical source modules are unchanged and passed full
+    isolated strict Lean source-only replay on 3 December 2026 at
+    21:55:01 UTC, with only standard three axioms. The independent
+    theorem/model and source-priority audits passed. The independent
+    Challenge/Solution wrapper port remains staged pending hosted
+    comparator mechanical verification; no external registry acceptance.
+alignment:
+  namespace: AllPartialPR
+  statements:
+    - source: "Gisin, quant-ph/0702021v2, Section III.C, question 2, p.5"
+      lean: AllPartialPR.palomar_main_result
+      module: Solution
+      status: proved
+      note: Exact full canonical Schmidt range and actual finite raw correlations with arbitrary one-PR wires.
+acknowledgements: >-
+  Nicolas Gisin for posing the precise question; Brunner, Gisin and
+  Scarani for the earlier weak-entanglement obstruction; Cerf, Gisin,
+  Massar and Popescu for the maximally entangled one-box simulation;
+  Brunner, Gisin, Popescu and Scarani for the Hardy latitude/comparison
+  framework; Portmann, Branciard and Gisin for local content; Rosset,
+  Bancal and Gisin for the 2014 open-status review; Urias and Mendez
+  Martinez for the two-setting CHSH sufficiency theorem; Tang, Wang
+  and Bai for the 2026 finite state-dependent PR budget; Lean and
+  Mathlib contributors; substantial AI assistance from OpenAI Codex.
