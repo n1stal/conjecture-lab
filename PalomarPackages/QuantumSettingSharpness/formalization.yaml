@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: The bipartite Bell setting cutoff is quantum-sharp
+  description: >-
+    For every finite X,A,B>=2 there is an actual finite-dimensional tensor-product
+    projective quantum behavior with X Alice settings, A Alice outcomes,
+    K=A^X-X(A-1) Bob settings and B Bob outcomes which is nonlocal in full,
+    but local upon deleting any one Bob setting and on every proper subset
+    of Bob settings. This answers the open universal quantum-sharpness
+    question of Cruzeiro and Gisin (arXiv:2611.37893v1, immediately after
+    Theorem 1 and in Section 11). Their prior maximal-facet constructions
+    admit an exact physical two-qubit double-tie violation. A sufficiently
+    small positive mixture with the uniform tight-word behavior has ordinary
+    normalized local decompositions after all deletions simultaneously.
+    The proof treats actual full joint probabilities, not a relaxation.
+  authors:
+    - name: Jaime Nistal
+      github: n1stal
+  responsible_maintainers: ["Jaime Nistal"]
+  license: Apache-2.0
+classification:
+  arxiv: ["quant-ph", "math-ph"]
+  msc2020: ["81P40", "81P45", "03B35"]
+sources:
+  - title: How many settings can a tight Bell inequality require?
+    authors: ["Emmanuel Zambrini Cruzeiro", "Nicolas Gisin"]
+    id: "arXiv:2611.37893v1"
+    type: paper
+    location: "https://arxiv.org/html/2611.37893v1"
+    relationship: formalizes
+    note: >-
+      Formalizes and proves the expressly open universal quantum existence
+      question in the paragraph after Theorem 1 (Section 2) and Section 11;
+      their nonsignalling upper cutoff and the exact maximal-facet
+      constructions in Sections 6--9 are prior results and credited.
+      The new theorem concerns quantum sharpness, not independent reproving
+      an already established quantum statement.
+    license: unknown
+    author_endorsement: not-contacted
+related_formalizations: []
+status:
+  scope: >-
+    Full affirmative answer to the source's quantum-sharpness question
+    for every finite X,A,B>=2. Uses literal finite tensor-product pure
+    states, grouped complete orthonormal real local projective bases and
+    ordinary normalized finite deterministic local mixtures. No claim
+    about strictly positive supports, minimal Hilbert dimension, the
+    original nonsignalling theorem as a new result, or Gill's general
+    lower inequality.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2-Astra"]
+      framework: OpenAI Codex and Dot
+      tool_setup: "Lean 4.36.0, pinned Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, exact physical Born-rule and finite linear-duality proof; independent AI mathematical and statement audits."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "CPU, serial strict Lean replay"
+  notes: Jaime directed the research; AI agents developed and audited the mathematical argument, formal proof and manuscript. No human peer review.
+fidelity:
+  divergences: >-
+    No narrowing of the universal setting/output counts. The existential
+    quantum witness is proved in the explicitly physical real pure-state
+    grouped PVM subclass of the source's finite-dimensional tensor-product
+    quantum set. This is stronger than the existential source conclusion,
+    not a relaxation. Extra Bob outcome effects may be zero, permitted in
+    the source. Local means an ordinary finite normalized hidden-variable
+    deterministic model on all joint probability entries. Every proper
+    subset, not just individual deletions, is covered.
+review:
+  status: self-assessed
+  reviewers: ["Independent AI mathematical and physical-model audits"]
+  notes: >-
+    The canonical 12-module source passed full fresh strict replay and
+    independent source correspondence audit. This port is staged and must
+    complete the independent hosted comparator before submission. No human
+    peer review or external registry acceptance claimed.
+alignment:
+  namespace: SettingSharp
+  statements:
+    - source: "Cruzeiro--Gisin arXiv:2611.37893v1 following Theorem 1 (Eq. 15) and Section 11"
+      lean: SettingSharp.palomar_main_result
+      module: Solution
+      status: proved
+      note: Full all-parameter quantum sharpness question, actual finite-dimensional physical witness, full ordinary raw local models.
+acknowledgements: "Emmanuel Zambrini Cruzeiro and Nicolas Gisin for posing the exact quantum setting-sharpness question, their nonsignalling upper bound and maximal-facet constructions; Lean and Mathlib contributors; substantial AI assistance from OpenAI Codex."
