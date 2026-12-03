@@ -8,7 +8,7 @@ This is one original problem record; separate proofs and registrations are prese
 
 **Proof scope:** The symmetric diagonal filtered reduction-witness optimality assertion is false at every Schmidt rank k≥2. Exact physical counterexamples include a continuum for k≥3 and a rank-two four-level state. Not the universal II.1 or multi-copy distillability question.
 
-**Verification:** Lean checked; not registered.
+**Verification:** Hosted mechanical verification passed; not registered.
 
 [PDF](../../papers/clarisse-ii2-all-ranks/paper.pdf) · [LaTeX](../../papers/clarisse-ii2-all-ranks/paper.tex)
 
