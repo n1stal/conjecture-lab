@@ -71,6 +71,8 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-genus-tutte-step-release</code> | [bd09287](https://github.com/n1stal/conjecture-lab/tree/bd09287375479b98901ce4b09e03d1199763f8ef) |
 | <code>palomar/preflight-genus-tutte-v2-release</code> | [52ae2dd](https://github.com/n1stal/conjecture-lab/tree/52ae2dd5ca37cf49ff33afe97cefb30472a9a890) |
 | <code>palomar/preflight-gerling-multiorbital</code> | [5a25339](https://github.com/n1stal/conjecture-lab/tree/5a25339ed39953c5f23f7fd047ba7c23413648a4) |
+| <code>palomar/preflight-gisin-isolated-20261203</code> | [33a1641](https://github.com/n1stal/conjecture-lab/tree/33a1641c20f28120909864f22635426e59e4e357) |
+| <code>palomar/preflight-gisin-one-pr-20261203</code> | [2859da7](https://github.com/n1stal/conjecture-lab/tree/2859da7d015f059c0c96586b634c1bdc24d0555e) |
 | <code>palomar/preflight-grid-cayley</code> | [65c236d](https://github.com/n1stal/conjecture-lab/tree/65c236d2cb5c414a8404611b7e7d9645f002332b) |
 | <code>palomar/preflight-guiduli</code> | [1f2824b](https://github.com/n1stal/conjecture-lab/tree/1f2824b9725c6eb76f2f5fbe89644023cc6ba81f) |
 | <code>palomar/preflight-guiduli-v2</code> | [2e1b4b5](https://github.com/n1stal/conjecture-lab/tree/2e1b4b5b6d56b9394d291cbfe266f32e1414facf) |
@@ -118,7 +120,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-randic</code> | [79e1d0f](https://github.com/n1stal/conjecture-lab/tree/79e1d0f2859c735a64e3c90770fa8d4f96aad99b) |
 | <code>palomar/preflight-redlin-dowling-extensions</code> | [86b263c](https://github.com/n1stal/conjecture-lab/tree/86b263c709ca09e4d02bba2c18aa86d495843924) |
 | <code>palomar/preflight-saaltink-qrado</code> | [cd3b516](https://github.com/n1stal/conjecture-lab/tree/cd3b51678613a7df31b16a904705069c59b4239c) |
-| <code>palomar/preflight-schmidt-k-strict-20261203</code> | [1b210ed](https://github.com/n1stal/conjecture-lab/tree/1b210eda115de2019eb3a6cc9562cd26623e728e) |
+| <code>palomar/preflight-schmidt-k-strict-20261203</code> | [3d6f415](https://github.com/n1stal/conjecture-lab/tree/3d6f41525fd9406026ee997484ef302b34b2c566) |
 | <code>palomar/preflight-schrijver-seymour</code> | [b83ed97](https://github.com/n1stal/conjecture-lab/tree/b83ed97356035fc13c26ec08e025858cb5c68a5d) |
 | <code>palomar/preflight-shapiro-spectral-nullcone</code> | [bde5cea](https://github.com/n1stal/conjecture-lab/tree/bde5ceaf3445f5ae6445265bec925c88a2295beb) |
 | <code>palomar/preflight-song-chen-witness-rigidity</code> | [365d52f](https://github.com/n1stal/conjecture-lab/tree/365d52fe40ffc44c2190137494c7c232f8abfa94) |
