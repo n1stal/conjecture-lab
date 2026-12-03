@@ -71,3 +71,7 @@ Indeed, for each permutation of the coherent eigenvalues, diagonalize \(A\) in t
 ## 3 December 2026: an open neighborhood of the rank-deficient APPT spectrum
 
 [Working proof of the fixed-dimension endpoint theorem](absolute-ppt-rank-deficient-end-20261203.md). The argument proposes absolute separability of every APPT spectrum sufficiently close to rank deficiency, in every fixed pair of dimensions and every orientation. A separate mathematical AI review found no fatal gap. The cutoff depends on dimensions, and spectra bounded away from this endpoint remain open. Not Lean-verified or a full resolution.
+
+### 3 December 2026: two exact extreme-spectrum questions
+
+The general rectangular padding converse and the classification of extreme points added by sorting, both asked in Ahiable–Kothakonda–Winter §5.1, are proved in all complex dimensions. The actual physical partial-transpose bridge, full padding iff and sorting theorem passed independent fresh 27-module replay with standard axioms. See [the mathematical proof](akw-physical-geometry-evidence/PROOF.md) and [reproducible sources](akw-physical-geometry-evidence/README.md). This is progress on the extreme-spectrum structure, not a solution of APPT = absolute separability.
