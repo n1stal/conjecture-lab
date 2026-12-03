@@ -44,3 +44,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 - [The critical weight of separating union-closed families](falgas-ravry-critical-weight/paper.pdf) · [LaTeX](falgas-ravry-critical-weight/paper.tex) · [Exact source and verification](../catalogue/falgas-ravry-critical-weight.md). Locally Lean-verified; not registered or peer reviewed.
 
 - [Clarisse Conjecture II.2: optimal Schmidt witnesses](clarisse-ii2-all-ranks/paper.pdf) · [LaTeX](clarisse-ii2-all-ranks/paper.tex) · [Exact source and verification](../catalogue/clarisse-ii2-all-ranks.md). Locally Lean-verified; not registered or peer reviewed.
+
+- [A universal abundance bound above 0.385000001 for union-closed families](frankl-bound-385/paper.pdf) · [LaTeX](frankl-bound-385/paper.tex) · [Exact Lean source, receipts and replay](../catalogue/frankl-bound-385.md). Staged end-to-end Lean verification with independent mathematical and source audit; not registered or peer reviewed. Earlier 0.38318 paper remains archived.

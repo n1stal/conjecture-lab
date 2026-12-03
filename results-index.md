@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-106 problem records; 110 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+107 problem records; 111 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Dangniam–Han–Zhu: unbounded local measurement cover separation](catalogue/dangniam-han-zhu-unbounded-gap.md) | Full original conjecture disproof and stronger theorem | Hosted mechanical verification passed; not registered | — |
 | [Douai Conjecture 3.12: Ehrhart variance minima](catalogue/problems/douai-conjecture-3-12.md) | Both numbered clauses: rational attained minima and dimension monotonicity; precise fixed-dimensional Sylvester minimum. See each exact scope. | [Proof 1](catalogue/douai-dimension-monotonicity.md): Hosted mechanical verification passed; not registered<br>[Proof 2](catalogue/douai-global-minimizer.md): Hosted mechanical verification passed; not registered | — |
 | [The critical weight of separating union-closed families](catalogue/falgas-ravry-critical-weight.md) | Full intended positive-order conjectures; one grouped result | Lean checked; not registered | [PDF](papers/falgas-ravry-critical-weight/paper.pdf) · [LaTeX](papers/falgas-ravry-critical-weight/paper.tex) |
+| [A universal abundance bound above 0.385000001 for union-closed families](catalogue/frankl-bound-385.md) | Improved universal lower bound; full Frankl conjecture remains open | Lean checked; not registered | [PDF](papers/frankl-bound-385/paper.pdf) · [LaTeX](papers/frankl-bound-385/paper.tex) |
 | [Gisin’s 2007 single-PR-box simulation question](catalogue/gisin-one-pr-box.md) | Full original open question | Lean checked; not registered | [PDF](papers/gisin-one-pr-box/paper.pdf) · [LaTeX](papers/gisin-one-pr-box/paper.tex) |
 | [Faleiro–Hirsch–Zambrini Cruzeiro–Gisin outcome-equality Bell facet conjecture: counterexample](catalogue/outcome-equality-bell-facet.md) | Full counterexample to original conjectured strict hierarchy | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000066&version=1) | [PDF](papers/outcome-equality-bell-facet/paper.pdf) · [LaTeX](papers/outcome-equality-bell-facet/paper.tex) |
 | [Exact adaptive PPT-preserving-assisted capacity of general Platypus channels](catalogue/platypus-ppt-capacity.md) | Complete general assisted-capacity theorem | Lean checked; not registered | [PDF](papers/platypus-ppt-capacity/paper.pdf) · [LaTeX](papers/platypus-ppt-capacity/paper.tex) |
