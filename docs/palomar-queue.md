@@ -28,6 +28,8 @@ This is the durable queue for verified research. It records only public GitHub s
 | [Both Mizzi graph double-cover conjectures](https://github.com/n1stal/conjecture-lab/blob/370e32fb5b877fb440871c29d6cd188608770932/PalomarPackages/MizziCousins/PROOF.md) | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/46809157018) | Await intake capacity |
 | [Stanley–Zanello’s 2017 Gaussian-polynomial unimodality conjecture](https://github.com/n1stal/conjecture-lab/blob/fd342d82b13372a41d92fd246e77983bcb55b44f/PalomarPackages/StanleyZanello/PROOF.md) | [See run](https://github.com/n1stal/conjecture-lab/actions/runs/46811369967) | Await exact hosted pass |
 | [Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity](https://github.com/n1stal/conjecture-lab/blob/d6e50f978cb0fa3b13c3ac3a3fdfda6604856ec2/PalomarPackages/DouaiMonotone/MONOTONICITY.md) | [See run](https://github.com/n1stal/conjecture-lab/actions/runs/46811581494) | Await exact hosted pass |
+| [Quantum state mass production](https://github.com/n1stal/conjecture-lab/tree/60325f624539f17a8d3999413ace9ab75f5ff14c/PalomarPackages/QuantumMassNoAncilla) | [Production passed](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46989180498) | Awaiting editorial review |
+| [Song–Chen Conjectures 12 and 13](https://github.com/n1stal/conjecture-lab/tree/365d52fe40ffc44c2190137494c7c232f8abfa94/PalomarPackages/SongChenWitnessRigidity) | [Passed](https://github.com/n1stal/conjecture-lab/actions/runs/46991337697) | Await intake capacity |
 
 The JSON is the operational source of truth. A successful preflight checks an exact commit but does not file anything, start editorial review, or register a result. A separate production run can still fail.
 

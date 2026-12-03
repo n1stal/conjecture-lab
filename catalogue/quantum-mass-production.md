@@ -4,7 +4,7 @@
 
 **Scope.** For every positive n and every normalized n-qubit pure state, the actual optimal CNOT cost per prepared copy converges to the SAME limit L≤284(n+1)^4 with or without extra ancillary qubits. Original clean-ancilla theorem also covers n=0. Arbitrary exact single-qubit gates, all-to-all CNOTs; not arbitrary unitaries, unknown-state cloning, finite-copy optimality or hardware performance.
 
-**Status:** Hosted mechanical verification passed; not registered.
+**Status:** Production mechanical verification passed; awaiting editorial review.
 A registry listing is not independent human peer review.
 
 **Immutable source:** [`60325f624539f17a8d3999413ace9ab75f5ff14c`](https://github.com/n1stal/conjecture-lab/tree/60325f624539f17a8d3999413ace9ab75f5ff14c)

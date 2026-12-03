@@ -1,0 +1,241 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,needspace}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title[Antisymmetric subspaces and witness negativity]{Rigidity of antisymmetric subspaces and maximally negative entanglement witnesses}
+\author{Jaime Nistal}
+\date{2 December 2026. Research manuscript---no human peer review.}
+\subjclass[2020]{81P40,15A18,46L05}
+\keywords{entanglement witnesses, antisymmetric subspaces, block positivity, negativity, Schmidt coefficients}
+\begin{document}
+\begin{abstract}
+We prove Conjectures 12 and 13 of Song and Chen, \emph{Spectral characterizations of entanglement witnesses} (arXiv:2508.11308v2). In arbitrary square local dimension, the maximal possible negativity of a normalized block-positive witness cannot be attained by a nondecomposable witness. Moreover, every subspace of dimension \(m(m-1)/2\) in \(\C^m\otimes\C^m\) in which every unit vector has largest Schmidt coefficient at most \(1/\sqrt2\) is locally unitarily equivalent to the antisymmetric subspace. Both conclusions follow from a rigidity theorem: a block-positive Hermitian involution on \(\C^m\otimes\C^m\) with trace \(m\) is a local-unitary conjugate of the tensor flip. The proof establishes equality constraints in the Gurvits--Barnum Frobenius inequality using finite fourth moments and then identifies the involution block by block. Both original conjectures have been verified in Lean 4.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statements}
+A Hermitian operator \(W\) on a bipartite space \(\C^m\otimes\C^n\) is \emph{block positive} if
+\[
+ \langle x\otimes y,W(x\otimes y)\rangle\ge0
+ \qquad(x\in\C^m,\ y\in\C^n).
+\]
+A block-positive operator that is not positive semidefinite is an entanglement witness. It is \emph{decomposable} if \(W=A+B^\Gamma\), where \(A,B\succeq0\) and \(\Gamma\) denotes partial transpose on the first factor in a fixed orthonormal basis. A nondecomposable witness is abbreviated NDEW. For Hermitian \(W\), define its negativity by \(\mathcal N(W)=\sum_{\lambda_i(W)<0}|\lambda_i(W)|\), counting eigenvalues with multiplicity.
+
+Song and Chen \cite[Section~III, Conjectures~12 and~13]{SongChen} ask whether the upper bound \((m-1)/2\) for the negativity of normalized \(m\times m\) NDEWs is unattainable and whether a subspace of dimension \(m(m-1)/2\) whose unit vectors all have largest Schmidt coefficient at most \(1/\sqrt2\) must be locally unitarily equivalent to the antisymmetric subspace. Their Theorem~11(vii)--(viii) establishes the square supremum and the nonattainment assertion in dimension three. We prove both conjectures in all square dimensions.
+
+\begin{theorem}[Song--Chen Conjecture 12]\label{thm:c12}
+Let \(m\ge1\). If \(W\) is Hermitian, block positive and nondecomposable on \(\C^m\otimes\C^m\), with \(\tr W=1\), then
+\[
+ \mathcal N(W)\ne\frac{m-1}{2}.
+\]
+In fact, equality forces \(W^\Gamma\succeq0\).
+\end{theorem}
+
+\begin{theorem}[Song--Chen Conjecture 13]\label{thm:c13}
+Let \(S\subseteq\C^m\otimes\C^m\) be a complex linear subspace of dimension \(m(m-1)/2\). If every unit vector in \(S\) has largest Schmidt coefficient at most \(1/\sqrt2\), there is a unitary \(U\) on \(\C^m\) such that
+\[
+ S=(I\otimes U)\bigwedge\nolimits^2\C^m.
+\]
+Here \(\bigwedge^2\C^m\) denotes the negative eigenspace of the tensor flip \(F(x\otimes y)=y\otimes x\).
+\end{theorem}
+
+The converse in Theorem~\ref{thm:c13} follows from the known Schmidt bound for the antisymmetric space \cite[Proposition~1]{SongChenRef}. Our proof of the asserted direction does not require this prior bound. The common structural assertion is the following.
+
+\begin{theorem}[Reflection rigidity]\label{thm:reflection}
+Suppose that \(H\) is Hermitian and block positive on \(\C^m\otimes\C^m\), \(H^2=I\), and \(\tr H=m\). Then there is a unitary \(U\) such that
+\[
+ H=(I\otimes U)F(I\otimes U^*).
+\]
+\end{theorem}
+In particular \(H^\Gamma\) is a positive rank-one operator for \(m\ge1\). The proof below is elementary and mirrors the formal development.
+
+\section{The Frobenius bound and its equality constraint}\label{sec:frob}
+We use a finite fourth-moment identity. For a function \(f\) on \(\C^d\), put
+\[
+ L_d(f)=4^{-d}\!\sum_{x\in\{1,i,-1,-i\}^d}f(x)+\sum_{a=1}^d f(e_a).
+\]
+All weights are positive. Independence of the phases implies
+\[
+ L_d(\overline{x_i}x_j\overline{x_k}x_l)
+ =\delta_{ij}\delta_{kl}+\delta_{il}\delta_{jk}.
+\]
+Indeed, the first sum vanishes unless the multiset of conjugated indices coincides with the multiset of unconjugated indices, in which case it equals one. The basis-vector sum corrects the case in which all four indices agree. This finite-moment proof method for the Gurvits--Barnum inequality is due to the trureturing formalization \cite{Trure}; we give the equality argument needed here.
+
+\begin{lemma}\label{lem:frob}
+Let \(H\) be Hermitian and block positive on \(\C^m\otimes\C^n\). Then
+\[
+ \tr(H^2)\le(\tr H)^2.
+\]
+If equality holds, every diagonal block of \(H\), in any orthonormal basis of the first factor, has rank at most one.
+\end{lemma}
+\begin{proof}
+Write \(H_{ij}\) for the blocks on the second factor. For \(x\in\C^m\), let
+\[
+ M(x)=\sum_{i,j}\overline{x_i}x_j H_{ij}.
+\]
+Block positivity says \(M(x)\succeq0\), so \(\tr(M(x)^2)\le(\tr M(x))^2\). Let \(H_A=\tr_B H\) and \(H_B=\tr_A H\) denote the partial traces. Expanding the sums and applying the fourth-moment identity gives
+\begin{align*}
+ L_m\bigl(\tr(M(x)^2)\bigr)&=\tr(H_B^2)+\tr(H^2),\\
+ L_m\bigl((\tr M(x))^2\bigr)&=(\tr H)^2+\tr(H_A^2).
+\end{align*}
+Thus \(\tr(H^2)+\tr(H_B^2)\le(\tr H)^2+\tr(H_A^2)\). Interchange the factors and add the resulting inequalities.
+
+If the final inequality is equality, both moment inequalities must be equalities. The difference \((\tr M(x))^2-\tr(M(x)^2)\) is nonnegative at every sample, and \(L_m\) assigns positive weight to each \(e_i\). Hence this difference vanishes for \(M(e_i)=H_{ii}\). Its eigenvalues are nonnegative, so at most one of them is nonzero. The same argument applies after changing the first-factor basis.
+\end{proof}
+
+The bound is the dual form of the separable Frobenius ball of Gurvits and Barnum \cite{GB}; a standard block proof appears in \cite[Lemma~9.16]{ABMB}. Our use of equality, rather than the bound itself, is the additional ingredient.
+
+\section{Proof of reflection rigidity}
+\begin{proof}[Proof of Theorem~\ref{thm:reflection}]
+Assume \(m\ge1\), since dimension zero is vacuous. Because \(H^2=I\) and \(\tr H=m\), Lemma~\ref{lem:frob} holds with equality. Each diagonal block has rank at most one; write
+\[
+ H_{ii}=u_i u_i^*,\qquad t_i=\|u_i\|^2.
+\]
+The involution is Hermitian, so \(I-H\succeq0\). Each diagonal block is bounded above by the identity, hence \(0\le t_i\le1\). Since \(\sum_i t_i=\tr H=m\), all \(t_i=1\). In particular every \(u_i\) is a unit vector.
+
+The expectation of \(I-H\) on \(e_i\otimes u_i\) is zero. A positive semidefinite operator annihilates any vector on which its quadratic form is zero. Thus
+\[
+ H(e_i\otimes u_i)=e_i\otimes u_i.
+\]
+Consequently, for distinct \(i,j\),
+\begin{equation}\label{eq:fixed}
+ H_{ij}u_j=0,\qquad H_{ij}^*u_i=0.
+\end{equation}
+For arbitrary \(y\), the matrix \([y^*H_{ij}y]_{ij}\) is positive semidefinite by block positivity. If \(y\perp u_i\), its \(i\)-th diagonal entry is zero, so \(y^*H_{ij}y=0\). Complex polarization on \(u_i^\perp\) yields
+\[
+ P_{u_i^\perp} H_{ij} P_{u_i^\perp}=0.
+\]
+But \eqref{eq:fixed} gives \(\operatorname{ran}H_{ij}\subseteq u_i^\perp\). It follows that \(H_{ij}\) vanishes on \(u_i^\perp\). Apply this argument to the adjoint block \(H_{ji}=H_{ij}^*\) as well. Every block therefore has the form
+\begin{equation}\label{eq:blocks}
+ H_{ij}=c_{ij}u_j u_i^*,\qquad c_{ii}=1.
+\end{equation}
+This includes the diagonal blocks.
+
+The unitary matrix \(H\) has each block an operator-norm contraction, so \(|c_{ij}|\le1\). For any fixed block column \(j\), summing the squared norms of its \(m\) columns gives
+\[
+ m=\sum_i\|H_{ij}\|_F^2=\sum_i |c_{ij}|^2.
+\]
+Hence every \(|c_{ij}|=1\). Now \eqref{eq:fixed} and \eqref{eq:blocks} imply \(u_i^*u_j=0\) for \(i\ne j\); thus the \(u_i\) form an orthonormal basis.
+
+Set \(y=\sum_i u_i\). Since \(y^*H_{ij}y=c_{ij}\), block positivity shows \(C=[c_{ij}]\succeq0\). Its trace is \(m\), and \(\tr(C^2)=\sum_{ij}|c_{ij}|^2=m^2\). It follows from the same eigenvalue equality criterion that \(C=vv^*\) for a vector \(v\) with \(|v_i|=1\).
+
+Define \(Ue_i=\overline{v_i}u_i\). This is unitary and its action on the flip gives precisely the block formula \eqref{eq:blocks}: the \((i,j)\)-block of \((I\otimes U)F(I\otimes U^*)\) is \((Ue_j)(Ue_i)^*=c_{ij}u_j u_i^*\). This proves the theorem.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\section{The two conjectures}
+\begin{proof}[Proof of Theorem~\ref{thm:c13}]
+Let \(P\) be the orthogonal projector onto \(S\). For a unit product vector \(z=x\otimes y\), the norm of \(Pz\) is the maximum of \(|\langle v,z\rangle|\) over unit \(v\in S\) (zero if \(S=0\)). The largest Schmidt coefficient of \(v\) equals its largest product overlap. Thus \(\|Pz\|^2\le1/2\). Therefore
+\[
+ H=I-2P
+\]
+is block positive. It is Hermitian, satisfies \(H^2=I\), and has trace \(m^2-2\rank P=m\). Theorem~\ref{thm:reflection} gives \(H=(I\otimes U)F(I\otimes U^*)\). Its negative eigenspace is exactly \(S\), so \(S=(I\otimes U)\bigwedge^2\C^m\).
+\end{proof}
+In the explanatory paragraph immediately preceding Conjecture~13 in the cited arXiv version, the expression \(m^{-1}(I-P)\) should read \(m^{-1}(I-2P)\); the conjecture itself and the stated bound \(1/2\) on projector expectation are unambiguous.
+
+\begin{proof}[Proof of Theorem~\ref{thm:c12}]
+Suppose \(\mathcal N(W)=(m-1)/2\). Since \(\tr W=1\), this means \(\sum_{j=1}^{m^2}|\lambda_j(W)|=m\). By Cauchy--Schwarz and Lemma~\ref{lem:frob},
+\[
+ m=\sum_j|\lambda_j(W)|\le m\sqrt{\tr(W^2)}\le m.
+\]
+Equality throughout forces \(|\lambda_j(W)|=1/m\) for every \(j\). Thus \(H=mW\) satisfies the hypotheses of Theorem~\ref{thm:reflection}. Since \(F^\Gamma=\ket{\Omega}\bra{\Omega}\), where \(\Omega=\sum_i e_i\otimes e_i\), we obtain
+\[
+ W^\Gamma=\frac1m(I\otimes U)\ket{\Omega}\bra{\Omega}(I\otimes U^*)\succeq0.
+\]
+Hence \(W=0+(W^\Gamma)^\Gamma\) is decomposable, contrary to the hypothesis.
+\end{proof}
+
+\section{Formal verification and provenance}
+The accompanying proof development uses finite complex matrices, with the tensor factors represented by finite product indices. It specifies block positivity by all complex product vectors, positivity by Mathlib's matrix positive semidefiniteness predicate, and negativity by the sum of negative eigenvalue magnitudes. For Theorem~\ref{thm:c13}, subspaces are represented by actual Hermitian idempotents, the stated dimension by matrix rank, and the Schmidt-coefficient hypothesis by the squared overlap of normalized vectors in the projector range with normalized product vectors. The conclusion is equality of that range with the local-unitary image of the negative eigenspace of the actual tensor flip.
+
+The selected declarations are
+\begin{itemize}
+ \item \texttt{SongChen.conjecture12};
+ \item \texttt{SongChen.conjecture13\_subspace}.
+\end{itemize}
+All thirteen proof modules passed strict replay with Lean 4.36.0. The Mathlib revision is \par\noindent\hfill\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\hfill\null\par\noindent Both selected theorems depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The protected model declarations and theorem types of the challenge and solution were also compared recursively. The source-only proof archive SHA-256 is
+\begin{center}
+\footnotesize\texttt{462b33826f5c6114edc6f74f4396490a082528d3779fc0b95f917d561dc88006}.
+\end{center}
+The exact public proof source is the \href{https://github.com/n1stal/conjecture-lab/tree/365d52fe40ffc44c2190137494c7c232f8abfa94/PalomarPackages/SongChenWitnessRigidity}{pinned Conjecture Lab package}; its \href{https://github.com/n1stal/conjecture-lab/actions/runs/46991337697}{hosted preflight verification} passed. These links identify the checked source and run.
+
+The author directed the work, with AI assistance from OpenAI Codex and Dot for proof development, formalization and checking. Machine verification neither establishes bibliographic priority nor replaces human review.
+
+The finite corrected-phase moment identity and its use in proving the block-positive Frobenius bound were previously implemented by the Omega Institute's trureturing project \cite{Trure}. We credit that construction, including the exact source commit and license, rather than presenting the moment or Frobenius inequality as new. Our implementation independently derives the phase-rotation identity and equality constraints and continues to the reflection and rigidity theorems. The Frobenius equality interpretation also connects to Marciniak's classical classification of positive rank-one-preserving maps \cite{Marciniak}. The cited source article is the public arXiv version 2; we have verified the journal bibliographic record but have not independently inspected the final journal text.
+
+\appendix
+\section{Additional mathematical extension: Frobenius equality}\label{sec:extra}
+The following statement is a further mathematical consequence, not a selected Lean theorem of the accompanying archive.
+
+\begin{theorem}\label{thm:fullfrob}
+If \(W\) is trace-one Hermitian and block positive on \(\C^m\otimes\C^n\), then \(\tr(W^2)=1\) holds if and only if \(W\) is a pure-state projector or its partial transpose.
+\end{theorem}
+\begin{proof}
+Equality in Lemma~\ref{lem:frob} implies that the compression \((\bra{x}\otimes I)W(\ket{x}\otimes I)\) is positive semidefinite of rank at most one for every \(x\), by completing any unit vector to a local orthonormal basis. Define the complex-linear map \(\Phi(E_{ij})=W_{ij}\) on matrix units. Then \(\Phi(xx^*)\) is a positive semidefinite matrix of rank at most one (the compressing vector is \(\bar x\)). Thus \(\Phi\) is positive and satisfies the hypothesis of Marciniak \cite[Theorem~2.2]{Marciniak}: such a positive map is completely positive, completely copositive, or a positive functional times a fixed rank-one positive matrix. The last case is also completely positive. Consequently its Choi matrix \(W\), or its partial transpose, is positive semidefinite. Partial transpose preserves both trace and squared Frobenius norm. A positive semidefinite matrix of trace one and squared Frobenius norm one is a rank-one projector. Conversely, such a projector and its partial transpose are block positive and have the required trace and norm.
+\end{proof}
+Thus the equality case of the Frobenius bound also implies nonattainment of the supremum \(\tr(W^2)=1\) for NDEWs, another question raised in \cite[Table~1 and Section~V]{SongChen}. This appendix uses the prior rank-one-preserver classification as a mathematical reference; it is not an additional claim of kernel verification.
+
+\section{Additional mathematical extension: rectangular negativity}
+Kondra et al. \cite[Supplemental Lemma~1]{Kondra} establish the upper bound \(\|W\|_1\le m\) for trace-one block-positive operators on \(\C^m\otimes\C^n\), \(m\le n\). The equality argument below is again mathematical only, outside the selected Lean scope.
+\begin{theorem}
+Let \(m\le n\). If trace-one Hermitian block-positive \(W\) attains \(\mathcal N(W)=(m-1)/2\), then \(W^\Gamma\succeq0\).
+\end{theorem}
+\begin{proof}
+Write \(B_{ij}=W_{ij}\), \(A_i=B_{ii}\succeq0\) and \(t_i=\tr A_i\). Block positivity gives
+\[
+ |y^*B_{ij}y|\le\sqrt{(y^*A_i y)(y^*A_j y)}.
+\]
+Diagonalize the unitary part of a polar decomposition of \(B_{ij}\) in an orthonormal basis. Summing the displayed inequality over that basis and applying Cauchy--Schwarz gives \(\|B_{ij}\|_1\le\sqrt{t_i t_j}\). Consequently
+\[
+ \|W\|_1\le\sum_{i,j}\|B_{ij}\|_1
+ \le \left(\sum_i\sqrt{t_i}\right)^2\le m.
+\]
+At equality all these inequalities are equalities and \(t_i=1/m\). Let \(S\) be the Hermitian unitary sign of \(W\), taking sign \(+1\) on its kernel. It exposes the trace norm of \(W\) and also of each summand \(E_{ij}\otimes B_{ij}\), because the triangle bound is equality. For a matrix \(X=V|X|\), equality \(\operatorname{Re}\tr(SX)=\tr|X|\) implies \(SVu=u\) for every \(u\in\operatorname{ran}|X|\), by diagonalizing \(|X|\) and using equality in each positive-weight unit-vector inner product. Hence \(S\) maps \(\ket{i}\otimes\operatorname{ran} B_{ij}\) isometrically onto \(\ket{j}\otimes\operatorname{ran} B_{ij}^*\).
+
+Set \(E_i=\operatorname{ran} A_i\). For fixed \(i\), these images for distinct \(j\) are orthogonal, so \(\operatorname{ran}B_{ij}\perp E_i\) whenever \(i\ne j\). The scalar block-positivity inequality and polarization on \(E_i^\perp\) therefore show that \(B_{ij}\) annihilates \(E_i^\perp\); the adjoint argument gives \(\operatorname{ran} B_{ij}\subseteq E_j\). Let \(F_i=\operatorname{ran} B_{ij}^*\subseteq E_i\) and \(F_j=\operatorname{ran} B_{ij}\subseteq E_j\). These spaces are orthogonal. For corresponding orthonormal singular vectors \(u_l\in F_i,v_l\in F_j\), with \(B_{ij}u_l=s_l v_l\), evaluate the scalar block inequality at \(u_l+v_l\). Because the support relations also give \(F_j\perp E_i\) and \(F_i\perp E_j\), we obtain
+\[
+ \|B_{ij}\|_1=\sum_l s_l
+ \le\sqrt{\tr(P_{F_i}A_i)\tr(P_{F_j}A_j)}
+ \le\sqrt{t_i t_j}.
+\]
+Equality, together with \(t_i,t_j>0\), forces \(F_i=E_i\) and \(F_j=E_j\). Thus the \(E_i\) are mutually orthogonal and \(B_{ij}\) maps \(E_i\) to \(E_j\), annihilating its orthogonal complement.
+
+The partial transpose has blocks \((W^\Gamma)_{ij}=B_{ji}\), so it is supported on \(\bigoplus_i\ket{i}\otimes E_i\). For \(z=\sum_i e_i\otimes w_i\) in this support, block positivity tested at \((\sum_i e_i)\otimes(\sum_i w_i)\) gives
+\[
+ 0\le\sum_{ij}w_j^*B_{ij}w_i
+ =\sum_{ij}w_i^*B_{ji}w_j
+ =z^*W^\Gamma z.
+\]
+It follows that \(W^\Gamma\succeq0\). The case \(m=1\) is immediate from block positivity.
+\end{proof}
+This excludes rectangular NDEW saturation. The upper bound itself is prior, not new. Neither appendix is included among the selected formal theorems.
+
+\subsection*{Acknowledgements and source licensing}
+The mathematical proof of Lemma~\ref{lem:frob} uses the corrected finite fourth-moment construction from trureturing \cite{Trure}. The referenced code is copyright 2026 The Omega Institute and licensed under Apache License 2.0, \url{https://www.apache.org/licenses/LICENSE-2.0}. The independently developed formal source differs from that implementation and adds equality, block-support and rigidity arguments. The accompanying source provenance should retain this attribution and applicable license notices.
+
+\begin{thebibliography}{99}
+\bibitem{SongChen}
+Z.~Song and L.~Chen, \emph{Spectral characterizations of entanglement witnesses}, J. Math. Phys. \textbf{67} (2026), 072204. \href{https://doi.org/10.1063/5.0302887}{DOI: 10.1063/5.0302887}; \href{https://arxiv.org/abs/2508.11308v2}{arXiv:2508.11308v2}, 17 September 2025.
+\bibitem{GB}
+L.~Gurvits and H.~Barnum, \emph{Largest separable balls around the maximally mixed bipartite quantum state}, Phys. Rev. A \textbf{66} (2002), 062311. \href{https://arxiv.org/abs/quant-ph/0204159}{arXiv:quant-ph/0204159}.
+\bibitem{ABMB}
+G.~Aubrun and S.~J.~Szarek, \emph{Alice and Bob Meet Banach: The Interface of Asymptotic Geometric Analysis and Quantum Information Theory}, AMS, 2017, Lemma~9.16. \href{https://math.univ-lyon1.fr/~aubrun/ABMB/ABMB.pdf}{Author-hosted text}.
+\bibitem{SongChenRef}
+A.~Grudka, M.~Horodecki and L.~Pankowski, \emph{Constructive counterexamples to the additivity of the minimum output R'enyi entropy of quantum channels for all $p>2$}, J. Phys. A \textbf{43} (2010), 425304, Proposition~1. \href{https://arxiv.org/abs/0911.2515}{arXiv:0911.2515}.
+\bibitem{Trure}
+The Omega Institute, \emph{trureturing}, finite fourth moments and Gurvits--Barnum separable ball, commit \texttt{67e0167006da3fc4a2d9e10b5a3489775e208777}.
+\href{https://github.com/the-omega-institute/trureturing/blob/67e0167006da3fc4a2d9e10b5a3489775e208777/D5/S3/Quantum/Entanglement/AbsoluteSeparability/GurvitsBarnumBall.lean}{Pinned Lean source}; \href{https://github.com/the-omega-institute/trureturing/blob/67e0167006da3fc4a2d9e10b5a3489775e208777/LICENSE}{Apache-2.0 license}.
+\bibitem{Marciniak}
+M.~Marciniak, \emph{On extremal positive maps acting between type I factors}, Banach Center Publ. \textbf{89} (2010), 201--221, Theorem~2.2. \href{https://arxiv.org/abs/0812.2311v3}{arXiv:0812.2311v3}.
+\bibitem{Kondra}
+T.~V.~Kondra, P.~Barrios Hita, J.~Neumann, H.~Kampermann and D.~Bru\ss, \emph{Fundamental limitations on entanglement extraction from purity}, \href{https://arxiv.org/abs/2605.29197v1}{arXiv:2605.29197v1} (2026), Supplemental Lemma~1.
+\end{thebibliography}
+\end{document}
