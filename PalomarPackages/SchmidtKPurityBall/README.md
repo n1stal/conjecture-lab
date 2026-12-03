@@ -66,7 +66,7 @@ The imported five SN2 modules establish k=2. Eleven new modules establish:
 - SNkPhysical: PSD pairing for all k-block-positive witnesses.
 - SNkComplete: large-k branch, universal radius and absolute purity theorem.
 
-Version 3 adds the uniform finite-moment bound, product/cofactor frames, quantitative common-factor geometry, an all-codimension-k PSD-relative projection collar, and spectral concentration at the clipped zero-score hyperplane. The extended 157-module source closure is included in dependency order. Five principal endpoints are selected in the comparator. No project oleans are distributed. See the replay receipt and source manifest for verification.
+Version 3 adds the uniform finite-moment bound, product/cofactor frames, quantitative common-factor geometry, an all-codimension-k PSD-relative projection collar, and spectral concentration at the clipped zero-score hyperplane. The extended 158-module source closure (including shared exact Statement interface) is included in dependency order. Five principal endpoints are selected in the comparator. No project oleans are distributed. See the replay receipt and source manifest for verification.
 
 ## Reproducibility and scope
 
@@ -99,5 +99,11 @@ statements with the expected challenge proof placeholders. Solution.lean
 imports the actual verified implementation, never Challenge.lean. The
 comparator targets the five endpoint theorems and permits only the usual
 standard three axioms. This is prepared for preflight, not a public registry
-entry. Initial local checks and any later comparator result are recorded in
-verification.
+entry. This structural-comparator port preserves every mathematical proof and the
+paper, but moves seven endpoint definitions into Statement.lean. Its
+definition block is byte-identical to the beginning of Challenge.lean.
+The challenge may only import the pinned Mathlib dependencies; the
+solution imports Statement rather than Challenge. The fresh source-only
+rebuild and precise comparator receipt are in verification. Set
+CHECK_COMPARATOR=1 when the platform supports the built-in comparator's
+isolated-kernel runner. No isolation is disabled by this package.

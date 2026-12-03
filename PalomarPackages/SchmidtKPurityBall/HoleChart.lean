@@ -1,4 +1,5 @@
 module
+public import Statement
 public import ChartPolar
 
 @[expose] public section
@@ -12,7 +13,6 @@ variable {A B : Type*} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
 
 def colForm (q:A×B→ℂ) (j:B) (x:A→ℂ) : ℂ := ∑ i, conj (q (i,j))*x i
 def contraction (q:A×B→ℂ) (x:A→ℂ) (y:B→ℂ) : ℂ := ∑j,colForm q j x*y j
-def prodVec (x:A→ℂ) (y:B→ℂ) : A×B→ℂ := fun p=>x p.1*y p.2
 def chart (q:A×B→ℂ) (j:B) (x:A→ℂ) (y:B→ℂ) : A×B→ℂ :=
   prodVec x (colForm q j x • y - contraction q x y • Pi.single j 1)
 

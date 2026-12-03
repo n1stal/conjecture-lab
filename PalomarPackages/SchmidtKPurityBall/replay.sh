@@ -47,4 +47,24 @@ for n in names:
     m=re.search(r"'"+re.escape(n)+r"' depends on axioms: \[([^]]*)\]",s)
     assert m and {x.strip() for x in m.group(1).split(',')}=={'propext','Classical.choice','Quot.sound'},n
 AXALL
-echo 'PASS: complete 157-module closure and Solution, all five principal endpoints use standard three axioms only.' 
+echo 'PASS: complete 158-module closure and Solution, all five principal endpoints use standard three axioms only.' 
+
+# Compare endpoint declarations against a Challenge elaborated with no project
+# proof outputs on the load path. Challenge placeholders are intentional.
+mkdir -p "$out/challenge"
+LEAN_PATH="$deps" "$bin" -j 1 -o "$out/challenge/Challenge.olean" Challenge.lean 2>&1 | tee "$out/challenge.log"
+python3 - "$out/challenge.log" <<'CHAL'
+import re,sys
+s=open(sys.argv[1]).read()
+warnings=re.findall(r'^.*warning: (.*)$',s,re.M)
+assert len(warnings)==5 and all("declaration uses \'sorry\'" in w for w in warnings), s
+assert not re.search(r'^.*error:',s,re.M),s
+CHAL
+echo "PASS: independent exact Challenge statement elaboration (five intended placeholders)"
+if [[ ${CHECK_COMPARATOR:-0} == 1 ]]; then
+  export PATH="$(dirname "$bin"):$PATH"
+  targets=(Quot Quot.mk Quot.lift Quot.ind SchmidtK.PSD_SNk_of_dim SchmidtK.schmidtK_frobenius_radius SchmidtK.absolute_schmidtK_purity_ball SchmidtCollar.strict_schmidt_radius SchmidtCollar.strict_absolute_schmidt_purity propext Classical.choice Quot.sound Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam)
+  LEAN_PATH="$out/challenge:$deps" leanexport Challenge -- "${targets[@]}" > "$out/challenge.ndjson"
+  LEAN_PATH="$out:$deps" leanexport Solution -- "${targets[@]}" > "$out/solution.ndjson"
+  lake comparator --config comparator.json --challenge-from-export "$out/challenge.ndjson" --solution-from-export "$out/solution.ndjson"
+fi

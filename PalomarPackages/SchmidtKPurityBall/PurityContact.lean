@@ -1,4 +1,5 @@
 module
+public import Statement
 public import SparseDensity
 public import Mathlib.Tactic.FunProp
 
@@ -11,8 +12,6 @@ namespace PPTBoundary
 noncomputable section
 variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
 
-/-- Physical purity, the real part of the ordinary matrix trace of ρ². -/
-def purity {K : Type*} [Fintype K] (X : Matrix K K ℂ) := (X*X).trace.re
 
 def hole (a : Fin 3 ↪ I) (b : Fin 3 ↪ J) : Matrix (I×J) (I×J) ℂ :=
   diagonal (fun i => if i=key a b 0 0 then 0 else 1)

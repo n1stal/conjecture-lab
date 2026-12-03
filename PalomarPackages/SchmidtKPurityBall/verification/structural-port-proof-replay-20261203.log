@@ -1,0 +1,403 @@
+Fresh structural-port replay Thu Dec  3 16:28:51 UTC 2026
+Checking Statement.lean
+Checking SN2SpectralReal.lean
+'SchmidtTwo.spectral_radius_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Physical.lean
+Checking SparseBlocks.lean
+Checking SparseStates.lean
+'PPTBoundary.raw_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBoundary.raw_pt_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SparseWitness.lean
+'PPTBoundary.raw_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SparseDensity.lean
+'PPTBoundary.density_PPT_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PurityContact.lean
+'PPTBoundary.PPT_entangled_purities_tend_to_GurvitsBarnum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrongContact.lean
+'PPTBoundary.fullrank_PPT_entangled_purities_tend_to_GurvitsBarnum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking SharpDistance.lean
+'PPTBoundary.fullrank_PPT_entangled_HS_distance_tends_to_GurvitsBarnum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking ConeBridge.lean
+'PPTBoundary.mixedProducts_imp_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RadiusIdentity.lean
+'PPTBoundary.within_scaled_ball_of_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OmegaImports.lean
+Checking D5/S3/Resource/CompositeCones.lean
+'D5.S3.Resource.CompositeCones.separable_isPosSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S3.Resource.CompositeCones.posSemidef_blockPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking D5/S3/Resource/CompositeConeDuality.lean
+Checking D5/S3/Resource/EntanglementWitness.lean
+Checking D5/S3/Resource/SeparableConeClosed.lean
+Checking D5/S3/Resource/EntanglementWitnessExists.lean
+Checking D5/S3/Quantum/GNSMatrix.lean
+Checking D5/S3/Quantum/Information/PartialTraceMutualInformation.lean
+Checking D5/S3/Resource/SeparableConeResidualWitness.lean
+Checking D5/S3/Quantum/Entanglement/AbsoluteSeparability/GurvitsBarnumMoments.lean
+'D5.S3.Quantum.Entanglement.AbsoluteSeparability.GurvitsBarnumMoments.quadratic_product_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking D5/S3/Quantum/Entanglement/AbsoluteSeparability/GurvitsBarnumBall.lean
+'D5.S3.Quantum.Entanglement.AbsoluteSeparability.GurvitsBarnumBall.frobSq_le_trace_sq_of_blockPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D5.S3.Quantum.Entanglement.AbsoluteSeparability.GurvitsBarnumBall.separableCone_of_frob_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking BallInfimum.lean
+'PPTBoundary.classical_separable_of_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBoundary.actual_PPT_entangled_purity_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBoundary.actual_PPT_entangled_HS_distance_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TangentIdentity.lean
+'PPTBoundary.normalized_witness_proximity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Detector.lean
+'PPTBoundary.normalized_detector_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LimitNormal.lean
+'PPTBoundary.tangency_normal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalContact.lean
+'PPTBoundary.product_hole_orbit_is_strictPPT_entangled_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ContactNormal.lean
+'PPTBoundary.contact_unique_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ModelDefs.lean
+Checking Moments.lean
+Checking Frob.lean
+Checking Averaged.lean
+Checking RankOne.lean
+Checking CompressionFrame.lean
+Matrix.IsHermitian.spectral_theorem.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) :
+  A = ((Unitary.conjStarAlgAut 𝕜 (Matrix n n 𝕜)) hA.eigenvectorUnitary) (diagonal (RCLike.ofReal ∘ hA.eigenvalues))
+Unitary.coe_star_mul_self.{u_1} {R : Type u_1} [Monoid R] [StarMul R] (U : ↥(unitary R)) : star ↑U * ↑U = 1
+Matrix.vecMulVec_mul.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalSemiring α]
+  [Fintype m] (x : l → α) (y : m → α) (M : Matrix m n α) : vecMulVec x y * M = vecMulVec x (y ᵥ* M)
+Matrix.vecMulVec_mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalSemiring α] [Fintype n]
+  (u : m → α) (v w : n → α) : vecMulVec u v *ᵥ w = MulOpposite.op (v ⬝ᵥ w) • u
+Matrix.col_diagonal.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] (d : n → α) (i : n) :
+  (diagonal d).col i = Pi.single i (d i)
+Checking EveryCompression.lean
+'PPTBoundary.every_compression_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairForms.lean
+Checking PairFactor.lean
+'PPTBoundary.form_pair_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairTrace.lean
+'PPTBoundary.pure_pair_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tiles.lean
+'PPTBoundary.tile_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TileCoordinates.lean
+Checking OneOrientation.lean
+'PPTBoundary.phaseGram_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SaturatingTiles.lean
+'PPTBoundary.saturating_tiles_dyad_or_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SaturatingNormal.lean
+'PPTBoundary.saturating_blockPositive_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PPTBoundary.physical_saturating_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ContactShapes.lean
+'PPTBoundary.contact_pure_or_transpose_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChartPolar.lean
+Checking HoleChart.lean
+Checking ChartSpan.lean
+'PPTBoundary.pure_hyperplane_chart_detector_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HoleMoments.lean
+Checking SymConditional.lean
+Checking ChartQuadratic.lean
+Checking KernelFace.lean
+Checking MovingKernel.lean
+Checking KernelDetector.lean
+Checking EntangledHole.lean
+'PPTBoundary.entangled_hole_psd_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ContactNecessity.lean
+'PPTBoundary.contact_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitStrictGap.lean
+'QubitCollar.uniform_gap_of_product_holes_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitFrobeniusBall.lean
+'QubitCollar.separable_hermitian_unit_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.atMostOneSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitProductFaces.lean
+'QubitCollar.finite_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.polar_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitSchur.lean
+'QubitCollar.physical_qubit_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.schur_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitSparseDetector.lean
+'QubitCollar.realBlock_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.realBlock_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.frob_localize_from_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitReservoir.lean
+'QubitCollar.separable_reservoir' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitLocalMaps.lean
+'QubitCollar.arbitrary_unit_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.bobExtend_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SN2Frame.lean
+'SchmidtTwo.pair_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.product_frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitNullSection.lean
+'QubitCollar.hermitian_null_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitNullRigidity.lean
+'QubitCollar.null_identity_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitEllipsoid.lean
+'QubitCollar.physical_ellipsoid_PPT_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitSpectralBuffer.lean
+'QubitCollar.reserve_keeps_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitCoreSplit.lean
+'QubitCollar.compensated_core_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitRadialEndpoint.lean
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'QubitCollar.radial_nonsep_on_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitHermitianQuadratic.lean
+'QubitCollar.quadratic_le_for_PPT' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitKernelVectors.lean
+'QubitCollar.physical_first_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.physical_second_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitBoundaryReduction.lean
+'QubitCollar.radial_double_kernel_of_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitPhysicalBoundary.lean
+'QubitCollar.first_physical_singular_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitFaceSeparation.lean
+'QubitCollar.separable_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.normalized_face_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SN2Rank.lean
+'SchmidtTwo.unitRankTwo_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitWhitening.lean
+'QubitCollar.physical_whitening' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitLocalFrame.lean
+'QubitCollar.frame_ppt_nonsep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitUnitaryMetric.lean
+'QubitCollar.frame_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SN2SpectralBridge.lean
+'SchmidtTwo.witness_spectral_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.twoBP_ball_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QubitGapNormalization.lean
+'QubitCollar.normalized_gap_from_unnormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QubitCollar.normalized_distance_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SN2Complete.lean
+'SchmidtTwo.radial_iff_SN2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.radial_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.strict_twoBP_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.schmidtTwo_frobenius_radius_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.absolute_schmidtTwo_purity_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkScalarTransform.lean
+'SchmidtTwo.unclipped_spectral_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkPolyRoot.lean
+'SchmidtTwo.last_critical_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.repeated_critical_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkGammaAlgebra.lean
+'SchmidtTwo.balanced_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkGammaRoot.lean
+'SchmidtTwo.gamma_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.gamma_strict_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.gamma_effective_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkClipping.lean
+'SchmidtTwo.closest_clip_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkSpectral.lean
+'SchmidtTwo.gamma_spectral_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkRank.lean
+'SchmidtTwo.unitRankK_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkFrame.lean
+'SchmidtTwo.gamma_product_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.witness_gamma_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkCone.lean
+'SchmidtK.radial_iff_SNk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.radialK_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.strict_kBP_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkPhysical.lean
+'SchmidtTwo.kBP_ball_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkComplete.lean
+'SchmidtK.PSD_SNk_of_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.schmidtK_frobenius_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.absolute_schmidtK_purity_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteMomentCore.lean
+'SchmidtCollar.fourth_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.expect_sum_square_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.expect_second_from_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteNoiseMoments.lean
+'SchmidtCollar.phase8_mixed_expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.noise_mixed_expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteOrthogonalMoment.lean
+'SchmidtCollar.family_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.family_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteTensorMoment.lean
+'SchmidtCollar.tensor_family_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.tensor_fourth_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.tensor_nonnegative_mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteIidWick.lean
+'SchmidtCollar.noise_iid_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.noise_iid_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteNoiseBasis.lean
+'SchmidtCollar.noiseBasis_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.noise_monomial_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.triCoeff_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.noiseWeight_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteHomogeneousMoments.lean
+'SchmidtCollar.homogeneous_positive_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FinitePositiveCovariance.lean
+'SchmidtCollar.holoCov_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.finite_positive_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteChartMoments.lean
+'SchmidtCollar.noise_fourth_lin_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.alternatingTail_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HoloPolynomial.lean
+'SchmidtCollar.holo_of_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.slotExponent_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.covariance_full_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.holo_multilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteHoleChartCovariance.lean
+'SchmidtCollar.covariance_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.covariance_mean_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.finiteChartA_cov_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.finiteChart_covariance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteHoleChartPoly.lean
+'SchmidtCollar.finiteChartA_holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.finiteChartA_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteHoleMargin.lean
+'SchmidtCollar.matrix_moment_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.holeProj_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.chartA_cov_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteHoleWitness.lean
+'SchmidtCollar.entangled_hole_witness_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.finiteChartB_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteDeterminantCovariance.lean
+'SchmidtCollar.determinant_covariance_expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CofactorPhysical.lean
+'SchmidtCollar.cofactorVec_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.linf_cofactor_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.cofactorVec_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.cofactorVec_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.cofactor_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CofactorMoment.lean
+'SchmidtCollar.covariance_linear_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.det_ge_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.cofactor_covariance_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProjectionUnitForms.lean
+'SchmidtCollar.projector_unit_form_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.projector_unit_form_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.cofactorProj_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CofactorProjectionMoment.lean
+'SchmidtCollar.cofactor_covariance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.cofactor_covariance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteProductFrames.lean
+'SchmidtCollar.holeFrameCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.fullProductCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.fullProduct_holo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CofactorFrameMargin.lean
+'SchmidtCollar.cofactor_frame_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.entangled_cofactor_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EuclideanPhysicalNorm.lean
+'SchmidtCollar.eNorm_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductWedge.lean
+'SchmidtCollar.product_sum_wedge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SameFactorPair.lean
+'SchmidtCollar.same_factor_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RectFrobNorm.lean
+'SchmidtCollar.frob_left_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.frob_near_id_inverse_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ObliqueProductCorrection.lean
+'SchmidtCollar.oblique_covariance_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CommonFactorFamily.lean
+'SchmidtCollar.common_factor_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.columnsDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NearProductProjection.lean
+'SchmidtCollar.near_product_of_small_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ObliqueWitnessMargin.lean
+'SchmidtCollar.common_factor_relative_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RelativeConeBall.lean
+'SchmidtCollar.relative_margin_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.entangled_relative_separable_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RelativePairFrame.lean
+'SchmidtCollar.relative_residual_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.scaled_chart_cross_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrthogonalFrameSplit.lean
+'SchmidtCollar.orth_frame_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniformHoleMargin.lean
+'SchmidtCollar.all_holes_relative_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SmallestWeightedSelection.lean
+'SchmidtCollar.smallest_weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NearestHoleProjection.lean
+'SchmidtCollar.nearest_hole_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AllHolesPSDCollar.lean
+'SchmidtCollar.all_holes_psd_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MatrixVectorGeometry.lean
+'SchmidtCollar.projection_adjoint_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.spectral_form_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CompressedMoment.lean
+'SchmidtCollar.compressed_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RelativeChartConditional.lean
+'SchmidtCollar.conditional_cross_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RelativeCrossInner.lean
+'SchmidtCollar.cross_inner_norm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackedPhysicalForm.lean
+'SchmidtCollar.stacked_vector_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.stacked_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RelativeBP2Stability.lean
+'SchmidtCollar.relative_BP2_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkStrictGamma.lean
+Checking SNkGammaRatio.lean
+'SchmidtTwo.gamma_coefficient_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SNkGammaConcentration.lean
+'SchmidtTwo.gamma_balanced_defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.thresholdOnes_sq_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.thresholdOnes_count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OptimizedPerturbationGap.lean
+'SchmidtTwo.optimized_spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ScalarOnesConcentration.lean
+'SchmidtTwo.gamma_near_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.gradient_one_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoClipTailData.lean
+'SchmidtTwo.no_clip_tail_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.append_top_slot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClipGeometry.lean
+'SchmidtTwo.clip_negative_pythagorean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.clip_distance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtTwo.normalized_clip_root_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpectralHoleCompression.lean
+'SchmidtCollar.relative_single_hole_one_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhysicalClipGeometry.lean
+'SchmidtCollar.normalized_kBP_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.detector_clip_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoClipCases.lean
+'SchmidtCollar.twoBP_near_clipped_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleClipCases.lean
+'SchmidtCollar.gamma_no_clip_near_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.gamma_middle_clip_near_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ObliquePullbackStability.lean
+'SchmidtCollar.oblique_relative_near_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpectralSubspaceCoordinates.lean
+'SchmidtCollar.subspaceColumns_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.subspaceComplement_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CommonFactorTolerance.lean
+'SchmidtCollar.common_columns_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CommonFactorResidual.lean
+'SchmidtCollar.common_factor_clipped_one_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoncommutingFrameDet.lean
+'SchmidtCollar.noncommuting_frame_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.detPoly_hole_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HoleBlockDetData.lean
+'SchmidtCollar.hole_block_det_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EntangledClippedGamma.lean
+'SchmidtCollar.entangled_clipped_gamma_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GammaMultiplierGradient.lean
+'SchmidtTwo.gamma_two_multiplier_one_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LastClipCase.lean
+'SchmidtCollar.gamma_penultimate_clip_near_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.gamma_near_clipped_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrictTwoRadius.lean
+'SchmidtCollar.strict_two_schmidt_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RadiusPurityTransfer.lean
+'SchmidtCollar.strict_two_absolute_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrictAllRadius.lean
+'SchmidtCollar.strict_schmidt_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.strict_absolute_schmidt_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Solution.lean
+'SchmidtK.PSD_SNk_of_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.schmidtK_frobenius_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtK.absolute_schmidtK_purity_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.strict_schmidt_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchmidtCollar.strict_absolute_schmidt_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS full replay Thu Dec  3 16:43:26 UTC 2026

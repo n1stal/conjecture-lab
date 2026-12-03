@@ -1,4 +1,5 @@
 module
+public import Statement
 public import SN2Rank
 
 @[expose] public section
@@ -14,10 +15,6 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 variable {A B K:Type*}[Fintype A][Fintype B][Fintype K][DecidableEq A][DecidableEq B][DecidableEq K]
 
-/-- Literal Schmidt rank at most k, with k (possibly zero) genuine
-physical product tensors, allowing zero terms. -/
-def rankK(k:ℕ)(z:A×B→ℂ):Prop:=
-  ∃a:Fin k→A→ℂ,∃b:Fin k→B→ℂ,z=∑i,prodVec (a i) (b i)
 theorem rankK_zero (k:ℕ):rankK k (0:A×B→ℂ):=by
   refine ⟨fun _=>0,fun _=>0,?_⟩
   ext p;simp [prodVec]

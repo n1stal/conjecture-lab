@@ -1,4 +1,5 @@
 module
+public import Statement
 public import SNkRank
 public import SNkFrame
 public import SN2Complete
@@ -21,10 +22,6 @@ set_option linter.style.haveILetI false
 set_option maxHeartbeats 1600000
 variable {A B:Type*}[Fintype A][Fintype B][DecidableEq A][DecidableEq B]
 
-/-- The actual finite-sum mixed-state Schmidt-number-at-most-k cone. -/
-def schmidtK (k:ℕ)(X:Mat A B):Prop:=
-  ∃ N:ℕ,∃w:Fin N→ℝ,∃z:Fin N→A×B→ℂ,
-    (∀i,0≤w i)∧(∀i,rankK k (z i))∧X=∑i,w i •dyad (z i) (z i)
 
 theorem SNk_zero (k:ℕ):schmidtK k (0:Mat A B):=by
   exact ⟨0,Fin.elim0,Fin.elim0,fun i=>Fin.elim0 i,fun i=>Fin.elim0 i,by simp⟩

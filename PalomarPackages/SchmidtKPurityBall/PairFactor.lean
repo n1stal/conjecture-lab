@@ -1,4 +1,5 @@
 module
+public import Statement
 public import PairForms
 
 @[expose] public section
@@ -9,7 +10,6 @@ noncomputable section
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false
 variable {J : Type*} [Fintype J] [DecidableEq J]
-def dyad (u v : J→ℂ) : Matrix J J ℂ := vecMulVec u (star v)
 @[simp] theorem dyad_apply (u v:J→ℂ) (i j:J) : dyad u v i j = u i * conj (v j) := rfl
 @[simp] theorem ses_coord (H : Matrix J J ℂ) (i j:J) :
     ses H (Pi.single i 1) (Pi.single j 1) = H i j := by

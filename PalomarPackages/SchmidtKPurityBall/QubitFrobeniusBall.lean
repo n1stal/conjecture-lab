@@ -1,4 +1,5 @@
 module
+public import Statement
 public import QubitStrictGap
 
 @[expose] public section
@@ -9,7 +10,6 @@ noncomputable section
 variable {K:Type*} [Fintype K] [DecidableEq K]
 set_option linter.unusedSectionVars false
 set_option linter.unusedSimpArgs false
-def eFrob (X:Matrix K K ℂ):ℝ:=∑i,∑j,‖X i j‖^2
 theorem frob_id_eigen (X:Matrix K K ℂ) (hX:X.IsHermitian):
     eFrob (X-1)=∑i,(hX.eigenvalues i-1)^2:=by
   let U:Matrix K K ℂ:=hX.eigenvectorUnitary

@@ -36,6 +36,12 @@ variable {A B : Type*}[Fintype A][Fintype B][DecidableEq A][DecidableEq B]
 def schmidtK (k:ℕ)(X:Mat A B):Prop:=
   ∃ N:ℕ,∃w:Fin N→ℝ,∃z:Fin N→A×B→ℂ,
     (∀i,0≤w i)∧(∀i,rankK k (z i))∧X=∑i,w i •dyad (z i) (z i)
+end
+end SchmidtK
+
+namespace SchmidtK
+noncomputable section
+variable {A B : Type*}[Fintype A][Fintype B][DecidableEq A][DecidableEq B]
 
 /-- The large-k branch, including every finite index type. -/
 theorem PSD_SNk_of_dim (X:Mat A B)(hx:X.PosSemidef)(k:ℕ)

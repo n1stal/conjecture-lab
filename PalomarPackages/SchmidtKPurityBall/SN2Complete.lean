@@ -1,4 +1,5 @@
 module
+public import Statement
 public import SN2Rank
 public import SN2SpectralBridge
 public import QubitGapNormalization
@@ -20,7 +21,6 @@ set_option linter.unusedVariables false
 set_option linter.style.haveILetI false
 set_option maxHeartbeats 900000
 variable {A B:Type*}[Fintype A][Fintype B][DecidableEq A][DecidableEq B]
-abbrev Mat(A B:Type*):=Matrix (A×B) (A×B) ℂ
 
 /-- The actual finite-sum mixed-state Schmidt-number-at-most-two cone. -/
 def schmidtTwo (X:Mat A B):Prop:=
