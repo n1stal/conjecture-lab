@@ -1,0 +1,531 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vecm}{\operatorname{vec}}
+\title{A complementary-projection obstruction to optimal Schmidt witnesses}
+\author{Jaime Nistal\thanks{AI-assisted mathematical research and formalization with OpenAI Codex. This is a research manuscript, not a peer-reviewed publication.}}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove Clarisse's 2005 conjecture that a family of symmetric
+diagonal filtered reduction witnesses determines the random
+Schmidt robustness of every pure bipartite state. The failure occurs
+for every Schmidt rank bound $k\geq2$. For $k\geq3$ it
+already occurs in local dimension $k+1$, for the explicit
+amplitudes $(2,2,1,\ldots,1)/\sqrt{k+7}$; for $k=2$ an
+explicit counterexample is $(4,4,1,1)/\sqrt{34}$. More
+generally, continua of two-amplitude spectra give counterexamples. The obstruction is not a numerical witness search:
+equality in the rank--trace inequality forces an orthogonal
+projection of rank $k$, whose rank-one complement imposes a
+four-index moment identity. That identity contradicts the
+stationarity equations for the conjectured optimal filter. At
+$k=2$, a principal-minor moment gives a complementary obstruction.
+We evaluate the proposed lower bounds exactly for the displayed
+four-level examples.
+The results concern the actual finite-dimensional complex
+Schmidt-number cone and are formalized in Lean.
+\end{abstract}
+
+\section{The conjecture and the result}
+
+Identify vectors in $\C^d\otimes\C^d$ with their coefficient matrices
+$C$ in the product basis, so their Schmidt rank is the matrix
+rank of $C$. Let $\SN_k$ be the cone of finite nonnegative sums
+of projectors onto vectors of Schmidt rank at most $k$. For a unit
+pure state $\psi=\sum_i b_i\ket{ii}$, with $b_i\geq0$ and
+$\sum_i b_i^2=1$, define the unnormalized random robustness
+\begin{equation}\label{eq:R}
+ R_k(b)=\inf\{\varepsilon\geq0:
+             \ket{\psi}\bra{\psi}+\varepsilon I\in\SN_k\}.
+\end{equation}
+This is the identity-noise convention of Clarisse~\cite[Eq.~(22)]{Clarisse}.
+
+Write $\Omega=\sum_i\ket{ii}$, and for a nonnegative nonzero
+vector $a$ put $D_a=\operatorname{diag}(\sqrt{a_i})$. The
+symmetric diagonal filtered reduction witnesses are
+\begin{equation}\label{eq:W}
+ W_k(a)=(D_a\otimes D_a)
+       \left(I-\frac1k\ket{\Omega}\bra{\Omega}\right)
+       (D_a\otimes D_a)^*.
+\end{equation}
+These operators are $k$-block-positive: their expectation is
+nonnegative on all vectors of Schmidt rank at most $k$.
+The expectation on a coefficient matrix $C$ is
+\[
+ \|D_a C D_a\|_F^2-\frac1k|\tr(D_a C D_a)|^2\geq0,
+\]
+as follows from the trace--rank inequality. The trace and the
+expectation on $\psi$ give the normalized lower bound
+\begin{equation}\label{eq:L}
+ L_k(b)=\max_{a\geq0,\;a\ne0}
+ \frac{N(a)}{D(a)},\qquad
+ \begin{aligned}
+ N(a)&=\Big(\sum_i a_i b_i\Big)^2-k\sum_i a_i^2b_i^2,\\
+ D(a)&=k\Big(\sum_i a_i\Big)^2-\sum_i a_i^2 .
+ \end{aligned}
+\end{equation}
+Indeed $\tr W_k(a)=D(a)/k$, and
+$\langle\psi,W_k(a)\psi\rangle=-N(a)/k$. For $k\geq2$, $D(a)>0$
+on every permitted filter. The ratio is homogeneous of degree
+zero; imposing $\sum_i a_i^2=1$, as in the original source,
+does not change the family.
+
+Clarisse~\cite[Conjecture II.2, Eqs.~(38)--(40)]{Clarisse} proposed
+the equality of the true robustness and this optimized witness
+bound. We refute that optimality statement, independently of
+an apparent normalization discrepancy in the printed Eq.~(40).
+The same conjecture is restated in his doctoral thesis,
+Conjecture~2.4.2 and Eqs.~(2.11)--(2.12)~\cite{Thesis}.
+There he reports numerical tests of the witness family for
+$k=2,3$ and $d=3,4$, including comparison with nonsymmetric
+local filters. Our obstruction addresses that exact
+symmetric diagonal family.
+
+\begin{theorem}\label{thm:main}
+Let $u,v\geq2$ be integers, $k=u+v-1$, and let $x,y>0$ be
+distinct real numbers with $ux^2+vy^2=1$. Suppose
+\begin{equation}\label{eq:spread}
+ \max(x^2,y^2)<k(k-1)\min(x^2,y^2).
+\end{equation}
+For the pure state in local dimension $u+v=k+1$ with Schmidt
+amplitudes
+\[
+ b=(\underbrace{x,\ldots,x}_{u},
+       \underbrace{y,\ldots,y}_{v}),
+\]
+one has the strict inequality
+\[
+                         R_k(b)>L_k(b).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+For every integer $k\geq3$, the unit vector in local dimension
+$k+1$ with Schmidt amplitudes
+\[
+ b=(2,2,1,\ldots,1)/\sqrt{k+7}
+\]
+has $R_k(b)>L_k(b)$.
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{thm:main} take $u=2$, $v=k-1$,
+$x=2/\sqrt{k+7}$ and $y=1/\sqrt{k+7}$. The amplitudes are
+normalized, and \eqref{eq:spread} holds because
+$4<k(k-1)$ for every $k\geq3$.
+\end{proof}
+
+\section{The maximizing equations}
+
+\begin{lemma}\label{lem:opt}
+In local dimension $d=k+1$, for $k\geq2$ and strictly positive
+$b_i$, the maximum $\lambda=L_k(b)$ is positive, attained at
+a strictly positive filter $a$, and satisfies
+\begin{align}
+ b_i M-k a_i b_i^2&=\lambda(kS-a_i),\label{eq:stationary}\\
+ \lambda&\leq\frac{\max_i b_i^2}{k-1},\label{eq:lambdabound}
+\end{align}
+where $S=\sum_i a_i$ and $M=\sum_i a_i b_i$.
+\end{lemma}
+\begin{proof}
+For $a\geq0$, $a\ne0$, we have
+$D(a)\geq(k-1)\sum_i a_i^2>0$. Homogeneity permits restricting
+the maximization to the compact simplex $\sum_i a_i=1$.
+The continuous ratio attains a maximum there. Choosing $a_i$
+proportional to $1/b_i$ makes all products $a_i b_i$ equal
+and makes the numerator positive, since $d=k+1$. Thus
+$\lambda>0$. If a maximizing filter had support of size at
+most $k$, Cauchy--Schwarz would give $N(a)\leq0$, a
+contradiction. The maximizer therefore has full support.
+
+The real quadratic $Q(z)=\lambda D(z)-N(z)$ is nonnegative
+on the nonnegative orthant and vanishes at $a$. For each
+coordinate, $a+t e_i$ is nonnegative for both signs of all
+sufficiently small $t$. The linear coefficient of
+$Q(a+t e_i)$ must be zero. Expanding gives
+\eqref{eq:stationary}. This argument uses only the ordinary
+interior minimum test for a quadratic.
+Finally, Cauchy--Schwarz in $k+1$ coordinates gives
+$N(a)\leq\sum_i a_i^2 b_i^2$. Combining with the lower
+bound on $D(a)$ proves \eqref{eq:lambdabound}.
+\end{proof}
+
+Under the hypotheses of Theorem~\ref{thm:main}, the estimate
+\eqref{eq:lambdabound} and \eqref{eq:spread} imply
+$\lambda<k\min_i b_i^2$. If $b_i=b_j$, subtracting the two
+equations \eqref{eq:stationary} gives
+\[
+                    (k b_i^2-\lambda)(a_i-a_j)=0.
+\]
+Thus the maximizing weights are constant within each of the
+two amplitude groups. Denote their values by $a,c>0$, and put
+\begin{equation}\label{eq:groups}
+ p=ax,\qquad q=cy,\qquad S=ua+vc,\qquad M=up+vq.
+\end{equation}
+Multiplication of \eqref{eq:stationary} by the corresponding
+filter value gives
+\begin{align}
+ p(vq-(v-1)p)&=\lambda a(kS-a),\label{eq:group1}\\
+ q(up-(u-1)q)&=\lambda c(kS-c).\label{eq:group2}
+\end{align}
+
+\section{A moment identity on the exposed face}
+
+\begin{lemma}\label{lem:projection}
+Suppose $Z$ is a nonzero complex square matrix of rank at most
+$k$, and $|\tr Z|^2=k\|Z\|_F^2$. Then $Z$ is a nonzero
+scalar multiple of an orthogonal projection of rank $k$.
+\end{lemma}
+\begin{proof}
+Let $P$ be the orthogonal projection onto the column space
+of $Z$. Then $PZ=Z$, and the Hilbert--Schmidt inner product
+satisfies $\langle P,Z\rangle_{HS}=\tr Z$. Cauchy--Schwarz
+gives
+\[
+ |\tr Z|^2\leq\|P\|_F^2\|Z\|_F^2
+            =\operatorname{rank}(P)\|Z\|_F^2
+            \leq k\|Z\|_F^2 .
+\]
+Equality throughout, with $Z\ne0$, forces
+$\operatorname{rank}(P)=k$ and $Z$ proportional to $P$.
+\end{proof}
+
+\begin{lemma}\label{lem:moment}
+Let $P$ be an orthogonal projection of rank $k$ in dimension
+$k+1$, and set
+$Y=\vecm(P)\vecm(P)^*$. For distinct indices $i,j,h,l$, the
+following real linear functional vanishes:
+\begin{align}
+ \mathcal M_{ijhl}(Y)={}&
+ \operatorname{Re}\big(Y_{ii,jj}+Y_{hh,ll}
+                 -Y_{ii,hh}-Y_{jj,ll}\big)\notag\\
+ &-\operatorname{Re}\big(Y_{ij,ij}+Y_{hl,hl}
+                 -Y_{ih,ih}-Y_{jl,jl}\big).
+ \label{eq:moment}
+\end{align}
+Here $ii$ denotes the product coordinate $(i,i)$, and likewise
+for the other indices.
+\end{lemma}
+\begin{proof}
+Write $r_i=P_{ii}\in\R$. The complement $I-P=ww^*$ is a
+rank-one orthogonal projection. For $i\ne j$,
+\[
+ |P_{ij}|^2=|w_i|^2|w_j|^2=(1-r_i)(1-r_j),\qquad
+ r_i r_j-|P_{ij}|^2=r_i+r_j-1.
+\]
+The four terms of \eqref{eq:moment}, grouped as pair
+differences, therefore cancel.
+\end{proof}
+
+Set $X=\ket{\psi}\bra{\psi}+\lambda I$, with the maximizing
+filter $a$ as above. Directly from \eqref{eq:L},
+$\tr(W_k(a)X)=0$; every conjectured diagonal-filter witness
+has nonnegative pairing with $X$. Suppose that
+$X\in\SN_k$. Write it as a finite nonnegative sum of
+projectors onto Schmidt-rank-at-most-$k$ vectors. The
+nonnegative expectation of each summand in $W_k(a)$ must
+be zero. Absorb its nonnegative weight into the vector.
+Its coefficient matrix $C$, after the invertible filtering
+$Z=D_a C D_a$, has equality in the trace--rank inequality.
+By Lemma~\ref{lem:projection}, each nonzero such $Z$ is
+proportional to an orthogonal projection of rank $k$.
+
+Consequently the actual filtered operator
+\[
+                    Y=(D_a\otimes D_a)X(D_a\otimes D_a)^*
+\]
+is a conic mixture of vectorized rank-$k$ orthogonal
+projections. Lemma~\ref{lem:moment} implies
+$\mathcal M_{ijhl}(Y)=0$ for all four distinct indices.
+For $i\ne j$ the relevant entries of $Y$ are exactly
+\begin{equation}\label{eq:Y}
+ Y_{ii,jj}=a_i b_i a_j b_j,\qquad
+ Y_{ij,ij}=\lambda a_i a_j.
+\end{equation}
+Choose $i,j$ in the first group and $h,l$ in the second,
+which is possible since $u,v\geq2$. Equations
+\eqref{eq:moment}--\eqref{eq:Y} then yield
+\begin{equation}\label{eq:necessary}
+                      (p-q)^2=\lambda(a-c)^2.
+\end{equation}
+
+\section{Incompatibility with the maximizing equations}
+
+We now show that \eqref{eq:necessary} cannot coexist with
+\eqref{eq:group1}--\eqref{eq:group2}. Put
+$P_0=p/\sqrt\lambda>0$, $Q_0=q/\sqrt\lambda>0$.
+The three equations become
+\begin{align}
+ P_0(vQ_0-(v-1)P_0)&=a(kS-a),\label{eq:scaled1}\\
+ Q_0(uP_0-(u-1)Q_0)&=c(kS-c),\label{eq:scaled2}\\
+ (P_0-Q_0)^2&=(a-c)^2.\label{eq:scaled3}
+\end{align}
+If $a=c$, then \eqref{eq:scaled3} forces $p=q$, contrary
+to $x\ne y$. Thus $\Delta=a-c\ne0$. Subtracting
+\eqref{eq:scaled2} from \eqref{eq:scaled1} gives
+\begin{equation}\label{eq:sign}
+ (P_0-Q_0)((u-1)Q_0+(v-1)P_0)
+        =-\Delta(kS-a-c).
+\end{equation}
+Both parenthesized expressions are strictly positive.
+In particular, $kS-a-c=(ku-1)a+(kv-1)c>0$.
+Equation \eqref{eq:scaled3} requires $P_0-Q_0=\Delta$
+or $P_0-Q_0=-\Delta$. The first possibility is excluded
+by \eqref{eq:sign} and positivity. In the second, cancel
+the nonzero factor $-\Delta$ in \eqref{eq:sign}, then use
+$P_0=Q_0-\Delta$. This gives
+\[
+ (k-1)Q_0-(v-1)\Delta=kS-a-c.
+\]
+Since $S=ua+vc$ and $u+v=k+1$, elementary rearrangement
+gives $(k-1)Q_0=(k-1)(S+a)$. Hence
+$Q_0=S+a$ and $P_0=S+c$. Substitution into
+\eqref{eq:scaled2} now gives
+\[
+                 (S+a)(a+(k+1)c)=c(kS-c).
+\]
+This is impossible: the left side is greater than
+$S(k+1)c$, while the right side is less than $Skc$.
+Therefore $X\notin\SN_k$.
+
+To finish the proof of Theorem~\ref{thm:main}, the
+cone $\SN_k$ is closed. Indeed the set of unit pure
+Schmidt-rank-at-most-$k$ vectors is compact, since the
+rank condition is closed, and the convex hull of their
+projectors is compact in finite real dimension. Its
+elements have trace one, so the cone over this hull
+is closed, including the zero-trace limit.
+The feasible set in \eqref{eq:R} is closed, nonempty
+and upward closed: the identity is separable, and
+$\ket\psi\bra\psi+I$ is separable by the radius-one
+Gurvits--Barnum theorem~\cite{GB}. It therefore has a
+minimum. Since $X\notin\SN_k$ at $\varepsilon=\lambda$,
+the minimum is strictly greater than $\lambda=L_k(b)$.
+This proves the claimed inequality. Equivalently,
+finite-dimensional cone separation gives a legitimate
+$k$-block-positive witness detecting $X$, while no
+member of the conjectured family does.
+
+\section{The Schmidt-two case}
+
+The complementary rank-one argument applies to $k\geq3$.
+When $k=2$, we instead use the nonnegative principal minors
+of the saturated projections in local dimension four.
+
+\begin{theorem}\label{thm:k2}
+Let $x,y>0$, $2(x^2+y^2)=1$, and $7y<2x$, $x<7y$.
+For the Schmidt amplitudes $b=(x,x,y,y)$ in local
+dimension four,
+\[
+             L_2(b)=\frac{2xy}{7}<R_2(b).
+\]
+In particular $b=(4,4,1,1)/\sqrt{34}$ has
+$L_2(b)=4/119<R_2(b)$.
+\end{theorem}
+
+\begin{proof}
+Put $\lambda=2xy/7$. For the four-coordinate filter $a$,
+write $A=(a_0+a_1)/2$, $C=(a_2+a_3)/2$,
+$V=(a_0-a_1)^2/2$, and $Z=(a_2-a_3)^2/2$.
+At the group-constant filter $(A,A,C,C)$, the numerator
+of \eqref{eq:L} is $8xyAC$ and the denominator is
+$6A^2+16AC+6C^2$. The within-group corrections are
+$-2x^2V-2y^2Z$ and $-V-Z$, respectively. Hence
+\begin{align*}
+ \lambda D(a)-N(a)={}&6\lambda(A-C)^2\
+  &+(2x^2-\lambda)V+(2y^2-\lambda)Z.
+\end{align*}
+All coefficients are positive by the stated inequalities,
+and the expression is zero at the all-ones filter.
+Thus the exact normalized maximum is $\lambda$.
+
+At the corresponding noise level
+$X=\ket\psi\bra\psi+\lambda I$, the all-ones filter gives
+$\tr(W_2(\one)X)=0$. If $X\in\SN_2$, Lemma~\ref{lem:projection}
+forces every nonzero coefficient matrix in its finite
+Schmidt-number-two decomposition to be a scalar multiple
+of an orthogonal rank-two projection. Every orthogonal
+projection $P$ is positive semidefinite, with
+\[
+                       P_{ii}P_{jj}-|P_{ij}|^2\geq0.
+\]
+For the outer product of its coefficient-vector this is the real
+linear entry functional
+$\operatorname{Re}Y_{ii,jj}-Y_{ij,ij}$. Consequently that
+functional is nonnegative on their conic mixture $X$.
+But for $i=2,j=3$ the actual value is $y^2-\lambda<0$,
+since $7y<2x$. This is a contradiction. Closedness and
+upward closure of the feasible-noise set then give
+$R_2(b)>\lambda$ as before.
+
+For the concrete amplitudes in the theorem,
+$\lambda=4/119$ and the offending principal-minor
+functional has value
+\[
+                  \frac1{34}-\frac4{119}=-\frac1{238}.
+\]
+All quantities are exact.
+\end{proof}
+
+Together, Corollary~\ref{cor:all} and Theorem~\ref{thm:k2}
+disprove the conjectured optimality in every nontrivial
+Schmidt rank $k\geq2$. For local dimension at least two, at $k=1$ the normalized witness
+ratio of \eqref{eq:L}, on filters with nonzero trace,
+is a weighted average of products $b_i b_j$
+with nonnegative weights $a_i a_j$ for $i<j$.
+Its maximum is the largest pair product, attained by
+a two-coordinate filter, which agrees with the
+classical pure-state random robustness of
+Vidal and Tarrach~\cite{VT}. That $k=1$ fact is not a
+new result.
+
+\section{An exact four-dimensional certificate at Schmidt rank three}
+
+For $k=3$, take $b=(2,2,1,1)/\sqrt{10}$. The maximizing
+lower bound can be evaluated without any root
+optimization. Put
+\begin{equation}\label{eq:exact}
+ t=\frac{\sqrt{4801}-15}{88},\qquad
+ \lambda=\frac{2(1-t)}{5(6+5t)} .
+\end{equation}
+Then $44t^2+15t-26=0$ and $3/5<t<5/8$. In particular
+$0<\lambda<1/40$.
+
+For an arbitrary real vector $a=(a_0,a_1,a_2,a_3)$,
+write $A=(a_0+a_1)/2$, $C=(a_2+a_3)/2$,
+$V=(a_0-a_1)^2/2$ and $Z=(a_2-a_3)^2/2$.
+The numerator and denominator of \eqref{eq:L} satisfy
+the exact identity
+\begin{align*}
+ \lambda D(a)-N(a)
+ ={}&(10\lambda+4/5)(A-tC)^2\\
+   &+(6/5-\lambda)V+(3/10-\lambda)Z .
+\end{align*}
+To verify it, at $(A,A,C,C)$ the numerator is
+$-4A^2/5+8AC/5-C^2/5$ and the denominator
+$10A^2+24AC+10C^2$; the within-group contributions
+are exactly $-6V/5-3Z/10$ and $-V-Z$, respectively.
+The remaining coefficients agree because
+\[
+ (24+20t)\lambda=\tfrac85(1-t),\qquad
+ 10\lambda+\tfrac15=t^2(10\lambda+\tfrac45).
+\]
+All three square coefficients are positive, and the
+right side vanishes at the strictly positive filter
+$(t,t,1,1)$. Thus $L_3(b)=\lambda$ exactly.
+
+At the conjectured noise level, the complementary
+moment \eqref{eq:necessary}, using this filter, would
+require
+\[
+             \lambda=\frac{(2t-1)^2}{10(1-t)^2}.
+\]
+Yet $2t-1>(1-t)/2$ by $t>3/5$, making the right side
+strictly greater than $1/40$, whereas \eqref{eq:exact}
+gives $\lambda<1/40$. This is an explicit certificate
+of the strict nonoptimality, independent of numerical
+estimates or of the general stationarity argument.
+
+\begin{remark}[Normalization]
+The printed factor $d^2$ in Eq.~(40) of the article preprint
+and Eq.~(2.12) of the thesis~\cite{Thesis} is inconsistent
+with their identity-noise convention: the isotropic-state
+value in thesis Sec.~2.4.2 is $(d-k)/[d(kd-1)]$.
+With $\tr W=1$, the threshold of
+$\ket\psi\bra\psi+\varepsilon I$ is
+$\varepsilon=-\langle\psi,W\psi\rangle$,
+whereas mixing with $I/d^2$ multiplies the noise
+parameter by $d^2$. Our theorem addresses the actual
+trace-normalized bound and also disproves the equality
+if both sides are consistently rescaled to normalized
+identity noise. For completeness, the four-dimensional
+formalization excludes the inconsistent literal additional
+factor $16$:
+$t<5/8$ gives $\lambda>6/365$, while the separately
+proved sharp Schmidt-two white-noise theorem~\cite{K2}
+implies $R_3(b)\leq R_2(b)\leq1/14<16\lambda$.
+Thus $\lambda<R_3(b)<16\lambda$. No equality of either
+normalization holds.
+\end{remark}
+
+\section{Formal verification and scope}
+
+The source distribution contains a complete finite-matrix
+Lean formalization. Schmidt rank at most $k$ is encoded
+as the existence of a sum of $k$ product tensors, and
+the Schmidt-number cone is encoded as finite nonnegative
+sums of their complex outer products. The spectral
+projection equality is derived from finite
+Gram--Schmidt and the exact complex inner product,
+including dependent and zero factors. The optimization
+uses an actual compact simplex, a normalized supremum
+over the full nonnegative filter family, and an attained
+infimum over the true closed physical cone.
+
+The checked endpoints include the continuum of
+counterexamples in Theorem~\ref{thm:main}, the explicit
+normalized PSD trace-one states in Corollary~\ref{cor:all}
+and Theorem~\ref{thm:k2}, the exact four-dimensional
+maximizing values at $k=2$ and $k=3$, the strict
+robustness inequalities, and an actual Hermitian
+$3$-block-positive separating witness whose
+negative pairing contrasts with all conjectured filters.
+All use only the usual Lean axioms of propositional
+extensionality, choice and quotient soundness.
+An independent AI mathematical audit checked the
+arguments; this does not constitute human peer review
+or an exhaustive priority guarantee.
+
+The result refutes Conjecture II.2 in every Schmidt rank
+$k\geq2$. It does not prove or disprove the separate
+universal Schmidt-ball Conjecture II.1 at $k\geq3$.
+
+\begin{thebibliography}{9}
+\bibitem{Clarisse}
+L. Clarisse,
+\emph{On the Schmidt robustness of pure states},
+J. Phys. A: Math. Gen. \textbf{39} (2006), 4239--4249.
+\href{https://doi.org/10.1088/0305-4470/39/16/010}{DOI};
+preprint \emph{Schmidt balls around the identity},
+\href{https://arxiv.org/abs/quant-ph/0512012v1}{arXiv:quant-ph/0512012v1}.
+
+\bibitem{Thesis}
+L. Clarisse,
+\emph{Entanglement distillation: A discourse on bound entanglement in quantum information theory},
+doctoral thesis (2006), Sec.~2.4.2, pp.~64--66,
+Conjecture~2.4.2.
+\href{https://arxiv.org/abs/quant-ph/0612072}{arXiv:quant-ph/0612072}.
+
+\bibitem{GB}
+L. Gurvits and H. Barnum,
+\emph{Largest separable balls around the maximally mixed bipartite quantum state},
+Phys. Rev. A \textbf{66} (2002), 062311.
+\href{https://doi.org/10.1103/PhysRevA.66.062311}{DOI}.
+
+\bibitem{VT}
+G. Vidal and R. Tarrach,
+\emph{Robustness of entanglement},
+Phys. Rev. A \textbf{59} (1999), 141--155.
+\href{https://arxiv.org/abs/quant-ph/9806094}{arXiv:quant-ph/9806094}.
+
+\bibitem{K2}
+J. Nistal,
+\emph{The sharp Schmidt-two white-noise bound and a spectral entanglement conjecture},
+research manuscript, 3 December 2026.
+The proof of $I+14\rho\in\SN_2$ is included in the
+formal source closure.
+\end{thebibliography}
+\end{document}

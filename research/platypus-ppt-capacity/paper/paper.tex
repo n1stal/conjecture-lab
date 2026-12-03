@@ -1,0 +1,797 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\Pe}{\mathcal P}
+\title{Exact adaptive PPT-preserving-assisted quantum capacity of general platypus channels}
+\author{Jaime Nistal (Conjecture Lab)\\\small With substantial AI assistance from Codex}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact one-variable formula for the quantum communication
+capacity of every finite normalized profile of the general platypus
+channel under arbitrary adaptive completely positive-partial-transpose-
+preserving assistance. For a profile $q=(q_i)$, let
+$T=\sum_i(q_i-\lambda)_+$, where the unique positive root $\lambda$
+satisfies
+\[
+ \log(1+\lambda/T)=\sum_{q_i>\lambda}q_i\log(q_i/\lambda).
+\]
+The assisted capacity and strong-converse threshold both equal
+$\log_2(1+\lambda/T)$. The converse uses coherent local counters and
+diagonally filtered channels with an exact positive-map decomposition;
+it applies even when intermediate quantum histories interfere.
+Achievability uses an explicit independently repeated input and
+local-type-dependent PPT distillation. On uniform profiles we also
+obtain the exact finite-blocklength fidelity and zero-error dimension.
+The principal all-profile capacity, strong converse, and uniform
+finite-block statements are formally verified in Lean on finite complex
+matrices and actual adaptive physical protocols. A direct mathematical consequence is that the new formula is
+strictly below the earlier transpose-norm upper bound for every
+profile nonuniform on its positive support. We do not determine the
+unassisted quantum capacity.
+\end{abstract}
+
+\section{Channel, model, and main theorem}
+Let $f$ denote a flag, and let $i=1,\ldots,m$ label the remaining
+basis vectors of the input and output spaces, both of dimension $m+1$.
+For $q_i\geq0$ and $\sum_iq_i=1$, define
+\begin{equation}\label{eq:channel}
+ \mathcal O_q(X)=\sum_i K_iXK_i^\dagger,\qquad
+ K_i=\sqrt{q_i}\ket i\bra f+\ket f\bra i.
+\end{equation}
+This is the general $\mathcal O$ family of Leditzky et al.~\cite{platypus},
+Eq.~(30), after absorbing irrelevant phases and relabeling bases.
+The isometry sends $\ket f$ to
+$\sum_i\sqrt{q_i}\ket i_B\ket i_E$ and $\ket i$ to
+$\ket f_B\ket i_E$. In particular, its symmetric subfamily is Eq.~(120)
+of \cite{platypus}, and the two-label case includes their qutrit channel.
+
+We use the adaptive completely PPT-preserving assistance model of
+Berta and Wilde~\cite{bw}. Alice and Bob may begin with any finite
+PPT density operator across their cut. Between forward channel
+transmissions, they may apply any finite-dimensional CPTP map
+$\Lambda$ whose Bob-transpose conjugate
+$\Gamma_{\mathrm{out}}\Lambda\Gamma_{\mathrm{in}}$ is CP (and thus
+TP). Here $\Gamma$ is transpose on Bob in a fixed product basis.
+Local memories, classical communication, and feedback are unrestricted.
+Each use of~\eqref{eq:channel} transmits one input subsystem from Alice to Bob.
+For a protocol's target state $\rho$ on $\mathbb C^K\otimes\mathbb C^K$,
+let
+\[
+ \Phi_K=\frac1K\sum_{a,b=1}^K\ket{a,a}\bra{b,b},\qquad
+ F_N(K)=\sup_{\text{$N$-use protocols}}\tr(\Phi_K\rho).
+\]
+Write $R$ for rates in natural-logarithmic units; divide by $\log2$
+for bits. The operational rate set consists of those $r$ for which,
+for every $\varepsilon>0$ and all sufficiently large $N$, there is
+an integer $K\geq e^{N(r-\varepsilon)}$ and a protocol attaining
+overlap at least $1-\varepsilon$. This is the entanglement-generation
+form of assisted quantum communication; teleportation and local
+preparation of a reference and input give the usual equivalence
+with entanglement transmission.
+
+\begin{theorem}\label{thm:main}
+For every normalized finite nonnegative profile $q$, there is a
+unique $\lambda\in(0,\max_iq_i)$ satisfying
+\begin{equation}\label{eq:root}
+ T=\sum_i(q_i-\lambda)_+,\qquad
+ R=\log(1+\lambda/T)=\sum_{q_i>\lambda}q_i\log(q_i/\lambda).
+\end{equation}
+The set of operational rates is exactly $(-\infty,R]$.
+Moreover, for every $\eta>0$, there is a single bound tending to zero
+on $F_N(K)$ whenever $K\geq e^{N(R+\eta)}$, uniformly over every
+adaptive protocol and target dimension. Conversely, for each
+$\eta>0$, there are protocols achieving overlap tending exponentially
+to one whenever $2\leq K\leq e^{N(R-\eta)}$ and $N$ is sufficiently
+large. Thus the assisted capacity and its strong-converse threshold
+are both $R/\log2$ qubits per channel use.
+\end{theorem}
+
+For positive profiles, the finite bounds appearing below are explicit:
+\begin{equation}\label{eq:bounds}
+\begin{aligned}
+ F_N(K)&\leq D_N^2e^{-N\eta/2}
+       +2mD_N e^{-h\delta N/2},
+ && K\geq e^{N(R+\eta)},\\
+ F_N(K)&\geq 1-4m e^{-h'\delta'N/2},
+ &&2\leq K\leq e^{N(R-\eta)},\quad N\geq N_0,
+\end{aligned}
+\end{equation}
+where $D_N=(N+1)^{2m}$, $\delta=\eta/[2(1+\sum_i c_i)]$,
+$h=\min(\delta/2,1/2)$, and $c_i$ is defined in
+\eqref{eq:parameters}. In the lower bound, $\delta'>0$ and $N_0$
+depend only on the profile and $\eta$, with
+$h'=\min(\delta'/2,1/2)$.
+Zero-probability labels are deleted by exact local simulations
+(Section~\ref{sec:zeros}), not by a continuity assumption.
+
+To establish existence and uniqueness in~\eqref{eq:root}, observe that
+$\lambda/T$ increases continuously and strictly from $0$ to $+\infty$
+as $\lambda$ ranges from $0$ to $\max_i q_i$. The right side decreases
+continuously and strictly from $+\infty$ to $0$; at a threshold
+$\lambda=q_i$ the corresponding term joins continuously.
+Thus the two sides intersect exactly once.
+
+For the remainder of the positive-profile proof put
+\begin{equation}\label{eq:parameters}
+ x=\lambda/T,\qquad z_i=\min(x,q_i/T),\qquad
+ u_i=Tz_i=\min(q_i,\lambda),\qquad
+ c_i=\log(q_i/u_i).
+\end{equation}
+Then
+\begin{equation}\label{eq:identities}
+ T=\frac1{1+\sum_i z_i},\qquad
+ \sum_iq_i c_i=R,\qquad
+ 0\leq\log(1+z_i)\leq R.
+\end{equation}
+The last upper bound is equality on every active index $q_i>\lambda$.
+
+\section{A trace-budget identity for filtered physical channels}
+For arbitrary strictly positive $z_i$, let
+$\tau=(1+\sum_i z_i)^{-1}$,
+$u_i=\tau z_i$ and $v_i=(1+z_i)^{-1}$.
+Consider the CP map $\mathcal M_z$ with Kraus operators
+\[
+ K_i^z=\sqrt{u_i}\ket i\bra f+\sqrt{v_i}\ket f\bra i.
+\]
+It is obtained from the actual channel~\eqref{eq:channel} by local diagonal
+filters: on the input use diagonal entries $1,\sqrt{v_i}$ and
+on the output use $1,\sqrt{u_i/q_i}$, in flag/label order.
+Unlike~\eqref{eq:channel}, $\mathcal M_z$ need not be TP.
+
+Let $Z=\operatorname{diag}(1,-1,\ldots,-1)$ and
+$L=\operatorname{diag}(\sqrt{\tau},\sqrt{u_i v_i/\tau})$.
+For any matrix $X$, let
+\[
+ \mathcal D_z(X)=X_{ff}\sum_i u_i\proj i+
+        \left(\sum_i v_i X_{ii}\right)\proj f,\qquad
+ \Ad_A(X)=AXA^\dagger.
+\]
+Evaluating all entries, including the flag-label off-diagonal
+entries, gives the exact identity
+\begin{equation}\label{eq:split}
+ T_B\circ\mathcal M_z=P_z-Q_z,\quad
+ P_z=\mathcal D_z+\tfrac12\Ad_L,\quad
+ Q_z=\tfrac12\Ad_{ZL}.
+\end{equation}
+Both summands are CP, and their sum is TP. Indeed, the flag trace
+scale of the sum is $\sum_i u_i+\tau=1$, and the label $i$
+trace scale is $v_i+u_i v_i/\tau=1$.
+
+For a Hermitian matrix written $H=A-B$ with $A,B\geq0$, call
+$\tr(A+B)$ its positive-decomposition trace budget. Under an
+arbitrary reference amplification of \eqref{eq:split}, a positive
+decomposition is obtained with parts
+\[
+ (\id\otimes P_z)(A)+(\id\otimes Q_z)(B),\quad
+ (\id\otimes P_z)(B)+(\id\otimes Q_z)(A).
+\]
+Their trace sum is the original budget. This applies before and
+after a physical transmission, since Bob's old registers are
+already transposed and the cut change inserts $T_B$ on the newly
+received subsystem. Completely PPT-preserving CPTP interleavings
+also do not increase the budget, as their transpose conjugates
+are CPTP. Initial PPT states have budget one. Therefore, after
+any such adaptive protocol with every channel use replaced by
+$\mathcal M_z$, the final partial transpose has a positive
+decomposition of budget at most one, even when the local
+dimensions are arbitrary. A local projection and discarding its
+register is CP trace-nonincreasing after the two cut transposes,
+so the conclusion also holds on a projected, unnormalized branch.
+
+\section{Coherent counters in arbitrary adaptive protocols}
+Fix any $N$-use adaptive protocol for~\eqref{eq:channel}. Attach $m$ counters to
+each party, all initialized at zero, each with $N+1$ basis values.
+Immediately before each send, Alice coherently increments her
+counter $i$ controlled on input label $i$; immediately after each
+send, Bob increments his counter $i$ controlled on output label
+$i$. The flag does not increment any counter. These are local
+unitaries; no wraparound can occur. All original free maps act on
+their original registers, independently of the additional counters.
+
+Let $\widetilde\rho$ be the final joint density matrix of the target
+and counters. For a counter outcome $t=(k,l)$, write $\rho_t$
+for the unnormalized target diagonal block and $p_t=\tr\rho_t$.
+There are $D_N=(N+1)^{2m}$ possible outcomes, and $\sum_t p_t=1$.
+Only outcomes satisfying
+\begin{equation}\label{eq:count}
+ \sum_i l_i=k_f:=N-\sum_i k_i
+\end{equation}
+can have nonzero mass: each channel Kraus term sends $f$ to $i$
+or $i$ to $f$.
+
+The following two identities are coherent statements. In particular,
+we do not replace unknown adaptive states by classical histories.
+
+\begin{lemma}\label{lem:coherent}
+Let $\ket{+_C}$ be the normalized uniform superposition of the
+$D_N$ counter values. For the original protocol output $\rho$,
+\[
+ \rho=D_N\bra{+_C}\widetilde\rho\ket{+_C},\qquad
+ \rho\leq D_N\sum_t\rho_t.
+\]
+If the same counter protocol uses $\mathcal M_z$ instead of~\eqref{eq:channel},
+its conditional target states satisfy
+\begin{equation}\label{eq:tilt}
+ \rho^z_t=\left(\prod_i v_i^{k_i}(u_i/q_i)^{l_i}\right)\rho_t.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand the initial state into pure components and each free map
+into Kraus operators. For each fixed Kraus trajectory expand the
+two rank-one terms of each channel Kraus operator. Each resulting
+vector amplitude acquires a definite counter basis value; the
+original amplitude is otherwise unchanged, since no interleaving
+acts on the counters. Multiplying every such vector by the uniform
+counter bra gives the common factor $D_N^{-1/2}$. Summing amplitudes
+within each original trajectory, then taking outer products and
+summing trajectories, proves the first identity. This applies
+to arbitrary mixed initial states and arbitrary free maps,
+including the storage and use of classical outcomes.
+
+For a positive block matrix the pinching inequality
+$\widetilde\rho\leq D_N\sum_t P_t\widetilde\rho P_t$
+follows from Cauchy--Schwarz on its Gram quadratic form.
+Taking the same uniform counter matrix element proves the
+second assertion. Finally, the two local filters in
+$\mathcal M_z$ multiply each vector amplitude of fixed final
+counter value $(k,l)$ by exactly
+$\prod_i v_i^{k_i/2}(u_i/q_i)^{l_i/2}$.
+The factor is independent of the interfering histories within
+that branch; taking outer products proves \eqref{eq:tilt}.
+\end{proof}
+
+Applying the budget conclusion of Section 2 to the tilted counter
+protocol, then dividing by the positive factor in \eqref{eq:tilt},
+gives
+\begin{equation}\label{eq:ptnorm}
+ \|\rho_t^\Gamma\|_1
+ \leq \prod_i(1+z_i)^{k_i}(q_i/u_i)^{l_i}.
+\end{equation}
+It is essential that this conclusion is obtained from coherent
+recording and local postselection, not from repeated destructive
+input measurement.
+
+\begin{lemma}\label{lem:tail}
+For any $\delta>0$ and $h=\min(\delta/2,1/2)$, uniformly over
+the original adaptive protocol,
+\begin{equation}\label{eq:tail}
+ \sum_{t:\,\exists i,\ |l_i-q_i k_f|>\delta N}p_t
+ \leq 2m e^{-h\delta N/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a fixed label $i$ and real $s$, replace the profile by the
+normalized probability vector
+$q'_j=q_j e^{s\,1_{j=i}}/(1-q_i+q_i e^s)$.
+This gives another actual CP/TP channel, and the same tilt
+argument as in Lemma~\ref{lem:coherent} applies to its coherent
+counter outcomes. Total probability one gives the exact moment
+identity
+\begin{equation}\label{eq:moment}
+ \sum_t p_t\exp\!\left(
+     s l_i-k_f\log(1-q_i+q_i e^s)\right)=1.
+\end{equation}
+No multinomial assumption about an adaptive protocol is made.
+
+For $0\leq p\leq1$ and $|s|\leq1$,
+\[
+ \log(1+p(e^s-1))\leq p(e^s-1)\leq ps+s^2.
+\]
+The first inequality is $\log a\leq a-1$; the second follows
+from the exponential series, since its remainder after the
+linear term is at most $(e-2)s^2\leq s^2$.
+Using $0\leq k_f\leq N$ on nonzero outcomes and
+\eqref{eq:moment} yields
+$\sum_t p_t e^{s(l_i-q_i k_f)}\leq e^{Ns^2}$.
+Use $s=h$ and $s=-h$ and exponential Markov's inequality.
+Since $h^2\leq h\delta/2$, each one-sided bad mass is at most
+$e^{-h\delta N/2}$. Sum over labels and signs.
+\end{proof}
+
+\section{Exact adaptive strong converse}
+Choose the fixed optimizer parameters \eqref{eq:parameters}.
+On a typical outcome of Lemma~\ref{lem:tail}, equations
+\eqref{eq:count}, \eqref{eq:ptnorm}, and \eqref{eq:identities} give
+\[
+\begin{aligned}
+ \log\|\rho_t^\Gamma\|_1
+ &\leq\sum_i k_i\log(1+z_i)+\sum_i l_i c_i\\
+ &\leq \Big(\sum_i k_i\Big)R+k_f\sum_i q_i c_i+\delta N\sum_i c_i\\
+ &=N(R+\delta\sum_i c_i).
+\end{aligned}
+\]
+The zero-matrix case is immediate by continuity or without taking
+its logarithm. For every positive unnormalized target $X$,
+\[
+ 0\leq\tr(\Phi_K X)\leq\min\{\tr X,\|\Gamma X\|_1/K\},
+\]
+because $K\Phi_K^\Gamma$ is the swap operator of norm one.
+Given $\eta>0$, set $\delta=\eta/[2(1+\sum_i c_i)]$.
+If $K\geq e^{N(R+\eta)}$, each typical conditional overlap is
+at most $e^{-N\eta/2}$. The sum of atypical overlaps is at most
+their total mass in~\eqref{eq:tail}. By the pinching bound of
+Lemma~\ref{lem:coherent}, the original overlap is at most
+\[
+ D_N^2 e^{-N\eta/2}+2mD_N e^{-h\delta N/2}.
+\]
+This is the upper bound in \eqref{eq:bounds}. The positive constants
+are independent of the protocol, its finite memories, and $K$.
+The polynomial factors times the negative exponentials tend to
+zero. This proves the strong converse, not just a one-copy upper
+bound.
+
+\section{An explicit rate-achieving physical protocol}
+Define the scalar probabilities
+\begin{equation}\label{eq:achieveparameters}
+\begin{gathered}
+ a=\left(1+\frac{(1+x)T}{x}\right)^{-1},\quad
+ s_i=a(q_i-\lambda)_+,\quad b_i=\frac{1+x}{x}s_i,\\
+ S=\sum_i s_i=aT,\qquad y_i=\sqrt{s_i/S}.
+\end{gathered}
+\end{equation}
+Here $a>0$, $b_i\geq0$, $a+\sum_i b_i=1$, and
+$\sum_i y_i^2=1$. Write $\alpha_i=a q_i$ and
+$r_i=\alpha_i-s_i=aT z_i=S z_i$.
+On active labels $s_i$ is strictly between zero and both
+$b_i,\alpha_i$. Also $s_i/b_i=x/(1+x)$, while inactive labels
+have $s_i=b_i=y_i=0$.
+
+Alice locally prepares a reference and channel input in the
+normalized vector
+\[
+ \ket\chi=\sqrt a\ket{f,f}+\sum_i\sqrt{b_i}\ket{i,i}.
+\]
+Sending the input through~\eqref{eq:channel} creates the actual state
+\begin{equation}\label{eq:omega}
+ \omega=\sum_i\proj{\xi_i},\qquad
+ \ket{\xi_i}=\sqrt{\alpha_i}\ket{f,i}+\sqrt{b_i}\ket{i,f}.
+\end{equation}
+Prepare and send independently $N$ times. On $\omega^{\otimes N}$,
+let $P_t=P_A(k)\otimes P_B(l)$ be the local real diagonal projector
+onto the two total-label count vectors $t=(k,l)$.
+The diagonal probabilities of \eqref{eq:omega} are those of the
+$2m$ cross categories with weights $b_i,\alpha_i$.
+Hence the masses $p_t=\tr(P_t\omega^{\otimes N}P_t)$ have exactly
+the independently sampled category count law. By the same
+elementary exponential moment bound as Lemma~\ref{lem:tail},
+\begin{equation}\label{eq:iidtail}
+ \sum_{t:\,\exists i,\,
+  |k_i-Nb_i|>\delta' N\ \text{or}\ |l_i-N\alpha_i|>\delta' N}
+       p_t\leq4m e^{-h'\delta' N/2},
+\end{equation}
+where $h'=\min(\delta'/2,1/2)$. This time independence holds
+because the preparation is expressly repeated independently.
+
+\subsection{A physical test for a local type}
+On the one-copy cross span let
+\[
+ B=\sum_i\left(
+ \proj{f,i}+\proj{i,f}
+ +y_i(\ket{f,i}\bra{i,f}+\ket{i,f}\bra{f,i})\right).
+\]
+The $2\times2$ blocks have eigenvalues $1\pm y_i$, so $B\geq0$.
+For the unit vector $\ket Y=\sum_i y_i\ket{i,i}$,
+\[
+ B^\Gamma=P_{\rm cross}+\ket{f,f}\bra Y+\ket Y\bra{f,f}.
+\]
+The cross span, $\ket{f,f}$, and $\ket Y$ are orthogonal, which
+proves $-I\leq B^\Gamma\leq I$.
+
+For a fixed type $t=(k,l)$ define
+\begin{equation}\label{eq:row}
+ L_t=\prod_i\left(\sum_{j=0}^{\min(k_i,l_i)}
+       \binom{k_i}{j}\binom{l_i}{j}y_i^{2j}\right),
+ \qquad
+ W_t=\frac{P_t B^{\otimes N}P_t}{L_t}.
+\end{equation}
+We claim that
+\begin{equation}\label{eq:rowproperties}
+ 0\leq W_t\leq P_t,\quad
+ -P_t/L_t\leq W_t^\Gamma\leq P_t/L_t,\quad
+ \tr(W_t\omega^{\otimes N})=p_t.
+\end{equation}
+
+To prove the claim, decompose the cross support into tuples
+of labels $(i_1,\ldots,i_N)$, and within each tuple consider
+the orientations, according as Alice or Bob holds the label
+rather than the flag. The compressed matrix is block diagonal
+over these tuples. Changing a row orientation while preserving
+the local type means flipping $j$ positions in each direction
+for each label $i$, and each flip has weight $y_i$.
+This bijective description yields exactly the row sum $L_t$.
+In each nonzero block, the matrix is real symmetric and
+entrywise nonnegative. Thus its largest eigenvalue is at most
+its row sum; equivalently this follows directly from the
+identity
+\[
+ L_t I-C=\operatorname{diag}\!\left(L_t-\sum_j C_{ij}\right)
+       +\frac12\sum_{i,j} C_{ij}(e_i-e_j)(e_i-e_j)^*.
+\]
+Every term on the right is positive for such a block $C$.
+The uniform vector in each nonempty orientation block is
+an eigenvector of eigenvalue $L_t$. On that block,
+the postselected state from \eqref{eq:omega} is proportional
+to its projector, since every orientation has identical
+amplitude $\prod_i(\sqrt{b_i})^{k_i}(\sqrt{\alpha_i})^{l_i}$.
+Different label tuples are incoherent, and amplitudes that
+vanish cause no difficulty. This proves the first and third
+parts of~\eqref{eq:rowproperties}. The second follows because
+$P_t$ is a real local product projector, so partial transpose
+commutes with this compression, and
+$-\!I\leq(B^\Gamma)^{\otimes N}\leq I$.
+
+For any set $\mathcal T$ of good types on which $L_t\geq K$,
+the sum $E=\sum_{t\in\mathcal T}W_t$ is one physical effect with
+$0\leq E\leq I$ and $-I/K\leq E^\Gamma\leq I/K$.
+There is no loss proportional to the number of types, since
+the mutually orthogonal local type projectors sum to the
+identity, and each bound in~\eqref{eq:rowproperties} is
+relative to its projector.
+
+For $K\geq2$ apply the standard isotropic PPT-preserving
+distillation map
+\begin{equation}\label{eq:distill}
+ \Lambda_E(X)=\tr(EX)\Phi_K+
+     \tr((I-E)X)\frac{I-\Phi_K}{K^2-1}.
+\end{equation}
+It is CPTP. Its transpose conjugate is CP because, writing
+$F$ for the swap and $P_\pm=(I\pm F)/2$, it is a
+measure-prepare map with positive prepared operators $P_\pm$
+and positive effects
+\[
+ \frac{I+K E^\Gamma}{K(K+1)},\qquad
+ \frac{I-K E^\Gamma}{K(K-1)},
+\]
+respectively. This isotropic construction is standard in
+PPT distillation~\cite{rains,lm,lami}. Its achieved overlap is
+$\tr(E\omega^{\otimes N})=\sum_{t\in\mathcal T}p_t$ exactly.
+
+\subsection{The logarithmic row size equals the rate}
+For $n\geq k\geq0$ let
+$J(n,k)=n\log n-k\log k-(n-k)\log(n-k)$, with $0\log0=0$.
+The elementary binomial estimate is
+\begin{equation}\label{eq:choose}
+ \binom{n}{k}\geq \frac{e^{J(n,k)}}{n+1}.
+\end{equation}
+For $0<k<n$, the binomial law with success probability $k/n$
+has a maximum at $k$, as seen from the successive probability
+ratios. The maximum is at least $1/(n+1)$, which is exactly
+\eqref{eq:choose}; the endpoints are immediate.
+The function $J$ is continuous on $n\geq k\geq0$ and positively
+homogeneous, including the boundary.
+
+For typical outcomes choose $j_i=\lfloor Ns_i\rfloor$ as a
+single term of each sum in~\eqref{eq:row}. It is feasible for
+all sufficiently close typical types and sufficiently large
+$N$, because of the strict active-label margins following
+\eqref{eq:achieveparameters}; inactive labels have $j_i=0$.
+Using \eqref{eq:choose} twice per label and $k_i,l_i\leq N$
+gives
+\[
+ \log L_t\geq
+ \sum_i[J(k_i,j_i)+J(l_i,j_i)+j_i\log(y_i^2)]
+       -2m\log(N+1).
+\]
+For a zero $y_i$ the last term is zero since $j_i=0$.
+Thus, by continuity and homogeneity of $J$ and finiteness of
+the number of labels, the right side divided by $N$ is
+uniformly as close from below as desired to
+\begin{equation}\label{eq:entropy}
+ \sum_i[J(b_i,s_i)+J(\alpha_i,s_i)+s_i\log(y_i^2)].
+\end{equation}
+More explicitly, for any $\eta>0$ a fixed sufficiently small
+type tolerance bounds the continuity loss by $\eta/2$;
+then take $N_0$ large enough for the floors and the penalty
+$2m\log(N+1)/N$. The loss is then at most $\eta$ simultaneously
+on every good type, including the inactive boundary.
+
+We evaluate \eqref{eq:entropy} exactly, not numerically.
+For active $i$, $s_i/b_i=z_i/(1+z_i)$ and
+$r_i=\alpha_i-s_i=S z_i$. Hence
+\[
+\begin{aligned}
+ J(b_i,s_i)
+   &= b_i\log(1+z_i)-s_i\log z_i,\\
+ J(\alpha_i,s_i)+s_i\log(y_i^2)
+   &=\alpha_i\log(\alpha_i/S)-r_i\log z_i.
+\end{aligned}
+\]
+Adding gives $b_i\log(1+z_i)+\alpha_i c_i$, since
+$r_i+s_i=\alpha_i$ and $\alpha_i/S=q_i/T$.
+For inactive $i$ both sides of this combined identity are zero.
+Consequently, by \eqref{eq:identities} and \eqref{eq:achieveparameters},
+\[
+ \sum_i[J(b_i,s_i)+J(\alpha_i,s_i)+s_i\log(y_i^2)]
+   =\left(\sum_i b_i\right)R+a\sum_iq_i c_i=R.
+\]
+This proves $L_t\geq e^{N(R-\eta)}$ on every sufficiently
+typical type for all $N\geq N_0$. Take these types in~\eqref{eq:distill}
+and use \eqref{eq:iidtail}. The resulting physical overlap
+satisfies the lower bound in~\eqref{eq:bounds}.
+
+For any required rate tolerance $\varepsilon>0$, choose
+$\eta<\min(R,\varepsilon)/2$ and take
+$K_N=\lfloor e^{N(R-\eta)}\rfloor$. For all sufficiently large
+$N$, this integer exceeds one and is at least
+$e^{N(R-\varepsilon)}$. The fidelity error tends to zero.
+This proves the operational endpoint itself, not only rates
+strictly below it. The converse in Section 4 excludes every
+rate strictly above it.
+
+\section{Exact support reduction}\label{sec:zeros}
+Suppose some $q_i=0$ and let $I_+=\{i:q_i>0\}$.
+This support is nonempty. Write $V$ for the basis isometry
+embedding the flag and positive labels into the original space,
+and choose a fixed positive label $j$. Define local CPTP maps
+\[
+ \mathcal E(X)=VXV^\dagger,\qquad
+ \mathcal C(X)=V^\dagger XV+
+      \tr((I-VV^\dagger)X)\proj j.
+\]
+In the second expression $\ket j$ is in the smaller space.
+One has $\mathcal C\mathcal E=\id$. Directly from the Kraus
+operators~\eqref{eq:channel}, on all complex matrices,
+\[
+ \mathcal O_q=\mathcal E\mathcal O_{q|I_+}\mathcal C,
+ \qquad
+ \mathcal O_{q|I_+}=\mathcal C\mathcal O_q\mathcal E .
+\]
+Indeed inactive label coherences vanish, and their diagonal
+block contributes only its trace to the flag. Every local
+CP/TP map is completely PPT-preserving across the parties.
+The exact channel identities hold with arbitrary references
+and hence simulate every adaptive protocol in either direction
+using the same number of sends. Removing the zero entries
+does not change \eqref{eq:root}. The theorem and strong
+converse therefore hold for every normalized nonnegative
+profile. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Uniform profiles and comparison with prior bounds}
+\begin{corollary}\label{cor:uniform}
+For $q_i=1/m$, let $C=1+m^{-1/2}$. Every $N\geq0$ and $K\geq1$
+satisfy the exact finite-block formula
+\[
+ F_N(K)=\min\{1,C^N/K\}.
+\]
+The largest dimension of exact maximally entangled state that
+can be generated with $N$ sends is $\lfloor C^N\rfloor$.
+\end{corollary}
+Indeed the root has $x=m^{-1/2}$ and $\mathcal M_z=\mathcal O_q/C$
+for the uniform $z_i=x$. The budget argument in Section 2
+then gives the upper bound with no counters at all.
+Take $a=1/2$, $b_i=1/(2m)$ in~\eqref{eq:omega}, and let $B$
+be the one-copy operator used above with every $y_i=1/\sqrt m$.
+Its normalized symmetric cross vectors, which support
+$\omega$, all have eigenvalue $C$, while $0\leq B\leq CI$ and
+$-\!I\leq B^\Gamma\leq I$. Thus $B^{\otimes N}/C^N$ is an effect
+accepting $\omega^{\otimes N}$ with probability one, with
+partial-transpose norm at most $C^{-N}$. Scale the effect by
+$\min(1,C^N/K)$ and apply~\eqref{eq:distill}. The target $K=1$
+is trivial. For $K\leq C^N$ the achieved state is exactly
+$\Phi_K$, and for $K>C^N$ the upper bound prohibits this.
+For $m=2$, the balanced output state is locally equivalent
+to the rank-two qutrit antisymmetric resource of Wang and
+Duan~\cite{wd}, whose Proposition 3 already gives its optimal
+PPT distillation. Together with the later symmetric channel
+upper bound this yields the known $m=2$ rate; we make no
+priority claim for that case.
+
+\begin{proposition}\label{prop:compare}
+Let $M=\max_iq_i$. The exact rate from~\eqref{eq:root} obeys
+$R\leq\log(1+\sqrt M)$, with equality precisely when $q$
+is uniform on its positive support.
+\end{proposition}
+\begin{proof}
+Delete zero entries and put $r_i=q_i/u_i=\max(1,q_i/\lambda)$.
+Weighted Jensen's inequality gives
+\[
+ \log(1+x)=\sum_i q_i\log r_i
+ \leq \log\left(1+\sum_{q_i>\lambda}q_i(q_i-\lambda)/\lambda\right)
+ \leq\log(1+M T/\lambda).
+\]
+Thus $x^2\leq M$. If the positive profile is nonuniform,
+the $r_i$ are not all equal, so the first inequality is strict.
+Uniform profiles give equality by Corollary~\ref{cor:uniform}.
+\end{proof}
+The quantity $\log_2(1+\sqrt M)$ is the prior transpose-norm
+upper bound for this same family, given by Wu, Zhao and Ma
+\cite{wzm}, Theorem 1 and Eq.~(6). In fact their norm certificate
+is sharp as a norm: a label attaining $M$ and input
+$(\ket{f,f}+\ket{i,i})/\sqrt2$ give output partial-transpose
+trace norm $1+\sqrt M$. In fact this identifies a strict gap from the exact
+\emph{max-Rains information}, not just an unoptimized upper bound.
+
+\begin{proposition}\label{prop:maxrains}
+In natural-logarithmic units, the max-Rains information obeys
+\[
+ R_{\max}(\mathcal O_q^{\otimes N})
+   =N\log(1+\sqrt{M})
+ \qquad(N\geq1).
+\]
+It strictly exceeds the exact adaptive PPT-preserving-assisted
+capacity times $N$ precisely for profiles nonuniform on their
+positive support.
+\end{proposition}
+\begin{proof}
+Use the max-Rains definition of Berta and Wilde~\cite{bw},
+Eqs.~(21)--(23): for a density matrix $\rho$, minimize
+$\log t$ subject to $\rho\leq t\sigma$, $\sigma\geq0$,
+$\|\sigma^\Gamma\|_1\leq1$, and for the channel maximize that
+quantity over pure reference-input states. The scaling
+choice $\sigma=\rho/\|\rho^\Gamma\|_1$ bounds the state
+quantity by $\log\|\rho^\Gamma\|_1$. The prior transpose
+diamond-norm bound and its tensor multiplicativity prove
+the upper bound.
+
+For the lower, choose $q_i=M$ and the input just described.
+Its actual output $\omega$ has cross diagonal weights
+$q_j/2$ at $\ket{f,j}$ and $1/2$ at $\ket{i,f}$, and the
+single off-diagonal pair with amplitude $\sqrt M/2$ between
+$\ket{f,i}$ and $\ket{i,f}$. The operator
+\[
+ B=P_{\rm cross}+\ket{f,i}\bra{i,f}+\ket{i,f}\bra{f,i}
+\]
+is positive, with partial transpose of norm one. Its
+expectation in $\omega$ is $1+\sqrt M$. For every allowed
+$\sigma$ and $t$ with $\omega\leq t\sigma$,
+\[
+ 1+\sqrt M=\tr(B\omega)\leq t\tr(B\sigma)
+          =t\tr(B^\Gamma\sigma^\Gamma)\leq t .
+\]
+For $N$ copies, tensor both the actual input and the
+positive witness $B$; the partial-transpose norm remains
+one and its expectation is $(1+\sqrt M)^N$ exactly.
+This proves the lower bound for every block size.
+Proposition~\ref{prop:compare} proves the strict gap.
+\end{proof}
+Thus even the regularized max-Rains bound is strictly loose
+for every nonuniform profile of this family. We do not claim
+a gap from the regularized ordinary Rains relative entropy,
+or to improve every other available upper bound on unassisted
+capacity.
+
+\section{Dependence on the probability profile}
+One convenient additional characterization of the exact rate
+is obtained by water-filling. For fixed $x>0$, let $\lambda_x$
+solve $\lambda_x=x\sum_i(q_i-\lambda_x)_+$. The unique positive
+solution exists by continuity and monotonicity, and
+\[
+ G_x(q)=\max_{\substack{w_i\geq0\\\sum_iw_i\leq1/x}}
+             \sum_i q_i\log(1+w_i)
+       =\sum_i q_i\log(1+(q_i/\lambda_x-1)_+).
+\]
+Indeed the proposed optimizer $w_i^*=(q_i/\lambda_x-1)_+$
+exhausts the budget, and the supporting tangent slopes
+$q_i/(1+w_i^*)=\min(q_i,\lambda_x)$ equal $\lambda_x$ on
+active labels and are at most $\lambda_x$ elsewhere.
+For any feasible competitor, the tangent inequality summed
+over labels has nonpositive right side.
+The capacity root satisfies $\log(1+x)=G_x(q)$.
+For fixed $x$, $G_x$ is convex and permutation invariant in
+$q$, being the maximum of a family of linear functions of
+$q$. It is nonincreasing in $x$ by its feasible-set description.
+Therefore majorization of probability vectors implies the
+same order of the roots and their rates: the capacity is
+Schur-convex. The uniform profile minimizes it among profiles
+of a given length, and a pure profile maximizes it.
+
+On a given active set of size $k$, mass $P$, and normalized
+Shannon entropy $H$, one has
+$\lambda_x=xP/(1+kx)$ and $G_x=P(\log(k+1/x)-H)$.
+In the all-active case put $d=e^{H(q)}$; the equation is
+\[
+ d x^2+(d-m)x-1=0,\qquad
+ x=\frac{m-d+\sqrt{(m-d)^2+4d}}{2d}.
+\]
+This last formula must satisfy the all-active condition
+$x/(1+mx)<\min_iq_i$; the root characterization itself is
+valid for all profiles.
+
+\section{Formal verification, prior work, and limits of the result}
+The principal Lean declarations are
+\begin{quote}
+\small\raggedright\ttfamily
+PlatypusPPT.General.profile\_capacity\_strong\\
+PlatypusPPT.General.rateRoot\_unique\_nonnegative
+\end{quote}
+They concern the actual matrices
+and Kraus operators in~\eqref{eq:channel}, literal finite complex matrix positivity,
+partial transpose, CP via Choi positivity, trace preservation,
+and arbitrary finite typed adaptive protocols. The rate predicate
+quantifies every positive tolerance and sufficiently large block
+length; the strong converse quantifies every physical protocol
+and target dimension. Independent coherent-counter identities,
+the exact type count row polynomial, its physical PSD and
+partial-transpose bounds, the tail estimates, floor rounding,
+and the two-way local support simulation are all included in
+the proof, not assumed as surrogate hypotheses.
+Corollary~\ref{cor:uniform} is verified by the separate uniform
+finite-block declarations in the same source collection.
+The accompanying source uses Lean 4.36.0 and Mathlib
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}; every
+principal endpoint depends only on the three standard Lean
+axioms \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}. Section 7's comparison and max-Rains propositions and Section 8's
+water-filling and majorization consequences are accompanying
+mathematical derivations rather than additional Lean-certified
+claims. The audited mathematical proof and source-verification
+receipts are supplied separately.
+
+The original channel and unassisted problem are due to
+Leditzky et al.~\cite{platypus}. Berta and Wilde~\cite{bw}
+give the standard assisted model and Rains converse framework;
+Fang and Fawzi~\cite{ff} give geometric-Rains upper bounds.
+The isotropic PPT distillation operation used in our achieving
+protocol is prior work~\cite{rains,lm,lami}; the new calculation
+uses local type tests and adaptive coherent-count filters
+rather than assuming additivity of an entanglement measure.
+The uniform two-label resource is explicitly credited to
+Wang and Duan~\cite{wd}; their discussion of asymmetric states
+gives bounds and irreversibility, not the exact all-profile
+adaptive formula studied here. Related unassisted qutrit
+additivity and superadditivity results~\cite{sw,wzm} and general
+regularized PPT distillation results~\cite{lami} do not yield
+the explicit formula above by the argument used here.
+A targeted literature check did not identify the same all-profile
+adaptive formula; this is not an exhaustive priority claim.
+
+The theorem is about completely PPT-preserving assistance, not
+unassisted or LOCC-only communication. Away from uniform profiles,
+it asserts a vanishing-error capacity and strong converse, not
+a zero-error formula or exact nonuniform finite-block fidelity.
+The more general $\mathcal W$ family of \cite{platypus}, their
+ordinary quantum capacity question, and the unrestricted
+spin-alignment conjecture remain outside this result.
+
+\clearpage
+\begin{thebibliography}{12}
+\bibitem{platypus} F. Leditzky, D. Leung, V. Siddhu, G. Smith and
+J. A. Smolin, The platypus of the quantum channel zoo,
+\emph{IEEE Trans. Inf. Theory} 69 (2023), 3825--3849,
+\href{https://doi.org/10.1109/TIT.2023.3245985}{doi:10.1109/TIT.2023.3245985};
+\href{https://arxiv.org/abs/2202.08380v2}{arXiv:2202.08380v2}.
+\bibitem{bw} M. Berta and M. M. Wilde, Amortization does not enhance
+the max-Rains information of a quantum channel,
+\emph{New J. Phys.} 20 (2018), 053044,
+\href{https://arxiv.org/abs/1709.04907}{arXiv:1709.04907}.
+\bibitem{rains} E. M. Rains, A semidefinite program for distillable
+entanglement, \emph{IEEE Trans. Inf. Theory} 47 (2001), 2921--2933,
+\href{https://arxiv.org/abs/quant-ph/0008047}{arXiv:quant-ph/0008047}.
+\bibitem{lm} D. Leung and W. Matthews, On the power of PPT-preserving
+and non-signalling codes, \emph{IEEE Trans. Inf. Theory} 61 (2015),
+4486--4499, \href{https://arxiv.org/abs/1406.7142}{arXiv:1406.7142}.
+\bibitem{wd} X. Wang and R. Duan, Irreversibility of asymptotic
+entanglement manipulation under quantum operations completely
+preserving positivity of partial transpose,
+\emph{Phys. Rev. Lett.} 119 (2017), 180506,
+\href{https://doi.org/10.1103/PhysRevLett.119.180506}{doi:10.1103/PhysRevLett.119.180506};
+\href{https://arxiv.org/abs/1606.09421v3}{arXiv:1606.09421v3}.
+\bibitem{lami} L. Lami, On PPT entanglement distillation (2026),
+\href{https://arxiv.org/abs/2610.12454}{arXiv:2610.12454}.
+\bibitem{ff} K. Fang and H. Fawzi, Geometric R\'enyi divergence and
+its applications in quantum channel capacities,
+\emph{Comm. Math. Phys.} 384 (2021), 1615--1677,
+\href{https://doi.org/10.1007/s00220-021-04064-4}{doi:10.1007/s00220-021-04064-4}.
+\bibitem{wzm} Z. Wu, Q. Zhao and Z. Ma, Super-additivity of quantum capacity in
+simple channels, \emph{Phys. Rev. A} 112 (2025), 032615,
+\href{https://doi.org/10.1103/14j4-6tfc}{doi:10.1103/14j4-6tfc};
+\href{https://arxiv.org/abs/2505.24661}{arXiv:2505.24661}.
+\bibitem{sw} G. Smith and P. Wu, Additivity of quantum capacities in simple non-degradable quantum channels, Section V (v3),
+\href{https://arxiv.org/abs/2409.03927v3}{arXiv:2409.03927v3}.
+\end{thebibliography}
+\end{document}
