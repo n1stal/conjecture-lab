@@ -148,3 +148,5 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>verification/amnesiac-flooding</code> | [a282890](https://github.com/n1stal/conjecture-lab/tree/a282890470a9900a0eb3822227b7c49d31a42d45) |
 | <code>verification/inverse-z-rank-four</code> | [fba1c28](https://github.com/n1stal/conjecture-lab/tree/fba1c28396deea5482f5f38f077c6117c49dbf8e) |
 | <code>verification/palomar-preflight</code> | [b3f8427](https://github.com/n1stal/conjecture-lab/tree/b3f84276ee45b7820ada843aa81b13543bd99211) |
+
+| <code>palomar/preflight-outcome-equality-bell-facet</code> | [daf2b18](https://github.com/n1stal/conjecture-lab/tree/daf2b180970173e11e36ebd1ae2feb3169833804) |

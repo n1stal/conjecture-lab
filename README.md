@@ -14,13 +14,14 @@ A curated selection of substantial results with standalone mathematical manuscri
 
 | Selected result | Main mathematical result | Verification | Paper |
 | --- | --- | --- | --- |
+| [Outcome-equality Bell facets](catalogue/outcome-equality-bell-facet.md) | A genuine facet reaches the no-signalling maximum in quantum theory: L=5, Q=NS=6. | Lean checked; not registered; not registered | [PDF](papers/outcome-equality-bell-facet/paper.pdf) · [LaTeX](papers/outcome-equality-bell-facet/paper.tex) |
 | [Quantum state mass production](catalogue/quantum-mass-production.md) | Polynomial optimal amortized CNOT cost, with the same limit without extra qubits. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/46958177357); editorial pending | [PDF](papers/quantum-mass-production/paper.pdf) · [LaTeX](papers/quantum-mass-production/paper.tex) |
 | [Song–Chen’s quantum witness rigidity](catalogue/song-chen-witness-rigidity.md) | Nonattainment of extremal negativity and uniqueness of the antisymmetric subspace. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/46991337697); not registered | [PDF](papers/song-chen-witness-rigidity/paper.pdf) · [LaTeX](papers/song-chen-witness-rigidity/paper.tex) |
 | [Hare–Sidorov’s Pisot conjecture](catalogue/hare-sidorov-pisot.md) | Sharp conjugate-modulus bounds in all three intervals. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/46802651978); editorial pending | [PDF](papers/hare-sidorov-pisot/paper.pdf) · [LaTeX](papers/hare-sidorov-pisot/paper.tex) |
 | [Witt algebra Euler centralizer](catalogue/witt-euler-centralizer.md) | Non-Noetherianity in characteristic zero. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/46807610289); not registered | [PDF](papers/witt-euler-centralizer/paper.pdf) · [LaTeX](papers/witt-euler-centralizer/paper.tex) |
 | [Turau’s amnesiac flooding conjecture](catalogue/amnesiac-flooding.md) | Independent counterexample family; prior work and external citations recorded. | [Palomar registered](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000065&version=1) | [PDF](papers/amnesiac-flooding/paper.pdf) · [LaTeX](papers/amnesiac-flooding/paper.tex) |
 
-[Full research catalogue](results-index.md) (100 problem records; 104 proof records, including incomplete and prior-work formalizations).
+[Full research catalogue](results-index.md) (101 problem records; 105 proof records, including incomplete and prior-work formalizations).
 
 <!-- END CITABLE CATALOGUE -->
 

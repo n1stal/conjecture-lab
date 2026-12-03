@@ -20,3 +20,5 @@ To rebuild an article with a standard TeX Live installation:
 cd papers/amnesiac-flooding
 latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 ```
+
+- [Outcome-equality Bell facet counterexample](outcome-equality-bell-facet/paper.pdf) · [LaTeX](outcome-equality-bell-facet/paper.tex) · [full immutable proof](https://github.com/n1stal/conjecture-lab/blob/daf2b180970173e11e36ebd1ae2feb3169833804/PalomarPackages/OutcomeEquality/PROOF.md).
