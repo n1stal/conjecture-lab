@@ -71,3 +71,9 @@ Here is the counting idea. A clique of order $r-d$, with $d=o(r)$, can have at m
 A separate structural observation narrows what a packing argument must handle. Remove the vertices whose degree in $W$ exceeds $r-1$ by more than $r/100$. Only $O(r)$ are removed under the sparsest-colour edge bound. In the remaining graph, distinct maximal cliques larger than $0.9r$ are disjoint: two nonadjacent remaining vertices have at most $2r/100$ common neighbours, while two overlapping cliques this large would have to share many more. The local clique-size estimate then leaves only $O(r)$ vertices outside the cliques, counting the removed vertices too. Thus there are $a-h$ such cliques with $h$ bounded independently of $r$.
 
 **What is missing:** an $(a-h)$-clique packing with $O(r)$ leftover vertices is not an $(a+1)$-clique packing. The leftover vertices may interact with many cliques. The conditional obstruction does not rule out such configurations or settle the original colouring question.
+
+---
+
+## 3 December 2026: eventual-r proof candidate
+
+[Read the complete working argument](erdos-617-eventual-r-working-proof.md). The proof proposes that the conjecture holds for all sufficiently large $r$; independent mathematical AI scrutiny found no fatal gap. It supplies neither a certified threshold nor the remaining finite cases. This is not Lean-verified or a claim that #617 is solved. The finite problem remains active.
