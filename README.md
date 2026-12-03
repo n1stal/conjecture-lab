@@ -16,6 +16,8 @@ Open mathematical research in discrete mathematics and quantum science. We pursu
 
 **[Entanglement-breaking Pauli channels can produce magic](papers/eb-pauli-magic/paper.pdf):** an explicit seven-qubit counterexample to Kitzinger–Eisert–Kunjwal Conjecture 4, with a separable Choi state and non-stabilizer output. [Exact Lean proof and source audit](research/eb-pauli-magic/README.md). All 20 modules independently replayed; not registered or peer reviewed.
 
+**[Strict dimension-uniform Schmidt-number purity balls (v3)](papers/schmidt-k-strict-purity-ball/paper.pdf):** for each k≥2 a positive epsilon_k independent of both dimensions improves the previous universal purity bound to 1/(D−k−epsilon_k). [Pinned proof and verification](research/schmidt-k-strict-purity-ball/README.md). No optimality claim; version 2 preserved.
+
 <!-- BEGIN CITABLE CATALOGUE -->
 
 ## Featured and citable research results
