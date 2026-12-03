@@ -1969,18 +1969,16 @@
       "kind": "Complete general assisted-capacity theorem",
       "source": "https://doi.org/10.1109/TIT.2023.3245985",
       "location": "Generalized Platypus channel Eq. (30) and related bounds",
-      "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
-      "project": "research/platypus-ppt-capacity",
+      "commit": "f907bda05cb2fa4a40ab213443139dceffd6444c",
+      "project": "PalomarPackages/PlatypusAllProfile",
       "theorems": [
-        "PlatypusPPT.General.profile_capacity_strong",
-        "PlatypusPPT.General.profile_capacity",
-        "PlatypusPPT.General.rateRoot_unique_nonnegative"
+        "PlatypusPPT.General.palomar_main_result"
       ],
-      "preflight": null,
+      "preflight": 47227173658,
       "priority": 1,
-      "proof": "MATHEMATICAL-PROOF-AUDITED.md",
-      "lean": "lean/SupportSimulation.lean",
-      "verification": "local_lean_checked",
+      "proof": "PROOF.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
       "date": "2026-12-03"
     },
     {
@@ -2028,18 +2026,22 @@
       "kind": "Full original conjecture disproof at all nontrivial ranks",
       "source": "https://arxiv.org/abs/quant-ph/0512012v1",
       "location": "Conjecture II.2 (2005; published 2006); thesis Conjecture 2.4.2",
-      "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
-      "project": "research/clarisse-II2-all-ranks",
+      "commit": "388d60546b4ff0a97bd3067daaceff6c3f9e467c",
+      "project": "PalomarPackages/ClarisseII2All",
       "theorems": [
         "ClarisseII2.clarisse_conjecture_II2_false",
+        "ClarisseII2.clarisse_II2_witness_counterexample",
+        "ClarisseII2.exact_conjectured_bound",
+        "ClarisseII2All.two_amplitude_counterexample",
         "ClarisseII2All.clarisse_II2_normalized_counterexample_all_k",
+        "ClarisseII2All.two_pair_rank_two_counterexample",
         "ClarisseII2All.clarisse_II2_rank_two_counterexample"
       ],
-      "preflight": null,
+      "preflight": 47224068052,
       "priority": 1,
       "proof": "PROOF-MATHEMATICAL.md",
       "lean": "Solution.lean",
-      "verification": "local_lean_checked",
+      "verification": "hosted_mechanical_pass",
       "date": "2026-12-03"
     },
     {
@@ -2129,18 +2131,19 @@
       "kind": "Full spectral containment disproof",
       "source": "https://arxiv.org/abs/2604.02420v4",
       "location": "Section 5.4, open spectral inclusion",
-      "commit": "65d13a8534a36a0f5c8bcf094cebfffa40c7e5df",
-      "project": "research/abms-spectral-inclusion",
+      "commit": "8331bc4520cd913083b6597d58aeb7ec9c20340c",
+      "project": "PalomarPackages/ABMSSpectralInclusion",
       "theorems": [
         "AbsoluteNegativity.spectral_inclusion_false_every_dim",
         "AbsoluteNegativity.full_rank_spectral_counterexample",
+        "AbsoluteNegativity.state_absolute_negativity_strict",
         "AbsoluteNegativity.no_positive_dimension_free_cap"
       ],
-      "preflight": null,
+      "preflight": 47225763553,
       "priority": 3,
       "proof": "PROOF-MATHEMATICAL.md",
       "lean": "Solution.lean",
-      "verification": "local_lean_checked",
+      "verification": "hosted_mechanical_pass",
       "date": "2026-12-03"
     },
     {
@@ -2198,6 +2201,25 @@
       "priority": 3,
       "proof": "MATHEMATICAL-PROOF.md",
       "lean": "lean/CrossSolution.lean",
+      "verification": "local_lean_checked",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "f12-irreducible-gpt",
+      "title": "Irreducible non-quantum theory with reversible entanglement (strengthened F12)",
+      "scope": "A locally tomographic composite of irreducible finite GPTs with connected compact pure-transitive local groups, all product states/effects/dynamics, genuine non-product nonswap reversible entanglement and no finite-dimensional affine complex quantum representation even of the composite. Refutes the revised irreducible F12 formulation, not the previously resolved reducible version. All-N associative extension is written mathematical proof, not part of the binary Lean endpoint.",
+      "kind": "Full counterexample to strengthened irreducible open problem",
+      "source": "https://open-quantum-problems.vercel.app/p/F12",
+      "location": "F12, November 30, 2026 irreducible reformulation; original IQOQI Problem 42",
+      "commit": "402cc797d90112be61c2e2116a987b6c4298767c",
+      "project": "research/f12-irreducible-gpt",
+      "theorems": [
+        "HybridGPT.irreducible_nonquantum_even_composite_embedding"
+      ],
+      "preflight": null,
+      "priority": 1,
+      "proof": "PROOF.md",
+      "lean": "lean/F12CompositeEmbedding.lean",
       "verification": "local_lean_checked",
       "date": "2026-12-03"
     }
@@ -2586,6 +2608,26 @@
         "url": "https://arxiv.org/abs/2202.08380v2",
         "note": "Further prior work and explicit attribution in the new manuscript."
       }
+    ],
+    "f12-irreducible-gpt": [
+      {
+        "name": "Ximing Wang",
+        "role": "Prior reducible counterexamples and square-gadget orthogonal-support lemma",
+        "url": "https://github.com/jpbruneton/open_quantum_problems/issues/37",
+        "note": "Original broad case already addressed; only strengthened irreducible F12 is claimed."
+      },
+      {
+        "name": "Al-Safi–Richens",
+        "role": "Prior reducible reversible constructions and maximal-tensor conjecture",
+        "url": "https://arxiv.org/abs/1508.03491",
+        "note": "The maximal-tensor conjecture is not claimed."
+      },
+      {
+        "name": "Müller–Garner",
+        "role": "Quantum embedding framework",
+        "url": "https://arxiv.org/abs/2112.09719",
+        "note": "Exact source and related proof credits in manuscript."
+      }
     ]
   },
   "prior_versions": {
@@ -2654,6 +2696,51 @@
         "theorems": [
           "FalgasRavry.paper_conjecture_two",
           "FalgasRavry.paper_conjecture_four"
+        ],
+        "preflight": null,
+        "title": "Canonical public proof and manuscript before independent hosted registry-port check"
+      }
+    ],
+    "platypus-ppt-capacity": [
+      {
+        "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
+        "project": "research/platypus-ppt-capacity",
+        "proof": "MATHEMATICAL-PROOF-AUDITED.md",
+        "lean": "lean/SupportSimulation.lean",
+        "theorems": [
+          "PlatypusPPT.General.profile_capacity_strong",
+          "PlatypusPPT.General.profile_capacity",
+          "PlatypusPPT.General.rateRoot_unique_nonnegative"
+        ],
+        "preflight": null,
+        "title": "Canonical public proof and manuscript before independent hosted registry-port check"
+      }
+    ],
+    "clarisse-ii2-all-ranks": [
+      {
+        "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
+        "project": "research/clarisse-II2-all-ranks",
+        "proof": "PROOF-MATHEMATICAL.md",
+        "lean": "Solution.lean",
+        "theorems": [
+          "ClarisseII2.clarisse_conjecture_II2_false",
+          "ClarisseII2All.clarisse_II2_normalized_counterexample_all_k",
+          "ClarisseII2All.clarisse_II2_rank_two_counterexample"
+        ],
+        "preflight": null,
+        "title": "Canonical public proof and manuscript before independent hosted registry-port check"
+      }
+    ],
+    "abms-spectral-inclusion": [
+      {
+        "commit": "65d13a8534a36a0f5c8bcf094cebfffa40c7e5df",
+        "project": "research/abms-spectral-inclusion",
+        "proof": "PROOF-MATHEMATICAL.md",
+        "lean": "Solution.lean",
+        "theorems": [
+          "AbsoluteNegativity.spectral_inclusion_false_every_dim",
+          "AbsoluteNegativity.full_rank_spectral_counterexample",
+          "AbsoluteNegativity.no_positive_dimension_free_cap"
         ],
         "preflight": null,
         "title": "Canonical public proof and manuscript before independent hosted registry-port check"
@@ -2781,6 +2868,11 @@
       "id": "eccles-rooted-families",
       "title": "Eccles’s 2013 rooted-family conjectures",
       "summary": "Both original §7 statements settled: an infinite refutation and a dimension-free theorem."
+    },
+    {
+      "id": "f12-irreducible-gpt",
+      "title": "Irreducible non-quantum reversible entanglement",
+      "summary": "A non-quantum irreducible theory admits continuous local symmetries and genuine reversible entangling dynamics, refuting strengthened F12."
     }
   ]
 }
