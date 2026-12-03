@@ -1,0 +1,134 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\STAB}{\operatorname{STAB}}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Entanglement breaking need not erase multiqubit magic\\\large A counterexample to Kitzinger--Eisert--Kunjwal's Conjecture 4}
+\author{Jaime Nistal\\\small With substantial AI assistance from Codex}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit seven-qubit measure-and-prepare channel that is also a Pauli channel, and a normalized pure input whose output is not a convex combination of pure stabilizer states. This refutes Conjecture~4 of Kitzinger, Eisert and Kunjwal, that the convex hull of all outputs of entanglement-breaking Pauli channels coincides with the stabilizer polytope. A stabilizer-positive two-vector witness and a 128-entry integer seed give an exact negative expectation. The normalized Choi state has an explicit separable decomposition. Thus the bound-magic mechanism of Kitzinger--Eisert--Kunjwal does not require bound entanglement of the channel's Choi state.
+\end{abstract}
+\section{Introduction}
+Stabilizer mixtures form the free-state polytope in the resource theory of quantum magic. Kitzinger, Eisert and Kunjwal~\cite{KEK} constructed multi-qubit bound magic using Pauli channels with positive-partial-transpose Choi states. Their Conjecture~4 asks whether the convex hull of the outputs of entanglement-breaking Pauli channels is exactly the stabilizer polytope. A counterexample requires a stricter property than retaining magic after a PPT Pauli channel: an entanglement-breaking channel has a separable Choi state. Patra et al.~\cite{Patra} considered magic-breaking channels in the single-qubit and tensor-product settings. Eriksson's recent preprints~\cite{Eriksson1,Eriksson2} treat Conjecture~4 for two qubits and for the depolarizing family, respectively, together with PPT bound-magic constructions.
+\begin{theorem}\label{main}
+There exists an entanglement-breaking Pauli channel on seven qubits and a pure normalized input for which the output lies outside $\STAB_7$. Consequently Conjecture~4 of~\cite{KEK} is false.
+\end{theorem}
+The proof supplies the physical channel, its two equivalent descriptions, a witness valid on \emph{all} pure stabilizers, and its exactly negative expectation. No stabilizer-polytope enumeration or floating-point membership test is used. The witness constant at three qubits comes from~\cite[Eq.~(30)]{KEK}; its odd-distance extension also appears in~\cite{Eriksson1}. Our new ingredient is the near-flat real seed. We do not assert minimality of the number of qubits or priority over unlocated work.
+\section{Construction of the channel}
+Let $G=\mathbb F_2^7$, $d=128$, and index the computational basis by binary integers $j=\sum_{r=0}^6 2^rj_r$ from $0$ to $127$. Write
+\[
+\chi(z,j)=(-1)^{z\cdot j},\qquad X_x\ket j=\ket{j+x},\qquad Z_z\ket j=\chi(z,j)\ket j.
+\]
+The unitaries $P_{x,z}=X_xZ_z$ are the tensor Pauli unitaries up to global phases. Let $u$ be the real integer column below, in row-major order.
+\begin{center}\footnotesize\setlength{\arraycolsep}{2pt}
+$\begin{array}{rrrrrrrrrrrrrrrr}
+\input{seed-table.tex}
+\end{array}$
+\end{center}
+Put $S=\sum_j u_j^2=10028$ and $\ket\psi=u/\sqrt S$. Set $Q_{x,z}=P_{x,z}\proj\psi P_{x,z}^\dagger$, and define on all matrices
+\begin{equation}\label{channel}
+\mathcal N(\rho)=\frac1d\sum_{x,z\in G}\tr(Q_{x,z}\rho)Q_{x,z}.
+\end{equation}
+The $(i,j)$ entry of $Q_{x,z}$ is $\chi(z,i+j)\psi_{i+x}\psi_{j+x}$. The character orthogonality identity $\sum_z\chi(z,y)=d\,\mathbf 1_{y=0}$ yields $\sum_{x,z}Q_{x,z}=dI$. Thus $\{Q_{x,z}/d\}$ is a normalized POVM, and~\eqref{channel} is measure-and-prepare, hence entanglement breaking. The normalized Choi state is explicitly
+\begin{equation}\label{choi}
+J_{\mathcal N}=\frac1{d^2}\sum_{x,z\in G}Q_{x,z}^T\otimes Q_{x,z},
+\end{equation}
+a uniform convex combination of normalized pure-product projectors.
+
+To verify the Pauli property of the same map, expand~\eqref{channel} by entries and sum the character label:
+\[
+\mathcal N(\rho)_{ij}=\sum_{x,a\in G}\psi_{i+x}\psi_{j+x}\psi_{i+a+x}\psi_{j+a+x}\rho_{i+a,j+a}.
+\]
+Indeed $\tr(Q_{x,z}\rho)=\sum_{k,l}\chi(z,k+l)\psi_{k+x}\psi_{l+x}\rho_{lk}$; orthogonality enforces $k+l+i+j=0$, equivalently $k=j+a,l=i+a$. For $\delta=i+j$ and $g_a(v)=\psi_v\psi_{v+a}$, the coefficient of $\rho_{i+a,j+a}$ equals $\sum_vg_a(v)g_a(v+\delta)$. The Walsh autocorrelation identity is
+\[
+\sum_vg_a(v)g_a(v+\delta)=\frac1d\sum_b\chi(b,\delta)
+\left(\sum_v\chi(b,v)g_a(v)\right)^2.
+\]
+This follows by expanding the square and summing characters. Consequently
+\begin{equation}\label{pauli}
+\mathcal N(\rho)=\sum_{a,b\in G}p_{a,b}P_{a,b}\rho P_{a,b}^\dagger,
+\qquad p_{a,b}=\frac1d\left(\sum_v\chi(b,v)\psi_v\psi_{v+a}\right)^2.
+\end{equation}
+The weights are nonnegative, and Walsh Parseval yields $\sum_{a,b}p_{a,b}=\sum_{a,v}\psi_v^2\psi_{v+a}^2=1$. Equations~\eqref{channel}--\eqref{pauli} establish both channel properties on all matrices, not only a particular density.
+\section{A witness on all stabilizer states}
+For odd $n$, $d=2^n$, set $e=\ket{0^n}$, $f=\ket{+^n}$, $t=d^{-1/2}$, and $c=3/(2\sqrt2)$. Define
+\begin{equation}\label{W}
+W=\proj e+\proj f-c(\ket e\!\bra f+\ket f\!\bra e).
+\end{equation}
+\begin{lemma}\label{witness}
+For every normalized pure $n$-qubit stabilizer $s$ with $n$ odd, $\bra s W\ket s\ge0$.
+\end{lemma}
+\begin{proof}
+Let $\alpha=\langle e,s\rangle$, $\beta=\langle f,s\rangle$, $a=|\alpha|^2$, $b=|\beta|^2$, and $g=\alpha\overline\beta$. The pure stabilizer projector equals the average over its signed commuting Pauli group of size $d$: the group average is Hermitian idempotent of trace one and fixes $s$. Hence its entries belong to $d^{-1}\mathbb Z[i]$.
+
+The overlap $a$ is either zero or $2^r/d$ for an integer $r\ge0$. Only the pure-$Z$ subgroup contributes to the group average on $e$. A negatively signed pure-$Z$ operator fixing $s$ forces $\alpha=0$; otherwise every contributing term equals one, and the group has power-of-two size. The same argument with the pure-$X$ subgroup gives this property for $b$.
+
+If either $a$ or $b$ is zero, the expectation $a+b-2c\Re g$ is nonnegative. If both are positive and distinct, their ratio is a nontrivial integral power of two, and so
+\[
+a+b\ge\frac3{\sqrt2}\sqrt{ab}\ge2c\Re g.
+\]
+If $a=b>0$, use the Gaussian-integral projector entries to write $g=(t/d)(M+iN)$ with integers $M,N$. Since $|g|^2=a^2$ and $a=2^r/d$, we have $M^2+N^2=2^{n+2r}$. The exponent is odd. Reduction modulo four followed by division by four shows $M^2=N^2$: whenever the exponent is at least two, both integers are even, and the base case is $M^2+N^2=2$. Thus $\Re g\le |g|/\sqrt2=a/\sqrt2$, and $2c\Re g\le3a/2<2a$. This proves the claim in every case.
+\end{proof}
+By linearity $\tr(W\sigma)\ge0$ for all $\sigma\in\STAB_n$.
+\section{The exactly negative physical expectation}
+Specialize to $n=7$, so $t=\sqrt2/16$, $c=3\sqrt2/4$. The normalized input is
+\begin{equation}\label{input}
+\ket\phi=\frac{e+f}{\sqrt{2(1+t)}},\qquad \rho=\proj\phi.
+\end{equation}
+Let $h_z=\sum_j\chi(z,j)u_j$ be the unnormalized integer Walsh transform, and put
+\[
+A=\chi(z,x)u_x,\quad B=h_z,\quad E=dA^2+B^2,\quad F=AB.
+\]
+The amplitudes of $P_{x,z}\ket\psi$ on $e$ and $f$ are $A/\sqrt S$ and $tB/\sqrt S$. Hence its POVM outcome probability on~\eqref{input} and its witness expectation are exactly
+\begin{align*}
+\frac1d\tr(Q_{x,z}\rho)&=\frac{(A+tB)^2}{2d(1+t)S}
+=\frac{E+16\sqrt2 F}{2d^2(1+t)S},\\
+\tr(WQ_{x,z})&=\frac{A^2+t^2B^2-2ctAB}{S}=\frac{E-24F}{dS}.
+\end{align*}
+Summing over the actual measurement branches gives
+\begin{equation}\label{neg}
+\tr(W\mathcal N(\rho))=\frac{R+\sqrt2 T}{2d^3(1+t)S^2},\quad
+R=\sum_{x,z}E(E-24F),\quad T=16\sum_{x,z}F(E-24F).
+\end{equation}
+For a short verification, put $U_4=\sum_xu_x^4$, $H_4=\sum_zh_z^4$. Walsh inversion and Parseval give $\sum_zh_z^2=dS$ and $\sum_z\chi(x,z)h_z=du_x$. Consequently
+\[
+\sum E^2=d^3U_4+2d^2S^2+dH_4,\quad \sum EF=d^2U_4+H_4,\quad \sum F^2=dS^2.
+\]
+Thus $R=(d-24)(d^2U_4+H_4)+2d^2S^2$ and $T=16(d^2U_4+H_4-24dS^2)$. The displayed integer seed yields
+\begin{align*}
+(S,U_4,H_4)&=(10028,887384,14593487872),\\
+R&=6324944052224,\\
+T&=-4476645457920,\\
+2T^2-R^2&=75791848067779342106624>0.
+\end{align*}
+Since $R>0>T$, the strict integer inequality gives $R+\sqrt2T<0$. Equation~\eqref{neg} therefore shows negative physical witness expectation. Lemma~\ref{witness} excludes every stabilizer mixture, proving Theorem~\ref{main}.
+\section{Discussion and scope}
+The seed was found by minimizing the sum of computational and Fourier collision excesses,
+\[
+M=d\left(\sum_j|\psi_j|^4+\sum_z|(H\psi)_z|^4\right)-2,
+\]
+where $H$ is the normalized real Hadamard transform. The integer seed has $M=143887/546526$. The exact verification does not rely on the numerical optimization procedure; it uses the physical orbit probabilities and integer arithmetic only.
+
+The normalized Choi decomposition~\eqref{choi} excludes any dependence on bound entanglement of the Choi state. The source theorem~\cite{KEK} places outputs of PPT Pauli channels in a stabilizer-closed family from which no pure magic can be distilled. Entanglement breaking implies PPT, so our output belongs to that family as a consequence of their theorem. We do not assert a new proof of their nondistillability theorem.
+
+The counterexample also persists when adding any number of qubits: tensor $\mathcal N$ with a completely depolarizing Pauli channel. This preserves entanglement breaking and the Pauli property; if the output tensored with a maximally mixed ancillary register were a stabilizer mixture, discarding the ancilla would give a stabilizer mixture on the original seven qubits. The finite formal certificate concerns only the seven-qubit witness of Theorem~\ref{main}; the all-larger-qubit statement uses the standard closure under discarding.
+\paragraph{Verification.} The accompanying integer verifier independently checks both the direct sums and their closed forms. The seven-qubit theorem is formalized using actual complex matrices, genuine signed Pauli stabilizer groups, and the literal real convex hull in Lean 4.36.0 with pinned Mathlib. The endpoint uses only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; the integer Walsh values are evaluated in the kernel. The package supplies source hashes and a clean replay script. No floating-point membership or external computation oracle is part of the proof.
+\paragraph{AI disclosure.} The proof derivation, numerical seed search and formal verification were performed with substantial AI assistance from Codex. The source conjecture, prior witness idea, and nondistillability theorem are credited above.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{KEK} J.~Kitzinger, J.~Eisert and R.~Kunjwal, \emph{Bound magic in multi-qubit systems}, arXiv:2611.34872v1, 25 November 2026. \url{https://arxiv.org/abs/2611.34872v1}.
+\bibitem{Patra} A.~Patra, R.~Gupta, A.~Ferraro and A.~Sen De, \emph{Qubit magic-breaking channels}, arXiv:2409.04425, 2024. \url{https://arxiv.org/abs/2409.04425}.
+\bibitem{Eriksson1} L.~Eriksson, \emph{Exact Extremal Geometry of Two-Qubit PPT Pauli Channels, Arf-Invariant Parity Dichotomy, and Irreducible Even-Qubit Bound Magic}, AIRR v1, 26 November 2026. \url{https://airr.science/papers/ARR-2026-5653A5SAM19S2T7V/versions/v1/}.
+\bibitem{Eriksson2} L.~Eriksson, \emph{Sharp Flag-Channel Spectra, Dyadic Rational Witnesses, Analytic Even-n Bound Magic, Depolarizing Magic-Breaking, and the Anticommuting-Triple Outer Spectrahedron}, AIRR v1, 27 November 2026. \url{https://airr.science/papers/ARR-2026-6EX7ATR41199ZSPB/versions/v1/}.
+\end{thebibliography}
+\end{document}

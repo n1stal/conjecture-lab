@@ -30,3 +30,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 - [A purity ball of absolute Schmidt number two](schmidt-two-purity-ball/paper.pdf) · [LaTeX](schmidt-two-purity-ball/paper.tex) · [Strict Lean source and verification](../research/schmidt-two-purity-ball/README.md). All finite bipartite dimensions; purity at most 1/(D−2) guarantees absolute Schmidt number at most two. A sufficient bound, not a sharpness claim.
 
 - [A universal purity ball for absolute Schmidt number k (version 2)](schmidt-k-purity-ball/paper.pdf) · [LaTeX](schmidt-k-purity-ball/paper.tex) · [Full exact source and replay](../research/schmidt-k-purity-ball-v2/README.md). Extends the preceding k=2 paper to every k≥1, with no sharpness claim. The [original k=2 version](schmidt-two-purity-ball/paper.pdf) remains available.
+
+- [An entanglement-breaking Pauli channel producing magic](eb-pauli-magic/paper.pdf) · [LaTeX](eb-pauli-magic/paper.tex) · [Full Lean proof and verification](../research/eb-pauli-magic/README.md).
