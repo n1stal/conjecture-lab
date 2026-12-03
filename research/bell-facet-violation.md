@@ -153,3 +153,10 @@ A strict two-qubit quantum violation is proved for every proper finite bipartite
 ### 3 December 2026: a separate full conjecture resolved
 
 The same research led to a fully verified counterexample to the related but distinct Faleiro–Hirsch–Zambrini Cruzeiro–Gisin strict-gap conjecture for outcome-equality facets. [Catalogue and paper](../catalogue/outcome-equality-bell-facet.md), with exact local 5 and quantum/no-signalling/signalling 6, both genuine facet dimensions. The original unrestricted Gill quantum-advantage question remains open.
+
+## 3 December 2026: infinite family of equality-projected and ordinary Bell facets
+
+The fixed four-output counterexample extends to every integer k≥4 (k+6 inputs per party). These inequalities are proper facets both in the equality-projected local polytope and in the original local joint-probability polytope. Their local optimum is k+1 and the quantum, nonsignalling and signalling maxima all equal k+2. The same local dimension-four quantum strategy, with reserved deterministic outputs and inputs, suffices for the whole family. The original fixed example, paper and proof pins remain unchanged; this is a strengthening of the same strict-gap counterexample rather than a new solved conjecture. It does not resolve Gill's lower-clause question or claim the first general Bell facet of this kind.
+
+- [Projected family proof](outcome-equality-infinite-family/PROOF.md) · [Ordinary facet lift proof](outcome-equality-infinite-family/ORDINARY-LIFT.md)
+- [Exact source and replay](outcome-equality-infinite-family/README.md): the arbitrary-k endpoint for k≥4 passed strict Lean, and the 9 newly projected and 5 newly ordinary modules were freshly replayed with previously checked base dependencies. Independently audited mathematics; no human review or new registry entry claimed.

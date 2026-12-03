@@ -1,0 +1,17 @@
+# Infinite families of proper projected and ordinary outcome-equality Bell facets
+
+Companion version to the original fixed 10×10 four-output publication source, which remains unchanged (SHA256 147e7b5ff2bc2995d9afe33f9f71f07162979405aad3d14cb76a3a3574137d60). This version is a single strengthening of that result, not a second conjecture resolution. Faleiro et al., arXiv:2603.17030v2 ask about proper facets of the fixed-output equality-projected local polytope with strictly smaller quantum than nonsignalling maximum.
+
+For every n≥0, put k=4+n and m=10+n. The checked InfiniteEquality.infinite_equality_facets n gives a signed equality-only functional on m settings each, k common output labels, with local maximum 5+n, actual finite-dimensional quantum score 6+n, and universal normalized-probability upper bound 6+n. Its projected local affine dimension is m²; its maximizing face has dimension m²−1. The physical witness is a normalized four-by-four state with grouped orthonormal projective measurements, and it is nonsignalling. Therefore the quantum, nonsignalling, and even signalling maxima coincide at 6+n.
+
+The checked InfiniteEquality.infinite_ordinary_facets n proves that this same functional is ALSO a facet of the actual ordinary joint-probability local convex hull, including its no-signalling affine equations: the full affine dimension is [1+m(k−1)]²−1, and the exposed face is exactly one dimension smaller. It attains the same local and physical/global maximum. Ordinary facetness is not assumed from equality projection.
+
+The physical witness starts from the known G14 quantum four-colouring in Mančinska–Roberson, Baltic J. Modern Computing 4 (2016), §4.3 Lemma 6; their quaternion construction credits Cameron–Montanaro–Newman–Severini–Winter. Ordinary tight pseudo-telepathy already occurs for the Magic Square game (Gisin–Méthot–Scarani, 2007); no claim to novelty for quantum coloring or for general ordinary tight algebraic saturation is made. The precise construction is an equality-only split facet with a monitor-apex lift, and the ordinary conclusion is independently checked.
+
+The projected proof appears in PROOF.md and the ordinary normal/coordinate argument appears in ORDINARY-LIFT.md. Both exact mathematical manuscripts have independent audit notes. No claim about the surviving unrestricted lower-clause conjecture, historical priority, or three-output threshold is made in this source version.
+
+## Verification
+
+Lean 4.36.0 with the compatible Mathlib used by the original pinned proof. All 28 source modules have module headers. The seven original projected dependencies come byte-for-byte from the original pin; the seven additional ordinary base dependencies also passed the strict checker. The nine new projected files passed strict isolated replay (log included). The five new ordinary files passed strict isolated replay against those checked dependencies on 2026-12-03 12:00:09 UTC (log included). Both final infinite theorems report only propext, Classical.choice, and Quot.sound. No sorry, axioms, admitted certificates, or floating rank tests are used.
+
+For an end-to-end source rebuild, set LEAN_BIN to a compatible lean binary (optional if on PATH), LEAN_PATH to compatible Mathlib dependency builds only, and run bash replay.sh. It builds each local source independently in a fresh temporary directory; hashes, warning-as-error output and endpoint axioms are printed. The package is source-only (no precompiled proofs).

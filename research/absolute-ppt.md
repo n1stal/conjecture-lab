@@ -95,3 +95,11 @@ The physical finite-sum cone, separation argument, radius theorem and absolute-p
 - [Paper (PDF)](../papers/schmidt-two-purity-ball/paper.pdf) · [LaTeX](../papers/schmidt-two-purity-ball/paper.tex)
 - [Exact Lean source, prior-work credit and reproduction instructions](schmidt-two-purity-ball/README.md)
 - [Verification checkpoint](schmidt-two-purity-ball/REPLAY-RECEIPT.md)
+
+### Version 2: every Schmidt number k
+
+The preceding Schmidt-number-two result now extends to every integer k≥1 and arbitrary finite complex bipartite systems. If X is PSD and its squared Frobenius distance from the identity is at most k, it has Schmidt number ≤k. Consequently, for a trace-one PSD state with total dimension D>k and purity ≤1/(D−k), all global unitary conjugates have Schmidt number at most k. This is a sufficient bound, not sharpness or a resolution of Clarisse's separate white-noise conjecture.
+
+- [Version 2 paper (PDF)](../papers/schmidt-k-purity-ball/paper.pdf) · [LaTeX](../papers/schmidt-k-purity-ball/paper.tex)
+- [Exact 92-module source and verification](schmidt-k-purity-ball-v2/README.md); independent mathematical audit and fresh 11/11 new-module replay against strict dependencies passed.
+- [Version 1 (k=2)](../papers/schmidt-two-purity-ball/paper.pdf) and [its original certificate](schmidt-two-purity-ball/README.md) remain unchanged.
