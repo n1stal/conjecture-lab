@@ -28,3 +28,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 - [A universal abundance bound of 0.38318 for union-closed families](frankl-union-closed/paper.pdf) · [LaTeX](frankl-union-closed/paper.tex) · [Exact Lean certificate and replay instructions](../research/frankl-bound-38318/README.md). The full Frankl conjecture (1/2) is open; local strict Lean and independent endpoint/archive audit, not registered or peer reviewed.
 
 - [A purity ball of absolute Schmidt number two](schmidt-two-purity-ball/paper.pdf) · [LaTeX](schmidt-two-purity-ball/paper.tex) · [Strict Lean source and verification](../research/schmidt-two-purity-ball/README.md). All finite bipartite dimensions; purity at most 1/(D−2) guarantees absolute Schmidt number at most two. A sufficient bound, not a sharpness claim.
+
+- [A universal purity ball for absolute Schmidt number k (version 2)](schmidt-k-purity-ball/paper.pdf) · [LaTeX](schmidt-k-purity-ball/paper.tex) · [Full exact source and replay](../research/schmidt-k-purity-ball-v2/README.md). Extends the preceding k=2 paper to every k≥1, with no sharpness claim. The [original k=2 version](schmidt-two-purity-ball/paper.pdf) remains available.

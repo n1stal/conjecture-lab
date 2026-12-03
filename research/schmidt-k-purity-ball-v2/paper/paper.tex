@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{mathtools}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\FN}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title{Purity balls of bounded absolute Schmidt number}
+\author{Jaime Nistal\\\small Assisted by AI (Codex)}
+\date{3 December 2026\\\small Version 2; formally verified, not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a dimension-independent lower bound for the largest ball of quantum states with bounded Schmidt number. Every positive semidefinite operator \(X\) on a finite-dimensional complex bipartite Hilbert space has Schmidt number at most \(k\) if its squared Frobenius distance from the identity is at most \(k\). In particular, after optimal positive rescaling, a density operator in total dimension \(D>k\) has Schmidt number at most \(k\) under every global unitary whenever its purity is at most \(1/(D-k)\). The proof combines the Gurvits--Barnum separable ball with principal-minor inequalities for product frames and a signed elementary-symmetric effective-rank estimate. The physical theorem and its absolute purity corollary have been verified in Lean for arbitrary $k$. The guarantee is relative to the positive semidefinite cone, and we do not claim optimality.
+\end{abstract}
+
+\section{Introduction and statement}
+A positive semidefinite operator on \(\mathbb C^m\otimes\mathbb C^n\) has Schmidt number at most \(k\) if it is a finite nonnegative sum of pure-state projectors whose vectors have Schmidt rank at most \(k\) \cite{TH}. The corresponding cone is denoted \(C_k\). The cones \(C_k\) interpolate between the separable and positive semidefinite cones. For density operators, the condition \(\rho\in C_k\) is absolute if \(U\rho U^\dagger\in C_k\) for every global unitary \(U\). Recent work asks for quantitative balls of states with bounded absolute Schmidt number \cite[Section VI]{MMGM} and develops related spectral criteria \cite{AMRS}.
+
+Write \(I\) for the identity and \(\FN X^2=\Tr(X^\dagger X)\). The classical Gurvits--Barnum theorem \cite{GB} gives \(I+E\in C_1\) for every Hermitian \(E\) with \(\FN E\le1\). We establish the following enlargement for every Schmidt number, valid relative to the positive semidefinite cone.
+\begin{theorem}\label{thm:main}
+For all finite local dimensions \(m,n\ge1\), every integer \(k\ge1\), and all positive semidefinite \(X\) on \(\mathbb C^m\otimes\mathbb C^n\),
+\[
+ \FN{X-I}^2\le k\quad\Longrightarrow\quad \SN(X)\le k.
+\]
+\end{theorem}
+\begin{corollary}\label{cor:purity}
+If \(\rho\) is a density operator of total dimension \(D=mn>k\), then
+\[
+  \Tr(\rho^2)\le\frac1{D-k}\quad\Longrightarrow\quad
+    \SN(U\rho U^\dagger)\le k\quad\text{for all global unitaries }U.
+\]
+\end{corollary}
+Indeed, \(c=1/\Tr(\rho^2)\) gives
+\(\FN{c\rho-I}^2=D-1/\Tr(\rho^2)\le k\).
+The hypothesis and the Frobenius distance from the identity are invariant under conjugation, and \(C_k\) is invariant under positive rescaling.
+
+This is not a claim about the entire unconstrained Hermitian trace-one ball, nor a claim about the largest possible radius. In normalized states, the usual separability purity estimate is \(1/(D-1)\); the new threshold therefore certifies an absolute Schmidt-number bound over a larger set of physical states. In particular the normalized Hilbert--Schmidt radius is at least \(\sqrt{k/[D(D-k)]}\) relative to the state space. For \(D=9\) and \(k=2\), this improves the purity threshold \(1/8\) in \cite[Theorem 4]{MMGM} to \(1/7\), and does not rely on the special \(3\times3\) PPT Schmidt-number theorem. Bounds for the white-noise robustness along particular rays, considered by Clarisse \cite{Clarisse} and \cite{AMRS}, are distinct questions.
+
+\paragraph{Spectral comparison.}
+For the two-qutrit spectrum \((0,0,1/7,\ldots,1/7)\), the purity equals \(1/7\). The minimum-eigenvalue tests in \cite[Theorems~4--5, Eqs.~(24), (28)]{AMRS} fail, and the left sides of their alternative tests (25), (29) at \(\chi=2\) are \(0\) and \(4/7\), respectively. Even the proposed sufficient conditions (26)--(27) of their Conjecture~1 do not certify this spectrum. On the other hand, the spectrum is already certified by the \(\mathrm{LS}_4\) criterion of An and Lee \cite[Theorem~10]{AL}. A comparison at a different target Schmidt number is the \(4\times4\) spectrum \((0,0,1/14,\ldots,1/14)\). Corollary~\ref{cor:purity} certifies absolute Schmidt number at most two, whereas the alternative tests (25), (29), (27) have left sides \(7/14\), \(11/14\), and \(0\), respectively, and the corresponding minimum-eigenvalue tests fail. Theorem~10 of \cite{AL} certifies nonmaximal Schmidt number (at most three) in this dimension, rather than at most two. Both examples can be made full-rank by a sufficiently small admixture of the maximally mixed state without losing the purity certificate or changing the failure of the three strictly violated tests. These comparisons concern specific sufficient tests, not a general inclusion between criteria or a claim of higher Schmidt number when a test fails.
+
+The case \(k=1\) is the prior Gurvits--Barnum theorem. We first prove \(k=2\), then develop the elementary-symmetric argument for larger \(k\).
+
+\section{The Schmidt-number-two case: a product-frame inequality}
+The set of unit vectors of Schmidt rank at most two is compact, since the condition is the vanishing of all \(3\times3\) minors of the coefficient matrix. Its projectors have trace one, and their convex hull is compact in finite dimension. This hull is a base for \(C_2\), which is therefore closed. Finite-dimensional separation implies that \(X\notin C_2\) admits a Hermitian witness \(H\) with \(\Tr(HX)<0\) and
+\[
+  \bra z H\ket z\ge0\quad\text{for every vector }z
+  \text{ of Schmidt rank at most two.}
+\]
+Such \(H\) will be called two-block-positive.
+
+\begin{lemma}\label{lem:frame}
+If \(H\) is Hermitian and two-block-positive, and \(B\) is separable, then
+\[
+  \Tr(HB)\ge0,\qquad \Tr(HBHB)\le \Tr(HB)^2.
+\]
+\end{lemma}
+\begin{proof}
+Write \(B=\sum_i w_i\ket{v_i}\bra{v_i}\) with product vectors \(v_i\) and \(w_i\ge0\). Every vector in the span of \(v_i,v_j\) has Schmidt rank at most two, so the corresponding \(2\times2\) matrix of the form \(H\) is positive semidefinite. If \(a_i=\bra{v_i}H\ket{v_i}\), then \(a_i\ge0\) and \(\lvert\bra{v_i}H\ket{v_j}\rvert^2\le a_i a_j\). Consequently,
+\[
+ \Tr(HBHB)
+ =\sum_{i,j}w_iw_j\lvert\bra{v_i}H\ket{v_j}\rvert^2
+ \le\Big(\sum_iw_i a_i\Big)^2=\Tr(HB)^2.
+\]
+\end{proof}
+
+Taking \(B=I\) gives \(\FN H\le\Tr H\), so a nonzero witness has positive trace. Normalize it from now on to \(\Tr H=1\). Set
+\[
+ s=\FN H,\qquad a=\lambda_{\max}(H),\qquad
+ P=\ket q\bra q,\qquad R=H-aP,\qquad r=\FN R,
+\]
+where \(q\) is a unit eigenvector of \(H\) at \(a\). Thus \(a>0\), \(a\le s\le1\), \(Rq=0\) and \(r^2=s^2-a^2\).
+
+The separable ball of \cite{GB} permits \(B=I-H/s\). In a common eigenbasis of \(H,B\), each factor \(1-\lambda_i(H)/s\) is at least \(1-a/s\ge0\). Lemma~\ref{lem:frame} gives
+\[
+ s-a\le\sqrt{\Tr(HBHB)}\le\Tr(HB)=1-s,
+ \qquad\text{hence }a\ge2s-1.
+\tag{1}\label{eq:first}
+\]
+The same lemma with the separable \(B=I-P\) gives
+\[
+ r\le1-a.
+\tag{2}\label{eq:second}
+\]
+These estimates already imply that spectral mass outside the largest eigenvalue is controlled. A third perturbation sharpens them at a critical threshold.
+
+\section{Spectral concentration}
+\begin{lemma}\label{lem:concentration}
+If a trace-one two-block-positive Hermitian \(H\) satisfies
+\(\FN H^2>\tfrac12\), then \(\lambda_{\max}(H)>\tfrac12\).
+\end{lemma}
+\begin{proof}
+Suppose \(s^2>1/2\) and \(a\le1/2\). Equation~\eqref{eq:first} gives
+\(a>\sqrt2-1>2/5\). Equation~\eqref{eq:second} excludes \(a=1/2\), since then \(a^2+r^2\le1/2\). Set
+\[
+ d=1-2a\in(0,1/5),\qquad x=\sqrt{1-d^2},\qquad
+ r_0=\sqrt{1/2-a^2}.
+\]
+Then \(x\ge4/5\) and \(r>r_0\ge1/2\). Consider
+\[
+ B=I-xP-\frac d rR.
+\]
+Because \(P,R\) are orthogonal in the Frobenius inner product, \(\FN{B-I}^2=x^2+d^2=1\); hence \(B\) is separable by \cite{GB}. It commutes with \(H\), and on \(q^\perp\) its eigenvalues are \(1-(d/r)\lambda_i(H)\ge1-(d/r)a\ge0\). Lemma~\ref{lem:frame} therefore implies
+\[
+ a^2(1-x)^2+(r-ad)^2\le(1-ax-rd)^2.
+\]
+For fixed \(a,d,x\), define
+\begin{align*}
+ F(u)
+ &= (1-ax-ud)^2-a^2(1-x)^2-(u-ad)^2\\
+ &=1-a^2-u^2-2a(1-a)x-2u(1-a-ax)d
+     +(u^2-a^2)d^2.
+\end{align*}
+The preceding inequality says \(F(r)\ge0\). Since \(d<1\), \(1-a-ax\ge d>0\), \(F(u)\) is decreasing on \(u\ge0\). At \(r_0\) we have
+\[
+ \frac12-2a(1-a)=\frac{d^2}{2},\qquad
+ 1-x=\frac{d^2}{1+x}\le\frac{5d^2}{9},\qquad
+ r_0^2-a^2=d-\frac{d^2}2\le\frac15.
+\]
+Using also \(2a(1-a)\le1/2\) and \(r_0\ge1/2\), it follows that
+\begin{align*}
+ 0\le F(r)\le F(r_0)
+ &=\frac{d^2}{2}+2a(1-a)(1-x)
+   -2r_0(1-a-ax)d+(r_0^2-a^2)d^2\\
+ &\le d^2\left(\frac12+\frac5{18}-1+\frac15\right)
+ =-\frac{d^2}{45}<0.
+\end{align*}
+This contradiction proves the lemma.
+\end{proof}
+
+\section{Completing the Schmidt-number-two case}
+Assume \(X\ge0\) and \(\FN{X-I}^2\le2\), but \(X\notin C_2\). Take a normalized witness \(H\) as above. Then \(0>\Tr(HX)=1+\Tr(H(X-I))\). Frobenius Cauchy--Schwarz gives \(s^2>1/2\), hence \(a>1/2\) by Lemma~\ref{lem:concentration}. Write
+\[
+ H=(2a-1)P+H',\qquad H'=(1-a)P+R.
+\]
+The first term is positive semidefinite. By \eqref{eq:second},
+\[
+ \Tr H'=2(1-a),\qquad
+ \FN{H'}^2=(1-a)^2+r^2\le2(1-a)^2.
+\]
+Since \(X\ge0\) and \(1-a\ge0\),
+\[
+ \Tr(HX)\ge\Tr(H'X)
+   \ge\Tr H'-\FN{H'}\,\FN{X-I}\ge0.
+\]
+This contradicts the detecting inequality.
+
+\section{A signed elementary-symmetric cone}
+For a real list \(l=(l_i)_{i=1}^N\), write \(e_j(l)\) for its elementary symmetric polynomial and set \(e_0=1\). Put
+\[
+  \Gamma_k=\{l: e_j(l)\ge0,\ 1\le j\le k\},\qquad 1\le k\le N.
+\]
+We need two facts from real-root geometry and a scale-free estimate.
+
+\begin{lemma}[Deletion and strictness]\label{lem:delete}
+If \(l\in\Gamma_k\), deletion of any one coordinate yields a list in \(\Gamma_{k-1}\). If \(k\ge2\) and some \(l_i<0\), then \(e_{k-1}(l)>0\).
+\end{lemma}
+\begin{proof}
+Let \(P(z)=\prod_i(z+l_i)\) and \(r=N-k\). The derivative \(P^{(r)}\) has only real roots, positive leading coefficient, and nonnegative coefficients by the \(\Gamma_k\) assumption. It is positive for \(z>0\).
+
+For deletion at coordinate \(p\), set \(Q=P/(z+l_p)\). If \(Q^{(r)}\) had a positive root \(z\), take its largest one. When \(r=0\), \(P(z)=0\), impossible. Otherwise put \(F=Q^{(r-1)}\). The largest critical root \(z\) of \(F\) is at most the largest root \(u\) of \(F\), by interlacing, and \(F'\ge0\) on \([z,u]\) because \(F'\) splits and has positive leading coefficient. Hence \(F(z)\le0\). But
+\[
+  P^{(r)}(z)=(z+l_p)Q^{(r)}(z)+rQ^{(r-1)}(z)=rF(z)\le0,
+\]
+a contradiction. Therefore \(Q^{(r)}\) has nonpositive real roots, its coefficients are nonnegative, and the shortened list is in \(\Gamma_{k-1}\).
+
+For strictness, suppose \(e_{k-1}=0\). The coefficient of \(z\) in \(P^{(r)}\) vanishes. Since all its roots are nonpositive, there must be a multiple root at zero: if zero were not a root, the derivative at zero would be positive; if zero were simple, its derivative would again be positive. In a real-rooted polynomial, a multiple root of the derivative comes from a root of the original polynomial with multiplicity larger by one. Indeed if the distinct roots are \(t_1<\cdots<t_s\) of multiplicities \(m_1,\ldots,m_s\), differentiation retains exactly \(m_i-1\) copies at each \(t_i\) and Rolle gives one root in each of the \(s-1\) gaps. These account for the full degree of the derivative, so roots in the gaps are simple. Applying this backwards \(r\) times shows that \(P\) has at least \(r+2\) zero roots. At most \(k-2\) coordinates of \(l\) remain after deleting all zeros. The elementary symmetric polynomials through that remaining list length are still nonnegative, so its full split polynomial has nonnegative coefficients and cannot have a positive root. This contradicts \(l_i<0\).
+\end{proof}
+
+\begin{lemma}[Effective rank]\label{lem:rank}
+Suppose \(2\le k\le N\), \(l\in\Gamma_k\), and at least one coordinate is negative. Write \(T=\sum_i l_i>0\) and \(S=\sum_i l_i^2>0\). If every \(l_iT\le S\), then
+\[
+  T^2/S\ \ge\ k-1.
+\]
+\end{lemma}
+\begin{proof}
+Normalize \(x_i=l_i T/S\), so every \(x_i\le1\) and \(\sum_i x_i=\sum_i x_i^2=L=T^2/S>0\). Set \(E(z)=\prod_i(1+x_i z)\) and \(E_i(z)=\prod_{j\ne i}(1+x_jz)\). Direct multiplication gives the polynomial identity
+\[
+  (1+z)E'(z)= L E(z)-z^2\sum_i x_i^2(1-x_i)E_i(z).
+\]
+For \(k=2\), \(2e_2=L^2-L\ge0\) suffices. For \(k\ge3\), compare coefficients of \(z^{k-1}\):
+\[
+  k e_k(x)=(L-k+1)e_{k-1}(x)
+  -\sum_i x_i^2(1-x_i)e_{k-3}(x\ \mathrm{with}\ i\ \mathrm{deleted}).
+\]
+The sum on the right is nonnegative by Lemma~\ref{lem:delete}; so is \(e_k(x)\). By strictness \(e_{k-1}(x)>0\), whence \(L\ge k-1\).
+\end{proof}
+
+\section{Principal minors of product frames}
+The following is the analogue of Lemma~\ref{lem:frame} for all \(k\). The cone \(C_k\) is closed for the same reason as \(C_2\): the unit Schmidt-rank-at-most-\(k\) vectors form a compact set, and their projectors generate a compact trace-one base. A separating witness \(H\) is \(k\)-block-positive if its quadratic form is nonnegative on every sum of at most \(k\) simple tensors.
+
+\begin{lemma}\label{lem:gammaframe}
+Let \(H\) be a \(k\)-block-positive Hermitian operator and suppose \(B\) is separable and commutes with \(H\). The real list of eigenvalues of \(HB\) belongs to \(\Gamma_k\), provided the global dimension is at least \(k\).
+\end{lemma}
+\begin{proof}
+Absorb square roots of nonnegative weights into the product vectors of a separable decomposition, obtaining \(B=VV^\dagger\) where each column of \(V\) is a product vector. Form \(G=V^\dagger HV\). Every principal submatrix of \(G\) of order \(j\le k\) is positive semidefinite, since each combination of its columns corresponds to a sum of \(j\) product tensors. Therefore every such principal determinant is nonnegative. The coefficient of \(z^j\) in \(\det(I+zG)\) is their sum, including zero if \(j\) exceeds the number of columns. The rectangular determinant identity
+\[
+  \det(I+z V^\dagger HV)=\det(I+z HVV^\dagger)=\det(I+z HB)
+\]
+transfers these coefficients to \(HB\). Because \(B,H\) commute this is the elementary symmetric list of real eigenvalues of \(HB\).
+\end{proof}
+
+\section{Proof for larger Schmidt numbers}
+Assume \(k<D=mn\), since Schmidt number never exceeds \(\min(m,n)\). Suppose \(X\ge0\), \(\FN{X-I}^2\le k\), but \(X\notin C_k\). Choose a detecting \(k\)-block-positive witness \(H\), which is in particular two-block-positive. The earlier frame argument allows normalization \(\Tr H=1\). Let \(l_i\) be its eigenvalues and \(y_i\ge0\) the diagonal entries of \(X\) in the same orthonormal eigenbasis. Then
+\[
+  \sum_i l_i y_i<0,\qquad \sum_i(y_i-1)^2\le k.
+\]
+In particular some \(l_i<0\). There is a nonnegative list \(y^0\) on the segment from \(1\) to \(y\) with \(\sum_i l_i y_i^0=0\) and \(\sum_i(y_i^0-1)^2<k\). The inequality is strict since the zero is reached at a parameter in \((0,1)\).
+
+The continuous function \(t\mapsto \sum_i l_i\max(1-tl_i,0)\) equals \(1\) at zero and tends to \(-\infty\) as \(t\to\infty\). Choose \(t>0\) making it zero and set \(b_i=\max(1-tl_i,0)\). Then \(b\) is a closest nonnegative point satisfying \(l\cdot b=0\) to the all-ones list. Indeed the expansion of squared distances gives
+\[
+  \|y^0-1\|_2^2-\|b-1\|_2^2
+  =\|y^0-b\|_2^2+2\sum_i(b_i-1)(y_i^0-b_i)\ge0,
+\]
+as each term in the last sum is at least \(-t l_i(y_i^0-b_i)\), whose sum is zero. This termwise inequality is equality when \(b_i>0\), and follows from \(tl_i\ge1,\ y_i^0\ge0\) when \(b_i=0\).
+
+Let \(M=\{i:b_i=0\}\), \(m_0=|M|<k\), and let \(F\) be its complement. All clipped eigenvalues are positive, so \(F\) still contains a negative eigenvalue. Put \(T=\sum_Fl_i\) and \(S=\sum_Fl_i^2>0\). The trace equation gives \(T=tS>0\). Every \(l_i\) on \(F\) satisfies \(l_iT\le S\), and
+\[
+  \|b-1\|_2^2=m_0+T^2/S<k. \tag{3}\label{eq:clip}
+\]
+If \(m_0>0\), choose \(p\in M\) and the corresponding unit eigenprojector \(P_p\). Then \(I-P_p\) is separable by the radius-one theorem of Gurvits--Barnum. Lemma~\ref{lem:gammaframe} says that replacing \(l_p\) by zero preserves \(\Gamma_k\). Removing this zero preserves every elementary symmetric coefficient. Delete the other \(m_0-1\) coordinates of \(M\) successively using Lemma~\ref{lem:delete}. Thus the residual list lies in \(\Gamma_{k-m_0+1}\). Lemma~\ref{lem:rank} gives \(T^2/S\ge k-m_0\), contrary to \eqref{eq:clip}.
+
+Suppose now \(m_0=0\). Then \(T=1\), \(S=\FN H^2\), \(a=\max_i l_i>0\), \(a\le S\), and \(L=1/S<k\). By Lemma~\ref{lem:gammaframe} at \(B=I\) and Lemma~\ref{lem:rank}, \(L\ge k-1\). Thus \(0<S\le1/(k-1)\le1/2\). Let \(P\) be one maximal eigenprojector, \(R=H-aP\), and \(r=\sqrt{S-a^2}>0\). Define
+\[
+ q=\sqrt{(1-S)/S}\ge1,\quad
+ g=\sqrt{a^2+(r-qa)^2},\quad x=a/g,\quad d=(r-qa)/g.
+\]
+Since \(r^2-q^2 a^2=S-a^2/S\ge0\), both \(x,d\ge0\) and \(x^2+d^2=1\). Hence
+\[
+ B=I-xP-(d/r)R
+\]
+is a commuting separable perturbation of Frobenius radius one. Let \(\mu\) be the spectrum of \(HB\); at the removed-index direction it is \(a(1-x)\), and otherwise it is \(l_i(1-dl_i/r)\). In particular every remaining negative \(l_i\) remains negative. Lemma~\ref{lem:gammaframe} supplies \(\mu\in\Gamma_k\). Its trace \(T_\mu=1-ax-rd\) is positive: \(e_1\ge0,e_2\ge0\) imply \(T_\mu^2\ge\sum\mu_i^2>0\).
+
+Set \(v=ad/r\). With \(u=a/r\) and \(z=1-qu\ge0\), \(g=r\sqrt{u^2+z^2}\), so
+\[
+  v=\frac{uz}{\sqrt{u^2+z^2}}
+  \le \frac{\sqrt{u^2+z^2}}{2}
+  \le \frac{u+z}{2}\le\frac12.
+\]
+Also \(x\ge v\) since \(v=x(1-qa/r)\). Every \(\mu_i\le a(1-v)\): at \(P\) this uses \(x\ge v\), and elsewhere it follows from
+\[
+ a(1-v)-l_i(1-dl_i/r)
+  =(a-l_i)(1-(d/r)(a+l_i))\ge0.
+\]
+Each residual factor \(1-dl_i/r\) is at least \(1-v\ge1/2\), giving
+\(S_\mu=\sum_i\mu_i^2\ge (r-ad)^2>0\).
+
+The parameter choice controls the transformed effective rank:
+\[
+  (1-a)^2-q^2r^2=(S-a)^2/S\ge0.
+\]
+As \(1-a>0\), this gives \(1-a\ge qr\) and
+\[
+  g^2-(1-qr)^2=2qr(1-a-qr)\ge0.
+\]
+Hence \(g\ge1-qr\). Since \(ax+(r-qa)d=g\), rearrangement gives \(T_\mu\le q(r-ad)\). Combining the estimates,
+\[
+ \frac{T_\mu^2}{S_\mu}\le q^2=L-1<k-1,\qquad
+ \mu_i T_\mu\le a(1-v)q(r-ad)\le (r-ad)^2\le S_\mu,
+\]
+where the second chain uses \(qa\le r\). Thus \(\mu\) satisfies Lemma~\ref{lem:rank}, contradicting \(T_\mu^2/S_\mu<k-1\). Both cases being impossible, the theorem holds for every \(k\ge3\).
+
+\section{Limitations and verification}
+
+The theorem gives a lower bound for the radius problem posed in \cite[Section VI]{MMGM} for every \(k\). It does not determine the largest possible radius, and does not settle the distinct conjecture concerning positive white-noise rays \(I+\beta\ket{\psi}\bra{\psi}\) in \cite[Conjecture II.1]{Clarisse} or its spectral extension in \cite[Conjecture 1]{AMRS}. In particular our result covers all PSD directions, rather than solely pseudo-pure-state directions with a prescribed amount of white noise. The established separable ball theorem is an explicit proof input.
+
+Theorem~\ref{thm:main} and Corollary~\ref{cor:purity}, including all finite complex local dimensions and arbitrary positive integers \(k\), passed Lean 4.36.0 kernel verification. The exact formal statement of Schmidt number at most \(k\) uses a finite nonnegative sum of projectors onto vectors each expressed as a sum of \(k\) actual product tensors, allowing zero summands. Eleven new modules establish the generalized eigenvalue inequalities, the physical product-frame determinant transfer, compactness and separation of the true cone, and the complete final theorem. The principal endpoints depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The first strict compilation of the new modules succeeded. A fresh strict replay rebuilt all eleven new modules against the pinned, previously checked dependency modules; all eleven passed. The complete source dependency closure and a full replay script are provided. An independent mathematical audit also found no gap.
+
+The formal proof reuses the prior Gurvits--Barnum formal development from the Omega Institute (revision \texttt{421806efbc64}, Apache-2.0), which is explicitly credited. Human peer review has not occurred. A bounded literature check has not located an equivalent earlier arbitrary-\(k\) PSD-relative Frobenius criterion; this is not an exhaustive priority assertion.
+
+\begin{thebibliography}{9}
+\bibitem{TH} B.~M.~Terhal and P.~Horodecki, Schmidt number for density matrices, \emph{Phys. Rev. A} \textbf{61}, 040301(R) (2000).
+\bibitem{GB} L.~Gurvits and H.~Barnum, Largest separable balls around the maximally mixed bipartite quantum state, \emph{Phys. Rev. A} \textbf{66}, 062311 (2002), \href{https://arxiv.org/abs/quant-ph/0204159}{arXiv:quant-ph/0204159}.
+\bibitem{MMGM} B.~Mallick, S.~Mukherjee, N.~Ganguly, A.~S.~Majumdar, Absolute Schmidt number: characterization, detection and resource-theoretic quantification, \href{https://arxiv.org/abs/2604.02439}{arXiv:2604.02439} (2026), Section VI.
+\bibitem{AMRS} J.~Abellanet-Vidal, G.~M\"uller-Rigat, A.~Rico, A.~Sanpera, Bounding the entanglement of a state from its spectrum, \emph{Quantum} \textbf{10}, 2260 (2026), \href{https://doi.org/10.22331/q-2026-11-06-2260}{doi:10.22331/q-2026-11-06-2260}.
+\bibitem{AL} J.~An and S.~Lee, A threshold for maximal Schmidt number from spectrum, \href{https://arxiv.org/abs/2609.34255v2}{arXiv:2609.34255v2} (2026).
+\bibitem{Clarisse} L.~Clarisse, Schmidt balls around the identity, \emph{J. Phys. A: Math. Gen.} \textbf{39}, 4239--4249 (2006), \href{https://arxiv.org/abs/quant-ph/0512012}{arXiv:quant-ph/0512012}.
+\end{thebibliography}
+\end{document}
+
