@@ -60,3 +60,78 @@ The underlying arbitrary finite-dimensional and arbitrary-output construction, P
 The outstanding step is to prove that these physical constraints, combined with the full facet-rank requirement, force an independent Bell-affine relation among the tight vertices or exclude a joint outcome event, or to construct an actual nonviolated proper facet. The integer example rules out an otherwise tempting classical shortcut. No general exclusion and no quantum counterexample are established. Computational searches or isolated finite cases cannot settle the unrestricted problem.
 
 Research assisted by AI. The partial Lean results and exact finite checks are distinguished above; no priority, editorial approval or human peer-review claim is made.
+
+---
+
+## 3 December 2026: coherent measurements and a limit of the two-root method
+
+The full Gill question remains **open**. These are mathematical working arguments, not new Lean-verified theorems or audited priority claims. They explain why substantially stronger necessary conditions do not yet close the general case.
+
+### Independent coherent measurements inside a tight outcome box
+
+Fix a tight scalar deterministic word and another Alice word whose Bob best responses form a product of outcome sets. In the binary scenario, gauge the scalar word to all $+1$, and let $I$ be the changed Alice settings. Write $F$ for Bob settings fixed to the opposite label in the box and $J$ for free Bob settings. For each such setting let $c_j$ be the signed interaction column on $I$ and $E_j=\mathbf1^T c_j$. Define
+$$
+H_j=\operatorname{diag}(c_j)-c_jc_j^T/E_j.
+$$
+When $E_j=0$, the column vanishes by the two-root tie restriction and can be omitted.
+
+An optimal block of arbitrary dimension may use identity projectors for the changed Alice outcomes and Bob's fixed-opposite settings, and completely arbitrary independent orthogonal projectors $Q_j$ on free Bob settings. Append the scalar root as an extra dimension. Let $X_i$ and $Y_j\in\operatorname{im}Q_j$ be real rank-transfer directions into the block. Minimizing the physical Hessian over each $Y_j$ gives
+$$
+\operatorname{tr}(XAX^T)+\sum_{j\in J}\operatorname{tr}(Q_jXH_jX^T),\qquad A=\sum_{j\in F}H_j.
+$$
+Here $X$ has columns $X_i$. Each term follows by completing the square in $\sum_i c_{ij}\langle X_i,Q_jX_i\rangle+E_j\|Y_j\|^2-2\langle Xc_j,Y_j\rangle$.
+
+Nonviolation therefore implies a joint matrix condition:
+$$
+\exists R_j\succeq0:\quad H_j+R_j\succeq0,\qquad A-\sum_{j\in J}R_j\succeq0.
+$$
+All choices $G\succeq0,0\preceq G_j\preceq G$ are realizable as $G=X^TX,G_j=X^TQ_jX$ by independent projective dilations of positive contractions on $\operatorname{im} G$. Normalize $\operatorname{tr}G=1$ and dualize the strictly feasible SDP. This is stronger than testing every subset of free settings with scalar choices.
+
+A state with different scalar/block amplitudes supplies a further rank-one correction. Let $d$ be the vector of changed Alice local response losses at the scalar word, and $f_j,e_j$ the scalar and block Bob losses ($f_j+e_j=2E_j$, $e_j=0$ for free settings). Tightness gives $\sum d_i=\sum_F e_j$. For a scalar/block squared-amplitude ratio $t>0$, the same free matrices remain while the budget becomes
+$$
+A(t)=\frac{t-1}{2}\operatorname{diag}(d)+\sum_F\left[\operatorname{diag}(c_j)-\frac{2t c_jc_j^T}{tf_j+e_j}\right].
+$$
+Set $v=(d-\sum_F e_jc_j/E_j)/2$ and $\gamma=\sum_F e_jf_j/(4E_j)$. Testing $X(t)=X+y\mathbf1^T/(t-1)$ and taking $t\to1$ gives the additional term $2\langle Xv,y\rangle+\gamma\|y\|^2$. Minimizing over $y$ strengthens the budget from $A$ to $A-vv^T/\gamma$ if $\gamma>0$; if $\gamma=0$, $v=0$ is forced.
+
+**Arbitrary outputs.** The same construction allows a projective decomposition $Q_{jb}$ over all Bob maximizing labels $b$ at the block Alice word. Relative to scalar labels $a_i^0,b_j^0$ and block Alice labels $a_i^*$, use the column $c_{jb}$ with entries
+$$
+\frac14[W_{ij}(a_i^*,b)+W_{ij}(a_i^0,b_j^0)-W_{ij}(a_i^*,b_j^0)-W_{ij}(a_i^0,b)].
+$$
+Simultaneously rotate the scalar basis vector towards a sum of mutually orthogonal transfer directions in the chosen label subspaces. Second-order cross terms between distinct labels have zero trace against the fixed Alice block. First-order Alice-Bob terms give the mixed contrasts above. Use half the local payoff losses $d_i,f_{jb},e_j$ (with $e_j$ constant over maximizing labels), giving $E_{jb}=(f_{jb}+e_j)/2=\mathbf1^Tc_{jb}$ and $H_{jb}=\operatorname{diag}(c_{jb})-c_{jb}c_{jb}^T/E_{jb}$. A zero denominator gives the zero matrix by the tied-contrast theorem.
+
+The balanced necessary condition is that there exist symmetric lower envelopes $B_j\preceq H_{jb}$ for all maximizing labels, with $\sum_j B_j\succeq0$. The state-imbalance correction uses augmented matrices
+$$
+M_{jb}=\begin{pmatrix}H_{jb}&-e_jc_{jb}/(2E_{jb})\\-e_jc_{jb}^T/(2E_{jb})&e_jf_{jb}/(4E_{jb})\end{pmatrix},
+\quad M_0=\begin{pmatrix}0&d/2\\d^T/2&0\end{pmatrix}.
+$$
+Specifically $D_j\preceq M_{jb}$ for all maximizing labels and $M_0+\sum_jD_j\succeq0$. The same trace-one SDP argument applies, now with $G_{jb}\succeq0,\sum_bG_{jb}=G$, realized by projective dilations of the resulting POVMs. These are actual quantum perturbation tests, not an assumption that an almost-quantum point is realizable. A global rank contradiction from the tests remains unproved.
+
+### A structural limit even for singleton tight incidence
+
+When all tight deterministic pairs form a matching, consider their diagonal realization with state $\sum_r\alpha_r|rr\rangle$. The slack operator at zero perturbation is diagonal with kernel spanned by the $|rr\rangle$ basis vectors. Its first variation at coordinate $(r,s)$, $r\ne s$, receives only Alice's $r\leftrightarrow s$ rotation from $|ss\rangle$ and Bob's from $|rr\rangle$. The full second variation, including arbitrary state variations, splits into independent unordered root-pair quadratic forms. Local Schmidt reduction in each two-dimensional sector followed by continuity at equal or zero weights reduces these to ordinary two-root Hessians. More dimensions in this diagonal realization do not give new quadratic tests. This does not rule out higher-order or finite quantum changes.
+
+An explicit family shows why two-root Hessians cannot suffice merely by adding full event coverage and full marginal affine rank. For every even $m\ge6$, let Alice have $m$ binary settings and Bob have $n=2^{m-1}$ settings indexed by even-parity signs $g\in\{-1,1\}^m$. The score is
+$$
+\sum_{i,g}g_i a_i b_g+s\sum_g b_g,\qquad
+s=\frac{m(m-3)}{m-1}=m-2-\delta,\quad \delta=\frac2{m-1}.
+$$
+Every Alice word has a unique optimal Bob word, with $b_g=-1$ iff $g$ is at Hamming distance at most one from $-a$. Even-parity Alice words have one negative column and odd ones have $m$. The optimal score is always $K=ns+2(m-s)=ns+2m\delta$. Bob words are distinct: recover Alice's word from the unique negative column or the sum of the $m$ negative columns. Every setting pair has all four joint outcomes. The homogeneous marginal rank is $1+m+n$: the Walsh coefficients of the Bob threshold response on each nonempty frequency of size $k$ are $-2^{1-m}(-1)^k(m+1-2k)$, all nonzero; the constant coefficient is nonzero too. Translates over the even-parity subgroup give one independent combination on each complementary frequency pair, and the constant and $m$ singleton frequencies supply $m+1$ additional independent directions.
+
+**Every tight-pair Hessian is PSD for every partially entangled two-qubit state.** For two Alice words at distance $d$, gauge to the first word and restrict to changed settings. Let $p,q$ be state weights with $p+q=1$, and $f_g,e_g$ their positive local Bob losses. Alice's local losses are $2$ for even words and $2(m-2)$ for odd words. If $c_g$ is the signed changed interaction column and $D$ the weighted Alice loss, the Schur complement is
+$$
+D I_d-4pq\sum_g\frac{c_gc_g^T}{pf_g+qe_g}.
+$$
+This matrix is permutation invariant on the changed Alice coordinates. Its quadratic form on $\mathbf1$ is $\sum_g f_ge_g(p-q)^2/(pf_g+qe_g)\ge0$, by equality of the two classical scores. On $\mathbf1^\perp$, even-even pairs and odd-odd pairs at distance two have only all-positive columns. Odd-odd pairs at even distance $d\ge4$ have two copies of each column $\mathbf1-2e_i$, with interchanged losses, giving an eigenvalue at least $2(m-2)-8/(d-2)\ge0$. For even-odd pairs at odd distance $d\ge3$, putting $t=p/q>0$, positivity reduces to
+$$
+(t+m-2)[t(2d-4-\delta)+\delta]\ge8t.
+$$
+At worst $d=3$; for $m=6$ the difference is the positive quadratic $\frac85t^2-\frac65t+\frac85>0$, and for $m\ge8$ all coefficients are positive. Distance one has no orthogonal complement. Endpoints follow by continuity.
+
+Nevertheless the $m=6$ member has a simple **actual quantum violation**, not detectable by any of the pair Hessians. Here $s=18/5,K=120$. With the maximally entangled qubit pair, take Alice reflections $(Z,-I,X,X,-Z,I)$ with real Pauli matrices $Z,X$. For Bob take $B_g=I$ except the four patterns with $g_2=1,g_6=-1,g_1=-g_5,g_3=g_4$; there take $B_g=(20g_1 Z+21g_3 X)/29$. These are reflections because $20^2+21^2=29^2$. Default score for each pattern is $s-g_2+g_6$, while those four exceptions have score $82/29$ instead of $8/5$. Thus quantum gain over $K$ is exactly
+$$
+4(82/29-8/5)-24/5=16/145>0.
+$$
+
+This family is **not a facet**: only $2^m$ roots, fewer than the required $(m+1)(n+1)-1$ independent homogeneous features. It rules out the proposed shortcut combining pairwise tests, full marginal span, full event coverage and matching incidence. It does not settle Gill. The next step needs the actual full Bell-affine facet rank or quantum tests beyond local quadratic variations.
+
+[Exact checker for the $m=6$ singleton-incidence example](bell-facet-evidence/check_singleton.py) uses only Python standard-library arithmetic.

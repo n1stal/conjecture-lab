@@ -57,3 +57,17 @@ In particular the weights $w_v=d_j^W(v)-r+1$ satisfy $\sum_{v\in W}w_v\le r^2+1$
 - The sparsest-colour conditions alone are insufficient; a single graph can satisfy the independence-number cap, sparse-edge bound, and the bare $(r+1)$-set edge condition without satisfying the desired conclusion. The full simultaneous colour budgets are essential.
 - The small-core argument does not cover $a$ of order $\sqrt r$ or larger. The principal difficulty is a mixture of large-deficit clique classes, repeated two-anchor attachments, and many intermediate deficits. Local orientation or absorption arguments can run out of exact capacity.
 - The next objective is to use the global weight bound and attachment constraints to transfer enough vertices into the high-deficit classes, or to construct a low-weight maximum independent anchor that forces a smaller forbidden core. This is an unresolved step, not a proof of the conjecture.
+
+---
+
+## 3 December 2026: a constraint on clique packings
+
+**Status: open.** This is a working mathematical argument about a hypothetical counterexample, not a proof of Erdős #617. The argument below has not been independently formalized.
+
+Write $W$ for a smallest-by-inclusion set in a sparsest colour graph with $|W|>r\alpha(W)$, and put $a=\alpha(W)$. Then $|W|=ar+1$. Along a sequence with $a/r$ bounded away from zero, the following conditional obstruction rules out one particularly efficient arrangement: **$W$ cannot be partitioned into $a+1$ monochromatic cliques of any sizes.** If $a/r$ stays bounded away from both zero and one, an $(a+1)$-clique packing must leave a positive fraction of $r$ vertices uncovered. The latter is a statement at scale $r$, not at scale $|W|$.
+
+Here is the counting idea. A clique of order $r-d$, with $d=o(r)$, can have at most $(1+o(1))d$ outside vertices adjacent in this colour to all but $o(r)$ of its vertices. Indeed, adjoining $t>d$ outsiders forces at least $(t-d)(r-1)$ edges of other colours as long as the union has at most $2r$ vertices. If all $t$ outsiders are nearly complete to the clique, they cannot supply that many edges once $t$ exceeds $d$ by a fixed proportion. Randomly choosing representatives in the smaller parts then tests whether one vertex can be chosen from *every* part with no edge of the selected colour. When a single small part uses up almost all the outside capacity, a missed edge in one of the nearly full parts gives a second choice that cannot also be blocked.
+
+A separate structural observation narrows what a packing argument must handle. Remove the vertices whose degree in $W$ exceeds $r-1$ by more than $r/100$. Only $O(r)$ are removed under the sparsest-colour edge bound. In the remaining graph, distinct maximal cliques larger than $0.9r$ are disjoint: two nonadjacent remaining vertices have at most $2r/100$ common neighbours, while two overlapping cliques this large would have to share many more. The local clique-size estimate then leaves only $O(r)$ vertices outside the cliques, counting the removed vertices too. Thus there are $a-h$ such cliques with $h$ bounded independently of $r$.
+
+**What is missing:** an $(a-h)$-clique packing with $O(r)$ leftover vertices is not an $(a+1)$-clique packing. The leftover vertices may interact with many cliques. The conditional obstruction does not rule out such configurations or settle the original colouring question.
