@@ -1,0 +1,99 @@
+version: "v0.4"
+project:
+  name: "An outcome-equality Bell facet attaining the no-signalling bound in quantum theory"
+  description: >-
+    An explicit two-party ten-input four-output outcome-equality Bell inequality
+    is a facet both of the 100-dimensional projected local polytope and of the
+    ordinary 960-dimensional local polytope. Its attained local, quantum,
+    no-signalling and signalling maxima are 5, 6, 6, 6, respectively.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph", "math.CO"]
+  msc2020: ["81P45", "52B12", "05C15", "03B35"]
+sources:
+  - title: "Bell inequalities from outcome equalities"
+    authors: ["Ricardo Faleiro", "Flavien Hirsch", "Emmanuel Zambrini Cruzeiro", "Nicolas Gisin"]
+    id: "https://arxiv.org/abs/2603.17030v2"
+    location: "Unnumbered bipartite facet conjecture following equation (8) and the no-signalling saturation observation, Phys. Rev. A 114, 032448 (2026), DOI 10.1103/wccm-zgnl"
+    relationship: "formalizes"
+    note: >-
+      Formalizes and disproves the strict quantum-to-no-signalling clause
+      of the conjecture about all nontrivial bipartite outcome-equality facets;
+      the local-to-quantum gap is positive in this counterexample.
+    author_endorsement: "not-contacted"
+  - title: "Oddities of quantum colorings"
+    authors: ["Laura Mančinska", "David E. Roberson"]
+    id: "https://arxiv.org/abs/1801.03542"
+    location: "Section 3, Lemma 1, and Section 4.3, Lemma 6 of the 2016 publication"
+    relationship: "adapts"
+    note: "The classical/quantum coloring separation on the 14-vertex cone and its orthogonal representation are prior work, not discoveries of this project."
+    author_endorsement: "not-contacted"
+  - title: "On the quantum chromatic number of a graph"
+    authors: ["Peter J. Cameron", "Ashley Montanaro", "Michael W. Newman", "Simone Severini", "Andreas Winter"]
+    id: "https://arxiv.org/abs/quant-ph/0608016"
+    location: "Real four-dimensional orthogonal representations and the quaternion quantum-coloring construction"
+    relationship: "adapts"
+    note: "Prior construction of four-outcome projective measurements from four-dimensional orthogonal representations."
+    author_endorsement: "not-contacted"
+  - title: "State-independent proof of Kochen-Specker theorem with 13 rays"
+    authors: ["Sixia Yu", "C. H. Oh"]
+    id: "https://arxiv.org/abs/1109.4396"
+    location: "The thirteen-ray set"
+    relationship: "adapts"
+    note: "Underlying ray configuration."
+    author_endorsement: "not-contacted"
+status:
+  scope: >-
+    Full counterexample to the universal strict hierarchy in Faleiro et al.;
+    the same inequality is a facet before and after equality projection.
+    No result on Gill's ordinary quantum advantage question or minimal input
+    cardinality is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Python 3 standard-library cross-check"
+  notes: >-
+    Jaime Nistal directed the research. OpenAI Codex agents constructed,
+    formalized, independently checked and documented the argument. Neither
+    the coloring gadget nor the quaternion strategy is claimed as new.
+fidelity:
+  divergences: >-
+    The local behavior set is the actual convex hull of all deterministic
+    full joint distributions. The equality set is its actual linear image,
+    and both exposed-face dimensions are formalized via real affine direction
+    spaces. The complex Born witness is a normalized bipartite pure state with
+    orthonormal local bases. Its exact joint probabilities have uniform marginals.
+    For arbitrary complex finite dimensions the formal quantum class allows
+    arbitrary orthonormal local bases and arbitrary coarse-graining into reported
+    outputs. More general quantum models including general POVMs cannot exceed
+    six because the normalized signalling class already has maximum six, and
+    contain the displayed projective strategy.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Independent AI-assisted source, mathematical and certificate checks, not
+    human peer review or author endorsement. The full-probability extension
+    has an independent exact mod-two proof; the projected certificate has both
+    a kernel-checked elimination proof and an independent mod-1009 rank check.
+alignment:
+  namespace: "OutcomeEquality"
+  statements:
+    - source: "Counterexample to the universal strict hierarchy for nontrivial bipartite outcome-equality facets, including an ordinary full-facet strengthening"
+      lean: "OutcomeEquality.fhzg_strict_gap_counterexample"
+      module: "Solution"
+      status: "complete"
+acknowledgements: >-
+  Faleiro, Hirsch, Zambrini Cruzeiro and Gisin for the projected outcome-equality
+  question. Yu and Oh for the thirteen rays; Mančinska and Roberson for G14;
+  Cameron, Montanaro, Newman, Severini and Winter for the quaternion strategy;
+  Gisin, Méthot and Scarani for the earlier ordinary Magic Square facet
+  (https://arxiv.org/abs/quant-ph/0610175). Lean and Mathlib communities.
+
