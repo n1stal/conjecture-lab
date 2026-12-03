@@ -1,0 +1,743 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LOCC}{\mathrm{LOCC}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Rains}{\mathcal R}
+\title{Exact PPT distillation and entanglement cost of arbitrary cross states}
+\author{Jaime Nistal (Conjecture Lab)\\\small With substantial AI assistance from Codex}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the asymptotic entanglement rates of every state
+\[
+ \rho=\sum_i\proj{\xi_i},\qquad
+ \ket{\xi_i}=\sqrt{\alpha_i}\ket{f,i}+\sqrt{\beta_i}\ket{i,f},
+ \quad \sum_i(\alpha_i+\beta_i)=1,
+\]
+under operations completely preserving positivity of the partial
+transpose. The distillation rate and regularized Rains relative
+entropy have an exact one-variable formula, whereas the approximate
+dilution cost under both PPT-preserving operations and LOCC is
+\(\sum_i(\alpha_i+\beta_i)h_2(\beta_i/(\alpha_i+\beta_i))\).
+Both operational rates are strong-converse thresholds. Irreversibility
+holds precisely when two or more branches have nonzero entanglement.
+The proof uses coherent local-type projections, an exact subnormalized
+tilt, a support certificate, and a complete one-way local preparation
+instrument. We also determine the relative entropy of entanglement
+against PPT and separable comparators at every block length, and
+classify when the single-copy Rains value equals either asymptotic
+endpoint. These results extend, and recover as a special case, the
+uniform rank-two example of Wang and Duan. No LOCC distillation rate
+or exact zero-error dilution formula is asserted.
+\end{abstract}
+
+\section{Model and statements}
+Let both local spaces have the orthonormal basis
+\(f,1,\ldots,m\), where \(m\ge1\).
+Choose nonnegative real arrays \(\alpha,\beta\) with total sum one
+and put
+\begin{equation}\label{eq:state}
+ \ket{\xi_i}=\sqrt{\alpha_i}\ket{f,i}+
+       \sqrt{\beta_i}\ket{i,f},\qquad
+ \rho=\sum_{i=1}^m\proj{\xi_i}.
+\end{equation}
+Local diagonal unitaries remove individual branch phases without
+changing these entanglement measures.
+We take the ordinary trace on complex matrices. The superscript
+\(\Gamma\) is transpose on Bob in the indicated product basis.
+An admissible PPT map is CPTP and has CP transpose conjugate
+\(\Gamma_{\rm out}\Lambda\Gamma_{\rm in}\); this is the completely
+PPT-preserving model, not merely preservation of normalized PPT
+states without an ancilla. Any finite protocol with free PPT
+ancillas, including arbitrary LOCC, is contained in this class.
+The target maximally entangled projector is
+\[
+ \Phi_K=\frac1K\sum_{a,b=1}^K\ket{a,a}\bra{b,b}.
+\]
+Distillation from \(\rho^{\otimes N}\) is measured by the
+overlap with \(\Phi_K\); dilution from \(\Phi_K\) is measured
+by the trace distance to \(\rho^{\otimes N}\).
+A distillation rate \(r\) is achievable if for every
+\(\varepsilon>0\) and all sufficiently large \(N\) there is an
+admissible map to integer \(K\ge e^{N(r-\varepsilon)}\) with
+target overlap at least \(1-\varepsilon\).
+A dilution rate \(r\) is achievable if for every \(\varepsilon>0\)
+and all sufficiently large \(N\) there is an admissible map from
+integer \(1\le K\le e^{N(r+\varepsilon)}\) with trace distance at
+most \(\varepsilon\). The entanglement rates are respectively the
+supremum and infimum of the achievable rates.
+All logarithms, entropies and rates below are in natural units;
+divide by \(\ln2\) for ebits. Write \(h_2(t)=-t\ln t-(1-t)\ln(1-t)\)
+and
+\[
+ \J(n,k)=n\ln n-k\ln k-(n-k)\ln(n-k)\quad(0\le k\le n),
+\]
+using \(0\ln0=0\). An index is \emph{active} if \(\alpha_i\beta_i>0\).
+
+For \(S>0\) set
+\[
+ s_i(S)=\frac{\alpha_i+\beta_i+S-
+   \sqrt{(\alpha_i+\beta_i+S)^2-4\alpha_i\beta_i}}2.
+\]
+If there is an active index, there is a unique solution to
+\begin{equation}\label{eq:root}
+ S=\sum_i s_i(S)>0,\qquad
+ S s_i=(\alpha_i-s_i)(\beta_i-s_i),
+ \quad 0\le s_i\le \min(\alpha_i,\beta_i).
+\end{equation}
+Indeed the active smaller roots decrease continuously and strictly
+from their positive minima at \(S=0\) to zero as \(S\to\infty\);
+inactive roots are identically zero. Hence the sum of the roots
+crosses the strictly increasing left side exactly once.
+For active indices the residuals \(A_i=\alpha_i-s_i\) and
+\(B_i=\beta_i-s_i\) are strictly positive, with \(s_i>0\).
+Set
+\begin{equation}\label{eq:rates}
+ D=\sum_i\left[\alpha_i\ln\frac{\alpha_i}{A_i}
+                  +\beta_i\ln\frac{\beta_i}{B_i}\right],
+ \qquad C=\sum_i\J(\alpha_i+\beta_i,\beta_i).
+\end{equation}
+Zero-probability terms are zero; if there are no active indices
+set \(D=0\).
+
+\begin{theorem}\label{thm:operational}
+For every state~\eqref{eq:state},
+\[
+ E_{D,\PPT}(\rho)=D,\qquad
+ E_{C,\PPT}(\rho)=E_{C,\LOCC}(\rho)=C .
+\]
+For any \(\eta>0\), every PPT distillation map to a target
+\(K\ge e^{N(D+\eta)}\) has overlap tending to zero,
+uniformly over the maps and dimensions. Every PPT dilution
+map from \(K\le e^{N(C-\eta)}\) has trace distance to the
+target tending to one, uniformly over the maps and dimensions.
+Achievability uses an explicit PPT distillation effect and
+an explicit one-way LOCC dilution. Moreover
+\(0\le D\le C\), with \(D<C\) if and only if at least
+two indices are active.
+\end{theorem}
+
+\begin{theorem}\label{thm:entropy}
+Define the Umegaki Rains quantity
+\[
+ \Rains(\rho)=\inf_{\sigma\ge0,\ \|\sigma^\Gamma\|_1\le1}
+                       D_{\rm U}(\rho\Vert\sigma)
+\]
+with the usual extended support convention, and write
+\(\Rains^\infty(\rho)=\lim_{N\to\infty}\Rains(\rho^{\otimes N})/N\).
+For every
+positive integer \(N\),
+\[
+ \Rains^\infty(\rho)=D,\qquad
+ E_R^\PPT(\rho^{\otimes N})=E_R^\SEP(\rho^{\otimes N})=N C.
+\]
+Here the last two infima use normalized PPT or separable comparators.
+The single-copy Rains value satisfies \(\Rains(\rho)=D\) if and only if
+there is at most one active index or every active index is balanced
+(\(\alpha_i=\beta_i\)). In these cases \(\Rains(\rho^{\otimes N})=ND\)
+at every block length.
+Finally let
+\[
+ g_i=\sqrt{\alpha_i\beta_i}\,
+     \frac{\ln\alpha_i-\ln\beta_i}{\alpha_i-\beta_i}
+\]
+for active indices, taking \(g_i=1\) at equality and \(g_i=0\)
+on inactive indices. Then \(\Rains(\rho)=C\) if and only if
+\(\sum_i g_i^2\le1\).
+\end{theorem}
+
+The states in~\eqref{eq:state} also arise as actual single-use
+output states of the general platypus channel family~\cite{platypus}
+with a suitable reference-bearing input.
+Wang and Duan~\cite{wd} proved the irreversibility of asymptotic
+manipulation by completely PPT-preserving operations and determined
+the exact uniform rank-two balanced example (Proposition~3).
+Their Eq.~(11) and subsequent asymmetric examples include
+nonuniform states of the form~\eqref{eq:state}, up to signs.
+The common-balanced support cost certificate already occurs in
+their work. We extend it by a local-type compression, and the
+resulting state-specific formulas cover arbitrary \(m\), arbitrary
+branch weights and arbitrary orientation biases, including
+degenerate and product branches. We make no claim of novelty for
+the known uniform rank-two or pure cases, nor of the general
+nonadditivity of the Rains bound, which was demonstrated in
+\cite{wdnonadd}.
+
+\section{Local types and an exact tilt}
+If no index is active, \(\rho\) is a diagonal separable state:
+both operational rates and all the entropy quantities in the
+statements are zero. Below assume an active index exists.
+Define the positive,
+generally subnormalized operator
+\[
+ \rho'=\sum_i\proj{\xi'_i},\qquad
+ \ket{\xi'_i}=\sqrt{A_i}\ket{f,i}+\sqrt{B_i}\ket{i,f}.
+\]
+Its partial transpose is a nonnegative diagonal on the cross
+support, plus the off-diagonal star from \(\ket{f,f}\) to
+\(\sum_i\sqrt{A_iB_i}\ket{i,i}\). The star has eigenvalues
+\(\pm S\), because \(\sum_i A_iB_i=S^2\). The diagonal has trace
+\(1-2S\). Thus
+\begin{equation}\label{eq:tilt}
+ \|(\rho')^\Gamma\|_1=1.
+\end{equation}
+Let \(t=(k,l)\) be a pair of local type vectors, counting the
+nonflag occurrences \(k_i,l_i\) on Alice and Bob, respectively,
+in a computational-basis word of length \(N\).
+The associated real diagonal product projections \(P_t\)
+are orthogonal and complete. Their number is at most
+\(M_N=(N+1)^{2m}\). Write \(\rho_N=\rho^{\otimes N}\),
+\(X_t=P_t\rho_NP_t\), and \(p_t=\tr X_t\).
+
+The tilted state is obtained from the original by local positive
+diagonal filters. On Bob's label \(i\) the factor is
+\(\sqrt{A_i/\alpha_i}\), on Alice's it is
+\(\sqrt{B_i/\beta_i}\); the flag and zero-probability labels
+use factor one. Put
+\[
+ d_i^A=\ln(\alpha_i/A_i),\quad
+ d_i^B=\ln(\beta_i/B_i)
+\]
+with zero terms defined as above. On each type,
+\begin{equation}\label{eq:filter}
+ P_t(\rho')^{\otimes N}P_t
+     =e^{-\sum_i(l_i d_i^A+k_i d_i^B)}X_t .
+\end{equation}
+Compression by \(P_t\) commutes with \(\Gamma\).
+The trace norm is contractive under compression and multiplicative
+on tensor products, so~\eqref{eq:tilt} yields
+\begin{equation}\label{eq:norm}
+ \|X_t^\Gamma\|_1\le
+      e^{\sum_i(l_i d_i^A+k_i d_i^B)}.
+\end{equation}
+
+The actual \(p_t\) distribution is induced by independently drawn
+cross categories of weights \(\alpha_i,\beta_i\).
+Call a type \(\delta\)-typical when
+\(|k_i/N-\beta_i|,|l_i/N-\alpha_i|\le\delta\) for each \(i\).
+For one Bernoulli indicator of mean \(p\), the moment bound
+\(\ln(1+p(e^u-1))\le p u+u^2\) for \(|u|\le1\) follows
+from the exponential series and \(\ln(1+x)\le x\).
+Apply exponential Markov with \(h=\min(\delta/2,1/2)\)
+to both signs and all \(2m\) indicators:
+\begin{equation}\label{eq:tail}
+ \sum_{\text{atypical }t}p_t\le 4m e^{-h\delta N/2}.
+\end{equation}
+This is only a distribution of the original state, with no
+hypothesis on subsequent operations.
+
+\section{Distillation: converse and attainment}
+The elementary pinching inequality is
+\(\rho_N\le M_N\sum_t X_t\); it follows by applying the
+Gram-matrix Cauchy--Schwarz inequality to the block vector of
+any test ket. For an arbitrary admissible map \(\Lambda\),
+its output overlap on a positive \(X_t\) is bounded by
+\begin{equation}\label{eq:overlap}
+ \tr(\Phi_K\Lambda(X_t))\le
+       \min\{p_t,\ \|X_t^\Gamma\|_1/K\}.
+\end{equation}
+For the second bound, use the swap \(K\Phi_K^\Gamma\) of
+operator norm one and contractivity of the Hermitian trace norm under
+the CP TP transpose conjugate of \(\Lambda\).
+Let \(L=\sum_i(d_i^A+d_i^B)\). Choose
+\(\delta=\eta/[2(1+L)]\). The exponent in~\eqref{eq:norm}
+is at most \(N(D+\eta/2)\) on typical types.
+Consequently, for \(K\ge e^{N(D+\eta)}\),
+\begin{equation}\label{eq:distill-converse}
+ \tr(\Phi_K\Lambda(\rho_N))
+ \le M_N^2 e^{-N\eta/2}+4m M_N e^{-h\delta N/2}.
+\end{equation}
+In the no-active case the original state is separable and every
+PPT output has overlap at most \(1/K\). Both cases establish
+the uniform strong converse.
+
+For achievability put \(y_i=\sqrt{s_i/S}\). Then \(\sum_i y_i^2=1\)
+and \(0\le y_i\le1\). On the actual cross blocks define
+\[
+ W=\sum_i\bigl(\proj{f,i}+\proj{i,f}
+ +y_i(\ket{f,i}\bra{i,f}+\ket{i,f}\bra{f,i})\bigr).
+\]
+Its block eigenvalues are \(1\pm y_i\), so \(W\ge0\).
+The transpose \(W^\Gamma\) has a unit-norm star disjoint from
+the diagonal cross projection, hence
+\(\|W^\Gamma\|_\infty=1\). For each type define
+\begin{equation}\label{eq:row}
+ L_t=\prod_i\sum_{j=0}^{\min(k_i,l_i)}
+             \binom{k_i}{j}\binom{l_i}{j}y_i^{2j},
+ \qquad E_t=P_tW^{\otimes N}P_t/L_t .
+\end{equation}
+These matrices have a direct orientation interpretation.
+Fix a label word \(i_1,\ldots,i_N\).
+Within its type \(t\), a row is indexed by a choice of which
+of the cross positions is at Alice. The number of columns
+with \(j\) flips in each orientation of label \(i\) is exactly
+\(\binom{k_i}{j}\binom{l_i}{j}\); their matrix element is
+\(y_i^{2j}\), with independent factors for distinct labels.
+Thus the nonzero rows have constant sum \(L_t\).
+The compressed nonnegative symmetric matrix has spectral radius
+at most this row sum and is positive. This gives
+\(0\le E_t\le P_t\).
+The actual compressed target ket for a fixed label word has
+constant amplitude in its orientation block, and therefore
+lies in the eigenvalue-one subspace of \(E_t\).
+In particular \(\tr(E_t X_t)=p_t\).
+Real local compression gives
+\(-P_t/L_t\le E_t^\Gamma\le P_t/L_t\).
+
+For a desired dimension \(K\ge2\), sum \(E_t\) over the
+types with \(L_t\ge K\), obtaining \(E\).
+By the orthogonal product supports,
+\(0\le E\le I\) and \(-I/K\le E^\Gamma\le I/K\).
+The isotropic map
+\[
+ \Lambda_E(X)=\tr(EX)\Phi_K+
+        \tr((I-E)X)\frac{I-\Phi_K}{K^2-1}
+\]
+is CPTP, and its transpose conjugate is CP. Indeed the
+latter prepares the normalized symmetric or antisymmetric
+projector using the respective positive effects
+\((I+K E^\Gamma)/2\) and \((I-K E^\Gamma)/2\) after
+the equivalent normalization in the two swap sectors.
+Explicitly its coefficients against the unnormalized projectors
+\((I\pm F)/2\) are
+\(\tr((I\pm K E^\Gamma)X)/(K(K\pm1))\).
+The overlap attained on \(\rho_N\) is \(\sum_{L_t\ge K}p_t\).
+This is the standard physical PPT test construction~\cite{rains}.
+
+For integers \(0\le j\le n\),
+\[
+ e^{\J(n,j)}/(n+1)\le\binom nj\le e^{\J(n,j)} .
+\]
+The lower bound follows by noting that the binomial law with
+parameter \(j/n\) attains its maximum at \(j\); the upper is its
+probability bound at \(j\). Endpoint cases are immediate.
+In~\eqref{eq:row} use \(j_i=\lfloor Ns_i\rfloor\).
+The strict active margins ensure validity for all sufficiently
+typical large-\(N\) types; inactive \(j_i=0\).
+Continuity and homogeneity of \(\J\), bounded rounding error,
+and the binomial lower bound show uniformly on these types
+\[
+ \frac{\ln L_t}{N}\ \ge\
+ \sum_i\{\J(\alpha_i,s_i)+\J(\beta_i,s_i)
+           +s_i\ln(s_i/S)\}-o(1)-o_\delta(1).
+\]
+The sum is exactly \(D\), by expansion and the relation
+\(A_iB_i=S s_i\); inactive terms vanish.
+Choosing fixed small enough \(\delta\), all typical types are
+accepted whenever \(K\le e^{N(D-\eta)}\) and \(N\) is large.
+The error bound~\eqref{eq:tail} proves achievability of every
+rate below \(D\). The endpoint belongs to the operational
+rate set (which permits vanishing rate slack).
+The trivial dimension \(K=1\) covers zero rate.
+
+\section{Dilution: a physical support obstruction}
+Define the balanced cross projector and its certificate
+\[
+ P=\frac12\sum_i(\ket{f,i}+\ket{i,f})(\bra{f,i}+\bra{i,f}),
+ \ \ d=\sum_i\ket{i,i},\ \
+ Y=\tfrac12(X_{\rm cross}+\proj{f,f}+\proj d),
+\]
+where \(X_{\rm cross}\) projects onto the entire computational
+cross support. Directly,
+\[
+ Y-P^\Gamma=\tfrac12\proj{u_-},\qquad
+ Y+P^\Gamma=X_{\rm cross}+\tfrac12\proj{u_+},
+ \qquad u_\pm=\ket{f,f}\pm d.
+\]
+Moreover \(Y^\Gamma=(X_{\rm cross}+\proj{f,f}+F_{\rm labels})/2\),
+a direct sum of norm-\(1/2\) blocks. Thus
+\(\pm P^\Gamma\le Y\) and \(\|Y^\Gamma\|_\infty=1/2\).
+Tensoring the positive sum and difference inequalities gives
+\(\pm(P^\Gamma)^{\otimes N}\le Y^{\otimes N}\).
+
+For a physically valid cross type \(t=(k,l)\) let
+\(d_t=\prod_i\binom{k_i+l_i}{k_i}\).
+A fixed label word of counts \(k_i+l_i\) has exactly \(d_t\)
+orientations of this type. Let \(Q_t\) be the projector on
+the sum of their uniform coherent rays, one orthogonal ray per
+compatible label word. Expansion gives the matrix identity
+\[
+ P_tP^{\otimes N}P_t=(d_t/2^N)Q_t.
+\]
+The actual \(X_t\) is supported in \(Q_t\) since its ket amplitudes
+are constant within each such block.
+With \(Y_t=(2^N/d_t)P_tY^{\otimes N}P_t\), real product compression
+then gives
+\[
+ \pm Q_t^\Gamma\le Y_t,\qquad
+ \|Y_t^\Gamma\|_\infty\le1/d_t .
+\]
+Therefore every normalized PPT state \(\sigma\) has
+\begin{equation}\label{eq:ppt-cost-overlap}
+ \tr(Q_t\sigma)=\tr(Q_t^\Gamma\sigma^\Gamma)
+        \le\tr(Y_t^\Gamma\sigma)\le1/d_t.
+\end{equation}
+Invalid cross types have \(Q_t=0\) and need not be included.
+The binomial lower estimate implies
+\(\ln d_t/N\ge C-\eta/2\) on sufficiently typical large-\(N\)
+types. Sum \(Q_t\) over them to obtain the physical test \(Q\)
+with
+\[
+ \tr(Q\rho_N)\to1,\qquad
+ \sup_{\sigma\ {\rm PPT}}\tr(Q\sigma)\le
+       M_N e^{-N(C-\eta/2)} .
+\]
+The error in the first assertion decays as~\eqref{eq:tail}.
+This is a coherent support test, not a test of only the
+classical occupations.
+
+For any PPT dilution map from \(\Phi_K\), put
+\(\tau_K=K^{-1}\sum_a\proj{a,a}\).
+Since \(\Phi_K\le K\tau_K\), the output on \(\Phi_K\)
+passes \(Q\) with probability at most
+\(K M_N e^{-N(C-\eta/2)}\), because the output on the normalized
+separable \(\tau_K\) remains normalized PPT. For
+\(K\le e^{N(C-\eta)}\) this vanishes uniformly. The operational
+trace distance is at least the difference of the two probabilities,
+so the distance tends to one. If \(C=0\), no negative rate is
+possible as \(K\ge1\).
+
+\section{Explicit one-way dilution}
+For completeness, the matching upper bound needs only a
+finite ensemble of truncated pure kets. In the label-word
+decomposition of \(\rho_N\), each unnormalized ket \(v_f\)
+has a Schmidt expansion in its cross orientation basis:
+distinct orientations of a fixed label word give distinct
+computational words on each side. Split
+\(v_f=u_f+w_f\) into its \(\delta\)-typical and atypical
+orientation parts. These have disjoint supports in the same
+Schmidt bases. The sum of the squared norms of all \(w_f\)
+is the atypical mass \(b_N\), bounded by~\eqref{eq:tail}.
+For sufficiently typical types and large \(N\), the binomial
+\emph{upper} estimate and continuity of \(\J\) give
+\(d_t\le e^{N(C+\eta/2)}\) for each type. Hence every
+\(u_f\) has Schmidt rank at most
+\(M_N e^{N(C+\eta/2)}\).
+Form the normalized state
+\[
+ \widetilde\rho_N=\sum_f\proj{u_f}+ b_N\proj{z},
+\]
+where \(z\) is any fixed computational product ket.
+An elementary coherent-tail estimate controls the error without
+assuming normalization of individual branches. For \(\gamma>0\),
+\[
+ \pm(\ket u\bra w+\ket w\bra u)\le
+                 \gamma\proj u+\gamma^{-1}\proj w,
+\]
+by expanding the outer products of
+\(\sqrt{\gamma}u\pm w/\sqrt{\gamma}\).
+Applying every effect \(0\le E\le I\) and summing gives
+\[
+ \sup_{0\le E\le I}|\tr(E(\widetilde\rho_N-\rho_N))|
+           \le\gamma+(2+\gamma^{-1})b_N .
+\]
+The left side is the trace distance, since both states are
+normalized. It tends to zero after suitable \(\gamma\to0\).
+
+An arbitrary finite ensemble of unnormalized pure kets
+of Schmidt rank at most \(K\), whose summed squared norm is one,
+is preparable by a single one-way LOCC instrument from \(\Phi_K\).
+For a ket indexed by \(f\) with its Schmidt amplitudes
+\(a_{f,j}\) padded to length \(K\), Alice uses the diagonal
+measurement with Kraus operators
+\(\mathrm{diag}(a_{f,j+s})\), cyclic shifts \(s\in\mathbb Z/K\).
+Summed over \(f,s\), their adjoint products give identity.
+Alice communicates \((f,s)\). Both sides cyclically relabel
+and isometrically embed the occupied Schmidt basis, extending any
+unused basis vectors by a replacement operation on their orthogonal
+complement. These local operations are complete; padded zero
+indices do not contribute to the target ket. On \(\Phi_K\)
+each fixed message contributes \(K^{-1}\proj{v_f}\),
+so summing the \(K\) shifts gives the desired ensemble exactly.
+This also works for zero-norm branches, avoiding divisions.
+For any rate with slack above \(C\), choose
+\(K=\lfloor e^{N(C+\eta)}\rfloor\), which eventually exceeds
+the rank bound on every \(u_f\). The one-way preparation above
+produces \(\widetilde\rho_N\), proving the \(\LOCC\) upper
+bound and completing the operational theorem.
+
+For irreversibility, put \(s_i^0=\alpha_i\beta_i/(\alpha_i+\beta_i)\)
+on active indices. The summand in \(D\) is strictly increasing
+in \(s_i\) and at \(s_i^0\) equals the corresponding summand
+in \(C\). Equation~\eqref{eq:root} gives \(s_i\le s_i^0\),
+with equality precisely when \(S=s_i\).
+If another index is active then \(S>s_i\) and all active
+summands strictly decrease. Thus \(D=C\) exactly when
+there are at most one active index, as claimed in
+Theorem~\ref{thm:operational}.
+
+\section{Relative entropy quantities}
+For the regularized Rains value, keep the type projectors from
+Section~2 and set
+\[
+ \bar\rho_N=\sum_tP_t\rho_NP_t,\qquad
+ \sigma_N=\sum_t P_t(\rho')^{\otimes N}P_t .
+\]
+The local pinching commutes with partial transpose and is CPTP,
+hence \(\|\sigma_N^\Gamma\|_1\le1\) by~\eqref{eq:tilt}.
+Equation~\eqref{eq:filter} gives equal supports on every type
+block and makes \(\sigma_N\) proportional to \(\bar\rho_N\)
+there. The pinching order contains the support of \(\rho_N\)
+in that of \(\bar\rho_N\). Consequently
+\[
+ D_{\rm U}(\rho_N\Vert\sigma_N)
+ = N D+S(\bar\rho_N)-S(\rho_N)\le N D+\ln M_N,
+\]
+using the exact iid first moments and the pinching entropy bound.
+The latter follows directly from \(\rho_N\le M_N\bar\rho_N\)
+and operator monotonicity of the logarithm on the support.
+Conversely, take the achieving PPT distillation test of
+Section~3. Any positive Rains comparator remains in the
+Rains feasible set under the map and has overlap at most \(1/K\).
+Binary relative entropy data processing gives
+\(D_{\rm U}(\rho_N\Vert\sigma)\ge F\ln K-h_2(F)\), where
+\(F\) is the achieved overlap and the subnormalized comparator
+is treated by normalizing and subtracting its log trace.
+Taking the infimum, \(F\to1\), proves
+\(\Rains^\infty=D\). This does not assume a general equality
+between regularized Rains and PPT distillation; see the
+distinction in~\cite{lami}.
+
+For the normalized PPT relative entropy use the test \(Q\)
+from Section~4. Its target acceptance \(p_N\to1\) and its uniform
+comparator acceptance bound imply
+\[
+ D_{\rm U}(\rho_N\Vert\sigma)\ge
+      p_N[N(C-\eta)-\ln M_N]-h_2(p_N)
+\]
+for every normalized PPT \(\sigma\).
+The regularized lower bound is \(C\) after \(\eta\downarrow0\).
+The separable diagonal comparator
+\(\tau=\sum_i(\alpha_i\proj{f,i}+\beta_i\proj{i,f})\)
+has \(D_{\rm U}(\rho\Vert\tau)=C\) by direct evaluation.
+Tensoring it proves the upper bound \(NC\) at every block
+length. Subadditivity on tensor powers shows the lower bound
+holds at each \(N\): a strict deficit at a fixed length could
+be repeated at all its multiples, contradicting the regularized
+lower bound. The PPT and separable relative entropies are thus
+both exactly \(NC\).
+
+\section{Single-copy Rains equality classification}
+We give explicit details of the distinction between the two
+entropic endpoints. The Rains feasible set is compact
+(\(\tr\sigma\le\|\sigma^\Gamma\|_1\le1\)), and the extended
+relative entropy is lower semicontinuous with a finite feasible
+value at \(\tau\); a minimizer exists. Twirl a comparator by
+the same diagonal phases on both parties, fixing the flag.
+The target is invariant, and feasibility is preserved by
+convexity and local-unitary invariance. Relative entropy cannot
+increase. The twirled comparator has separate cross blocks
+\[
+ \sigma_i=\begin{pmatrix}x_i&z_i\\\bar z_i&y_i\end{pmatrix},
+ \qquad x_i,y_i\ge0,\quad |z_i|^2\le x_iy_i.
+\]
+Deleting other sectors leaves the objective unchanged and
+preserves feasibility. To see this, pair the partial transpose
+with the dual Hermitian contraction equal to identity on the
+cross support and the sign of its star, zero on the remaining
+orthogonal directions. This gives the lower bound
+\[
+ \sum_i(x_i+y_i)+2\|z\|_2\le1
+\]
+on every feasible comparator. After deletion this is exactly
+the partial-transpose trace norm (the diagonal plus the star).
+For inactive occupied branches one may reduce to the single
+occupied basis state by Jensen for its diagonal log expectation.
+In active branches \(x_i,y_i>0\) for finite objective.
+
+The local type pinching on repeated tensor powers gives a
+one-copy lower bound without presupposing its optimizer.
+Within a fixed label word and type \(t=(k,l)\) the compressed
+target's eigenvalue is
+\[
+ \prod_i\alpha_i^{l_i}\beta_i^{k_i}\binom{l_i+k_i}{k_i}.
+\]
+The same uniform orientation vector is an eigenvector of the
+compressed comparator, of eigenvalue
+\[
+ \prod_i\sum_j\binom{l_i}{j}\binom{k_i}{j}
+                  x_i^{l_i-j}y_i^{k_i-j}|z_i|^{2j};
+\]
+here matched opposite flips cancel all complex phases.
+For fixed comparator write \(z_i=|z_i|\) in the following
+scalar expression:
+\begin{align*}
+ H(u,v;r)&=\sum_i\bigl[
+       \J(u_i,r_i)+\J(v_i,r_i)
+       +(u_i-r_i)\ln x_i+(v_i-r_i)\ln y_i+2 r_i\ln z_i\bigr],\\
+ H_*(u,v)&=\max_{0\le r_i\le\min(u_i,v_i)} H(u,v;r).
+\end{align*}
+A zero-\(z_i\) term permits only \(r_i=0\).
+Zero target categories are deleted in the empirical averages.
+The binomial upper and lower estimates bound the two normalized
+log eigenvalues by the corresponding continuous expressions,
+up to \(O(m\ln(N+1)/N)\). Continuity of \(H_*\) follows by
+substituting \(r_i=t_i\min(u_i,v_i)\), \(t_i\in[0,1]\), and
+uniform continuity on the compact domain, with the affine formula
+when \(z_i=0\). The empirical probabilities converge to
+\((\alpha,\beta)\) under the exact diagonal iid law.
+Data processing of \(N D_{\rm U}(\rho\Vert\sigma)\) under this
+pinching therefore gives
+\begin{equation}\label{eq:one-lower}
+ D_{\rm U}(\rho\Vert\sigma)\ge
+       \sum_i(\alpha_i\ln\alpha_i+\beta_i\ln\beta_i)
+                      +C-H_*(\alpha,\beta).
+\end{equation}
+
+Put \(t_i=\alpha_i\beta_i/(\alpha_i+\beta_i)\),
+\(Z_i=\sqrt{A_iB_i}>0\) and
+\(\mu_i=(t_i-s_i)/(A_i B_i)\) on active indices.
+All \(\mu_i\ge0\), and they are positive if at least two indices
+are active. Regard the maximand \(H\) at \(u=\alpha,v=\beta\)
+as a function of \((r,x,y,z)\).
+It is jointly concave, being a sum of logarithmic perspectives:
+for example the variable terms are
+\[
+ (\alpha_i-r_i)\ln\frac{x_i}{\alpha_i-r_i}
+ +(\beta_i-r_i)\ln\frac{y_i}{\beta_i-r_i}
+ +2r_i\ln\frac{z_i}{r_i}.
+\]
+The tangent inequality for \(a\ln(b/a)\) follows directly
+from \(\ln t\le t-1\), including boundary extensions.
+At the point \((t,A,B,Z)\) the \(r\)-derivative vanishes.
+The \(x,y,z\)-derivatives are, respectively,
+\(1-\mu_i B_i,\ 1-\mu_i A_i,\ 2Z_i/S+2\mu_iZ_i\).
+On inactive occupied branches the single derivative is one.
+Summing the tangent gives
+\begin{align}
+ H(\alpha,\beta;r)-H(\alpha,\beta;t)|_{(A,B,Z)}
+ &\le \sum_i(x_i+y_i-A_i-B_i)+
+             2\langle Z,z-Z\rangle/S \nonumber\\
+ &\quad-\sum_{\rm active}\mu_i(B_i x_i+A_i y_i-2Z_i z_i).
+ \label{eq:tangent}
+\end{align}
+Inactive absent coordinates are zero.
+The first line is nonpositive by the supporting inequality
+for the norm feasibility constraint, using \(\|Z\|_2=S\).
+Each term of the last sum is nonnegative before its minus sign
+by \(|z_i|\le\sqrt{x_i y_i}\).
+Direct expansion at \((t,A,B,Z)\) gives
+\(H=C+\sum_i(\alpha_i\ln A_i+\beta_i\ln B_i)\).
+Taking the maximum in \(r\) and using~\eqref{eq:one-lower}
+establishes the stronger bound
+\[
+ D_{\rm U}(\rho\Vert\sigma)\ge
+ D+\sum_{\rm active}\mu_i(B_i x_i+A_i y_i-2Z_i|z_i|).
+\]
+If there are two active indices and one is unbalanced, its
+\(\mu_i>0\) and the bracket is strictly positive at every
+finite-objective comparator. Indeed equality forces a rank-one
+block with ratio \(x_i/y_i=A_i/B_i\), whereas target support
+containment forces ratio \(\alpha_i/\beta_i\); equality of
+these ratios with \(s_i>0\) is possible only in the balanced case.
+Apply this to the attained minimizer. Otherwise, if at most
+one active index, \(D=C\) and the diagonal comparator is optimal.
+If every active index is balanced, the tilted state
+\(\rho'\) shares each occupied target ray and its relative
+entropy is \(D\); it is feasible by~\eqref{eq:tilt}.
+This proves the first classification and all-block additivity
+by tensoring and the regularized value.
+
+For the criterion for \(\Rains(\rho)=C\), the diagonal comparator
+\(\tau\) is strictly positive on each occupied block.
+The convex objective's derivative there has diagonal coefficients
+\(-1\) and off-diagonal real coefficient \(-2g_i\).
+This follows from the divided difference
+\((\ln\alpha_i-\ln\beta_i)/(\alpha_i-\beta_i)\) of the matrix
+logarithm. Supporting hyperplanes for the Rains problem are
+standard~\cite{girard}. The global supporting inequality is
+\[
+ D_{\rm U}(\rho\Vert\sigma)\ge
+ C+1-\sum_i(x_i+y_i)-2\sum_i g_i\operatorname{Re}z_i .
+\]
+When \(\|g\|_2\le1\), feasibility and Cauchy--Schwarz make
+this at least \(C\).
+If \(\|g\|_2>1\), perturb \(\tau\) by a zero-diagonal
+matrix \(\epsilon H\) with real off-diagonal \(g_i\) on
+active blocks, then normalize by \(1+2\epsilon\|g\|_2\).
+For small positive \(\epsilon\) every occupied block is PSD
+and the exact Rains norm is one.
+The one-sided derivative of the relative entropy is
+\(-2\|g\|_2^2+2\|g\|_2<0\), so the Rains value is less
+than \(C\). This completes Theorem~\ref{thm:entropy}.
+
+\section{Known cases and scope}
+If \(\alpha_i=\beta_i=p_i/2\), the cost is \(\ln2\), and
+\eqref{eq:root}--\eqref{eq:rates} provide exact distillation
+and additive Rains values for all profiles \(p\).
+For \(p_i=1/m\), \(D=\ln(1+1/\sqrt m)\).
+A common unitary on the nonflag label subspace acts on the
+balanced span by that unitary. Thus any density supported
+on this span (including cross-label coherence) can be reduced
+to the balanced profile by its spectral decomposition.
+The antisymmetric sign choice is locally equivalent.
+In particular the uniform two-branch state recovers
+Wang--Duan Proposition~3. Their asymmetric two-branch
+family has \(\alpha_i=a/2,\ \beta_i=(1-a)/2,\ i=1,2\).
+The formulas now imply strict irreversibility throughout
+\(0<a<1\), not merely an interval near \(1/2\).
+The general Rains nonadditivity result is prior work~\cite{wdnonadd};
+our classification concerns this specific physical family only.
+
+\paragraph{Verification and disclosure.}
+The operational theorem is formalized in Lean on finite complex
+matrices, actual partial transpose and completely positive maps
+defined through their Choi matrices. The rate definitions use the
+physical tensor-state input, target maximally entangled projector,
+and arbitrary PPT maps. The one-way preparation uses explicitly
+complete local Kraus operators, not a surrogate for LOCC. Trace
+distance is represented by the variational all-effects test
+predicate (the usual operational characterization for density
+matrices). The entropy quantities of Theorem~\ref{thm:entropy}
+are a separate mathematical derivation and are not included
+in the operational Lean endpoint. The independently audited proof notes and source replay
+accompany the formal development. The main theorem is
+\texttt{PlatypusPPT.General.Cross.cross\_operational\_complete};
+the root characterization and both uniform strong converses
+are separate declarations. The research and formalization
+received substantial AI assistance. Independent AI mathematical
+audits are not external peer review, and the priority search
+is not exhaustive.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{wd}
+X. Wang and R. Duan,
+Irreversibility of asymptotic entanglement manipulation under
+quantum operations completely preserving positivity of partial
+transpose, \emph{Phys. Rev. Lett.} \textbf{119}, 180506 (2017).
+\href{https://arxiv.org/abs/1606.09421}{arXiv:1606.09421v3}.
+\bibitem{wdnonadd}
+X. Wang and R. Duan, Nonadditivity of Rains' bound for
+distillable entanglement, \emph{Phys. Rev. A} \textbf{95}, 062322
+(2017). \href{https://arxiv.org/abs/1605.00348}{arXiv:1605.00348}.
+\bibitem{rains}
+E. M. Rains, A semidefinite program for distillable entanglement,
+\emph{IEEE Trans. Inf. Theory} \textbf{47}, 2921--2933 (2001).
+\href{https://arxiv.org/abs/quant-ph/0008047}{arXiv:quant-ph/0008047}.
+\bibitem{girard}
+M. Girard, G. Gour and S. Friedland,
+On convex optimization problems in quantum information theory,
+\emph{J. Phys. A} \textbf{47}, 505302 (2014).\ \href{https://arxiv.org/abs/1402.0034}{arXiv:1402.0034v2}.
+\bibitem{lami}
+L. Lami, On PPT entanglement distillation,
+\href{https://arxiv.org/abs/2610.12454}{arXiv:2610.12454} (2026).
+\bibitem{platypus}
+F. Leditzky et al., The platypus of the quantum channel zoo,
+\emph{IEEE Trans. Inf. Theory} \textbf{69}, 3825--3849 (2023).\ \href{https://arxiv.org/abs/2202.08380}{arXiv:2202.08380v2}.
+
+\end{thebibliography}
+\end{document}

@@ -1950,16 +1950,16 @@
       "kind": "Full original open question",
       "source": "https://arxiv.org/abs/quant-ph/0702021v2",
       "location": "Section III.C, question 2; published Springer chapter 2009",
-      "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
-      "project": "research/gisin-one-pr-box",
+      "commit": "7e15c2f657d6010c46497105ee3bcbfc8cc61791",
+      "project": "PalomarPackages/GisinOnePR",
       "theorems": [
-        "AllPartialPR.all_partial_no_one_PR"
+        "AllPartialPR.palomar_main_result"
       ],
-      "preflight": null,
+      "preflight": 47222425408,
       "priority": 1,
       "proof": "PROOF.md",
-      "lean": "lean/PRSolution.lean",
-      "verification": "local_lean_checked",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
       "date": "2026-12-03"
     },
     {
@@ -2009,17 +2009,16 @@
       "kind": "Full intended positive-order conjectures; one grouped result",
       "source": "https://doi.org/10.37236/582",
       "location": "Conjectures 2 (p. 9) and 4 (p. 13), 2011",
-      "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
-      "project": "research/falgas-ravry-critical-weight",
+      "commit": "e20e50433fd4091ae8129d4b56057c4a40f9af5e",
+      "project": "PalomarPackages/FalgasRavryCriticalWeight",
       "theorems": [
-        "FalgasRavry.paper_conjecture_two",
-        "FalgasRavry.paper_conjecture_four"
+        "FalgasRavry.palomar_main_result"
       ],
-      "preflight": null,
+      "preflight": 47220911044,
       "priority": 1,
       "proof": "README.md",
-      "lean": "lean/FRPaper.lean",
-      "verification": "local_lean_checked",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
       "date": "2026-12-03"
     },
     {
@@ -2180,6 +2179,25 @@
       "priority": 25,
       "proof": "README.md",
       "lean": "lean/FullStatement.lean",
+      "verification": "local_lean_checked",
+      "date": "2026-12-03"
+    },
+    {
+      "id": "cross-state-entanglement",
+      "title": "Exact arbitrary-profile cross-state entanglement distillation and dilution",
+      "scope": "For every finite nonnegative cross-state branch profile, determine the exact completely PPT-preserving distillable rate, PPT and LOCC approximate cost, and uniform strong-converse thresholds. One-way LOCC achieves cost; irreversibility holds exactly when at least two branches have positive entanglement. Wang–Duan’s known special cases credited. Rains/REE companion results are mathematical proofs not fully Lean checked; no LOCC distillation or zero-error dilution claim.",
+      "kind": "Exact all-profile operational theorem extending known special cases",
+      "source": "https://arxiv.org/abs/1606.09421v3",
+      "location": "Wang–Duan 2017, Propositions 2–3, prior uniform two-branch balanced case and restricted asymmetry",
+      "commit": "39314ef4cf8f8a7965a18c8412bbac940f18ee29",
+      "project": "research/cross-state-entanglement",
+      "theorems": [
+        "PlatypusPPT.General.Cross.cross_operational_complete"
+      ],
+      "preflight": null,
+      "priority": 3,
+      "proof": "MATHEMATICAL-PROOF.md",
+      "lean": "lean/CrossSolution.lean",
       "verification": "local_lean_checked",
       "date": "2026-12-03"
     }
@@ -2554,6 +2572,20 @@
         "note": "The exact displayed quantum theorem correction recovers their prior classical obstruction; no novel classical disproof claimed. Full citation in paper.",
         "url": "https://doi.org/10.1109/ISIT.2016.7541363"
       }
+    ],
+    "cross-state-entanglement": [
+      {
+        "name": "Wang–Duan",
+        "role": "Prior exact uniform two-branch balanced case and cost/gap proof",
+        "url": "https://arxiv.org/abs/1606.09421v3",
+        "note": "Original known support certificate generalized; known special cases not claimed new."
+      },
+      {
+        "name": "Leditzky and coauthors",
+        "role": "Related cross-state channel representation",
+        "url": "https://arxiv.org/abs/2202.08380v2",
+        "note": "Further prior work and explicit attribution in the new manuscript."
+      }
     ]
   },
   "prior_versions": {
@@ -2598,6 +2630,33 @@
           "PlaneDeg.liwski_mohammadi_prebet_affine_order_two"
         ],
         "title": "Original verified proof before exact 2020 projective-coloring attribution correction"
+      }
+    ],
+    "gisin-one-pr-box": [
+      {
+        "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
+        "project": "research/gisin-one-pr-box",
+        "proof": "PROOF.md",
+        "lean": "lean/PRSolution.lean",
+        "theorems": [
+          "AllPartialPR.all_partial_no_one_PR"
+        ],
+        "preflight": null,
+        "title": "Canonical public proof and manuscript before independent hosted registry-port check"
+      }
+    ],
+    "falgas-ravry-critical-weight": [
+      {
+        "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
+        "project": "research/falgas-ravry-critical-weight",
+        "proof": "README.md",
+        "lean": "lean/FRPaper.lean",
+        "theorems": [
+          "FalgasRavry.paper_conjecture_two",
+          "FalgasRavry.paper_conjecture_four"
+        ],
+        "preflight": null,
+        "title": "Canonical public proof and manuscript before independent hosted registry-port check"
       }
     ]
   },
