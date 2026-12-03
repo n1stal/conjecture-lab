@@ -1,0 +1,186 @@
+version: v0.4
+project:
+  name: An irreducible non-embeddable probabilistic theory with reversible entanglement
+  description: >-
+    A counterexample to the strengthened irreducible F12 conjecture in
+    Open Quantum Problems (formulation of 30 November 2026), related to
+    IQOQI Problem 42. The local 20-dimensional real GPT combines an actual
+    complex qubit and two disk coordinates. Its positive cone cannot split
+    as a direct sum, the compact connected local reversible group acts
+    transitively on every pure state, and the 400-dimensional full tensor
+    composite admits every product state, effect and transformation,
+    with operational local tomography and valid conditional states.
+    A genuine reversible unitary rotation sends a pure local product to
+    a nonseparable Bell state with fixed spectator coordinates. Nevertheless
+    a four-state affine-square obstruction, credited to Wang, rules out
+    every finite-dimensional complex quantum state-and-effect embedding,
+    even of the composite alone without separate local embeddings.
+    The all-N associative globally pure-transitive extension is proved
+    mathematically in the companion manuscript, not in the binary Lean
+    theorem.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: Apache-2.0
+classification:
+  arxiv: ["quant-ph", "math-ph"]
+  msc2020: ["81P40", "81P45", "03B35"]
+sources:
+  - title: "F12: Reversible correlating dynamics beyond quantum theory"
+    authors: ["Jean-Philippe Bruneton"]
+    contributors:
+      - name: Tony Short
+        role: problem-proposer of the earlier IQOQI question
+    id: "OQM:F12@86a38964c63223a72192efe371267fab8d0bea46"
+    type: web post
+    location: "https://github.com/jpbruneton/open_quantum_problems/blob/86a38964c63223a72192efe371267fab8d0bea46/app/data/cat-foundations.js"
+    relationship: formalizes
+    note: >-
+      Formalizes the actual strengthened irreducible open conjecture as
+      restated on 30 November 2026 (human-readable page https://open-quantum-problems.vercel.app/p/F12), and proves a counterexample to its
+      complete embeddability conclusion. The source poses the question;
+      it does not supply this counterexample. The earlier broader
+      reducible case was explicitly resolved by prior work and is not
+      claimed as a new discovery.
+    license: CC-BY-4.0
+    author_endorsement: not-contacted
+  - title: "Reversible dynamics on composite systems"
+    id: "IQOQI Open Quantum Problems:42"
+    type: web post
+    location: "https://oqp.iqoqi.oeaw.ac.at/reversible-dynamics-on-composite-systems"
+    relationship: background
+    note: >-
+      The underlying 2012 question (attributed by the source to Tony
+      Short and others), requiring locally tomographic composites and
+      pure-transitive symmetry groups. Our novelty claim concerns the
+      later irreducible formulation, not an already known broad reducible
+      obstruction.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "F12: Explicit non-embeddable counterexamples and Lean 4 formalization"
+    authors: ["Ximing Wang"]
+    id: "github:jpbruneton/open_quantum_problems/issues/37"
+    type: formalization
+    location: "https://github.com/jpbruneton/open_quantum_problems/issues/37"
+    relationship: background
+    note: >-
+      Wang's earlier reducible examples and mathematical Theorem 2.3
+      give the four-state affine-square nonembedding obstruction reused
+      here with explicit credit. His issue and maintainer's Nov.30 review
+      explicitly leave the irreducible and genuine entangling case open.
+      We reprove his obstruction in our independent actual complex
+      PSD model, and use it in a different connected irreducible
+      tensor-hybrid construction; do not claim priority for the square
+      lemma or earlier broad result. Source revision
+      69559dc6f8ce7403a10c9de70bfd40176e552388.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Reversibility and the structure of the local state space"
+    authors: ["Sabri Al-Safi", "Jonathan Richens"]
+    id: "arXiv:1508.03491"
+    type: paper
+    location: "https://arxiv.org/abs/1508.03491"
+    relationship: background
+    note: >-
+      Earlier reducible controlled reversible dynamics (Theorem 2)
+      and their more specialized conjecture for maximal tensor
+      composites. The present intermediate composite does not address
+      the maximal-tensor conjecture.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Testing quantum theory by generalizing noncontextuality"
+    authors: ["Markus P. Mueller", "Andrew J. P. Garner"]
+    id: "arXiv:2112.09719"
+    type: paper
+    location: "https://arxiv.org/abs/2112.09719"
+    relationship: background
+    note: Quantum state-and-effect embedding framework, as cited by Wang.
+    license: unknown
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/vexpaer/justsomepaper/tree/69559dc6f8ce7403a10c9de70bfd40176e552388/formalizations/f12-reversible-correlating"
+    relationship: builds-on
+    note: >-
+      The prior square-gadget obstruction and reducible counterexamples
+      are acknowledged mathematical antecedents. The new full irreducible
+      model and its proof use independent Lean sources on the actual
+      complex matrices and tensor coordinates; no import of prior code.
+status:
+  scope: >-
+    Full counterexample to the strengthened irreducible F12 formulation.
+    Local cone irreducibility is literal impossibility of additive
+    generation by nonzero subsets in disjoint linear summands. The local
+    symmetry group is compact and connected in its coefficient topology,
+    with identity, composition, inverse, preservation, and actual
+    extreme-point transitivity. The joint state set is the full real
+    tensor coordinate convex hull with actual normalized complex quantum
+    ket projectors, all product states and unrestricted effects, exact
+    physical Born product probabilities, conditional local states,
+    local tomography, product dynamics, and a genuinely nonseparable
+    reversible output. The joint map is not any local-map tensor or
+    swap-product, even for arbitrary real linear factors. No complex
+    quantum embedding is possible, including of the composite alone with
+    arbitrary Hilbert-space dimension. The all-N extension is mathematical.
+    No maximal-tensor, supraquantum CHSH, or computational advantage claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2-Astra"]
+      framework: OpenAI Codex and Dot
+      tool_setup: "Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; finite actual Hermitian matrix Pauli basis, compact convex hull, connected topology, full dual effect and PSD product, independent mathematical/source and raw statement audit."
+      cost:
+        wall_time: "Not separately metered; isolated 13-module strict source closure completed 23:31:36 UTC on 3 December 2026"
+        spend_usd: "Not tracked"
+        hardware: "CPU, guarded serial Lean proof replay"
+  notes: Jaime directed the research; AI agents developed and independently audited the mathematical argument, formalization and manuscript. No human peer review or source-author endorsement.
+fidelity:
+  divergences: >-
+    We instantiate the two elementary systems by identical actual
+    20-dimensional real coordinate spaces, the real tensor product of
+    a complex qubit Hermitian state space and a product-of-two-disks GPT.
+    This is an allowed existential counterexample, not a restriction of
+    a universal proving task. The source's irreducibility, pure-state
+    transitivity, tomography and non-product/non-swap clauses are
+    all literal, and connected compact local groups, all conditional
+    states and true entanglement are additional stronger properties.
+    No embedding is possible even if only a composite state-and-effect
+    representation is demanded and midpoint-affinity replaces full
+    linearity. The independent Challenge model is proof-free raw real
+    arrays with explicit complex Pauli traces, coefficients and
+    existential groups/embedding functions. No dependent proof records
+    are duplicated; Solution derives the exact model via definitional
+    equality and explicit witnesses from the canonical strict source.
+    The all-N extension is distinguished from the binary Lean theorem.
+review:
+  status: self-assessed
+  reviewers: ["Independent AI mathematical and source/model semantic audits"]
+  notes: >-
+    All thirteen canonical proof modules passed a fresh isolated
+    source-only Lean replay on 3 December 2026, final time 23:31:36 UTC,
+    standard three axioms only; exact log and hash checks included.
+    Independent conceptual and final semantic audits of the complete
+    original and stronger composite-only endpoint passed. The independent
+    comparator wrapper uses an identical proof-free definition prefix
+    in Challenge and target-side module, and leaves exactly one final
+    Challenge theorem placeholder. This source-only wrapper has not yet
+    itself been compiled or passed official hosted comparator verification;
+    no external registration is claimed.
+alignment:
+  namespace: HybridGPT
+  statements:
+    - source: "Open Quantum Problems F12, strengthened irreducible formulation of 30 November 2026, complete embeddability conclusion"
+      lean: HybridGPT.palomar_main_result
+      module: Solution
+      status: proved
+      note: Literal actual finite irreducible GPT state/effect/dynamics model and full nonembedding counterexample; stronger composite-only obstruction included.
+acknowledgements: >-
+  Tony Short and others for formulating the original reversible dynamics
+  question; Jean-Philippe Bruneton for the strengthened precise F12
+  formulation; Sabri Al-Safi and Jonathan Richens for prior reducible
+  control dynamics; Ximing Wang for the explicit prior reducible examples
+  and Theorem 2.3 affine-square obstruction reused here; Markus P.
+  Mueller and Andrew J. P. Garner for the state/effect embedding
+  framework; Lean and Mathlib contributors; substantial AI assistance
+  from OpenAI Codex.

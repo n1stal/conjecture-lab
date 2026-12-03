@@ -1,0 +1,9 @@
+# F12 Palomar independent wrapper (source-only draft)
+
+- Exact canonical result: fresh 13/13 strict PASS. Canonical source and PDF copied byte-for-byte.
+- The independent Challenge and target-side definition module have identical ordinary source text up to the single final theorem in Challenge. All definitions are proof-free raw real/complex coordinate functions or propositions; no project-local import on Challenge, no copied auxiliary proof constants, no proof-bearing statement structure, no synthetic physical proxy.
+- Main result uses literal Pauli-trace coordinates for normalized complex qubit and two-disk spectator generators, full convex hull, actual complete coefficient dual effects, actual irreducible cone, existential reversible groups with all closure/inverse/transitivity and coefficient-topology compactness/connectedness, actual tensor product actions/effects, state conditioning, and no affine quantum embedding both locally and jointly.
+- Solution explicitly aligns these ordinary raw definitions by definitional equality with canonical checked model; it constructs the existential groups, entangling witness and the two embedding contradictions. The Challenge theorem has exactly one intentional sorry. No definition holes.
+- Comparator targets exactly HybridGPT.palomar_main_result, with standard three axioms; no auxiliary targets.
+- Formalization metadata is source-based: source F12 poses the exact strengthened question, relationship formalizes, no conflicting original-proof type. Earlier broad reducible examples and Wang square obstruction are explicitly credited, prior relationship background/builds-on. No broad original priority claim; no maximal-tensor claim.
+- Source-only wrapper is not yet compiled. Canonical proof remains independently verified; official hosted comparator must pass before filing. The independent wrapper was prepared after release of the compiler lane, so no local Lean process launched here.
