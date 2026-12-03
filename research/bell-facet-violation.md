@@ -135,3 +135,9 @@ $$
 This family is **not a facet**: only $2^m$ roots, fewer than the required $(m+1)(n+1)-1$ independent homogeneous features. It rules out the proposed shortcut combining pairwise tests, full marginal span, full event coverage and matching incidence. It does not settle Gill. The next step needs the actual full Bell-affine facet rank or quantum tests beyond local quadratic variations.
 
 [Exact checker for the $m=6$ singleton-incidence example](bell-facet-evidence/check_singleton.py) uses only Python standard-library arithmetic.
+
+---
+
+## 3 December 2026: a Lean-checked sufficient condition for actual quantum violation
+
+[Read the two-qubit support-packing criterion and pinned source package](bell-support-packing-evidence/README.md). For a proper binary facet, $N$ Bob settings with a common interaction support of $d$ Alice inputs force actual two-qubit violation if $d(N+1)>2^d$. A separate replay of the eleven modules passed with standard Lean axioms, including the physical Born-score bridge and parity corollary. This is a scoped theorem; the general bipartite facet question remains open.

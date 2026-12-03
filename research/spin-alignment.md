@@ -97,3 +97,9 @@ A zero $\Delta$ contributes zero. The first term in parentheses comes from diago
 At $y=0$ all branch weights are positive. If $T$ crosses two atoms, a branch meeting but not containing $T$ gives strict slack in $\Delta\ge\sum_I w_I$ and forces every corresponding $a_I$ to vanish in a null direction. A submaximal noise label in a sometimes-erased atom forces the same conclusion. For the remaining coordinates, equality requires identical amplitudes across all branches containing that atom. These are precisely tangent directions to $O$; the atom unitaries act by exact conjugacy. Thus the smooth lower bound has positive-definite Hessian transverse to the compact orbit. Taylor expansion in its normal directions proves the claim.
 
 The same orbit also gives the equality cases in the [known global purity comparison](https://arxiv.org/abs/2307.06894). Purity alone does not determine entropy, so equality classification is not the missing global comparison. The target remains open for unrestricted, independently chosen multipartite retained states.
+
+---
+
+## 3 December 2026: reducing qubit spin alignment to real singlets
+
+[Detailed reduction to completely mixed erased noise and real singlets](spin-alignment-singlet-reduction-20261203.md). The tensor-and-reference construction reduces the original qubit entropy question to a narrower family of physical retained states with only sublinear entropy overhead; it leaves arbitrary singlet multiplicity states and does not solve the global inequality. This is a working mathematical reduction, not Lean-verified.
