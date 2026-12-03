@@ -77,3 +77,7 @@ A separate structural observation narrows what a packing argument must handle. R
 ## 3 December 2026: eventual-r proof candidate
 
 [Read the complete working argument](erdos-617-eventual-r-working-proof.md). The proof proposes that the conjecture holds for all sufficiently large $r$; independent mathematical AI scrutiny found no fatal gap. It supplies neither a certified threshold nor the remaining finite cases. This is not Lean-verified or a claim that #617 is solved. The finite problem remains active.
+
+### 3 December 2026: nearly complete incidence grids
+
+A hypothetical counterexample would contain r²−O(r) actual near-full monochromatic cliques, assembled in all r directions with O(r²) total erased vertex-direction incidences. The [conditional near-net argument](erdos-617-near-net-20261203.md) is mathematically checked but not Lean-certified; it does not turn the r²+1 partial words into a complete affine plane or supply the remaining finite contradiction. Prior fixed-parameter work: [Robert Sneiderman’s July 2026 manuscript](https://github.com/Robby955/erdos-617-fixed-cases/blob/main/r7-r8/main.tex) claims computer-assisted r=7,8, not externally reviewed; separately treated r=6 also predates our independent structural exclusion. No fixed-case priority claim.

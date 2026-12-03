@@ -145,3 +145,7 @@ This family is **not a facet**: only $2^m$ roots, fewer than the required $(m+1)
 ### 3 December 2026: two asymmetric setting/output regimes
 
 A strict two-qubit quantum violation is proved for every proper finite bipartite Bell facet when one party has either two settings with arbitrary finite outcomes or three binary settings, with the other party's settings and outcomes unrestricted. The exact original-score proof, prior-work boundaries and fresh 14-module Lean replay are in [the grouped asymmetric cases](bell-asymmetric-cases-evidence/README.md). The unrestricted Gill problem remains open; no priority claim is made.
+
+### 3 December 2026: global binary interaction constraints
+
+[Electrical leverage and mutual forcing](gill-electrical-20261203/README.md) gives a strict quantum violation criterion for binary outcomes with unrestricted finite settings and a rank threshold, proved on the original two-qubit scores. All 22 local modules passed independent strict Lean replay with standard axioms. The unrestricted Gill problem remains open, and cited prior cut arguments are not counted as new.
