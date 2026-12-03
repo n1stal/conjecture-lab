@@ -1,0 +1,51 @@
+@SchmidtK.PSD_SNk_of_dim.{u_1,
+    u_2} : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} B] [DecidableEq.{u_1 + 1} A]
+  [DecidableEq.{u_2 + 1} B] (X : SchmidtTwo.Mat.{u_1, u_2} A B),
+  Matrix.PosSemidef.{max u_1 u_2, 0} X →
+    ∀ (k : ℕ), LE.le.{0} (Fintype.card.{max u_2 u_1} (Prod.{u_1, u_2} A B)) k → SchmidtK.schmidtK.{u_1, u_2} k X
+@SchmidtK.schmidtK_frobenius_radius.{u_1,
+    u_2} : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} B]
+  [inst_2 : DecidableEq.{u_1 + 1} A] [inst_3 : DecidableEq.{u_2 + 1} B] (k : ℕ),
+  LE.le.{0} 1 k →
+    ∀ (X : SchmidtTwo.Mat.{u_1, u_2} A B),
+      Matrix.PosSemidef.{max u_1 u_2, 0} X →
+        LE.le.{0} (QubitCollar.eFrob.{max u_1 u_2} (HSub.hSub.{max u_1 u_2, max u_1 u_2, max u_1 u_2} X 1)) ↑k →
+          SchmidtK.schmidtK.{u_1, u_2} k X
+@SchmidtK.absolute_schmidtK_purity_ball.{u_1,
+    u_2} : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} B]
+  [inst_2 : DecidableEq.{u_1 + 1} A] [inst_3 : DecidableEq.{u_2 + 1} B] (k : ℕ),
+  LE.le.{0} 1 k →
+    ∀ (X : SchmidtTwo.Mat.{u_1, u_2} A B),
+      Matrix.PosSemidef.{max u_1 u_2, 0} X →
+        Eq.{1} (Matrix.trace.{max u_1 u_2, 0} X) 1 →
+          LT.lt.{0} ↑k ↑(Fintype.card.{max u_2 u_1} (Prod.{u_1, u_2} A B)) →
+            LE.le.{0} (PPTBoundary.purity.{max u_1 u_2} X)
+                (Inv.inv.{0} (HSub.hSub.{0, 0, 0} ↑(Fintype.card.{max u_2 u_1} (Prod.{u_1, u_2} A B)) ↑k)) →
+              ∀ (U : ↥(unitary.{max u_2 u_1} (SchmidtTwo.Mat.{u_1, u_2} A B))),
+                SchmidtK.schmidtK.{u_1, u_2} k
+                  (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+                    (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (↑U) X)
+                    (Matrix.conjTranspose.{0, max u_1 u_2, max u_1 u_2} ↑U))
+SchmidtCollar.strict_schmidt_radius : ∀ (k : ℕ),
+  LE.le.{0} 2 k →
+    ∃ e,
+      LT.lt.{0} 0 e ∧
+        ∀ (m n : ℕ) (X : SchmidtTwo.Mat.{0, 0} (Fin m) (Fin n)),
+          Matrix.PosSemidef.{0, 0} X →
+            LE.le.{0} (QubitCollar.eFrob.{0} (HSub.hSub.{0, 0, 0} X 1)) (HAdd.hAdd.{0, 0, 0} (↑k) e) →
+              SchmidtK.schmidtK.{0, 0} k X
+SchmidtCollar.strict_absolute_schmidt_purity : ∀ (k : ℕ),
+  LE.le.{0} 2 k →
+    ∃ e,
+      LT.lt.{0} 0 e ∧
+        ∀ (m n : ℕ) (X : SchmidtTwo.Mat.{0, 0} (Fin m) (Fin n)),
+          Matrix.PosSemidef.{0, 0} X →
+            Eq.{1} (Matrix.trace.{0, 0} X) 1 →
+              LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (↑k) e) ↑(Fintype.card.{0} (Prod.{0, 0} (Fin m) (Fin n))) →
+                LE.le.{0} (PPTBoundary.purity.{0} X)
+                    (Inv.inv.{0}
+                      (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{0} (Prod.{0, 0} (Fin m) (Fin n))))
+                        (HAdd.hAdd.{0, 0, 0} (↑k) e))) →
+                  ∀ (U : ↥(unitary.{0} (SchmidtTwo.Mat.{0, 0} (Fin m) (Fin n)))),
+                    SchmidtK.schmidtK.{0, 0} k
+                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑U) X) (Matrix.conjTranspose.{0, 0, 0} ↑U))

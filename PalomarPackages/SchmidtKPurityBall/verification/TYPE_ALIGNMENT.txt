@@ -1,0 +1,16 @@
+Local challenge/solution alignment and strict wrapper verification (3 Dec 2026).
+Challenge compiled separately from implementation, with exactly its three
+intended challenge proof-placeholder warnings; no placeholders in Solution
+or its 92-module dependency closure. Solution wrapper passed strict Lean.
+The three theorem types and seven transitive custom definition types AND
+values were independently dumped from Lean's compiled declaration ASTs;
+the only differences in raw dumps were generated instance binder names
+and universe parameter names. After alpha-normalization of those names,
+every expression matched exactly (including de Bruijn indices, constants,
+binder types/info and each definition body).
+SHA256 of each alpha-normalized declaration AST dump:
+b8175751f1a4f6402cbdd7cb0dea0f6e72c1d71c395f6288df797c24dd858426
+The exact three target endpoints print precisely propext,
+Classical.choice, Quot.sound. This is a LOCAL preflight, not a Palomar
+official comparator run or registration. The clean 11-module replay and
+previously checked dependency sources are separate evidence.

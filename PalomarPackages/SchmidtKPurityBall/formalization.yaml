@@ -1,0 +1,109 @@
+version: "v0.4"
+project:
+  name: "Purity balls of bounded absolute Schmidt number"
+  description: >-
+    A universal sufficient purity criterion for every positive integer k
+    and arbitrary finite complex bipartite dimensions. Every PSD operator
+    within squared Frobenius distance k of the identity has Schmidt
+    number at most k. Every density operator of total dimension D>k with
+    purity at most 1/(D-k) has Schmidt number at most k under all global
+    unitaries. For every fixed k≥2, there is a strictly positive dimension-independent epsilon_k that replaces k by k+epsilon_k in both guarantees. These are radius lower bounds, not optimality.
+  authors: ["Jaime Nistal"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["quant-ph", "math-ph", "math.FA"]
+  msc2020: ["81P40", "81P68", "15A60", "47A60", "03B35"]
+sources:
+  - title: "Absolute Schmidt number: characterization, detection and resource-theoretic quantification"
+    authors: ["B. Mallick", "S. Mukherjee", "N. Ganguly", "A. S. Majumdar"]
+    id: "https://arxiv.org/abs/2604.02439"
+    location: "Theorem 4 and Section VI"
+    relationship: "extends"
+    note: "Universal lower bound on the PSD-relative ball; improves the two-qutrit purity criterion from 1/8 to 1/7 and covers arbitrary k and dimensions. Does not determine the optimal radius requested in Section VI."
+    author_endorsement: "not-contacted"
+  - title: "Largest separable balls around the maximally mixed bipartite quantum state"
+    authors: ["Leonid Gurvits", "Howard Barnum"]
+    id: "https://doi.org/10.1103/PhysRevA.66.062311"
+    location: "Unnormalized Frobenius radius-one separable ball"
+    relationship: "extends"
+    note: "Prior k=1 theorem and explicit mathematical proof input; included Apache-2.0 formalization adapted with attribution."
+    author_endorsement: "not-contacted"
+  - title: "Bounding the entanglement of a state from its spectrum"
+    authors: ["Jofre Abellanet-Vidal", "Guillem Müller-Rigat", "Albert Rico", "Anna Sanpera"]
+    id: "https://doi.org/10.22331/q-2026-11-06-2260"
+    location: "Theorems 4 and 5; Conjecture 1; Eqs. 24–29"
+    relationship: "related"
+    note: "Distinct spectral tests compared on explicit spectra in the paper; no claim to settle their conjecture."
+    author_endorsement: "not-contacted"
+  - title: "A threshold for maximal Schmidt number from spectrum"
+    authors: ["Junhyeong An", "Soojoon Lee"]
+    id: "https://arxiv.org/abs/2609.34255v2"
+    location: "Theorem 10 and Lemma 12"
+    relationship: "related"
+    note: "Complementary spectral criteria for nonmaximal Schmidt number, explicitly credited."
+    author_endorsement: "not-contacted"
+  - title: "Schmidt balls around the identity"
+    authors: ["Lieven Clarisse"]
+    id: "https://arxiv.org/abs/quant-ph/0512012"
+    location: "Conjecture II.1"
+    relationship: "related"
+    note: "Distinct white-noise ray conjecture, not resolved here."
+    author_endorsement: "not-contacted"
+status:
+  scope: "Complete universal PSD-relative Frobenius radius-k theorem (squared radius), large-k branch and absolute purity corollary; strict dimension-independent enlargement for every fixed k≥2. The original largest-radius question remains open."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2-Astra"]
+  framework: "OpenAI Codex and Dot"
+  tool_setup: "Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; strict local compilation and complete source-closure replay"
+  notes: "Jaime directed and sponsored the research; Codex agents developed, independently audited and formalized the proof. Kernel checking is not human peer review."
+fidelity:
+  divergences: >-
+    A and B are arbitrary finite index types, with complex matrices indexed
+    by their product. The literal rank-at-most-k predicate expresses a
+    vector as a sum of k actual tensor products, allowing zero summands.
+    The mixed-state Schmidt-number cone is exactly a finite sum of pure
+    projectors with nonnegative real weights and rank-at-most-k vectors.
+    Positivity is Mathlib Matrix.PosSemidef. Squared Frobenius distance is
+    the sum of squared complex entry norms, and purity is the real part
+    of the matrix trace of rho squared. The theorem imposes no proxy
+    separability, partial transpose, spectral order, full-rank, or witness
+    hypothesis. The absolute corollary quantifies over every actual
+    unitary matrix, with trace one and D>k. The strict extension quantifies
+    over every pair of local natural-number dimensions, including empty
+    types in the radius theorem, after choosing one positive real epsilon
+    depending only on k. For its normalized consequence D>k+epsilon. The large-k theorem covers
+    all finite index types including empty ones; optimality is not asserted.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Independent AI mathematical audit found no gap; all new modules passed strict Lean and fresh replay. No human peer review or priority guarantee."
+alignment:
+  namespace: "SchmidtCollar"
+  statements:
+    - source: "Large-k branch D≤k: every PSD matrix admits the literal finite rank-k projector decomposition"
+      lean: "SchmidtK.PSD_SNk_of_dim"
+      module: "Solution"
+      status: "complete"
+    - source: "Universal squared Frobenius radius k relative to the PSD cone, arbitrary positive integer k and finite bipartite dimensions"
+      lean: "SchmidtK.schmidtK_frobenius_radius"
+      module: "Solution"
+      status: "complete"
+    - source: "Absolute Schmidt-number-at-most-k guarantee from purity 1/(D-k), D>k, under every global unitary"
+      lean: "SchmidtK.absolute_schmidtK_purity_ball"
+      module: "Solution"
+      status: "complete"
+    - source: "For each fixed k≥2, one positive dimension-independent epsilon enlarges the PSD-relative squared Frobenius radius k to k+epsilon"
+      lean: "SchmidtCollar.strict_schmidt_radius"
+      module: "Solution"
+      status: "complete"
+    - source: "Absolute purity counterpart with one positive dimension-independent epsilon_k, D>k+epsilon_k"
+      lean: "SchmidtCollar.strict_absolute_schmidt_purity"
+      module: "Solution"
+      status: "complete"
+acknowledgements: "L. Gurvits and H. Barnum for their separable-ball theorem; the Omega Institute's Apache-2.0 formal development at revision 421806efbc64ae57be75f35f051c07e8327d8b36; Mallick et al., Abellanet-Vidal et al., An–Lee, and Clarisse for relevant research and questions; the Lean and Mathlib communities."

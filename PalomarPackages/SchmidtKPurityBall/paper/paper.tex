@@ -1,0 +1,861 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{mathtools}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\FN}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title{Purity balls of bounded absolute Schmidt number}
+\author{Jaime Nistal\\\small Assisted by AI (Codex)}
+\date{3 December 2026\\\small Version 3; formally verified, not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a dimension-independent lower bound for the largest ball of quantum states with bounded Schmidt number. Every positive semidefinite operator \(X\) on a finite-dimensional complex bipartite Hilbert space has Schmidt number at most \(k\) if its squared Frobenius distance from the identity is at most \(k\). In particular, after optimal positive rescaling, a density operator in total dimension \(D>k\) has Schmidt number at most \(k\) under every global unitary whenever its purity is at most \(1/(D-k)\). The proof combines the Gurvits--Barnum separable ball with principal-minor inequalities for product frames and a signed elementary-symmetric effective-rank estimate. The physical theorem and its absolute purity corollary have been verified in Lean for arbitrary $k$. Moreover, for every fixed $k\ge2$, we construct a strictly positive improvement $\epsilon_k$ independent of both local dimensions: the squared radius $k$ can be replaced by $k+\epsilon_k$, and the purity threshold by $1/(D-k-\epsilon_k)$. This uses an exact finite moment inequality, a uniform relative cone collar at every codimension-$k$ projection, and quantitative stability of the clipped witness spectrum. The guarantee is relative to the positive semidefinite cone, and we do not claim optimality.
+\end{abstract}
+
+\section{Introduction and statement}
+A positive semidefinite operator on \(\mathbb C^m\otimes\mathbb C^n\) has Schmidt number at most \(k\) if it is a finite nonnegative sum of pure-state projectors whose vectors have Schmidt rank at most \(k\) \cite{TH}. The corresponding cone is denoted \(C_k\). The cones \(C_k\) interpolate between the separable and positive semidefinite cones. For density operators, the condition \(\rho\in C_k\) is absolute if \(U\rho U^\dagger\in C_k\) for every global unitary \(U\). Recent work asks for quantitative balls of states with bounded absolute Schmidt number \cite[Section VI]{MMGM} and develops related spectral criteria \cite{AMRS}.
+
+Write \(I\) for the identity and \(\FN X^2=\Tr(X^\dagger X)\). The classical Gurvits--Barnum theorem \cite{GB} gives \(I+E\in C_1\) for every Hermitian \(E\) with \(\FN E\le1\). We establish the following enlargement for every Schmidt number, valid relative to the positive semidefinite cone.
+\begin{theorem}\label{thm:main}
+For all finite local dimensions \(m,n\ge1\), every integer \(k\ge1\), and all positive semidefinite \(X\) on \(\mathbb C^m\otimes\mathbb C^n\),
+\[
+ \FN{X-I}^2\le k\quad\Longrightarrow\quad \SN(X)\le k.
+\]
+\end{theorem}
+\begin{corollary}\label{cor:purity}
+If \(\rho\) is a density operator of total dimension \(D=mn>k\), then
+\[
+  \Tr(\rho^2)\le\frac1{D-k}\quad\Longrightarrow\quad
+    \SN(U\rho U^\dagger)\le k\quad\text{for all global unitaries }U.
+\]
+\end{corollary}
+Indeed, \(c=1/\Tr(\rho^2)\) gives
+\(\FN{c\rho-I}^2=D-1/\Tr(\rho^2)\le k\).
+The hypothesis and the Frobenius distance from the identity are invariant under conjugation, and \(C_k\) is invariant under positive rescaling.
+
+This is not a claim about the entire unconstrained Hermitian trace-one ball, nor a claim about the largest possible radius. In normalized states, the usual separability purity estimate is \(1/(D-1)\); the new threshold therefore certifies an absolute Schmidt-number bound over a larger set of physical states. In particular the normalized Hilbert--Schmidt radius is at least \(\sqrt{k/[D(D-k)]}\) relative to the state space. For \(D=9\) and \(k=2\), this improves the purity threshold \(1/8\) in \cite[Theorem 4]{MMGM} to \(1/7\), and does not rely on the special \(3\times3\) PPT Schmidt-number theorem. Bounds for the white-noise robustness along particular rays, considered by Clarisse \cite{Clarisse} and \cite{AMRS}, are distinct questions.
+
+\paragraph{Spectral comparison.}
+For the two-qutrit spectrum \((0,0,1/7,\ldots,1/7)\), the purity equals \(1/7\). The minimum-eigenvalue tests in \cite[Theorems~4--5, Eqs.~(24), (28)]{AMRS} fail, and the left sides of their alternative tests (25), (29) at \(\chi=2\) are \(0\) and \(4/7\), respectively. Even the proposed sufficient conditions (26)--(27) of their Conjecture~1 do not certify this spectrum. On the other hand, the spectrum is already certified by the \(\mathrm{LS}_4\) criterion of An and Lee \cite[Theorem~10]{AL}. A comparison at a different target Schmidt number is the \(4\times4\) spectrum \((0,0,1/14,\ldots,1/14)\). Corollary~\ref{cor:purity} certifies absolute Schmidt number at most two, whereas the alternative tests (25), (29), (27) have left sides \(7/14\), \(11/14\), and \(0\), respectively, and the corresponding minimum-eigenvalue tests fail. Theorem~10 of \cite{AL} certifies nonmaximal Schmidt number (at most three) in this dimension, rather than at most two. Both examples can be made full-rank by a sufficiently small admixture of the maximally mixed state without losing the purity certificate or changing the failure of the three strictly violated tests. These comparisons concern specific sufficient tests, not a general inclusion between criteria or a claim of higher Schmidt number when a test fails.
+
+The case \(k=1\) is the prior Gurvits--Barnum theorem. We first prove \(k=2\), then develop the elementary-symmetric argument for larger \(k\).
+
+\section{The Schmidt-number-two case: a product-frame inequality}
+The set of unit vectors of Schmidt rank at most two is compact, since the condition is the vanishing of all \(3\times3\) minors of the coefficient matrix. Its projectors have trace one, and their convex hull is compact in finite dimension. This hull is a base for \(C_2\), which is therefore closed. Finite-dimensional separation implies that \(X\notin C_2\) admits a Hermitian witness \(H\) with \(\Tr(HX)<0\) and
+\[
+  \bra z H\ket z\ge0\quad\text{for every vector }z
+  \text{ of Schmidt rank at most two.}
+\]
+Such \(H\) will be called two-block-positive.
+
+\begin{lemma}\label{lem:frame}
+If \(H\) is Hermitian and two-block-positive, and \(B\) is separable, then
+\[
+  \Tr(HB)\ge0,\qquad \Tr(HBHB)\le \Tr(HB)^2.
+\]
+\end{lemma}
+\begin{proof}
+Write \(B=\sum_i w_i\ket{v_i}\bra{v_i}\) with product vectors \(v_i\) and \(w_i\ge0\). Every vector in the span of \(v_i,v_j\) has Schmidt rank at most two, so the corresponding \(2\times2\) matrix of the form \(H\) is positive semidefinite. If \(a_i=\bra{v_i}H\ket{v_i}\), then \(a_i\ge0\) and \(\lvert\bra{v_i}H\ket{v_j}\rvert^2\le a_i a_j\). Consequently,
+\[
+ \Tr(HBHB)
+ =\sum_{i,j}w_iw_j\lvert\bra{v_i}H\ket{v_j}\rvert^2
+ \le\Big(\sum_iw_i a_i\Big)^2=\Tr(HB)^2.
+\]
+\end{proof}
+
+Taking \(B=I\) gives \(\FN H\le\Tr H\), so a nonzero witness has positive trace. Normalize it from now on to \(\Tr H=1\). Set
+\[
+ s=\FN H,\qquad a=\lambda_{\max}(H),\qquad
+ P=\ket q\bra q,\qquad R=H-aP,\qquad r=\FN R,
+\]
+where \(q\) is a unit eigenvector of \(H\) at \(a\). Thus \(a>0\), \(a\le s\le1\), \(Rq=0\) and \(r^2=s^2-a^2\).
+
+The separable ball of \cite{GB} permits \(B=I-H/s\). In a common eigenbasis of \(H,B\), each factor \(1-\lambda_i(H)/s\) is at least \(1-a/s\ge0\). Lemma~\ref{lem:frame} gives
+\[
+ s-a\le\sqrt{\Tr(HBHB)}\le\Tr(HB)=1-s,
+ \qquad\text{hence }a\ge2s-1.
+\tag{1}\label{eq:first}
+\]
+The same lemma with the separable \(B=I-P\) gives
+\[
+ r\le1-a.
+\tag{2}\label{eq:second}
+\]
+These estimates already imply that spectral mass outside the largest eigenvalue is controlled. A third perturbation sharpens them at a critical threshold.
+
+\section{Spectral concentration}
+\begin{lemma}\label{lem:concentration}
+If a trace-one two-block-positive Hermitian \(H\) satisfies
+\(\FN H^2>\tfrac12\), then \(\lambda_{\max}(H)>\tfrac12\).
+\end{lemma}
+\begin{proof}
+Suppose \(s^2>1/2\) and \(a\le1/2\). Equation~\eqref{eq:first} gives
+\(a>\sqrt2-1>2/5\). Equation~\eqref{eq:second} excludes \(a=1/2\), since then \(a^2+r^2\le1/2\). Set
+\[
+ d=1-2a\in(0,1/5),\qquad x=\sqrt{1-d^2},\qquad
+ r_0=\sqrt{1/2-a^2}.
+\]
+Then \(x\ge4/5\) and \(r>r_0\ge1/2\). Consider
+\[
+ B=I-xP-\frac d rR.
+\]
+Because \(P,R\) are orthogonal in the Frobenius inner product, \(\FN{B-I}^2=x^2+d^2=1\); hence \(B\) is separable by \cite{GB}. It commutes with \(H\), and on \(q^\perp\) its eigenvalues are \(1-(d/r)\lambda_i(H)\ge1-(d/r)a\ge0\). Lemma~\ref{lem:frame} therefore implies
+\[
+ a^2(1-x)^2+(r-ad)^2\le(1-ax-rd)^2.
+\]
+For fixed \(a,d,x\), define
+\begin{align*}
+ F(u)
+ &= (1-ax-ud)^2-a^2(1-x)^2-(u-ad)^2\\
+ &=1-a^2-u^2-2a(1-a)x-2u(1-a-ax)d
+     +(u^2-a^2)d^2.
+\end{align*}
+The preceding inequality says \(F(r)\ge0\). Since \(d<1\), \(1-a-ax\ge d>0\), \(F(u)\) is decreasing on \(u\ge0\). At \(r_0\) we have
+\[
+ \frac12-2a(1-a)=\frac{d^2}{2},\qquad
+ 1-x=\frac{d^2}{1+x}\le\frac{5d^2}{9},\qquad
+ r_0^2-a^2=d-\frac{d^2}2\le\frac15.
+\]
+Using also \(2a(1-a)\le1/2\) and \(r_0\ge1/2\), it follows that
+\begin{align*}
+ 0\le F(r)\le F(r_0)
+ &=\frac{d^2}{2}+2a(1-a)(1-x)
+   -2r_0(1-a-ax)d+(r_0^2-a^2)d^2\\
+ &\le d^2\left(\frac12+\frac5{18}-1+\frac15\right)
+ =-\frac{d^2}{45}<0.
+\end{align*}
+This contradiction proves the lemma.
+\end{proof}
+
+\section{Completing the Schmidt-number-two case}
+Assume \(X\ge0\) and \(\FN{X-I}^2\le2\), but \(X\notin C_2\). Take a normalized witness \(H\) as above. Then \(0>\Tr(HX)=1+\Tr(H(X-I))\). Frobenius Cauchy--Schwarz gives \(s^2>1/2\), hence \(a>1/2\) by Lemma~\ref{lem:concentration}. Write
+\[
+ H=(2a-1)P+H',\qquad H'=(1-a)P+R.
+\]
+The first term is positive semidefinite. By \eqref{eq:second},
+\[
+ \Tr H'=2(1-a),\qquad
+ \FN{H'}^2=(1-a)^2+r^2\le2(1-a)^2.
+\]
+Since \(X\ge0\) and \(1-a\ge0\),
+\[
+ \Tr(HX)\ge\Tr(H'X)
+   \ge\Tr H'-\FN{H'}\,\FN{X-I}\ge0.
+\]
+This contradicts the detecting inequality.
+
+\section{A signed elementary-symmetric cone}
+For a real list \(l=(l_i)_{i=1}^N\), write \(e_j(l)\) for its elementary symmetric polynomial and set \(e_0=1\). Put
+\[
+  \Gamma_k=\{l: e_j(l)\ge0,\ 1\le j\le k\},\qquad 1\le k\le N.
+\]
+We need two facts from real-root geometry and a scale-free estimate.
+
+\begin{lemma}[Deletion and strictness]\label{lem:delete}
+If \(l\in\Gamma_k\), deletion of any one coordinate yields a list in \(\Gamma_{k-1}\). If \(k\ge2\) and some \(l_i<0\), then \(e_{k-1}(l)>0\).
+\end{lemma}
+\begin{proof}
+Let \(P(z)=\prod_i(z+l_i)\) and \(r=N-k\). The derivative \(P^{(r)}\) has only real roots, positive leading coefficient, and nonnegative coefficients by the \(\Gamma_k\) assumption. It is positive for \(z>0\).
+
+For deletion at coordinate \(p\), set \(Q=P/(z+l_p)\). If \(Q^{(r)}\) had a positive root \(z\), take its largest one. When \(r=0\), \(P(z)=0\), impossible. Otherwise put \(F=Q^{(r-1)}\). The largest critical root \(z\) of \(F\) is at most the largest root \(u\) of \(F\), by interlacing, and \(F'\ge0\) on \([z,u]\) because \(F'\) splits and has positive leading coefficient. Hence \(F(z)\le0\). But
+\[
+  P^{(r)}(z)=(z+l_p)Q^{(r)}(z)+rQ^{(r-1)}(z)=rF(z)\le0,
+\]
+a contradiction. Therefore \(Q^{(r)}\) has nonpositive real roots, its coefficients are nonnegative, and the shortened list is in \(\Gamma_{k-1}\).
+
+For strictness, suppose \(e_{k-1}=0\). The coefficient of \(z\) in \(P^{(r)}\) vanishes. Since all its roots are nonpositive, there must be a multiple root at zero: if zero were not a root, the derivative at zero would be positive; if zero were simple, its derivative would again be positive. In a real-rooted polynomial, a multiple root of the derivative comes from a root of the original polynomial with multiplicity larger by one. Indeed if the distinct roots are \(t_1<\cdots<t_s\) of multiplicities \(m_1,\ldots,m_s\), differentiation retains exactly \(m_i-1\) copies at each \(t_i\) and Rolle gives one root in each of the \(s-1\) gaps. These account for the full degree of the derivative, so roots in the gaps are simple. Applying this backwards \(r\) times shows that \(P\) has at least \(r+2\) zero roots. At most \(k-2\) coordinates of \(l\) remain after deleting all zeros. The elementary symmetric polynomials through that remaining list length are still nonnegative, so its full split polynomial has nonnegative coefficients and cannot have a positive root. This contradicts \(l_i<0\).
+\end{proof}
+
+\begin{lemma}[Effective rank]\label{lem:rank}
+Suppose \(2\le k\le N\), \(l\in\Gamma_k\), and at least one coordinate is negative. Write \(T=\sum_i l_i>0\) and \(S=\sum_i l_i^2>0\). If every \(l_iT\le S\), then
+\[
+  T^2/S\ \ge\ k-1.
+\]
+\end{lemma}
+\begin{proof}
+Normalize \(x_i=l_i T/S\), so every \(x_i\le1\) and \(\sum_i x_i=\sum_i x_i^2=L=T^2/S>0\). Set \(E(z)=\prod_i(1+x_i z)\) and \(E_i(z)=\prod_{j\ne i}(1+x_jz)\). Direct multiplication gives the polynomial identity
+\[
+  (1+z)E'(z)= L E(z)-z^2\sum_i x_i^2(1-x_i)E_i(z).
+\]
+For \(k=2\), \(2e_2=L^2-L\ge0\) suffices. For \(k\ge3\), compare coefficients of \(z^{k-1}\):
+\[
+  k e_k(x)=(L-k+1)e_{k-1}(x)
+  -\sum_i x_i^2(1-x_i)e_{k-3}(x\ \mathrm{with}\ i\ \mathrm{deleted}).
+\]
+The sum on the right is nonnegative by Lemma~\ref{lem:delete}; so is \(e_k(x)\). By strictness \(e_{k-1}(x)>0\), whence \(L\ge k-1\).
+\end{proof}
+
+\section{Principal minors of product frames}
+The following is the analogue of Lemma~\ref{lem:frame} for all \(k\). The cone \(C_k\) is closed for the same reason as \(C_2\): the unit Schmidt-rank-at-most-\(k\) vectors form a compact set, and their projectors generate a compact trace-one base. A separating witness \(H\) is \(k\)-block-positive if its quadratic form is nonnegative on every sum of at most \(k\) simple tensors.
+
+\begin{lemma}\label{lem:gammaframe}
+Let \(H\) be a \(k\)-block-positive Hermitian operator and suppose \(B\) is separable and commutes with \(H\). The real list of eigenvalues of \(HB\) belongs to \(\Gamma_k\), provided the global dimension is at least \(k\).
+\end{lemma}
+\begin{proof}
+Absorb square roots of nonnegative weights into the product vectors of a separable decomposition, obtaining \(B=VV^\dagger\) where each column of \(V\) is a product vector. Form \(G=V^\dagger HV\). Every principal submatrix of \(G\) of order \(j\le k\) is positive semidefinite, since each combination of its columns corresponds to a sum of \(j\) product tensors. Therefore every such principal determinant is nonnegative. The coefficient of \(z^j\) in \(\det(I+zG)\) is their sum, including zero if \(j\) exceeds the number of columns. The rectangular determinant identity
+\[
+  \det(I+z V^\dagger HV)=\det(I+z HVV^\dagger)=\det(I+z HB)
+\]
+transfers these coefficients to \(HB\). Because \(B,H\) commute this is the elementary symmetric list of real eigenvalues of \(HB\).
+\end{proof}
+
+\section{Proof for larger Schmidt numbers}
+Assume \(k<D=mn\), since Schmidt number never exceeds \(\min(m,n)\). Suppose \(X\ge0\), \(\FN{X-I}^2\le k\), but \(X\notin C_k\). Choose a detecting \(k\)-block-positive witness \(H\), which is in particular two-block-positive. The earlier frame argument allows normalization \(\Tr H=1\). Let \(l_i\) be its eigenvalues and \(y_i\ge0\) the diagonal entries of \(X\) in the same orthonormal eigenbasis. Then
+\[
+  \sum_i l_i y_i<0,\qquad \sum_i(y_i-1)^2\le k.
+\]
+In particular some \(l_i<0\). There is a nonnegative list \(y^0\) on the segment from \(1\) to \(y\) with \(\sum_i l_i y_i^0=0\) and \(\sum_i(y_i^0-1)^2<k\). The inequality is strict since the zero is reached at a parameter in \((0,1)\).
+
+The continuous function \(t\mapsto \sum_i l_i\max(1-tl_i,0)\) equals \(1\) at zero and tends to \(-\infty\) as \(t\to\infty\). Choose \(t>0\) making it zero and set \(b_i=\max(1-tl_i,0)\). Then \(b\) is a closest nonnegative point satisfying \(l\cdot b=0\) to the all-ones list. Indeed the expansion of squared distances gives
+\[
+  \|y^0-1\|_2^2-\|b-1\|_2^2
+  =\|y^0-b\|_2^2+2\sum_i(b_i-1)(y_i^0-b_i)\ge0,
+\]
+as each term in the last sum is at least \(-t l_i(y_i^0-b_i)\), whose sum is zero. This termwise inequality is equality when \(b_i>0\), and follows from \(tl_i\ge1,\ y_i^0\ge0\) when \(b_i=0\).
+
+Let \(M=\{i:b_i=0\}\), \(m_0=|M|<k\), and let \(F\) be its complement. All clipped eigenvalues are positive, so \(F\) still contains a negative eigenvalue. Put \(T=\sum_Fl_i\) and \(S=\sum_Fl_i^2>0\). The trace equation gives \(T=tS>0\). Every \(l_i\) on \(F\) satisfies \(l_iT\le S\), and
+\[
+  \|b-1\|_2^2=m_0+T^2/S<k. \tag{3}\label{eq:clip}
+\]
+If \(m_0>0\), choose \(p\in M\) and the corresponding unit eigenprojector \(P_p\). Then \(I-P_p\) is separable by the radius-one theorem of Gurvits--Barnum. Lemma~\ref{lem:gammaframe} says that replacing \(l_p\) by zero preserves \(\Gamma_k\). Removing this zero preserves every elementary symmetric coefficient. Delete the other \(m_0-1\) coordinates of \(M\) successively using Lemma~\ref{lem:delete}. Thus the residual list lies in \(\Gamma_{k-m_0+1}\). Lemma~\ref{lem:rank} gives \(T^2/S\ge k-m_0\), contrary to \eqref{eq:clip}.
+
+Suppose now \(m_0=0\). Then \(T=1\), \(S=\FN H^2\), \(a=\max_i l_i>0\), \(a\le S\), and \(L=1/S<k\). By Lemma~\ref{lem:gammaframe} at \(B=I\) and Lemma~\ref{lem:rank}, \(L\ge k-1\). Thus \(0<S\le1/(k-1)\le1/2\). Let \(P\) be one maximal eigenprojector, \(R=H-aP\), and \(r=\sqrt{S-a^2}>0\). Define
+\[
+ q=\sqrt{(1-S)/S}\ge1,\quad
+ g=\sqrt{a^2+(r-qa)^2},\quad x=a/g,\quad d=(r-qa)/g.
+\]
+Since \(r^2-q^2 a^2=S-a^2/S\ge0\), both \(x,d\ge0\) and \(x^2+d^2=1\). Hence
+\[
+ B=I-xP-(d/r)R
+\]
+is a commuting separable perturbation of Frobenius radius one. Let \(\mu\) be the spectrum of \(HB\); at the removed-index direction it is \(a(1-x)\), and otherwise it is \(l_i(1-dl_i/r)\). In particular every remaining negative \(l_i\) remains negative. Lemma~\ref{lem:gammaframe} supplies \(\mu\in\Gamma_k\). Its trace \(T_\mu=1-ax-rd\) is positive: \(e_1\ge0,e_2\ge0\) imply \(T_\mu^2\ge\sum\mu_i^2>0\).
+
+Set \(v=ad/r\). With \(u=a/r\) and \(z=1-qu\ge0\), \(g=r\sqrt{u^2+z^2}\), so
+\[
+  v=\frac{uz}{\sqrt{u^2+z^2}}
+  \le \frac{\sqrt{u^2+z^2}}{2}
+  \le \frac{u+z}{2}\le\frac12.
+\]
+Also \(x\ge v\) since \(v=x(1-qa/r)\). Every \(\mu_i\le a(1-v)\): at \(P\) this uses \(x\ge v\), and elsewhere it follows from
+\[
+ a(1-v)-l_i(1-dl_i/r)
+  =(a-l_i)(1-(d/r)(a+l_i))\ge0.
+\]
+Each residual factor \(1-dl_i/r\) is at least \(1-v\ge1/2\), giving
+\(S_\mu=\sum_i\mu_i^2\ge (r-ad)^2>0\).
+
+The parameter choice controls the transformed effective rank:
+\[
+  (1-a)^2-q^2r^2=(S-a)^2/S\ge0.
+\]
+As \(1-a>0\), this gives \(1-a\ge qr\) and
+\[
+  g^2-(1-qr)^2=2qr(1-a-qr)\ge0.
+\]
+Hence \(g\ge1-qr\). Since \(ax+(r-qa)d=g\), rearrangement gives \(T_\mu\le q(r-ad)\). Combining the estimates,
+\[
+ \frac{T_\mu^2}{S_\mu}\le q^2=L-1<k-1,\qquad
+ \mu_i T_\mu\le a(1-v)q(r-ad)\le (r-ad)^2\le S_\mu,
+\]
+where the second chain uses \(qa\le r\). Thus \(\mu\) satisfies Lemma~\ref{lem:rank}, contradicting \(T_\mu^2/S_\mu<k-1\). Both cases being impossible, the theorem holds for every \(k\ge3\).
+
+
+\section{A strictly larger radius in every dimension}
+
+The previous result can be strictly improved, even when both local
+dimensions are allowed to grow without bound.
+
+\begin{theorem}\label{thm:strict}
+For every fixed integer \(k\ge2\) there exists \(\epsilon_k>0\), depending
+only on \(k\), such that every positive semidefinite \(X\) on
+\(\mathbb C^m\otimes\mathbb C^n\), for all finite local dimensions, satisfies
+\[
+ \FN{X-I}^2\le k+\epsilon_k\quad\Longrightarrow\quad X\in C_k.
+\]
+Consequently, if \(D=mn>k+\epsilon_k\), the purity threshold
+\(1/(D-k-\epsilon_k)\) suffices for absolute Schmidt number at most \(k\).
+\end{theorem}
+
+The proof requires two uniform, rather than fixed-dimension compactness,
+arguments. First we establish a neighbourhood of every projection of
+codimension \(k\) relative to the PSD cone. Second we show that any
+near-minimal clipped detector spectrum is uniformly close to precisely
+such a projection. We use deliberately nonoptimal constants.
+
+\subsection{A finite positive-moment inequality}\label{sec:moment}
+Let \(\xi\) be a random complex number on a uniform 48-point probability
+space: its squared modulus \(R\) takes the six equally likely values
+\(0,0,1,1,1,3\), and its phase is an independent uniform eighth root of
+unity. Samples with zero radius are retained as separate atoms. Thus
+\(\mathbb E R^j=1,1,2,5,14\) for \(j=0,1,2,3,4\);
+mixed moments of unequal holomorphic and antiholomorphic degrees at most
+four vanish. All expectations below are finite sums.
+
+\begin{lemma}\label{lem:moment}
+Let \(Z\) be a vector-valued homogeneous holomorphic polynomial of total
+degree \(d\) in any number of independent samples of \(\xi\), with each
+individual variable having exponent at most two. Put \(M=\mathbb E ZZ^\dagger\).
+For Hermitian \(H\) such that \(Z^\dagger HZ\ge0\) on every sample,
+\[
+ \sqrt{\Tr(HMHM)}\le K_d\Tr(HM),\qquad
+ K_d=4^d52^{2d}.
+\]
+\end{lemma}
+\begin{proof}
+The nine functions
+\[
+1,\ \xi,\ \bar\xi,\ \xi^2,\ \bar\xi^2,\ R-1,\
+ \xi(R-2),\ \bar\xi(R-2),\ R^2-3R+1
+\]
+are orthogonal. Their squared norms are two for the two pure quadratic
+functions and one for all other functions. This follows by substituting
+the five radial moments and the phase orthogonality. The change of
+basis from the mixed monomials \(\xi^a\bar\xi^b\), \(0\le a,b\le2\),
+is triangular by total degree with diagonal one. The squared norm of
+each orthogonal basis function is at least one quarter of the product
+of the corresponding two holomorphic squared norms.
+
+For a centred function \(s\) on a uniform \(N\)-point space,
+\(\mathbb E|s|^4\le N(\mathbb E|s|^2)^2\). Expansion of the fourth power,
+using \(4|s|^2|\Re(\bar a s)|\le2|a|^2|s|^2+2|s|^4\), gives
+\[
+ \mathbb E|a+s|^4\le
+ \bigl(|a|^2+(N+4)\mathbb E|s|^2\bigr)^2 .
+\]
+For a one-coordinate orthogonal expansion this inflates only the
+nonconstant coefficients' squared weights by \(N+4\). Iterating over
+coordinates proves
+\[
+ (\mathbb E|F|^4)^{1/2}
+ \le\sum_\alpha 52^{|\operatorname{supp}\alpha|}
+                   w_\alpha |c_\alpha|^2
+\]
+in the tensor-product orthogonal basis: at each step apply the
+one-coordinate inequality conditionally, then the \(L^2\) triangle
+inequality to the sum of weighted squared coefficient functions.
+In particular a polynomial of total degree at most \(s\) satisfies
+\(\|F\|_4^2\le52^s\|F\|_2^2\). For \(F\ge0\), interpolation
+\(\|F\|_2\le\|F\|_1^{1/3}\|F\|_4^{2/3}\) yields
+\(\mathbb EF^2\le52^{2s}(\mathbb EF)^2\).
+
+Apply this with \(F=Z^\dagger HZ\), \(s=2d\). Write
+\(Z=\sum_\alpha z_\alpha\xi^\alpha\), where \(|\alpha|=d\).
+The mixed coefficients of \(F\) in total degree \(2d\) are
+\(z_\alpha^\dagger Hz_\beta\). They are unchanged in the orthogonal
+basis, because any other term in the one-coordinate triangular
+expansion has lower total degree. Its squared product-basis weight is
+at least \(4^{-2d}\) times the product of the two corresponding
+holomorphic weights. Holomorphic orthogonality gives
+\(M=\sum_\alpha w_\alpha z_\alpha z_\alpha^\dagger\), and consequently
+\[
+ 4^{-2d}\Tr(HMHM)\le\mathbb EF^2
+ \le52^{4d}(\mathbb EF)^2,\qquad \mathbb EF=\Tr(HM).
+\]
+Taking nonnegative square roots proves the claim.
+\end{proof}
+
+We will also use two elementary consequences. If \(P\) is a projection,
+\(HP=H\), and \(M\ge bP\) for \(b\ge0\), then
+\[
+ \Tr(HMHM)\ge b^2\FN H^2.\tag{4}\label{eq:momentlower}
+\]
+Indeed expand \(M=bP+E\), \(E\ge0\); the remaining terms
+\(2b\Tr(H^2E)+\Tr(HEHE)\) are nonnegative, the latter being
+\(\FN{E^{1/2}HE^{1/2}}^2\).
+If \(M=L^\dagger L\) in Lemma~\ref{lem:moment}, the same lemma reads
+\(\FN{LHL^\dagger}\le K_d\Tr(HM)\).
+
+\subsection{Product rays in a physical hyperplane}
+For a unit vector \(q\) set \(P_q=I-qq^\dagger\).
+Write its two reduced density matrices as \(\rho_A,\rho_B\). With
+independent vectors \(x,y,z\) of samples of \(\xi\), \(x\) on Alice and
+\(y,z\) on Bob, set \(\alpha_j=\sum_i\bar q_{ij}x_i\) and
+\[
+ V_A=x\otimes\left((\alpha\cdot y)z-(\alpha\cdot z)y\right).
+\]
+This is a product ray in \(q^\perp\), homogeneous of degree four,
+with each coordinate exponent at most two. Let \(V_B\) be the analogous
+chart after interchanging local factors. Direct expansion, using
+\(\mathbb E\xi_i\bar\xi_j=\delta_{ij}\) and
+\(\mathbb E\xi_i\xi_j\bar\xi_s\bar\xi_t
+=\delta_{is}\delta_{jt}+\delta_{it}\delta_{js}\), gives
+\[
+ M_A=2(P_q+\rho_A\otimes I-I\otimes\rho_B),\qquad
+ M_B=2(P_q-\rho_A\otimes I+I\otimes\rho_B).
+\tag{5}\label{eq:charts}
+\]
+For example averaging the alternating tail over \(y,z\) gives
+\(2(\|\alpha\|^2I-\bar\alpha\alpha^{\mathsf T})\); the remaining fourth
+moment in \(x\) gives the displayed formula. Both covariances are
+supported on \(q^\perp\), even for product or singular \(q\).
+Thus \(A=M_A/4,\ B=M_B/4\) obey \(A+B=P_q\). Equivalently a random
+choice of \(V_A,V_B\), each scaled by \(1/\sqrt2\), is an isotropic
+product frame with covariance \(P_q\).
+
+If \(\rho_B\le(1-\tau)I\) for \(\tau>0\), compression of (5) to
+\(q^\perp\) yields \(M_A\ge2\tau P_q\). For a supported Hermitian
+operator nonnegative on all product rays in \(q^\perp\),
+Lemmas~\ref{lem:moment}, (4), and \(M_A+M_B=4P_q\) imply
+\[
+ \Tr H\ge r_\tau\FN H,\qquad r_\tau=\tau/(2K_4).
+\tag{6}\label{eq:entmargin}
+\]
+By separation of the closed cone generated by the product rays in that
+hyperplane, every supported Hermitian \(Y\) with
+\(\FN{Y-P_q}\le r_\tau\) is separable. The closedness argument is the
+compact-unit-ray argument of Section~2, restricted to a closed linear
+subspace. In particular this is a genuine separable operator, not merely
+a positive form on a subset of product vectors.
+
+\subsection{All codimension-\(k\) holes}
+Let \(Q\) be an isometry with \(k\) columns in the bipartite Hilbert
+space, and \(P=I-QQ^\dagger\). A supported Hermitian \(H\) is relatively
+\(k\)-block-positive if its quadratic form is nonnegative on all
+Schmidt-rank-at-most-\(k\) vectors in \(\operatorname{ran}P\).
+
+\begin{lemma}\label{lem:holes}
+There is \(c_k>0\), independent of the local dimensions, with
+\[
+ \Tr H\ge c_k\FN H
+\]
+for every such \(Q,H\) and \(k\ge2\).
+\end{lemma}
+\begin{proof}
+Choose \(\eta_k=1/[33000000(k+1)]\), \(\tau_k=\eta_k^2/2\).
+Suppose first that \(\operatorname{ran}Q\) contains a unit vector \(q\)
+with \(\rho_B(q)\le(1-\tau_k)I\). Complete \(q\) to an orthonormal basis
+of \(\operatorname{ran}Q\) and call the other \(k-1\) rows of adjoint
+constraints \(L\). For \(k\) product vectors \(v_j\in q^\perp\), define
+a cofactor vector \(W(v_1,\ldots,v_k)\) by the determinant with first
+row the vectors \(v_j\) and remaining rows \(Lv_j\), interpreted
+coordinatewise. Expansion along the first row makes \(W\) a linear
+combination of \(k\) product vectors. Repeated-row determinants give
+\(LW=0\), and \(W\perp q\). Thus \(W^\dagger HW\ge0\).
+
+For independent columns of covariance \(M\) in \(q^\perp\), its
+covariance \(N_W\) satisfies, for \(h\in\operatorname{ran}P\),
+\[
+ h^\dagger N_Wh=k!\det\left(\begin{bmatrix}h^\dagger\\L\end{bmatrix}
+ M\begin{bmatrix}h^\dagger\\L\end{bmatrix}^{\!\dagger}\right).
+\]
+Expand the absolute square of the determinant and use column
+independence; the sum over the first permutation supplies the factorial,
+and the remaining alternating sum is the determinant of the compressed
+covariance. For unit \(h\in\operatorname{ran}P\) the augmented rows are
+orthonormal. As \(W\) is supported on \(P\), an isotropic product frame
+on \(q^\perp\) gives \(N_W=k!P\); using the \(A\)-chart instead gives
+\(N_W\ge k!(2\tau_k)^k P\), by (5) and the eigenvalue lower bound on the
+compressed covariance.
+
+The latter vector polynomial has degree \(4k\), each variable's
+exponent still at most two because the \(k\) independent column sample
+blocks are disjoint. Let \(N\) denote its covariance. The isotropic
+mixture has probability \(2^{-k}\) of choosing all \(A\)-charts, and
+its \(k\) columns are then scaled by \(2^{-1/2}\); multilinearity scales
+the square by \(2^{-k}\). Since all ray forms are nonnegative,
+\(\Tr(HN)/4^k\le k!\Tr H\).
+Lemma~\ref{lem:moment} and (4) now yield
+\[
+ \Tr H\ge \frac{(\tau_k/2)^k}{K_{4k}}\FN H .
+\tag{7}\label{eq:cofactor}
+\]
+
+Otherwise every unit vector in \(\operatorname{ran}Q\) has largest
+squared Schmidt coefficient greater than \(1-\tau_k\). Such a vector
+lies within Euclidean distance \(\sqrt{2\tau_k}=\eta_k\) of a unit
+product vector, by contraction onto a top Schmidt term. In particular
+each orthonormal column \(q_i\) is within \(\eta_k\) of
+\(a_i\otimes b_i\), and each \((q_i+q_j)/\sqrt2\) is equally close to
+a product vector.
+
+Here is the quantitative common-factor observation. Set
+\(\alpha=|\langle a_i,a_j\rangle|\), \(\beta=|\langle b_i,b_j\rangle|\).
+Orthogonality gives \(\alpha\beta\le2\eta_k\). The normalized sum of the
+two approximate products is within \(3\eta_k\) of a product;
+the product of its two possibly nonzero singular values is
+\(\sqrt{(1-\alpha^2)(1-\beta^2)}/2\). Its largest singular value is at
+most \(2\), and its second at most \(3\eta_k\) by the rank-one
+approximation inequality. Therefore
+\((1-\alpha^2)(1-\beta^2)\le324\eta_k^2\).
+For \(\eta_k\le10^{-3}\) at least one overlap is at least \(1/2\);
+the other is at most \(4\eta_k\). If the first is the large one,
+\(1-\alpha^2\le432\eta_k^2\), so the Alice factors can be phased to
+within \(32\eta_k\); the Bob case is symmetric.
+All pairs with a fixed reference column must choose the same local
+side: two opposing choices would make both overlaps for their mutual
+pair at most \(36\eta_k<1/2\) by the triangle inequality, contradicting
+the preceding alternative. Moving phases into the other factors
+therefore gives a matrix \(V\) whose columns share one local factor,
+with
+\(\FN{V-Q}\le33\sqrt{k}\eta_k\le10^{-6}\).
+Every vector in the image of \(V\) is a product vector.
+
+For any such common-factor \(V\) with \(\FN{V-Q}\le\delta<1\), set
+\[
+ T=I-V(Q^\dagger V)^{-1}Q^\dagger .
+\]
+Since \(\FN{Q^\dagger V-I}\le\delta\), inversion is valid.
+We have \(Q^\dagger T=0\), \(TP=P\), and
+\(TQ=-P(V-Q)(Q^\dagger V)^{-1}\). Hence
+\[
+ TT^\dagger=P+E,\qquad E=(TQ)(TQ)^\dagger\ge0,\qquad
+ \FN E\le[\delta/(1-\delta)]^2.
+\tag{8}\label{eq:oblique}
+\]
+For the norm bound, multiplication by an orthogonal projection
+contracts Frobenius norm, and
+\(\FN{B(Q^\dagger V)^{-1}}\le\FN B/(1-\delta)\) follows by moving
+the error \(Q^\dagger V-I\) to the other side and using
+submultiplicativity. Applying \(T\) to a product vector adds at most
+one product term, thus yields Schmidt rank at most two and lies in
+\(\operatorname{ran}P\). Use the isotropic degree-two product polynomial
+\(x\otimes y\) before applying \(T\). Its resulting covariance is
+\(TT^\dagger=P+E\). Lemma~\ref{lem:moment}, (4) and Frobenius Cauchy give
+\[
+ K_2^{-1}\FN H\le\Tr(H(P+E))\le\Tr H+\FN H\FN E.
+\]
+For \(\delta\le10^{-6}\), (8) is at most \(1/(2K_2)\), yielding
+\(\Tr H\ge\FN H/(2K_2)\).
+Consequently both alternatives hold with
+\[
+ c_k=\min\{(\tau_k/2)^k/K_{4k},\,1/(2K_2)\}>0.
+\]
+\end{proof}
+
+By relative cone separation, any supported Hermitian \(Y\) within
+distance \(c_k\) of \(P\) belongs to \(C_k\). This includes operators
+on the entire supported face, not just initially PSD ones. It extends
+to a full PSD-relative neighbourhood: put
+\(\rho_k=\min(1,c_k/2)\). Given \(X\ge0\) with \(\FN{X-P}\le\rho_k\),
+replace \(P\) by the nearest codimension-\(k\) projection in an
+eigenbasis of \(X\); this cannot increase the distance. Indeed choosing
+the \(k\) smallest eigenvalues minimizes
+\(\Tr X^2+D-k-2\Tr X+2\Tr(XQQ^\dagger)\), by writing the latter trace
+as a weighted sum of eigenvalues with weights in \([0,1]\) summing
+to \(k\). On these \(k\) removed slots the eigenvalues \(x_i\) of \(X\)
+are in \([0,1]\). Split \(X=(X_1+X_2)/2\), taking eigenvalues
+\(2x_i,0\) on the removed slots and \(1,2x_i-1\) on the remaining slots
+for \(X_1,X_2\) respectively. Then \(X_1\ge0\) and
+\(\FN{X_1-I}^2\le k\), while \(X_2\) is supported on \(P\) and
+\(\FN{X_2-P}\le2\rho_k\le c_k\). Theorem~\ref{thm:main} and
+Lemma~\ref{lem:holes} imply \(X_1,X_2\in C_k\). We have proved
+\[
+ X\ge0,\quad \FN{X-P}\le\rho_k,\quad
+ \operatorname{rank}(I-P)=k
+ \quad\Longrightarrow\quad X\in C_k.
+\tag{9}\label{eq:collar}
+\]
+
+\subsection{A uniform two-block-positive stability lemma on one hole}
+We need a separate quantitative argument when the residual effective rank
+is close to one. Let \(H\) be supported on \(P_q\), relatively
+two-block-positive, with trace one. Write \(e=1-\FN H^2\) and
+\(K=K_4\). With the covariances \(A,B\) in (5), put
+\(a=\Tr(HA)\), \(b=\Tr(HB)\); \(a,b\ge0,\ a+b=1\).
+Pairwise Gram positivity on the spans of two product rays in \(q^\perp\)
+gives the four nonnegative defects
+\[
+ \Delta_{M,N}=\Tr(HM)\Tr(HN)-\Tr(HMHN),\quad M,N\in\{A,B\},
+\]
+whose sum is \(e\).
+
+For any relative product ray \(v\), the same pair inequality averaged
+against both frames gives
+\(\|Hv\|^2\le f(v)=v^\dagger Hv\). Averaging once more over the frames,
+\(\mathbb E f=1\) and \(\mathbb E\|Hv\|^2=\FN H^2\), where here the
+expectations over the two scaled charts are added. Hence some ray with
+\(f>0\) has \(\|Hv\|^2/f\ge1-e\); rays with \(f=0\) have zero numerator.
+Set \(u=Hv/\sqrt f\). Pair Cauchy implies that \(D=H-uu^\dagger\)
+is nonnegative on all relative product rays and \(0\le\Tr D\le e\).
+
+Factor \(A=L^\dagger L,\ B=R^\dagger R\), and let
+\(C=LHR^\dagger,\ u_A=Lu,\ u_B=Ru\).
+Write \(\mu=\|u_A\|^2\le a,\ \nu=\|u_B\|^2\le b\).
+Their sum is \(\|u\|^2\in[1-e,1]\), and \(b-\nu\le e\).
+Lemma~\ref{lem:moment} applied to the residual on the two charts gives
+\(\FN{LHL^\dagger-u_Au_A^\dagger},\FN{RHR^\dagger-u_Bu_B^\dagger}
+\le Ke\).
+For each \(A\)-chart ray \(z\), conditional pair Cauchy gives
+\(z^\dagger(bH-HBH)z\ge0\), whose average is
+\(\Delta_{A,B}\le e\). Thus the same lemma yields
+\[
+ \FN{CC^\dagger-bu_Au_A^\dagger}\le2Ke,\qquad
+ \FN{C^\dagger C-au_Bu_B^\dagger}\le2Ke,\qquad
+ \FN C^2\le ab.
+\]
+Put \(d=2Ke\). If \(\nu>0\), write \(w=u_B/\sqrt{\nu}\).
+The second inequality implies \(\|Cw\|^2\ge a\nu-d\), and hence
+\(\FN{C(I-ww^\dagger)}^2\le e+d\). The first inequality gives
+\(\|C^\dagger u_A\|^2\ge b\mu^2-d\mu\).
+Subtracting its perpendicular-to-\(w\) component, of squared norm
+at most \((e+d)\mu\), and multiplying by \(\nu\), gives
+\[
+ |\langle u_A,Cu_B\rangle|^2\ge(\mu\nu)^2-(e+2d).
+\]
+The conclusion is automatic also when \(\nu=0\). Taking square roots
+gives a lower bound \(\mu\nu-\sqrt{(1+4K)e}\) on the absolute cross
+term. Choose a phase \(c\) so that the cross term for
+\(z=L^\dagger u_A+cR^\dagger u_B\) is nonnegative and maximal.
+The stacked row operator has norm at most one since \(A+B=P_q\);
+thus \(\|z\|^2\le\mu+\nu\le1\). The two diagonal bounds and the cross
+bound give
+\[
+ z^\dagger Hz\ge(\mu+\nu)^2-Ke(\mu+\nu)-2\sqrt{(1+4K)e}.
+\]
+The maximal eigenvalue of \(H\) is nonnegative, so the Rayleigh
+inequality yields
+\[
+ \lambda_{\max}(H)\ge1-f_2(e),\qquad
+ f_2(e)=(2+K)e+2\sqrt{(1+4K)e}.
+\tag{10}\label{eq:bp2}
+\]
+This argument includes product \(q\) and arbitrarily singular
+orientations.
+
+\subsection{Quantitative concentration of clipped spectra}
+The following scalar refinement of Lemma~\ref{lem:rank} will be useful.
+For \(x\in\Gamma_j\), \(j\ge3\), with a negative entry,
+\(x_i\le1,\ \sum x_i=\sum x_i^2=L\le j\), let \(D_j=4j^4+2j^2\).
+Then
+\[
+ \sum_i x_i^2(1-x_i)\le D_j(L-j+1).
+\tag{11}\label{eq:defect}
+\]
+Indeed for \(y\in\Gamma_\ell\) of length \(N\), the derivative of
+\(\prod_i(z+y_i)\) of order \(N-\ell\) has nonpositive real roots,
+by its nonnegative coefficients. Its reversed elementary coefficients
+are \(d_i e_i(y)\), \(d_i=(N-i)!/(\ell-i)!\). Dividing by the leading
+coefficient and applying \(e_{i+1}(z)\le e_1(z)e_i(z)\) to the
+nonnegative negatives of those roots gives
+\(e_{i+1}(y)\le\ell e_1(y)e_i(y)\): the factorial ratio is
+\((\ell/N)(N-i)/(\ell-i)\le\ell\).
+After deleting one entry of \(x\), the resulting \(\Gamma_{j-1}\)
+list has first coefficient at most \(2j\), since \(|x_i|\le j\).
+Apply the coefficient-ratio bound twice and use \(x_i\le1\) in the
+deletion identity; this gives
+\(e_{j-1}(x)\le D_j e_{j-3}(x_{\hat i})\).
+Insert this in the balanced recurrence in Lemma~\ref{lem:rank}
+and cancel the strictly positive \(e_{j-1}(x)\) to obtain (11).
+For \(w=\{i:x_i\ge1/2\}\), the pointwise estimates
+\[
+ \sum_i(x_i-1_w(i))^2\le2\sum_i x_i^2(1-x_i),\quad
+ |L-|w||\le8\sum_i x_i^2(1-x_i)
+\tag{12}
+\]
+follow by splitting at \(1/2\). Hence if \(0\le L-j+1\le e\) and
+\((1+8D_j)e<1\), then \(|w|=j-1\), with squared error at most
+\(2D_j e\).
+
+Let \(H\) be a trace-one detecting \(k\)-block-positive witness,
+with eigenvalues \(l_i\), and choose \(t>0\) with
+\(\sum_i l_i\max(1-tl_i,0)=0\). Set \(b_i=(1-tl_i)_+\),
+\(M=\{b_i=0\}\), \(F=M^c\), \(m_0=|M|\),
+\(x_i=tl_i\) on \(F\). Writing \(B\) for the PSD matrix diagonal in the witness's eigenbasis
+with eigenvalues \(b\), Theorem~\ref{thm:main} implies
+\[
+ \|b-1\|_2^2=m_0+L\ge k,\quad
+ L=\sum_F x_i=\sum_F x_i^2>0,\quad x_i\le1.
+\]
+Indeed if \(\FN{B-I}^2<k\), mixing \(B\) slightly with the detected
+PSD operator would give a strictly detected PSD operator still within
+squared radius \(k\). The equalities follow from the zero-score
+equation and \(b_i=(1-tl_i)_+\).
+Assume this distance is at most \(k+e\), \(0\le e\le1/2\).
+Then \(m_0\le k\). The following estimates are uniform in the length
+of the list.
+
+\paragraph{Intermediate and full clipping.}
+If \(m_0=k\), use the clipped slots themselves: the squared error
+from the corresponding indicator's complement is \(L\le e\).
+If \(1\le m_0\le k-2\), zero one clipped slot by the radius-one
+multiplier \(I-P_p\) and delete the other clipped slots as in
+Section~7. The free list is \(\Gamma_{k-m_0+1}\).
+Equations (11)--(12) yield precisely \(k-m_0\) free slots near one,
+with squared error at most \(2D_k e\), provided \((1+8D_k)e<1\).
+
+\paragraph{No clipping.}
+Write \(S=\sum l_i^2\), \(a=\max l_i\), so
+\(k\le S^{-1}\le k+e\) and \(a\le S\le1/2\).
+Reuse the optimized multiplier from Section~7, with \(r,q,g,x,d\)
+as defined there (the symbol \(x\) in that multiplier is a scalar).
+For its transformed list \(\mu\), let \(T_\mu=\sum\mu_i\) and
+\(d_0=r-ad>0\). We established
+\(T_\mu^2\ge(k-1)d_0^2\) and \(0<T_\mu\le qd_0\).
+Therefore
+\[
+ 0\le(qd_0-T_\mu)(qd_0+T_\mu)\le e d_0^2,\qquad
+ qd_0-T_\mu=g-(1-qr)\le e .
+\]
+Here \(qd_0+T_\mu\ge d_0\), \(d_0\le1\).
+Writing \(\beta=1-a-qr\ge0\), the identity in Section~7 gives
+\(2qr\beta\le2e\). Since \(2qr\ge S\) and \((k+1)S\ge1\),
+\[
+ (S-a)^2/S=\beta(1-a+qr)\le4(k+1)e,\qquad
+ (S-a)^2\le4(k+1)e .
+\tag{13}
+\]
+Delete a maximal slot \(p\), which leaves a \(\Gamma_k\) residual list
+by the separable multiplier \(I-P_p\). Put \(T=1-a,\ R=S-a^2\),
+\(y_i=Tl_i/R\) on the residual list and \(L'=T^2/R\).
+We have \(R\ge S/2\), \(y_i\le1\), and direct expansion yields
+\[
+ \begin{split}
+ L'&=S^{-1}-1+(S-a)^2/(SR)\in[k-1,k-1+B_ke],\\
+ \sum_{i\ne p}(l_i/S-y_i)^2
+  &=(a/S)^2(S-a)^2/R\le8(k+1)^2 e,\\
+ (a/S-1)^2&\le4(k+1)^3e,\qquad B_k=1+8(k+1)^3.
+ \end{split}
+\tag{14}
+\]
+For \(k\ge3\), (11)--(12) on the residual and the squared triangle
+inequality yield \(k\) slots near one (the maximal slot together
+with \(k-1\) residual slots) with total squared error at most
+\[
+ \bigl(4(k+1)^3+16(k+1)^2+4D_k B_k\bigr)e
+\]
+provided \((1+8D_k)B_ke<1\).
+For \(k=2\) the residual operator divided by its positive trace \(T\)
+is relatively two-block-positive on a rank-one hole, with squared norm
+\(1/L'\ge1-B_2e\). Equation (10) and \(L'\ge1\) force one residual
+entry of \(y\) to be at least \(1-f_2(B_2e)\) when \(f_2(B_2e)<1\).
+The residual squared error from a one-hot list is thus at most
+\(B_2e+2f_2(B_2e)\). In the \(k=2,m_0=1\) clipping case the same
+argument applies directly to the free supported operator;
+\(L\in[1,1+e]\). Including the fully clipped case, a common error
+bound is
+\[
+ E_2(e)=687e+4f_2(217e).
+\tag{15}\label{eq:e2}
+\]
+
+\paragraph{The penultimate clipping stratum \(k\ge3,m_0=k-1\).}
+Now \(L\in[1,1+e]\). Choose \(0<\eta\le10^{-3}\) and let
+\(\tau=\eta^2/2\). If the clipped eigenspace contains a unit \(q\)
+with \(\rho_B(q)\le(1-\tau)I\), (6) supplies every separable
+multiplier of the form
+\[
+ Y=P_q+\operatorname{diag}_F(f_i-1),\qquad
+ \sum_{i\in F}(f_i-1)^2\le r_\tau^2
+\]
+in the eigenbasis of \(H\). Even though \(Y\) need not commute with
+\(H\), the product-frame principal-minor argument applies to
+\(\det(I+zHY)\). The clipped block of \(HY\) has the same determinant
+polynomial as the Hermitian sandwich
+\((I-qq^\dagger)H_M(I-qq^\dagger)\), by the rectangular determinant
+identity; its real spectrum includes zero. The free block has entries
+\(l_i f_i\). Remove that zero at no coefficient cost, then delete
+the other \(k-2\) clipped entries using the real-root deletion lemma.
+Thus \((x_i f_i)_{i\in F}\in\Gamma_2\) for every such multiplier.
+
+Put \(g_i=x_i(L-x_i)\), \(G=\sum g_i^2\le32\)
+(using \(L\le2,\ |x_i|\le2\)), and \(s=\min(r_\tau/6,1/2)>0\).
+The choice \(f_i=1-sg_i\) lies in the multiplier ball. Expand the
+\(\Gamma_2\) condition to obtain
+\[
+ 0\le L^2-L-2sG+s^2\left[(\textstyle\sum x_i g_i)^2
+                                  -\sum x_i^2g_i^2\right]
+ \le 2e-sG ,
+\]
+where Cauchy bounds the squared sum by \(LG\) and \(sL\le1\).
+So \(\sum x_i^2(1-x_i)^2\le G\le2e/s\).
+For a maximal free entry \(x_p\), the left side is at least
+\((1-x_p)^2L\), giving
+\[
+ \|x-1_p\|^2=L+1-2x_p\le e+2\sqrt{2e/s}.
+\]
+
+If every unit vector in the clipped span is instead near product,
+the common-factor construction of Lemma~\ref{lem:holes} gives
+a \(V\) with \(\FN{V-Q}\le33(k+1)\eta\le\delta<1\).
+Write \(\zeta\ge[\delta/(1-\delta)]^2\), \(\zeta<1\).
+For the free supported operator \(J_0=H_F/\Tr(H_F)\),
+\(\Tr J_0=1\), \(\FN{J_0}^2=1/L\), and \(1-e\le\FN{J_0}\le1\).
+The oblique pullback \(J=T^\dagger J_0T\) is now globally
+two-block-positive, because \(T\) sends each sum of two product tensors
+to a sum of at most three, supported on the free span, and \(k\ge3\).
+Equations (4),(8) give \(\FN J\ge\FN{J_0}\),
+\(0<\Tr J\le1+\zeta\) and
+\(\|Tv\|^2\le(1+\zeta)\|v\|^2\).
+The normalized global estimate (1) yields a unit Rayleigh direction
+with score at least \(2\FN J-\Tr J\ge1-2e-\zeta\).
+If \(a_0=\lambda_{\max}(J_0)\in[0,1]\), its score is at most
+\((1+\zeta)a_0\le a_0+\zeta\).
+Thus \(a_0\ge1-2e-2\zeta\).
+For \(2e+2\zeta<1\) the maximizing slot is free and its \(x_p=L a_0\)
+is at least \(a_0\); again
+\(\|x-1_p\|^2\le 5e+4\zeta\).
+
+Combining all strata for \(k\ge3\), the clipped list \(b\) is within
+squared distance
+\[
+ E_k(\eta,\zeta,e)=C_k'e+4\zeta+2\sqrt{2e/s},\quad
+ C_k'=6+2D_k+4(k+1)^3+16(k+1)^2+4D_kB_k
+\tag{16}\label{eq:ek}
+\]
+of an indicator with exactly \(k\) zero slots and all other slots
+one. Here \(s=\min(r_{\eta^2/2}/6,1/2)\) and the smallness conditions
+are \((1+8D_k)B_ke<1,\ 2e+2\zeta<1\).
+
+\subsection{Completion of the strict radius theorem}
+Suppose \(D>k\) and \(X\ge0\) has \(\FN{X-I}^2\le k+e\)
+but is detected by \(H\). In its eigenbasis let \(B\) be the diagonal
+clipped matrix with eigenvalues \(b_i\) as above. Termwise expansion
+of squared distance, including the off-diagonal contribution of \(X\),
+gives
+\[
+ \FN{X-B}^2+\FN{B-I}^2\le\FN{X-I}^2.
+\]
+This follows from the same scalar projection inequality used earlier,
+now with \(\sum l_i X_{ii}<0\) on the detecting side; the cross term
+is bounded below by \(-2t\sum l_i(X_{ii}-b_i)\ge0\).
+Thus \(k\le\FN{B-I}^2\le k+e\) and \(\FN{X-B}^2\le e\).
+
+For \(k=2\), \(E_2(e)\to0\) as \(e\to0\). Choose one sufficiently
+small positive \(e\) with \(e\le1/2,\ f_2(217e)<1\) and
+\(\sqrt e+\sqrt{E_2(e)}\le\rho_2\).
+For \(k\ge3\) fix
+\(\zeta=\min(1/8,\rho_k^2/128)\),
+\(\delta=\min(1/2,\sqrt\zeta/2)\) and
+\(\eta=\min(1/1000,\delta/[33(k+1)])\).
+These ensure the oblique error condition and
+\(\sqrt{E_k(\eta,\zeta,0)}\le\rho_k/2\).
+By continuity at zero, choose one positive \(e\le1/2\) satisfying
+all the smallness conditions and
+\(\sqrt e+\sqrt{E_k(\eta,\zeta,e)}\le\rho_k\).
+Every parameter depends only on \(k\).
+
+Equations (15),(16) now supply a physical projection \(P\) of
+codimension \(k\) in the detector's eigenbasis for which
+\(\FN{X-P}\le\rho_k\), contradicting (9).
+When \(D\le k\) every PSD operator already belongs to \(C_k\).
+This proves Theorem~\ref{thm:strict}; the purity consequence follows by
+the positive rescaling used for Corollary~\ref{cor:purity}.
+
+
+\section{Limitations and verification}
+
+The theorems give lower bounds for the radius problem posed in \cite[Section VI]{MMGM} for every \(k\). It does not determine the largest possible radius, and does not settle the distinct conjecture concerning positive white-noise rays \(I+\beta\ket{\psi}\bra{\psi}\) in \cite[Conjecture II.1]{Clarisse} or its spectral extension in \cite[Conjecture 1]{AMRS}. In particular our result covers all PSD directions, rather than solely pseudo-pure-state directions with a prescribed amount of white noise. The established separable ball theorem is an explicit proof input.
+
+Theorems~\ref{thm:main} and \ref{thm:strict}, both purity consequences, and the large-$k$ branch $D\le k$ passed Lean 4.36.0 kernel verification against Mathlib revision \texttt{fc4f59e577fe}. The formal definition of Schmidt number uses the literal finite nonnegative sum of projectors onto sums of $k$ actual product tensors, with zero summands allowed. The strict theorem chooses one positive real $\epsilon_k$ before quantifying over both local dimensions. All five principal endpoints depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The complete 157-module source dependency closure and Solution wrapper passed strict replay with warnings treated as errors; the comparator Challenge contains exactly five intentional theorem placeholders and is not imported by Solution. The regenerated source archive and exact replay receipts are supplied. An independent AI mathematical audit found no gap.
+
+The formal proof reuses the prior Gurvits--Barnum formal development from the Omega Institute (revision \texttt{421806efbc64}, Apache-2.0), which is explicitly credited. Human peer review has not occurred. A bounded literature check has not located an equivalent earlier arbitrary-\(k\) PSD-relative Frobenius criterion; this is not an exhaustive priority assertion.
+
+\begin{thebibliography}{9}
+\bibitem{TH} B.~M.~Terhal and P.~Horodecki, Schmidt number for density matrices, \emph{Phys. Rev. A} \textbf{61}, 040301(R) (2000).
+\bibitem{GB} L.~Gurvits and H.~Barnum, Largest separable balls around the maximally mixed bipartite quantum state, \emph{Phys. Rev. A} \textbf{66}, 062311 (2002), \href{https://arxiv.org/abs/quant-ph/0204159}{arXiv:quant-ph/0204159}.
+\bibitem{MMGM} B.~Mallick, S.~Mukherjee, N.~Ganguly, A.~S.~Majumdar, Absolute Schmidt number: characterization, detection and resource-theoretic quantification, \href{https://arxiv.org/abs/2604.02439}{arXiv:2604.02439} (2026), Section VI.
+\bibitem{AMRS} J.~Abellanet-Vidal, G.~M\"uller-Rigat, A.~Rico, A.~Sanpera, Bounding the entanglement of a state from its spectrum, \emph{Quantum} \textbf{10}, 2260 (2026), \href{https://doi.org/10.22331/q-2026-11-06-2260}{doi:10.22331/q-2026-11-06-2260}.
+\bibitem{AL} J.~An and S.~Lee, A threshold for maximal Schmidt number from spectrum, \href{https://arxiv.org/abs/2609.34255v2}{arXiv:2609.34255v2} (2026).
+\bibitem{Clarisse} L.~Clarisse, Schmidt balls around the identity, \emph{J. Phys. A: Math. Gen.} \textbf{39}, 4239--4249 (2006), \href{https://arxiv.org/abs/quant-ph/0512012}{arXiv:quant-ph/0512012}.
+\end{thebibliography}
+\end{document}
+

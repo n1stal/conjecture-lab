@@ -1,0 +1,8 @@
+import SNkComplete
+open Lean Elab Command
+run_cmd
+  for n in [`SchmidtK.PSD_SNk_of_dim, `SchmidtK.schmidtK_frobenius_radius, `SchmidtK.absolute_schmidtK_purity_ball, `SchmidtK.schmidtK, `SchmidtTwo.rankK, `SchmidtTwo.Mat, `PPTBoundary.prodVec, `PPTBoundary.dyad, `QubitCollar.eFrob, `PPTBoundary.purity] do
+    let c ← getConstInfo n
+    logInfo m!"PARAMS {n}: {repr c.levelParams}"
+    logInfo m!"TYPE {n}: {repr c.type}"
+    if !c.isTheorem then logInfo m!"VALUE {n}: {repr c.value?}"
