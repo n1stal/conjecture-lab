@@ -1,0 +1,244 @@
+module
+public import OrdExColS0
+public import OrdExColS1
+public import OrdExColS2
+public import OrdExColS3
+public import OrdExColS4
+public import OrdExColS5
+public import OrdExColS6
+public import OrdExColS7
+public import OrdExAnchorS
+public import OrdExColA0
+public import OrdExColA1
+public import OrdExColA2
+public import OrdExColA3
+public import OrdExColA4
+public import OrdExColA5
+public import OrdExColA6
+public import OrdExColA7
+public import OrdExAnchorA
+public import OrdExColH0
+public import OrdExColH1
+public import OrdExColH2
+public import OrdExColH3
+public import OrdExColH4
+public import OrdExColH5
+public import OrdExColH6
+public import OrdExColH7
+public import OrdExAnchorH
+@[expose] public section
+namespace OrdinaryExcess
+set_option maxRecDepth 30000
+set_option maxHeartbeats 0
+theorem allCols_s_exists(t:Bl):Nonempty (ColCert gs t):=by
+  fin_cases t
+  · exact ⟨col_s00⟩
+  · exact ⟨col_s01⟩
+  · exact ⟨col_s02⟩
+  · exact ⟨col_s03⟩
+  · exact ⟨col_s04⟩
+  · exact ⟨col_s05⟩
+  · exact ⟨col_s06⟩
+  · exact ⟨col_s07⟩
+  · exact ⟨col_s08⟩
+  · exact ⟨col_s09⟩
+  · exact ⟨col_s10⟩
+  · exact ⟨col_s11⟩
+  · exact ⟨col_s12⟩
+  · exact ⟨col_s13⟩
+  · exact ⟨col_s14⟩
+  · exact ⟨col_s15⟩
+  · exact ⟨col_s16⟩
+  · exact ⟨col_s17⟩
+  · exact ⟨col_s18⟩
+  · exact ⟨col_s19⟩
+  · exact ⟨col_s20⟩
+  · exact ⟨col_s21⟩
+  · exact ⟨col_s22⟩
+  · exact ⟨col_s23⟩
+  · exact ⟨col_s24⟩
+  · exact ⟨col_s25⟩
+  · exact ⟨col_s26⟩
+  · exact ⟨col_s27⟩
+  · exact ⟨col_s28⟩
+  · exact ⟨col_s29⟩
+  · exact ⟨col_s30⟩
+  · exact ⟨col_s31⟩
+  · exact ⟨col_s32⟩
+  · exact ⟨col_s33⟩
+  · exact ⟨col_s34⟩
+  · exact ⟨col_s35⟩
+  · exact ⟨col_s36⟩
+  · exact ⟨col_s37⟩
+  · exact ⟨col_s38⟩
+  · exact ⟨col_s39⟩
+  · exact ⟨col_s40⟩
+  · exact ⟨col_s41⟩
+  · exact ⟨col_s42⟩
+  · exact ⟨col_s43⟩
+  · exact ⟨col_s44⟩
+  · exact ⟨col_s45⟩
+  · exact ⟨col_s46⟩
+  · exact ⟨col_s47⟩
+  · exact ⟨col_s48⟩
+  · exact ⟨col_s49⟩
+  · exact ⟨col_s50⟩
+  · exact ⟨col_s51⟩
+  · exact ⟨col_s52⟩
+  · exact ⟨col_s53⟩
+  · exact ⟨col_s54⟩
+  · exact ⟨col_s55⟩
+  · exact ⟨col_s56⟩
+  · exact ⟨col_s57⟩
+  · exact ⟨col_s58⟩
+  · exact ⟨col_s59⟩
+  · exact ⟨col_s60⟩
+  · exact ⟨col_s61⟩
+  · exact ⟨col_s62⟩
+  · exact ⟨col_s63⟩
+noncomputable def allCols_s(t:Bl):ColCert gs t:=Classical.choice (allCols_s_exists t)
+theorem allCols_a_exists(t:Bl):Nonempty (ColCert ga t):=by
+  fin_cases t
+  · exact ⟨col_a00⟩
+  · exact ⟨col_a01⟩
+  · exact ⟨col_a02⟩
+  · exact ⟨col_a03⟩
+  · exact ⟨col_a04⟩
+  · exact ⟨col_a05⟩
+  · exact ⟨col_a06⟩
+  · exact ⟨col_a07⟩
+  · exact ⟨col_a08⟩
+  · exact ⟨col_a09⟩
+  · exact ⟨col_a10⟩
+  · exact ⟨col_a11⟩
+  · exact ⟨col_a12⟩
+  · exact ⟨col_a13⟩
+  · exact ⟨col_a14⟩
+  · exact ⟨col_a15⟩
+  · exact ⟨col_a16⟩
+  · exact ⟨col_a17⟩
+  · exact ⟨col_a18⟩
+  · exact ⟨col_a19⟩
+  · exact ⟨col_a20⟩
+  · exact ⟨col_a21⟩
+  · exact ⟨col_a22⟩
+  · exact ⟨col_a23⟩
+  · exact ⟨col_a24⟩
+  · exact ⟨col_a25⟩
+  · exact ⟨col_a26⟩
+  · exact ⟨col_a27⟩
+  · exact ⟨col_a28⟩
+  · exact ⟨col_a29⟩
+  · exact ⟨col_a30⟩
+  · exact ⟨col_a31⟩
+  · exact ⟨col_a32⟩
+  · exact ⟨col_a33⟩
+  · exact ⟨col_a34⟩
+  · exact ⟨col_a35⟩
+  · exact ⟨col_a36⟩
+  · exact ⟨col_a37⟩
+  · exact ⟨col_a38⟩
+  · exact ⟨col_a39⟩
+  · exact ⟨col_a40⟩
+  · exact ⟨col_a41⟩
+  · exact ⟨col_a42⟩
+  · exact ⟨col_a43⟩
+  · exact ⟨col_a44⟩
+  · exact ⟨col_a45⟩
+  · exact ⟨col_a46⟩
+  · exact ⟨col_a47⟩
+  · exact ⟨col_a48⟩
+  · exact ⟨col_a49⟩
+  · exact ⟨col_a50⟩
+  · exact ⟨col_a51⟩
+  · exact ⟨col_a52⟩
+  · exact ⟨col_a53⟩
+  · exact ⟨col_a54⟩
+  · exact ⟨col_a55⟩
+  · exact ⟨col_a56⟩
+  · exact ⟨col_a57⟩
+  · exact ⟨col_a58⟩
+  · exact ⟨col_a59⟩
+  · exact ⟨col_a60⟩
+  · exact ⟨col_a61⟩
+  · exact ⟨col_a62⟩
+  · exact ⟨col_a63⟩
+noncomputable def allCols_a(t:Bl):ColCert ga t:=Classical.choice (allCols_a_exists t)
+theorem allCols_h_exists(t:Bl):Nonempty (ColCertH t):=by
+  fin_cases t
+  · exact ⟨col_h00⟩
+  · exact ⟨col_h01⟩
+  · exact ⟨col_h02⟩
+  · exact ⟨col_h03⟩
+  · exact ⟨col_h04⟩
+  · exact ⟨col_h05⟩
+  · exact ⟨col_h06⟩
+  · exact ⟨col_h07⟩
+  · exact ⟨col_h08⟩
+  · exact ⟨col_h09⟩
+  · exact ⟨col_h10⟩
+  · exact ⟨col_h11⟩
+  · exact ⟨col_h12⟩
+  · exact ⟨col_h13⟩
+  · exact ⟨col_h14⟩
+  · exact ⟨col_h15⟩
+  · exact ⟨col_h16⟩
+  · exact ⟨col_h17⟩
+  · exact ⟨col_h18⟩
+  · exact ⟨col_h19⟩
+  · exact ⟨col_h20⟩
+  · exact ⟨col_h21⟩
+  · exact ⟨col_h22⟩
+  · exact ⟨col_h23⟩
+  · exact ⟨col_h24⟩
+  · exact ⟨col_h25⟩
+  · exact ⟨col_h26⟩
+  · exact ⟨col_h27⟩
+  · exact ⟨col_h28⟩
+  · exact ⟨col_h29⟩
+  · exact ⟨col_h30⟩
+  · exact ⟨col_h31⟩
+  · exact ⟨col_h32⟩
+  · exact ⟨col_h33⟩
+  · exact ⟨col_h34⟩
+  · exact ⟨col_h35⟩
+  · exact ⟨col_h36⟩
+  · exact ⟨col_h37⟩
+  · exact ⟨col_h38⟩
+  · exact ⟨col_h39⟩
+  · exact ⟨col_h40⟩
+  · exact ⟨col_h41⟩
+  · exact ⟨col_h42⟩
+  · exact ⟨col_h43⟩
+  · exact ⟨col_h44⟩
+  · exact ⟨col_h45⟩
+  · exact ⟨col_h46⟩
+  · exact ⟨col_h47⟩
+  · exact ⟨col_h48⟩
+  · exact ⟨col_h49⟩
+  · exact ⟨col_h50⟩
+  · exact ⟨col_h51⟩
+  · exact ⟨col_h52⟩
+  · exact ⟨col_h53⟩
+  · exact ⟨col_h54⟩
+  · exact ⟨col_h55⟩
+  · exact ⟨col_h56⟩
+  · exact ⟨col_h57⟩
+  · exact ⟨col_h58⟩
+  · exact ⟨col_h59⟩
+  · exact ⟨col_h60⟩
+  · exact ⟨col_h61⟩
+  · exact ⟨col_h62⟩
+  · exact ⟨col_h63⟩
+noncomputable def allCols_h(t:Bl):ColCertH t:=Classical.choice (allCols_h_exists t)
+theorem null_s(c:I→J→ℝ)(N:NullJoint gs c):∀x y,c x y=0:=
+  no_null_joint gs allCols_s anchor_s c N
+theorem null_a(c:I→J→ℝ)(N:NullJoint ga c):∀x y,c x y=0:=
+  no_null_joint ga allCols_a anchor_a c N
+theorem null_h(c:I→J→ℝ)(α:I→ℝ)(β:J→ℝ)(N:NullMarg c α β):
+    (∀x y,c x y=0)∧(∀x,α x=0)∧∀y,β y=0:=
+  no_null_marg allCols_h anchor_h c α β N
+#print axioms null_s
+#print axioms null_a
+#print axioms null_h
+end OrdinaryExcess

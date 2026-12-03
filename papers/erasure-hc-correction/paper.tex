@@ -1,0 +1,260 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb R}
+\title{A correction to quantum erasure hypercontractivity\\\large Sharp cross-two bounds and weighted tensorization}
+\author{Jaime Nistal\\\small With substantial AI assistance from Codex}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The $c=1$ condition in the cross-two quantum erasure hypercontractivity theorem of Bao, Dong, Ou and Yao is not valid for its full stated exponent range. A single positive diagonal qubit with $(p,q,\varepsilon)=(2,8,6/7)$ gives eighth-power values $67/896>56/896$. This refutation recovers a classical obstruction already established by Nair and Wang, not a new classical disproof. We give the exact repaired uniform-qubit cross-two region, making the omitted restriction explicit. We also establish exact tensorization of weighted erasure norms for arbitrary biased qubits in the cross-two range and arbitrary, possibly heterogeneous qudit dimensions at input exponent $2$ and every integer output exponent. The one-letter weighted norm is classical by the Araki--Lieb--Thirring inequality and a doubly stochastic decomposition; its sharp retention condition reduces to one scalar parameter. Further sufficient bounds cover input exponents above two and general finite dimensions. The literal refutation of the original universal theorem is checked in Lean; the repaired and extended estimates are mathematical proofs using the cited matrix inequalities and have not been fully formalized.
+\end{abstract}
+
+\section{The counterexample and missing restriction}
+For a qubit operator $X$ on $n$ sites let $\tau_S X=2^{-|S|}\Tr_S X$ denote normalized partial trace over $S\subseteq[n]$. Write $\norm{X}_{p,\mathrm{n}}=(2^{-n}\Tr|X|^p)^{1/p}$ for the normalized Schatten norm, with local dimensions adjusted after a trace. Set $s=1-\varepsilon$, the retention probability. The erasure hypercontractivity inequality in the two public arXiv versions of Bao et al.~\cite{BDOY} (Theorem 1.2, Remark 1.3, Eq.~(10), and Theorem 3.2, Case 1 in v2) is
+\begin{equation}\label{HC}
+ \left(\sum_{S\subseteq[n]}s^{n-|S|}(1-s)^{|S|}\norm{\tau_S X}_{q,\mathrm{n}}^q\right)^{1/q}
+ \leq \norm{X}_{p,\mathrm{n}}.
+\end{equation}
+Case 1 asserts this whenever $1\leq p\leq2\leq q$ and $s\leq(p-1)/(q-1)$.
+\begin{theorem}\label{thm:counter}
+The universal Case 1 statement is false. It fails at $n=1$, $p=2$, $q=8$, $s=1/7$, on $X=\diag(1,0)$.
+\end{theorem}
+\begin{proof}
+For the empty erased set, $\tau_\varnothing X=X$ and $\norm X_{8,\mathrm{n}}^8=1/2$. For the full erased set, $\tau_{\{1\}}X=1/2$. The two eighth-power quantities in~\eqref{HC} are therefore
+\[
+ \underbrace{\frac17\frac12+\frac67\left(\frac12\right)^8}_{67/896}
+ \quad>\quad
+ \underbrace{\left(\frac12\right)^4}_{56/896}.
+\]
+The assumed retention bound holds at equality. No numerical approximation is involved. Tensor powers of this matrix give the same strict violation for every positive $n$, since the two sides multiply on product inputs.
+\end{proof}
+
+More generally, this rank-one witness requires
+\begin{equation}\label{rankone}
+ s\leq \frac{2^{q(1-1/p)}-1}{2^{q-1}-1}.
+\end{equation}
+At fixed $p>1$, this bound decays as $2^{1-q/p}$ for $q\to\infty$. Thus \emph{no fixed finite exponent} $c$ in a sufficient condition $s\leq((p-1)/(q-1))^c$ can cover arbitrarily large $q$. This obstruction is already classical and does not require entanglement.
+
+The obstruction itself predates the quantum paper; the contribution of Theorem~\ref{thm:counter} is a direct concrete witness and its formalization against the later quantum statement. The gap in the original cross-two proof can be located precisely. Appendix D of~\cite{BDOY} uses Nair--Wang~\cite[Theorem 3]{NW} as its one-qubit base case. In their notation the correlation boundary is $(\lambda_1-1)(\lambda_2-1)=1-\varepsilon$, and the bound is tight exactly when $\varepsilon-1/2\leq3(\lambda_2-1)/2$. Setting $\lambda_1=p$ and $\lambda_2=q/(q-1)$, the last inequality at $s=(p-1)/(q-1)$ reads
+\begin{equation}\label{range}
+ q\leq 2p+2.
+\end{equation}
+For $p>1$, this restriction is necessary and sufficient at the claimed correlation boundary. Necessity also follows independently by taking the positive diagonal eigenvalues $1+u,1-u$ for small $u>0$. With $F_r(u)=((1+u)^r+(1-u)^r)/2$, the difference of the $q$th powers at that boundary is $1+s(F_q(u)-1)-F_p(u)^{q/p}$. The constant and quadratic terms cancel, and its quartic coefficient is
+\begin{equation}\label{quartic}
+ \frac{q(p-1)(q-p)(q-2p-2)}{24}.
+\end{equation}
+It is positive for $q>2p+2$. The separate lower-exponent $c=2$ result in~\cite{BDOY} is not contradicted by Theorem~\ref{thm:counter}.
+
+\section{Weighted erasure norms and exact one-letter constants}
+Let $\sigma$ be a full-rank density matrix on $\mathbb C^d$. For $1\leq p<\infty$ define the weighted Schatten norm
+\[
+ \norm{X}_{\sigma,p}=\norm{\sigma^{1/(2p)}X\sigma^{1/(2p)}}_p,
+\]
+where the right side is the ordinary Schatten norm. In particular $\sigma=I/d$ gives the normalized Schatten norm. Consider the unscaled completely positive unital map and its output reference state
+\begin{equation}\label{weighted-map}
+ \E_\sigma(X)=X\oplus\Tr(\sigma X),\qquad
+ \omega_{s,\sigma}=s\sigma\oplus(1-s),\qquad 0<s<1.
+\end{equation}
+Thus the input and output references differ, and
+\begin{equation}\label{oneletter}
+ \norm{\E_\sigma X}_{\omega_{s,\sigma},q}^q
+ =s\norm X_{\sigma,q}^q+(1-s)|\Tr\sigma X|^q.
+\end{equation}
+For products with uniform input state,~\eqref{oneletter} expands exactly into the left side of~\eqref{HC} raised to $q$ (and analogously for arbitrary local uniform dimensions). We allow heterogeneous $d,\sigma,s$ when tensoring.
+
+We first reduce induced weighted norms of this map to PSD inputs. Conjugating the input by $\sigma^{-1/(2p)}$ and the output by $\omega^{1/(2q)}$ reduces the weighted norm to an ordinary induced Schatten norm of a completely positive map. The positive-input reduction is the theorem of Watrous~\cite{Watrous}. One direct argument applies the map to the positive block matrix $\left(\begin{smallmatrix}|X^*|&X\\ X^*&|X|\end{smallmatrix}\right)$; factorization of its output off-diagonal block and Schatten H\"older bound that block by the geometric mean of the diagonal-block norms. The two original diagonal input norms are both $\norm X_p$. The same reduction applies to tensor products.
+
+\begin{theorem}\label{thm:classical}
+For every $1\leq p\leq q<\infty$ the one-letter weighted induced norm of $\E_\sigma$ is attained on a nonnegative diagonal matrix in an eigenbasis of $\sigma$. It is the classical erasure norm on atom weights $\lambda_i$, the eigenvalues of $\sigma$.
+\end{theorem}
+\begin{proof}
+Take $X\geq0$ with $\norm X_{\sigma,p}=1$ and put $\rho=(\sigma^{1/(2p)} X\sigma^{1/(2p)})^p$, a density matrix. Then
+\[
+ m=\Tr\sigma X=\Tr\sigma^{1-1/p}\rho^{1/p},\qquad
+ \norm X_{\sigma,q}^q
+ =\Tr(\sigma^{(1/q-1/p)/2}\rho^{1/p}\sigma^{(1/q-1/p)/2})^q.
+\]
+The Araki--Lieb--Thirring inequality~\cite{ALT} bounds the last expression by $\Tr\sigma^{1-q/p}\rho^{q/p}$. Let $r_j$ be the eigenvalues of $\rho$. The squared overlaps between the eigenvectors of $\sigma$ and $\rho$ form a doubly stochastic matrix. Decompose it into permutation matrices with probabilities $\theta_\pi$ by Birkhoff's theorem. For each permutation set
+\[
+ x_i^\pi=(r_{\pi(i)}/\lambda_i)^{1/p},\quad
+ m_\pi=\sum_i\lambda_i x_i^\pi,\quad Q_\pi=\sum_i\lambda_i(x_i^\pi)^q.
+\]
+These vectors have weighted $p$-norm one. The trace for $m$ equals $\sum_\pi\theta_\pi m_\pi$ and the trace bounding the $q$-moment equals $\sum_\pi\theta_\pi Q_\pi$. Convexity of $t^q$ for nonnegative $t$ gives
+\[
+ s\norm X_{\sigma,q}^q+(1-s)m^q
+ \leq\sum_\pi\theta_\pi\bigl(sQ_\pi+(1-s)m_\pi^q\bigr).
+\]
+The right side is bounded by the maximal classical diagonal value. Every such vector is realized by an actual diagonal $X$, proving equality.
+\end{proof}
+
+For $d\geq2$ let $\mu=\lambda_{\min}(\sigma)$, and for $1<p<q$ define
+\begin{equation}\label{sharp}
+ s_{\mu,*}(p,q)=\inf_{0\leq u<1}
+ \frac{[\mu+(1-\mu)u^p]^{q/p}-[\mu+(1-\mu)u]^q}
+ {\mu+(1-\mu)u^q-[\mu+(1-\mu)u]^q}.
+\end{equation}
+The next lemma is proved in Appendix~\ref{app:moment}. It removes the apparent higher-dimensional optimization from the one-letter problem.
+\begin{lemma}\label{lem:moment}
+On any finite weighted probability space of positive atom weights $\lambda_i$ and smallest weight $\mu$, for $1<p<q<\infty$, fixing the first and $p$th moments of a nonnegative function, the $q$th moment is maximized by a function with one largest value on an atom of weight $\mu$ and a common smaller value on every other atom. Constant and single-positive-atom endpoints are allowed.
+\end{lemma}
+\begin{corollary}\label{cor:sharp}
+The one-letter inequality $\norm{\E_\sigma X}_{\omega,q}\leq\norm X_{\sigma,p}$ for all matrices is equivalent to $s\leq s_{\mu,*}(p,q)$ for $1<p<q<\infty$. The infimum in~\eqref{sharp} is positive. The thresholds at $p=q$ and $p=1<q$ are respectively $1$ and $0$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:classical}, write $M_r=(\sum_i\lambda_i x_i^r)^{1/r}$ for a nonnegative classical vector. For any nonconstant vector the raised one-letter bound is equivalent to
+$s\leq(M_p^q-M_1^q)/(M_q^q-M_1^q)$. Fixing the first and $p$th moments, the denominator is maximized by Lemma~\ref{lem:moment}; scale its largest coordinate to one. This proves~\eqref{sharp}. The ratio is continuous and strictly positive on $[0,1)$ and has positive limit $(p-1)/(q-1)$ as $u\uparrow1$, by second-order expansion. The endpoint assertions follow directly from~\eqref{oneletter}.
+\end{proof}
+For uniform binary input $\mu=1/2$, this criterion is exactly the scalar $s_*(p,q)$ obtained from eigenvalues $(1,u)$. For biased input $\mu<1/2$, the correlation-bound equality $s=(p-1)/(q-1)$ fails for every $1<p<q$. Indeed the centered two-value perturbation with values $1-\mu,-\mu$ has positive third moment $\mu(1-\mu)(1-2\mu)$, and the cubic coefficient of the raised inequality's left-minus-right difference at correlation equality is $q(p-1)(q-p)$ times that third moment divided by $6$. In particular the uniform alphabet of every size $d\geq3$ has this obstruction.
+
+\section{Exact tensorization in the cross-two and integer-output regimes}
+For the maps~\eqref{weighted-map}, let
+\[
+ K_i=\sup_{A\neq0}\frac{\norm{\E_{\sigma_i}A}_{\omega_i,q}}{\norm A_{\sigma_i,p}},
+ \qquad\omega_i=\omega_{s_i,\sigma_i}.
+\]
+\begin{theorem}\label{thm:tensor}
+For any finite list of local full-rank states $\sigma_i$ and retention probabilities $s_i$, the induced weighted $p\to q$ norm of the product map $\bigotimes_i\E_{\sigma_i}$ is exactly $\prod_i K_i$ in each of the following regimes:
+\begin{enumerate}
+ \item all local dimensions are two, and $1\leq p\leq2\leq q<\infty$ are real;
+ \item all local dimensions are arbitrary, $p=2$, and $q\geq2$ is an integer.
+\end{enumerate}
+In both cases the one-letter threshold in Corollary~\ref{cor:sharp} therefore tensorizes exactly (with the corresponding individual local smallest eigenvalues). The endpoint retentions extend by continuity of the branch expressions.
+\end{theorem}
+
+The first regime adapts the norm-compression induction in Appendix D of~\cite{BDOY}, using King's theorem~\cite{King}. The second adapts the integer-exponent trace-compression mechanism of Dong et al.~\cite[Theorems 3.3, 3.7]{DGOYZ} from their same-dimensional fixed-reference maps to the rectangular erasure map. We keep the integer cycle expansion before taking a Schatten absolute value; this avoids a generally invalid entrywise norm monotonicity argument in dimension at least three.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tensor}]
+The lower bound follows by tensoring one-letter maximizing matrices (or approximate maximizers). For the upper bound use induction on the number of sites and the positive-input reduction above; in each induction step the established inequality holds for \emph{all} matrices and may thus be applied to off-diagonal blocks.
+
+Separate one site with $\sigma=\diag(\lambda_1,\ldots,\lambda_d)$, retention $s$, and local norm $K_1$. Denote by $\Sigma',\Omega',\E'$ the remaining input and output references and map, and by $K$ the product of their local constants. Write the positive full input $X=[X_{ij}]$ and $Y_{ij}=\E'(X_{ij})$. The retained matrix $Y=[Y_{ij}]$ is PSD by complete positivity; the erased block is $\sum_i\lambda_iY_{ii}\geq0$. Put
+\[
+ a_{ij}=\norm{Y_{ij}}_{\Omega',q},\qquad b_{ij}=\norm{X_{ij}}_{\Sigma',p},\qquad B=[b_{ij}].
+\]
+The arrays are real symmetric and entrywise nonnegative. The induction hypothesis gives $a_{ij}\leq K b_{ij}$. The $q$th power of the full weighted output norm is
+\begin{equation}\label{branches}
+ s\Tr Z^q +(1-s)\norm{\sum_i\lambda_iY_{ii}}_{\Omega',q}^q,
+ \quad Z_{ij}=(\lambda_i\lambda_j)^{1/(2q)}\Omega'^{1/(2q)}Y_{ij}\Omega'^{1/(2q)}.
+\end{equation}
+By triangle inequality the second block norm is at most $\sum_i\lambda_i a_{ii}\leq K\Tr(\sigma B)$.
+
+In regime 1, King's positive $2\times2$ block norm-compression inequality at $q\geq2$ yields
+$\norm Z_q\leq\norm{[a_{ij}]}_{\sigma,q}$. Both $[a_{ij}]$ and $B$ are PSD by the same block positivity theorem. Increasing entries of an entrywise nonnegative PSD $2\times2$ real matrix to those of another such matrix cannot decrease its Schatten norm: first increase the diagonal entries (L\"owner order), then increase the nonnegative off-diagonal entry with fixed trace, reducing determinant and hence increasing the eigenvalue pair in majorization order. Positive diagonal weight scaling preserves these hypotheses. Thus $\Tr Z^q\leq K^q\norm B_{\sigma,q}^q$. Notice that nonnegativity of entries is essential for this argument; the unqualified real-PSD entrywise comparison in~\cite[Lemma D.2]{BDOY} needs that restriction, which holds here.
+
+In regime 2 no positivity of $B$ or $[a_{ij}]$ is required. For any PSD matrix $Z$ with blocks $Z_{ij}$, and an integer $q\geq2$, expansion along cycles of length $q$ gives
+\begin{align*}
+ \Tr Z^q
+ &=\sum_{i_1,\ldots,i_q}\Tr(Z_{i_1i_2}\cdots Z_{i_qi_1})\\
+ &\leq\sum_{i_1,\ldots,i_q}\prod_{j=1}^q\norm{Z_{i_j i_{j+1}}}_q
+ =\Tr M^q,\qquad M_{ij}=\norm{Z_{ij}}_q,
+\end{align*}
+where $i_{q+1}=i_1$ and the inequality is Schatten H\"older applied to each cyclic term. Here $M=\sigma^{1/(2q)}[a_{ij}]\sigma^{1/(2q)}$. The cycle sum is monotone under entrywise increase of nonnegative entries, so it is at most
+\[
+ K^q\Tr(\sigma^{1/(2q)}B\sigma^{1/(2q)})^q
+ \leq K^q\norm B_{\sigma,q}^q.
+\]
+The last step uses real symmetry, since each real eigenvalue obeys $x^q\leq |x|^q$ even for odd $q$. We do not assume the compressed matrix is PSD.
+
+Thus in either regime~\eqref{branches} is bounded by
+\[
+ K^q\left(s\norm B_{\sigma,q}^q+(1-s)|\Tr\sigma B|^q\right)
+ \leq K^qK_1^q\norm B_{\sigma,p}^q,
+\]
+using the local bound for the actual matrix $B$, which holds irrespective of its positivity. Finally $\norm B_{\sigma,p}\leq\norm X_{\sigma\otimes\Sigma',p}$ by King's reversed compression at $1\leq p\leq2$ in regime 1. For regime 2 this holds with equality, in arbitrary block dimension, by the weighted Frobenius identity
+\[
+ \norm B_{\sigma,2}^2=\sum_{ij}(\lambda_i\lambda_j)^{1/2}\norm{X_{ij}}_{\Sigma',2}^2=\norm X_{\sigma\otimes\Sigma',2}^2.
+\]
+This proves the desired upper bound and completes induction.
+\end{proof}
+
+\begin{corollary}\label{cor:corrected}
+For uniform qubits and all $1\leq p\leq2\leq q<\infty$, the exact condition for~\eqref{HC} to hold on every tensor power is $s\leq s_{1/2,*}(p,q)$. For $p>1$, the correlation boundary $s=(p-1)/(q-1)$ is sharp precisely when~\eqref{range} holds.
+\end{corollary}
+The sharpness follows from Corollary~\ref{cor:sharp} and Theorem~\ref{thm:tensor}, with the final range restriction credited to the classical theorem of Nair--Wang. In particular the repair is exact in the entire originally claimed cross-two regime, not only a revised sufficient constant at the exhibited counterexample.
+
+\section{Additional uniform sufficient bounds}
+The source~\cite[Remark 1.7 and \S1.3]{BDOY} leaves input exponents above two open. Exact full real-exponent tensorization in that regime is not asserted here; nevertheless a direct argument gives nontrivial bounds across the full finite range, including retention tending to one as $q\downarrow p$.
+\begin{theorem}\label{thm:above}
+For uniform qubits, $2\leq p\leq q<\infty$, the inequality~\eqref{HC} holds on every tensor power if
+\begin{equation}\label{above}
+ s\leq s_{1/2,*}(2,2q/p).
+\end{equation}
+In particular, throughout $2\leq p\leq q\leq3p$, the explicit sufficient condition is $s\leq p/(2q-p)$.
+\end{theorem}
+\begin{proof}
+Take $X\geq0$, let $a=p/2\geq1$, and use the trace-preserving conditional expectation $E_S$ which embeds $\tau_S$ back with identity on the erased coordinates. In an eigenbasis of $E_S X$, each unit eigenvector $v$ satisfies, by scalar Jensen applied to the positive normalized functional $A\mapsto\langle v,E_S A v\rangle$,
+\[
+ \langle v,E_S Xv\rangle^a\leq\langle v,E_S(X^a)v\rangle.
+\]
+Raise to $q/a\geq1$, apply scalar Jensen again to the diagonals of the positive matrix $E_S(X^a)$, and sum. Consequently $\tau((E_S X)^q)\leq\tau((E_S(X^a))^{q/a})$, with $\tau$ normalized full trace. Summing over random erased sets and applying Corollary~\ref{cor:corrected} at $(2,q/a)$ proves~\eqref{above}, since $\norm{X^a}_{2,\mathrm{n}}^{q/a}=\norm X_{p,\mathrm{n}}^q$. Complete positivity extends to all $X$. When $2q/p\leq6$, the exact binary correlation boundary gives the stated explicit value.
+\end{proof}
+For $1<p\leq q\leq2$, complex interpolation of the fixed erasure expanding map with its tracial output reference between $L_1\to L_1$ and the exact $L_{1+s}\to L_2$ contraction also yields the sufficient condition
+\begin{equation}\label{below}
+ s\leq \frac{q(p-1)}{q(p+1)-2p}.
+\end{equation}
+Indeed the interpolated input reciprocal at target $q$ is $1-2(1-1/q)s/(1+s)$, and larger $p$ only increases its normalized norm. Writing $x=(p-1)/(q-1)$, the bound is $xq/(2-x(2-q))\geq x^2$ (strict for $1<p<q$). This improves the source's lower-exponent $c=2$ sufficient region, without claiming it is sharp.
+
+There are nontrivial dimension-uniform-in-number-of-sites estimates for all finite local dimensions. Here is an elementary construction independent of the recent qudit depolarizing results. Let $h(p,q)$ be any of the positive qubit thresholds in Corollary~\ref{cor:corrected}, Theorem~\ref{thm:above}, or~\eqref{below}, and choose $D=2^k\geq d$. Put $m=\lfloor D/d\rfloor$, $r=md/D$, and use the positive unital normalized-trace-preserving lift
+\[
+ L(A)=A^{\oplus m}\oplus \tau_d(A)I_{D-md},
+\]
+with the last block absent when $D=md$. Tensor products of this lift contract normalized $p$-norms: direct-sum expansion gives branches of conditional traces with their dimension weights. Regard $D$ as $k$ qubits and apply independent qubit erasures at retention $h(p,q)$. Keep a local $d$-level block only when all its $k$ qubits survive and the complete direct-sum projection selects one of the $m$ copies. Otherwise erase the entire block. Conditional traces compose, all retained copies are identical, and coarsening the flag blocks contracts the output norm (by normalized conditional trace and triangle/Jensen). This postprocessing gives exactly the original qudit erasure map at retention $r h(p,q)^k$. Thus
+\begin{equation}\label{qudit-sufficient}
+ s\leq \frac{d\lfloor2^k/d\rfloor}{2^k}h(p,q)^k
+\end{equation}
+suffices for every number of uniform $d$-level sites and finite $1<p\leq q$. The bound is positive. For each fixed $s<1$ and $p>1$, first take $k$ with $r>s$, then $q>p$ sufficiently close to $p$, since $h(p,q)\to1$; hence the sufficient region is nontrivial even near identity. We do not claim exact arbitrary-real-exponent qudit tensorization.
+
+\section{Verification, provenance, and scope}
+The exact source formula is present in both the November 2023 and April 2025 arXiv versions, and also in the institutionally deposited author manuscript of the IEEE article, dated January 21, 2026~\cite{BDOY}. We have checked these versions; the typeset IEEE final was not independently accessible. Our focused erratum search found no correction. Kundu--Lalonde~\cite[Theorem 32]{KL} reproduce the same unqualified cross-two inequality. No inference about the validity of their applications is made without auditing their chosen exponents.
+
+Theorem~\ref{thm:counter}'s full universal negation has a source-only Lean proof in \texttt{FullStatement.lean}, endpoint \texttt{ErasureHC.original\_case1\_full\_false}. This uses matrices on the actual $n$-qubit tensor basis, defines normalized Schatten norms via the eigenvalues of $X^*X$ and normalized partial trace, and proves the exact spectral-to-trace-power reduction for the witness. The separate registry-ready module port also explicitly restricts the universal statement to positive $n$, with the same witness. The two proof modules were replayed from clean source at Lean 4.36.0 and Mathlib revision \path{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. Only the usual \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} axioms occur. The other theorems in this note are mathematical proofs, not claims of complete Lean certification. In particular, their ingredients include established Schatten H\"older and norm compression, and Araki--Lieb--Thirring; we have not formalized those entire arguments here. This is not a claim of human peer review or registry acceptance.
+
+The diagonal counterexample formally recovers a consequence of the earlier classical restriction and is classified as source-based, not a claim of priority for discovering the false range. We credit the original authors' norm-compression induction, the precise classical boundary restriction of Nair--Wang, and the integer compression method of Dong et al. The weighted rectangular result gives exact tensorization for the specified erasure map and changed reference state at the exponent ranges stated, not for all weighted channels. The general real-exponent qudit and optimal same-side-of-two regions, as well as the sharp agreement-distillation communication problem of~\cite{BDOY}, remain beyond the conclusions established here. We make no priority assertion over unlocated work.
+
+\paragraph{AI assistance.} This mathematical work, proof development, formalization and manuscript preparation used extensive assistance from Codex. The exact arithmetic counterexample and all mathematical arguments in this manuscript were independently audited by AI-assisted research workers within the project. Those checks are not a substitute for external expert review.
+
+\appendix
+\section{Proof of the weighted moment extremizer}\label{app:moment}
+\begin{proof}[Proof of Lemma~\ref{lem:moment}]
+Fix $M=\sum_i\lambda_i x_i>0$ and $C=\sum_i\lambda_i x_i^p$. On the compact feasible set $x_i\geq0$ let $x$ maximize $\sum_i\lambda_i x_i^q$. Suppose first it has at least two distinct positive values. The two constraint gradients are independent on the positive face. Lagrange multipliers $\alpha,\beta$ give $q x_i^{q-1}=\alpha+p\beta x_i^{p-1}$ for every positive entry. The function $y\mapsto qy^{(q-1)/(p-1)}$ is strictly convex, so has at most two intersections with this affine line. The positive values are exactly $0<a<b$. The slope $p\beta$ is a secant slope of that strictly convex function; the intercept $\alpha$ is strictly negative and its derivative at $b^{p-1}$ is strictly larger than $p\beta$. In particular
+\[
+ q(q-1)b^{q-2}-p\beta(p-1)b^{p-2}>0.
+\]
+If two entries equalled $b$, an opposite variation with reciprocal weights is tangent to both constraints, and the positive Lagrangian second derivative contradicts the constrained second-order maximum condition. Hence $b$ occurs only once. If an entry of weight $w_0$ is zero, increase it to $t>0$ and adjust one $a$ and the $b$ to preserve both moments. Their Jacobian is invertible, so the implicit function theorem gives the adjustments with derivative of the objective at $t=0$ equal to $-\alpha w_0>0$, a contradiction.
+
+It remains to exclude all-positive-values-equal configurations with a proper support of size at least two. Let their common value be $c>0$, select two positive entries of weights $w_1,w_2$ and a zero of weight $w_0$, and put $W=w_1+w_2$. Replace the zero by $t>0$ and replace the two positives by $m+w_2v/W$ and $m-w_1v/W$, where $m=c-w_0t/W$. This preserves the weighted first moment. Choose small $v>0$ to preserve the $p$th moment. Existence follows since the pair's $p$-moment is strictly increasing in $v>0$ near zero, and its value at zero is below its target by $p c^{p-1}w_0t+o(t)$. Taylor expansion gives
+\[
+ \frac{p(p-1)}2 c^{p-2}\frac{w_1w_2}{W}v^2=p c^{p-1}w_0t+o(t).
+\]
+The change in the $q$th moment is therefore $q c^{q-1}w_0(q-p)t/(p-1)+o(t)>0$, again contradictory. Thus a maximizer is constant, single-positive, or one largest value and a common smaller positive value.
+
+Now let the weight of the largest coordinate be $w$. Fix the two original moments and assume nonconstant. A distribution with values $0\leq a<M<b$ at weights $1-w,w$ has first moment $M$ and $p$th moment $C$ precisely for $C\leq M^p w^{1-p}$ (with values uniquely determined by the moments); as the larger value runs from $M$ to $M/w$, its $p$th moment increases strictly. For strict inequality at the upper endpoint, the two values are positive and depend smoothly on $w$. Write $Q(w)=w b^q+(1-w)a^q$ and use the same multipliers $\alpha,\beta$ at $a,b$. Differentiating the two fixed moments and the objective gives
+\[
+ Q'(w)=b^q-a^q-\alpha(b-a)-\beta(b^p-a^p).
+\]
+This is $g(b)-g(a)$ with $g(x)=x^q-\alpha x-\beta x^p$. On $(a,b)$ the derivative $g'(x)$ is strictly negative because the graph of the strictly convex function $q y^{(q-1)/(p-1)}$ lies below its chord. Hence $Q'(w)<0$. The maximal feasible weight endpoint with $a=0$ follows by continuity. Replacing any feasible $w$ by the smaller weight $\mu$ remains feasible; it increases the maximal $q$-moment unless $w=\mu$. This supplies a maximizer on a smallest-weight atom as claimed.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{BDOY} Z.~Bao, Y.~Dong, F.~Ou, P.~Yao, Hypercontractivity for quantum erasure channels via variable multipartite log-Sobolev inequality, \emph{IEEE Trans. Inf. Theory} 71 (2025), 5400--5417. \href{https://doi.org/10.1109/TIT.2025.3566485}{doi:10.1109/TIT.2025.3566485}; \href{https://arxiv.org/abs/2311.14321v2}{arXiv:2311.14321v2}; \href{https://ir.cwi.nl/pub/35176/}{CWI author manuscript record}.
+\bibitem{NW} C.~Nair, Y.~N.~Wang, Evaluating hypercontractivity parameters using information measures, \emph{Proc. IEEE ISIT} (2016), 570--574. \href{https://doi.org/10.1109/ISIT.2016.7541363}{doi:10.1109/ISIT.2016.7541363}.
+\bibitem{King} C.~King, Inequalities for trace norms of $2\times2$ block matrices, \emph{Commun. Math. Phys.} 242 (2003), 531--545. \href{https://arxiv.org/abs/quant-ph/0302069}{arXiv:quant-ph/0302069}.
+\bibitem{Watrous} J.~Watrous, Notes on super-operator norms induced by Schatten norms, \emph{Quantum Inf. Comput.} 5 (2005), 58--68. \href{https://arxiv.org/abs/quant-ph/0411077}{arXiv:quant-ph/0411077}.
+\bibitem{ALT} H.~Araki, On an inequality of Lieb and Thirring, \emph{Lett. Math. Phys.} 19 (1990), 167--170. \href{https://doi.org/10.1007/BF01045887}{doi:10.1007/BF01045887}.
+\bibitem{DGOYZ} Y.~Dong, L.~Gao, F.~Ou, P.~Yao, H.~Zhou, Dimension-free approximate tensorization of quantum hypercontractivity for qudit depolarizing semigroups, \href{https://arxiv.org/abs/2606.17729v3}{arXiv:2606.17729v3} (2026).
+\bibitem{KL} S.~Kundu, O.~Lalonde, Non-local games and communication complexity with noisy entanglement, \href{https://arxiv.org/abs/2609.05122v1}{arXiv:2609.05122v1} (2026).
+\end{thebibliography}
+\end{document}

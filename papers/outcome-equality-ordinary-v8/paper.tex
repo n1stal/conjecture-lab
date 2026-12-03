@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Loc}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spanr}{\operatorname{span}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Algebraically saturated outcome-equality Bell facets\\
+\large Explicit families, the three-outcome threshold, and a sharp small-setting obstruction}
+\author{Jaime Nistal}
+\date{3 December 2026\\\small Source-verified research manuscript; reproducibility in Section~\ref{sec:replay}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Faleiro, Hirsch, Zambrini Cruzeiro and Gisin conjectured a strict gap between the quantum and nonsignalling optima of every non-box bipartite facet based solely on equality of the reported outcomes. We construct explicit counterexamples, starting from a known quantum colouring of a fourteen-vertex graph. For each common output alphabet of size $k\ge4$, the construction uses $k+6$ settings on each side and gives a proper facet of both the projected equality polytope and the ordinary local Bell polytope, with $L=k+1<Q=\NS=S=k+2$. A separate split construction from the Peres--Mermin parity constraints gives a projected facet at $k=3$ and extends to all $k\ge3$. A signed-walk argument explains why binary outcomes cannot have such algebraic saturation when $L<S$. We also prove an obstruction to saturation whenever the smaller setting count is at most $k+2$, even for arbitrary-dimensional commuting measurements, and show this setting-count bound is sharp for every $k\ge12$ by explicit rectangular facets, both projected and ordinary, with $k+3$ and $k+64$ settings. The surviving conjecture that every proper projected facet admits quantum violation is not resolved here. The constructions use known quantum-colouring ideas; the new claims concern their exact equality-facet geometry and extensions.
+\end{abstract}
+
+\section{The equality projection and the conjecture}
+Let $X,Y$ be finite nonempty setting sets and let $C$ be a common alphabet of size $k\ge2$. A behaviour $p(a,b\mid x,y)$ has equality table
+\[
+ z_{xy}=\sum_{c\in C}p(c,c\mid x,y).
+\]
+Write $\Loc_{=}(X,Y,C)$ for the convex hull of the deterministic tables
+$z_{xy}=\ind[a(x)=b(y)]$. This is precisely the fixed-alphabet equality projection of the ordinary local Bell polytope; it is not the union over changing output counts. For a real coefficient matrix $W=(w_{xy})$, put
+\[
+ F_W(z)=\sum_{xy}w_{xy}z_{xy},\qquad
+ S(W)=\sum_{xy}\max(w_{xy},0).
+\]
+Let $L(W)$, $Q(W)$ and $\NS(W)$ be the local maximum, the supremum over physical quantum behaviours, and the nonsignalling maximum respectively. Every normalised probability table satisfies $F_W\le S(W)$.
+
+The motivating conjecture is the last paragraph of the bipartite discussion in the October 2026 revision of \cite{faleiro}: apart from coordinate positivity facets, every bipartite equality facet should have $L<Q<\NS=S$. We refute the strict upper inequality, without claiming a resolution of its lower inequality or of Gill's more general ordinary Bell-facet question. The equality $\NS=S$ itself is already proved in \cite[Appendix G.1, Theorem 6 and Corollary 2]{faleiro}. Indeed, uniform two-letter marginals, coupled identically on positive cells and oppositely on negative cells, attain the algebraic bound.
+
+For every $k\ge2$, $\Loc_=$ has full affine dimension $|X||Y|$. Start with distinct constant labels on Alice and Bob, giving the zero table. Flipping the label at one Alice setting $x$ gives a row indicator $R_x$; flipping the label at one Bob setting $y$ gives a column indicator $C_y$; flipping both gives $T_{xy}$. Then $R_x+C_y-T_{xy}=2E_{xy}$ for the coordinate unit table $E_{xy}$. Hence a nonconstant valid inequality defines a proper facet exactly when every real linear functional constant on its tight deterministic tables is proportional to $W$.
+
+Moreover, if the local maximum attains $S$, every maximizing table has $z_{xy}=1$ on each strictly positive coefficient and $z_{xy}=0$ on each strictly negative coefficient. Two different nonzero coefficients impose two independent affine equations, so such an inequality cannot be a facet. Consequently a non-coordinate facet necessarily has $L<S$.
+
+We use signed matrices with entries $0,1,-1$. Positive tests request equality, negative tests request inequality. The deterministic score is the number of positive tests minus the number of failed tests.
+
+\begin{theorem}[Four-output base and an infinite family]\label{thm:four}
+For every $k\ge4$, there is a signed equality functional with $m=k+6$ settings on each side and $k$ common outcomes such that
+\[
+ L=k+1,\qquad Q=\NS=S=k+2.
+\]
+Its projected local affine dimension is $m^2$ and its maximizing face has dimension $m^2-1$. The same functional is a facet of the ordinary local Bell polytope: its full affine dimension is
+\[
+ d=(1+m(k-1))^2-1,
+\]
+and its maximizing face has dimension $d-1$. A normalized maximally entangled state of local dimension four suffices for the quantum value.
+\end{theorem}
+
+\begin{theorem}[Three-letter construction]\label{thm:three}
+For every $k\ge3$, there is a proper projected equality facet on $m=k+81$ settings per party with
+\[
+ L=k+8,\qquad Q=\NS=S=k+9 .
+\]
+Its projected maximizing face has affine dimension $m^2-1$, and local Hilbert dimension four again suffices. No ordinary-polytope facet claim is made for this separate ternary family.
+\end{theorem}
+
+\section{The four-letter seed}
+Use indices $0,\ldots,9$. Our initial signed matrix is
+\[
+W_0=\begin{pmatrix}
+0&1&0&-1&-1&0&0&0&-1&0\\
+-1&0&1&0&0&0&0&0&0&-1\\
+0&0&0&1&0&0&-1&0&0&-1\\
+-1&0&0&0&0&0&-1&-1&-1&-1\\
+0&0&0&-1&0&-1&0&-1&0&-1\\
+0&0&-1&0&0&1&0&0&-1&-1\\
+-1&-1&-1&-1&0&0&0&0&0&-1\\
+0&0&-1&0&-1&0&-1&0&0&-1\\
+-1&0&0&0&-1&0&0&1&0&-1\\
+-1&-1&0&0&-1&0&-1&0&-1&1
+\end{pmatrix}.
+\]
+The six positive tests identify duplicated underlying vertices under the maps
+\[
+ \nu_A=(1,2,3,5,6,7,8,9,11,13),\quad
+ \nu_B=(0,1,2,3,4,7,10,11,12,13).
+\]
+The thirty-six negative tests become distinct graph edges, and vertex $13$ is universal. Deleting it leaves the thirteen-vertex graph $G_{13}$ with edges
+\[
+\begin{gathered}
+(1,3),(1,4),(1,12),(2,0),(3,10),(5,0),(5,10),(5,11),\\
+(5,12),(6,3),(6,7),(6,11),(7,2),(7,12),(8,0),(8,1),\\
+(8,2),(8,3),(9,2),(9,4),(9,10),(11,0),(11,4).
+\end{gathered}
+\]
+The exact vertex-colouring witnesses are in the accompanying source certificate.
+This is the $G_{14}$ separation of \cite{oddities}, not a new quantum graph-colouring result. Lalonde subsequently established its minimum order \cite{lalonde}. The graph has no classical four-colouring. Thus every deterministic word fails at least one test. Exact one-failure witnesses give $L=5$.
+
+For clarity, the quantum seed can be specified entirely by integer rays. The Alice rays, in the displayed row order, are
+\[
+\begin{array}{rrrr}
+0&1&-1&0\\0&1&0&0\\0&1&1&0\\1&-1&0&0\\1&-1&1&0\\
+1&0&-1&0\\1&0&0&0\\1&0&1&0\\1&1&0&0\\0&0&0&1
+\end{array}
+\qquad
+\begin{array}{rrrr}
+0&0&1&0\\0&1&-1&0\\0&1&0&0\\0&1&1&0\\1&-1&-1&0\\
+1&0&-1&0\\1&1&-1&0\\1&1&0&0\\1&1&1&0\\0&0&0&1
+\end{array}
+\]
+with the Bob rays on the right. For a nonzero real quaternion vector $v$, right multiplication by $1,i,j,k$ gives four mutually orthogonal vectors of norm $\norm v$. The normalized vectors form a real orthonormal basis. With the shared state
+$\lvert\Phi_4\rangle=\frac12\sum_{j=0}^3\lvert j,j\rangle$ and these bases the equality probability at rays $v,u$ is
+\[
+ z(v,u)=\frac{(v\cdot u)^2}{\norm v^2\norm u^2}.
+\]
+It is one on the six positive cells and zero on the thirty-six negative cells, since those rays are respectively equal and orthogonal. This quaternion construction originates with Cameron, Montanaro, Newman, Severini and Winter \cite{cameron}; \cite[Lemma 6]{oddities} supplies the particular $G_{14}$ separation. The actual Born amplitudes, normalization and marginal probabilities are verified in the accompanying Lean source. Thus $Q=\NS=S=6$.
+
+\paragraph{Facet certificates.}
+The projected certificate uses actual deterministic words with precisely one failure and elementary normal elimination. The ordinary certificate uses 960 linearly independent tight deterministic ordinary behaviours. In particular it is not inferred from projected facetness. Their coordinates can be expressed in the normalized one-party and joint coordinates with one outcome removed per input. The matrix has rank 960 over $\mathbb F_2$, as verified by packed binary elimination, hence rank at least 960 over $\R$ by an integer determinant reduction. The full affine dimension of the ordinary body is 960; the tight points have mass one, so their affine dimension is at least 959. The nonconstant valid score forces exactly 959. The fixed and all-$k$ combined strict source certificates are listed in Section~\ref{sec:replay}.
+
+\section{Adding one monitored apex}
+This is an induction on the output alphabet, not a numerical search through growing Bell polytopes. Suppose each underlying vertex has one or two copies, at most one on each party, with positive tests exactly matching duplicated copies. Choose one monitor per vertex. In the four-letter seed the Alice monitor indices are $\{0,3,4,6,7,9\}$ and Bob monitor indices are $\{0,2,3,4,5,6,7,8\}$.
+
+Add one setting $A_*,B_*$ per side and one new letter. Leave the old block unchanged. Put a positive comparison on $(*,*)$ and a negative comparison between each old monitored copy and the opposite new setting; all other new entries are zero. The new vertex has its Alice copy monitored.
+
+The following three witness properties hold in our seeds and are maintained inductively.
+\begin{enumerate}
+\item Deleting both copies of any one underlying vertex leaves all remaining tests satisfiable using the old alphabet.
+\item Deleting any one unmonitored copy leaves all remaining tests satisfiable in the old alphabet.
+\item In one extra letter, the old tests are all satisfiable, with two distinct labels $p,q$ such that $p$ is absent among Bob's monitored settings and $q$ among Alice's monitored settings.
+\end{enumerate}
+The four-letter seed certificates give these properties. Equivalently use the vertex-critical $G_{13}$, its displayed three-colour deletion table in the supplement, and the universal apex. In the ternary seed below they follow from one-failure witnesses and an explicit extra-letter colouring.
+
+Given a perfect new word, the new copies agree and every monitored old vertex avoids the new apex's label. Positive consistency makes all its copies avoid that label. This would produce a perfect old word on one fewer letter, a contradiction. Conversely any old tight word using the old alphabet, with both new inputs assigned the fresh label, stays tight. Thus both algebraic and local optima increase by one. The perfect quantum strategy extends by deterministic new outputs, with zero effects for unused labels. The three witness properties survive: extend old deletions by the fresh label at both new inputs; for the new vertex use property 3; for the new unmonitored Bob copy set only the new Alice input to $p$; and for property 3 reserve a further label at both new inputs.
+
+\paragraph{Projected facetness.}
+Take a linear normal $U$ constant on all new tight words. Reserve the fresh letter at both new inputs and lift every old tight word. All new cross coordinates are then zero and new diagonal one. The old facet forces the old-old block of $U$ to be proportional to the old $W$. Subtract that multiple of the new $W$, so the residual has no old-old coefficients. Its constant is its new diagonal coefficient.
+
+For an old unmonitored input delete that copy using property 2, then give the deleted copy the fresh label. Exactly its old consistency test fails, and every new monitored negative test passes. Only that new cross coordinate is turned on, forcing its residual coefficient zero. Next delete an underlying vertex via property 1, give all its copies the fresh label, and give the same label to both new inputs. Only its monitored negative comparison fails. The unmonitored cross coefficient has already vanished, so the monitored coefficient vanishes too. Finally use property 3 and assign the two new inputs its distinct labels $p,q$. Exactly the new positive comparison fails. All residual cross coefficients are zero and its new diagonal is zero, so the previous residual constant must vanish. The normal criterion proves the next projected facet.
+
+\paragraph{Ordinary facetness.}
+Assume the old ordinary facet conclusion and an old alphabet size $k\ge4$. Write a general deterministic ordinary score as
+$F(a,b)=\sum_{xy}f_{xy}(a_x,b_y)$. Assume it is constant on all new tight words. For any letter $r$ in the new palette, assign $r$ to both new inputs and restrict every old input to the $k$ letters avoiding $r$. The old facet then gives a scalar $\lambda_r$ such that the restricted score minus $\lambda_r F_W$ is constant on all old deterministic words. Cross terms involving one new input are merely old one-party terms and can be absorbed into the old coefficients.
+
+Vary one old Alice letter between $u,u'$ and one old Bob letter between $v,v'$. Taking the alternating mixed difference cancels all one-party terms. Thus for four letters avoiding $r$, the mixed contrast of $f_{xy}$ equals $\lambda_r w_{xy}$ times the corresponding equality contrast. For any two excluded letters $r,s$, choose distinct letters $u,u'$ avoiding both and set $v=u,v'=u'$ at a nonzero old cell. The contrast $2w_{xy}$ is nonzero, hence $\lambda_r=\lambda_s$. Since the new palette has at least five letters, every four chosen letters avoid some letter; the common proportionality therefore holds for every mixed contrast. Subtract the common multiple of the new equality normal.
+
+The old coefficient matrices of the residual are now additively separable. Absorb their one-party functions into the new crosses and write the residual on any deterministic word as
+\[
+ D(p,q)+\sum_x A_x(a_x,q)+\sum_y B_y(p,b_y),\qquad p=a_*,\quad q=b_*.
+\]
+The reserved-letter argument shows that when $p=q=r$, the residual is constant for arbitrary old colours avoiding $r$. Varying one old colour proves that $A_x(u,r)$ is independent of $u\ne r$, and similarly for $B_y(r,v)$ off the diagonal. Absorbing their constants into $D$ leaves
+\[
+ D'(p,q)+\sum_x\alpha_x(q)\ind[a_x=q]
+       +\sum_y\beta_y(p)\ind[b_y=p].
+\]
+All $D'(r,r)$ equal the same tight residual value. The unmonitored and monitored isolation witnesses above, after arbitrary global letter permutations, force all $\alpha_x(q),\beta_y(p)$ to vanish. The split-apex witness and permutations of ordered unequal labels then make every $D'(p,q)$ equal the same constant. Hence every ordinary tight-face normal is a multiple of the equality score, modulo constants on the ordinary local affine hull.
+
+For completeness, the ordinary affine dimension is
+$(1+|X|(k-1))(1+|Y|(k-1))-1$. Retain one constant, each one-party probability except for a reference outcome, and each joint probability for two nonreference outcomes. Deterministic words give outer products of the corresponding augmented one-party indicator vectors. These span their full tensor product: changing one setting from the reference label gives every one-party coordinate unit by subtraction. All local behaviours have constant coordinate one. Normalization and the nonsignalling affine equations reconstruct the discarded coordinates. This proves the dimension formula and the ordinary facet lift. The four-letter seed and induction establish Theorem~\ref{thm:four}.
+
+\section{A ternary equality facet from parity constraints}
+We provide a separate construction for $k=3$. It uses the familiar Peres--Mermin contradiction, with a standard three-colour clause gadget; no novelty for quantum three-colouring itself is asserted.
+
+\subsection{Graph and split}
+Start with three anchor vertices $T,F,B$ forming a triangle. Add nine variable vertices $v_{rc}$, $r,c\in\{0,1,2\}$, each adjacent to $B$. Their colours must be $T$ or $F$, representing one and zero. Impose even parity on all three rows and the first two columns, and odd parity on the last column. XOR of the three row equations conflicts with XOR of the three column equations.
+
+For each context and each of its four forbidden bit triples $s=(s_0,s_1,s_2)$, add six fresh vertices $p_0,p_1,p_2,w_0,w_1,w_2$. Write $a_h=F$ if $s_h=1$, otherwise $a_h=T$, and $\ell_h$ for the variable in the context. Add thirteen edges:
+\[
+ p_h a_h,\ p_h\ell_h,\ p_hw_h\ (h=0,1,2),\qquad
+ T w_0,\ w_0w_1,\ w_1w_2,\ w_2F.
+\]
+If the variables match the forbidden triple, all $p_h$ are forced to $B$, while the chain $T,w_0,w_1,w_2,F$ would require alternating $T,F$ and is impossible. Conversely, at a mismatch position $h$, give $w_h$ colour $B$, choose the other nonanchor colour for $p_h$, and put all other $p_j$ at $B$. The other $w$ colours can respectively be $(F,T)$, $(F,T)$, or $(F,T)$ in their natural order for $h=0,1,2$, choosing them to satisfy the two endpoint constraints. Thus the clause extends exactly when its forbidden assignment is avoided. Every Boolean assignment violates some parity equation, hence the resulting graph is not three-colourable. It has $12+24\cdot6=156$ vertices and $12+24\cdot13=324$ edges.
+
+Duplicate the twelve anchors and variables on both parties. Each gadget is already internally bipartite; put $p_h$ on side $(h\bmod2)\oplus o_s$ and $w_h$ on the opposite side, where $s$ is its context number (rows then columns, zero-based), $o_s=s\bmod2$ for rows and $o_s=1-((s-3)\bmod2)$ for columns. Every gadget has three vertices per side. For skeleton--gadget edges use the skeleton copy opposite the gadget vertex. Put the three anchor edges from their first named vertex on Alice to their second on Bob; route the variable--$B$ edge using variable side $1-((r\bmod2)\oplus(c\bmod2))$. Positive comparisons synchronize all twelve duplicated vertices. Each negative edge is tested exactly once. This gives 84 inputs per side, 12 positive and 324 negative cells. The sign matrix is fully specified by these rules and the ordered context/forbidden-triple enumeration in the certificate generator.
+
+\subsection{Actual four-dimensional measurements}
+Consider the nine real symmetric Pauli observables
+\[
+\begin{array}{ccc}
+X\otimes I&I\otimes X&X\otimes X\\
+I\otimes Z&Z\otimes I&Z\otimes Z\\
+X\otimes Z&Z\otimes X&(XZ)\otimes(ZX)
+\end{array}
+\]
+with $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and
+$Z=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$. Each row and column consists of commuting involutions, with product $I$ except for the last column, whose product is $-I$. For an allowed context assignment $b$, its joint projector is
+\[
+ P_b=\frac18\prod_{j=0}^2(I+(-1)^{b_j}O_j).
+\]
+Forbidden tuples give zero; the four allowed rank-one projections are mutually orthogonal and sum to $I$. For each variable use its two spectral projections with colours $T$ for bit one and $F$ for bit zero, and zero for $B$. Anchors use deterministic colours.
+
+For a gadget and each allowed context tuple, choose one valid extension as above and assign that tuple's projector to the indicated colour at each of the six vertices. Sum the four projectors by colour. These are actual projective measurements, not a moment relaxation. Every edge within a gadget has orthogonal equal-colour projectors, as do every gadget--variable or anchor comparison by the spectral marginals of the context basis. With $\lvert\Phi_4\rangle$ and real projectors,
+$p(a,b\mid x,y)=\tr(P_{x,a}P_{y,b})/4$. All positive comparisons are perfect equalities and all negatives perfect disequalities. In the exact checked construction the bases are integer vectors normalized by their exact squared norms, with grouped ordinary basis outcomes. Thus $Q=\NS=S=12$.
+
+\subsection{Facet computation with exact certificates}
+The exact generator supplies a deterministic word with just one failed comparison for each of the 336 active cells. Together with the impossibility of a perfect three-colouring this gives $L=11$.
+
+We describe the rank calculation, so the use of finite certificates is transparent. Let $f$ be any real linear normal constant on all one-failure words. Separate the 24 six-vertex gadgets from the twelve duplicated skeleton vertices. Every difference of two tight words with the same failure is a row orthogonal to $f$. The mixed four-word difference obtained by varying two gadgets independently is supported only on their 18 cross-gadget cells (opposite-side pairs). For 272 of the $\binom{24}{2}=276$ gadget pairs an exact rank-18 matrix of these rows is available. For the four remaining pairs $(2,10),(2,11),(3,10),(3,11)$, rank 17 leaves the line which is minus one on relative pair $(2,5)$ and plus one on $(5,2)$, zero elsewhere (relative gadget indices are zero-based).
+
+For the latter pairs shear the two corresponding real coefficient coordinates $f_p,f_q$ to $g_p=f_p+f_q$, $g_q=f_q$. The dual row replaces $r_q$ by $r_q-r_p$ and leaves all other entries unchanged. All mixed blocks now eliminate 4964 coordinates, leaving only four inter-gadget residuals together with local and skeleton coordinates. Varying one gadget with the skeleton and the other gadgets fixed gives 68 offsupport local cells (81 local cells less its thirteen active graph tests). Twenty local blocks have rank 68; the four coupled exceptional gadgets with their four residuals have full rank $4\cdot68+4=276$. This eliminates 1636 further coordinates. Finally differences between skeleton words with the same failure eliminate the 120 untested skeleton cells. Thus all $4964+1636+120=6720$ offsupport coefficients vanish.
+
+The v3 regenerated certificate checks every row from actual tight words, not from an arbitrary matrix; it verifies each triangular support condition and an inverse over $\mathbb F_3$ for every block. Any square integer matrix invertible modulo 3 has nonzero integer determinant and hence is invertible over $\R$. The four shears preserve the exact real pairing. This establishes the claimed elimination rather than merely a floating numerical rank. The script also verifies all 336 failure classes and the physical projectors by exact integer arithmetic.
+
+On a tight word failing active cell $e$ alone, the remaining normal has value
+$\sum_{w_p=1}f_p-w_e f_e$. Constancy over all active failure positions implies $w_e f_e$ is independent of $e$, hence $f$ is proportional to $W$. The equality body is full dimensional, so the maximizing face has dimension $84^2-1=7055$.
+
+For the monitor-apex lift choose each unsplit gadget vertex's unique side as monitor and the Alice copy of each duplicated vertex except $B$, whose Bob copy is monitored. Every underlying vertex is incident to a negative edge, and every consistency copy has a one-failure witness, giving properties 1 and 2. For property 3 use an extra fourth colour: keep anchors $T=0,F=1,B=2$, all variables 0, all Alice-side gadget vertices 3, all Bob-side gadget vertices 2. This properly colours the split graph; monitored Alice vertices avoid 2 and monitored Bob vertices avoid 3. The monitor-apex induction proves Theorem~\ref{thm:three}.
+
+\section{Why binary outcomes do not saturate}
+A two-letter deterministic assignment satisfies all nonzero tests exactly when the signed constraint graph is consistent: attach sign $+1$ to equality and $-1$ to disequality. If $L<S$, no such assignment exists, so a closed walk has negative sign product. Indeed, if all closed walks have positive product, fix one root per connected component and define each vertex's sign by the product along a root path. It is well-defined and satisfies every edge.
+
+In an actual binary quantum strategy put $M_x=A_{x,0}-A_{x,1}$ and $N_y=B_{y,0}-B_{y,1}$. These are selfadjoint contractions. In the realification of the state Hilbert space the vectors $u_x=M_x\psi$, $v_y=N_y\psi$ have norm at most one and
+\[
+ z_{xy}=\frac{1+\langle u_x,v_y\rangle_\R}{2}.
+\]
+For an edge of sign $\sigma$ and failure probability $\epsilon$,
+\[
+ \norm{u_x-\sigma v_y}^2
+ \le 2-2\sigma\langle u_x,v_y\rangle_\R=4\epsilon.
+\]
+Along a fixed negative-product walk of length $r$, telescoping and the triangle inequality give $2\norm{u_{\rm start}}\le2\sum_{e\in\rm walk}\sqrt{\epsilon_e}$. If a sequence of quantum scores approached $S$, each active edge error would approach zero. A signed inner product incident to the starting vertex would approach one, forcing its norm to approach one; the walk inequality instead forces it to zero. This contradiction gives a strictly positive, dimension-independent gap from $S$ for each fixed inconsistent binary functional. The no-perfect binary-game obstruction has earlier antecedents, including \cite[Theorem 3]{cleve}; the argument here explicitly excludes approach to the algebraic bound under arbitrary dimensions. In combination with Theorem~\ref{thm:three}, three is the threshold for projected non-coordinate equality-only facet saturation.
+
+\section{A small-setting obstruction beyond the binary case}
+\begin{theorem}[Two excess settings]\label{thm:small}
+Let $k\ge2$ and suppose $\min(|X|,|Y|)\le k+2$. For every real equality functional with $L<S$, there is $\delta>0$ such that every commuting quantum strategy, including nonprojective measurements and arbitrary dimension, has score at most $S-\delta$. Equivalently, $Q<\NS=S$ in this region.
+\end{theorem}
+We give the exact-perfect obstruction and the compactness argument. This is a companion theorem, not a claim about the general lower violation conjecture.
+
+Suppose all tested comparisons hold in a commuting strategy with unit state $\psi$ and positive contraction effects $A_{x,c},B_{y,c}$ summing to identity for each input. A positive comparison forces $A_{x,c}\psi=B_{y,c}\psi$ for each colour: the offdiagonal Born probabilities vanish, so
+$\langle\psi,A\psi\rangle=\langle\psi,AB\psi\rangle=\langle\psi,B\psi\rangle$ and $\norm{(A-B)\psi}^2\le0$.
+Collapse the positive components and denote the common vectors $\xi_{v,c}$. A negative comparison induces a loopless edge; same-colour vectors are orthogonal. Every edge has an actual opposite-side representative pair. The components with at least one Alice representative form a vertex cover $U$ of size at most $|X|$; choose Alice as the smaller side. Outside vertices are Bob-only and independent. The model is two-sided: a vertex can have representatives on both or just one side.
+
+\subsection{Clique filling and mirror projections}
+For a clique of size $q$, fix $c$ and let $a_c=\sum_v\langle\psi,\xi_{v,c}\rangle$. Positivity, contractivity and same-colour orthogonality give
+\[
+ a_c\le\norm{\sum_v\xi_{v,c}}\le\sqrt{a_c}.
+\]
+Thus $a_c\le1$ and $q=\sum_c a_c\le k$. On a $k$-clique every equality holds and $\sum_v\xi_{v,c}=\psi$; each effect is idempotent on $\psi$.
+
+Let $K$ be the closed span of original Alice effect words applied to $\psi$. A $k$-clique has at most one vertex lacking a Bob representative and at most one lacking an Alice representative. For a missing counterpart take identity minus the sum of the other clique effects on that side. Its vector on $\psi$ is the correct missing vector by clique filling. Each Bob mirror maps $K$ into itself: its vector on $\psi$ is an Alice-side word combination and it commutes Alice words. Its restriction to $K$ is a projection, since selfadjointness is inherited and idempotence on $\psi$ extends by commutation (for an auxiliary mirror, apply its actual opposite-side mirror). Different clique constructions at a common vertex give the same restriction for the same reason. Write these projections $P_{v,c}$. They sum to identity over the colours at each vertex and over the vertices for a fixed colour in any $k$-clique. Adjacent vertices with mirrors have $P_{u,c}P_{v,c}=0$: the actual opposite-side negative product kills $\psi$, and the corresponding two right mirrors' product vanishes on all Alice words.
+
+\subsection{A cover containing a clique}
+If $U$ contains a $k$-clique, call its vertices anchors and use their names as distinct candidate classical colours. For an extra Alice vertex $a$ let $S_a$ be the nonadjacent anchors; its vector $a_c=A_{a,c}\psi$ is supported on $\sum_{i\in S_a}P_{i,c}$. This follows by commuting a right mirror past the actual Alice effect. For any outside Bob-only vertex $z$, let $T_z$ be its nonadjacent anchors and let $Z_c$ be the compression of its Bob effect to $K$. It satisfies
+\[
+ 0\le Z_c\le\sum_{i\in T_z}P_{i,c},\qquad\sum_c Z_c=I.
+\]
+For an adjacent anchor $i$, the original negative product kills $\psi$; commuting the Bob effect through Alice words shows it kills the entire range of $P_{i,c}$. Compression suffices: the outside effect need not preserve $K$. If $z$ is adjacent to an extra $a$, then $Z_ca_c=0$.
+
+For $T_z=\{i\}$, sum over colours in $0\le P_{i,c}-Z_c$ to get $Z_c=P_{i,c}$. If $z$ is adjacent to an extra $a$, remove $i$ from $S_a$; the vector support is unchanged. All resulting lists remain nonempty.
+
+For a cover of size at most $k+1$, there is a classical colouring. A cover using at most $k-1$ colours leaves a spare for every outside vertex. For size $k$, either merge a nonedge or the cover is a $k$-clique, and each outside vertex has an available anchor by the clique bound. For size $k+1$, if its complement has a triangle or two disjoint edges, merge a triple or two pairs and leave a spare. Otherwise the complement is a nonempty star (the empty complement would violate the clique bound), leaving $k$ anchors and one extra. Choose any colour in the extra's list after singleton removals; every outside list still has an available colour.
+
+When $U$ consists of $k$ anchors and two extras $a,b$, consider their reduced lists. A common colour works if they are nonadjacent; every outside list of size at least two loses at most one colour. Otherwise in a noncolourable instance every distinct allowed pair $i,j$ must be blocked by an outside vertex adjacent to both extras whose anchor list is precisely $\{i,j\}$. Singleton blockers were already removed. For this pair set
+$D_c=P_{i,c}+P_{j,c}-Z_c\ge0$. The $D_c$ sum to identity and fix both
+$(P_{i,c}+P_{j,c})a_c$ and $(P_{i,c}+P_{j,c})b_c$. Fixed vectors of distinct $D_c$ are orthogonal, by positivity and completeness.
+
+Write $a_{i,c}=P_{i,c}a_c$, $b_{i,c}=P_{i,c}b_c$. At equal colours the offdiagonal anchor terms are zero; the sum of diagonal terms is zero either by $a,b$ adjacency or disjoint reduced lists. At different colours the same-anchor terms vanish. For distinct anchors with an allowed orientation, the pair blocker gives
+\[
+ 0=\langle a_{i,c}+a_{j,c},b_{i,d}+b_{j,d}\rangle
+  =\langle a_{i,c},b_{j,d}\rangle+\langle a_{j,c},b_{i,d}\rangle,
+ \quad c\ne d.
+\]
+Pairs with no allowed orientation are zero individually. Therefore every $\langle a_c,b_d\rangle=0$. Summing over both colours contradicts $\sum_c a_c=\sum_d b_d=\psi$.
+
+\subsection{The remaining pentagon}
+For $|U|=k+2$, write $H$ for its induced complement. A matching of three edges, a triangle plus disjoint edge, or a $K_4$ in $H$ gives a cover coloured with at most $k-1$ letters by merging groups. If none exists, $H$ either has a vertex cover of size at most two or is a chordless $C_5$ with isolated vertices. To see this, if there is a triangle $abc$, outside vertices are independent. An outside vertex meeting two triangle vertices produces another triangle; the third has no outside neighbour, since either a disjoint edge or $K_4$ would result. If every outside vertex meets at most one triangle vertex, outside neighbours at all three would give matching three. Hence two triangle vertices cover. For triangle-free bipartite $H$, the matching-cover theorem gives cover size at most two. Otherwise a shortest odd cycle is a $C_5$ by the matching bound; no chord or outside attachment is possible, the latter giving a matching of three.
+
+The two-vertex-cover case leaves a $k$-clique in the original graph and is resolved above. The remaining original $U$ is a cycle $v_0,\ldots,v_4$ joined to a clique $B$ of size $k-3$. Use the five 3-colourings of the cycle with classes
+\[
+ \{v_i\},\quad\{v_{i+1},v_{i+3}\},\quad\{v_{i+2},v_{i+4}\},
+\]
+indices modulo five. If none extends, for each there is an outside blocker meeting every cycle class and every vertex of $B$. A blocker adjacent to three consecutive cycle vertices yields two $k$-cliques sharing all but the two nonadjacent endpoints. Clique filling implies the two endpoint mirrors coincide. Identify those endpoints, preserving the two-sided vector model and reducing the cover to $k+1$, already colourable. Otherwise for each $i$ a blocker $z_i$ must see exactly the indicated three vertices $v_i,v_{i+2},v_{i+3}$ among the minimal hitting triples; the other choices are consecutive triples.
+
+For fixed colour let $R_c=I-\sum_{b\in B}P_{b,c}$. The clique
+$B\cup\{z_i,v_{i+2},v_{i+3}\}$ fills $R_c$. Write $P_{i,c}$ for cycle mirrors, $Z_{i,c}$ for these blocker mirrors. Then
+$R_c=Z_{i,c}+P_{i+2,c}+P_{i+3,c}$ and $Z_{i,c}P_{i,c}=0$.
+Consecutive cycle mirrors are orthogonal. Thus with $S_c=\sum_iP_{i,c}$,
+$S_cP_{i,c}=2P_{i,c}$ for every $i$. It follows that $T_c=S_c/2$ is a projection dominated by $R_c$. But
+\[
+ \sum_c R_c=3I,\qquad \sum_c T_c=\tfrac52 I.
+\]
+The projections $R_c-T_c$ would sum to $I/2$, impossible on a nonzero space: each is bounded by $I/2$ and hence must be zero. This contradiction gives the classical colouring of the two-sided quotient, and therefore a perfect original deterministic word. It proves the exact-perfect obstruction.
+
+\subsection{Uniformity over dimension}
+To upgrade nonattainment to a strict supremum gap, represent effects as squares of selfadjoint contractive Kraus letters, squared completeness $\sum_c L_c^2=I$, cross-side commutation. For any sequence approaching $S$, pass by diagonal extraction to a pointwise limit of the countably many word inner products
+$g(u,v)=\langle L_u\psi,L_v\psi\rangle$. Entries lie in the closed unit disk. Positivity on each finite linear combination, selfadjoint shift relations, contractivity, squared completeness and cross commutation pass to the limit. Quotient the free complex word span by the null radical of the limiting form and complete it. The bounded left shifts are actual selfadjoint operators, with squared completeness and actual cross commutation. The empty word is a unit state. Limiting Born probabilities are the norms squared of its actual two-letter products. This constructs a genuine commuting measurement model attaining $S$, contradicting the exact-perfect obstruction if $L<S$. Theorem~\ref{thm:small} follows. No ordinary finite-dimensional compactness or SDP relaxation is substituted for this argument.
+
+\section{Sharpness of the smaller-setting obstruction}\label{sec:sharp}
+The obstruction in Theorem~\ref{thm:small} is not merely a sufficient condition. We attain the precise offset in rectangular scenarios for every alphabet of size at least twelve.
+
+\begin{theorem}[Sharp excess-three family]\label{thm:sharp}
+For every $k\ge12$, there is a proper projected equality facet with $k+3$ Alice settings, $k+64$ Bob settings, and $k$ common outputs, with
+\[
+ L=k-1,\qquad Q=\NS=S=k.
+\]
+Its projected local affine dimension is $(k+3)(k+64)$ and its maximizing face has dimension one less. The same inequality is an ordinary local Bell facet, with ordinary affine dimension
+\[
+ d=(1+(k+3)(k-1))(1+(k+64)(k-1))-1
+\]
+and maximizing face dimension $d-1$. Its physical optimum is attained on the normalized real maximally entangled ququart state with grouped projective measurements.
+\end{theorem}
+Thus, for each $k\ge12$, Theorem~\ref{thm:small} is sharp: the minimum $\min(|X|,|Y|)-k$ is three for a non-coordinate equality facet with $Q=\NS=S$, whether its facetness is projected or ordinary. An ordinary equality-only facet projects to a projected facet, since the equality map is affine-surjective and projection cannot increase face codimension. The range $3\le k<12$ and minimum square scenarios remain open.
+
+\subsection{Anchor labels and exclusion measurements}
+Let the common label set be $C$ of size $k$. Choose three disjoint four-element sets $P_0,P_1,P_2\subset C$ and let $\mathcal T=P_0\times P_1\times P_2$. Alice's settings are anchors $A_i$ ($i\in C$) and three extras $E_p$. Bob's settings are anchors $B_i$ and one blocker $Z_t$ per $t\in\mathcal T$. Orient the complete anchor graph by a tournament containing a directed cycle, for instance the increasing orientation with the edge $0,2$ reversed. Use the following signed equality coefficients:
+\[
+\begin{array}{c|l}
+ +1&(A_i,B_i)\\
+ -1&(A_i,B_j)\ \text{if }i\to j;\quad
+       (E_p,B_i)\ \text{if }i\notin P_p\\
+ -1&(A_i,Z_t)\ \text{if }i\notin\{t_0,t_1,t_2\};\quad (E_p,Z_t).
+\end{array}
+\]
+All unlisted cells are zero. A classical perfect word would have synchronized pairwise distinct anchor labels, which may be relabelled to $i$. The extras must then choose a tuple $e\in\mathcal T$, but its blocker $Z_e$ has no allowed output different from all three extras. Giving $Z_e$ one of its tags and each other blocker an available tag fails just one test. Thus $L=k-1$ and $S=k$.
+
+For the quantum strategy both anchor measurements are deterministic. The extras use the real mutually unbiased bases given by the rows of
+\[
+ I_4,\quad \frac12\begin{pmatrix}
+ 1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1
+ \end{pmatrix},\quad
+ \frac12\begin{pmatrix}
+ -1&1&1&1\\1&-1&1&1\\1&1&-1&1\\1&1&1&-1
+ \end{pmatrix},
+\]
+with output labels in $P_p$. At blocker $t$ the selected extra basis rays $v_p$ with labels $t_p$ have real pair overlaps $\sigma_{pq}/2$, $\sigma_{pq}\in\{-1,1\}$. The three unit vectors
+\[
+ (0,1,1,0)/\sqrt2,\quad (1,0,\sigma_{01},0)/\sqrt2,\quad
+ (\sigma_{12},\sigma_{02},0,0)/\sqrt2
+\]
+have the identical Gram matrix. The map from the $v_p$ to these vectors is a well-defined isometry on their spans (norms of linear combinations coincide), even in the dependent case. Extend it to a real orthogonal transformation $O$ on $\R^4$. Bob measures in basis $O^\top e_r$, with output labels $t_0,t_1,t_2,t_0$ for $r=0,1,2,3$. The selected ray $v_p$ is orthogonal to row $p$ and to row $3$. The Born probability of two real normalized rays is their squared inner product divided by four. Consequently every negative extra--blocker comparison passes. All other tested comparisons have the correct deterministic or disjoint outcome supports, giving $Q=\NS=S=k$. The physical exclusion principle is established prior work: see \cite[Theorem III.3, Corollary III.4 and Example V.3]{leifer}, and \cite{havlicek}. The included exact integer-ray certificate realizes all 64 blockers directly.
+
+\subsection{Full projected facet normal}
+Let $U$ be a real normal constant $H$ on all deterministic words with exactly one failed test. Write $D=\sum_i U(A_i,B_i)$. In a word with synchronized distinct anchors and sole failure at blocker $Z_e$, vary any other blocker $Z_t$ between two of its permitted tags. Choose the extra tuple $e$ avoiding both tags; both words remain tight. This forces equality of all three coefficients $U(A_{t_p},Z_t)=b_t$. Put $B=\sum_t b_t$. With arbitrary extra tuple $e$ and sole failure of $E_{p_0}$ against $Z_e$, we obtain
+\[
+ H=D+B+\sum_p U(E_p,B_{e_p})+U(E_{p_0},Z_e).
+\]
+
+Give one extra $E_p$ a forbidden anchor label $j\notin P_p$, and let all blockers choose their $P_p$ tag. Other extras may independently choose any tag in their own palettes. Only the extra--anchor test $E_p,B_j$ fails. It follows that each extra's coefficients on its four allowed tag cells are equal, say $\alpha_p$. Let $\Gamma=H-D-B-\sum_p\alpha_p$. Then $U(E_p,Z_t)=\Gamma$ and $U(E_p,B_j)=\Gamma+\alpha_p$ for forbidden $j$. Similarly, choosing the extra tuple $t$ and letting $Z_t$ output an anchor label outside its three permitted tags gives the sole failed anchor--blocker test, so $U(A_j,Z_t)=\Gamma+b_t$ on forbidden tags.
+
+Add $\Gamma W$ to $U$ to form a residual normal $V$. It is still constant on tight words and its score, apart from the unrestricted anchor block, is
+\[
+ \sum_p\alpha_p\#\{i:B_i=E_p\}+\sum_t b_t\#\{i:A_i=Z_t\}.
+\]
+Here the letters now denote the outputs in a deterministic word. Its anchor-clean constant is $\sum_i V(A_i,B_i)+\sum_p\alpha_p+\sum_t b_t$.
+
+Merge two synchronized anchors $i,j$ in the same palette, outputting $i$ and leaving spare label $j$. The only failed test can be their oriented anchor comparison. First put every extra on $j$. For any extra $p$, change it to an unaffected own-palette label. There is an unaffected palette among the other two extras' palettes, because both merged anchors belong to the same palette. Let every blocker choose its tag in that unaffected palette, in both words. Only the $p$th match count changes from zero to one, proving $\alpha_p=0$. For any blocker $t$, instead merge two of its three tag anchors, put all extras on the spare label, and vary $Z_t$ between the merged label and its third unaffected tag. Every other blocker has an unaffected tag. Both words are tight; the $t$th match count changes from two to one, proving $b_t=0$.
+
+Only the anchor block remains, whose diagonal entries are $d_i=V(A_i,B_i)$. Merging any pair while extras use the spare and blockers unaffected tags gives $V(A_i,B_j)+V(A_j,B_i)=0$. For an oriented edge $i\to j$, change only $B_i$ to $j$; all extras use spare $i$, and blockers choose tags avoiding $i$. The sole failed test is diagonal $i$, yielding $V(A_j,B_i)=d_i$. Alternatively change only $A_j$ to $i$, give all blockers spare $j$, and extras own tags avoiding $j$. The sole failed test is diagonal $j$, yielding $V(A_j,B_i)=d_j$. Thus all $d_i$ equal $d$, and untested opposite cells have coefficient $d$, tested offdiagonal anchor cells $-d$.
+
+Finally take $j\to i\to l$ with distinct vertices. Change $A_i$ to $j$ and $B_i$ to $l$, leave other anchors identity. Extras choose unaffected own-palette tags avoiding $i,j,l$ (each palette contains four labels), and blockers all choose spare $i$. Precisely the $i$th diagonal test fails; both extra--anchor and blocker--anchor tests pass. The residual anchor score changes from its constant by $-d+2d=d$, because two untested opposite cells become equal. Hence $d=0$. We have $V=0$, so every tight normal $U$ is proportional to $W$. Full projected dimension and the normal criterion from Section~1 finish the projected part of Theorem~\ref{thm:sharp}. This is an analytic facet proof in every $k\ge12$, not a numerical rank pattern.
+
+\subsection{The same threshold for ordinary Bell facets}
+Projected facetness alone does not imply ordinary facetness. We prove the latter independently at the twelve-letter seed, then extend using the ordinary normal lift of Section~3. Take $I$ to be its 15 Alice settings and $J$ its 76 Bob settings. Any ordinary affine score on deterministic words has the form
+\[
+ F(a,b)=c+\sum_x A_x(a_x)+\sum_y B_y(b_y)+\sum_{xy}M_{xy}(a_x,b_y).
+\]
+Suppose $F$ is constant on all tight words. Global permutations of the twelve letters preserve tightness. We use this symmetry to separate three small real rank systems instead of forming the entire ordinary-probability matrix.
+
+Fix four distinct letters $i,j,l,m$. Write $r(u)=\ind[u=i]-\ind[u=j]$ and $s(u)=\ind[u=l]-\ind[u=m]$; let $\sigma=(i\ j)$ and $\tau=(l\ m)$. The double relabelling difference $(1-\sigma)(1-\tau)F$ is zero on all tight words. All marginal terms cancel, and in each joint table only the two opposite rectangles connecting the disjoint pairs survive. Their functions are precisely
+\[
+ r(u)s(v)D_{xy}+s(u)r(v)D'_{xy},
+\]
+where $D=M(i,l)-M(j,l)-M(i,m)+M(j,m)$ and $D'=M(l,i)-M(m,i)-M(l,j)+M(m,j)$. Interchanging the two pairs exchanges $r,s$; adding and subtracting the two equations gives zero scores with coefficients $D+D'$ against $r(u)s(v)+s(u)r(v)$ and $D-D'$ against $r(u)s(v)-s(u)r(v)$. Every distinct quadruple is the relabelling of $(0,1,2,3)$, so only the two fixed canonical rank systems below are needed. Each has full rank, hence every four-distinct mixed rectangle of $M_{xy}$ vanishes.
+
+This condition implies offdiagonal additivity, namely $M(u,v)=R(u)+S(v)$ when $u\ne v$. Fix reference letter $0$ and set $R(0)=0$. For $u\ne0$, choose $q\notin\{u,0\}$ and set $R(u)=M(u,q)-M(0,q)$. For $v\notin\{u,0\}$, the rectangle with rows $u,0$ and columns $v,q$ establishes the claimed formula (with $v=q$ immediate). Set $S(v)=M(0,v)$ for $v\ne0$ and $S(0)=M(1,0)-R(1)$. A rectangle on rows $u,1$ and columns $0,q$, with a spare $q$, proves the remaining offdiagonal formula. Absorb the additive terms cellwise into the ordinary marginals. What remains of each joint table is $U_{xy}(u)\ind[u=v]$.
+
+Now take a single global swap of distinct labels $i,j$. With $h(u)=\ind[u=i]-\ind[u=j]$, the residual normal difference is identically zero on tight words and has score
+\[
+ \sum_x (A_x(i)-A_x(j))h(a_x)
+ +\sum_y (B_y(i)-B_y(j))h(b_y)
+ +\sum_{xy}(U_{xy}(i)-U_{xy}(j))\ind[a_x=b_y]h(a_x).
+\]
+For the canonical swap $(0,1)$, the third rank system has full rank. All such swaps are its relabellings. Thus every $U_{xy}$ is independent of the label, as are the residual marginals. The original ordinary score is a constant plus an equality score, which the projected normal argument already proved proportional to $W$.
+
+Here are the exact rank certificates used in those three assertions. Put $h(u)=\ind[u=0]-\ind[u=1]$ and $s(u)=\ind[u=2]-\ind[u=3]$. The joint test functions are
+\[
+ g_s(u,v)=h(u)s(v)+s(u)h(v),\quad
+ g_a(u,v)=h(u)s(v)-s(u)h(v),\quad
+ g_h(u,v)=\ind[u=v]h(u).
+\]
+For the first two systems there is one unknown real coefficient per cell. For the third include arbitrary marginals $\alpha_x h(a_x)$ and $\beta_y h(b_y)$. At each of the 64 Bob blocker settings $z$, the certificate selects pairs of actual tight words differing only in Bob's output at $z$. The score difference kills every other column, giving a square integer matrix of order 15 for each of $g_s,g_a$, and order 16 for $g_h$ (including $\beta_z$). Each is invertible modulo 3, so invertible over the reals. This eliminates all blocker coefficients. The remaining anchor columns are eliminated by ordinary tight-word score rows, of square orders $180,180,207$ respectively. Again the exact integer matrices are invertible modulo 3. In total 3511 independent integer rank rows suffice, with 2867 distinct encoded base words and their one-setting modifications. The selected rows and true one-failure tests are checked exactly in the Lean kernel, including each modular inverse identity. A separate standard-library verifier reconstructs all actual comparisons and uses direct modular elimination; neither floating-point rank nor a semidefinite relaxation enters the proof.
+
+The full normalized ordinary coordinate space has affine dimension $(1+15\cdot11)(1+76\cdot11)-1=138941$. Indeed, retain one-party indicators of all but a distinguished output for each setting and their joint products. Omitted-output background strategies, single-setting replacements, and their two-setting mixed differences generate all these coordinates; normalization fixes the constant coordinate. This proves the asserted dimension rather than counting redundant raw probabilities. The normal calculation shows exactly one nonconstant independent affine normal on the tight face, so the face dimension is $138940$.
+
+Finally the three witness properties used for the earlier ordinary apex lift hold in this seed. To delete an anchor (both copies), put all extras on the unused label and blockers on permitted tags avoiding that label; deleting extra $p$ allows every blocker to choose its $p$th tag; deleting blocker $t$ allows the extras to choose exactly its tuple and all other blockers to avoid the selected tags. Monitor every Alice input and every Bob blocker, leaving only Bob's anchor copies unmonitored. Deleting only $B_i$ permits all extras to use $i$ and blockers to avoid it, with the remaining anchor labels distinct. In an extra fresh letter, all anchors keep their own labels, extras use their own palettes, and all blockers use the fresh letter. Then the monitored Alice inputs omit the fresh letter, and monitored Bob inputs omit every old letter, giving two distinct omitted labels. These are the precise ordinary lift hypotheses. Iteration from twelve letters preserves ordinary and projected facetness and increases the two setting counts and alphabet size by one. In fact this is the anchor construction above itself, with new tournament edges directed from old anchors to the new anchor. Consequently its ordinary dimension at every $k\ge12$ is
+\[
+ d=(1+(k+3)(k-1))(1+(k+64)(k-1))-1,
+\]
+and the tight face has dimension $d-1$. This completes the ordinary strengthening of Theorem~\ref{thm:sharp} without merely inferring ordinary facetness from the projected statement.
+
+\section{Scope, credit and reproducibility}\label{sec:replay}
+The ordinary magic-square inequality was already known to be a tight algebraically perfect quantum game \cite{gisin}. It compares particular components of multicomponent outputs; our comparisons use literal equality or inequality of entire reported labels, with fixed common alphabet. We make no priority claim for quantum graph-colouring separations, for magic-square pseudo-telepathy, or for the nonsignalling equality $\NS=S$. The constructions do not settle Gill's general question, the unrestricted lower inequality $L<Q$, square-scenario minimum setting counts, the sharp offset for $3\le k<12$, or ordinary facetness of the ternary seed.
+
+The original fixed four-output source is pinned separately with archive SHA256:\par\noindent
+\texttt{147e7b5ff2bc2995d9afe33f9f71f071\allowbreak{}62979405aad3d14cb76a3a3574137d60}.\par
+The all-$k\ge4$ projected and ordinary extension source has archive SHA256:\par\noindent
+\texttt{dad3de615eb72eec032f00c97b59e373\allowbreak{}cb09da13e49e31cbd6fba18348903eb7}.\par
+Its 28 strict Lean modules were replayed with only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The final theorem namespace is \texttt{InfiniteEquality}, with endpoints\par\noindent\texttt{infinite\_equality\_facets} and \texttt{infinite\_ordinary\_facets}.
+
+The reconstructed ternary v3 exact generator/certificate replay has archive SHA256:\par\noindent
+\texttt{ee095b4e2e2fb4ae526fd51d53655e93\allowbreak{}39d05f86629283f44943bc511a6e1349}. Run \texttt{python -B ternary\_certificate.py --verify} from its certificate directory. It reconstructs graph, deterministic failure classes, all exact modular rank blocks, normalized physical projectors and lift seeds. The complete regenerated 72-module strict Lean source replay finished at 16:31 UTC on 3 December 2026. Its source-only archive SHA256 is:\par\noindent
+\texttt{e3e19aba6b2188827bff84692c3707bc47\allowbreak{}acc6e1ecb963591397d408ac3f8f71}.\par
+Its endpoints are\par\noindent\texttt{TernaryBell.infinite\_equality\_facets}\par\noindent\texttt{BinaryBell.binary\_no\_saturation}. Both check only against the standard three axioms. The base normal uses all 298 exact triangular blocks (6720 offsupport coordinates); the physical witness is an actual normalized four-by-four state with complete grouped projective measurements.
+
+The append-only binary facet geometry bridge has archive SHA256:\par\noindent
+\texttt{4a8aede3d1d727e70863959e18a8deb0\allowbreak{}ac74ad184c091b6cad66737740366be1}.\par
+Its endpoints \texttt{full\_span\_two} and\par\noindent\texttt{binary\_nonbox\_facet\_uniform\_gap} in namespace \texttt{InfiniteEquality} establish the literal non-coordinate geometric bridge to the physical binary theorem, with only the standard three axioms.
+
+The new complete two-excess source passed a second isolated, warnings-as-errors replay of all 24 modules at 16:58:53 UTC on 3 December 2026. Its source-only archive SHA256 is:\par\noindent
+\texttt{742fec516a1a19519bee639910b8b0b193\allowbreak{}e577a31108c7b4d949a65aaf685aa7}.\par
+The exact endpoint is \texttt{TwoExcess.two\_excess\_gap}; it includes the nonsignalling algebraic optimum and one positive gap before quantification over every complex Hilbert space and genuine commuting Kraus model. The source uses the quotient by equality of all actual effect vectors, a possibly coarser quotient than the positive components used above, and the algebraic Alice-cyclic span. The compactness argument directly forms the compact set of real word kernels, constructs its honest completed Hilbert representations, then realifies arbitrary complex input models. The proof of the small-complement classification is entirely elementary (no imported matching theorem). All final endpoints check with precisely the three standard axioms. All recovered source packages include exact SHA256 manifests, proof notes and replay logs; they use Lean 4.36.0 and a pinned Mathlib commit.
+
+
+The sharp excess-three source contains 18 modules and exact integer PVM bases for every blocker. The exact endpoint is\par\noindent
+\texttt{ExcessSharp.excess\_three\_facets}. Its source archive SHA256 is:\par\noindent
+\texttt{8e362deaacdf2a8ff69b2a41de2a856\allowbreak{}36b1d967db260fbc534238f2e07ac6ce8}. All 18 modules passed a fresh isolated warnings-as-errors replay at 17:31:53 UTC on 3 December 2026, with only the standard three axioms. The source proves the precise projected affine dimensions, local optimum and attained physical, nonsignalling and normalized-probability optima, uniformly in every $k\ge12$. The all-dimensional exclusion in Theorem~\ref{thm:small} is a separate exact source endpoint. Together they give the sharp smaller-setting threshold, not a numerical claim about individual finite scenarios.
+
+The ordinary sharp-excess strengthening uses 81 exact modules, including the 18-module projected seed, all ordinary normal-elimination certificates and the ordinary apex-lift lemma. Its full endpoint is\par\noindent
+\texttt{OrdinaryExcess.ordinary\_excess\_three\_facets}. The immutable source-only archive SHA256 is:\par\noindent
+\texttt{1e29921c256c7394c53e171a6c7ccec3b\allowbreak{}f1ddc6cfbc14a7083c9beacf45c0f25}.\par
+All 81 modules passed fresh isolated warnings-as-errors Lean replay on 3 December 2026, 18:13--18:35:51 UTC, with exactly the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. It proves both actual convex-hull facet dimensions and the attained physical, nonsignalling and unrestricted normalized-probability optima for every $k\ge12$. The exact ordinary determinant records and independent original-coordinate rank replay accompany the analytic normal proof.
+
+\paragraph{Acknowledgements and disclosure.}
+The graph and quantum basis originate in the cited literature, as do the magic-square parity and state-exclusion mechanisms. AI-assisted mathematical exploration, exact finite certificate construction, drafting and Lean formalization were used extensively. The precise theorem scopes, proof sources, verification logs and independent audits accompany the research record. No automated registry or editorial check is represented as human peer review.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{faleiro} R. Faleiro, F. Hirsch, E. Zambrini Cruzeiro and N. Gisin,
+\emph{Bell inequalities from outcome equalities}, arXiv:2603.17030v2 (2026),
+\href{https://doi.org/10.1103/wccm-zgnl}{doi:10.1103/wccm-zgnl}.
+\bibitem{oddities} L. Man\v{c}inska and D. E. Roberson,
+\emph{Oddities of quantum colorings}, Baltic Journal of Modern Computing 4 (2016), 846--859; \href{https://arxiv.org/abs/1801.03542}{arXiv:1801.03542}.
+\bibitem{cameron} P. J. Cameron, A. Montanaro, M. W. Newman, S. Severini and A. Winter,
+\emph{On the quantum chromatic number of a graph},
+\href{https://arxiv.org/abs/quant-ph/0608016}{arXiv:quant-ph/0608016} (2006; published 2007).
+\bibitem{lalonde} O. Lalonde, \emph{On the quantum chromatic numbers of small graphs},
+\href{https://arxiv.org/abs/2311.08194}{arXiv:2311.08194}.
+\bibitem{gisin} N. Gisin, A. A. M\'ethot and V. Scarani,
+\emph{Pseudo-telepathy: input cardinality and Bell-type inequalities},
+\href{https://arxiv.org/abs/quant-ph/0610175}{arXiv:quant-ph/0610175} (2006; published 2007).
+\bibitem{cleve} R. Cleve, P. H\o yer, B. Toner and J. Watrous,
+\emph{Consequences and limits of nonlocal strategies},
+\href{https://arxiv.org/abs/quant-ph/0404076v2}{arXiv:quant-ph/0404076v2} (2004).
+\bibitem{leifer} M. S. Leifer and C. Duarte, \emph{Noncontextuality inequalities from antidistinguishability}, Phys. Rev. A 101, 062113 (2020), \href{https://arxiv.org/abs/2001.11485}{arXiv:2001.11485}, citing the three-state criterion of Caves, Fuchs and Schack.
+\bibitem{havlicek} V. Havl\'{i}\v{c}ek and J. Barrett, \emph{Simple communication complexity separation from quantum state antidistinguishability}, Phys. Rev. Research 2, 013326 (2020), \href{https://doi.org/10.1103/PhysRevResearch.2.013326}{doi:10.1103/PhysRevResearch.2.013326}.
+\end{thebibliography}
+\end{document}

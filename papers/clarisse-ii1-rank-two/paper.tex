@@ -1,0 +1,513 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\title{The sharp Schmidt-two white-noise bound\\and a spectral entanglement conjecture}
+\author{Jaime Nistal\thanks{AI-assisted mathematical research and formalization with OpenAI Codex. This is a research manuscript, not a peer-reviewed publication.}}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the Schmidt-number-two case of Clarisse's 2005 conjecture on
+Schmidt balls around the identity. For every density matrix $\rho$
+on a finite-dimensional complex bipartite system, the positive
+operator $I+\beta\rho$ has Schmidt number at most two whenever
+$-1\leq\beta\leq14$. The constant $14$ is optimal uniformly over
+the local dimensions and is exact in every system whose two local
+dimensions are at least four. The main construction decomposes a pure-state
+white-noise ray into a sparse diagonally correlated part and an
+ensemble of rank-two complex Gram matrices. A real correlation
+matrix construction handles at most nine active Schmidt amplitudes;
+a direct azimuthal construction handles arbitrarily many. We also prove both spectral conditions in the Schmidt-two case of
+Abellanet-Vidal et al.'s 2026 Conjecture 1, which controls
+Schmidt number under every global unitary. As a consequence, a strictly
+negative partial-transpose eigenvalue below
+$-1/14$ guarantees one-copy distillability. An explicit equality Werner state shows why the one-copy conclusion
+requires strict inequality. The general $k>2$ conjecture remains outside
+our result.
+\end{abstract}
+
+\section{Statement and context}
+
+For finite-dimensional complex Hilbert spaces $H_A,H_B$, the
+Schmidt rank of a vector is the least number of product vectors whose
+sum equals it. A positive operator has Schmidt number at most $k$ if
+it is a finite nonnegative sum of projectors onto vectors of Schmidt
+rank at most $k$. This definition applies to unnormalized positive
+operators; normalization by a positive scalar does not affect it.
+
+Clarisse~\cite[Conjecture II.1]{Clarisse} asked whether
+$I+\beta\rho$ always has Schmidt number at most $k$ throughout
+$-1\leq\beta\leq4k^2-2$, for an arbitrary bipartite density
+operator $\rho$ in equal local dimensions. The positive $k=1$
+endpoint is the classical random robustness result of Vidal and
+Tarrach~\cite{VT}; the negative interval is also a direct consequence
+of the separable-ball theorem of Gurvits and Barnum~\cite{GB}.
+The assertion below proves
+the full $k=2$ case, including mixed states and unequal local
+dimensions, rather than just a sufficient criterion for a
+particular Schmidt spectrum.
+
+\begin{theorem}\label{thm:main}
+Let $\rho$ be a positive operator of trace one on $H_A\otimes H_B$.
+Then
+\[
+       \SN(I+\beta\rho)\leq2\qquad (-1\leq\beta\leq14).
+\]
+No larger universal upper endpoint is possible; the constant is
+exact in every system with both local dimensions at least four.
+\end{theorem}
+
+It suffices to establish the upper endpoint for a unit pure state:
+the cone is convex, contains $I$, and every density operator is a
+convex combination of unit pure states. The negative interval follows
+from \cite{GB}, since $\|\beta\rho\|_F\leq1$ for $-1\leq\beta\leq0$.
+In local Schmidt bases write
+\[
+      \psi=\sum_{i=1}^{r}a_i\ket{ii},\qquad
+      a_i>0,\quad x_i=a_i^2,\quad \sum_i x_i=1.
+\]
+We may restrict to the Schmidt support square: identity entries
+outside it are sums of product projectors. Local isometries preserve
+Schmidt rank and embed the decomposition back into the full system.
+
+\section{A sparse diagonally correlated block}
+
+For $\alpha\geq0$, define
+\[
+        F(\alpha)=\sum_{i=1}^{r}\frac{\alpha x_i}{1+2\alpha x_i}.
+\]
+If $F(14)\leq1$ choose $\alpha=14$. Otherwise $F(1)<1$ and strict
+monotonicity give a unique $\alpha\in(1,14)$ such that $F(\alpha)=1$.
+
+\begin{lemma}\label{lem:sparse}
+If $F(\alpha)\leq1$, the matrix $M=I_r+\alpha aa^\top$ on the
+diagonally correlated subspace is a nonnegative sum of projectors
+supported on at most two diagonal coordinates.
+\end{lemma}
+\begin{proof}
+Set $d_i=a_i/(1+2\alpha x_i)>0$. Direct substitution gives
+\begin{align*}
+ \sum_{j\ne i}M_{ij}d_j
+ &=\alpha a_i\sum_{j\ne i}\frac{x_j}{1+2\alpha x_j}\\
+ &\leq a_i\left(1-\frac{\alpha x_i}{1+2\alpha x_i}\right)
+  =M_{ii}d_i .
+\end{align*}
+For each unordered pair $\{i,j\}$ take the vector having coordinates
+$\sqrt{M_{ij}d_j/d_i}$ and $\sqrt{M_{ij}d_i/d_j}$ on $i,j$,
+and zero elsewhere. Its projector supplies both offdiagonal
+entries $M_{ij}$ and $M_{ji}$; the total diagonal contribution
+at $i$ is at most $M_{ii}$ by the preceding inequality. The
+remaining diagonal entries are nonnegative and each is a
+one-coordinate projector. In the physical subspace, a two-coordinate
+vector has Schmidt rank at most two.
+\end{proof}
+
+If $\alpha=14$, Lemma~\ref{lem:sparse} and the remaining offdiagonal
+identity entries already prove the result. Otherwise put
+\[
+        b=14-\alpha>0,\qquad q=\frac2b>\frac2{13}.
+\]
+
+\section{Rank-two Gram ensembles and correlation inequalities}
+
+For $n_i\in S^2\subset\R^3$, choose a unit qubit vector $\phi_i$
+whose projector is $(I_2+n_i\cdot\sigma)/2$, where $\sigma$ denotes
+the three Pauli matrices. The Bloch identity gives
+\[
+        |\ip{\phi_i}{\phi_j}|^2=\frac{1+n_i\cdot n_j}{2}.
+\]
+Define the amplitude matrix
+\[
+        C_{ij}=\sqrt{b a_i a_j}\,\ip{\phi_i}{\phi_j}.
+\]
+It has rank at most two and diagonal $\sqrt b\,a_i$. Its
+vectorization therefore has Schmidt rank at most two.
+
+Average the projector onto this vector over local conjugate diagonal
+phases $D\otimes\overline D$, with the entries of $D$ independent
+fourth roots of unity. This is a finite average of local-unitary
+conjugates. In the matrix element indexed by $(i,j),(k,l)$ the
+phase average vanishes except when the multisets
+$\{i,l\}$ and $\{j,k\}$ coincide. The surviving entries are precisely
+the entire coherent diagonal block $b aa^\top$ and the individual
+populations $|C_{ij}|^2$ for $i\ne j$. It follows that it suffices to
+find a finite ensemble of unit Bloch directions for which
+\begin{equation}\label{eq:cap}
+        \mathbb E(n_i\cdot n_j)\leq\frac{q}{a_i a_j}-1
+        \qquad(i\ne j).
+\end{equation}
+Indeed the offdiagonal populations are then at most
+$b a_i a_j(q/(a_i a_j))/2=1$.
+
+Call an index \emph{active} if $a_i a_j>q$ for some distinct $j$.
+Inactive directions can be chosen independently with mean zero,
+also independently of the active ensemble. Every pair involving an
+inactive direction then has mean inner product zero, which satisfies
+\eqref{eq:cap}. Thus it remains to handle the active coordinates.
+
+\begin{lemma}\label{lem:rankthree}
+For $s\leq9$, every real positive semidefinite correlation matrix
+of order $s$ is a finite convex combination of correlation matrices
+of rank at most three.
+\end{lemma}
+\begin{proof}
+Let the correlation matrix be the Gram matrix of unit vectors
+$v_i$ spanning $\R^p$. If $p\leq3$ there is nothing to do. Otherwise
+the space of symmetric $p\times p$ matrices has dimension
+$p(p+1)/2\geq10>s$. There is a nonzero symmetric matrix $T$
+such that $v_i^\top T v_i=0$ for all $i$. It is indefinite:
+if $T$ or $-T$ were positive semidefinite, the $v_i$ would all
+belong to its kernel, contradicting their spanning property.
+The set of $t$ with $I_p+tT\succeq0$ is therefore a bounded closed
+interval with $0$ in its interior. Each endpoint makes $I_p+tT$
+singular. Writing $I_p$ as a convex combination of these two
+endpoint matrices yields two lower-rank correlation matrices with
+the same unit diagonals. Induction on rank gives a finite mixture
+of correlation matrices of rank at most three.
+\end{proof}
+
+\subsection{Ten or more active coordinates}
+
+Let $s\geq10$ be the number of active coordinates, and relabel so
+that $a_1$ is maximal. Every other active index satisfies
+$a_1a_i>q$. Put $p=x_1$ and, for each active tail, define
+\[
+       u_i=\frac{a_1a_i}{q}>1,\qquad w_i=1-\frac1{u_i}.
+\]
+Fix $n_1=(0,0,1)$. Independently for each tail choose a unit
+direction with third component $-w_i$ and perpendicular component
+of length $\sqrt{1-w_i^2}$ distributed uniformly over four
+azimuths at right angles. The correlation with $n_1$ is exactly the
+cap in \eqref{eq:cap}. For distinct active tails the expected inner
+product equals $w_iw_j$, and the remaining cap is equivalent to
+\begin{equation}\label{eq:tails}
+       2u_i u_j-u_i-u_j+1\leq\frac pq.
+\end{equation}
+Its left side is at most $u_i^2+u_j^2-1$. The other $s-3$ active
+tails have $u_h^2>1$; thus the latter expression is at most
+$p(1-p)/q^2-s+2$. Since an active pair has product at most
+$1/2$, we have $q<1/2$. Now
+\[
+  \frac{p(1-p-q)}{q^2}
+  \leq\frac{(1-q)^2}{4q^2}<\frac{121}{16}<8\leq s-2,
+\]
+using $q>2/13$. This proves \eqref{eq:tails} and finishes this
+case.
+
+\subsection{At most nine active coordinates}
+
+By Lemma~\ref{lem:rankthree}, it suffices to find a real
+positive semidefinite correlation matrix satisfying \eqref{eq:cap}
+on these coordinates. Choose $R\in\{\sqrt{3/2},\sqrt2\}$ (the
+choice will follow from explicit estimates) and put
+\[
+  r_i=\min\{R,\sqrt{q/x_i}\},\qquad
+  D_i=2-r_i^2,\qquad
+  z_i=\frac{R-r_i}{\sqrt{R^2-1}}.
+\]
+With $D=\operatorname{diag}(D_i)$, and with $r,z$ the corresponding
+column vectors, define $G=D+rr^\top-\one\one^\top$.
+Its diagonal is one, and its offdiagonal entries satisfy
+$r_i r_j-1\leq q/(a_i a_j)-1$. The identity
+\[
+ G=D-zz^\top+\frac{(Rr-\one)(Rr-\one)^\top}{R^2-1}
+\]
+shows, by weighted Cauchy--Schwarz, that $G$ is positive semidefinite
+if
+\begin{equation}\label{eq:budget}
+         \sum_{D_i>0}\frac{z_i^2}{D_i}\leq1 .
+\end{equation}
+When $D_i=0$, necessarily $R=\sqrt2$ and $r_i=R$, so $z_i=0$.
+For $x_i\leq q/R^2$ the contribution to \eqref{eq:budget} is
+zero; otherwise it is
+\[
+ h_R(q,x_i)=
+ \frac{(R-\sqrt{q/x_i})^2}{(R^2-1)(2-q/x_i)}.
+\]
+This convention explicitly treats the singular zero-over-zero
+case as a zero contribution. We now prove that one of the two
+choices of $R$ always satisfies the budget.
+
+\paragraph{Case \(1<\alpha\leq2\).}
+Choose $R=\sqrt{3/2}$. On a contributing coordinate set
+\[
+        u=\sqrt{\frac{2q}{3x}}\in(0,1),\qquad
+        s_0=\frac{4\alpha}{3(14-\alpha)},\quad T=\alpha-1.
+\]
+Then
+\[
+ h=\frac{6(1-u)^2}{4-3u^2},\qquad
+ g=\frac{2\alpha^2 x^2}{T(1+2\alpha x)}
+  =\frac{2s_0^2}{T u^2(u^2+2s_0)}.
+\]
+We claim $h\leq g$. First,
+\[
+ \frac{s_0^2}{T(u^2+2s_0)}
+ \geq\frac{4/81}{u^2+4/9}.
+\]
+Clearing the positive denominators and multiplying the numerator
+by $81\cdot3(14-\alpha)^2/4$ gives
+\[
+ (2-\alpha)[8\alpha(7-\alpha)+(3\alpha^2-189\alpha+294)u^2].
+\]
+The bracket is affine in $u^2$. At zero it is positive, and at
+one it is $294-133\alpha-5\alpha^2\geq8$. It is therefore
+nonnegative on the unit interval. Comparing at $\alpha=2$ now
+suffices, and the exact numerator is
+\begin{align*}
+ &\frac4{81}(4-3u^2)-3u^2(u^2+4/9)(1-u)^2\\
+ &\qquad=-\frac{(3u-2)^2}{81}
+    [3u^2(3u-1)^2-12u-4]\geq0.
+\end{align*}
+The last bracket is at most $12u^2-12u-4\leq-4$, since
+$|3u-1|\leq2$. The noncontributing coordinates trivially satisfy
+$h=0\leq g$. Finally the defining equation $F(\alpha)=1$ yields
+\[
+       \sum_i g_i=\frac{\alpha-F(\alpha)}{\alpha-1}=1.
+\]
+Any subset of active coordinates satisfies \eqref{eq:budget}.
+
+\paragraph{Case \(\alpha\geq2\).}
+Here $q\geq1/6$. For fixed $x$, $h_R(q,x)$ on its contributing
+range is nonincreasing in $q$. When $R=\sqrt{3/2}$ this follows
+by differentiating $6(1-u)^2/(4-3u^2)$ for $0\leq u\leq1$;
+when $R=\sqrt2$ it follows from
+$h_R=(\sqrt2-\sqrt{q/x})/(\sqrt2+\sqrt{q/x})$.
+For a contributing coordinate with $R=\sqrt{3/2}$, $x>2q/3\geq1/9$.
+Write $t=\sqrt x$. We have
+\begin{equation}\label{eq:tangent1}
+      h_{\sqrt{3/2}}(q,x)\leq \frac32 x-\frac18.
+\end{equation}
+Indeed at $q=1/6$, multiplying the difference between the
+right side and $h_{\sqrt{3/2}}(1/6,x)$ by $4-1/(3t^2)>0$ gives
+\[
+       \frac{(2t-1)^2(12t^2+12t-5)}{8t^2}\geq0
+       \quad(t\geq1/3).
+\]
+For $R=\sqrt2$, a contributing coordinate has $x>q/2\geq1/12$.
+Putting $t=\sqrt{12x}$ gives
+\begin{equation}\label{eq:tangent2}
+       h_{\sqrt2}(q,x)\leq\frac{t-1}{t+1}
+       \leq\frac23 x+\frac19,
+\end{equation}
+where the second difference multiplied by $18(t+1)$ is
+$(t-2)^2(t+5)\geq0$.
+
+Let $r'$ count active coordinates with $x>q/2$. If $r'\leq3$,
+choose $R=\sqrt2$; \eqref{eq:tangent2} bounds the total budget
+by $2/3+r'/9\leq1$. If $r'\geq4$, choose $R=\sqrt{3/2}$ and
+let $r$ count active coordinates with $x>2q/3$. When $r\geq4$,
+\eqref{eq:tangent1} bounds the budget by $3/2-r/8\leq1$.
+Otherwise at least $4-r$ other active coordinates have mass
+greater than $q/2\geq1/12$. Hence the total mass of the
+contributing coordinates is at most $1-(4-r)/12$ and
+\eqref{eq:tangent1} bounds their budget by
+\[
+       \frac32\left(1-\frac{4-r}{12}\right)-\frac r8=1.
+\]
+An empty contributing set has budget zero. This finishes
+the construction of $G$, and Lemma~\ref{lem:rankthree} yields a
+finite Bloch ensemble satisfying \eqref{eq:cap}.
+
+\section{Conclusion, sharpness, and distillability}
+
+Combine Lemma~\ref{lem:sparse} with the twirled rank-two Gram
+ensemble. The coherent block is $I_r+14aa^\top$, and all
+individual offdiagonal populations are at most one. The difference
+from the desired operator is a nonnegative sum of offdiagonal
+basis projectors, hence has Schmidt number at most one. This
+proves the pure-state endpoint. The convexity and negative
+interval arguments from Section 1 then establish the claimed
+bound for all density matrices.
+
+To see sharpness, let $\Phi_4=\tfrac12\sum_{i=1}^4\ket{ii}$ on a
+$4\times4$ system. Every unit vector of Schmidt rank at most two
+has squared overlap with $\Phi_4$ at most $1/2$, by Cauchy--Schwarz
+on the at most two nonzero singular values of its amplitude matrix.
+Consequently
+\[
+        W=I_{16}-2\ket{\Phi_4}\bra{\Phi_4}
+\]
+is nonnegative on all Schmidt-rank-at-most-two vectors. It has
+trace $14$ and $\ip{\Phi_4}{W\Phi_4}=-1$. For $\beta>14$,
+\[
+        \tr[W(I_{16}+\beta\ket{\Phi_4}\bra{\Phi_4})]
+          =14-\beta<0.
+\]
+This rules out Schmidt number at most two at any larger universal
+endpoint, completing Theorem~\ref{thm:main}. This sharp witness was anticipated
+by Clarisse's original isotropic-state calculation and the isotropic
+Schmidt-number classification of Terhal and Horodecki~\cite{TH}.
+In larger local dimensions embed this four-level state using local
+isometries. If the embedded state mixed with the full identity at
+$\beta>14$ had Schmidt number at most two, local compression to the
+$4\times4$ support would produce the same forbidden four-level
+operator. This proves dimensionwise sharpness whenever both local
+dimensions are at least four.
+
+\begin{corollary}\label{cor:distill}
+If a bipartite density operator $\rho$ has a partial-transpose
+eigenvalue $\lambda<-1/14$, then there exists a vector of Schmidt
+rank at most two with negative quadratic form against $\rho^\Gamma$.
+In particular $\rho$ is one-copy distillable by the standard rank-two characterization (see~\cite[Proposition II.1]{Clarisse}).
+\end{corollary}
+\begin{proof}
+Let $\psi$ be a unit eigenvector for $\lambda$. By
+Theorem~\ref{thm:main}, $I+14\ket{\psi}\bra{\psi}$ belongs to
+the Schmidt-number-two cone. Since partial transposition preserves
+trace,
+\[
+   \tr[\rho^\Gamma(I+14\ket{\psi}\bra{\psi})]=1+14\lambda<0.
+\]
+At least one of the Schmidt-rank-at-most-two projectors in its
+finite decomposition must have negative quadratic form.
+\end{proof}
+\begin{remark}
+The strict inequality in Corollary~\ref{cor:distill} is essential
+for this one-copy conclusion. Let $F$ denote the swap on a
+$4\times4$ system and define the Werner state
+$\rho=(I_{16}-F/2)/14$. It is positive and has trace one.
+Its partial transpose is $(I_{16}-2\ket{\Phi_4}\bra{\Phi_4})/14$,
+so its least eigenvalue is exactly $-1/14$, but the same overlap
+bound used above makes its partial transpose nonnegative on
+every Schmidt-rank-at-most-two vector. This does not address
+multiple-copy distillability.
+\end{remark}
+
+\section{The spectral conjecture of Abellanet-Vidal et al.}
+
+The importance of the positive endpoint is not limited to one white-noise
+ray family. Abellanet-Vidal, M\"uller-Rigat, Rico and Sanpera revisited this
+precise threshold in 2026~\cite[Section 5.1, Conjecture 1]{ABMS}. Their
+conjecture extends it to spectral sufficient conditions for absolute
+bounded Schmidt number. They report unsuccessful proof and
+counterexample attempts, including tests with as many as $10^6$
+Haar-distributed unitaries. Their previous sufficient white-noise
+coefficient in equal local dimension $N$ was $2(N\chi-1)/(N-\chi)$;
+their general rectangular coefficient was $\chi+1$. At $\chi=2$,
+the conjectured coefficient is $14$.
+
+Here is a direct proof of both of their conjectured spectral conditions
+at $\chi=2$, using the positive and negative endpoints of Theorem
+\ref{thm:main}. Let $D=\dim(H_A)\dim(H_B)$ and let
+$0\leq\lambda_0\leq\cdots\leq\lambda_{D-1}$ be the eigenvalues of
+a density operator $\rho$.
+
+\begin{theorem}\label{thm:spectrum}
+Suppose there exists a real threshold $t$ for which
+\begin{equation}\label{eq:threshold}
+  1\leq (D+14)t-15\sum_{i=0}^{D-1}(t-\lambda_i)_+,
+  \qquad (x)_+=\max\{x,0\}.
+\end{equation}
+Then $\SN(U\rho U^\dagger)\leq2$ for every global unitary $U$.
+In particular, each of the following sufficient conditions holds
+as asserted in Abellanet-Vidal et al.'s Conjecture 1 at $\chi=2$:
+\begin{align}
+ \lambda_0&\geq\frac1{D+14},\label{eq:abms1}\\
+ 15\sum_{i<c}\lambda_i+(D-15c+14)\lambda_c&\geq1,
+ \qquad c=\left\lceil\frac{D-1}{15}\right\rceil.\label{eq:abms2}
+\end{align}
+\end{theorem}
+\begin{proof}
+For a chosen threshold $t$, write
+$p_i=(\lambda_i-t)_+$, $n_i=(t-\lambda_i)_+$,
+$P=\sum_i p_i$ and $N=\sum_i n_i$. Then
+$\lambda_i=t+p_i-n_i$ and
+$1=Dt+P-N$. Hence \eqref{eq:threshold} is exactly
+\[
+          a:=t-P/14-N\geq0 .
+\]
+In an arbitrary orthonormal eigenbasis, let $E_i$ be the
+projector onto the corresponding eigenvector; $\sum_i E_i=I$.
+The identity
+\[
+ \rho=aI+\sum_i\frac{p_i}{14}(I+14E_i)+\sum_i n_i(I-E_i)
+\]
+expresses $\rho$ as a nonnegative sum of Schmidt-number-at-most-two
+operators by Theorem~\ref{thm:main}. The same decomposition
+is valid in each globally rotated eigenbasis, with every coefficient
+unchanged, giving the absolute conclusion.
+
+For \eqref{eq:abms1}, choose $t=1/(D+14)$, so every $n_i=0$.
+For \eqref{eq:abms2}, choose $t=\lambda_c$; because the spectrum
+is sorted, including ties, $N=c\lambda_c-\sum_{i<c}\lambda_i$.
+Substitution into \eqref{eq:threshold} gives exactly
+\eqref{eq:abms2}. The prescribed integer $c$ belongs to
+$0,\dots,D-1$ for every positive $D$.
+\end{proof}
+
+This is the full $\chi=2$ branch of the 2026 spectral conjecture,
+with arbitrary unequal local dimensions and every global unitary,
+and it follows from the older white-noise problem. The proof
+above is an explicit version of the convex-geometric implication
+in their Lemma 1, rather than an additional independent conjecture.
+The general $\chi\geq3$ spectral assertion is not resolved here.
+
+\section*{Scope and verification}
+
+The result is the exact universal $k=2$ case of Clarisse's
+conjecture, and proves both $\chi=2$ criteria of the subsequent
+spectral conjecture of Abellanet-Vidal et al. The instances
+$k\geq3$ and the distinct filtered-witness optimality question are
+not asserted here. It concerns positive
+white-noise rays and is different from a radius problem over every
+direction in a Frobenius ball. The proof is constructive and uses
+finite ensembles, including the phase averages. Independent
+AI mathematical audit has checked the argument. The actual physical
+theorems, including the sharpness and equality counterexamples
+and the two spectral criteria, have passed strict Lean checks
+using only the standard three axioms. The complete source closure,
+114 proof/interface modules and the final Solution wrapper, passed a
+fresh warnings-as-errors Lean 4.36.0 replay. The independent Challenge
+formulation elaborates separately from the proof. All seven principal
+theorems use only propext, Classical.choice and Quot.sound. Neither a priority claim
+nor human peer review is asserted. The $k=1$ positive-ray result is credited to Vidal--Tarrach and the
+negative interval to Gurvits--Barnum, whose formal proof infrastructure
+is included with attribution.
+
+\begin{thebibliography}{9}
+\bibitem{Clarisse} L. Clarisse,
+On the Schmidt robustness of pure states,
+\emph{J. Phys. A: Math. Gen.} \textbf{39} (2006), 4239--4249.
+\href{https://doi.org/10.1088/0305-4470/39/16/010}{doi:10.1088/0305-4470/39/16/010};
+\href{https://arxiv.org/abs/quant-ph/0512012v1}{arXiv:quant-ph/0512012v1}
+(preprint titled \emph{Schmidt balls around the identity}).
+
+\bibitem{GB} L. Gurvits and H. Barnum,
+Largest separable balls around the maximally mixed bipartite
+quantum state, \emph{Phys. Rev. A} \textbf{66} (2002), 062311.
+\href{https://doi.org/10.1103/PhysRevA.66.062311}{doi:10.1103/PhysRevA.66.062311}.
+\bibitem{VT} G. Vidal and R. Tarrach,
+Robustness of entanglement, \emph{Phys. Rev. A} \textbf{59}
+(1999), 141--155.
+\href{https://arxiv.org/abs/quant-ph/9806094}{arXiv:quant-ph/9806094}.
+
+\bibitem{TH} B. M. Terhal and P. Horodecki,
+Schmidt number for density matrices, \emph{Phys. Rev. A}
+\textbf{61} (2000), 040301(R).
+\href{https://arxiv.org/abs/quant-ph/9911117}{arXiv:quant-ph/9911117}.
+
+\bibitem{ABMS} J. Abellanet-Vidal, G. M\"uller-Rigat,
+A. Rico and A. Sanpera,
+Bounding the entanglement of a state from its spectrum,
+\emph{Quantum} \textbf{10} (2026), 2260.
+\href{https://doi.org/10.22331/q-2026-11-06-2260}{doi:10.22331/q-2026-11-06-2260}.
+\href{https://arxiv.org/abs/2604.02420v4}{arXiv:2604.02420v4}.
+
+\end{thebibliography}
+\end{document}
+

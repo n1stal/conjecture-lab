@@ -19,6 +19,9 @@ A registry listing is not independent human peer review.
 ## Statement and platform acknowledgements
 - [Lieven Clarisse](https://arxiv.org/abs/quant-ph/0512012v1) — Original conjecture and normalization. Full prior-work and source acknowledgements are in the pinned proof and paper.
 
+## Related proofs of the same original problem
+- [Combined problem record](problems/clarisse-schmidt-balls.md)
+
 ## Lean declarations
 
 - `ClarisseII2.clarisse_conjecture_II2_false`

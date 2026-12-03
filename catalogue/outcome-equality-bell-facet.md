@@ -25,6 +25,9 @@ A registry listing is not independent human peer review.
 - [Cameron, Montanaro, Newman, Severini and Winter](https://arxiv.org/abs/quant-ph/0608016) — Prior quaternion construction. Orthogonal representation to quantum coloring.
 - [Gisin, Méthot and Scarani](https://arxiv.org/abs/quant-ph/0610175) — Prior ordinary perfect Bell facet. Magic Square tests are not raw full-output equality tests; no general first perfect-facet claim.
 
+## Related proofs of the same original problem
+- [Combined problem record](problems/outcome-equality-facet-group.md)
+
 ## Lean declarations
 
 - `OutcomeEquality.fhzg_strict_gap_counterexample`
