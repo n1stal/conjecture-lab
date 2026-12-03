@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Closest positive-partial-transpose entanglement to the maximally mixed state},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\spanC}{span}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PSD}{\mathrm{PSD}}
+\newcommand{\SEP}{\mathrm{Sep}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dyad}[1]{\ket{#1}\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\id}{I}
+\allowdisplaybreaks[1]
+\setlist[enumerate]{nosep}
+\title{\Large\bfseries Closest positive-partial-transpose entanglement\\[3pt] to the maximally mixed state}
+\author{Jaime Nistal\\[-1pt]{\small Conjecture Lab}}
+\date{3 December 2026 \quad$\cdot$\quad Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $D=mn$, with both local dimensions at least three. We prove that the infimum of the Hilbert--Schmidt distance from $I/D$ to PPT-entangled density matrices is $1/\sqrt{D(D-1)}$. More precisely, the points in the closure that realize this distance are exactly the normalized complements of product rays. The same statement holds when both the density matrix and its partial transpose must be positive definite. The lower bound is the closed separable ball of Gurvits and Barnum. For the reverse inequality we locally filter a known two-qutrit witness and PPT seed, then fill selected diagonal entries without losing detection. To characterize equality, we show that the complement of an \emph{entangled} ray has a separable neighborhood in the positive semidefinite cone, including perturbations that move its kernel.
+\end{abstract}
+
+\section{Statement and context}
+Fix product bases of $\C^m\otimes\C^n$. Write $\Gamma$ for partial transposition on the second factor. A state is a positive semidefinite Hermitian matrix with trace one. It is PPT if its partial transpose is positive semidefinite, and separable if it is a finite convex combination of pure product states. Put $\omega=I/D$, $D=mn$, and
+\[
+ \mathcal E=\{\rho:\rho\text{ is PPT and not separable}\},\qquad
+ \mathcal E_{++}=\{\rho\in\mathcal E:\rho>0,\ \rho^\Gamma>0\}.
+\]
+Closures are in the ordinary finite-dimensional Hilbert--Schmidt norm $\norm{X}_2=(\Tr X^*X)^{1/2}$. For a vector $q$ put $P_q=qq^*$.
+
+\begin{theorem}\label{th:main}
+Suppose $m,n\ge3$. For $\mathcal S=\mathcal E$ or $\mathcal E_{++}$,
+\[
+ \inf_{\rho\in\mathcal S}\norm{\rho-\omega}_2=\frac1{\sqrt{D(D-1)}},
+ \qquad \inf_{\rho\in\mathcal S}\Tr(\rho^2)=\frac1{D-1}.
+\]
+Neither infimum is attained in $\mathcal S$. In its closure, the common minimizing set is
+\begin{equation}\label{eq:locus}
+ \left\{\frac{I-P_{a\otimes b}}{D-1}:
+          a\in\C^m,\ b\in\C^n,\ \norm a=\norm b=1\right\}.
+\end{equation}
+\end{theorem}
+
+Gurvits and Barnum proved that the closed ball of radius $1/\sqrt{D(D-1)}$ about $\omega$, in the trace-one Hermitian hyperplane, is separable \cite{gb}. The identity
+$\norm{\rho-\omega}_2^2=\Tr(\rho^2)-1/D$ gives both lower bounds and explains nonattainment. What is not automatic is whether PPT entanglement approaches that sphere or which states on it can be approached. For example, the spectrum of every normalized rank-$(D-1)$ orthogonal projector meets the sphere, but \eqref{eq:locus} imposes a condition on its missing \emph{eigenvector}, not just its eigenvalues.
+
+Bandyopadhyay and Roychowdhury showed that distillable states can occur arbitrarily close to this ball and examined the possible ordering of distillable and undistillable states \cite{br}. Their construction concerns NPT states; finite-copy undistillability is not the same as PPT entanglement. Banerjee, Patel and Panigrahi studied distance to the \emph{boundary of the PPT set} \cite{bpp}, a different target. Here we address ordinary bipartite PPT entanglement, not the question whether PPT under every global unitary implies absolute separability. Our approach does not establish a distance formula in the $2\times n$ case.
+
+\section{A family approaching the sphere}
+Write $P_{ij}=\ket{ij}\bra{ij}$ and $S(u,v)=\ket u\bra v+\ket v\bra u$ in an embedded local $3\times3$ computational subspace. For $0<t<1/2$ put
+\begin{align}
+ R_t & = I+(4t^2-1)P_{00}-t(P_{12}+P_{21})
+       -2t\{S(00,11)+S(02,20)\}, \label{eq:state}\\
+ W_t & = P_{00}+t^2\sum_{i,j=1}^2P_{ij}
+       +t\{S(00,11)+S(02,20)\}.                      \label{eq:wit}
+\end{align}
+The $I$ in \eqref{eq:state} acts on the full $D$-dimensional space; $W_t$ is zero off the embedded subspace.
+
+\begin{proposition}\label{prop:family}
+$R_t+t^4I$ is positive definite with positive-definite partial transpose, and $W_t$ detects it as nonseparable. After normalization it converges to $(I-P_{00})/(D-1)$.
+\end{proposition}
+\begin{proof}
+The only nondiagonal blocks of $R_t$ are
+$\bigl(\begin{smallmatrix}4t^2&-2t\\-2t&1\end{smallmatrix}\bigr)$ and
+$\bigl(\begin{smallmatrix}1&-2t\\-2t&1\end{smallmatrix}\bigr)$, on $\{00,11\}$ and $\{02,20\}$ respectively. The former has determinant zero and the latter is positive definite. The same blocks of $R_t^\Gamma$ are on $\{00,22\}$ and $\{01,10\}$. All remaining diagonal entries are positive.
+
+For any product $x\otimes y$ let $a=|x_0y_0|$ and $b^2=(|x_1|^2+|x_2|^2)(|y_1|^2+|y_2|^2)$. The absolute value of the total coherence contribution to the expectation of $W_t$ is at most
+$2ta(|x_1y_1|+|x_2y_2|)\le 2tab$. Its diagonal contribution is $a^2+t^2b^2$. Thus $W_t$ is block-positive: it has nonnegative expectation on all product vectors. Direct multiplication gives
+\[
+ \Tr(W_tR_t)=4t^2+t^2(4-2t)-8t^2=-2t^3,\qquad
+ \Tr W_t=1+4t^2 .
+\]
+Adding $t^4I$ keeps the pairing negative because $t(1+4t^2)<2$. This proves the detection and both strict positivity statements. Taking the trace-normalized limit yields the result.
+\end{proof}
+
+\paragraph{Source of the seed and witness.}
+The two-coherence witness and the fixed qutrit PPT seed are due to Miller and Olkiewicz, Eqs.~(3.28) and (3.31) \cite{mo}. Related generalizations appear in \cite{rsc,mr}. After relabeling, their unnormalized seed $Z$ has diagonal entries $0$ at $12,21$ and $1$ elsewhere; its two coherences at $(00,11)$ and $(02,20)$ are $-1$. In $3\times3$ put $F=\operatorname{diag}(\sqrt{2t},1,1)^{\otimes 2}$. Then
+\[
+ R_t=FZF+(1-2t)(P_{01}+P_{02}+P_{10}+P_{20})
+             +(1-t)(P_{12}+P_{21}).
+\]
+The $W_t$ are locally filtered, positively rescaled versions of their witness. The choice of filter \emph{and} diagonal filling makes the limit reach the sphere while preserving a negative pairing. The fixed seed itself has normalized purity $11/49$, not $1/8$. By local unitary invariance, Proposition~\ref{prop:family} already gives sufficiency for every state of \eqref{eq:locus}. We turn to necessity.
+
+\section{The form of a limiting detector}
+The cone $\SEP$ of unnormalized separable operators is closed, being generated by a compact trace-one base, and its dual for the trace pairing consists of block-positive Hermitian matrices. Every nonzero such matrix has positive trace: otherwise all its product-vector diagonal expectations vanish, by evaluating in arbitrary product bases, and polarization gives zero. We use trace-one normalization for detectors.
+
+\begin{lemma}\label{lem:rigid}
+If $W$ is trace-one and block-positive, then $\Tr(W^2)\le 1$. If equality holds, there is a unit vector $q$ with $W=P_q$ or $W=P_q^\Gamma$.
+\end{lemma}
+\begin{proof}
+We give details of the equality argument; the inequality is also the dual form of the Gurvits--Barnum bound \cite{gb}. See \cite{sc} for the spectral extremal problem for entanglement witnesses.
+
+For a complex $k$-dimensional space integrate over the following positive finite measure: give total weight one to vectors with independent uniform coordinates in $\{1,i,-1,-i\}$, then add each standard basis vector with weight one. Its fourth moment is
+\begin{equation}\label{eq:fourth}
+ \E\, x_i\bar x_j x_k\bar x_l
+    =\delta_{ij}\delta_{kl}+\delta_{il}\delta_{kj}.
+\end{equation}
+Pairings of distinct indices give the first discrete contribution; the extra basis mass corrects the all-equal index. The same identity holds for every unitary rotation of the measure.
+
+Write $A_x=(\bra{x}\otimes I)W(\ket{x}\otimes I)\ge0$, and similarly $B_y$ compresses on Bob. For a positive matrix $A$ the deficit $(\Tr A)^2-\Tr(A^2)$ is nonnegative and vanishes exactly at rank at most one. Using \eqref{eq:fourth}, the average deficit for $A_x$ equals
+\[
+ (\Tr W)^2-\Tr(W^2)+\Tr((\Tr_B W)^2)-\Tr((\Tr_A W)^2).
+\]
+For $B_y$ the last two terms exchange signs. Adding proves the inequality. In equality every summand of both positive measures vanishes. Varying their unitary rotations places each desired unit vector among the individual basis atoms; hence \emph{all} the local compressions have rank at most one.
+
+Now diagonalize the Alice marginal and write $W$ as Bob-valued blocks $H_{ij}$. Thus $\Tr H_{ij}=0$ for $i\ne j$ and $H_{ii}=u_i u_i^*$ for suitable $u_i$, possibly zero. A rank-at-most-one compression on Bob gives for all $y$
+\begin{equation}\label{eq:block}
+ |y^* H_{ij} y|^2=|u_i^*y|^2 |u_j^*y|^2.
+\end{equation}
+If a vector $h$ lies in both kernels on the right, substituting $y+th$ shows the quadratic form on the left is bounded for all complex $t$. Its coefficients linear in $t,\bar t$ and quadratic in $|t|$ therefore vanish. In particular $h$ is in both radicals of $H_{ij}$. If either $u_i$ is zero, ordinary polarization gives $H_{ij}=0$. If $u_i,u_j$ are dependent and nonzero, the block is a nonzero scalar multiple of $u_i u_i^*$, inconsistent with trace zero.
+
+For independent $u_i,u_j$ use the two linear coordinates $u_i^*y,u_j^*y$. Their vanishing axes force the diagonal coefficients of the sesquilinear form in these coordinates to vanish. Its remaining coefficients $a,b$ satisfy $|az+b\bar z|^2=|z|^2$ for every $z$. Comparing coefficients gives $a\bar b=0$ and $|a|^2+|b|^2=1$. Thus $H_{ij}$ is a unit phase times just one of $u_i u_j^*$ and $u_j u_i^*$. Its zero trace now implies $u_i\perp u_j$.
+
+On the nonzero indices prescribe the coordinates $u_i^*y$ arbitrarily by orthogonality. When all are one, the resulting positive rank-one compression shows that all the phases are given by one rank-one phase matrix. Rephase the Alice basis to remove them. Set one chosen coordinate to $\sqrt{-1}$ and all the others to one. Since the compression has rank one and all entries among those other indices are one, the entries from the chosen index to all of them agree. They are either $+\sqrt{-1}$ or $-\sqrt{-1}$ according to the dyad orientation. All edges incident to a given index therefore have the same orientation. Adjoints preserve that choice, so it is global. With fewer than three nonzero indices there is at most one edge. Reassembling blocks gives a single pure dyad or its partial transpose (transposing the other factor differs by conjugating the pure vector). Its trace normalizes $q$.
+\end{proof}
+
+Suppose now $X_j\to X$ are entangled trace-one states, with $\Tr X^2=1/(D-1)$. Choose normalized separating detectors $W_j$, so $\Tr(W_jX_j)<0$. Expansion and Lemma~\ref{lem:rigid} give
+\begin{equation}\label{eq:unique}
+ \norm{W_j-[I-(D-1)X_j]}_2^2
+ < (D-1)^2\bigl(\Tr(X_j^2)-1/(D-1)\bigr).
+\end{equation}
+Consequently every such choice converges to the \emph{same} $W=I-(D-1)X$. This is trace-one, block-positive and has $\Tr W^2=1$. Thus $X$ is either $(I-P_q)/(D-1)$ or $(I-P_q^\Gamma)/(D-1)$. The missing issue is to exclude entangled $q$ when the approaching states are PPT.
+
+\section{Why an entangled missing vector excludes contact}
+\begin{theorem}\label{th:hole}
+Let $q$ be a unit vector of Schmidt rank at least two. There is a neighborhood of $I-P_q$ in the positive semidefinite cone consisting entirely of separable operators.
+\end{theorem}
+The neighborhood in Theorem~\ref{th:hole} is not confined to matrices supported on $q^\perp$. Chen and \DJ{}okovi\'c computed the dimension of the corresponding fixed induced face \cite{cd}; here the missing hyperplane is allowed to move and even to change Schmidt type.
+
+\subsection*{Polynomial product vectors}
+For a fixed Bob coordinate $j$ put $f_j(x)=\sum_i \overline{q_{ij}}x_i$ and
+\begin{equation}\label{eq:chart}
+ w_j(q;x,y)=x\otimes\left(f_j(x)y-\sum_b f_b(x)y_b\,e_j\right).
+\end{equation}
+These are product vectors orthogonal to $q$, for all $x,y$, with no division by pivot coefficients. Use a second family exchanging the factors.
+
+Select $j,b$ for which $f_j,f_b$ are linearly independent; a nonzero two-by-two minor of the coefficient matrix exists. The span of the $w_j$ for this fixed $j$ is exactly $q^\perp$. Indeed an annihilating linear functional, written as $(g_k(x))_k$, satisfies $f_jg_k=f_kg_j$ identically for each $k$. On $\ker f_j$ with $f_b\ne0$ this gives $g_j=0$. For the remaining points of $\ker f_j$ subtract the corresponding identities at $x+v$ and $v$, for a fixed $v\in\ker f_j$ with $f_b(v)\ne0$. It follows that $g_j=c f_j$, then $g_k=c f_k$ first where $f_j$ is nonzero and hence everywhere. The annihilator is one-dimensional, as claimed.
+
+If a Hermitian $H$ has zero expectation on all vectors of this chart, it has zero mixed matrix elements between any two of them. Join two parameter pairs $(x,y)$ by a complex affine line. Its chart vector $p(z)$ has polynomial entries in $z$. The bivariate polynomial $F(s,t)=p(\bar s)^*H p(t)$ vanishes at $(\bar z,z)$ for every $z$. To see it vanishes identically, substitute $(s,t)=(a-ib,a+ib)$: a polynomial vanishing for real $a,b$ also vanishes for complex $a,b$, successively in the two variables. Evaluating at $(0,1)$ proves the mixed assertion. By the span calculation, adding $Hq=0$ then forces $H=0$.
+
+\subsection*{A positive identity on the hyperplane}
+For any rotation of the Alice measure in \eqref{eq:fourth}, put
+\[
+ G_A=\E_x\sum_{j,k} w_j(q;x,e_k)w_j(q;x,e_k)^*.
+\]
+Define $G_B$ analogously by exchanging factors. With $\rho_A,\rho_B$ the partial traces of $P_q$, one obtains
+\begin{equation}\label{eq:frame}
+ \begin{split}
+ G_A&=2(I-P_q+\rho_A\otimes I-I\otimes\rho_B),\\
+ G_B&=2(I-P_q-\rho_A\otimes I+I\otimes\rho_B).
+ \end{split}
+\end{equation}
+Indeed, at fixed $x$ the inner sum equals $2xx^*\otimes(\norm f^2 I-\bar f\bar f^*)$ with $f=(f_j(x))$. The two averages are respectively $(I+\rho_A)\otimes I$ and $P_q+I\otimes\rho_B$, by the two contractions in \eqref{eq:fourth}. Exchange $A,B$ for the second formula.
+
+In particular $G_A+G_B=4(I-P_q)$ for \emph{every} choice of the rotations. Suppose $H$ is nonnegative on both product families in \eqref{eq:chart}, $Hq=0$, and $\Tr((I-P_q)H)\le0$. All terms in \eqref{eq:frame} paired with $H$ are nonnegative; equality forces every atomic term to vanish. A rotated basis atom reaches every unit $x$. For each fixed $x,j$ the form in $y$ is positive semidefinite with zero diagonal, hence identically zero. The mixed-element result just proved gives $H=0$.
+
+\subsection*{A moving kernel}
+\begin{proof}[Proof of Theorem~\ref{th:hole}]
+If no neighborhood exists, choose positive nonseparable $X_j\to I-P_q$. Write $s_j$ for a smallest eigenvalue and $v_j$ for a corresponding unit eigenvector. Since $0\le s_j\le q^*X_j q\to0$, after a subsequence and a phase change $v_j\to q$. Set $Y_j=X_j-s_j I$ and $R_j=I-P_{v_j}$, so $Y_j=R_jY_jR_j$. A trace-one block-positive detector $W_j$ negative on $X_j$ remains negative on $Y_j$. Therefore $R_jW_jR_j\ne0$. Normalize this compression by its Hilbert--Schmidt norm; after a subsequence it converges to a Hermitian $H$ of norm one. We have $Hq=0$ and $\Tr((I-P_q)H)\le0$. Both product families at $v_j$ lie in $v_j^\perp$ and see nonnegative expectation in the compressed detector. The polynomial formula \eqref{eq:chart} passes these tests to the limit for each $x,y,j$, on both factors. The preceding paragraph gives $H=0$, the contradiction.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+Suppose a sequence as in \eqref{eq:unique} is PPT-entangled. If its limit is $(I-P_q)/(D-1)$ for entangled $q$, Theorem~\ref{th:hole} rules it out. If the limit is $(I-P_q^\Gamma)/(D-1)$, apply the theorem to the partially transposed sequence instead: these matrices are positive and cannot be separable, since $\Gamma$ is an involution preserving the separable cone. Thus $q$ must be a product vector. The partial transpose of a pure product projector merely conjugates one local factor, so both cases give \eqref{eq:locus}. The converse, including strict positivity throughout, was established by Proposition~\ref{prop:family}. The closed Gurvits--Barnum bound completes the infimum and nonattainment assertions.
+\end{proof}
+
+\paragraph{Formal verification and attribution.}
+Codex assisted with the mathematics, literature checks, exposition, and Lean development. The companion sources use complex product-state separability, physical partial transpose, and the Hilbert--Schmidt metric; they do not substitute a numerical hierarchy for separability. All 57 modules replayed from source under Lean 4.36.0. The final theorems depend only on the standard axioms of propositional extensionality, classical choice, and quotient soundness. The Gurvits--Barnum lower-bound formalization is an attributed port of the Omega Institute's \emph{trureturing} development \cite{omega}, under its Apache-2.0 license. The computations here do not address bibliographic priority, human peer review, or the $2\times n$ sufficiency question.
+
+\begin{thebibliography}{10}
+\bibitem{gb} L. Gurvits and H. Barnum, Largest separable balls around the maximally mixed bipartite quantum state, \emph{Phys. Rev. A} \textbf{66}, 062311 (2002). \href{https://doi.org/10.1103/PhysRevA.66.062311}{doi:10.1103/PhysRevA.66.062311}.
+\bibitem{br} S. Bandyopadhyay and V. Roychowdhury, Maximally-disordered distillable quantum states, \emph{Phys. Rev. A} \textbf{69}, 040302(R) (2004). \href{https://doi.org/10.1103/PhysRevA.69.040302}{doi:10.1103/PhysRevA.69.040302}.
+\bibitem{bpp} S. Banerjee, A. A. Patel and P. K. Panigrahi, Minimum distance of the boundary of the set of PPT states from the maximally mixed state using the geometry of the positive semidefinite cone, \emph{Quantum Inf. Process.} \textbf{18}, 296 (2019). \href{https://doi.org/10.1007/s11128-019-2411-6}{doi:10.1007/s11128-019-2411-6}.
+\bibitem{mo} M. Miller and R. Olkiewicz, Stable subspaces of positive maps of matrix algebras, \emph{Open Syst. Inf. Dyn.} \textbf{22}, 1550011 (2015). \href{https://arxiv.org/abs/1412.7469}{arXiv:1412.7469}.
+\bibitem{rsc} A. Rutkowski, G. Sarbicki and D. Chru\'sci\'nski, A class of bistochastic positive optimal maps in $M_d(\C)$, \emph{Open Syst. Inf. Dyn.} \textbf{22}, 1550016 (2015). \href{https://arxiv.org/abs/1505.07854}{arXiv:1505.07854}.
+\bibitem{mr} M. Marciniak and A. Rutkowski, Merging of positive maps: a construction of various classes of positive maps on matrix algebras, \emph{Linear Algebra Appl.} \textbf{529}, 215--257 (2017). \href{https://arxiv.org/abs/1605.02219}{arXiv:1605.02219}.
+\bibitem{cd} L. Chen and D. Z. \DJ{}okovi\'c, Dimension formula for induced maximal faces of separable states and genuine entanglement, \emph{Quantum Inf. Process.} \textbf{14}, 3335--3350 (2015). \href{https://arxiv.org/abs/1501.00745}{arXiv:1501.00745}.
+\bibitem{sc} Z. Song and L. Chen, Spectral characterizations of entanglement witnesses, \href{https://arxiv.org/abs/2508.11308}{arXiv:2508.11308}.
+\bibitem{omega} The Omega Institute, \emph{trureturing}, \href{https://github.com/the-omega-institute/trureturing/tree/421806efbc64ae57be75f35f051c07e8327d8b36}{source revision 421806efbc64}, Apache-2.0.
+\end{thebibliography}
+\end{document}
