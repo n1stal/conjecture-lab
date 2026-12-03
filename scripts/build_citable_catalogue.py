@@ -245,7 +245,9 @@ def output(items, seeds):
     featured_rows = []
     for f in featured:
         g = by_group[f["id"]]
-        assert len(g["members"]) == 1, "Feature grouped problems with an explicit source page"
+        if len(g["members"]) > 1:
+            featured_rows.append(group_row({**g, "title": f["title"], "scope": f["summary"]}, by_id))
+            continue
         x = by_id[g["members"][0]]
         # Keep full status in the catalogue, concise status and exact verifier link here.
         status = f"[Palomar registered]({x['palomar']['url']})" if x["palomar"] else (
