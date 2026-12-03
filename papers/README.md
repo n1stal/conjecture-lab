@@ -22,3 +22,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 ```
 
 - [Outcome-equality Bell facet counterexample](outcome-equality-bell-facet/paper.pdf) · [LaTeX](outcome-equality-bell-facet/paper.tex) · [full immutable proof](https://github.com/n1stal/conjecture-lab/blob/daf2b180970173e11e36ebd1ae2feb3169833804/PalomarPackages/OutcomeEquality/PROOF.md).
+
+- [Closest positive-partial-transpose entanglement to the maximally mixed state](ppt-ball-contact/paper.pdf) · [LaTeX](ppt-ball-contact/paper.tex) · [57-module verification and scope](../research/ppt-ball-contact-complete/README.md). Both local dimensions at least three; the qubit–qudit case and absolute-PPT conjecture remain open.
