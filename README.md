@@ -14,6 +14,8 @@ Open mathematical research in discrete mathematics and quantum science. We pursu
 
 **[Infinite Bell-facet family](research/bell-facet-violation.md):** for every k≥4, k+6 settings per party, L=k+1 and Q=NS=S=k+2. Formalized facets in both projected and ordinary local polytopes. [Proof](research/outcome-equality-infinite-family/README.md). Strengthens the original counterexample, whose immutable source is preserved.
 
+**[Entanglement-breaking Pauli channels can produce magic](papers/eb-pauli-magic/paper.pdf):** an explicit seven-qubit counterexample to Kitzinger–Eisert–Kunjwal Conjecture 4, with a separable Choi state and non-stabilizer output. [Exact Lean proof and source audit](research/eb-pauli-magic/README.md). All 20 modules independently replayed; not registered or peer reviewed.
+
 <!-- BEGIN CITABLE CATALOGUE -->
 
 ## Featured and citable research results
@@ -22,7 +24,7 @@ A curated selection of substantial results with standalone mathematical manuscri
 
 | Selected result | Main mathematical result | Verification | Paper |
 | --- | --- | --- | --- |
-| [Outcome-equality Bell facets](catalogue/outcome-equality-bell-facet.md) | A genuine facet reaches the no-signalling maximum in quantum theory: L=5, Q=NS=6. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/47035410776); not registered | [PDF](papers/outcome-equality-bell-facet/paper.pdf) · [LaTeX](papers/outcome-equality-bell-facet/paper.tex) |
+| [Outcome-equality Bell facets](catalogue/outcome-equality-bell-facet.md) | A genuine facet reaches the no-signalling maximum in quantum theory: L=5, Q=NS=6. | [Palomar registered](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000066&version=1) | [PDF](papers/outcome-equality-bell-facet/paper.pdf) · [LaTeX](papers/outcome-equality-bell-facet/paper.tex) |
 | [Quantum state mass production](catalogue/quantum-mass-production.md) | Polynomial optimal amortized CNOT cost, with the same limit without extra qubits. | [Palomar registered](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000021&version=1) | [PDF](papers/quantum-mass-production/paper.pdf) · [LaTeX](papers/quantum-mass-production/paper.tex) |
 | [Song–Chen’s quantum witness rigidity](catalogue/song-chen-witness-rigidity.md) | Nonattainment of extremal negativity and uniqueness of the antisymmetric subspace. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/46991337697); not registered | [PDF](papers/song-chen-witness-rigidity/paper.pdf) · [LaTeX](papers/song-chen-witness-rigidity/paper.tex) |
 | [Hare–Sidorov’s Pisot conjecture](catalogue/hare-sidorov-pisot.md) | Sharp conjugate-modulus bounds in all three intervals. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/46802651978); editorial pending | [PDF](papers/hare-sidorov-pisot/paper.pdf) · [LaTeX](papers/hare-sidorov-pisot/paper.tex) |

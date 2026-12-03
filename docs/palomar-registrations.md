@@ -4,6 +4,7 @@ Each registration links the exact statement, source commit and verification repo
 
 | Registered | Result |
 | --- | --- |
+| 2026-12-03 | [An outcome-equality Bell facet attaining the no-signalling bound in quantum theory](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000066&version=1) |
 | 2026-12-03 | [Exact quantum-state mass production without extra ancillas](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000021&version=1) |
 | 2026-11-27 | [Sharp distance packing for four prescribed terminals](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000051&version=1) |
 | 2026-11-27 | [Counterexample to Cazenave's second spectral graph conjecture](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000045&version=1) |
