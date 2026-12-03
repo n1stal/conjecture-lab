@@ -232,7 +232,7 @@ Two general finite-set theorems now have complete strict Lean proofs and indepen
 
 The argument combines independent, sequentially coupled, and status-conditioned sampling; an exact entropy-recovery inequality and rational finite certificates give the improvement. The endpoint `FranklEntropy.Packed38318.union_closed_frequency_gt_38318` passed strict Lean kernel checking with only the three standard axioms. An independent check reproduced the endpoint against the checked dependencies and verified all 3,286 file hashes and the 3,280-module closure; a second full cold replay of the entire closure has not been claimed.
 
-- [Mathematical manuscript (LaTeX)](../papers/frankl-union-closed/paper.tex)
+- Mathematical manuscript: [PDF](../papers/frankl-union-closed/paper.pdf) · [LaTeX](../papers/frankl-union-closed/paper.tex)
 - [Reproducibility instructions and exact source archive](frankl-bound-38318/README.md)
 
 The [November 2026 Quantavane announcement](https://quantavane.com/major-results/union-closed-sets-conjecture/) gives 0.38317525996679…; our rational bound is slightly larger than that announced value. This is a comparison to the identified public announcement, not a claim of global priority or a proof of the full Frankl conjecture. The new theorem has not yet undergone Palomar or human peer review. The open notebook remains the primary location for further strengthening and unresolved approaches.
