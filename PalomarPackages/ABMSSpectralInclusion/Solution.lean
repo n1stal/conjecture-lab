@@ -1,0 +1,7 @@
+module
+public import NegFullRank
+
+#print axioms AbsoluteNegativity.spectral_inclusion_false_every_dim
+#print axioms AbsoluteNegativity.full_rank_spectral_counterexample
+#print axioms AbsoluteNegativity.state_absolute_negativity_strict
+#print axioms AbsoluteNegativity.no_positive_dimension_free_cap
