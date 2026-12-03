@@ -149,3 +149,7 @@ A strict two-qubit quantum violation is proved for every proper finite bipartite
 ### 3 December 2026: global binary interaction constraints
 
 [Electrical leverage and mutual forcing](gill-electrical-20261203/README.md) gives a strict quantum violation criterion for binary outcomes with unrestricted finite settings and a rank threshold, proved on the original two-qubit scores. All 22 local modules passed independent strict Lean replay with standard axioms. The unrestricted Gill problem remains open, and cited prior cut arguments are not counted as new.
+
+### 3 December 2026: a separate full conjecture resolved
+
+The same research led to a fully verified counterexample to the related but distinct Faleiro–Hirsch–Zambrini Cruzeiro–Gisin strict-gap conjecture for outcome-equality facets. [Catalogue and paper](../catalogue/outcome-equality-bell-facet.md), with exact local 5 and quantum/no-signalling/signalling 6, both genuine facet dimensions. The original unrestricted Gill quantum-advantage question remains open.

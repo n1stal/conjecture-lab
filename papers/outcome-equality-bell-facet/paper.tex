@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Loc}{\mathcal L}
+\newcommand{\ee}{\mathrm{eq}}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdftitle={An outcome-equality Bell facet attaining the no-signalling bound},pdfauthor={Jaime Nistal}}
+\title{\vspace{-1.0cm}An outcome-equality Bell facet attaining\\ the no-signalling bound}
+\author{Jaime Nistal}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Faleiro, Hirsch, Zambrini Cruzeiro and Gisin conjectured that every nontrivial bipartite local facet based only on equality of outcomes has a strict quantum-to-no-signalling gap. We construct a counterexample with ten inputs and four outputs per party. Its local maximum is five and its quantum, no-signalling and signalling maxima all equal six. The underlying nonlocal game uses only 42 input pairs. Its perfect strategy measures a maximally entangled pair of ququarts. The inequality defines a facet both in the 100-dimensional equality projection and in the 960-dimensional full local polytope. The construction adapts the known quantum four-coloring of the Man\v{c}inska--Roberson graph; the two facet claims are verified by explicit exact certificates.
+\end{abstract}
+
+\section{The inequality}
+Write $p(a,b\mid i,j)$ for a bipartite behavior, with $i,j\in\{0,\ldots,9\}$ and $a,b\in\{0,1,2,3\}$. Let $z_{ij}=\sum_{c=0}^{3}p(c,c\mid i,j)$. The ordinary local polytope $\Loc$ is the convex hull of the deterministic behaviors. Its image $\Loc_{\ee}$ under $p\mapsto z$ is the outcome-equality polytope considered in~\cite{fhzg}. The conjecture following Eq.~(8) of~\cite{fhzg} asserts, for every nontrivial facet of $\Loc_{\ee}$, the hierarchy $L<Q<\NS=S$. Here $L,Q,\NS,S$ denote maxima over local, quantum, no-signalling and unrestricted normalized signaling behaviors, respectively.
+
+\begin{theorem}\label{thm}
+For $F(z)=\sum_{i,j} W_{ij}z_{ij}$ and the matrix
+\begin{equation}\label{W}
+W=\begin{pmatrix}
+0&1&0&-1&-1&0&0&0&-1&0\\
+-1&0&1&0&0&0&0&0&0&-1\\
+0&0&0&1&0&0&-1&0&0&-1\\
+-1&0&0&0&0&0&-1&-1&-1&-1\\
+0&0&0&-1&0&-1&0&-1&0&-1\\
+0&0&-1&0&0&1&0&0&-1&-1\\
+-1&-1&-1&-1&0&0&0&0&0&-1\\
+0&0&-1&0&-1&0&-1&0&0&-1\\
+-1&0&0&0&-1&0&0&1&0&-1\\
+-1&-1&0&0&-1&0&-1&0&-1&1
+\end{pmatrix},
+\end{equation}
+the inequality $F\le5$ is a facet of $\Loc_{\ee}$. Its pullback is also a facet of $\Loc$. The four maxima are $L=5<Q=\NS=S=6$.
+\end{theorem}
+
+\newpage
+\section{The coloring obstruction}
+Give Alice and Bob an input pair drawn uniformly from the 42 nonzero positions of $W$. They should report equal labels on a positive entry and different labels on a negative entry. The winning probability is $(36+F)/42$. Thus $F=6$ means passing every test.
+
+To relate the tests to a graph, index thirteen vectors $v_t\in\R^3$ by the columns of
+\[
+\setlength{\arraycolsep}{3.5pt}
+\begin{array}{c|rrrrrrrrrrrrr}
+t&0&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+(v_t)_1&0&0&0&0&1&1&1&1&1&1&1&1&1\\
+(v_t)_2&0&1&1&1&-1&-1&-1&0&0&0&1&1&1\\
+(v_t)_3&1&-1&0&1&-1&0&1&-1&0&1&-1&0&1
+\end{array}
+\]
+and append a zero fourth coordinate. Set $v_{13}=(0,0,0,1)$. The inputs are rays in the following orders:
+\[
+ A=(1,2,3,5,6,7,8,9,11,13),\qquad
+ B=(0,1,2,3,4,7,10,11,12,13).
+\]
+Inspection of~\eqref{W} shows that the six positive entries synchronize all rays common to both sides. The 36 negative entries are the edges of the orthogonality graph on the fourteen rays except for the edge $\{7,9\}$, oriented between the two input sets. Each edge is tested once. This is a subgraph of the cone over the Yu--Oh rays~\cite{yuoh,mr}.
+
+\begin{lemma}\label{classical}
+The local maximum is five.
+\end{lemma}
+\begin{proof}
+It suffices to consider deterministic responses. A score of six would synchronize every shared ray and properly four-color every tested edge. The apex 13 is adjacent to all other vertices. Name the other three colors $a,b,c$ according to the colors of the orthogonal axes $0,2,8$. Vertices $1,3$ are mutually adjacent and both adjacent to 8; hence they use $a,b$ in some order. Similarly $5,11$ use $b,c$ in some order. Both $7,9$ are restricted to $a,c$ by adjacency to 2.
+
+The body diagonals $4,6,10,12$ are adjacent, respectively, to the triples
+\[
+ T_1=(1,11,9),\quad T_2=(3,11,7),\quad
+ T_3=(3,5,9),\quad T_4=(1,5,7).
+\]
+Every triple must omit a color for its body diagonal. In each of the four cases below, the indicated pair of triples forces the indicated vertex to have both $a$ and $c$:
+\[
+\begin{array}{cccc}
+\toprule
+\text{Color of }1 &\text{Color of }11 &\text{Vertex}&\text{Triples}\\\midrule
+a&b&9&T_1,T_3\\
+a&c&7&T_2,T_4\\
+b&b&7&T_2,T_4\\
+b&c&9&T_1,T_3\\\bottomrule
+\end{array}
+\]
+For example, in the first row $T_1$ forces $9=a$, whereas $T_3$ forces $9=c$. This rules out six. Every deterministic score is integral, and the following responses (in the stated input orders) attain five:
+\[
+ (0,1,1,2,2,3,2,2,1,0),\qquad(3,1,1,1,3,3,3,1,1,0).\qedhere
+\]
+\end{proof}
+
+\newpage
+\section{Born probabilities and exact optima}
+\begin{lemma}\label{qm}
+There is a projective quantum strategy on $\C^4\otimes\C^4$ attaining $F=6$. No normalized behavior, even with signalling, exceeds six.
+\end{lemma}
+\begin{proof}
+Use the state $|\Phi_4\rangle=\tfrac12\sum_{t=0}^3|t,t\rangle$. For a ray $v=(a,b,c,d)$, let $R_s v$ be row $s$ in the following list:
+\begin{equation}\label{quaternion}
+ (a,b,c,d),\quad(-b,a,d,-c),\quad(-c,-d,a,b),\quad(-d,c,-b,a).
+\end{equation}
+These are the right quaternion multiples of $v$ by $1,i,j,k$. They are orthogonal and have common norm $\|v\|$. Use their normalizations as the four measurement vectors for input $v$. The quaternion construction is due to Cameron et al.~\cite{cmnsw}; Man\v{c}inska and Roberson use it to four-color the cone graph~\cite[Secs.~3 and 4.3]{mr}.
+
+On input rays $v,w$, the overlap of the two output basis vectors with $|\Phi_4\rangle$ gives
+\begin{equation}\label{born}
+ p(s,t\mid v,w)=\frac{\langle R_s v,R_t w\rangle^2}
+ {4\|v\|^2\|w\|^2}.
+\end{equation}
+Both marginals are uniform by orthonormality. Since $R_s$ is the same signed permutation on both sides, summing~\eqref{born} over equal outcomes gives
+\[
+ p(=\mid v,w)=\frac{\langle v,w\rangle^2}{\|v\|^2\|w\|^2}.
+\]
+Thus all positive tests have equality probability one, and every negative test has equality probability zero. Conversely any normalized behavior has $0\le z_{ij}\le1$. Dropping the negative entries and summing the six positive coefficients gives $F\le6$, including for arbitrary dimensions and general POVMs.
+\end{proof}
+
+\section{Facet certificates}
+First consider equality coordinates. The polytope $\Loc_{\ee}$ contains zero (use disjoint labels on the two sides) and every unit matrix $E_{ij}$ (assign a common third label only to the selected settings). It therefore has affine dimension 100.
+
+For each of 100 explicit deterministic pairs of words in the supplementary certificate, form the augmented row
+\[
+ (1,[a_0=b_0],[a_0=b_1],\ldots,[a_9=b_9]).
+\]
+Each pair scores five. Integer row reduction modulo 1009 gives rank 100, so at least one real minor of order 100 is nonzero. The tight face has affine dimension at least 99. Its dimension cannot exceed 99, since $F$ is nonconstant. The file \texttt{verify.py} replays the calculation using only Python's standard library.
+
+An independent exact certificate works entirely in the Lean kernel. Given an affine functional that vanishes on the tight points, subtract a multiple of the slack $F-5$ so that its coefficient at $(9,9)$ vanishes. The certificate compares 99 pairs of tight deterministic words. At each step the words' equality patterns differ in precisely one coordinate outside those already forced. That coefficient must therefore vanish as well. Once all coefficients vanish, the annihilator of the tight face's direction space has dimension one. This is a separate proof of the projected-facet claim.
+
+\newpage
+\section{The ordinary full-probability facet}
+For the upper bound on the ordinary local dimension, encode each side's deterministic response in 31 coordinates: the constant one, followed by the indicators for three outcomes at each of ten inputs. Tensor the two encodings. The fourth outcome indicators are recovered by subtraction, so every one of the 1,600 joint probabilities can be read linearly from the resulting 961 coordinates. Normalization fixes the constant coordinate. Hence $\dim\Loc\le960$.
+
+The supplement provides 960 deterministic local tables of score five and 960 integer linear forms on the raw joint probabilities. Evaluating the forms on these tables gives the identity matrix modulo two. The certificate is checked by exact binary arithmetic: a 960-bit word encodes the forms' coefficients at each of the 1,600 raw coordinates. For each deterministic strategy, XOR the words at its 100 selected coordinates, one per input pair. The result must be precisely the strategy's prescribed unit vector. The integer evaluation matrix thus has odd determinant and the original probability tables are linearly independent over $\R$. Their affine span has dimension 959. The face is proper, since the constant all-zero strategy scores $-30$. It follows that $\dim\Loc=960$ and that its tight face has dimension 959. This completes the proof of Theorem~\ref{thm}.
+
+\paragraph{Scope and related work.}
+Algebraically perfect play for a tight ordinary Bell inequality is not new. Gisin, M\'ethot and Scarani proved tightness for a Magic Square inequality~\cite{gms}. Each intersection test in that game accepts eight of sixteen answer pairs; equality or disequality of the two entire four-valued answers accepts four or twelve, respectively. Its already established ordinary facet does not supply the equality-only facet required here. We use the earlier coloring separation rather than claiming it as new. The conclusion concerns the quantum-to-no-signalling gap in~\cite{fhzg}, not the separate question whether every nontrivial bipartite Bell facet admits a quantum violation.
+
+\paragraph{Verification and contributions.}
+All bounds, the normalized complex Born witness, both actual convex hulls, the equality projection of their two tight faces, and their affine dimensions are checked in Lean 4.36.0. The final theorem is \texttt{BellOrdinary.both\_facet\_exact\_bounds}; its only axioms are propositional extensionality, classical choice and quotient soundness. Jaime Nistal directed the project. OpenAI Codex agents contributed the construction, formalization, independent checks and writing. The accompanying source and certificates are part of this note.
+
+\begin{thebibliography}{9}\small
+\bibitem{fhzg} R. Faleiro, F. Hirsch, E. Zambrini Cruzeiro and N. Gisin, \href{https://doi.org/10.1103/wccm-zgnl}{Bell inequalities from outcome equalities}, \emph{Phys.\ Rev.\ A} \textbf{114} (2026), 032448. \href{https://arxiv.org/abs/2603.17030v2}{arXiv:2603.17030v2}.
+\bibitem{yuoh} S. Yu and C. H. Oh, \href{https://arxiv.org/abs/1109.4396}{State-independent proof of Kochen--Specker theorem with 13 rays}, \emph{Phys.\ Rev.\ Lett.} \textbf{108} (2012), 030402.
+\bibitem{mr} L. Man\v{c}inska and D. E. Roberson, \href{https://arxiv.org/abs/1801.03542}{Oddities of quantum colorings}, \emph{Baltic J.\ Modern Computing} \textbf{4} (2016), 846--859.
+\bibitem{cmnsw} P. J. Cameron, A. Montanaro, M. W. Newman, S. Severini and A. Winter, \href{https://arxiv.org/abs/quant-ph/0608016}{On the quantum chromatic number of a graph}, \emph{Electron.\ J.\ Combin.} \textbf{14} (2007), R81.
+\bibitem{gms} N. Gisin, A. A. M\'ethot and V. Scarani, \href{https://arxiv.org/abs/quant-ph/0610175}{Pseudo-telepathy: input cardinality and Bell-type inequalities}, \emph{Int.\ J.\ Quantum Inf.} \textbf{5} (2007), 525--534.
+\end{thebibliography}
+\end{document}
