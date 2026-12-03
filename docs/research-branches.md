@@ -100,6 +100,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-outcome-equality-bell-facet</code> | [daf2b18](https://github.com/n1stal/conjecture-lab/tree/daf2b180970173e11e36ebd1ae2feb3169833804) |
 | <code>palomar/preflight-ouyang</code> | [d727033](https://github.com/n1stal/conjecture-lab/tree/d727033b29d0ef82b321ff59592e17416562b6ec) |
 | <code>palomar/preflight-pisot-full</code> | [e0ee6a5](https://github.com/n1stal/conjecture-lab/tree/e0ee6a5765de3b3b4145657eec94c40d8591ddb2) |
+| <code>palomar/preflight-plane-credit-20261203</code> | [6d731b4](https://github.com/n1stal/conjecture-lab/tree/6d731b415b8ff4ca5aeaea04d2777006dd12523d) |
 | <code>palomar/preflight-plane-degeneration</code> | [d0cb5a8](https://github.com/n1stal/conjecture-lab/tree/d0cb5a8a4659eec8ed8fd198ea05f70bfa0372da) |
 | <code>palomar/preflight-poset-sqrt</code> | [4ff79c4](https://github.com/n1stal/conjecture-lab/tree/4ff79c40687a458b53ba1ba7367288f892264122) |
 | <code>palomar/preflight-problem-21</code> | [20eac3f](https://github.com/n1stal/conjecture-lab/tree/20eac3fcc461798315a036e3bc4a540840f3db07) |
@@ -142,6 +143,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-weighted-terminal-packing</code> | [0f3cd2b](https://github.com/n1stal/conjecture-lab/tree/0f3cd2bd4eb1a3825e16527d9eee81ec95e7a965) |
 | <code>palomar/preflight-weighted-terminal-packing-v2</code> | [8285dfb](https://github.com/n1stal/conjecture-lab/tree/8285dfb7d714c5ebcb43052a33eb9cf0e0e59017) |
 | <code>palomar/preflight-witt-euler</code> | [b8ec3b6](https://github.com/n1stal/conjecture-lab/tree/b8ec3b68fdb9de0e918bae8244f0da4f24c29170) |
+| <code>palomar/preflight-witt-provenance-20261203</code> | [ee01b09](https://github.com/n1stal/conjecture-lab/tree/ee01b09380f63c5cd7fc8a8e6b072b16226d36e4) |
 | <code>results/delta-complement-total-domination</code> | [4c7e0ef](https://github.com/n1stal/conjecture-lab/tree/4c7e0efd1d7c34c99a9fb4e1a7845cbc9cc6ad76) |
 | <code>results/spectral-conjecture-20</code> | [c634850](https://github.com/n1stal/conjecture-lab/tree/c63485076f9cc5d5026151184a2f3ec81a6aa781) |
 | <code>results/spectral-conjecture-20-squared</code> | [505a52b](https://github.com/n1stal/conjecture-lab/tree/505a52b9fa98f8ea66bf26406e12a009a6f604de) |
