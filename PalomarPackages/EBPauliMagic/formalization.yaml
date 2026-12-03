@@ -1,0 +1,102 @@
+version: "v0.4"
+project:
+  name: "Entanglement-breaking Pauli channels need not erase multiqubit magic"
+  description: >-
+    An explicit seven-qubit entanglement-breaking Pauli channel sends a normalized pure input
+    to a density matrix outside the convex hull of all pure stabilizer projectors. This disproves
+    Conjecture 4 of Kitzinger, Eisert and Kunjwal (arXiv:2611.34872v1). The formal theorem uses
+    actual complex matrices, an exact finite PSD measurement-and-prepare representation, a
+    normalized Pauli probability mixture on all matrix inputs, an explicit separable normalized
+    Choi decomposition, positive trace-one densities, and the literal real stabilizer convex hull.
+    The exact counterexample follows from a stabilizer-positive witness and a 128-entry integer
+    seed, with Walsh-transform values checked in the Lean kernel. No minimal-qubit or priority
+    claim is made.
+  authors:
+    - "Jaime Nistal"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jaime Nistal"
+classification:
+  arxiv: ["quant-ph", "math-ph"]
+  msc2020: []
+sources:
+  - title: "Entanglement breaking need not erase multiqubit magic: a counterexample to Kitzinger--Eisert--Kunjwal's Conjecture 4"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original explicit seven-qubit counterexample and its Lean formalization, presented with the accompanying manuscript."
+  - title: "Bound magic in multi-qubit systems"
+    authors: ["Jonas Kitzinger", "Jens Eisert", "Ravi Kunjwal"]
+    id: "arXiv:2611.34872v1"
+    type: "paper"
+    location: "https://arxiv.org/html/2611.34872v1"
+    relationship: "background"
+    note: "Poses Conjecture 4, which is refuted here; its Eq. (30) supplies the earlier three-qubit witness idea. Their prior bound-magic theorem is used only as context for the corollary about nondistillability, not asserted as independently formalized."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Exact Extremal Geometry of Two-Qubit PPT Pauli Channels, Arf-Invariant Parity Dichotomy, and Irreducible Even-Qubit Bound Magic"
+    authors: ["Lluis Eriksson"]
+    id: "ARR-2026-5653A5SAM19S2T7V-v1"
+    type: "paper"
+    location: "https://airr.science/papers/ARR-2026-5653A5SAM19S2T7V/versions/v1/"
+    relationship: "background"
+    note: "Treats Conjecture 4 in the two-qubit case and the odd stabilizer-pair witness generalization; credited for this related witness analysis."
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Sharp Flag-Channel Spectra, Dyadic Rational Witnesses, Analytic Even-n Bound Magic, Depolarizing Magic-Breaking, and the Anticommuting-Triple Outer Spectrahedron"
+    authors: ["Lluis Eriksson"]
+    id: "ARR-2026-6EX7ATR41199ZSPB-v1"
+    type: "paper"
+    location: "https://airr.science/papers/ARR-2026-6EX7ATR41199ZSPB/versions/v1/"
+    relationship: "background"
+    note: "Treats the depolarizing-channel restriction of Conjecture 4 and related PPT bound-magic families."
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Qubit magic-breaking channels"
+    authors: ["Ayan Patra", "Rivu Gupta", "Alessandro Ferraro", "Aditi Sen De"]
+    id: "arXiv:2409.04425v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2409.04425"
+    relationship: "background"
+    note: "Prior work on magic-breaking, including single-qubit and tensor-product settings."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Full disproof of the universal statement in Conjecture 4 by a genuine seven-qubit counterexample.
+    The compared existential theorem includes both direct separable Choi and measure-prepare descriptions,
+    actual Pauli mixtures, input/output densities, and nonmembership in the actual stabilizer convex hull.
+    The seven-qubit proof does not assert that seven qubits are minimal. The standard extension to
+    larger qubit numbers and the prior-source nondistillability consequence are discussed in the
+    manuscript, not separately formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: "AI-assisted mathematical discovery, exact integer Python verifier, Lean 4.36.0 and pinned Mathlib; multiple independent AI proof audits and clean kernel replays."
+      cost:
+        wall_time: "Not separately tracked; work completed 2026-12-03."
+        spend_usd: "Not tracked"
+        hardware: "Computer-based Lean and Python verification"
+      prompting_notes: "Search for nontrivial genuine open quantum conjectures; use exact physical definitions, independent mathematical audits, and strict Lean verification."
+  spend_usd: "Not tracked"
+  notes: "Substantial AI assistance was used for proof discovery, exact witness search, formalization, and write-up. No external source code or priority claim is implied."
+fidelity:
+  divergences: "No weakening of the universal disproof: the source conjecture predicts equality for every number of qubits, and the existential seven-qubit witness directly contradicts it. Uses explicit standard definitions of finite-dimensional channels and stabilizer states. No minimal-qubit claim."
+review:
+  status: "self-assessed"
+  reviewers: ["Independent Codex mathematical audits (AI; no human peer review claimed)"]
+  notes: "Two independent AI mathematical audits reconstructed the exact channel, all-stabilizer witness and integer certificate. Source scope reviewed against arXiv:2611.34872v1. Proof development checked by strict Lean clean replay using standard axioms only. Registry editorial review not yet conducted."
+alignment:
+  namespace: "EBMagic"
+  statements:
+    - source: "Kitzinger--Eisert--Kunjwal, arXiv:2611.34872v1, Conjecture 4"
+      lean: "EBMagic.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: "A single actual seven-qubit entanglement-breaking Pauli channel density output lies outside STAB7, refuting the entire universal convex-hull equality."
+acknowledgements: "Mathlib and Lean; Jonas Kitzinger, Jens Eisert and Ravi Kunjwal for the original conjecture and witness idea; Lluis Eriksson for related odd-pair witness and restricted-channel analyses; substantial AI assistance from Codex."
