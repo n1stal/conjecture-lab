@@ -36,6 +36,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-chen-c4</code> | [519eaf6](https://github.com/n1stal/conjecture-lab/tree/519eaf69d1aa38f53663759817c66aee8f105698) |
 | <code>palomar/preflight-chromatic-log-release</code> | [c360a6a](https://github.com/n1stal/conjecture-lab/tree/c360a6aea58f99411e7e79056122daa2096c0f95) |
 | <code>palomar/preflight-chromatic-spectrum-release</code> | [330ed27](https://github.com/n1stal/conjecture-lab/tree/330ed278ffd525135735b7fd1433263d02719a9b) |
+| <code>palomar/preflight-clarisse-II2-20261203</code> | [388d605](https://github.com/n1stal/conjecture-lab/tree/388d60546b4ff0a97bd3067daaceff6c3f9e467c) |
 | <code>palomar/preflight-clarke-effective-dilates-v2</code> | [c85ab62](https://github.com/n1stal/conjecture-lab/tree/c85ab629424449be7e2cb2d0ebf5023759b76997) |
 | <code>palomar/preflight-coin-family</code> | [2be8139](https://github.com/n1stal/conjecture-lab/tree/2be8139b53f316fe27e6dab873febeaae28b4908) |
 | <code>palomar/preflight-coin-family-v2</code> | [8e6457d](https://github.com/n1stal/conjecture-lab/tree/8e6457de04c0712a02123c07af9594ac5a6509d2) |
@@ -74,6 +75,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-gerling-multiorbital</code> | [5a25339](https://github.com/n1stal/conjecture-lab/tree/5a25339ed39953c5f23f7fd047ba7c23413648a4) |
 | <code>palomar/preflight-gisin-isolated-20261203</code> | [33a1641](https://github.com/n1stal/conjecture-lab/tree/33a1641c20f28120909864f22635426e59e4e357) |
 | <code>palomar/preflight-gisin-one-pr-20261203</code> | [2859da7](https://github.com/n1stal/conjecture-lab/tree/2859da7d015f059c0c96586b634c1bdc24d0555e) |
+| <code>palomar/preflight-gisin-v2-20261203</code> | [7e15c2f](https://github.com/n1stal/conjecture-lab/tree/7e15c2f657d6010c46497105ee3bcbfc8cc61791) |
 | <code>palomar/preflight-grid-cayley</code> | [65c236d](https://github.com/n1stal/conjecture-lab/tree/65c236d2cb5c414a8404611b7e7d9645f002332b) |
 | <code>palomar/preflight-guiduli</code> | [1f2824b](https://github.com/n1stal/conjecture-lab/tree/1f2824b9725c6eb76f2f5fbe89644023cc6ba81f) |
 | <code>palomar/preflight-guiduli-v2</code> | [2e1b4b5](https://github.com/n1stal/conjecture-lab/tree/2e1b4b5b6d56b9394d291cbfe266f32e1414facf) |
