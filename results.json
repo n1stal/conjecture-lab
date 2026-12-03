@@ -8,6 +8,60 @@
   "status_note": "Lean verification and automated registry review are distinct from independent human peer review.",
   "results": [
     {
+      "id": "all-m-uc-stability",
+      "title": "Linear stability of minimum-weight union-closed families at every cardinality",
+      "statement": "For every nonempty actual finite union-closed family F, a canonical extremizer G of the same cardinality on the same ground has minimum total set size against all finite competing grounds and |F△G|≤K(w(F)−w(G)) for a universal constant K. Resolves Eccles §7 general stability direction, not a numbered conjecture; reconstructs prior Ellis–Keller–Lifshitz hereditary stability without an external axiom. Sharpness and dense-core half-frequency companion are mathematical, not this Lean endpoint. Full Frankl conjecture remains open.",
+      "kind": "Full general original stability direction",
+      "original_sources": [
+        {
+          "url": "https://arxiv.org/abs/1311.2298",
+          "location": "Eccles §7 p.18 general open stability direction (2013 preprint); journal DOI 10.1017/S0963548315000176"
+        }
+      ],
+      "commit": "28b789ace217bc3361e9f7a8a0b948d355a3cfb5",
+      "project": "research/all-m-uc-stability",
+      "publication_date": "2026-12-03",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/28b789ace217bc3361e9f7a8a0b948d355a3cfb5/research/all-m-uc-stability/README.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/28b789ace217bc3361e9f7a8a0b948d355a3cfb5/research/all-m-uc-stability/source/lean/UCSizeFinal.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/28b789ace217bc3361e9f7a8a0b948d355a3cfb5",
+      "theorems": [
+        "UCSizeStability.all_cardinality_linear_stability"
+      ],
+      "verification_status": "local_lean_checked",
+      "preflight_url": null,
+      "palomar": null,
+      "priority": 1,
+      "citation_key": "nistal2026allmucstability",
+      "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/all-m-uc-stability.md",
+      "project_page_url": "https://nist.al/projects/conjecture-lab/#all-m-uc-stability",
+      "verification_label": "Lean checked; not registered",
+      "received_citations": [],
+      "statement_credits": [
+        {
+          "name": "Tom Eccles",
+          "role": "Original general stability direction and rooted-family machinery",
+          "url": "https://arxiv.org/abs/1311.2298",
+          "note": "No separate numbered conjecture claimed; original §7 open direction."
+        },
+        {
+          "name": "Balla–Bollobás–Eccles",
+          "role": "Known canonical minimum-weight family and exact extremizer",
+          "url": "https://igorballa.com/nov-30-UC.pdf#page=8",
+          "note": "The extremal family is prior work, not a new discovery."
+        },
+        {
+          "name": "Ellis–Keller–Lifshitz",
+          "role": "Prior edge-stability theorem, independently reconstructed for downsets",
+          "url": "https://arxiv.org/abs/1612.06680",
+          "note": "No novelty claimed for prior hereditary edge-stability theorem itself. The local proof replaces an external assumption."
+        }
+      ],
+      "prior_versions": [],
+      "paper_pdf_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/all-m-uc-stability/paper.pdf",
+      "paper_tex_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/all-m-uc-stability/paper.tex",
+      "problem_group": "eccles-union-closed-weight-stability"
+    },
+    {
       "id": "clarisse-ii2-all-ranks",
       "title": "Clarisse Conjecture II.2: optimal Schmidt witnesses",
       "statement": "The symmetric diagonal filtered reduction-witness optimality assertion is false at every Schmidt rank k≥2. Exact physical counterexamples include a continuum for k≥3 and a rank-two four-level state. Not the universal II.1 or multi-copy distillability question.",
@@ -184,7 +238,7 @@
       "prior_versions": [],
       "paper_pdf_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/eccles-rooted-families/paper.pdf",
       "paper_tex_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/eccles-rooted-families/paper.tex",
-      "problem_group": "eccles-rooted-families"
+      "problem_group": "eccles-union-closed-weight-stability"
     },
     {
       "id": "f12-irreducible-gpt",
@@ -594,23 +648,23 @@
           "location": "After Theorem 1 and §11"
         }
       ],
-      "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
-      "project": "research/quantum-setting-sharpness",
+      "commit": "eb7f1020635b1a00a308cf35d8c1ec24d97e2e4b",
+      "project": "PalomarPackages/QuantumSettingSharpness",
       "publication_date": "2026-12-03",
-      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3/research/quantum-setting-sharpness/PROOF.md",
-      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3/research/quantum-setting-sharpness/lean/SettingSolution.lean",
-      "source_url": "https://github.com/n1stal/conjecture-lab/tree/7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/eb7f1020635b1a00a308cf35d8c1ec24d97e2e4b/PalomarPackages/QuantumSettingSharpness/PROOF.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/eb7f1020635b1a00a308cf35d8c1ec24d97e2e4b/PalomarPackages/QuantumSettingSharpness/Solution.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/eb7f1020635b1a00a308cf35d8c1ec24d97e2e4b",
       "theorems": [
-        "SettingSharp.quantum_cutoff_sharp"
+        "SettingSharp.palomar_main_result"
       ],
-      "verification_status": "local_lean_checked",
-      "preflight_url": null,
+      "verification_status": "hosted_mechanical_pass",
+      "preflight_url": "https://github.com/n1stal/conjecture-lab/actions/runs/47229060272",
       "palomar": null,
       "priority": 1,
       "citation_key": "nistal2026quantumsettingsharpness",
       "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/quantum-setting-sharpness.md",
       "project_page_url": "https://nist.al/projects/conjecture-lab/#quantum-setting-sharpness",
-      "verification_label": "Lean checked; not registered",
+      "verification_label": "Hosted mechanical verification passed; not registered",
       "received_citations": [],
       "statement_credits": [
         {
@@ -620,7 +674,19 @@
           "note": "Full prior-work and source acknowledgements are in the pinned proof and paper."
         }
       ],
-      "prior_versions": [],
+      "prior_versions": [
+        {
+          "commit": "7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3",
+          "project": "research/quantum-setting-sharpness",
+          "proof": "PROOF.md",
+          "lean": "lean/SettingSolution.lean",
+          "theorems": [
+            "SettingSharp.quantum_cutoff_sharp"
+          ],
+          "preflight": null,
+          "title": "Canonical public Lean proof and manuscript before hosted independent registry port"
+        }
+      ],
       "paper_pdf_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/quantum-setting-sharpness/paper.pdf",
       "paper_tex_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/quantum-setting-sharpness/paper.tex",
       "problem_group": "quantum-setting-sharpness"
@@ -4701,6 +4767,15 @@
   ],
   "problem_groups": [
     {
+      "id": "eccles-union-closed-weight-stability",
+      "title": "Eccles: simply rooted and union-closed weight stability",
+      "members": [
+        "eccles-rooted-families",
+        "all-m-uc-stability"
+      ],
+      "scope": "Two original §7 rooted-family conjectures resolved, plus general all-cardinality union-closed minimum-weight stability (an open direction, not a third numbered conjecture). Separate full Frankl conjecture remains open."
+    },
+    {
       "id": "clarisse-schmidt-balls",
       "title": "Clarisse: Schmidt balls around the identity",
       "members": [
@@ -4725,14 +4800,6 @@
         "douai-global-minimizer"
       ],
       "scope": "Both numbered clauses: rational attained minima and dimension monotonicity; precise fixed-dimensional Sylvester minimum. See each exact scope."
-    },
-    {
-      "id": "eccles-rooted-families",
-      "title": "Eccles: two conjectures on simply rooted set families",
-      "members": [
-        "eccles-rooted-families"
-      ],
-      "scope": "Full resolution of two related original conjectures"
     },
     {
       "id": "f12-irreducible-gpt",
