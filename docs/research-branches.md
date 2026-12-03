@@ -56,6 +56,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-erdos617-pair-star</code> | [ffd0c62](https://github.com/n1stal/conjecture-lab/tree/ffd0c62d08aa36ec491dce19720ad707dc1536df) |
 | <code>palomar/preflight-erdos617-pair-star-double</code> | [581978b](https://github.com/n1stal/conjecture-lab/tree/581978b88cb7651e02715678c6e073dfc5776748) |
 | <code>palomar/preflight-fajtlowicz-equality</code> | [43ec721](https://github.com/n1stal/conjecture-lab/tree/43ec721ebc269aee3076fea318eafd511871249b) |
+| <code>palomar/preflight-falgas-ravry-20261203</code> | [e20e504](https://github.com/n1stal/conjecture-lab/tree/e20e50433fd4091ae8129d4b56057c4a40f9af5e) |
 | <code>palomar/preflight-ferroni-independence</code> | [495bd84](https://github.com/n1stal/conjecture-lab/tree/495bd84befd63526a8c36bfa5a884362bbb0e9fc) |
 | <code>palomar/preflight-ferroni-independence-v2</code> | [08e69f4](https://github.com/n1stal/conjecture-lab/tree/08e69f445374f99d4ab948cb054800aba2b91459) |
 | <code>palomar/preflight-ferroni-independence-v3</code> | [cbb4db6](https://github.com/n1stal/conjecture-lab/tree/cbb4db608f0ba5fa54652df0e19c014842bea4a7) |
