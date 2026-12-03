@@ -117,6 +117,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-saaltink-qrado</code> | [cd3b516](https://github.com/n1stal/conjecture-lab/tree/cd3b51678613a7df31b16a904705069c59b4239c) |
 | <code>palomar/preflight-schrijver-seymour</code> | [b83ed97](https://github.com/n1stal/conjecture-lab/tree/b83ed97356035fc13c26ec08e025858cb5c68a5d) |
 | <code>palomar/preflight-shapiro-spectral-nullcone</code> | [bde5cea](https://github.com/n1stal/conjecture-lab/tree/bde5ceaf3445f5ae6445265bec925c88a2295beb) |
+| <code>palomar/preflight-song-chen-witness-rigidity</code> | [365d52f](https://github.com/n1stal/conjecture-lab/tree/365d52fe40ffc44c2190137494c7c232f8abfa94) |
 | <code>palomar/preflight-stanley-zanello</code> | [fd342d8](https://github.com/n1stal/conjecture-lab/tree/fd342d82b13372a41d92fd246e77983bcb55b44f) |
 | <code>palomar/preflight-strong-arboricity-c3</code> | [d60d653](https://github.com/n1stal/conjecture-lab/tree/d60d653b0066d5bce4c1556abce7b14bc705f1e7) |
 | <code>palomar/preflight-sun-adjacent-product</code> | [9f0ec34](https://github.com/n1stal/conjecture-lab/tree/9f0ec3487a20ac41873478fcf321b5cb5d06e94a) |
