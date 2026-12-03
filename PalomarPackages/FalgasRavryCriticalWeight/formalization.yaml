@@ -1,0 +1,89 @@
+version: "v0.4"
+project:
+  name: "The critical weight of separating union-closed families"
+  description: >-
+    The minimum fixed-order incidence weight in a separating union-closed family of m sets
+    on n points has two asymptotically additive contributions. For each fixed positive integer l
+    their sum is m(log_2(m)/2)^l/l! + n^(l+1)/(l+1)!, uniformly in n. A trimmed Reimer
+    inequality on arbitrary subfamilies permits the n-1 staircase rows to be removed before
+    bounding the bulk. An explicit finite estimate and the uniform asymptotic prove
+    Conjectures 2 and 4 of Falgas-Ravry (2011) in their positive-order scope, including a
+    varying and possibly unbounded scale c(m). Matching constructions were already known.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "Minimal weight in union-closed families"
+    authors: ["Victor Falgas-Ravry"]
+    id: "doi:10.37236/582"
+    type: "paper"
+    location: "https://doi.org/10.37236/582"
+    relationship: "formalizes"
+    note: "Electronic Journal of Combinatorics 18 (2011), P95. Conjecture 2 p. 9, Conjecture 4 p. 13. Lemma 2 gives the staircase; Theorems 5 and 9 give the matching upper constructions. The author's conjectures are the subject, not a purported previously published full lower proof. Preprint arXiv:1101.2589."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An average set size theorem"
+    authors: ["David Reimer"]
+    id: "doi:10.1017/S0963548302005230"
+    type: "paper"
+    location: "https://doi.org/10.1017/S0963548302005230"
+    relationship: "background"
+    note: "Classical rising-map method for union-closed families, reconstructed in Lean rather than assumed."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Union-closed families of sets"
+    authors: ["Igor Balla", "Béla Bollobás", "Tom Eccles"]
+    id: "doi:10.1016/j.jcta.2012.10.005"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jcta.2012.10.005"
+    relationship: "background"
+    note: "Theorem 4, including the disjoint-interval description of the rising construction."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    One grouped positive-order lower result, including the explicit finite inequality, the
+    uniform n-independent asymptotic and both paper parametrizations. For the zero-order
+    boundary an independent chain counterexample is included in the proof project, though
+    not among the four compared positive-order conjuncts. No Lean claim for the published
+    upper construction and no claim about Frankl's half-frequency conjecture or Conjecture 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: "AI-assisted proof discovery, literature checks, mathematical audits, Lean 4.36.0, pinned Mathlib."
+      cost:
+        wall_time: "Not separately metered; proof and formalization completed on 2026-12-03."
+        spend_usd: "Not tracked"
+        hardware: "CPU; fresh serial Lean replay"
+      prompting_notes: "Seek substantive whole-problem resolutions with original-source fidelity and strict Lean verification."
+  spend_usd: "Not tracked"
+  notes: "AI assistance was substantial in proof discovery, formalization, verification and writing."
+fidelity:
+  divergences: >-
+    Theorem 9 of the source identifies the balanced scale in Conjecture 4; the formal statement
+    uses m^(1/(l+1))*(log_2 m)^(1-1/(l+1)). The multiplicative 1+o(1) is an arbitrary function
+    u tending to 1. No boundedness of c(m) is assumed. The substantive case is l>=1; the formal
+    counterexample documents why the literal degree-zero extension fails. No weakening to
+    uniform-size rows, a bounded family size, or particular constructions is made.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent AI mathematical audits; no human peer review claimed"]
+  notes: "Original EJC statements and related prior work reviewed. Fresh strict replay on the real finite-set formulation. No prior full proof was located in the bounded literature search; this does not prove bibliographic priority or count as registry review."
+alignment:
+  namespace: "FalgasRavry"
+  statements:
+    - source: "Falgas-Ravry, Electronic Journal of Combinatorics 18 (2011), P95, DOI 10.37236/582, Conjectures 2 (p. 9) and 4 (p. 13)"
+      lean: "FalgasRavry.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Single grouped declaration: finite estimate, uniform asymptotic, fixed-c result, and varying-c result. The Challenge uses literal finite families, set union, elementwise separation, binomial coefficients and real limits."
+acknowledgements: "Victor Falgas-Ravry for the questions, staircase lemma and constructions; David Reimer, Igor Balla, Béla Bollobás and Tom Eccles for rising-set methods; Lean and Mathlib contributors; substantial AI assistance from Codex."
