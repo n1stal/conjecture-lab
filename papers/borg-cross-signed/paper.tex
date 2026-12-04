@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cR}{\mathcal R}
+\title{Borg's cross-intersection and signed-system conjectures\\
+\large Finite spectral consequences and equality structure}
+\author{Jaime Nistal}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give consequences of the 2026 resolution of Chv\'atal's conjecture for the cross-intersection questions posed by Borg in 2012. An asymmetric version of the Ellis--Filmus--Friedgut Walsh-multiplier argument bounds the product of two cross-intersecting subfamilies of a hereditary family by the square of its largest star size. Applying the resulting theorem to an actual hereditary Cartesian square also gives the sharp all-parameter sum dichotomy. These arguments establish the inequalities and attaining configurations in Borg's Conjectures 3.1, 3.2 and 3.5. The proof is an extension/application of the recent Chv\'atal theory, not an independent discovery of that theory. For arbitrary signed systems we also prove the full strict-EKR criterion of Borg's 2007 Conjecture 1.4 and its 2009 restatement: every maximum is a signed star, with precisely the known three-coordinate binary incidence exception. Here a rational product-space decomposition supplies the equality constraints. The weak signed bound is already implied by the weighted Chv\'atal theorem; we make no independent priority claim for it. Both original statements are established by a finite rational Lean proof. The paper does not assert priority clearance.
+\end{abstract}
+
+\section{Results}
+For a finite ground set $X$, let $\cD\subseteq 2^X$ be a hereditary family: if $C\in\cD$ and $D\subseteq C$, then $D\in\cD$. Write
+\[
+m=|\cD|,\qquad M=\max_{x\in X}|\{C\in\cD:x\in C\}|,
+\]
+with maximum zero if $X$ is empty. Families $\cA_1,\ldots,\cA_k\subseteq\cD$ are cross-intersecting if $A\cap B\ne\varnothing$ for all $A\in\cA_i,B\in\cA_j$ and $i\ne j$. Individual families may be empty, identical, or not internally intersecting.
+\begin{theorem}\label{thm:main}
+For every such finite hereditary family and every cross-intersecting collection,
+\[
+\prod_{i=1}^k|\cA_i|\le M^k\quad(k\ge 2),
+\qquad
+\sum_{i=1}^k|\cA_i|\le\max(m,kM)\quad(k\ge 1).
+\]
+The product is attained by repeating a largest star, and the sum by repeating a largest star or by taking $(\cD,\varnothing,\ldots,\varnothing)$, whichever value is larger. When $M=0$, interpret the zero-star construction as the empty family.
+\end{theorem}
+If $\cD$ is nonempty and is not $\{\varnothing\}$, then $M\ge1$ and $m\le1+|X| M$. Thus the maximum sum is $kM$ for $k\ge |X|+1$.
+
+These are precisely the product conjecture 3.5 and the sum dichotomy 3.2 (including conjecture 3.1) in Borg \cite{Borg12}. Borg established important special cases including families compressed towards a coordinate at the large-$k$ threshold. The starting point for the present argument is the recent work of Chang, Liu and Liu \cite{CLL26}, followed by the particularly economical spectral treatment of Ellis, Filmus and Friedgut \cite{EFF26}. We use the same Fourier multiplier mechanism with a non-antipodal indicator. The sum bound is a separate finite tensor observation.
+
+\section{The asymmetric Walsh multiplier}
+\begin{lemma}\label{lem:pair}
+If $\cA,\cB\subseteq\cD$ are cross-intersecting, then
+$|\cA||\cB|\le M^2$.
+\end{lemma}
+\begin{proof}
+We may assume both families are nonempty. In particular neither contains the empty set. Let $\cU$ be the upset of all subsets of $X$ containing a member of $\cA$. Put $\alpha=|\cU|/2^{|X|}\in(0,1)$ and $\beta=1-\alpha$. In the normalization of the usual Walsh transform, set
+\[
+\chi_T(S)=(-1)^{|S\cap T|},\qquad
+\widehat f(T)=2^{-|X|}\sum_{S\subseteq X}\chi_T(S)f(S),\qquad h=1_{\cU}-\alpha .
+\]
+Then $\widehat h(\varnothing)=0$ and $\sum_T\widehat h(T)^2=\alpha\beta$ by Parseval.
+
+Let $H$ be the real symmetric matrix indexed by the full cube with $H(S,R)=\widehat h(S\triangle R)$, the Walsh multiplier with symbol $h$. Restrict rows and columns to $\cD$ in the matrix $H_\cD$. First,
+\begin{align}
+\Tr H_\cD^2
+ &=\sum_{T\ne\varnothing}|\{S\in\cD:S\triangle T\in\cD\}|\widehat h(T)^2
+ \le 2M\alpha\beta.\label{eq:upper}
+\end{align}
+Indeed, for any $x\in T$, the involution $S\mapsto S\triangle T$ pairs sets with and without $x$, and those containing $x$ belong to the corresponding star.
+
+For $C\in\cD$ define $p_C(S)=1_{\{S\subseteq C\}}$ and $q_C=\chi_X p_C$. Heredity provides support in $\cD$. If $T\cap C\ne\varnothing$, toggling an element of that intersection cancels the Fourier sum for $p_C$. Thus $\widehat p_C$ is supported on frequencies disjoint from $C$, and $\widehat q_C$ on frequencies containing $C$. For $C\in\cA$, all frequencies in the latter support lie in $\cU$, so $Hq_C=\beta q_C$. For $C\in\cB$, no frequency disjoint from $C$ lies in $\cU$ by cross-intersection, so $Hp_C=-\alpha p_C$.
+
+The functions $p_C$ indexed by any family of distinct $C$ are linearly independent: a relation can be evaluated at an inclusion-maximal nonzero coefficient. The same holds for $q_C$, by multiplication by the nowhere-zero function $\chi_X$. These support-preserving eigenvectors therefore give at least $|\cA|$ eigenvalues $\beta$ and $|\cB|$ eigenvalues $-\alpha$ in $H_\cD$. The eigenvalues are distinct, and consequently
+\[
+|\cA|\beta^2+|\cB|\alpha^2\le \Tr H_\cD^2\le 2M\alpha\beta.
+\]
+Dividing and using arithmetic--geometric mean gives the desired $2\sqrt{|\cA||\cB|}\le 2M$.
+\end{proof}
+
+Apply Lemma~\ref{lem:pair} to successive cyclic pairs of the $k$ families and multiply to obtain the product inequality of Theorem~\ref{thm:main}. Taking the two families identical shows the usual Chv\'atal bound for this symmetric case of the argument, as in \cite{EFF26}.
+
+\section{The tensor sum argument}
+Let $\cW=\bigcup_i\cA_i$ and let
+\[
+\cI=\{A\in\cW : A\cap B\ne\varnothing\ \text{for every }B\in\cW\},
+\qquad \cR=\cW\setminus\cI .
+\]
+Every member of $\cR$ occurs in at most one $\cA_i$: if it occurred in two, a disjoint member of $\cW$ would violate cross-intersection with one of them. It follows that
+\begin{equation}\label{eq:multiplicity}
+\sum_i|\cA_i|\le k|\cI|+|\cR|.
+\end{equation}
+On two disjoint copies of the ground set, the family $\cD\times\cD$ is hereditary, has $m^2$ members, and has largest star size $mM$. Pick a largest star $\mathcal S$ in the second copy and consider
+\[
+\cJ=(\cI\times\cD)\cup(\cR\times\mathcal S)\subseteq \cD\times\cD.
+\]
+This family is intersecting: if one first component is in $\cI$, the first components meet, while two first components from $\cR$ have intersecting second components in the star. Also $|\cJ|=m|\cI|+M|\cR|$. The symmetric case of Lemma~\ref{lem:pair} on the hereditary square gives
+\begin{equation}\label{eq:core}
+m|\cI|+M|\cR|\le mM .
+\end{equation}
+For $m,M>0$, equations \eqref{eq:multiplicity}--\eqref{eq:core} imply
+\[
+\sum_i|\cA_i|\le
+\begin{cases}
+m,&kM\le m,\\
+kM,&kM\ge m .
+\end{cases}
+\]
+For $M=0$, the family $\cI$ is empty and the multiplicity bound alone gives the stated sum; for $m=0$ all sizes vanish. This proves the sum inequality, and the two attaining configurations are immediate. \qed
+
+
+\section{Arbitrary signed systems and strict EKR}
+Let $\mathcal F$ be a finite family of nonempty subsets of $X$. Empty base sets, if present, are ignored as in Borg's definition. For an integer $k\ge2$, the signed system $\mathcal S_{\mathcal F,k}$ consists of the sets
+\[
+\{(i,p_i):i\in A\},\quad A\in\mathcal F,\quad p_i\in\mathbb Z/k\mathbb Z .
+\]
+Write $\mathcal F(i)=\{A\in\mathcal F:i\in A\}$ and
+\[
+M_i=\sum_{A\in\mathcal F(i)} k^{|A|-1},\qquad M=\max_iM_i.
+\]
+The signed star with centre $(i,a)$ has size $M_i$, independently of the label $a$.
+
+\begin{theorem}[Signed EKR and the strict criterion]\label{thm:signed}
+For every finite base system and every $k\ge2$, an intersecting subfamily of $\mathcal S_{\mathcal F,k}$ has size at most $M$. In a nonvoid signed system, every maximum intersecting family is a largest star if and only if there do not exist three distinct coordinates $i,j,\ell$ such that
+\[
+ k=2,\qquad \mathcal F(i)=\mathcal F(j)=\mathcal F(\ell),\qquad M_i=M .
+\]
+\end{theorem}
+This is the literal strict classification posed in Borg's \cite{Borg07} Conjecture 1.4 and \cite{Borg09} Conjecture 6.1. Borg's $O_{\mathcal F}(i)$ is the class of coordinates having the same incidence family as $i$; the displayed exceptional condition matches it exactly. The weak bound also follows from the weighted extension of Chv\'atal's conjecture (\cite{CLL26}, Proposition 5.3, together with \cite{Borg11}, Lemma 4.3); our independent product-space proof exposes equality.
+
+\subsection{Full cylinders and conditional square mass}
+Let $\cI$ be a nonempty intersecting family of signed rows and let $U$ be the set of full words in $\Omega=(\mathbb Z/k\mathbb Z)^X$ extending at least one row of $\cI$. Equip $\Omega$ with uniform probability. Any two words of $U$ agree somewhere. The $k$ simultaneous cyclic translates of $U$ are pairwise disjoint, because two words differing by a fixed nonzero translate disagree everywhere. Hence, putting $\alpha=\Pr(U)$ and $\beta=1-\alpha$, we have $0<\alpha\le1/k$. Let $h=1_U-\alpha$, and for $A\in\mathcal F$ write $h_A=\mathbb E[h\mid x_A]$ and $a_A$ for the number of rows of $\cI$ with support exactly $A$.
+
+A selected partial word on $A$ has its full cylinder inside $U$, so $h_A=\beta$ on it. Every nonzero cyclic translate of that partial word defines a cylinder entirely outside $U$: each other selected row meets the original at a signed pair, and an extension of its translate cannot match that pair. All $k a_A$ translated partial words including the originals are distinct, since equality of two different translates would make the two original partial words disagree on all of $A$. Consequently
+\begin{equation}\label{eq:signed-lower}
+ \sum_{A\in\mathcal F} k^{|A|}\|h_A\|_2^2\ge
+ |\cI|[\beta^2+(k-1)\alpha^2].
+\end{equation}
+
+\subsection{Orthogonal product components}
+Let $E_i$ be averaging in coordinate $i$. These operators commute and are self-adjoint projections. Put
+\[
+P_T=\prod_{i\in T}(I-E_i)\prod_{i\notin T}E_i,\qquad h_T=P_T h.
+\]
+The $P_T$ are mutually orthogonal projections with sum $I$, by expanding the product of $E_i+(I-E_i)$. Thus $h_\varnothing=0$, $\sum_T\|h_T\|^2=\alpha\beta$, and
+$\|h_A\|^2=\sum_{T\subseteq A}\|h_T\|^2$.
+For any nonempty $T$ and $i\in T$, define
+\[
+W_T=\sum_{A\in\mathcal F:T\subseteq A}k^{|A|}
+\le \sum_{A\in\mathcal F(i)}k^{|A|}=kM_i\le kM.
+\]
+Reordering the finite sums gives
+\begin{equation}\label{eq:signed-upper}
+ \sum_{A\in\mathcal F} k^{|A|}\|h_A\|^2
+ =\sum_{T\ne\varnothing}W_T\|h_T\|^2\le kM\alpha\beta .
+\end{equation}
+Since
+\[
+ \beta^2+(k-1)\alpha^2-k\alpha\beta=(1-k\alpha)(1-2\alpha)\ge0,
+\]
+the two bounds prove $|\cI|\le M$.
+
+If $|\cI|=M>0$, equality forces $\alpha=1/k$. Moreover every $T\ne\varnothing$ with $h_T\ne0$ satisfies $W_T=kM$, and the strictly positive summands then imply
+\begin{equation}\label{eq:incidence}
+ i,j\in T\quad\Longrightarrow\quad
+ M_i=M_j=M,\qquad \mathcal F(i)=\mathcal F(j).
+\end{equation}
+
+\subsection{The equality levels}
+The Hamming operator $R$ replaces every coordinate by a uniformly chosen different label. In one coordinate it is $E_i-(I-E_i)/(k-1)$, so
+\[
+R h_T=\left(-\frac{1}{k-1}\right)^{|T|}h_T.
+\]
+No spectral theorem is required: these are the multiplication rules of the rational kernels $1/k$ and $1_{a=b}-1/k$ in each coordinate. The Hamming-intersection assumption gives
+\[
+0=\langle 1_U,R1_U\rangle
+=\alpha^2+\sum_{T\ne\varnothing}\left(-\frac{1}{k-1}\right)^{|T|}\|h_T\|^2.
+\]
+All nonconstant eigenvalues are at least $-1/(k-1)$, and at $\alpha=1/k$ the lower bound of this expression is exactly zero. Therefore every nonzero $h_T$ attains that eigenvalue. If $k>2$ this means $|T|=1$. For $k=2$ it means $|T|$ is odd; by \eqref{eq:incidence}, absent the three-coordinate maximum-star exception, again $|T|=1$.
+
+In these nonexceptional cases, $1_U=\alpha+\sum_i g_i(x_i)$ is Boolean and additive across coordinates. Two nonconstant summands would yield three distinct sums by varying their labels in increasing function-value order, contradiction. Thus exactly one coordinate matters. As $\alpha=1/k$, $U$ is the single-label cylinder at that coordinate. Every selected partial row must prescribe that label there; otherwise it has an extension outside $U$. Hence $\cI$ is contained in the corresponding star, and equality in cardinality makes it the whole largest star.
+
+Finally, under the exceptional condition, take all partial labelings on bases containing $i$ with at least two of $i,j,\ell$ labelled $0$. Any two share a zero-labelled coordinate of the triple. Half of the labelings of each such base qualify, so the size is $M$. There is no common signed pair: any triple label can be flipped while keeping the other two zero, and labels outside the triple are unconstrained. This gives a nonstar maximum, proving Theorem~\ref{thm:signed}. \qed
+
+\paragraph{Source and verification scope.}
+The mathematical argument is finite and exact. The associated Lean source proves the statements without assuming Chv\'atal's theorem: its pair argument uses rational Walsh identities and rank-one deflation to obtain the squared-entry lower bound, and the tensor is a literal tagged ground. The associated source package gives the strict replay receipt. No claim of publication priority is made; in particular the sum argument is a short consequence of the September 2026 results.
+
+\paragraph{AI assistance and verification.}
+This mathematical work was developed with AI-assisted research and formalization in OpenAI Codex. The supplied proof arguments and Lean source were checked separately, including an independent mathematical and literal-source audit. The reproducibility package contains the exact Lean/mathlib pins, source hashes, isolated replay receipts and final axiom reports. Only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur in the terminal theorem dependencies. No unverified Chv\'atal or signed-EKR theorem is used as a hypothesis. The recent 2026 breakthrough and the older signed-system special cases are explicitly credited; no independent first-resolution claim is made for their already-known consequences.
+
+\begin{thebibliography}{9}
+\bibitem{Borg07} P. Borg, Intersecting systems of signed sets, \emph{Electron. J. Combin.} 14 (2007), R41. \href{https://doi.org/10.37236/959}{DOI 10.37236/959}.
+\bibitem{Borg09} P. Borg, Intersecting sub-families of hereditary families, \emph{J. London Math. Soc.} 79 (2009), 167--185. \href{https://doi.org/10.1112/jlms/jdn062}{DOI 10.1112/jlms/jdn062}.
+\bibitem{Borg11} P. Borg, Conjectures on intersecting families of sets, \emph{European J. Combin.} 32 (2011), 140--145.
+\bibitem{Borg12} P. Borg, Cross-intersecting sub-families of hereditary families, \emph{J. Combin. Theory Ser. A} 119 (2012), 871--881. \href{https://doi.org/10.1016/j.jcta.2011.12.002}{DOI 10.1016/j.jcta.2011.12.002}.
+\bibitem{Borg14} P. Borg, The maximum sum and maximum product of sizes of cross-intersecting families, \emph{European J. Combin.} 35 (2014), 117--130.
+\bibitem{CLL26} F. Chang, H. Liu and M. Liu, A proof of Chv\'atal's conjecture via a sharp correlation inequality, \href{https://arxiv.org/abs/2609.19123}{arXiv:2609.19123} (2026).
+\bibitem{EFF26} D. Ellis, Y. Filmus and E. Friedgut, Chv\'atal's conjecture: a proof from The Book, \href{https://arxiv.org/abs/2609.28404v3}{arXiv:2609.28404v3} (2026), Section 2.
+\bibitem{Keevash26} P. Keevash, On Kahn's flow conjecture, \href{https://arxiv.org/abs/2609.23595}{arXiv:2609.23595} (2026).
+\end{thebibliography}
+\end{document}
