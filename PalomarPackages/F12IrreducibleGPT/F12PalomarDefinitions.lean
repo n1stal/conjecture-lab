@@ -169,14 +169,14 @@ def nonProductOrSwap (T:AB→ₗ[ℝ]AB) : Prop :=
     (¬∀x:AB,T x=swapMove (productMove A B x))
 
 def dynamicsGeometry : Prop :=
-  ∃ (GL:Set (L→ₗ[ℝ]L)) (GJ:Set (AB→ₗ[ℝ]AB)),
-    reversibleGroup localStates GL ∧ reversibleGroup jointStates GJ ∧
-    IsConnected (localCoefficients GL) ∧ IsCompact (localCoefficients GL) ∧
+  ∃ (localGroup:Set (L→ₗ[ℝ]L)) (jointGroup:Set (AB→ₗ[ℝ]AB)),
+    reversibleGroup localStates localGroup ∧ reversibleGroup jointStates jointGroup ∧
+    IsConnected (localCoefficients localGroup) ∧ IsCompact (localCoefficients localGroup) ∧
     (∀a b:L,a∈localStates.extremePoints ℝ→b∈localStates.extremePoints ℝ→
-      ∃T∈GL,T a=b) ∧
-    (∀A B:L→ₗ[ℝ]L,A∈GL→B∈GL→
-      ∃T∈GJ,∀x:AB,T x=productMove A B x) ∧
-    (∃ T∈GJ,∃a∈localStates.extremePoints ℝ,
+      ∃T∈localGroup,T a=b) ∧
+    (∀A B:L→ₗ[ℝ]L,A∈localGroup→B∈localGroup→
+      ∃T∈jointGroup,∀x:AB,T x=productMove A B x) ∧
+    (∃ T∈jointGroup,∃a∈localStates.extremePoints ℝ,
       T (tensor a a)∈jointStates ∧ T (tensor a a)∉separable ∧ nonProductOrSwap T)
 
 def literalF12Counterexample : Prop :=

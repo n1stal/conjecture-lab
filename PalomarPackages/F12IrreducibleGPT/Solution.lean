@@ -55,9 +55,9 @@ theorem statement_composition_geometry : Statement.compositionGeometry := by
 
 theorem statement_dynamics_geometry : Statement.dynamicsGeometry := by
   let h := irreducible_nonquantum_reversible_entanglement
-  let GL : Set (L→ₗ[ℝ]L) := {T | AllowedLocal T}
-  let GJ : Set (AB→ₗ[ℝ]AB) := {T | AllowedJoint T}
-  refine ⟨GL,GJ,?_,?_,?_,?_,?_,?_,?_⟩
+  let localGroup : Set (L→ₗ[ℝ]L) := {T | AllowedLocal T}
+  let jointGroup : Set (AB→ₗ[ℝ]AB) := {T | AllowedJoint T}
+  refine ⟨localGroup,jointGroup,?_,?_,?_,?_,?_,?_,?_⟩
   · exact ⟨h.localIdentity,h.localCompose,h.localInverse,h.localPreserve⟩
   · refine ⟨h.jointIdentity,h.jointCompose,h.jointInverse,?_⟩
     intro T hT x hx
