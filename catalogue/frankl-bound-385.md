@@ -2,7 +2,7 @@
 
 **Jaime Nistal · AI research and formalization: OpenAI Codex**
 
-**Scope.** Every finite nontrivial union-closed family of finite sets over an arbitrary ground type has an element of frequency strictly greater than 0.385000001. The universal infimum is at least 0.385000001. The full half-frequency conjecture remains open. All actual kernel checks and final theorem passed in a staged replay; a second completely cold whole-source Lean replay is not claimed.
+**Scope.** Every finite nontrivial union-closed family of finite sets over an arbitrary ground type has an element of frequency strictly greater than 0.385000001. The universal infimum is at least 0.385000001. The full half-frequency conjecture remains open. All actual kernel checks and final theorem passed in a staged replay; a second completely cold whole-source Lean replay is not claimed. Historical improvement over the preceding reported bound. On 4 December 2026, Asaka Astronage reported a stronger family-wise Lean bound >0.3850905 (Hexagon 2612.00374v1); this result is not the current strongest announced bound.
 
 **Status:** Lean checked; not registered.
 A registry listing is not independent human peer review.
@@ -19,6 +19,7 @@ A registry listing is not independent human peer review.
 ## Statement and platform acknowledgements
 - [Xuyang Peng](https://hexagonmath.org/2612.00255v1) — Preceding strongest announced bound and source techniques. Previous ordinary-uniform announced bound 0.3845212599668; detailed entropy-source credits in the paper.
 - [Frankl union-closed sets conjecture](https://en.wikipedia.org/wiki/Union-closed_sets_conjecture) — Original open problem. The present theorem is an improved lower bound, not the half-frequency conjecture.
+- [Asaka Astronage](https://hexagonmath.org/2612.00374v1) — Later stronger reported bound. Published 4 December 2026, reports Lean-verified family-wise >0.3850905. Later work, not a premise or source of our earlier proof.
 
 ## Lean declarations
 
