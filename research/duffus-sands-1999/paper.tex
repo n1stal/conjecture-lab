@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The optimal Duffus--Sands exponential mean and its large-lattice limit}
+\author{Jaime Nistal\\\small Conjecture Lab\\\small AI-assisted mathematical research by OpenAI Codex}
+\date{4 December 2026\\\small Mathematical proof with a formally verified companion}
+\begin{document}
+\maketitle
+\begin{abstract}
+Duffus and Sands (1999) proved that the exponential mean of the sizes of the prime filters of any finite distributive lattice is at least half the lattice size, with exponential base $4$. They asked for the optimal base, known to be at least $1.615917973\ldots$, and whether each fixed base greater than $1$ works for all sufficiently large lattices. We answer both questions. The optimal universal base is precisely their stated lower bound, the square of the unique real root $q>1$ of $3q^8-4q^7+1=0$. Every fixed base greater than $1$ works above a cardinality threshold depending on that base alone. The proof counts lifts of ideals after deleting the minimal elements of the join-irreducible poset. This gives a lower bound on the summed minimal-element filter excesses; a short classification of the residual chain cases proves sharpness. The results concern distributive lattices, not the separate general-lattice problem or Frankl's full conjecture.
+\end{abstract}
+\section{Statement}
+If $L$ is a finite distributive lattice, let $J(L)$ denote its set of join-irreducible elements and let
+\[
+u(a)=|\{x\in L:a\le x\}|.
+\]
+Duffus and Sands~\cite[p.~98, Eq.~(7) and the final two problems]{DS} ask about the inequality
+\begin{equation}\label{eq:source}
+\sum_{a\in J(L)}c^{u(a)}\ge |J(L)|c^{|L|/2}.
+\end{equation}
+Their Theorem~1 proves it for $c=4$. The lower-bound example in their final section is the three-dimensional Boolean lattice with one extra greatest element.
+\begin{theorem}\label{thm:sharp}
+Let $q_0$ be the unique real root greater than $1$ of $3q^8-4q^7+1=0$. For $c>1$, inequality~\eqref{eq:source} holds for every finite distributive lattice if and only if $c\ge q_0^2$.
+\end{theorem}
+\begin{theorem}\label{thm:asymp}
+For every fixed $c>1$ there is an integer $M(c)$ such that~\eqref{eq:source} holds for every finite distributive lattice $L$ with $|L|\ge M(c)$.
+\end{theorem}
+Our argument actually bounds the sub-sum over the minimal join-irreducibles in Theorem~\ref{thm:asymp}.
+\section{Order-ideal counts}
+By Birkhoff representation, $L$ is the lattice of the order ideals of the finite poset $P=J(L)$. Write $m$ for the number of ideals, $M$ for the minimal elements of $P$, $r=|M|$, $Q=P\setminus M$, and $d=|Q|$. For minimal $a$ set
+\[
+\delta_a=2u(a)-m.
+\]
+Deleting or adding $a$ bijects ideals not containing $a$ with ideals containing $a$ but no strict successor of $a$. Thus $\delta_a$ counts the ideals containing a strict successor of $a$; in particular it is nonnegative.
+
+\begin{lemma}\label{lem:lift}
+One has $\sum_{a\in M}\delta_a\ge rd$. If $Q$ is not a chain, then $\sum_{a\in M}\delta_a\ge r(d+1)$.
+\end{lemma}
+\begin{proof}
+For an ideal $K$ of $Q$ define $R(K)=\{a\in M:\exists b\in K,\ a\le b\}$ and $t(K)=|R(K)|$. The ideals of $P$ whose intersection with $Q$ equals $K$ consist of $K$, the required minima $R(K)$, and an arbitrary subset of the other minima. Hence $K$ has exactly $2^{r-t(K)}$ lifts. Counting all minimal-element surplus incidences gives
+\begin{equation}\label{eq:lift}
+\sum_{a\in M}\delta_a
+=\sum_{K\text{ ideal of }Q} t(K)2^{r-t(K)}.
+\end{equation}
+If $K$ is nonempty, then $1\le t(K)\le r$, and
+$t(K)2^{r-t(K)}\ge t(K)(1+r-t(K))\ge r$.
+The $d$ distinct principal ideals of $Q$ are nonempty. If two elements of $Q$ are incomparable, the union of their principal ideals is nonprincipal. This gives the additional contribution.
+\end{proof}
+
+Put $q=\sqrt c>1$. The normalized inequality is
+\begin{equation}\label{eq:S}
+ S_P(q):=\sum_{a\in P}q^{2u(a)-m}\ge r+d.
+\end{equation}
+We use two elementary estimates: Bernoulli's inequality $q^z\ge1+z(q-1)$ for every integer $z$ and $q\ge1$, and the resulting discrete supporting line
+\begin{equation}\label{eq:tangent}
+q^j\ge q^b+(j-b)(q-1)q^b\qquad (j,b\in\mathbb Z).
+\end{equation}
+For negative $z=-h$, Bernoulli follows by applying the ordinary inequality to $q^{-1}$ and noting $q^{-1}-1\ge1-q$.
+
+\begin{lemma}\label{lem:transport}
+If $z_1,\ldots,z_N$ are integers and $\sum_i p^{z_i}\ge N$ at some $p>1$, then $\sum_i q^{z_i}\ge N$ for every $q\ge p$.
+\end{lemma}
+\begin{proof}
+For each integer $z$, the secant slope $(q^z-1)/(q-1)$ is nondecreasing for $q>1$. For $z\ge0$ it equals $\sum_{j=0}^{z-1}q^j$, and for $z<0$ it equals $-\sum_{j=z}^{-1}q^j$. Sum these identities.
+\end{proof}
+
+\section{All sufficiently large lattices}
+We first prove Theorem~\ref{thm:asymp}. When $r(q-1)\ge1$, Lemma~\ref{lem:lift} and Bernoulli give
+\[
+\sum_{a\in M}q^{\delta_a}\ge r+(q-1)rd\ge r+d.
+\]
+Otherwise $r$ is bounded in terms of $q$. The arithmetic-geometric mean inequality and Lemma~\ref{lem:lift} give
+\[
+\sum_{a\in M}q^{\delta_a}\ge r q^d .
+\]
+For all sufficiently large $d$ this is at least $r+d$, uniformly over the finitely many positive integers $r<1/(q-1)$. Since $m\le2^{r+d}$, a threshold on $m$ suffices. The empty poset is trivial.
+
+For completeness, an explicit integer threshold is available without using asymptotic notation. Choose $N,R\ge1$ such that $q^j-1\ge j$ for integers $j\ge N$ and $R(q-1)\ge N$. Set $M(c)=N2^{NR}$. To see this directly, charge to each nonminimal $b$ having a minimal predecessor $a$ with $\delta_a\ge N$ one unit of excess $q^{\delta_a}-1$. Each such $a$ has at most $\delta_a$ successors (their distinct principal ideals contribute to its surplus). For every other nonminimal $b$, all its minimal predecessors have surplus below $N$. Let their number be $r_b$. Then $u(b)<N$ and $|\downarrow b|\le Nr_b$. The injection
+\[
+I\longmapsto(I\cup\downarrow b,I\cap\downarrow b)
+\]
+from all ideals into the product of ideals containing $b$ and subsets of $\downarrow b$ gives $m\le u(b)2^{Nr_b}<N2^{Nr_b}$. Thus $r_b\ge R$ when $m\ge M(c)$. Split this remaining unit charge equally among the $r_b$ predecessors. Any small positive-surplus minimal element receives at most $N/R\le q-1\le q^{\delta_a}-1$. All nonminimal elements are paid, and zero-surplus minima receive nothing. This proves the stronger minimal-sum inequality.
+
+\section{The exact optimal base}
+Write $q_0>1$ for the unique root of
+\[
+ 3q+q^{-7}=4.
+\]
+Its existence and uniqueness follow from
+\[
+ 3q+q^{-7}-4=(q-1)\left(3-\sum_{j=1}^{7}q^{-j}\right).
+\]
+The sum on the right decreases strictly from $7$ to $0$. At $p_1=127/100$ it is greater than $3$ by exact rational substitution. Thus $q_0>p_1>5/4$. If $P$ consists of three incomparable minima and one common greatest element, its nine ideals have filter sizes $5,5,5,1$, and $S_P(q)=3q+q^{-7}$. This is the authors' lower-bound example; it fails for $1<q<q_0$.
+
+We prove the upper bound~\eqref{eq:S} for $q\ge q_0$ by induction on $|P|$. If $d=0$, every element is minimal and the conclusion follows already from $\delta_a\ge0$. If $r=1$, the unique minimum is below every other element. Remove it, so the remaining poset has $m-1$ ideals and the same upper counts for its elements. By induction,
+\[
+S_P(q)=q^{m-2}+\frac{S_Q(q)}q\ge q^d+\frac dq\ge d+1,
+\]
+using $m\ge |P|+1=d+2$ and Bernoulli. When $r\ge4$, the argument above with $r(q-1)\ge1$ suffices.
+
+For $r=2,3$, Lemma~\ref{lem:lift} and~\eqref{eq:tangent} give $\sum_{a\in M}q^{\delta_a}\ge r q^d$. At $q\ge p_1$ this pays $r+d$ for $r=2,d\ge6$ and $r=3,d\ge3$. The initial inequalities $2p_1^6\ge8$ and $3p_1^3\ge6$ are rational arithmetic; induction uses $(p_1-1)(r+d)\ge1$. If $Q$ is not a chain, then $d\ge2$ and the strengthened bound $r q^{d+1}$ pays $r+d$ also in the remaining cases: for $r=2$ begin with $2p_1^3\ge4$ and induct, and for $r=3,d=2$ use $3p_1^3\ge5$.
+
+It remains to treat two minima and a chain $Q$ of length $1\le d\le5$, or three minima and a chain of length $1\le d\le2$.
+
+\subsection{Two minima}
+Order the nonminimal chain $b_1<\cdots<b_d$. Let $l$ of its elements have one minimal predecessor, the others having both. By nesting of predecessor sets these form an initial segment, with a common sole predecessor if nonempty. The lift counts in~\eqref{eq:lift} are $2$ on that segment and $1$ thereafter. Consequently
+\[
+m=4+d+l,\qquad (\delta_{a_1},\delta_{a_2})=(d+l,d-l),\qquad u(b_1)=d+l.
+\]
+At $p=5/4$, if $l\ge1$ then $p^l+p^{-l}\ge p+p^{-1}$, and hence
+\[
+S_P(p)\ge p^{d+1}+p^{d-1}+p^{d-3}\ge d+2.
+\]
+For $l=0$ all lift counts are $1$; the first two nonminimal upper counts are $d$ and $d-1$ (the latter when $d\ge2$), so
+\[
+S_P(p)\ge 2p^d+p^{d-4}+\mathbf1_{d\ge2}p^{d-6}\ge d+2.
+\]
+Each last comparison is one of the five rational substitutions $d=1,2,3,4,5$; the exact inequalities are displayed in the accompanying scalar proof source. Lemma~\ref{lem:transport}, applied to the full sum $S_P$, extends the conclusion to $q\ge q_0$.
+
+\subsection{Three minima}
+Suppose first that some nonminimal chain element has fewer than all three minimal predecessors. Its principal lift contribution to~\eqref{eq:lift} is $4$ rather than $3$, so $\sum\delta_a\ge3d+1$. By~\eqref{eq:tangent},
+\[
+\sum_{a\in M}q^{\delta_a}\ge 3q^d+(q-1)q^d=2q^d+q^{d+1}\ge d+3
+\]
+for $d=1,2$ and $q\ge5/4$. Otherwise every nonminimal element requires all three minima. Then $m=8+d$ and all three minimal surpluses equal $d$. If $d=1$ the normalized sum is exactly $3q+q^{-7}\ge4$. If $d=2$ the nonminimal upper counts are $2$ and $1$, and
+\[
+S_P(5/4)=3(5/4)^2+(5/4)^{-6}+(5/4)^{-8}>5
+\]
+by rational arithmetic. Apply Lemma~\ref{lem:transport}. This proves the induction and completes the exact sharp upper bound.
+
+\section{Scope and verification}
+Theorems~\ref{thm:sharp}--\ref{thm:asymp} answer the two final problems on p.~98 of~\cite{DS}. We credit Duffus and Sands for the nine-element lower witness and minimal-surplus counting idea. The separate general-lattice equation (3) and Frankl's conjecture remain open. Both literal finite-lattice statements have been independently mathematically audited and formally proved in Lean~4.36.0 against pinned Mathlib. A clean isolated replay rebuilt all twelve project modules and two pinned dependencies with byte-identical objects, using only Lean's three standard axioms. The accompanying source and manifest identify the exact declarations and replay receipts; this is not a certification of publication priority.
+
+\begin{thebibliography}{9}
+\bibitem{DS} D. Duffus and B. Sands, An inequality for the sizes of prime filters of finite distributive lattices, \emph{Discrete Mathematics} 201 (1999), 89--99. \href{https://doi.org/10.1016/S0012-365X(98)00313-6}{DOI: 10.1016/S0012-365X(98)00313-6}. \href{https://www.math.emory.edu/~dwight/papers/10-DS-Inequality.pdf}{Author's reprint}.
+\end{thebibliography}
+\end{document}
