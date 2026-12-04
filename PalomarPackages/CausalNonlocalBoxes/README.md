@@ -58,3 +58,8 @@ by our three-box example. Credit Barrett et al. (2005),
 
 Substantial AI assistance by OpenAI Codex in proof discovery,
 formalization, auditing and writing. Author: Jaime Nistal.
+
+Independent comparison adapter note (2026-12-04): the single `gTarget`
+definition in the Challenge and adapted MonodromyTape now writes its classical
+propositional decidability argument explicitly. This is definitionally equal
+to the original if-expression; all underlying theorem proof bodies are unchanged.

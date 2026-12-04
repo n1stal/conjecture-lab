@@ -36,7 +36,8 @@ def gPairMass (μ:M)(P:Ω → GProtocol d X Y A)(x:X)(y:Y)(n:ℕ)(a b:A):ℝ≥0
 variable [Fintype X][Fintype Y][Fintype A]
 
 def gTarget (π:X → Y → Equiv.Perm A)(x:X)(y:Y)(a b:A):ℝ≥0∞ :=
-  if b=π x y a then 1/(Fintype.card A:ℝ≥0∞) else 0
+  @ite ℝ≥0∞ (b=π x y a) (Classical.propDecidable (b=π x y a))
+    (1/(Fintype.card A:ℝ≥0∞)) 0
 
 /-- Literal exact uniform permutation law, including arbitrary ordinary
 tapes and unbounded-in-advance almost-sure finite local stopping. -/
