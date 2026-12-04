@@ -21,6 +21,7 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySimpa false
 set_option linter.unnecessarySeqFocus false
+set_option linter.style.haveILetI false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 4096
 
@@ -69,7 +70,12 @@ theorem max_actual (d:ℕ) (hd:3≤d) :
       ¬OnePR (Fin N) (Fin N) (fun x y a b=>Born (Fin d) (fun _=>1) (A x a) (B y b)) := by
   classical
   let X := BinaryOnePR.DirD d
-  letI : Nonempty X := ⟨⟨fun _=>6,⟨⟨0,by omega⟩,by decide⟩⟩⟩
+  let i0 : Fin d := ⟨0,by omega⟩
+  have hnonzero : ∃ i : Fin d, (fun _ : Fin d => (6 : Fin 11)) i ≠ 5 := by
+    refine ⟨i0,?_⟩
+    change (6 : Fin 11) ≠ 5
+    decide
+  letI : Nonempty X := ⟨⟨fun _=>6,hnonzero⟩⟩
   let N := Fintype.card X
   let E : X ≃ Fin N := Fintype.equivFin X
   let A : Fin N→Bool→Matrix (Fin d) (Fin d) ℂ :=
@@ -127,7 +133,15 @@ theorem unequal_actual (n:ℕ)(q:ℝ)(r:Fin n→ℝ)(hq:0<q)(h1:q<1) :
   apply hno
   change AllPartialPR.OnePR (fun x y a b=>
     Born _ (BinaryOnePR.blockAmp q r) (A x a) (B y b)) at hs
-  simpa only [born_bridge,A,B,BinaryOnePR.unequalTarget] using hs
+  have he :
+      (fun (x : AllPartialPR.AInput N (2*m)) (y : AllPartialPR.BInput N (2*m)) (a b : Bool) =>
+        Born (BinaryOnePR.BlockI n) (BinaryOnePR.blockAmp q r) (A x a) (B y b)) =
+          BinaryOnePR.unequalTarget q r N m := by
+    funext x y a b
+    rw [born_bridge]
+    simp only [A,B,BinaryOnePR.unequalTarget]
+  rw [he] at hs
+  exact hs
 
 end GisinExpandedBridge
 
