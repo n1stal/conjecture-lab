@@ -9,23 +9,25 @@
   "results": [
     {
       "id": "a38-qsp-newton",
-      "title": "Symmetric quantum signal processing: undamped Newton fails at arbitrarily small target norm",
-      "statement": "Full negative answer to the Newton branch of Open Quantum Problems A38 and the 2026 Lin ICM global-convergence question. For every ε>0 an admissible nonzero even real polynomial of exact degree 2m has sup norm below min(ε,1), the actual reduced Chebyshev response map satisfies F(0)=0, DF(0)=2I, its unique first Newton step is c/2, the physical complex QSP response equals 1 at x=1/√2, and the next undamped Newton linear system is inconsistent for every direction. Actual matrices, finite Chebyshev sampling inverse, true Fréchet derivative, and explicit Rudin–Shapiro/sideband construction in 13 strict fresh modules, only standard axioms, two independent mathematical and raw audits. No FPI, residual-aware damping, or general solver failure claim.",
-      "kind": "Full original Newton convergence question, arbitrarily small radius counterexamples",
+      "title": "Symmetric quantum signal processing: counterexamples to both global iterative convergence guarantees",
+      "statement": "Full negative answers to the two global maximal-solution convergence questions in Open Quantum Problems A38. Newton fails for admissible even targets of arbitrarily small sup norm: the first true update reaches physical response 1 and the second Jacobian solve is inconsistent. Zero-start fixed-point iteration has an admissible even degree-six target whose physical matrix sequence cannot approach the normalized maximal solution, even along a subsequence or wrapped phase lifts. Fresh strict 63-module source-only replay, actual complex matrices and unique Chebyshev coefficient map, standard axioms only, two independent raw mathematical audits. No residual divergence claim for FPI, and no claim against damping or alternative algorithms. Prior numerical FPI failures credited.",
+      "kind": "Full grouped Newton and fixed-point original convergence questions",
       "original_sources": [
         {
           "url": "https://arxiv.org/abs/2510.00443v2",
-          "location": "Lin Lin, 2026 ICM survey §9; Dong–Lin–Ni–Wang arXiv:2307.12468v1 Algorithm 3.1; OQP A38 Newton branch"
+          "location": "Lin ICM 2026 §9; Dong–Lin–Ni–Wang arXiv:2307.12468 Algorithm 3.1 and 2209.10162 Algorithm 1; OQP A38 both branches"
         }
       ],
-      "commit": "91ffd3eec56c337974d175d146fde7cf0c79a673",
-      "project": "research/a38-qsp-newton",
+      "commit": "fb47c5b20d27165dfd1f417dcef00d1fc4e347b7",
+      "project": "research/a38-qsp-iterations",
       "publication_date": "2026-12-04",
-      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/91ffd3eec56c337974d175d146fde7cf0c79a673/research/a38-qsp-newton/README.md",
-      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/91ffd3eec56c337974d175d146fde7cf0c79a673/research/a38-qsp-newton/lean/Solution.lean",
-      "source_url": "https://github.com/n1stal/conjecture-lab/tree/91ffd3eec56c337974d175d146fde7cf0c79a673",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/fb47c5b20d27165dfd1f417dcef00d1fc4e347b7/research/a38-qsp-iterations/README.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/fb47c5b20d27165dfd1f417dcef00d1fc4e347b7/research/a38-qsp-iterations/lean/FPIRawStatement.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/fb47c5b20d27165dfd1f417dcef00d1fc4e347b7",
       "theorems": [
-        "A38.newton_failure_arbitrarily_small"
+        "A38.newton_failure_arbitrarily_small",
+        "A38FPI.fpi_failure_physical_maximal_degree_six",
+        "A38FPIRegistry.palomar_fpi_result"
       ],
       "verification_status": "local_lean_checked",
       "preflight_url": null,
@@ -41,7 +43,7 @@
           "name": "Lin Lin",
           "role": "Original ICM open Newton convergence question",
           "url": "https://arxiv.org/abs/2510.00443v2",
-          "note": "ICM 2026 §9, DOI 10.1137/25M1806120; the Newton branch is refuted, not FPI."
+          "note": "ICM 2026 §9, DOI 10.1137/25M1806120; original Newton question."
         },
         {
           "name": "Dong, Lin, Ni and Wang",
@@ -53,10 +55,34 @@
           "name": "Open Quantum Problems",
           "role": "A38 question catalogue",
           "url": "https://openquantumproblems.com/p/A38",
-          "note": "Newton-only scope, no FPI claim."
+          "note": "Both original global convergence branches to the maximal solution are addressed; other solvers and residual convergence are not claimed."
+        },
+        {
+          "name": "Dong, Lin, Ni and Wang",
+          "role": "Original fixed-point iteration and proven small-coefficient regime",
+          "url": "https://arxiv.org/abs/2209.10162v3",
+          "note": "Algorithm 1; half-step and zero start, prior ℓ¹ guarantee retained."
+        },
+        {
+          "name": "Ni and Ying",
+          "role": "Prior numerical FPI failure in coherent regime",
+          "url": "https://arxiv.org/abs/2410.06409v2",
+          "note": "Numerical failures credited; new theorem distinguishes exact maximal-branch separation."
         }
       ],
       "prior_versions": [
+        {
+          "commit": "91ffd3eec56c337974d175d146fde7cf0c79a673",
+          "project": "research/a38-qsp-newton",
+          "proof": "README.md",
+          "lean": "lean/Solution.lean",
+          "theorems": [
+            "A38.newton_failure_arbitrarily_small"
+          ],
+          "preflight": null,
+          "title": "Original Newton-only paper and strict proof (immutable)",
+          "paper": "https://github.com/n1stal/conjecture-lab/blob/91ffd3eec56c337974d175d146fde7cf0c79a673/papers/a38-qsp-newton/paper.pdf"
+        },
         {
           "commit": "ab3dc274a39f0982475c73ca3077025f01cac033",
           "project": "PalomarPackages/A38QSPNewton",
@@ -5744,11 +5770,11 @@
   "problem_groups": [
     {
       "id": "a38-qsp-newton",
-      "title": "Symmetric quantum signal processing: undamped Newton fails at arbitrarily small target norm",
+      "title": "Symmetric quantum signal processing: counterexamples to both global iterative convergence guarantees",
       "members": [
         "a38-qsp-newton"
       ],
-      "scope": "Full original Newton convergence question, arbitrarily small radius counterexamples"
+      "scope": "Full grouped Newton and fixed-point original convergence questions"
     },
     {
       "id": "eccles-union-closed-weight-stability",
