@@ -21,9 +21,9 @@
 \newcommand{\U}{\mathcal U}
 \newcommand{\I}{\mathcal I}
 \newcommand{\loss}{\operatorname{loss}}
-\title{Linear stability for the union-closed size problem\\at every cardinality}
+\title{Linear stability for union-closed size\\and dense Frankl-complete configurations}
 \author{Jaime Nistal}
-\date{3 December 2026\\[2mm]\small Private manuscript; main theorem formally verified}
+\date{4 December 2026\\[2mm]\small Private manuscript; stability and dense-core theorems formally verified}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -39,10 +39,13 @@ The proof uses a first rising compression to localize the support,
 a second rise with the exterior coordinates first to control the
 weight of discarded rows, and a rooted compression to align the
 literal extremizer. We give an elementary downset-specific reconstruction
-of the needed edge-isoperimetric stability input. An additional
-dense-configuration criterion implies the exact Frankl half-frequency
-property for all families sufficiently close to the minimum in weight.
-This last conclusion is restricted to the near-minimum class.
+of the needed edge-isoperimetric stability input. An independently
+useful relative rising-map estimate yields a sharp
+uniform-weight Frankl-complete density threshold of $2/3$. A stability
+argument then improves the existential threshold strictly below $2/3$
+for every union-closed extension of a marked dense configuration.
+This also gives the exact half-frequency conclusion near the weight
+minimum, but does not settle the unrestricted Frankl conjecture.
 \end{abstract}
 
 \section{Introduction and statement}
@@ -406,99 +409,208 @@ least \(2^t\) rows, so the symmetric difference is at least
 Take both \(k\) and \(t\) to infinity to get excess tending to
 infinity and relative excess tending to zero.
 
-\section{An exact half-frequency neighbourhood of the optimum}
+\section{Relative rising and dense Frankl-complete configurations}
 
-The following independent criterion uses the actual absorption of
-pure-cube rows into every exterior fibre.
+The ambient density theorem of Balla, Bollob\'as and Eccles was
+strengthened in the existence sense by Eccles \cite{Eccles} and later
+by Karpas \cite{Karpas} to families of density below $1/2$. Here we
+consider a different requirement: the abundant element is to lie in a
+specified pure subconfiguration of an arbitrary larger union-closed
+family, regardless of the density of the larger family. First we
+refine the localized rising-map argument of Rodaro \cite[Theorem 3]{Rodaro}.
 
-\begin{theorem}[Dense pure-cube configuration]\label{thm:dense}
-Let \(J\) be nonempty. If a union-closed family \(\F\) contains at
-least \(3\cdot2^{|J|}/4\) of the pure rows in \(\Pow(J)\), then
-\[
-\sum_{A\in\F}|A\cap J|\ge |J||\F|/2.
-\]
-In particular one element of \(J\) occurs in at least half of \(\F\).
-\end{theorem}
-
+\begin{lemma}[Relative average-size bound]\label{lem:relative}
+Let $G\subseteq\Pow(J)$ be union-closed, $a=|G|>0$, and let $H$ be a
+nonempty upper ideal in $G$ under inclusion, of cardinality $h$.
+Put $n=|J|$, $M=2^n$. For every integer $0\le k\le n$,
+\begin{equation}
+a(k+1)h\le a\bigl(\wt(H)+W(h)\bigr)+2^k h.                 \label{eq:relative-int}
+\end{equation}
+In particular
+$\wt(H)/h\ge \log_2 a-\tfrac12\log_2 h$.
+\end{lemma}
 \begin{proof}
-Put \(n=|J|\), \(M=2^n\), and
-\(\C=\F\cap\Pow(J)\), a union-closed family missing at most \(M/4\)
-cube rows. In any fixed exterior trace, the stripped nonempty family
-\(D\subseteq\Pow(J)\) is union-closed, and for every \(A\in D\)
-and \(S\in\C\) we have \(A\cup S\in D\).
-It suffices to show \(2\wt(D)\ge n|D|\).
+Use one global rising map $\phi:G\to U$ onto an upset in $\Pow(J)$.
+The ambient upper hull $E=\{B\subseteq J:\exists A\in H,\ A\subseteq B\}$
+satisfies $\phi(H)=U\cap E$: if an original member of $H$ is contained
+in $\phi(A)$, the maximal native containment property of the rise
+implies it is contained in $A$, hence $A\in H$. The converse follows
+from $A\subseteq\phi(A)$. Harris's inequality \cite{Harris} gives
+$a|E|\le M h$. All disjoint intervals $[A,\phi(A)]$, $A\in H$, lie in $E$.
+Write $r_A=|\phi(A)\setminus A|$, $d=\sum_H r_A$, and let $D$ be the
+bitwise reflection of $\phi(H)$, a downset of $h$ members. Then
+\begin{equation}
+a\sum_{A\in H}2^{r_A}\le M h,\qquad
+nh=\wt(H)+\wt(D)+d,\qquad \wt(D)\le W(h).                 \label{eq:rel-ledger}
+\end{equation}
+For $\ell=n-k$, the elementary integer bound
+$2^\ell(r+1)\le \ell 2^\ell+2^r$ holds for every nonnegative
+integer $r$ (the line through the adjacent exponential values at
+$\ell,\ell+1$; for $\ell=0$ use $1+r\le2^r$). Summation in
+\eqref{eq:rel-ledger} and division by $2^\ell$ yields
+\eqref{eq:relative-int}. Alternatively Jensen gives
+$d/h\le \log_2(M/a)$, and the downset entropy inequality
+$W(h)\le(h/2)\log_2 h$ gives the stated continuous consequence.
+\end{proof}
 
-For every nonempty upset \(U\) in this cube, there is a coupling of
-two fair product rows \(S,T\) whose union is uniform on \(U\).
-Indeed, induct on the dimension. If the uniform \(U\)-bit has
-presence probability \(p\ge1/2\), assign joint bit probabilities
+\begin{theorem}[Sharp uniform dense-core threshold]\label{thm:dense}
+Let $J$ be nonempty. If a finite union-closed family $\F$ contains
+at least $(2/3)2^{|J|}$ of the pure rows in $\Pow(J)$, then
 \[
-(00,10,01,11)=(1-p,p-1/2,p-1/2,1-p),
+\sum_{A\in\F}|A\cap J|\ge \tfrac12 |J||\F|.
 \]
-and use the inductive coupling on the remaining upset slice
-specified by the union bit. The absent slice is omitted if empty.
-Both complete input marginals are fair products and the union
-has the required slice law. Therefore
-\(|U\setminus\C|\le |U|/2\) by closure and the union bound.
+In particular one element of $J$ occurs in at least half of $\F$.
+The constant $2/3$ is best possible for this uniform-weight inequality,
+even for families supported on $J$ itself.
+\end{theorem}
+\begin{proof}
+Set $n=|J|$, $M=2^n$, $C=\F\cap\Pow(J)$. For each nonempty
+exterior trace fibre, let $H\subseteq\Pow(J)$ be its stripped rows.
+It is union-closed, and $H\vee C\subseteq H$ by actual union closure
+of $\F$. Thus $G=H\cup C$ is union-closed and $H$ is an upper ideal.
+Put $a=|G|$, $h=|H|$. If $h\ge 2M/3$, the ambient mean-weight theorem
+of Balla--Bollob\'as--Eccles applies. For completeness, the elementary
+colex bound
+\begin{equation}
+2W(t)\le j t\quad\text{if }3t\le 2^{j+2}                 \label{eq:third}
+\end{equation}
+follows by induction in $j$ using \eqref{eq:dyadic}: for $t\le2^j$
+use the ordinary downset bound on a $j$-cube; otherwise subtract
+$2^j$ and reduce the dimension by two. With $t=M-h$, the complement
+of $H$ is simply rooted and has weight at most $W(t)+t\le nt/2$.
+This proves the ambient assertion (the dimensions zero and one are
+immediate).
 
-Rise \(D\) onto an upset \(U\) with \(m=|D|\).
-Write \(r_A=|u(A)\setminus A|\), \(d=\sum_A r_A\), \(s=\#\{A:r_A>0\}\).
-Every noninitial point of every rising interval lies outside \(\C\):
-otherwise absorption by its own lower endpoint would make it
-a second \(D\)-row in that interval, impossible. Hence
+If $h<2M/3$, then $2W(h)\le(n-1)h$ by \eqref{eq:third}. Since
+$a\ge|C|\ge2M/3$, the interval bound \eqref{eq:rel-ledger} and
+$1+r\le2^r$ give $d\le h/2$. Hence $\wt(H)\ge nh/2$ also in this
+case. Summing over the actual exterior traces gives the result.
+
+For sharpness, for every $n\ge3$ let $b=\lceil M/3\rceil$ and take
+$F=\Pow(J)\setminus(\{x\}+\I(b))$, with the colex segment on
+$J\setminus\{x\}$. This is union-closed and uses all of $J$:
+all the other singletons occur, and $b<M/2$ guarantees a row
+containing $x$. Its density $|F|/M$ is less than $2/3$ by at most
+$2/(3M)$. Put $R_n(b)=W(b)-(n-2)b/2$. The integer identity
+$\lceil2^n/3\rceil=2^{n-2}+\lceil2^{n-2}/3\rceil$ and
+\eqref{eq:dyadic} imply
+$R_n(\lceil2^n/3\rceil)=R_{n-2}(\lceil2^{n-2}/3\rceil)>0$,
+starting from $n=2,3$ where it equals $1,1/2$, respectively.
+The complement weight calculation now gives
+$\wt(F)-n|F|/2=-R_n(b)<0$. These are counterexamples only to the
+uniform average-size requirement, not to the existence of an
+abundant element.
+\end{proof}
+
+\begin{theorem}[Existential dense-core threshold below $2/3$]\label{thm:dense-less}
+There is an absolute $\varepsilon>0$ with the following property.
+For every nonempty marked ground $J$, every family $C\subseteq\Pow(J)$
+of density at least $2/3-\varepsilon$ is a configuration such that
+\emph{every} finite union-closed extension $\F\supseteq C$ has an
+abundant element in $J$. No closure assumption on $C$ is needed;
+the pure core $\F\cap\Pow(J)$ can only be larger. One explicit choice
+is
 \[
-H=\sum_A(2^{r_A}-1)\le M/4,\qquad d\le H.
+\lambda=18+12L,\qquad
+\varepsilon=\bigl(288(R+1)(\lambda+1)\bigr)^{-1},
 \]
-Every shifted top is outside \(\C\), so \(2s\le m\). Also
-\(\wt(D)=\wt(U)-d\).
-
-If \(m\le M/2\), put \(q=2^r\le m<2q\), \(m=q+c\), and
-\(j=n-r-1\ge0\).
-For \(j=0\), \(m=M/2\) and \(2d\le M/2=m\).
-For \(j\ge1\), \(2^j r_A\le(j-1)2^j+2^{r_A}\) on every shifted row.
-Sum and use \(2s\le m\), \(H\le M/4=2^{j-1}q\) to get
+where $L,R$ are the constants in Lemmas \ref{lem:hered} and
+\ref{lem:root}.
+\end{theorem}
+\begin{proof}
+Replace $C$ by the actual pure core, which is union-closed. Let
+$n=|J|$, $M=2^n$. The case $n=1$ is immediate, since the density
+assumption then supplies the singleton. Suppose all elements of $J$
+are nonabundant. Some actual exterior fibre $H$ has
+$\wt(H)<nh/2$, where $h=|H|>0$. As above, it is union-closed and
+absorbs $C$; use the relative ledger \eqref{eq:rel-ledger} with
+$G=H\cup C$, $a=|G|$, $V=\phi(H)$, $U=\phi(G)$, and reflected
+$D$ of $V$. Necessarily $h\le a<2M/3$, by the preceding proof
+(which only needs $a\ge2M/3$ for the relative band).
+Write $d=\sum_H r_A$, $s=\#\{A:r_A>0\}$, and
+$e=W(h)-\wt(D)\ge0$. Since $a\ge(2/3-\varepsilon)M$ and
+$\varepsilon\le1/24$, the same bounds give
+\begin{equation}
+\tfrac12h<d\le(\tfrac12+3\varepsilon)h,
+\qquad e\le3\varepsilon h,
+\qquad s\ge(\tfrac12-3\varepsilon)h.                    \label{eq:saturation}
+\end{equation}
+Indeed $2W(h)\le(n-1)h$, and $h+2e<2d$ by the bad mean.
+The sum of interval volumes is at most $Mh/a$; now use
+$1+r\le2^r$ and $2r\le 2^r$ (the latter for shifted rows, with
+unshifted rows counted separately). In addition
+$(n-1)h-2W(h)\le6\varepsilon h$. If $h\le M/4$ the ordinary
+colex bound contradicts this. If $M/4<h\le M/2$, put $b=M/2-h$.
+Reflection \eqref{eq:reflect} on the $(n-1)$-cube gives
 \[
-2^j(2d)\le((j-1)2^j+1)m+2^jq
-\le2^j((j-1)m+2q),
+(n-1)h-2W(h)=(n-1)b-2W(b)\ge b.
 \]
-since \(m<2q\le2^jq\).
-The reflected upset is a downset of \(m\) rows; also
-\(W(m)=W(q)+W(c)+c\le rm/2+c\).
-Thus \(2\wt(U)-nm\ge nm-2W(m)\ge(j-1)m+2q\), which pays \(2d\).
-At \(j=0\) the margin is exactly \(m\).
+Hence in all cases $(M/2-h)_+\le3\varepsilon M$.
 
-If \(M/2<m<2M/3\), the set complement of \(U\) is a downset of
-size \(b=M-m=M/4+c\), with \(0\le c\le M/4\).
-Equation \eqref{eq:dyadic} implies
-\(nb-2W(b)=M/2+(n-2)c-2W(c)\ge M/2\).
-Consequently \(2\wt(U)-nm\ge M/2\ge2d\).
+By hereditary stability, $D$ differs from an ordered colex segment
+of $h$ rows on either side by at most $Le$. Let $y$ be its most
+significant coordinate. That segment contains $\min(h,M/2)$ rows
+of the $y$-absent pure cube. Reflecting, $V$ misses at most
+\[
+\ell=(M/2-|\{A\in V:y\in A\}|)\le3(1+L)\varepsilon M
+\]
+rows of the $y$-present cube. Write $G_0,C_0,U_0,V_0$ for the
+corresponding families omitting $y$. Every $U_0$ row has its distinct
+original in $G_0$. Of the $s$ shifted $H$ rows, at most $|V_0|$
+have $y$-absent images; at most $\ell$ have both endpoint and
+image $y$-present, because a shifted lower endpoint is a distinct
+hole in $V$. All remaining shifted rows contribute additional
+$y$-absent originals to $G_0$. Thus
+\begin{align*}
+|G_0|&\ge|U_0|+s-|V_0|-\ell\ge a-h+s-2\ell,\\
+|C_0|&\ge |C|-(\tfrac12+3\varepsilon)h-6(1+L)\varepsilon M.
+\end{align*}
+In the first line use $V\subseteq U$ and at most $\ell$ additional
+$y$-present $U$ rows. If $|C_0|\ge M/3$, Theorem \ref{thm:dense}
+on $J\setminus\{y\}$ contradicts nonabundance. Otherwise the
+second line, together with $h\le2M/3$ and the core density,
+forces $h>(2/3-\lambda\varepsilon)M$.
 
-For \(m\ge2M/3\), \(b=M-m\le M/3\), and
-\(2W(b)\le(n-2)b\). To see it, if \(b\le M/4\) use the
-ordinary downset half-coordinate bound on an \(n-2\)-cube.
-Otherwise write \(b=M/4+c\), \(c\le M/12\), and induct in
-dimension by two using \eqref{eq:dyadic}; the small dimensions
-are immediate. The complement of \(D\) is simply rooted,
-so its weight is at most \(W(b)+b\le nb/2\), giving the
-claim for this final band. Summing over exterior traces proves
-the assertion.
+We claim that if $M/3\le t\le M$ then
+\begin{equation}
+2W(t)+M\le(n+1)t.                                      \label{eq:third-linear}
+\end{equation}
+For $t\ge M/2$ reflect about $M$, using
+$2W(M-t)\le(n-1)(M-t)$. For $M/3\le t<M/2$, write
+$t=M/4+v$ and use \eqref{eq:dyadic}; the claimed inequality
+reduces exactly to $2W(v)+M/4\le(n-1)v$. Induct in dimension
+by two; the small integer dimensions are immediate.
+
+The actual complement $B=\Pow(J)\setminus H$ is simply rooted,
+$b=|B|=M-h$. Its root deficit $\Delta=W(b)+b-\wt(B)$ satisfies,
+by the bad mean and \eqref{eq:third-linear},
+\[
+0\le\Delta<W(b)-(n-2)b/2\le(3b-M)/2
+<\tfrac32\lambda\varepsilon M.
+\]
+Lemma \ref{lem:root} supplies $x\in J$ such that at most $R\Delta$
+rows of $B$ omit $x$. Thus $H$ is missing at most $R\Delta$ rows
+of the pure cube on $J\setminus\{x\}$. Also
+$|H\setminus C|=a-|C|\le\varepsilon M$, so $C$ is missing at
+most $(\tfrac32 R\lambda+1)\varepsilon M<M/6$ of that smaller
+cube. This choice of $\varepsilon$ ensures its density is at least
+$2/3$. Apply Theorem \ref{thm:dense} there to get the required
+contradiction. Note that we changed the marked ground, rather than
+invalidly improving the sharp uniform threshold of that theorem.
 \end{proof}
 
 \begin{corollary}
-There is an absolute \(c_0>0\) such that every nontrivial
-union-closed family \(\F\) with
-\[
-\wt(\F)-f(|\F|)\le c_0|\F|
-\]
-satisfies the exact Frankl half-frequency conclusion.
+There is an absolute $c_0>0$ such that every nontrivial union-closed
+family $\F$ with $\wt(\F)-f(|\F|)\le c_0|\F|$ satisfies the exact
+Frankl half-frequency conclusion.
 \end{corollary}
 \begin{proof}
-For \(m\ge3\), the minimizer contains a pure \((k-1)\)-cube of
-size \(M/2\ge m/2\). Theorem \ref{thm:main} and equality of the
-two family sizes show that at most \(KE/2\) such pure rows are
-missing from \(\F\). For \(E\le m/(4K)\), at least three quarters
-of this nonempty cube remain. Apply Theorem \ref{thm:dense}.
-The cases with at most two rows are immediate.
+For $m\ge3$, the minimizer contains a pure $(k-1)$-cube of
+size $M/2\ge m/2$. By Theorem \ref{thm:main} and equality of the
+two cardinalities, at most $KE/2$ of these pure rows are missing
+from $\F$. For $E\le m/(4K)$, at least three quarters of this
+nonempty cube remain, so Theorem \ref{thm:dense} applies.
+The cases of at most two rows are immediate.
 \end{proof}
 
 \appendix
@@ -686,31 +798,41 @@ as \(L\ge4\). Empty and full cubes are immediate. This proves
 Lemma \ref{lem:hered}.
 
 \section*{Verification and attribution statement}
-The stability assertion of Theorem \ref{thm:main}, the hereditary
-input and the exact comparison to the literal extremizer are
-formally verified in Lean 4.36.0. The final declaration is
-\path{UCSizeStability.all_cardinality_linear_stability}.
-It applies to actual finite union-closed families and asserts a
-same-ground, same-cardinality canonical competitor of globally
-minimum weight even among families on other finite grounds, with the
-stated bound on the actual set symmetric difference.
-There is no external stability axiom or numerical approximation.
-All 33 project modules were rebuilt in a fresh isolated source-only
-replay against the pinned Mathlib dependency; the kernel reports
-only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The portable source archive and exact replay receipts accompany this
-manuscript. The sharpness example and the additional dense-configuration
-theorem and its half-frequency corollary are proved mathematically in
-this manuscript, but are not separate statements of this formal
-endpoint. No peer review, publication or full Frankl resolution is
-claimed here.
+The literal stability assertion, hereditary input and global
+minimum-weight comparison are formally verified in Lean 4.36.0
+as \path{UCSizeStability.all_cardinality_linear_stability}.
+The relative integer inequality, the sharp uniform threshold and its
+all-dimension sharpness witnesses, the strict existential threshold,
+and the near-minimum conclusion are also verified in namespace
+\path{UCSizeStability.DenseFC}. The principal declarations are
+\begin{quote}\small\raggedright
+\path{relative_weight_dyadic}\\
+\path{dense_two_thirds_weight}, \path{dense_two_thirds_frankl}\\
+\path{dense_uniform_sharp_witness}\\
+\path{marked_density_threshold_strict}\\
+\path{dense_configuration_extension}\\
+\path{near_minimum_half_frequency}
+\end{quote}
+All 33 parent modules were rebuilt in a fresh isolated source-only
+replay against pinned Mathlib; the twelve companion modules were
+freshly rebuilt against those parents, with byte-identical staged
+and fresh objects and logs. All reports contain only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The actual set-theoretic predicates and marked/exterior fibres use
+no surrogate family, numerical optimizer, or external stability axiom.
+The sharpness example for the \emph{rate} in Theorem \ref{thm:main}
+remains a mathematical argument rather than a separate Lean endpoint.
+No publication, peer review, or full Frankl resolution is claimed here.
 Jaime Nistal acknowledges substantial assistance from OpenAI Codex
 AI systems in developing, auditing, drafting and formalizing the
 arguments. The prior results and methods of Reimer, Balla--Bollob\'as--
-Eccles, Eccles, and Ellis--Keller--Lifshitz are essential inputs or
-precedents and are explicitly credited. A bounded literature search
-did not locate a prior statement identical to Theorem \ref{thm:main};
-this is not an exhaustive priority certification.
+Eccles, Eccles, Ellis--Keller--Lifshitz, Harris, Rodaro, and Karpas are
+essential inputs or precedents and are explicitly credited. Bounded
+literature searches did not locate identical statements to the main
+stability or all-extension density theorems; this is not exhaustive
+priority certification. In particular the stronger ambient density
+result of Karpas must not be confused with the marked-core extension
+statement.
 
 \begin{thebibliography}{9}
 \bibitem{BBE}
@@ -742,6 +864,14 @@ Combinatorics, Probability and Computing 12 (2003), 89--93.
 T. E. Harris, \emph{A lower bound for the critical probability in a
 certain percolation process}, Proceedings of the Cambridge
 Philosophical Society 56 (1960), 13--20.
+\bibitem{Rodaro}
+E. Rodaro, \emph{Union-Closed vs Upward-Closed Families of Finite Sets},
+2012 preprint, \href{https://arxiv.org/abs/1208.5371v2}{arXiv:1208.5371v2},
+Theorem 3 (localized average-size framework).
+
+\bibitem{Karpas}
+I. Karpas, \emph{Two Results on Union-Closed Families},
+2017 preprint, \href{https://arxiv.org/abs/1708.01434}{arXiv:1708.01434}.
 \end{thebibliography}
 \end{document}
 
