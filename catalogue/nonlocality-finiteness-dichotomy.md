@@ -23,7 +23,7 @@ A registry listing is not independent human peer review.
 - [Graham–Hoza](https://doi.org/10.1103/PhysRevLett.119.050402) — Prior quantum-resource nonuniversality. Prior universal Bell correlation results credited.
 - [Bodor–Kálmán–Koniorczyk](https://arxiv.org/abs/2201.09554) — Prior exact binary-input shift-box interconversion. 2022 error-free interconversion and synchronized stopping context credited.
 - [L. Ciardo](https://arxiv.org/abs/2609.14632v1) — Prior context design in quantum linear equations. Recent use of context design in quantum CSP, distinct from resource simulation question.
-- [D. E. Knuth and A. C. Yao](https://doi.org/10.1016/B978-0-12-775280-9.50012-3) — Prior classical optimum fair-bit sampling cost. The classical cost formula is prior, the new theorem attains it under the nonlocal support constraint.
+- [D. E. Knuth and A. C. Yao](https://pascal-francis.inist.fr/vibad/index.php?action=getRecordDetail&idt=PASCAL7730279465) — Prior classical optimum fair-bit sampling cost. The classical cost formula is prior, the new theorem attains it under the nonlocal support constraint.
 - [Jérémie Lumbroso](https://arxiv.org/abs/1304.1916) — Prior classical fast dice roller. Optimal uniform sampling credited.
 
 ## Earlier verified versions
