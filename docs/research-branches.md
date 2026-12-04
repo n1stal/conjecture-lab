@@ -109,7 +109,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-makowsky-rakita</code> | [3099f5b](https://github.com/n1stal/conjecture-lab/tree/3099f5b4cb894b2bff75fba5f3926d7d2d103e7f) |
 | <code>palomar/preflight-mizzi</code> | [370e32f](https://github.com/n1stal/conjecture-lab/tree/370e32fb5b877fb440871c29d6cd188608770932) |
 | <code>palomar/preflight-mpi</code> | [d9bf7ec](https://github.com/n1stal/conjecture-lab/tree/d9bf7ec33d4c6ab56fa0c8031c225852036874c3) |
-| <code>palomar/preflight-nonlocality-dichotomy-20261204</code> | [25dc7a0](https://github.com/n1stal/conjecture-lab/tree/25dc7a05126c1c943c2c8c222f85d961a052de7c) |
+| <code>palomar/preflight-nonlocality-dichotomy-20261204</code> | [b8a71a1](https://github.com/n1stal/conjecture-lab/tree/b8a71a1ed596cb54bcc8c091f671dd61d3cfabf7) |
 | <code>palomar/preflight-oboudi</code> | [dd038ea](https://github.com/n1stal/conjecture-lab/tree/dd038eab1f3585dd51de93d2a60410765345168e) |
 | <code>palomar/preflight-oboudi-galois</code> | [0a6286d](https://github.com/n1stal/conjecture-lab/tree/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08) |
 | <code>palomar/preflight-oscillation-mobius</code> | [4af38f6](https://github.com/n1stal/conjecture-lab/tree/4af38f67a85cdbf9891760c92c762218040e4d1a) |
