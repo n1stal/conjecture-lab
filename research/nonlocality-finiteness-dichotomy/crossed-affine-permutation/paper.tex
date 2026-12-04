@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Perm}{\operatorname{Sym}}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\gcdop}{\operatorname{gcd}}
+\title{Exact finite simulation of permutation boxes:\\crossed affine sufficiency and a two-input classification}
+\author{Jaime Nistal\\Conjecture Lab}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study exact simulation of finite uniform permutation boxes using independent
+modular nonsignalling resources. We show that every affine permutation table
+on a finite abelian group of order dividing a power of the resource modulus
+has an exact finite crossed-order protocol. A regular affine envelope then
+gives exact finite simulation whenever the normalized permutation table's
+monodromy group has this prime support, without solvability. Moreover, for
+arbitrary two-input uniform permutation boxes and binary PR resources we
+obtain a necessary and sufficient arithmetic criterion: the greatest common
+divisor of the cycle lengths of the normalized nontrivial permutation must
+be a power of two. Necessity covers arbitrary ordinary probability seeds and
+finite budgets selected by them; sufficiency combines exact integer cycle
+multiplicities with a literal one-sided adaptive Gray-path protocol. These
+results distinguish crossed finite resources from common predetermined order
+and from history-dependent finite-expected simulation.
+\end{abstract}
+
+\section{Model and statements}
+For finite nonempty alphabets $X,Y,D$ and permutations
+$T_{xy}\in\Perm(D)$, the uniform permutation box is the bipartite distribution
+\[
+ P(a,b\mid x,y)=\frac{1}{|D|}\ind\{b=T_{xy}(a)\}.
+\]
+A standard mod-$q$ resource ($q\ge2$) takes binary local inputs $u,v$
+and returns uniform digits $\alpha,\beta\in\Z_q$ satisfying
+$\beta=\alpha+uv$. Binary $q=2$ is the PR box. Resource copies have distinct
+labels, are independent, and may be queried at most once on each side.
+At a local query the label and input may depend on the party's external input,
+ordinary random tape and previously observed local resource returns. In
+particular, local orders may differ or depend on returns. There is no
+communication or postselection. In the finite-budget model a finite set of
+resource labels is fixed before any resource return, possibly depending on
+ordinary randomness; history-dependent unbounded stopping is a different model.
+
+Choose reference inputs $x_0,y_0$. The local output relabelings
+\[
+ \rho_x=T_{x_0y_0}^{-1}T_{xy_0},\qquad
+ \sigma_y=T_{x_0y}^{-1}
+\]
+give an equivalent normalized permutation table
+\[
+ g_{xy}=\sigma_yT_{xy}\rho_x^{-1}
+       =T_{x_0y}^{-1}T_{xy}T_{xy_0}^{-1}T_{x_0y_0}.
+\]
+The reference row and column are identities. Let
+$G=\langle g_{xy}:x\in X,\ y\in Y\rangle\le\Perm(D)$.
+We call a finite group or abelian alphabet \emph{$q$-smooth} when its
+order divides $q^k$ for some nonnegative integer $k$.
+
+\begin{thm}[Crossed affine sufficiency]\label{thm:aff}
+Let $A$ be a finite $q$-smooth abelian group. For arbitrary finite $X,Y$,
+additive automorphisms $L_{xy}$ of $A$, and translations $t_{xy}\in A$, the
+uniform permutation box $b=L_{xy}(a)+t_{xy}$ has an exact finite crossed
+mod-$q$ simulation.
+\end{thm}
+\begin{thm}[Group envelope]\label{thm:env}
+Every uniform permutation box with $q$-smooth monodromy group $G$ has an
+exact finite crossed mod-$q$ simulation, whether or not $G$ is solvable.
+\end{thm}
+A companion theorem for \emph{predetermined common definite order} instead
+requires exactly that $G$ be solvable and $q$-smooth, even allowing arbitrary
+ordinary random tapes and history-dependent almost-sure finite stopping.
+The difference is substantive: on $A=(\Z_2)^5$ choose a normalized table of
+linear maps whose entries include adjacent coordinate transpositions in a
+nonreference row. Its monodromy group is the faithful, nonsolvable $S_5$
+action, so Theorem~\ref{thm:aff} gives a finite crossed PR simulation, while
+the common-order criterion excludes this table.
+
+\begin{thm}[Complete two-input binary criterion]\label{thm:gcd}
+Suppose $X=Y=\{0,1\}$, and let $\pi=g_{11}$; all other normalized entries
+are identities. Write $d_1,\ldots,d_r$ for its cycle lengths, including fixed
+points. Then the original uniform permutation box admits an exact
+simulation from a finite number of binary PR resources, with arbitrary
+adaptive local orders and ordinary randomness, if and only if
+\[
+                    \gcd(d_1,\ldots,d_r)=2^s\quad(s\ge0).
+\]
+Sufficiency uses one fixed finite budget and a finite uniform shared seed;
+Bob's order is nonadaptive. Necessity holds even when the finite budget is
+unbounded across ordinary random seeds, and requires only the exact forbidden
+zero cells of the target.
+\end{thm}
+For example, a table with one $2$-cycle and one $3$-cycle is finitely
+PR-simulable, although a $3$-cycle alone is not. With eight raw bit tapes
+choose cycle multiplicities $(4,0)$ with probability $1/5$ and $(1,2)$
+with probability $4/5$: both multiplicities have mean $8/5$ and each
+original label has mass $1/5$. This table has monodromy order six, so it
+has no predetermined common-order PR simulation.
+
+\section{Two crossed abelian programs}
+We use a finite abelian shift primitive. If $A$ is $q$-smooth and
+$F:X'\times Y'\to A$ is any function, a finite common-order program
+has local outputs $u,z$ with $z-u=F(x,y)$ on every paired tape.
+One construction decomposes $A$ into cyclic factors. A cyclic modulus
+$d\mid q^k$ is obtained from $k$ mod-$q$ resources by the radix carry
+protocol and reduction modulo $d$ \cite{barrett}. For each $(x',y')$
+and cyclic coordinate, a resource block controlled by the two cell
+indicators produces the required coordinate shift. Sum the local shares
+of all blocks. Only the selected cell contributes its shift. A uniform
+ordinary common additive mask makes the output share uniform, without
+altering the shift. This primitive and its literal local-program compilation
+are included in the formal source.
+
+\begin{proof}[Proof of Theorem~\ref{thm:aff}]
+Allocate two disjoint batches $U,V$ of independent resource labels.
+Use the shift primitive in $U$ on Alice input $x$ and Bob input $(y,v)$
+to obtain
+\begin{equation}
+                       z-u=L_{xy}v+t_{xy}.
+\end{equation}
+Use it in $V$ on Alice input $(x,u)$ and Bob input $y$ to obtain
+\begin{equation}
+                       v-w=-L_{xy}^{-1}u.
+\end{equation}
+Alice first runs her side of $U$, obtaining $u$; Bob first runs his side
+of $V$, obtaining $v$. Then Alice runs her side of $V$ on $(x,u)$ and
+Bob runs his side of $U$ on $(y,v)$. Each batch has its own independent
+uniform ordinary mask, added to both of its shares. In particular these
+masks are included in the early shares before they become late local inputs.
+
+To verify that this is an actual resource law, fix the masks. Let $\alpha$
+be the early local history of Alice in $U$, and $\beta$ the early history
+of Bob in $V$. They are independent uniform histories. For any pair of
+specified batch inputs, the paired history map $T$ in that batch is invertible:
+each output digit is a translation of the other party's digit, with the
+translation depending on previous local digits only. Given $(\alpha,\beta)$,
+the late history in $V$ is obtained by the inverse map at $(x,u),y$ from
+$\beta$; the late history in $U$ by the forward map at $x,(y,v)$ from
+$\alpha$. These maps describe the joint probability, not instructions
+that reveal remote information. To each full labelled local transcript
+the map from $(\alpha,\beta)$ is a bijection: on Alice's side retain
+$\alpha$ and invert the $V$ history transformation, and on Bob's side
+retain $\beta$ and invert the $U$ transformation. This is the product
+law of the independent supplied boxes. Every local instruction uses
+only its own returned history; the batches need not wait on the remote
+participant.
+
+The two shift equations give
+\[
+ w=v+L_{xy}^{-1}u,\qquad
+ z=u+L_{xy}v+t_{xy}=L_{xy}w+t_{xy}.
+\]
+Conditional on both early histories and the $U$ mask, variation of the
+independent uniform $V$ mask makes $w$ uniform on $A$. The output $(w,z)$
+has exactly the target law. The budget is fixed and finite, with no heralded
+rejection or conditioning.
+\end{proof}
+
+\section{A group acting on an affine torsor}
+\begin{proof}[Proof of Theorem~\ref{thm:env}]
+Let $R=\Z_q$ and let $G$ act by left regular coordinate permutations on
+\[
+ B=\left\{v:G\to R:\sum_{h\in G}v(h)=1\right\}.
+\]
+Subtracting the unit mass at the identity identifies $B$ with the zero-sum
+additive group $A$. Its order is $q^{|G|-1}$, as the identity coordinate
+is determined by all the others. The $G$-action on $B$ becomes an affine
+action on $A$, with the coordinate permutation as its linear part.
+
+If $H\le G$ fixes $v\in B$, then $v$ is constant on each $H$-orbit of
+coordinates, all of cardinality $|H|$. Consequently
+\[
+            1=|H|\sum_{Hh\in H\backslash G}v(h)\quad\text{in }R.
+\]
+The integer $|H|$ is coprime to $q$. Since $|G|$ is $q$-smooth,
+$H$ is trivial. Thus the action on $B$ is free. Choose one representative
+$b_0$ of each orbit; the chart $c(gb_0)=g$ is well-defined and satisfies
+$c(hb)=hc(b)$.
+
+Apply Theorem~\ref{thm:aff} to the affine table $g_{xy}$ on $B$, yielding
+uniform $a\in B$ and $b=g_{xy}a$. With one independent ordinary shared
+uniform label $o\in D$, read out
+\[
+ A_{\rm out}=\rho_x^{-1}\bigl(c(a)o\bigr),\qquad
+ B_{\rm out}=\sigma_y^{-1}\bigl(c(b)o\bigr).
+\]
+Equivariance of the chart gives $B_{\rm out}=T_{xy}(A_{\rm out})$,
+and conditional on $a$, the uniform label $o$ makes $A_{\rm out}$ uniform.
+This recovers the original target. No solvability was used.
+\end{proof}
+
+The stabilizer argument also gives an ordinary mathematical sufficient
+extension for a transitive target orbit: if every subgroup of order coprime
+to $q$ fixes some label of that orbit, choose an equivariant decoder on each
+affine-torsor orbit into the target. Uniform pushforward is uniform by
+transitivity. For solvable $G$ and a $q$-smooth orbit size, Hall's theorem
+implies this condition: a Hall complement in the point stabilizer is one
+in $G$, into which each prime-complement subgroup is conjugate. Mixing
+transitive target orbits with weights proportional to their sizes gives
+the corresponding multitarget law. The formal source checks the
+equivariant decoder; this Hall/readout extension, unlike
+Theorem~\ref{thm:env}, has not been assembled as a separate literal
+physical endpoint.
+
+For contrast, the common-order companion proof uses finite prefix
+transformations in iterated wreath products of cyclic groups of order $q$.
+These are solvable and $q$-smooth. For a fixed output orbit, a positive
+halting cylinder is preserved by the appropriate finite prefix kernel.
+The label action of each gauge-loop word and its conjugates then shows
+that the kernel acts trivially on that entire orbit; exceptional null
+sets are avoided on the cylinder. Thus each orbit action is a quotient
+of a subgroup of such a finite prefix group. Conversely, a solvable
+normal extension construction from the abelian shifts gives an exact
+finite common-order group-share program. These are the earlier strict
+common-order endpoints in the included source closure.
+
+\section{Finite raw tapes and the necessity argument}
+\begin{lemma}[Actual paired tape bijection]\label{lem:tapes}
+Fix a seed and $n$ independent binary PR labels. For any two deterministic
+finite, not necessarily common-order, local decision trees that use each
+label at most once, and any external input pair, the paired complete
+labelled histories are a bijection on $\{0,1\}^n$. Every paired word has
+probability $2^{-n}$.
+\end{lemma}
+\begin{proof}
+A local tree chooses one unused label and input at each internal node;
+its two branches are the two possible outputs. Pad unused labels with
+input zero without changing the terminal label. Given a complete Alice
+word $\alpha$, compute her input vector. Follow Bob's own tree and,
+at a requested label $j$, set
+\[
+ \beta_j=\alpha_j\oplus(u_j\wedge v_j).
+\]
+At this step $v_j$ is determined by Bob's previous local returns.
+No label is repeated. This yields the unique compatible Bob tape.
+Conversely compute Bob's input vector from his complete tape and
+reconstruct Alice's tape by following her tree, using the same XOR
+equation. These constructions are inverses. In the complete joint
+law, the product of the $n$ raw PR factors is $2^{-n}$ on each consistent
+pair and zero on all other pairs. So both marginal complete tapes are
+uniform. The reconstruction includes arbitrary adaptive orders; it
+does not posit a freely chosen abstract pairing.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:gcd}]
+Gauge-normalize the target to identity outside $11$ and permutation $\pi$
+at $11$. All forbidden cells are nonnegative and their ordinary seed
+averages are zero. There are finitely many such cells, so almost every
+ordinary seed gives zero for every forbidden cell. A violating raw tape
+if present has positive mass by Lemma~\ref{lem:tapes}; hence on a good
+seed every tape obeys the target support conditions.
+
+On this seed let $n$ be the preselected finite budget. The three identity
+cells equate all four local marginal count vectors, since the paired
+tape transforms are bijective. The $11$ cell gives invariance of this
+common integer vector under $\pi$. Thus it equals a nonnegative integer
+$c_i$ on each cycle $i$. Its total is
+\begin{equation}\label{eq:total}
+                       \sum_i d_i c_i=2^n.
+\end{equation}
+The gcd divides a power of two, as required. This argument uses no bound
+uniform across seeds and only needs integrability of the finitely many
+actual cell probabilities. It therefore applies to arbitrary ordinary
+probability spaces, including pre-sampled private coins and seed-dependent
+finite resource budgets. It does not apply to unbounded
+\emph{resource-history}-dependent stopping.
+\end{proof}
+
+\section{Exact integer multiplicity mixtures}
+\begin{lemma}[Uniform exact integer means]\label{lem:means}
+Let positive integers $d_i$ have gcd a power of two and put
+$S=\sum_i d_i$. There are a power $N=2^n$, a finite uniform seed $k$ and
+nonnegative integer vectors $c(k)$ for which
+\[
+                   \sum_i d_i c_i(k)=N,\qquad
+                   \mathbb E_k[c_i(k)]=N/S.
+\]
+\end{lemma}
+\begin{proof}
+By Bezout choose integers $z_i$ with $\sum_i d_i z_i=N$ for a power
+of two $N$; double both sides repeatedly until $N\ge S^2$. Choose an
+anchor $j$ and $K=S d_j$. For $k=0,\ldots,K-1$ set
+\[
+ \begin{split}
+ a_i&=N-Sz_i,\\
+ v_i(k)&=\left\lfloor a_i/K\right\rfloor+\ind\{k<a_i\bmod K\},\\
+ c_i(k)&=z_i+d_jv_i(k)\quad(i\ne j),\\
+ c_j(k)&=z_j-\sum_{i\ne j}d_iv_i(k).
+ \end{split}
+\]
+Here the remainder is the nonnegative Euclidean remainder, even when
+$a_i<0$. Exactly $\sum_k v_i(k)=a_i$ and
+$|K v_i(k)-a_i|\le K$. Every $c(k)$ satisfies \eqref{eq:total}
+with $N$ in place of $2^n$. For $i\ne j$,
+$|c_i(k)-N/S|\le d_j$, and the weighted identity then implies
+$|c_j(k)-N/S|\le\sum_{i\ne j}d_i\le S$. The lower bound $N/S\ge S$
+guarantees nonnegativity. The exact means of the nonanchor coordinates
+are $N/S$; the anchor mean follows from the same weighted identity.
+This proves the claim with finitely many equal-weight seeds.
+\end{proof}
+
+\section{An actual fixed-budget Gray-path protocol}
+Fix one of the integer vectors from Lemma~\ref{lem:means}. Arrange $c_i$
+copies of a consecutive block of length $d_i$ along the $N=2^n$-vertex
+binary reflected Gray path. Assign each block its actual output cycle.
+Delete edges crossing between different blocks. Color the remaining
+edges by the parity of their original absolute lower endpoint. Let $t_x$
+be the matching involution of retained edges of color $x$; unmatched
+vertices are fixed.
+
+\paragraph{Literal query strategy.}
+The full reflected path $P_m$ lists all $m$-bit words, starting from
+the empty word at depth zero. To lift $P_m$ to depth $m+1$, append zero
+in forward order, followed by appending one in reverse order. An old
+edge with lower index $i$ lifts to lower index $i$ or
+$2^{m+1}-2-i$, hence retains its color. The new middle edge joins
+copies of the last old vertex, differs in just the new bit, and has
+lower index $2^m-1$.
+
+Alice, choosing color $x$, maintains a known vertex unmatched in the
+full path for that color, or a pending adjacent pair of that color that
+differs only in one delayed unread bit. When a known vertex does not
+acquire the new join edge of her color, she queries the fresh bit with
+input zero and knows the lifted vertex. If it does acquire that edge,
+she delays the fresh bit and retains the two possible lifted vertices.
+For a pending pair she queries the next fresh bit with zero, lifts both
+candidates and reverses their orientation exactly when the return is
+one. Their edge remains adjacent with the same color. At depth $n$ she
+queries the sole delayed bit, if any, with input one exactly when its
+edge is retained within a block, and otherwise with zero. Edge retention
+is known before the return of that bit. Every label is queried exactly
+once; the final vertex is the rank of her actual raw word. The machine's
+finite local branching tree is constructed explicitly in the formal
+proof, including well-formedness on all possible branches.
+
+Bob queries every label in ascending order and enters his input $y$
+at every label. For $y=0$ his word equals Alice's. For $y=1$ it is
+her retained matching mate $t_x$: the only possibly nonzero input flips
+exactly the single delayed bit of the selected retained edge. This uses
+the actual individual PR support equations; neither party obtains any
+remote history.
+
+\paragraph{Cyclic readout.}
+In a block with even starting index, give relative positions the labels
+\[
+ \ell(0)=0,\qquad \ell(2h-1)=h,\qquad \ell(2h)=d-h\quad(h>0)
+\]
+modulo its length $d$. The two alternating matchings give
+$\ell(t_0t_1(i))=\ell(i)+1$ modulo $d$ (first the increasing odd positions,
+then the returning even positions). For an odd starting index their
+colors exchange, so use the negative labels. A singleton has the unique
+cycle coordinate. The labeling is a bijection to the $d$ positions:
+read out the corresponding displacement from a chosen representative
+of the actual output cycle of $\pi$. Thus the original-label readout
+$L$ satisfies $L(t_0t_1(i))=\pi L(i)$ on all retained blocks.
+
+Alice reports $L(i)$ for her rank $i$. Bob reports $L(j)$ when $y=0$
+and $L(t_0(j))$ when $y=1$, using only his rank $j$. This gives identity
+outside $11$ (use $t_0^2=\Id$) and $\pi$ at $11$.
+Each point of cycle $i$ occurs once in every assigned block, hence its
+actual marginal probability is $c_i/N$ by Lemma~\ref{lem:tapes}.
+Averaging over Lemma~\ref{lem:means} gives exactly $1/S$ for every
+original label. Inverse local gauge relabeling recovers $T$. This proves
+the sufficient half of Theorem~\ref{thm:gcd}.
+
+\section{Prior work and formal scope}
+Barrett et al.~\cite{barrett} characterize the two-input extremal
+nonsignalling boxes and give the prior exact modular carry/reduction
+protocols. Theorem~\ref{thm:gcd} treats arbitrary uniform permutation
+tables, not only the single-cycle extremal case. The finite-resource
+nonuniversality and prime-denominator obstruction of Dupuis et
+al.~\cite{dupuis} is prior; our lower argument exploits cycle counts
+and matches them with a new explicit sufficient construction.
+Forster and Wolf~\cite{forster} give a permutation-table lift and
+approximate unit of bipartite nonlocality, with distinct adaptive orders
+already allowed. Bodor et al.~\cite{bodor} establish the crossed
+finite-expected interconversion of extremal modular boxes, and their
+Section IV asks about other local query orders. Their variable
+resource-history stopping is expressly not excluded by
+Theorem~\ref{thm:gcd}. Targeted searches of these sources and later
+primary literature did not locate the same affine-envelope or
+arbitrary-cycle-gcd criterion. This is a bounded search, not an absolute
+priority assertion.
+
+The source closure includes the previous finite common-order and
+optimal modular companions. The exact new main Lean endpoints are
+\texttt{CrossedAffine.affine\_finite\_crossed},
+\texttt{CrossedAffine.smooth\_group\_crossed},
+\texttt{FixedPermutation.finite\_two\_input\_exact\_iff}, and
+\texttt{FixedPermutation.arbitrary\_seed\_finite\_necessary}.
+They use actual local finite decision trees, labels, input bits, paired
+independent histories and exact cell probabilities. The group envelope's
+purely mathematical Hall extension is distinguished above. The
+source-only release includes the toolchain and replay order; verified
+endpoint dependencies are the standard Lean axioms of propositional
+extensionality, classical choice and quotient soundness. No claim is
+made to classify every finite crossed multi-input table, settle the
+two-PR pure-qubit simulation problem, or identify PR boxes with physically
+realizable quantum correlations.
+
+\paragraph{AI disclosure.}
+Substantial OpenAI Codex assistance was used in proof discovery,
+formalization, exposition and independent adversarial mathematical/model
+review under the Conjecture Lab project. The human author is responsible
+for the work and its review before external submission.
+
+\begin{thebibliography}{9}
+\bibitem{barrett} J. Barrett, N. Linden, S. Massar, S. Pironio, S. Popescu
+and D. Roberts, Non-local correlations as an information theoretic
+resource, \emph{Phys. Rev. A} 71, 022101 (2005).
+\href{https://doi.org/10.1103/PhysRevA.71.022101}{doi:10.1103/PhysRevA.71.022101}.
+\bibitem{dupuis} F. Dupuis, N. Gisin, A. Hassidim, A. A. M\'ethot
+and H. Pilpel, No nonlocal box is universal (2007).
+\href{https://doi.org/10.1063/1.2767538}{doi:10.1063/1.2767538};
+\href{https://arxiv.org/abs/quant-ph/0701142v2}{arXiv:quant-ph/0701142v2}.
+\bibitem{forster} M. Forster and S. Wolf, Bipartite Units of Non-Locality,
+\emph{Phys. Rev. A} 84, 042112 (2011).
+\href{https://doi.org/10.1103/PhysRevA.84.042112}{doi:10.1103/PhysRevA.84.042112}.
+\bibitem{bodor} A. Bodor, O. K\'alm\'an and M. Koniorczyk, Error-free
+interconversion of nonlocal boxes, \emph{Phys. Rev. A} 106, 012223 (2022).
+\href{https://doi.org/10.1103/PhysRevA.106.012223}{doi:10.1103/PhysRevA.106.012223}.
+\end{thebibliography}
+\end{document}
