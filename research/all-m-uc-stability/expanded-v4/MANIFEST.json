@@ -1,0 +1,575 @@
+{
+  "direct_external_imports": [
+    "Lean.Elab.Tactic.Omega",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+    "Mathlib.Algebra.BigOperators.Intervals",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Combinatorics.SetFamily.Compression.Down",
+    "Mathlib.Combinatorics.SetFamily.HarrisKleitman",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Interval",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Data.List.Nodup",
+    "Mathlib.Data.Nat.BitIndices",
+    "Mathlib.Data.Nat.Find",
+    "Mathlib.Data.Rat.Cast.CharZero",
+    "Mathlib.Logic.Equiv.Basic",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Linarith.Frontend",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Positivity.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Ring.Basic",
+    "Mathlib.Tactic.Tauto"
+  ],
+  "draft_source_sha256": "a20deadc49a720e3fa0f036fed0cc366d7671275f26e691a76e25a8cef35db44",
+  "endpoint_modules": {
+    "UCSizeStability.DenseFC.dense_below_two_thirds_frankl": "DenseFCNearFinal",
+    "UCSizeStability.DenseFC.dense_configuration_extension": "DenseFCNearFinal",
+    "UCSizeStability.DenseFC.dense_three_quarters_frankl": "DenseFCCorollary",
+    "UCSizeStability.DenseFC.dense_three_quarters_weight": "DenseFCCorollary",
+    "UCSizeStability.DenseFC.dense_two_thirds_frankl": "DenseFCTwoThirds",
+    "UCSizeStability.DenseFC.dense_two_thirds_weight": "DenseFCTwoThirds",
+    "UCSizeStability.DenseFC.dense_uniform_sharp_witness": "DenseFCSharp",
+    "UCSizeStability.DenseFC.marked_density_threshold_strict": "DenseFCNearFinal",
+    "UCSizeStability.DenseFC.near_minimum_half_frequency": "DenseFCCorollary",
+    "UCSizeStability.DenseFC.relative_weight_dyadic": "DenseFCRelative",
+    "UCSizeStability.all_cardinality_linear_stability": "UCSizeFinal"
+  },
+  "final": "UCSizeStability.all_cardinality_linear_stability",
+  "finals": [
+    "UCSizeStability.all_cardinality_linear_stability",
+    "UCSizeStability.DenseFC.dense_three_quarters_weight",
+    "UCSizeStability.DenseFC.dense_three_quarters_frankl",
+    "UCSizeStability.DenseFC.near_minimum_half_frequency",
+    "UCSizeStability.DenseFC.relative_weight_dyadic",
+    "UCSizeStability.DenseFC.dense_two_thirds_weight",
+    "UCSizeStability.DenseFC.dense_two_thirds_frankl",
+    "UCSizeStability.DenseFC.dense_uniform_sharp_witness",
+    "UCSizeStability.DenseFC.dense_below_two_thirds_frankl",
+    "UCSizeStability.DenseFC.dense_configuration_extension",
+    "UCSizeStability.DenseFC.marked_density_threshold_strict"
+  ],
+  "lean": "4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "modules": [
+    {
+      "imports": [
+        "Mathlib.Data.Finset.Interval",
+        "Mathlib.Data.Finset.Lattice.Fold",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "log_sha256": null,
+      "module": "FRRising",
+      "object_sha256": "81ddad4fd646034b68b91a6888125b6f49bec0c2ee1e4fa6482cf74d57b7e9cd",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "d630cdbed5a1798ed85fe4d913ba23bf1fce197926556f1a521cb9e8607a357a"
+    },
+    {
+      "imports": [
+        "FRRising"
+      ],
+      "log_sha256": "b20c2b12906ad976fee92b44afd3da4086e02c74e5c02c62288280547e435a28",
+      "module": "UCSizeProjection",
+      "object_sha256": "012960ad9e99e5c1802851d059a33bf48863172d8e52aad2ce34e3baa57adf82",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "f84c0d30d515ab28eef269811d7c76c1d9eac237e448f9a38dcacae659a00b15"
+    },
+    {
+      "imports": [
+        "FRRising",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Tactic.Linarith.Frontend",
+        "Mathlib.Tactic.Positivity.Basic",
+        "Mathlib.Tactic.Ring.Basic"
+      ],
+      "log_sha256": "1dd0fce9fe036c65def3b3b5f2e54c40444d6b1593b3a703507f482b367eb2d4",
+      "module": "UCSizeKraft",
+      "object_sha256": "4da44151d344f41ec66e594b1bc5c717927e98deba23aa60b5826df6ea976667",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "e012442d1633410985169e83ea795db5addce3685695c384c6450899aeac1f89"
+    },
+    {
+      "imports": [
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "module": "EcclesCombinatorialDefinitions",
+      "object_sha256": "949649c104d969f0e9bf99f2bab883454c592bb624eb8c34402362e3c3c3c0fd",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "5eaae9245af90e3761c8d133171df093fa948d9ffcd414e0104f219e4c546330"
+    },
+    {
+      "imports": [
+        "EcclesCombinatorialDefinitions",
+        "Mathlib.Data.Nat.BitIndices",
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "log_sha256": "52d754b6df70e8747b3c972c5f5a84cdf18e0e637cc74009245673f05929426f",
+      "module": "EcclesColexDigits",
+      "object_sha256": "e43c4dd4d3fc4b051c9f0d25b6c53418f772398cf8a04d55c8cef1e98fae8544",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "29910609f45d2de7a61c863c30f7c70887c26da299d96588d2b1da9e83682290"
+    },
+    {
+      "imports": [
+        "EcclesColexDigits",
+        "Mathlib.Combinatorics.SetFamily.HarrisKleitman",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise"
+      ],
+      "log_sha256": "09d9e7212d09efd389181c77cff265f742da326cf5f180cf0bd2fff7b6bc982a",
+      "module": "EcclesCubeEdges",
+      "object_sha256": "30f9660aa37b6b5e14833e3e4474ad3ed10ab6e5f3eb20cf1e00f9e2064a5a03",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "1392e08a3cf821f96b076e9e150aefb8323ecc32878bd00b1e7bcdfc384f7906"
+    },
+    {
+      "imports": [
+        "EcclesCubeEdges",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith.Frontend"
+      ],
+      "log_sha256": "f6e1da773688025b6ef1e94d6d419db21552d09fba70fa9aca7f9717fbc13434",
+      "module": "UCSizeOutside",
+      "object_sha256": "e7d9433c8e2c5661ba7693fa374248428ea310425acc7d4b8006426f1b1e6e9a",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "0b624b7ae16f3aa8a09e7104888d1e2d842b98ac0e91b81b9178bf256f8d3a11"
+    },
+    {
+      "imports": [
+        "EcclesCubeEdges",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+        "Mathlib.Data.Finset.Powerset"
+      ],
+      "log_sha256": "4c745413df9c11f3e2d80e89eaca0df49c1f663da52af29fa53c8de897615771",
+      "module": "HereditaryShift",
+      "object_sha256": "c718b3514504788a7f4dd403e176af3c2c3593821188cf9465404d3efb309421",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "abf67f4758a502040c0e8a6a27f2ce2a6eff0cbb7e9eff1417ea0cd8dfc37646"
+    },
+    {
+      "imports": [
+        "HereditaryShift",
+        "Mathlib.Data.Nat.Find"
+      ],
+      "log_sha256": "6d6d1d0302d40bf542f1a3cc98763e822e880c4b4d052dce516c439ca959f90e",
+      "module": "HereditaryShiftComplete",
+      "object_sha256": "da18e5171ef3ce0e96ec671dd175887ed2d65e88630742480dbd56e3b0f9fef1",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "6a5278db6bd10bca99228ddc8f0c9e19c3da2c372f46cacb2a99169c89896f27"
+    },
+    {
+      "imports": [
+        "HereditaryShiftComplete"
+      ],
+      "log_sha256": "50644cf40d6d94343754cbc3189d85b207cca55a01eaa232e932394d9d83913d",
+      "module": "HereditaryBalance",
+      "object_sha256": "244b44fd62736a7d3d6505dfac4f3e9fe768807ac5ece1ae736e8eefa540c783",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "6d4463f59bbf6c04a7e9e4193fb5965f311a67bfd98b8afeeb2d45b63726fc6f"
+    },
+    {
+      "imports": [
+        "EcclesColexDigits"
+      ],
+      "log_sha256": "e7dab4b3bf7265e6dfd2999dc2ba4e91bf7201ba239e44b94bc250723baf96ab",
+      "module": "HereditaryColex",
+      "object_sha256": "1febefb5379beb6720a708c1762c4c94e2ee4dc8ca66055d4a97c1e2f98777e7",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "daf73d1f955f64f0a2f01e1e557fef1c8b7916b664b997991c1a906bf9959352"
+    },
+    {
+      "imports": [
+        "HereditaryColex",
+        "HereditaryShift"
+      ],
+      "log_sha256": "ca29e4b5f39d6ade73121550d03440df33381b0bd84635a8547d9ecd63c06a71",
+      "module": "HereditarySlices",
+      "object_sha256": "a65ed90234a46684d18f49f2ef32ee9c6993ad564f1059f215b06154ba13491e",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "be9cb7f0afc49a30be643f1a1ebddb89192ecdaa6ffe7186e83fb9758b945f50"
+    },
+    {
+      "imports": [
+        "HereditarySlices"
+      ],
+      "log_sha256": "23ad9a522511691bcff2bc867a70c8bd742d570861d6eecd05a2c4e3301cec5a",
+      "module": "HereditaryDual",
+      "object_sha256": "6ac3b23eda2d491af02701e0f4f1ae96a44f5271fb5cfa473b30b6b03ee3b06c",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "99dd0384ca6b4fdc47654ddbf37cdce6973521840137cf516a64a0eea6573367"
+    },
+    {
+      "imports": [
+        "HereditaryBalance",
+        "HereditaryDual",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ],
+      "log_sha256": "9ecb6d8b7017de81d4c94807103edbfd52376908b426c5261f1f047f909c70f7",
+      "module": "HereditaryLarge",
+      "object_sha256": "a26859a5f75ee2ea4bd503228b15899ff4109f62ef1ea4c2593376130d41f28c",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "cd59433e35793c9e854f7dc9cac1dec65966999881be5d9d3eb949208266d96d"
+    },
+    {
+      "imports": [
+        "HereditaryLarge"
+      ],
+      "log_sha256": "276a27bfd583fae85aa59b1fc79002024a9f6764c3a730aaa1e232a5856e626f",
+      "module": "HereditarySmall",
+      "object_sha256": "c6f3ceb51a6ab8558cd2031d6d586237bf318657824ad9c48193106c22da83ec",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "ff8e63c9cce27594e1b36f1f01d2c2ed836f72e7d15daa5c86e37a24061fcaae"
+    },
+    {
+      "imports": [
+        "HereditaryDual"
+      ],
+      "log_sha256": "02e5a422e1626658611d9d3fbceea477ec42087478d00a7ed1a1f58b459f082a",
+      "module": "HereditaryOrder",
+      "object_sha256": "4b981f81b59b7b3d060f6b8a189585feeab6c79e777fcda1864edd483732d28d",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "f0f99b1da66d4108eb3abc1f56f3a21734fdbea6e0f83a00332657d4615853f2"
+    },
+    {
+      "imports": [
+        "HereditarySmall",
+        "HereditaryOrder",
+        "Mathlib.Data.List.Nodup"
+      ],
+      "log_sha256": "8b96c548a3eb9ddb35e458d5913c376dae5fd1bb00dce1203c2a29abfdfae28e",
+      "module": "HereditaryFinal",
+      "object_sha256": "d0cdaa033d863fc0208fd3f53b0a26dc45c57bd7efca4f41ebd3dcd04eb66918",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "6b63ff2d836d46ffa64249fefe5c003eebb4a5c43305752405ed38668f3be3e5"
+    },
+    {
+      "imports": [
+        "HereditaryOrder",
+        "HereditaryShiftComplete"
+      ],
+      "log_sha256": "f41b7d81018ba13b9651aca2b36223eb5f54c14395aab0432541fb7286ff8523",
+      "module": "HereditaryDistance",
+      "object_sha256": "e7069acf99075bd937f039b5b8dd53a9cb34c4951e09c79940284c7f8a95906a",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "5c93e1073d866951a98790c9738c1506c5be5ec1094a0a2bf2b1fbde369b8dd4"
+    },
+    {
+      "imports": [
+        "HereditaryFinal",
+        "HereditaryDistance"
+      ],
+      "log_sha256": "3038106cd578f29b453e3038a6339a592cc65aa7d21b4e8787710ae6cccbd410",
+      "module": "UCSizeLocalize",
+      "object_sha256": "bfc0c91c30809219862421e10352e5613709e071ba6edc7aaa9763ecfc5b6fa9",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "f5acddb7d0f21769f532ab744da19cc5f6987c49136f4ca7ccc9fc08f0174e38"
+    },
+    {
+      "imports": [
+        "UCSizeProjection",
+        "UCSizeKraft",
+        "UCSizeOutside",
+        "UCSizeLocalize"
+      ],
+      "log_sha256": "74190eba79b38b1a8ffec8c9e921082fbaf871d5584743f9d893b2385dc5c1a8",
+      "module": "UCSizeRisingLedger",
+      "object_sha256": "aaae7d5a06add35b25559adb020c87ae59e0e5e8b4e890ecd70e95a7623d1728",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "eec8c16746cc2193e371d9f871e875a8238085273aec6ccf441ffb145fefee45"
+    },
+    {
+      "imports": [
+        "EcclesCombinatorialDefinitions",
+        "Mathlib.Combinatorics.SetFamily.Compression.Down"
+      ],
+      "log_sha256": "e1b1accf8af716ee675092bc13202cf5885ac87cd06d24a5bca83e01a47d1d98",
+      "module": "EcclesCompressionCore",
+      "object_sha256": "c96e58dd90fb6f55fadc45a3c31dc7e31bf93065f53a494505b8b92a19c8e9ff",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "07c8015b1686b1f19849e25592c783bc2681a0322e749800c88a3c632762347b"
+    },
+    {
+      "imports": [
+        "HereditaryDistance",
+        "EcclesCompressionCore",
+        "UCSizeProjection"
+      ],
+      "log_sha256": "3952f3b1e4ec049a979c6ab04e155d99ec5870a439bb6d5165aaaa2202c5d249",
+      "module": "UCSizeRootGeometry",
+      "object_sha256": "3c5f6cbf6d83ff148b22541bc687eb2be22f66534e21907a66e4fdd6aeaf9f34",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "d58e3dc0dc3a033edb41f1ff44f6d54abee3f7cab22cb9ba5e87ebf4b4ecb3f2"
+    },
+    {
+      "imports": [
+        "EcclesCompressionCore"
+      ],
+      "log_sha256": "f20ff10d5a22bf4d753cff75161e8caeb9f34d13d6eea0e9bab2b88ea656d375",
+      "module": "EcclesCompressionCompat",
+      "object_sha256": "3bec8e1ff555c2fc6596c9c0c69699ce0badcdf4501491840ade0bc893f4d882",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "68d9c5990473c3cb5f4cfd5d4f075a8946c228cce8c0a04d926c925615c2c84b"
+    },
+    {
+      "imports": [
+        "EcclesCombinatorialDefinitions",
+        "Mathlib.Basic.Real.Basic"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "module": "EcclesDefinitions",
+      "object_sha256": "44803bc413ece412b60e16566c51e257e776b1d56d95b743296f4612ebb4c9a0",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "33f4da79e6e4cbd9379d7c6834351330cb1284413bf6fdbdcf1c8b100bab6568"
+    },
+    {
+      "imports": [
+        "EcclesCompressionCompat",
+        "EcclesDefinitions",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "log_sha256": "0e37b7c00f2e80a67d35a0b5b21f060736b3de91ac840d1d0d41e3ded8141ca1",
+      "module": "EcclesCompressionBad",
+      "object_sha256": "c03f5ba1ca8d74def96e567378cc70d736809e283ed09a9c40ab7c695d2fff50",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "2756d0681705586be31d93ab866c211d1c1e46c4f0912259679356e63ef4573f"
+    },
+    {
+      "imports": [
+        "EcclesCompressionBad"
+      ],
+      "log_sha256": "f6e4689015793bfed504343e6958e6bfded4b59986f407592a40edaafe9b324e",
+      "module": "EcclesRootPartition",
+      "object_sha256": "cc752b0a5e9bb0cb09c54731f79561dca2090fd9e3c2e6d3dfe979a577e67682",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "98a229538ec4257a9e9a4aca8ba2e114d770912447abd2a68d066db45b9285d0"
+    },
+    {
+      "imports": [
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Data.Rat.Cast.CharZero"
+      ],
+      "log_sha256": "dad663a53d8935c29cf75a1cdc9e0c72c613faa7b2f386a6729b403ed6e75cfe",
+      "module": "EcclesJoinArithmetic",
+      "object_sha256": "01269a299eb15214ceb6da7e2b35a35daf7a5d60ba70c20bfeed678b300cc20f",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "e2e70d2f8b62cdf2a4f4e3353ac8e2765782d895e01c429796bee541d30b493b"
+    },
+    {
+      "imports": [
+        "EcclesRootPartition",
+        "EcclesJoinArithmetic",
+        "Mathlib.Combinatorics.SetFamily.HarrisKleitman"
+      ],
+      "log_sha256": "7dd22ac32b1bc8ffc776ec578096f615e15952aa6acc5a484e09ca5298b167f5",
+      "module": "EcclesElementaryJoin",
+      "object_sha256": "3f731364d9eec0e866b1c750ca12bc2e15488473e9807a22c218f8112f0e535c",
+      "origin": "previous independently checked pinned base",
+      "source_sha256": "bc161a75e5fe0012429441d1922f1e564218181e85c71575876665901cb6152f"
+    },
+    {
+      "imports": [
+        "UCSizeLocalize",
+        "UCSizeRootGeometry",
+        "EcclesElementaryJoin",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Tactic.Linarith.Frontend"
+      ],
+      "log_sha256": "17cfbad7e0221a44d4809d8e696571f8d53bdabc0e168d6ac9f5e545b8f46406",
+      "module": "UCSizeRootMajority",
+      "object_sha256": "4cf86b0436440ca1693c30a48c7618e2cc6de12c7d351fb9a60fa756ed728aa8",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "b4950fb95600746e0c6afa8afffeae8c2901adc35ec9926df7e5e95ab7c3521f"
+    },
+    {
+      "imports": [
+        "UCSizeRisingLedger",
+        "UCSizeRootMajority"
+      ],
+      "log_sha256": "2cd77badb0bd9c33d9d51842b2d993f0882d9d51dd490d74909d026ac5701338",
+      "module": "UCSizeProjectionBudget",
+      "object_sha256": "18a947bc2bf658e1846a5fddcbc024fcbef3272f3ae3fe2c939435b7fa3a58af",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "60c9c977541f61a99717104b6fdee83903ce452054fef853b728c8a7a303378a"
+    },
+    {
+      "imports": [
+        "UCSizeRootGeometry",
+        "HereditaryFinal",
+        "HereditaryDistance",
+        "Mathlib.Logic.Equiv.Basic"
+      ],
+      "log_sha256": "339af460e8ed08e4a883d49d05ae37ad88a5237f4c6061bec68c698528b32e0f",
+      "module": "UCSizeRootRelabel",
+      "object_sha256": "590f294cd74b292ea15ef36692c54d0a550f63d7983e993889a2795b50221ac2",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "047b6a996a57cec8084fc9b5437c32eef069883d6a56f75dac086ab75a343c7c"
+    },
+    {
+      "imports": [
+        "UCSizeRootRelabel"
+      ],
+      "log_sha256": "890b2a27c116f5b567815e172360c384e2cd8b36aa780dec3354b4a49a1a71ef",
+      "module": "UCSizeCanonical",
+      "object_sha256": "f1436f8e93d6371528911101f9d455be3359dd9949ae4d91ed04803430d3eb1b",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "210aa10bd9989ae7b536a6f7ac4341b12453eb0e5aeaffe01d0f56047a0b92b5"
+    },
+    {
+      "imports": [
+        "UCSizeProjectionBudget",
+        "UCSizeCanonical"
+      ],
+      "log_sha256": "24b0fd1a172ecfa9a2c3d202395b6ce3e5d1bb76c1ec7669445ce13d9a8e4cfe",
+      "module": "UCSizeFinal",
+      "object_sha256": "a03aecdbe22e9c2ab96db08d8b59dfbd1685523a7e7e224f3cf8119bcea4c6ab",
+      "origin": "strict staged kernel compilation",
+      "source_sha256": "7e8925f950c06dc60822cf5a9dcdb4f0be87475e96b03d65a18d9b4eb0aa2422"
+    },
+    {
+      "imports": [
+        "HereditaryLarge",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Tauto"
+      ],
+      "module": "DenseFCUnionGate",
+      "source_sha256": "a61729e00fee1cb80d6d735072800d32f7d810a9ac224f225ce718b68ed16191"
+    },
+    {
+      "imports": [
+        "DenseFCUnionGate",
+        "Mathlib.Tactic.Ring.Basic",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "module": "DenseFCArithmetic",
+      "source_sha256": "9084cdc8462c3c9777c57e6aef60c259fad6c347740fc49d69fee4564eeb3b07"
+    },
+    {
+      "imports": [
+        "DenseFCArithmetic",
+        "UCSizeCanonical"
+      ],
+      "module": "DenseFCRising",
+      "source_sha256": "da303bd54ac5a5e02be389091ed411a49ba81b0b2933dda3bcb7a954775dd804"
+    },
+    {
+      "imports": [
+        "DenseFCRising",
+        "UCSizeRootMajority"
+      ],
+      "module": "DenseFCFinal",
+      "source_sha256": "e16336fcd00926e58a49499f8a786f97915051ac6f67b7e6893cd11b6c9dc6c5"
+    },
+    {
+      "imports": [
+        "DenseFCFinal",
+        "UCSizeFinal"
+      ],
+      "module": "DenseFCCorollary",
+      "source_sha256": "e3d67347bf1160c3f79bd0af49261fa5f8880ea320def0a0922411b247fd2061"
+    },
+    {
+      "imports": [
+        "DenseFCFinal",
+        "Mathlib.Combinatorics.SetFamily.HarrisKleitman"
+      ],
+      "log_sha256": "bce96b0f00415f51773e16968b2fb9fa31ce0879f1c459450705290d67ef3fcd",
+      "module": "DenseFCRelative",
+      "object_sha256": "d03f61fd2da74d4710dcac40bc52bda8819d27a85516bfb9dd7d79d7bf3d0cd0",
+      "origin": "strict staged and separate isolated fresh kernel replay",
+      "source_sha256": "4f27dd952756fd8f3c1c4f3e64e1113e1e566eadda0e1103e9d22316d4d18ee3"
+    },
+    {
+      "imports": [
+        "DenseFCRelative"
+      ],
+      "log_sha256": "29b6b01c26f089ef827377b320f7de6cc59e87f6606f781b4f572d15e808f727",
+      "module": "DenseFCTwoThirds",
+      "object_sha256": "24c1c7a4cb0da04578d5361640a59122571c0a73a54eac58794294ed2a1eb3c8",
+      "origin": "strict staged and separate isolated fresh kernel replay",
+      "source_sha256": "978874495ef90e2abdd2f2b6e14e83a267ffbd25d62e56323f7d9f66a4c67bdc"
+    },
+    {
+      "imports": [
+        "DenseFCTwoThirds",
+        "DenseFCCorollary"
+      ],
+      "log_sha256": "388b301859d99397dec942277d8188e5611d9c4708893141da29786cf270129d",
+      "module": "DenseFCSharp",
+      "object_sha256": "024469b94adf39dc6df4bd4f428c10d34c58bb23094c27a02bfeede9bb6fb30a",
+      "origin": "strict staged and separate isolated fresh kernel replay",
+      "source_sha256": "a7ac753af3349c80188c4658de2e9b4274efdb8ae3ad2e0a889c756612732171"
+    },
+    {
+      "imports": [
+        "DenseFCSharp"
+      ],
+      "log_sha256": "5dd67679db0a6806cdab5246135e370dbb4b7b2b851502624a855a1d3998bcb0",
+      "module": "DenseFCNearGeometry",
+      "object_sha256": "e3cb5b80e3f5c49338457efb0f49cdecbb2cb8faca7bb9b5a343361fba0c82e2",
+      "origin": "strict staged and separate isolated fresh kernel replay",
+      "source_sha256": "ab6dad9a7835c333c2f96e32941a06b9e4a48f2abf33e08e81c675c46bb607ae"
+    },
+    {
+      "imports": [
+        "DenseFCNearGeometry"
+      ],
+      "log_sha256": "c5b5c9a5dad3e409af78949e3e871a7d66197669fcfdcb98576fd8755ccac898",
+      "module": "DenseFCNearArithmetic",
+      "object_sha256": "63a141d2fb4c4d40741ce5768362b4b9071c2275860e40567d9cdda2a556a133",
+      "origin": "strict staged and separate isolated fresh kernel replay",
+      "source_sha256": "268e11c0d6f9dbfeaca3c71800046d99f50cf26f0474e0a83e1497a4723c4f8c"
+    },
+    {
+      "imports": [
+        "DenseFCNearArithmetic"
+      ],
+      "log_sha256": "769c74241e2e82828c6b2878642f41e0628d04f2ac4a82a8a309168e432a017a",
+      "module": "DenseFCNearCore",
+      "object_sha256": "3d7d3a7cc4d99af843ece0045fba48223a4836ba4264de8f3e87b67fa164e95b",
+      "origin": "strict staged and separate isolated fresh kernel replay",
+      "source_sha256": "83a6068e3e1bcc162ced1f12f17c909799ed50afd4b8b43238103b9920719e47"
+    },
+    {
+      "imports": [
+        "DenseFCNearCore"
+      ],
+      "log_sha256": "16172e42a12d9b39e5c6707fe949220e795fdfae95e62ef681474c36427dbb2e",
+      "module": "DenseFCNearFinal",
+      "object_sha256": "d8d5d6ed0c43b86b5d9d9468fcced2e2eb3a210f1f83cfae717b02096499a720",
+      "origin": "strict staged and separate isolated fresh kernel replay",
+      "source_sha256": "50fca199ac683fd309edcf8c21af4c616e7871eebd8959c8fb1c98da8417e7f5"
+    }
+  ],
+  "new_modules": 12,
+  "paper_pages": 11,
+  "paper_pdf_sha256": "745534af226567f614d3a5ee4c6841e1ade0709dea7818c9521d21e4f0ee0960",
+  "paper_source_sha256": "a1e1cf0b2dfce7de9f2860f32dd9ebe10779fcef30970cfc7e9172ffb30f5af9",
+  "parent_final_archive_sha256": "a11b5b04517351e8c64beedde26c0a6f4a6d1827ad75b2e0164e0c94a2ccd854",
+  "parent_source_archive_sha256": "f1100575471f0ecac0434f64819ee07677bc5feefe3f77785b5319a187f84f5c",
+  "previous_dense_archive_sha256": "fb4ae8fa160874b611cd1434e6d5e4b946cd555363101d1e1dcb65c6f7bff718",
+  "previously_checked_modules": 33,
+  "revision": "dense-fc-v4-strict-fresh",
+  "state": "STRICT STAGED AND ISOLATED FRESH PASS: all 33 parent modules and 12 companion modules.",
+  "status": "All 33 parent modules were rebuilt in an isolated fresh source-only run against pinned Lean/Mathlib. All 12 dense-FC companion modules were separately freshly rebuilt against exactly those fresh parents. All 45 corresponding staged/fresh object hashes and the reported endpoint logs agree; no redundant monolithic 45-module replay claimed.",
+  "total_modules": 45
+}
