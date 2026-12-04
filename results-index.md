@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-123 problem records; 132 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+124 problem records; 133 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Clarisse: Schmidt balls around the identity](catalogue/problems/clarisse-schmidt-balls.md) | II.2 fully refuted for all ranks k≥2; II.1 sharp universal k=2 case only, all-ranks and multiple-copy questions remain open. | [Proof 1](catalogue/clarisse-ii2-all-ranks.md): Hosted mechanical verification passed; not registered<br>[Proof 2](catalogue/clarisse-ii1-rank-two.md): Lean checked; not registered | [PDF 1](papers/clarisse-ii2-all-ranks/paper.pdf) · [LaTeX 1](papers/clarisse-ii2-all-ranks/paper.tex)<br>[PDF 2](papers/clarisse-ii1-rank-two/paper.pdf) · [LaTeX 2](papers/clarisse-ii1-rank-two/paper.tex) |
 | [Dangniam–Han–Zhu: unbounded local measurement cover separation](catalogue/dangniam-han-zhu-unbounded-gap.md) | Full original conjecture disproof and stronger theorem | Hosted mechanical verification passed; not registered | — |
 | [Douai Conjecture 3.12: Ehrhart variance minima](catalogue/problems/douai-conjecture-3-12.md) | Both numbered clauses: rational attained minima and dimension monotonicity; precise fixed-dimensional Sylvester minimum. See each exact scope. | [Proof 1](catalogue/douai-dimension-monotonicity.md): Hosted mechanical verification passed; not registered<br>[Proof 2](catalogue/douai-global-minimizer.md): Hosted mechanical verification passed; not registered | — |
+| [Duffus–Sands: exact exponential inequality for distributive lattices](catalogue/duffus-sands-1999.md) | Full two original 1999 problems, exact sharp base | Lean checked; not registered | [PDF](papers/duffus-sands-1999/paper.pdf) · [LaTeX](papers/duffus-sands-1999/paper.tex) |
 | [Irreducible non-quantum theory with reversible entanglement (strengthened F12)](catalogue/f12-irreducible-gpt.md) | Full counterexample to strengthened irreducible open problem | Hosted mechanical verification passed; not registered | [PDF](papers/f12-irreducible-gpt/paper.pdf) · [LaTeX](papers/f12-irreducible-gpt/paper.tex) |
 | [An explicit mode-independent gap above the purity bound for Wigner entropy](catalogue/f16-wigner-entropy.md) | Uniform explicit positive gap (F16 minimal target) | Lean checked; not registered | [PDF](papers/f16-wigner-entropy/paper.pdf) · [LaTeX](papers/f16-wigner-entropy/paper.tex) |
 | [Sharp multimode Wigner-negativity extension is false for every m≥3](catalogue/f19-wigner-husimi.md) | Full counterexample to multimode sharp extension | Hosted mechanical verification passed; not registered | [PDF](papers/f19-wigner-husimi/paper.pdf) · [LaTeX](papers/f19-wigner-husimi/paper.tex) |
