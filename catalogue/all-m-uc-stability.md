@@ -20,7 +20,7 @@ A registry listing is not independent human peer review.
 - [Tom Eccles](https://arxiv.org/abs/1311.2298) — Original general stability direction and rooted-family machinery. No separate numbered conjecture claimed; original §7 open direction.
 - [Balla–Bollobás–Eccles](https://igorballa.com/nov-30-UC.pdf#page=8) — Known canonical minimum-weight family and exact extremizer. The extremal family is prior work, not a new discovery.
 - [Ellis–Keller–Lifshitz](https://arxiv.org/abs/1612.06680) — Prior edge-stability theorem, independently reconstructed for downsets. No novelty claimed for prior hereditary edge-stability theorem itself. The local proof replaces an external assumption.
-- [Reimer and Rodaro](https://arxiv.org/abs/1202.3476) — Prior average-size and relative rising arguments. Relative upper-ideal argument and antecedents credited in manuscript.
+- [Reimer and Rodaro](https://arxiv.org/abs/1208.5371v2) — Prior average-size and relative rising arguments. Relative upper-ideal argument and antecedents credited in manuscript.
 - [Karpas](https://arxiv.org/abs/1708.01434) — Prior ambient-density Frankl criterion. Distinct weaker/stronger comparison: here marked-core and arbitrary exterior extensions, not an ambient-density improvement.
 
 ## Related proofs of the same original problem
