@@ -1,0 +1,112 @@
+version: "v0.4"
+project:
+  name: "Hereditary cross-intersection and strict EKR for signed sets"
+  description: >-
+    Grouped exact hereditary cross-intersection sum/product bounds and sharpness,
+    and the strict EKR classification for arbitrary signed systems. The cross-family
+    spectrum is reconstructed with rational Walsh identities and the sum bound by a
+    genuine tagged hereditary square. The signed proof exposes equality via rational
+    tensor projections. The recent 2026 Chvatal breakthrough is explicitly credited.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05"]
+sources:
+  - title: "Cross-intersecting sub-families of hereditary families"
+    authors: ["Peter Borg"]
+    id: "doi:10.1016/j.jcta.2011.12.002"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jcta.2011.12.002"
+    relationship: "formalizes"
+    note: "JCTA 119 (2012), 871–881; Conjectures 3.1, 3.2 and 3.5, all parameters."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Intersecting systems of signed sets"
+    authors: ["Peter Borg"]
+    id: "doi:10.37236/959"
+    type: "paper"
+    location: "https://doi.org/10.37236/959"
+    relationship: "formalizes"
+    note: "EJC 14 (2007), R41; Conjecture 1.4 and empty-base convention."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Intersecting sub-families of hereditary families"
+    authors: ["Peter Borg"]
+    id: "doi:10.1112/jlms/jdn062"
+    type: "paper"
+    location: "https://doi.org/10.1112/jlms/jdn062"
+    relationship: "formalizes"
+    note: "JLMS 79 (2009), 167–185; Conjecture 6.1 gives the exact strict iff."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Conjectures on intersecting families of sets"
+    authors: ["Peter Borg"]
+    type: "paper"
+    relationship: "background"
+    note: "EJC 32 (2011), 140–145, Lemma 4.3; the weak signed EKR follows from the subsequent weighted Chvatal result."
+    author_endorsement: "not-contacted"
+  - title: "A proof of Chvatal's conjecture via a sharp correlation inequality"
+    authors: ["F. Chang", "H. Liu", "M. Liu"]
+    id: "arxiv:2609.19123"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.19123"
+    relationship: "background"
+    note: "September 2026 breakthrough, including Proposition 5.3 weighted theorem. Essential antecedent."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Chvatal's conjecture: a proof from The Book"
+    authors: ["D. Ellis", "Y. Filmus", "E. Friedgut"]
+    id: "arxiv:2609.28404v3"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.28404v3"
+    relationship: "background"
+    note: "Section 2 spectral mechanism; its finite rational proof is adapted in the accompanying source."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Source-only registry module-system port of the previously strict 14-module legacy
+    proof. Legacy staged and fresh replay were byte-identical, all standard three
+    axioms. The new module headers and raw wrapper have not yet been kernel replayed
+    or submitted to registry preflight. The strict signed result is not a separate
+    novelty claim over already-resolved weak EKR.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: "AI-assisted proof discovery, primary-source audit, exact rational argument, Lean 4.36.0, pinned Mathlib."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "CPU; isolated serial Lean replay of actual legacy proof"
+      prompting_notes: "Full original mathematical statements, rigorous actual models and independent audit."
+  spend_usd: "Not tracked"
+  notes: "Substantial AI-assisted research, proof development, formalization, verification and writing."
+fidelity:
+  divergences: >-
+    The finite ground is represented by Fin n without restriction, and label set by
+    ZMod k, of cardinal k. NeZero k is an elaboration instance implied by k>=2.
+    The signed family omits the empty base, precisely as in the source; the weak size
+    result includes the empty signed system, while strictness is asserted for M>0.
+    The cross-family maximum and both attaining forms include all nonempty numbers
+    of families, product bound at k>=2 and large-k corollary at k>=n+1.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent AI mathematical and literal statement audits; no human review claimed"]
+  notes: "No novelty or author endorsement claim. Legacy proof strict/fresh; new registry port still needs strict wrapper replay and independent comparator."
+alignment:
+  namespace: "BorgRegistry"
+  statements:
+    - source: "Borg 2012 Conjectures 3.1, 3.2, 3.5; Borg 2007 Conjecture 1.4 and 2009 Conjecture 6.1"
+      lean: "BorgRegistry.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Literal grouped raw finite-set definitions; proof of underlying theorems checked, wrapper replay pending."
+acknowledgements: "Peter Borg for the questions; Chang, Liu and Liu, Ellis, Filmus and Friedgut for the 2026 breakthrough and spectral method; Lean/Mathlib contributors; substantial AI assistance in Codex."
