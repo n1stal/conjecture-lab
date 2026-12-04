@@ -79,6 +79,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-genus-tutte-step-release</code> | [bd09287](https://github.com/n1stal/conjecture-lab/tree/bd09287375479b98901ce4b09e03d1199763f8ef) |
 | <code>palomar/preflight-genus-tutte-v2-release</code> | [52ae2dd](https://github.com/n1stal/conjecture-lab/tree/52ae2dd5ca37cf49ff33afe97cefb30472a9a890) |
 | <code>palomar/preflight-gerling-multiorbital</code> | [5a25339](https://github.com/n1stal/conjecture-lab/tree/5a25339ed39953c5f23f7fd047ba7c23413648a4) |
+| <code>palomar/preflight-gisin-expanded-20261204</code> | [c821427](https://github.com/n1stal/conjecture-lab/tree/c8214277a7880e414794a9b6ebf8a90994ce9d5d) |
 | <code>palomar/preflight-gisin-isolated-20261203</code> | [33a1641](https://github.com/n1stal/conjecture-lab/tree/33a1641c20f28120909864f22635426e59e4e357) |
 | <code>palomar/preflight-gisin-one-pr-20261203</code> | [2859da7](https://github.com/n1stal/conjecture-lab/tree/2859da7d015f059c0c96586b634c1bdc24d0555e) |
 | <code>palomar/preflight-gisin-v2-20261203</code> | [7e15c2f](https://github.com/n1stal/conjecture-lab/tree/7e15c2f657d6010c46497105ee3bcbfc8cc61791) |
