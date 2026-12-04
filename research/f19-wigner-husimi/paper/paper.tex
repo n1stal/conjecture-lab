@@ -1,0 +1,450 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{\mathbb I}
+\title{A sharp cross-Wigner--Husimi inequality and the failure of a multimode negativity conjecture}
+\author{Jaime Nistal\\\small Conjecture Lab\\\small AI-assisted proof by OpenAI Codex}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Gagatsos conjectured that the logarithmic Wigner negativity of a one-mode state is bounded by its excess Husimi R\'enyi-$1/2$ entropy, and asked whether the corresponding constant tensorizes to several modes. We prove an exact, optimal bilinear inequality for cross-Wigner functions: with the physical coherent-state normalization and $N(f)=\int |\langle r|f\rangle|\,dr/(2\pi)^m$, every pair of $m$-mode wavefunctions satisfies $\|W(f,g)\|_1\le 2^{-3m/2}N(f)N(g)$. The proof combines the outer interference identity with Gaussian smoothing and a second application of the generalized Wehrl inequality to coherent-state slices. Across arbitrary pure and mixed states this gives the uniform bound $\|W_\rho\|_1\le (4\sqrt2\pi)^{-m}(\int\sqrt{Q_\rho})^2$, strictly improving the previously proved one-mode weak constant and establishing the weak multimode extension. Conversely we give an explicit normalized pure Schwartz state assembled from twelve displaced three-mode chirped Gaussians that violates the proposed sharp multimode constant $(8\pi)^{-3}$. Tensoring vacuum states shows that the sharp extension fails in every number of modes $m\ge3$. The best normalized auto-Wigner ratio has exact exponential growth rate $\sqrt2$ per mode. The original one-mode sharp conjecture and the two-mode sharp case remain open. The negative sharp-extension result for all $m\ge3$ is also formally verified in Lean on the actual normalized square-integrable complex wavefunctions, with a finite separation chosen existentially. The specific numerical separation, sharp bilinear and mixed-state upper bounds, Schwartz regularity, and growth-rate theorem remain mathematical proofs with independent internal audit, not formal-verification claims.
+\end{abstract}
+
+\section{Normalization and source question}
+
+We use the quadrature normalization of Gagatsos~\cite{gag}, so that $[\hat x_j,\hat p_k]=i\delta_{jk}$, and write $r=(x,p)\in\R^{2m}$ with physical Lebesgue measure $dr=dx\,dp$. The normalized vacuum on $L^2(\R^m)$ is
+\[
+ g_0(y)=\pi^{-m/4}\exp(-|y|^2/2).
+\]
+With the displacement operator
+\[
+ (D(x,p)f)(y)=\exp(i p\cdot(y-x/2))f(y-x)
+\]
+the actual coherent state at $r$ is $c_r=D(r)g_0$. Parity acts by $(\Pi f)(y)=f(-y)$, and $V_r=D(r)\Pi D(r)^*$ is a self-adjoint unitary. For $f,g\in L^2(\R^m)$ let
+\begin{align}
+ W(f,g)(x,p)&=\pi^{-m}\langle f,V_r g\rangle\notag\\
+ &=\pi^{-m}\int_{\R^m}e^{2ip\cdot y}\overline{f(x+y)}g(x-y)\,dy,\label{eq:cross}\\
+ A_f(r)&=\langle c_r,f\rangle,
+ \qquad N(f)=(2\pi)^{-m}\int_{\R^{2m}}|A_f(r)|\,dr.\label{eq:N}
+\end{align}
+The inner product is conjugate-linear in its first entry. The auto-Wigner function $W_f=W(f,f)$ is real. For a trace-one density operator $\rho$,
+\[
+ W_\rho(r)=\pi^{-m}\Tr(\rho V_r),\qquad
+ Q_\rho(r)=(2\pi)^{-m}\langle c_r,\rho c_r\rangle,
+ \qquad M(\rho)=\int\sqrt{Q_\rho(r)}\,dr .
+\]
+These are Eqs.~(2)--(3) of~\cite{gag}, and their tensor-product extensions. For a normalized pure state $f$, $M(|f\rangle\langle f|)=(2\pi)^{m/2}N(f)$. All inequalities involving these integrals are understood in the extended nonnegative sense; if the right side is infinite the bound is automatic.
+
+The sharp conjecture in~\cite[Conjecture 1]{gag} is for $m=1$:
+\[
+ \|W_\rho\|_1\le (8\pi)^{-1}M(\rho)^2,
+\]
+with equality only for coherent states. Proposition 2 there proves the weak constant $(4\pi)^{-1}$, and Sec.~VII(iii) explicitly asks whether the respective constants are $(8\pi)^{-m}$ and $(4\pi)^{-m}$ for $m$ modes. Our results address that multimode question, give a stronger uniform weak constant, and identify a sharp bilinear inequality. We do not claim to resolve the original one-mode sharp conjecture.
+
+\section{An optimal bilinear upper bound}
+
+\begin{theorem}[Sharp cross-Wigner bound]\label{thm:cross}
+For every integer $m\ge1$ and $f,g\in L^2(\R^m)$ with finite coherent-amplitude norms,
+\begin{equation}
+ \boxed{\ \|W(f,g)\|_1\le 2^{-3m/2}N(f)N(g).\ }\label{eq:crossbound}
+\end{equation}
+The coefficient $2^{-3m/2}$ is optimal over nonzero pairs.
+\end{theorem}
+
+We use the generalized Wehrl inequality of Lieb and Solovej~\cite[Theorem 2.2 and Appendix A]{ls}, which applies in any number of modes. With concave function $t\mapsto\sqrt t$, the vacuum comparison in their convention yields
+\begin{equation}
+ N(h)\ge 2^m\|h\|_2\qquad(h\in L^2(\R^m)).\label{eq:wehrl}
+\end{equation}
+Indeed the coherent amplitude of a normalized vacuum has modulus $e^{-|r|^2/4}$, whose integral divided by $(2\pi)^m$ is $2^m$. Homogeneity gives~\eqref{eq:wehrl} for unnormalized vectors.
+
+For completeness, the particular order-$1/2$ case needed here also has a short analytic proof. In the complex coherent label $z=(x-ip)/\sqrt2$, put
+\[
+ \mathcal Bf(z)=\pi^{-m/4}\int e^{-|y|^2/2+\sqrt2 z\cdot y-z\cdot z/2}f(y)dy .
+\]
+This is entire (on compact sets the derivatives of the integrand are dominated by a polynomial times a fixed Gaussian times $|f|$, which is integrable by Cauchy--Schwarz). The coherent amplitude is exactly $e^{-|z|^2/2}\mathcal Bf(z)$, and $dr/(2\pi)^m=d^{2m}z/\pi^m$. Plancherel in the momentum variable and integration of the position Gaussian give the coherent-state resolution
+\[
+ \int |\mathcal Bf(z)|^2 e^{-|z|^2}\frac{d^{2m}z}{\pi^m}=\|f\|_2^2 .
+\]
+Write $H=\mathcal Bf$. Squaring the integral defining $N(f)$ and making the orthogonal complex change of variables $z=(u+v)/\sqrt2$, $w=(u-v)/\sqrt2$ gives
+\[
+ N(f)^2=\int |H((u+v)/\sqrt2)H((u-v)/\sqrt2)|
+          e^{-(|u|^2+|v|^2)/2}\frac{du\,dv}{\pi^{2m}} .
+\]
+For each fixed $u$, the product is holomorphic in $v$. The circle mean-value formula and triangle inequality in each complex coordinate, integrated over the Gaussian radial measure, give
+\[
+ \int |H((u+v)/\sqrt2)H((u-v)/\sqrt2)|
+          e^{-|v|^2/2}\frac{dv}{\pi^m}
+       \ge 2^m|H(u/\sqrt2)|^2.
+\]
+This uses only that the one-complex-dimensional Gaussian mass
+$\int e^{-|v|^2/2}dv/\pi$ is $2$, and Tonelli, so infinite values pose no problem. Finally substitute $u=\sqrt2 z$ in the remaining integral to obtain
+$N(f)^2\ge 4^m\|f\|_2^2$, as in~\eqref{eq:wehrl}. This is the needed special case of the prior generalized Wehrl/strong holomorphic hypercontractive inequality, not a priority claim about that inequality.
+
+The outer interference formula relating the squared modulus of a cross-Wigner function to the Wigner function of a beam-splitter output is prior work; in particular see Van Herstraeten and Cerf~\cite[Sec.~IV, Eqs.~(19)--(20), and Sec.~V, Eq.~(24)]{vhc}. We give a direct coordinate proof to make all scaling factors explicit.
+
+\begin{lemma}[Outer interference and smoothing]\label{lem:outer}
+Put
+\[
+ F(u,v)=f((u+v)/\sqrt2)\,g((u-v)/\sqrt2),
+ \qquad (u,v)\in\R^m\times\R^m,
+\]
+and let $\sigma$ be the reduced positive trace-class operator of $|F\rangle\langle F|$ on its first factor (not necessarily normalized). Then
+\begin{equation}
+ W_\sigma(\sqrt2 r)=\pi^m|W(f,g)(r)|^2\ge0,
+ \qquad Q_\sigma=W_\sigma*W_0,\label{eq:outer}
+\end{equation}
+where $W_0(r)=\pi^{-m}e^{-|r|^2}$ is the normalized vacuum Wigner density.
+\end{lemma}
+
+\begin{proof}
+The balanced linear coordinate change has absolute determinant one and $F\in L^2$. The reduced kernel gives
+\[
+ W_\sigma(X,P)=\pi^{-m}\int_{\R^m}\int_{\R^m}
+ e^{2iP\cdot y}\overline{F(X+y,v)}F(X-y,v)\,dv\,dy .
+\]
+At $X=\sqrt2 x,P=\sqrt2 p$ use $t_1=(y+v)/\sqrt2$ and $t_2=(y-v)/\sqrt2$. The integrand becomes the product of
+\[
+ e^{2ip\cdot t_1}\overline{f(x+t_1)}g(x-t_1),
+ \qquad
+ e^{2ip\cdot t_2}\overline{g(x+t_2)}f(x-t_2).
+\]
+Each is integrable by Cauchy--Schwarz. Their integrals are conjugate, with the factors $\pi^m$ from~\eqref{eq:cross}; the Jacobian is one. This proves the first identity.
+
+For the smoothing identity, expand $(W_\sigma*W_0)(X,P)$ and perform the momentum Gaussian integral:
+\[
+ \int_{\R^m}e^{-|p-P|^2}e^{2ip\cdot y}\,dp
+ =\pi^{m/2}e^{-|y|^2+2iP\cdot y}.
+\]
+Then use $u=x+y,u'=x-y$, with $dx\,dy=2^{-m}du\,du'$, and
+$|x-X|^2+|y|^2=(|u-X|^2+|u'-X|^2)/2$. The result is
+\[
+ (2\pi)^{-m}\int_{\R^m}
+ \left|\int_{\R^m}\overline{c_{(X,P)}(u)}F(u,v)\,du\right|^2dv,
+\]
+which is exactly $Q_\sigma(X,P)$. The exchanges of integrals are justified by the Gaussian weights and Cauchy--Schwarz: for fixed $x$ the integral over $(y,v)$ of $|F(x+y,v)F(x-y,v)|$ is bounded by $\|F\|_2^2$. This also shows that no prior $L^1$ assumption on $W_\sigma$ is necessary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cross}]
+By~\eqref{eq:outer}, the scaling $s=\sqrt2 r$ in $2m$ real dimensions gives
+\begin{equation}
+ \int\sqrt{W_\sigma(s)}\,ds=2^m\pi^{m/2}\|W(f,g)\|_1.\label{eq:jacs}
+\end{equation}
+Since the vacuum density is nonnegative and has integral one, Jensen's inequality for the square root and Tonelli yield
+\begin{equation}
+ \int\sqrt{W_\sigma}\le\int\sqrt{Q_\sigma}.\label{eq:smoothing}
+\end{equation}
+
+For each coherent label $s$ define the actual conditional wavefunction
+\[
+ \eta_s(v)=\int \overline{c_s(u)}F(u,v)\,du.
+\]
+It belongs to $L^2(\R^m)$ by Cauchy--Schwarz; its squared norm is $\langle c_s,\sigma c_s\rangle$. Hence~\eqref{eq:wehrl} implies
+\[
+ \sqrt{Q_\sigma(s)}=(2\pi)^{-m/2}\|\eta_s\|_2
+ \le(2\pi)^{-m/2}2^{-m}N(\eta_s).
+\]
+The balanced coordinate change sends product coherent states to product coherent states, with labels changed by the same orthogonal transformation of both the position and momentum variables. Equivalently, substituting the explicit coherent Gaussian formula gives
+\[
+ |\langle c_t,\eta_s\rangle|
+ =\left|A_f((s+t)/\sqrt2)A_g((s-t)/\sqrt2)\right|.
+\]
+Here $s,t\in\R^{2m}$ denote whole phase-space labels. The determinant of this change of labels has absolute value one. Consequently
+\[
+ \int N(\eta_s)\,ds=(2\pi)^m N(f)N(g).
+\]
+Combining with~\eqref{eq:jacs}--\eqref{eq:smoothing} gives
+\[
+ 2^m\pi^{m/2}\|W(f,g)\|_1\le
+ (2\pi)^{m/2}2^{-m}N(f)N(g),
+\]
+which is~\eqref{eq:crossbound}. Optimality will follow from the Gaussian computation in Lemma~\ref{lem:gauss}.
+\end{proof}
+
+\begin{corollary}[Uniform quantum-state bound]\label{cor:weak}
+For every number of modes $m\ge1$ and every density operator $\rho$ on $L^2(\R^m)$,
+\begin{equation}
+ \boxed{\ \|W_\rho\|_1\le (4\sqrt2\pi)^{-m}M(\rho)^2.\ }\label{eq:weak}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:cross} with $g=f$ gives the coefficient for normalized pure states, because $M^2=(2\pi)^mN^2$. For a spectral decomposition $\rho=\sum_j p_j|f_j\rangle\langle f_j|$, use $\|W_\rho\|_1\le\sum_jp_j\|W_{f_j}\|_1$. Also
+\[
+ M(\rho)=\int \left(\sum_j p_j Q_{f_j}(r)\right)^{1/2}dr
+ \ge \left(\sum_jp_j M(|f_j\rangle\langle f_j|)^2\right)^{1/2}.
+\]
+This follows by the triangle inequality for the integral of the vector with coordinates $\sqrt{p_jQ_{f_j}(r)}$, first for finite subsets and then by monotone convergence. The same pure-to-mixed mechanism appears in~\cite[Proposition 1]{gag}. Combining the two inequalities proves~\eqref{eq:weak}.
+\end{proof}
+
+For one mode this leaves at most an additive $\tfrac12\ln2$ in the conjectured logarithmic inequality instead of the prior $\ln2$. For every $m$ it implies the weak multimode form asked for in Sec.~VII(iii) of~\cite{gag} and is strictly stronger than that form.
+
+\section{Exact Gaussian formulas}
+
+For $z=a+ib$ with $a>0$ define the normalized one-mode chirped Gaussian
+\[
+ g_z(y)=(a/\pi)^{1/4}e^{-zy^2/2},\qquad
+ G_z=\begin{pmatrix}a+b^2/a&b/a\\ b/a&1/a\end{pmatrix}.
+\]
+Direct Gaussian integration gives $\|g_z\|_2=1$ and
+$W_{g_z}(r)=\pi^{-1}e^{-r^T G_z r}$, with $G_z$ real positive definite and $\det G_z=1$. These wavefunctions include squeezed and phase-space-rotated vacuum states without requiring a choice of metaplectic phase.
+
+\begin{lemma}[Cross norms and coherent norms]\label{lem:gauss}
+For $w=c+id$ with $c>0$,
+\begin{align}
+ \|W(g_z,g_w)\|_1&=\left(\frac{\det(G_z+G_w)}4\right)^{1/4},\label{eq:gausscross}\\
+ N(g_z)^2&=2\sqrt{\det(G_z+I)}.\label{eq:gaussN}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Set $A=(\bar z+w)/2$, so $\Re A>0$, and $B_0=(w-\bar z)x+2ip$. Inserting the two actual wavefunctions in~\eqref{eq:cross} and completing the square gives
+\[
+ W(g_z,g_w)(x,p)=\frac{(ac)^{1/4}}{\pi\sqrt A}\exp(-H(x,p)),
+ \quad H(x,p)=A x^2-\frac{B_0^2}{4A}.
+\]
+The square root is the branch obtained from the Gaussian integral on the right half-plane. Write $H(r)=r^T(P+iB)r$ with real symmetric $P,B$. The complex matrix entries are
+\[
+ H_{11}=\frac{\bar z w}{A},\quad
+ H_{12}=-\frac{i(w-\bar z)}{2A},\quad
+ H_{22}=\frac1A.
+\]
+Writing $u=(a+c)/2$, $v=(d-b)/2$, $D=|A|^2$, direct expansion gives
+\[
+ P_{11}=\frac{c|z|^2+a|w|^2}{2D},\quad
+ P_{12}=\frac{ad+bc}{2D},\quad
+ P_{22}=\frac uD,\quad \det P=\frac{ac}{D}.
+\]
+Thus $P$ is positive definite. Taking the modulus and integrating over $\R^2$ gives $(|A|^2/(ac))^{1/4}$. A separate expansion yields $\det(G_z+G_w)=4|A|^2/(ac)$, proving~\eqref{eq:gausscross}.
+
+For~\eqref{eq:gaussN}, Gaussian smoothing gives
+\[
+ Q_{g_z}(r)=\frac{1}{\pi\sqrt{\det(G_z+I)}}\,
+ \exp[-r^T G_z(G_z+I)^{-1}r].
+\]
+Indeed the same Gaussian smoothing calculation as in Lemma~\ref{lem:outer}, now without a spectator variable, gives this convolution of $\pi^{-1}e^{-r^T G_z r}$ with the vacuum density. Since $\det G_z=1$, integrating its square root gives $M=2\sqrt\pi\det(G_z+I)^{1/4}$, whence $N^2=M^2/(2\pi)$ as claimed.
+\end{proof}
+
+The cross-Wigner function and coherent amplitude both factor under tensor products, and their absolute integrals multiply. For opposite one-mode widths $s,s^{-1}$ ($s>1$), use $z=s^{-2}$ and $w=s^2$. Then
+\[
+ N(g_z)^2=N(g_w)^2=2(s+s^{-1}),\qquad
+ \|W(g_z,g_w)\|_1=\sqrt{(s^2+s^{-2})/2}.
+\]
+Their ratio $\|W(g_z,g_w)\|_1/(N(g_z)N(g_w))$ tends to $2^{-3/2}$ as $s\to\infty$. Taking $m$-fold tensor products proves the optimality assertion in Theorem~\ref{thm:cross}. Unlike the auto-Wigner bound, the bilinear constant is therefore fully sharp.
+
+\section{A finite three-mode counterexample}
+
+\begin{theorem}[Failure of the sharp multimode extension]\label{thm:counter}
+For every integer $m\ge3$ there is a normalized pure Schwartz wavefunction $f$ on $\R^m$ satisfying
+\begin{equation}
+ \|W_f\|_1>(8\pi)^{-m}M(|f\rangle\langle f|)^2.
+ \label{eq:false}
+\end{equation}
+An explicit three-mode witness is constructed below from twelve displaced products of chirped Gaussians; all parameters are finite.
+\end{theorem}
+
+\subsection{The wavefunction}
+For $s=100$, $K=12$, and $j=0,\ldots,K-1$, let $\theta_j=j\pi/12$ and let $R_\theta$ be the standard two-dimensional rotation matrix. Set
+\[
+ G_j=R_{\theta_j}\begin{pmatrix}s^{-2}&0\\0&s^2\end{pmatrix}R_{\theta_j}^T,
+ \quad a_j=\frac1{(G_j)_{22}},\quad b_j=\frac{(G_j)_{12}}{(G_j)_{22}},\quad z_j=a_j+ib_j .
+\]
+These satisfy $G_{z_j}=G_j$. Define
+\[
+ F_j(y)=\prod_{\ell=1}^3g_{z_j}(y_\ell),\qquad
+ \tau_j=R\,3^j e_1\in\R^3,\qquad R=10^{40},
+ \qquad \Psi(y)=\sum_{j=0}^{K-1}F_j(y-\tau_j).
+ \label{eq:witness}
+\]
+Here $R$ is a displacement separation (not the rotation matrix). We shall prove that $\Psi\ne0$; the desired normalized state is $f=\Psi/\|\Psi\|_2$. It is a finite sum of actual Gaussian wavefunctions and hence Schwartz. Both sides of~\eqref{eq:false} are homogeneous of degree two, so it suffices to estimate $\Psi$ without its normalization factor.
+
+Define $L_s=(s+s^{-1})/2$. From Lemma~\ref{lem:gauss}, $N(g_{z_j})^2=4L_s$ is independent of $j$. Translation preserves the coherent norm (by the explicit coherent-state formula), so the triangle inequality gives
+\begin{equation}
+ N(\Psi)\le K(4L_s)^{3/2}.\label{eq:Nupper}
+\end{equation}
+For an angle difference $\delta=\theta_j-\theta_i$,
+\[
+ C_s(\delta):=\|W(g_{z_i},g_{z_j})\|_1
+ =\left(1+\frac{(s^2-s^{-2})^2\sin^2\delta}{4}\right)^{1/4}.
+\]
+This follows by expanding the determinant in~\eqref{eq:gausscross}. In three modes, the corresponding cross norm is $C_s(\delta)^3$.
+
+\subsection{A quantitative real-interference estimate}
+
+We record a translation-averaging lemma, so the witness does not rely on a numerical oscillatory integral or a nonquantitative interference limit.
+
+\begin{lemma}[Gaussian real-part averaging]\label{lem:average}
+Let $E(r)=c_0e^{-r^TPr}$ on $\R^d$ with $c_0>0$ and $P$ real positive definite, and $B$ real symmetric. Let $e$ be a unit coordinate vector, $\omega\ne0$ and $\alpha\in\R$. Then
+\[
+ \int E(r)|\cos(\omega e\cdot r+\alpha-r^TBr)|\,dr
+ \ge (2/\pi-\varepsilon)\int E(r)\,dr,
+\]
+where
+\begin{equation}
+ \varepsilon=\frac{\pi}{|\omega|}
+ \left(2\sqrt{\|P\|/2}+2\|B\|\sqrt{\Tr(P^{-1})/2}\right)
+ +\frac{\pi^2}{\omega^2}\|B\|.
+ \label{eq:averr}
+\end{equation}
+The matrix norms are the Euclidean operator norm.
+\end{lemma}
+
+\begin{proof}
+Put $\ell=\pi/|\omega|$. For every $0\le h\le\ell$, translate $r$ to $r+he$ in the left integral. Compare this translated integrand with
+\[
+ E(r)|\cos(\omega e\cdot r+\omega h+\alpha-r^TBr)|.
+\]
+The absolute difference of their integrals is at most
+\[
+ \|E(\cdot+he)-E\|_1+
+ \int E(r)\big(2h\|B\||r|+h^2\|B\|\big)dr,
+\]
+because $|\cos|$ is Lipschitz with constant one. The translation difference is bounded by $h\|\partial_e E\|_1$, by the fundamental theorem of calculus and Fubini. Under the probability density $E/\int E$, the covariance matrix is $P^{-1}/2$. Thus
+\[
+ \frac{\|\partial_e E\|_1}{\int E}
+ \le2\sqrt{e^TPe/2}\le2\sqrt{\|P\|/2},
+ \qquad \frac{\int E(r)|r|dr}{\int E}\le\sqrt{\Tr(P^{-1})/2}.
+\]
+Finally average $h$ uniformly in $[0,\ell]$. The comparison cosine has exactly mean $2/\pi$ over that interval, regardless of its initial phase or the sign of $\omega$. Use $h\le\ell$ in the error terms to obtain~\eqref{eq:averr}.
+\end{proof}
+
+For the cross Gaussian of Lemma~\ref{lem:gauss}, the parameters of any $G_j$ satisfy $a_j\ge s^{-2}$ and
+$|z_j|^2=a_j(G_j)_{11}\le s^4$. Thus $s^{-2}\le|A|\le s^2$, and the displayed entries of the complex matrix of $H$ in the proof of that lemma have absolute values bounded by $s^6,s^4,s^2$, respectively. Row-sum bounds for the real symmetric real/imaginary parts give
+\begin{equation}
+ \|P\|,\|B\|\le2s^6,\qquad P\succeq(2s^{14})^{-1}I.\label{eq:matrixbounds}
+\end{equation}
+For the last bound use $\det P=ac/|A|^2\ge s^{-8}$ and divide by the largest eigenvalue. The same bounds hold for the block diagonal three-mode precision and phase matrices. They also cover the diagonal Wigner terms.
+
+The cross Wigner transform of two position-translated packets has the exact identity
+\[
+ W(F_i(\cdot-\tau_i),F_j(\cdot-\tau_j))(x,p)
+ =e^{ip\cdot(\tau_i-\tau_j)}W(F_i,F_j)(x-(\tau_i+\tau_j)/2,p).
+\]
+It follows immediately from substituting $y-(\tau_i-\tau_j)/2$ in~\eqref{eq:cross}. Thus its Gaussian envelope has center at the phase point $(\tfrac12(\tau_i+\tau_j),0)$ and its real part has a linear frequency of absolute value at least $R$ in the first momentum coordinate when $i\ne j$. The constant phase from $A^{-1/2}$ is harmless in Lemma~\ref{lem:average}. In six real dimensions~\eqref{eq:matrixbounds} gives a second moment at most $6s^{14}$ for the normalized envelope. As $\pi<4$, $\sqrt6<3$, $s,R\ge1$, a uniform bound in~\eqref{eq:averr} is
+\begin{equation}
+ \varepsilon\le88s^{13}/R.\label{eq:eps}
+\end{equation}
+
+\subsection{Disjoint envelope localization}
+The integers $3^i+3^j$ for unordered pairs $0\le i\le j<K$ are distinct: their base-three expansions have either a single digit 2 or two digits 1. Thus all the diagonal and unordered cross centers have separation at least $R/2$. Around each center take a ball of radius $R/8$ in $\R^6$. These balls are disjoint. For every diagonal or cross Gaussian envelope, the fraction of its $L^1$ mass outside its own ball is at most
+\begin{equation}
+ \eta=384s^{14}/R^2,\label{eq:tail}
+\end{equation}
+by the second moment bound and Markov's inequality.
+
+Write $W_\Psi$ as the sum of the $K$ auto-Wigner functions (each nonnegative of norm one) and the $\binom K2$ real cross terms $2\Re W_{ij}$. For functions $U_\nu$ with disjoint designated balls $B_\nu$, the triangle inequality restricted to each ball gives
+\[
+ \Big\|\sum_\nu U_\nu\Big\|_1\ge
+ \sum_\nu\big(\|U_\nu\|_1-2\|U_\nu\mathbf1_{B_\nu^c}\|_1\big).
+\]
+Using Lemma~\ref{lem:average}, the Gaussian cross norms, and~\eqref{eq:tail} yields
+\begin{equation}
+ \|W_\Psi\|_1\ge K(1-2\eta)
+  +(4/\pi-2\varepsilon-4\eta)\sum_{0\le i<j<K} C_s(\theta_j-\theta_i)^3.
+ \label{eq:Wlower}
+\end{equation}
+No phase assumption about overlaps of packets is made; separation bounds the discarded mass. The actual cross terms are complex until paired with their conjugates as above.
+
+\subsection{Exact strict inequality}
+For every $\delta$ and $s>1$,
+\begin{align}
+ \frac{C_s(\delta)^3}{L_s^3}
+ &\ge 2^{3/2}\left(\frac{s^2-1}{s^2+1}\right)^{3/2}|\sin\delta|^{3/2}\notag\\
+ &\ge 2^{3/2}\left(1-\frac3{s^2+1}\right)|\sin\delta|^{3/2}.\label{eq:squeeze}
+\end{align}
+The first inequality discards the positive $1$ in the definition of $C_s^4$, and the second is the tangent inequality $(1-t)^{3/2}\ge1-3t/2$ for $0\le t\le1$.
+
+For the chosen $s$ and $R$, the right side of~\eqref{eq:Wlower} is positive, since $\eta<1/2$ and $4/\pi-2\varepsilon-4\eta>0$. Hence $\Psi\ne0$. Its coherent norm is finite by~\eqref{eq:Nupper} and strictly positive by~\eqref{eq:wehrl}. Define the homogeneous normalized ratio $\mathcal R_m(f)=4^m\|W_f\|_1/N(f)^2$ when $N(f)$ is positive and finite. For normalized $f$ it is exactly the ratio of the two sides of the proposed sharp inequality. Combining~\eqref{eq:Nupper},~\eqref{eq:Wlower} and~\eqref{eq:squeeze}, and discarding the positive diagonal contribution, gives
+\begin{equation}
+ \mathcal R_3(\Psi)\ge
+ \frac{4\sqrt2}{\pi}\left(\frac1{12}\sum_{k=1}^{11}|\sin(k\pi/12)|^{3/2}\right)
+ \left(1-\frac3{s^2+1}\right)
+ \left(1-\frac\pi2\varepsilon-\pi\eta\right).
+ \label{eq:ratio}
+\end{equation}
+Here we used the exact circular pair count: for any function of angle difference of period $\pi$ and even under sign change, the unordered-pair sum is $K/2$ times the sum over the $K-1$ nonzero cyclic differences.
+
+All estimates needed to make~\eqref{eq:ratio} strictly larger than one are rational. For $k=1,\ldots,5$ the lower bounds for $10^5\sin(k\pi/12)$ are
+\[
+ (25881,50000,70710,86602,96592).
+\]
+They follow from the usual exact sine values $({\sqrt6-\sqrt2})/4,1/2,\sqrt2/2,\sqrt3/2,({\sqrt6+\sqrt2})/4$ and elementary rational bounds on square roots. Cubing these lower bounds and comparing integer squares shows that lower bounds for $10^5|\sin(k\pi/12)|^{3/2}$ are, strictly,
+\[
+ (13166,35354,59459,80591,94931).
+\]
+Adding the sine value at $k=6$ and the symmetric terms gives the strict mean lower bound $667002/1200000$. For $s=100$ and $R=10^{40}$, Eqs.~\eqref{eq:eps}--\eqref{eq:tail} yield
+$\tfrac\pi2\varepsilon+\pi\eta<10^{-8}$. The classical bounds $\sqrt2>141421/10^5$ and $\pi<22/7$ therefore show that the right side of~\eqref{eq:ratio} is strictly greater than
+\[
+ \frac{4(141421/10^5)(667002/1200000)}{22/7}
+ \cdot\frac{9998}{10001}\cdot\frac{99999999}{100000000}.
+\]
+This rational number exceeds one: after clearing the common positive denominator the difference of numerator and denominator is exactly
+\[
+ 394251866302017271152>0.
+\]
+Normalizing the finite nonzero wavefunction preserves the strict ratio. Tensoring any number of coherent vacuum factors multiplies $N$ by 2 per factor while each vacuum Wigner norm is one, so $\mathcal R_m$ is unchanged. This completes the proof of Theorem~\ref{thm:counter}.
+
+\section{The exact dimensional growth rate}
+
+Let
+\[
+ R_m=\sup_{\rho}\frac{\|W_\rho\|_1}{(8\pi)^{-m}M(\rho)^2},
+\]
+where the supremum is over density operators with finite $M$. The pure-to-mixed argument in Corollary~\ref{cor:weak} shows that the same supremum is obtained over pure states. By the bilinear upper bound, $R_m\le2^{m/2}$.
+
+\begin{theorem}[Asymptotic rate]\label{thm:rate}
+For every $m\ge1$,
+\[
+ \max(1,2^{m/2}/\pi)\le R_m\le2^{m/2},
+ \qquad \lim_{m\to\infty}R_m^{1/m}=\sqrt2 .
+\]
+\end{theorem}
+
+\begin{proof}
+The vacuum gives the lower bound one. For the other lower bound take the two normalized $m$-fold Gaussian products of reciprocal widths $s$ and $s^{-1}$ from the sharpness proof of Theorem~\ref{thm:cross}, and translate one far in a position coordinate. Their unnormalized sum has $N$ at most $2[2(s+s^{-1})]^{m/2}$. At fixed $s$, as the displacement tends to infinity their two auto-Wigner centers and their cross center separate. The envelope localization proof above applies in dimension $2m$ with finite moments; its discarded tails tend to zero. Lemma~\ref{lem:average} gives the real cross norm in the limit at least $2/\pi$ times the absolute cross norm. Dropping the positive diagonal terms, taking the displacement limit and then $s\to\infty$, gives
+\[
+ R_m\ge \lim_{s\to\infty}\frac{4^m(4/\pi)
+               ((s^2+s^{-2})/2)^{m/2}}{4[2(s+s^{-1})]^m}
+       =2^{m/2}/\pi .
+\]
+The stated root limit follows by taking $m$-th roots of the upper and lower bounds. No assertion about the exact finite $R_m$ is required.
+\end{proof}
+
+\section{Discussion, limitations and provenance}
+The bilinear inequality~\eqref{eq:crossbound} exploits a positivity structure absent from an arbitrary two-mode wavefunction, as sought in the discussion of~\cite[Sec.~V.1]{gag}. It is a bound in the coherent-state (Gaussian-window modulation norm) setting of the cross-Wigner transform; general modulation-space boundedness ranges were studied by Cordero and Nicola~\cite{cn}, whose constants there are not the specific optimal coefficient established here. We use the known outer interference identity with explicit credit to~\cite{vhc} and the generalized Wehrl theorem~\cite{ls}. The sharpness of the bilinear factor is independent of any conjectural auto-Wigner inequality.
+
+The finite counterexample uses interference between many differently rotated squeezed packets. It resolves the multimode sharp-extension question in the negative for all $m\ge3$, including the case of a pure state with finite parameters and Schwartz regularity. It is not a single-mode violation, and no conclusion for the sharp two-mode constant is asserted. The upper bound and dimensional growth result show precisely why one cannot simply tensorize the single-mode conjectured constant uniformly across entangled multimode states.
+
+We checked the source question and relevant earlier interference/Wehrl results, and did not locate an earlier statement of this sharp cross coefficient or a counterexample to the proposed multimode extension in a bounded search. We make no claim of comprehensive priority. The mathematical work and manuscript were developed with OpenAI Codex under the author's direction and independently audited internally.
+
+\subsection*{Exact formal-verification scope}
+The accompanying Lean 4 development proves the literal pure-state counterexample to the sharp multimode extension:
+\[
+ \forall m\ge3\quad\exists f:\R^m\to\C,\qquad
+ \|f\|_2^2=1,\qquad M(f),\ \|W_f\|_1<\infty,\qquad
+ (8\pi)^{-m}M(f)^2<\|W_f\|_1.
+\]
+It uses the actual product Lebesgue volumes, position-space coherent-state and Wigner integrals in Eqs.~\eqref{eq:cross}--\eqref{eq:N}, and explicit integrability of every input and observation. The chirped Gaussian cross and coherent-amplitude norms are derived from complex Gaussian integration and then exact positive real precision integrals, not supplied as assumptions. Its finite superposition has the same twelve chirps and squeeze $s=100$; the displacement separation is selected as a sufficiently large finite positive real by proved $L^1$ translation continuity, the exact period integral of $|\operatorname{Re}(e^{it}z)|$, and a finite disjoint-slab localization argument. Its trigonometric pair-mass gap is certified by exact rational inequalities and integer pair counts. Further vacuum coordinates establish the universal dimensional statement, and a positive $L^2$ normalization preserves the strict inequality.
+
+The final declarations are
+\begin{quote}\ttfamily
+F19.sharp\_multimode\_counterexample\\
+F19.sharp\_multimode\_false
+\end{quote} The 21 source modules use Lean 4.36.0 and Mathlib commit \texttt{fc4f59e5}\allowbreak\texttt{77feb1a4}\allowbreak\texttt{956671bc}\allowbreak\texttt{04ac18aa}\allowbreak\texttt{af8cd842}. Their strict source-only verification uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. There are no admitted proof steps. The stronger explicit choice $R=10^{40}$ in Theorem~\ref{thm:counter}, the Schwartz-space regularity assertion, Theorem~\ref{thm:cross}, Corollary~\ref{cor:weak}, and Theorem~\ref{thm:rate} are independently audited mathematical proofs, not checked as formal theorems in this development. The original single-mode conjecture and two-mode sharp extension remain unresolved. An accompanying mathematical note treats fixed finite collections of separated Gaussian packets, a restricted mechanism and not a general two-mode result.
+
+\begin{thebibliography}{9}
+\bibitem{gag} C. N. Gagatsos, \emph{Wigner negativity costs phase-space area: A conjectured refinement of the Lieb--Solovej inequality at R\'enyi order one half}, arXiv:2611.30969v1 (23 November 2026), especially Conjecture 1, Proposition 2, and Sec.~VII(iii). \url{https://arxiv.org/abs/2611.30969}.
+\bibitem{ls} E. H. Lieb and J. P. Solovej, \emph{Proof of an entropy conjecture for Bloch coherent spin states and its generalizations}, Acta Math. 212, 379--398 (2014), arXiv:1208.3632v1, Theorem 2.2 and Appendix A. \url{https://arxiv.org/abs/1208.3632}.
+\bibitem{vhc} Z. Van Herstraeten and N. J. Cerf, \emph{Wigner entropy conjecture and the interference formula in quantum phase space}, Phys. Rev. A 112, 062207 (2025), arXiv:2411.05562v2. \url{https://arxiv.org/abs/2411.05562}.
+\bibitem{cn} E. Cordero and F. Nicola, \emph{Sharp integral bounds for Wigner distributions}, arXiv:1605.00481v3. \url{https://arxiv.org/abs/1605.00481}.
+\end{thebibliography}
+\end{document}
