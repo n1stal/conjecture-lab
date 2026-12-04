@@ -156,6 +156,7 @@ theorem finite_bridge (x:X)(y:Y)(a0 b0:A)(R:ℕ)(a b:A) :
       ExpectedPR.finiteLaw Q x y a0 b0 R a b := by
   unfold finiteLaw ExpectedPR.finiteLaw
   simp_rw [stop_bridge,success_mass_bridge]
+  rfl
 
 theorem raw_norm_bridge (x:X)(y:Y) :
     ∑ α:Transcript X Y k,∑ β:Transcript X Y k,
