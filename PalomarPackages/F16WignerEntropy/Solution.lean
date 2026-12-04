@@ -15,7 +15,7 @@ open MeasureTheory Complex Filter Set
 open scoped BigOperators ENNReal ComplexConjugate RealInnerProductSpace ComplexInnerProductSpace
 
 /-- The literal physical Wigner-positive countable spectral density model, and
-a uniform positive additive Shannon-entropy margin, in all bosonic dimensions.
+uniform positive additive Shannon and subquadratic Rényi entropy margins in all bosonic dimensions.
 All state and integral predicates are expanded in the compared type. -/
 theorem palomar_main_result (m : ℕ) (hm : 0 < m) :
     let Pos : Type := EuclideanSpace ℝ (Fin m)
@@ -32,8 +32,16 @@ theorem palomar_main_result (m : ℕ) (hm : 0 < m) :
           (∫ u : Pos, Complex.exp ((2*inner ℝ u (WithLp.snd r) : ℝ)*Complex.I) *
             star (wave i (WithLp.fst r+u))*wave i (WithLp.fst r-u)).re
       (∀ r, 0 ≤ W r) →
-      ENNReal.ofReal ((m : ℝ)*Real.log (2*Real.pi)+1/4000) <
-        ∫⁻ r : Phase, ENNReal.ofReal (-(W r)*Real.log (W r)) :=
+      (ENNReal.ofReal ((m : ℝ)*Real.log (2*Real.pi)+1/960) <
+        ∫⁻ r : Phase, ENNReal.ofReal (-(W r)*Real.log (W r))) ∧
+      (∀ α : ℝ, 0 < α → α < 2 →
+        let lower := (m : ℝ)*Real.log (2*Real.pi)+(2-α)/4000
+        if α=1 then ENNReal.ofReal lower <
+          ∫⁻ r : Phase, ENNReal.ofReal (-(W r)*Real.log (W r))
+        else if α<1 then ENNReal.ofReal (Real.exp ((1-α)*lower)) <
+          ∫⁻ r : Phase, ENNReal.ofReal (Real.rpow (W r) α)
+        else (∫⁻ r : Phase, ENNReal.ofReal (Real.rpow (W r) α)) <
+          ENNReal.ofReal (Real.exp ((1-α)*lower))) :=
   by
     dsimp only
     intro wave weight hwmeas hwm hwq horth hweight hsum hpositive
@@ -49,7 +57,7 @@ theorem palomar_main_result (m : ℕ) (hm : 0 < m) :
     have hρ : F16.WignerPositive ρ := by
       intro r
       exact hpositive r
-    exact F16.uniform_shannon_gap m hm ρ hρ
+    exact ⟨F16.uniform_shannon_gap_960 m hm ρ hρ, F16.uniform_renyi_gap m hm ρ hρ⟩
 
 #print axioms palomar_main_result
 

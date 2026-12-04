@@ -13,5 +13,13 @@ theorem palomar_main_result (m : ℕ) (hm : 0 < m) :
           (∫ u : Pos, Complex.exp ((2*inner ℝ u (WithLp.snd r) : ℝ)*Complex.I) *
             star (wave i (WithLp.fst r+u))*wave i (WithLp.fst r-u)).re
       (∀ r, 0 ≤ W r) →
-      ENNReal.ofReal ((m : ℝ)*Real.log (2*Real.pi)+1/4000) <
-        ∫⁻ r : Phase, ENNReal.ofReal (-(W r)*Real.log (W r)) :=
+      (ENNReal.ofReal ((m : ℝ)*Real.log (2*Real.pi)+1/960) <
+        ∫⁻ r : Phase, ENNReal.ofReal (-(W r)*Real.log (W r))) ∧
+      (∀ α : ℝ, 0 < α → α < 2 →
+        let lower := (m : ℝ)*Real.log (2*Real.pi)+(2-α)/4000
+        if α=1 then ENNReal.ofReal lower <
+          ∫⁻ r : Phase, ENNReal.ofReal (-(W r)*Real.log (W r))
+        else if α<1 then ENNReal.ofReal (Real.exp ((1-α)*lower)) <
+          ∫⁻ r : Phase, ENNReal.ofReal (Real.rpow (W r) α)
+        else (∫⁻ r : Phase, ENNReal.ofReal (Real.rpow (W r) α)) <
+          ENNReal.ofReal (Real.exp ((1-α)*lower))) :=

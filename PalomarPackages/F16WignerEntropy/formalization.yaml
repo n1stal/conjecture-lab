@@ -1,17 +1,17 @@
 version: "v0.4"
 project:
-  name: "A mode-independent positive gap for physical Wigner Shannon entropy"
+  name: "Explicit mode-independent Shannon and Rényi gaps for physical Wigner entropy"
   description: >-
     Every Wigner-positive density operator on L²(R^m), for every integer m≥1,
-    satisfies h(Wρ)>m ln(2π)+1/4000, with ℏ=1 and no energy, covariance,
+    satisfies h(Wρ)>m ln(2π)+1/960 and h_α(Wρ)>m ln(2π)+(2−α)/4000
+    for every real 0<α<2, with ℏ=1 and no energy, covariance,
     finite-rank, tail or Gaussian assumption. The physical countable spectral
     representation, actual complex Fourier and Wigner integrals, nonnegative
     extended Shannon integral, Moyal and interference identities, normalization,
     exact entropy rescaling, and Fourier indicator obstruction are literal.
     This resolves the explicit-positive-gap minimal target in Open Quantum
     Problems F16, rather than the sharp infimum or its attainment. He’s earlier
-    dimension-dependent fixed-mode gap is credited. The mathematically stronger
-    1/960 and Rényi companion results are not in the compared Lean theorem.
+    dimension-dependent fixed-mode gap is credited. The literal compared theorem includes both exact inequalities.
   authors: ["Jaime Nistal"]
   responsible_maintainers: ["Jaime Nistal"]
   license: "Apache-2.0"
@@ -88,12 +88,12 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Exact original physical theorem underwent fresh strict replay in 19 modules
+    Exact original physical theorem underwent fresh strict replay in 30 modules
     with the standard axioms only. The new source-only independent raw wrapper
     and module import prefixes await hosted strict replay and comparison.
-    The formal claim is uniform Shannon margin 1/4000; 1/960 and Rényi
-    mathematical companions, infimum, attainment and linear-in-m improvement
-    are outside the compared formal theorem.
+    The exact formal claim includes Shannon margin 1/960 and Rényi margin
+    (2−α)/4000 for 0<α<2. Sharp infimum, attainment and linear-in-m
+    improvement remain outside the compared formal theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -121,14 +121,14 @@ fidelity:
     probability weights. Equivalence to all trace-class density operators is
     standard mathematical background, not a distinct Lean endpoint. No proxy
     is used for the Wigner integral, phase-space measure or entropy.
-    Extended Shannon entropy is the nonnegative Lebesgue integral, not a
-    totalized real logarithm at infinity. Positivity is of the actual Wigner
-    function. The stronger mathematical theorems in the paper are excluded
-    from the compared formal statement.
+    Extended Shannon entropy is the nonnegative Lebesgue integral; Rényi
+    comparisons use literal extended power moments and the appropriate
+    sign on either side of exponent one, not a totalized logarithm at
+    infinity. Positivity is of the actual Wigner function.
 review:
   status: "self-assessed"
   reviewers: ["Independent AI mathematical and literal-source audit; no human peer review claimed"]
-  notes: "Underlying 19-module proof strict fresh passed. Source-only wrapper not yet rebuilt or compared. No absolute priority or source author endorsement asserted."
+  notes: "Underlying 30-module proof strict fresh passed. Source-only wrapper not yet rebuilt or compared. No absolute priority or source author endorsement asserted."
 alignment:
   namespace: "F16Registry"
   statements:
@@ -136,5 +136,5 @@ alignment:
       lean: "F16Registry.palomar_main_result"
       module: "Solution"
       status: "proved"
-      note: "Literal expanded countable physical theorem with exact dimension-independent margin 1/4000; wrapper pending hosted verification."
+      note: "Literal expanded countable physical theorem with exact dimension-independent Shannon margin 1/960 and Rényi margin (2−α)/4000; wrapper pending hosted verification."
 acknowledgements: "Credit Van Herstraeten, Cerf, Chabaud, Dias, Prata, He, Demange, and the Lean/Mathlib community. Substantial AI assistance by OpenAI Codex."

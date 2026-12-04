@@ -19,7 +19,7 @@ The vacuum-minimality conjecture for Wigner-positive states is false, and their 
 $h(W_\rho)>m\ln(2\pi)+1/960$.
 More generally, for $0<\alpha<2$ we prove
 $h_\alpha(W_\rho)>m\ln(2\pi)+(2-\alpha)/4000$.
-No energy, covariance, rank, or photon-tail bound is needed. The proof combines the near-equality shape of the entropy--purity inequality with the exact outer Wigner interference formula and a quantitative Fourier obstruction for indicators. A previous fixed-mode strict gap is due to He; the present estimates make the additive margin explicit and uniform in $m$. The sharp infimum and its attainment remain open. An accompanying strict Lean proof establishes the weaker, but still mode-independent, Shannon margin $1/4000$ for the literal physical model. The sharper $1/960$ and R\'enyi conclusions are mathematically proved and independently internally audited, not yet end-to-end Lean-verified.
+No energy, covariance, rank, or photon-tail bound is needed. The proof combines the near-equality shape of the entropy--purity inequality with the exact outer Wigner interference formula and a quantitative Fourier obstruction for indicators. A previous fixed-mode strict gap is due to He; the present estimates make the additive margin explicit and uniform in $m$. The sharp infimum and its attainment remain open. Both stated inequalities have accompanying end-to-end Lean proofs for the literal physical countable-spectrum model, with no axiomatized analytic bridges.
 \end{abstract}
 
 \section{Problem and main results}
@@ -50,7 +50,7 @@ For every such state and every $0<\alpha<2$,
  \boxed{\quad h_\alpha(W_\rho)>m\ln(2\pi)+\frac{2-\alpha}{4000}.\quad}
 \]
 \end{theorem}
-These estimates improve the purity floor in every dimension, but do not determine the optimum or resolve attainment. No linear-in-$m$ improvement is claimed. The strict Lean endpoint is Theorem 1 with $1/4000$ in place of $1/960$; the stronger constants and Theorem 2 are mathematical-only here.
+These estimates improve the purity floor in every dimension, but do not determine the optimum or resolve attainment. No linear-in-$m$ improvement is claimed. Both theorems are also verified in Lean with the exact constants stated here.
 
 \section{Physical normalization and Fourier identities}
 
@@ -328,24 +328,41 @@ This contradicts the preceding estimate and completes Theorem~\ref{thm:shannon}.
 
 \section{The uniform R\'enyi extension}
 
-For $1<\alpha<2$ put $\beta=2-\alpha\in(0,1)$ and
+For $1<\alpha<2$ put $r=\alpha-1$, $\beta=2-\alpha$ and
 $\Delta_\alpha=h_\alpha(W_\rho)-m\ln(2\pi)$.
-With $p=B/M,q=B^2/t$ the R\'enyi divergence obeys
+With $p=B/M,q=B^2/t$, the affinity
+\[
+ J=\int p^\beta q^r\,d\mu=k\int x^\alpha\,d\mu
+\]
+satisfies
 \begin{equation}
- D_\beta(p\|q)=\Delta_\alpha+\ln t .
+ \ln J=-r(\Delta_\alpha+\ln t).
  \label{eq:renyi}
 \end{equation}
-This follows by substituting $z=2r$ to get
-$\int W_\rho^\alpha=\pi^{-m(\alpha-1)}M^{-1}\int B^\alpha d\mu$,
-and $\int p^\beta q^{1-\beta}=M^{-\beta}t^{-(1-\beta)}\int B^\alpha d\mu$.
-Nonnegative divergence gives $1-t\le\Delta_\alpha$.
-Let $H^2=\int(\sqrt p-\sqrt q)^2d\mu$, which is at most
-$D_{1/2}(p\|q)$ because $-\ln u\ge1-u$.
-Log-convexity of $f(s)=\ln\int p^s q^{1-s}$ by H\"older, with $f(0)=0$ (equal supports), gives $D_{1/2}\le (1-\beta)D_\beta/\beta$ for $\beta\le1/2$.
-For $\beta\ge1/2$ use monotonicity of R\'enyi divergence. In either case
-$H^2\le D_\beta/\beta\le\Delta_\alpha/\beta$.
+Indeed $\int W_\rho^\alpha=\pi^{-mr}M^{-1}\int B^\alpha d\mu$ and
+$J=M^{-\beta}t^{-r}\int B^\alpha d\mu$.
+A direct convexity estimate yields the needed Hellinger control without
+logarithmic interpolation: for every $x\ge0$,
+\begin{equation}
+ \beta x+r x^2-x^\alpha
+ \ge \min(r,\beta)(\sqrt x-x)^2 .
+ \label{eq:renyi-deficit}
+\end{equation}
+To see this, for $x>0$ interpolate the convex function $s\mapsto e^{s\ln x}$
+between $1$ and $3/2$ when $\alpha\le3/2$, and between $3/2$ and $2$ otherwise.
+In the first case $x^\alpha\le(3-2\alpha)x+2r x^{3/2}$; in the other
+$x^\alpha\le2\beta x^{3/2}+(2\alpha-3)x^2$. Subtracting gives
+\eqref{eq:renyi-deficit}; $x=0$ is immediate.
+Since $k\int x=k\int x^2=1$, integrating this estimate gives
+\[
+ 0\le \min(r,\beta)H^2\le 1-J,
+ \qquad H^2=\int(\sqrt p-\sqrt q)^2d\mu .
+\]
+Thus $J\le1$, and~\eqref{eq:renyi} gives $1-t\le-\ln t\le\Delta_\alpha$.
+If $\Delta_\alpha\le\beta/4000$, also $J\ge e^{-r\beta/4000}$ because
+$t\le1$. Then $1-J\le r\beta/4000$ by the exponential tangent,
+so $H^2\le1/4000$ and $1-t\le1/4000$.
 
-Suppose $\Delta_\alpha\le\beta/4000$, so $H^2\le1/4000$ and $1-t\le1/4000$.
 Retain $x,c,k,E,L,P,z_*$ from before.
 For all $x\ge0$, elementary squaring gives
 \[
@@ -372,15 +389,24 @@ Lemma~\ref{lem:double} yields
 $g_0^2\le(1.3225+0.575)/2=0.94875<(0.975)^2$.
 The right side of~\eqref{eq:master} is then greater than
 $(0.025/2)0.300=0.00375$, while its left side is at most $1/300$.
-This proves the claim for $1<\alpha<2$. At $\alpha=1$ use Theorem~\ref{thm:shannon}; for $0<\alpha<1$ monotonicity of differential R\'enyi entropy gives $h_\alpha\ge h_1$ (including infinite entropy), with $1/960>(2-\alpha)/4000$. Theorem~\ref{thm:renyi} follows.
+This proves the claim for $1<\alpha<2$. At $\alpha=1$ use Theorem~\ref{thm:shannon}.
+For $0<\alpha<1$, the claim is automatic when the physical power moment is infinite.
+Otherwise $\int B^\alpha$ is finite, and the exponential tangent gives
+$-B\ln B\le B^\alpha/(1-\alpha)$, so $L_0=M^{-1}\int-B\ln B$ is finite.
+Applying the same tangent pointwise to $e^{(1-\alpha)(-\ln B-L_0)}$ and integrating
+against $B/M$ yields $M^{-1}\int B^\alpha\ge e^{(1-\alpha)L_0}$.
+After restoring physical coordinates this is $h_\alpha\ge h_1$,
+and $1/960>(2-\alpha)/4000$. Theorem~\ref{thm:renyi} follows.
 
 \section{Scope and provenance}
 
 The proof uses physical countable spectral decompositions and Wigner/ambiguity integrals for arbitrary trace-class density operators, not just Gaussian states, finite Fock truncations or bounded-energy states. The Fourier geometry estimate~\eqref{eq:master} supplies an explicit obstruction to approaching the purity lower bound, independent of the mode number.
 The fixed-mode gap of He~\cite{he} predates this work and is explicitly credited. We do not claim first strictness at fixed dimension, optimal constants, attainment or comprehensive priority.
-The mathematical work was developed with OpenAI Codex under the author's direction and independently audited internally, not externally peer reviewed. The exact formal theorem \texttt{F16.uniform\_shannon\_gap} proves the strictly positive uniform Shannon margin $1/4000$ in 19 Lean modules with only the standard axioms of the system. Its raw model is a countable orthogonal family of normalized measurable complex $L^2$ eigenwaves and a summable probability sequence of eigenvalues; by the usual trace-class spectral theorem this represents every state on $L^2(\R^m)$ for $m\ge1$. The formal theorem uses the literal unscaled Wigner integral and extended nonnegative Shannon integral, and derives the Fourier, Moyal, outer-interference, shifted-product, probability-normalization, entropy and geometric inequalities. In particular, the Lean normalization has a shorter argument: by the spectral outer formula and Moyal, $\int (B*B)(2h)d\mu(h)=1$; nonnegativity and Tonelli then give $(\int B\,d\mu)^2=M^2$. The strict proof does not assume these analytic bridges as axioms. The stronger $1/960$ Shannon bound and the R\'enyi extension in this paper are mathematical results; they are not included in the end-to-end formal claim.
+The mathematical work was developed with OpenAI Codex under the author's direction and independently audited internally, not externally peer reviewed. The exact combined Lean theorem \texttt{F16.uniform\_entropy\_gaps} proves both stated gaps in 30 source modules, using only the standard axioms of the system. Its raw model is a countable orthogonal family of normalized measurable complex $L^2$ eigenwaves and a summable probability sequence of eigenvalues; by the usual trace-class spectral theorem this represents every state on $L^2(\R^m)$ for $m\ge1$. The formal theorem uses the literal unscaled physical Wigner integral, extended nonnegative Shannon integral and extended physical power moments. In particular the R\'enyi comparisons are written with the appropriate strict exponentiated moment inequality on either side of $\alpha=1$, so an infinite moment is never totalized to a zero logarithm.
 
-\begin{thebibliography}{9}\raggedright
+All analytic bridges, including Moyal, Fourier symmetry, interference, normalization and the entropy estimates, are proved rather than axiomatized. Using the spectral outer formula and Tonelli gives $\int (B*B)(2h)d\mu(h)=1$ and hence $(\int B\,d\mu)^2=M^2$. Exact $L^2$ convolution continuity gives the one-mode intermediate intersection size, and the convexity estimate~\eqref{eq:renyi-deficit} and exponential tangent give the full R\'enyi range.
+
+\begin{thebibliography}{9}\small\raggedright
 \bibitem{vhc21} Z. Van Herstraeten and N. J. Cerf, \emph{Quantum Wigner entropy}, Phys. Rev. A 104, 042211 (2021), arXiv:2105.12843.
 \bibitem{dp} N. C. Dias and J. N. Prata, \emph{On a recent conjecture by Z. Van Herstraeten and N. J. Cerf for the quantum Wigner entropy}, Ann. Henri Poincar\'e 24, 2341--2362 (2023), arXiv:2303.10531.
 \bibitem{vhcc} Z. Van Herstraeten, N. J. Cerf and U. Chabaud, \emph{Wigner-positive quantum states can have lower entropy than the vacuum}, arXiv:2609.24670v1 (21 September 2026), Discussion and outlook. \url{https://arxiv.org/abs/2609.24670}

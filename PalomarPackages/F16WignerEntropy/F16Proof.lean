@@ -1,2 +1,2 @@
 module
-public import F16Proof.MasterGap
+public import F16Proof.StrongSolution
