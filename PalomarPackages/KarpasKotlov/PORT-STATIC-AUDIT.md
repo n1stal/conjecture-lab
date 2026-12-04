@@ -1,0 +1,2 @@
+# Static audit (source only)
+Six original .lean files byte-identical against the original strict/fresh manifest. All seven raw definition texts copied exactly from original KotlovCube. Challenge imports only Mathlib; Challenge/Solution theorem binder and proposition text exactly equal. Exactly one intentional Challenge proof placeholder, none in any Solution source. Comparator lists all raw definitions plus one theorem. No compiler or local comparator run on this port yet. No external submission.

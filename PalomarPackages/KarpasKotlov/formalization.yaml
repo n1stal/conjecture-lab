@@ -1,0 +1,109 @@
+version: "v0.4"
+project:
+  name: "All coordinate orientations in one component of a dense Boolean cube"
+  description: >-
+    A full proof of the first 2017 conjecture of Ilan Karpas generalizing
+    Kotlov's bulky-subgraph theorem. Deleting fewer than 2^(n-k) vertices
+    leaves an ordinary connected component containing an intact
+    k-dimensional coordinate face of every possible orientation.
+    The proof combines signed Clifford shifts, exact componentwise norm
+    confinement, simultaneous generic products and dimension-nullity.
+    The stronger facet-connected second conjecture is not asserted.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C50", "05C35", "05C76"]
+sources:
+  - title: "Two possible generalizations of a theorem of Kotlov about the Hamming Cube"
+    authors: ["Ilan Karpas"]
+    id: "mathoverflow:285963"
+    type: "other"
+    location: "https://mathoverflow.net/questions/285963"
+    relationship: "formalizes"
+    note: "MathOverflow, 13 November 2017, first conjecture, all k<n. The second conjecture on facet connectivity is explicitly not claimed. The source question was unanswered when accessed on 4 December 2026."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Bulky subgraphs of the hypercube"
+    authors: ["Andrei Kotlov"]
+    id: "doi:10.1006/eujc.1999.0362"
+    type: "paper"
+    location: "https://doi.org/10.1006/eujc.1999.0362"
+    relationship: "background"
+    note: "European Journal of Combinatorics 21 (2000), 503–507. The k=1 theorem is known."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture"
+    authors: ["Hao Huang"]
+    id: "doi:10.4007/annals.2019.190.3.6"
+    type: "paper"
+    location: "https://annals.math.princeton.edu/2019/190-3/p06"
+    relationship: "background"
+    note: "Annals of Mathematics 190 (2019), 949–955. Standard signed cube construction is prior work, not claimed new."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The sensitivity conjecture, induced subgraphs of cubes, and Clifford algebras"
+    authors: ["Daniel V. Mathews"]
+    id: "arXiv:1907.12357"
+    type: "paper"
+    location: "https://arxiv.org/abs/1907.12357"
+    relationship: "background"
+    note: "Weighted Clifford-algebra interpretation of Huang's signing, 2019."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Huang's theorem and the exterior algebra"
+    authors: ["Roman Karasev"]
+    id: "arXiv:1907.11175"
+    type: "paper"
+    location: "https://arxiv.org/abs/1907.11175"
+    relationship: "background"
+    note: "Exterior-algebra interpretation of Huang's signing, 2019."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Exact all-dimensions first conjecture on the actual Boolean cube
+    and all coordinate sets of size k. The stronger facet-connected
+    second conjecture, the union-closed upper-shadow conjecture and the
+    general Frankl conjecture are not claimed. Original six-module proof
+    is strict fresh verified; independent Challenge/Solution wrapper
+    and comparator have not yet been compiled.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: "AI-assisted mathematical discovery, primary-source inspection, independent internal audits, strict Lean 4.36.0 and pinned Mathlib."
+      cost:
+        wall_time: "Not separately metered; original proof and fresh replay completed 2026-12-04."
+        spend_usd: "Not tracked"
+        hardware: "CPU; guarded serial Lean verification"
+      prompting_notes: "Resolve whole old open problems with exact original-statement fidelity."
+  spend_usd: "Not tracked"
+  notes: "AI assistance substantial throughout mathematical discovery, audit, formalization, and writing."
+fidelity:
+  divergences: >-
+    No weakening: original strict deletion threshold and a single ordinary
+    connected component containing every full k-face orientation, for
+    all 1≤k<n. Challenge independently defines Boolean vertices, coordinate
+    flips, edges, reflexive-transitive reachability using only Mathlib.
+    No proof-bearing imports or abstract substitute hypotheses. The
+    comparator lists the raw definitions explicitly.
+review:
+  status: "self-assessed"
+  reviewers: ["Two independent internal AI mathematical audits; no human peer review claimed"]
+  notes: "Original six-module isolated replay and exact-source audit complete. Source-priority review is bounded, not exhaustive. Wrapper-specific local comparator and registry preflight pending."
+alignment:
+  namespace: "KotlovOrientation"
+  statements:
+    - source: "Ilan Karpas, MathOverflow question 285963, 13 November 2017, Conjecture 1."
+      lean: "KotlovOrientation.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Textually identical independent raw statement and Solution wrapper of the original strict endpoint. Port replay pending."
+acknowledgements: "Ilan Karpas for the question; Andrei Kotlov, Hao Huang, Daniel V. Mathews and Roman Karasev for prior results and methods; Lean and Mathlib contributors; substantial OpenAI Codex assistance."
