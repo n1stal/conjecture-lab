@@ -9,23 +9,28 @@
   "results": [
     {
       "id": "all-m-uc-stability",
-      "title": "Linear stability of minimum-weight union-closed families at every cardinality",
-      "statement": "For every nonempty actual finite union-closed family F, a canonical extremizer G of the same cardinality on the same ground has minimum total set size against all finite competing grounds and |F△G|≤K(w(F)−w(G)) for a universal constant K. Resolves Eccles §7 general stability direction, not a numbered conjecture; reconstructs prior Ellis–Keller–Lifshitz hereditary stability without an external axiom. Sharpness and dense-core half-frequency companion are mathematical, not this Lean endpoint. Full Frankl conjecture remains open.",
-      "kind": "Full general original stability direction",
+      "title": "Linear union-closed weight stability and dense marked-core Frankl-completeness",
+      "statement": "For all cardinalities and finite grounds, an actual union-closed family lies within K times its weight excess of a canonical minimum-weight family. New verified dense marked-core extension: for every nonempty marked J in an arbitrary finite union-closed family, uniform average intersection size is at least |J|/2 at pure-subcube density ≥2/3, with an actual sharp witness below that density for every |J|≥3. A strictly lower explicit universal density 2/3−ε suffices for existence of an abundant marked coordinate across every arbitrary exterior extension of any actual configuration supported on J. Uniform mean is not extended below 2/3. This is not full Frankl or a claim of sharper ambient-density criterion. 33 independent fresh parents and 12 fresh exact companions, unchanged prior source and citations.",
+      "kind": "Full general stability direction with grouped dense extension theorems",
       "original_sources": [
         {
           "url": "https://arxiv.org/abs/1311.2298",
           "location": "Eccles §7 p.18 general open stability direction (2013 preprint); journal DOI 10.1017/S0963548315000176"
         }
       ],
-      "commit": "28b789ace217bc3361e9f7a8a0b948d355a3cfb5",
-      "project": "research/all-m-uc-stability",
-      "publication_date": "2026-12-03",
-      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/28b789ace217bc3361e9f7a8a0b948d355a3cfb5/research/all-m-uc-stability/README.md",
-      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/28b789ace217bc3361e9f7a8a0b948d355a3cfb5/research/all-m-uc-stability/source/lean/UCSizeFinal.lean",
-      "source_url": "https://github.com/n1stal/conjecture-lab/tree/28b789ace217bc3361e9f7a8a0b948d355a3cfb5",
+      "commit": "c9284e6fcace29b0782e39b924849565095a0abd",
+      "project": "research/all-m-uc-stability/expanded-v4",
+      "publication_date": "2026-12-04",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/c9284e6fcace29b0782e39b924849565095a0abd/research/all-m-uc-stability/expanded-v4/README.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/c9284e6fcace29b0782e39b924849565095a0abd/research/all-m-uc-stability/expanded-v4/lean/DenseFCNearFinal.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/c9284e6fcace29b0782e39b924849565095a0abd",
       "theorems": [
-        "UCSizeStability.all_cardinality_linear_stability"
+        "UCSizeStability.all_cardinality_linear_stability",
+        "UCSizeStability.DenseFC.dense_two_thirds_weight",
+        "UCSizeStability.DenseFC.dense_two_thirds_frankl",
+        "UCSizeStability.DenseFC.dense_uniform_sharp_witness",
+        "UCSizeStability.DenseFC.marked_density_threshold_strict",
+        "UCSizeStability.DenseFC.dense_configuration_extension"
       ],
       "verification_status": "local_lean_checked",
       "preflight_url": null,
@@ -54,9 +59,33 @@
           "role": "Prior edge-stability theorem, independently reconstructed for downsets",
           "url": "https://arxiv.org/abs/1612.06680",
           "note": "No novelty claimed for prior hereditary edge-stability theorem itself. The local proof replaces an external assumption."
+        },
+        {
+          "name": "Reimer and Rodaro",
+          "role": "Prior average-size and relative rising arguments",
+          "url": "https://arxiv.org/abs/1202.3476",
+          "note": "Relative upper-ideal argument and antecedents credited in manuscript."
+        },
+        {
+          "name": "Karpas",
+          "role": "Prior ambient-density Frankl criterion",
+          "url": "https://arxiv.org/abs/1708.01434",
+          "note": "Distinct weaker/stronger comparison: here marked-core and arbitrary exterior extensions, not an ambient-density improvement."
         }
       ],
-      "prior_versions": [],
+      "prior_versions": [
+        {
+          "commit": "28b789ace217bc3361e9f7a8a0b948d355a3cfb5",
+          "project": "research/all-m-uc-stability",
+          "proof": "README.md",
+          "lean": "source/lean/UCSizeFinal.lean",
+          "theorems": [
+            "UCSizeStability.all_cardinality_linear_stability"
+          ],
+          "preflight": null,
+          "title": "Original immutable 33-module all-cardinality stability proof and paper"
+        }
+      ],
       "paper_pdf_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/all-m-uc-stability/paper.pdf",
       "paper_tex_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/all-m-uc-stability/paper.tex",
       "problem_group": "eccles-union-closed-weight-stability"
@@ -5053,7 +5082,7 @@
         "eccles-rooted-families",
         "all-m-uc-stability"
       ],
-      "scope": "Two original §7 rooted-family conjectures resolved, plus general all-cardinality union-closed minimum-weight stability (an open direction, not a third numbered conjecture). Separate full Frankl conjecture remains open."
+      "scope": "Two original §7 rooted-family conjectures resolved; general all-cardinality union-closed weight stability and grouped marked-core dense FC extension, with sharp uniform 2/3 and explicit existential threshold below it. Not independent numbered conjecture wins; full Frankl remains open."
     },
     {
       "id": "borg-cross-signed",
