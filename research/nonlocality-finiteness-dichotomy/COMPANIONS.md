@@ -9,3 +9,9 @@ These three complementary manuscripts constitute one research group. Their separ
 3. [Optimal modular conversion](optimal-modular-cost/PROOF.md) · [Paper](optimal-modular-cost/paper.pdf). Every (d\ge2) has an exact one-sided adaptive-order binary PR protocol attaining the classical optimal sampling cost (E_d=\sum_{n\ge0}(2^n\bmod d)/2^n). The lower endpoint uses the local chronological cylinder semantics, with the physical projection bridge proved in the paper. Fresh strict 10-module replay. Knuth–Yao and Lumbroso are credited for the classical sampling expression, Bodor–Kálmán–Koniorczyk for prior modular interconversion. No indefinite quantum causal-order or physical signaling claim.
 
 All endpoints use only the standard three Lean axioms; mathematical-only corollaries and extensions are explicitly separated in each source package. No human peer review or production registry acceptance is asserted.
+
+## Expanded common-order manuscript
+
+[Full revised proof and exact 16-module verification](common-fixed-order/expanded-v2/README.md) · [Seven-page paper](common-fixed-order/expanded-v2/manuscript/paper.pdf).
+
+The twelve original checked modules are unchanged. The revised proof additionally derives the genuine finite heterogeneous adaptive/crossed transcript bijection and the exact average-input total-variation lower bound, plus the three-PR output-dependent-order synchronized modular-3 conversion with success probability 3/4 and mean four calls. This explicitly answers the three-box order question in Bodor–Kálmán–Koniorczyk (2022), without confusing the particular construction with the separate all-d optimal-cost result. All sixteen modules passed the fresh replay and independent audit.
