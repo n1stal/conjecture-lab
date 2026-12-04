@@ -2,6 +2,7 @@ module
 public import HornSingleCore
 public import Mathlib.Combinatorics.Enumerative.InclusionExclusion
 public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.GroupWithZero.Action.Defs
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
