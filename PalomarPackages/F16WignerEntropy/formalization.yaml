@@ -1,0 +1,140 @@
+version: "v0.4"
+project:
+  name: "A mode-independent positive gap for physical Wigner Shannon entropy"
+  description: >-
+    Every Wigner-positive density operator on L²(R^m), for every integer m≥1,
+    satisfies h(Wρ)>m ln(2π)+1/4000, with ℏ=1 and no energy, covariance,
+    finite-rank, tail or Gaussian assumption. The physical countable spectral
+    representation, actual complex Fourier and Wigner integrals, nonnegative
+    extended Shannon integral, Moyal and interference identities, normalization,
+    exact entropy rescaling, and Fourier indicator obstruction are literal.
+    This resolves the explicit-positive-gap minimal target in Open Quantum
+    Problems F16, rather than the sharp infimum or its attainment. He’s earlier
+    dimension-dependent fixed-mode gap is credited. The mathematically stronger
+    1/960 and Rényi companion results are not in the compared Lean theorem.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph", "math-ph", "math.FA"]
+  msc2020: ["81P16", "81S30", "42B10", "94A17", "03B35"]
+sources:
+  - title: "Open Problems in Quantum Mechanics for AI Agents, F16"
+    authors: ["J.-P. Bruneton (maintainer)"]
+    type: "other"
+    location: "https://openquantumproblems.com/p/F16"
+    relationship: "formalizes"
+    note: >-
+      Records the weaker minimal target of an explicit positive margin above
+      the Dias--Prata purity floor. This is the target proved here; neither the
+      sharp infimum nor attainment is claimed.
+    author_endorsement: "not-contacted"
+  - title: "Wigner-positive quantum states can have lower entropy than the vacuum"
+    authors: ["Zacharie Van Herstraeten","Nicolas J. Cerf","Ulysse Chabaud"]
+    id: "arXiv:2609.24670v1"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2609.24670v1"
+    relationship: "background"
+    note: >-
+      The Discussion raises the question of the correct Wigner-entropy
+      lower bound after the original vacuum-minimality conjecture was refuted.
+      This formal proof provides an explicit uniform improvement of the
+      known purity floor, not its exact optimum.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On a recent conjecture by Z. Van Herstraeten and N. J. Cerf for the quantum Wigner entropy"
+    authors: ["N. C. Dias","J. N. Prata"]
+    id: "arXiv:2303.10531"
+    type: "paper"
+    location: "https://arxiv.org/abs/2303.10531"
+    relationship: "background"
+    note: "Ann. Henri Poincaré 24 (2023), 2341–2362. Prior universal m ln(2π) Wigner purity bound."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Distinct stability laws for Wigner entropy and non-Gaussian structure"
+    authors: ["Zixuan He"]
+    id: "doi:10.5281/zenodo.23630636"
+    type: "preprint"
+    location: "https://doi.org/10.5281/zenodo.23630636"
+    relationship: "background"
+    note: >-
+      Version 1.7, 25 October 2026, Section 9; proves an earlier fixed-mode
+      strict gap with dimension-dependent constant. The new theorem is
+      mode-independent and explicit; no claim of first fixed-mode strictness.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Wigner entropy conjecture and the interference formula in quantum phase space"
+    authors: ["Zacharie Van Herstraeten","Nicolas J. Cerf"]
+    id: "arXiv:2411.05562v2"
+    type: "paper"
+    location: "https://arxiv.org/abs/2411.05562v2"
+    relationship: "adapts"
+    note: >-
+      Phys. Rev. A 112, 062207 (2025), Eqs.19--22; prior exact outer
+      interference identity. Rederived for the literal arbitrary L² functions.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Uncertainty principles for the ambiguity function"
+    authors: ["B. Demange"]
+    id: "doi:10.1112/S0024610705006903"
+    type: "paper"
+    location: "https://doi.org/10.1112/S0024610705006903"
+    relationship: "adapts"
+    note: >-
+      J. London Math. Soc. 72 (2005), 717–730, Proposition 2.2; prior
+      ambiguity-product Fourier symmetry. Exact normalizations rederived.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Exact original physical theorem underwent fresh strict replay in 19 modules
+    with the standard axioms only. The new source-only independent raw wrapper
+    and module import prefixes await hosted strict replay and comparison.
+    The formal claim is uniform Shannon margin 1/4000; 1/960 and Rényi
+    mathematical companions, infimum, attainment and linear-in-m improvement
+    are outside the compared formal theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: >-
+        Actual arbitrary L² Fourier/Wigner/Lebesgue proof discovery, exact
+        rational scalar bounds, independent mathematical and semantic audits,
+        Lean 4.36.0 pinned Mathlib, strict fresh source-only replay.
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Guarded serial CPU"
+  spend_usd: "Not tracked"
+  notes: "Substantial AI-assisted research, proof discovery, formalization, independent audit and mathematical writing."
+fidelity:
+  divergences: >-
+    The literal theorem is an explicit dimension-uniform improvement of the
+    purity bound; it does not settle the sharper unknown minimum or attainment.
+    The standard trace-class spectral representation is realized by countable
+    orthogonal normalized measurable L² eigenwaves and nonnegative summable
+    probability weights. Equivalence to all trace-class density operators is
+    standard mathematical background, not a distinct Lean endpoint. No proxy
+    is used for the Wigner integral, phase-space measure or entropy.
+    Extended Shannon entropy is the nonnegative Lebesgue integral, not a
+    totalized real logarithm at infinity. Positivity is of the actual Wigner
+    function. The stronger mathematical theorems in the paper are excluded
+    from the compared formal statement.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent AI mathematical and literal-source audit; no human peer review claimed"]
+  notes: "Underlying 19-module proof strict fresh passed. Source-only wrapper not yet rebuilt or compared. No absolute priority or source author endorsement asserted."
+alignment:
+  namespace: "F16Registry"
+  statements:
+    - source: "Open Quantum Problems F16 minimal target: an explicit positive margin above the purity floor"
+      lean: "F16Registry.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Literal expanded countable physical theorem with exact dimension-independent margin 1/4000; wrapper pending hosted verification."
+acknowledgements: "Credit Van Herstraeten, Cerf, Chabaud, Dias, Prata, He, Demange, and the Lean/Mathlib community. Substantial AI assistance by OpenAI Codex."

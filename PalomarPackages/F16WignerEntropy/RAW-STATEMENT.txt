@@ -1,0 +1,17 @@
+theorem palomar_main_result (m : ℕ) (hm : 0 < m) :
+    let Pos : Type := EuclideanSpace ℝ (Fin m)
+    let Phase : Type := WithLp 2 (Pos × Pos)
+    ∀ (wave : ℕ → Pos → ℂ) (weight : ℕ → ℝ),
+      (∀ i, Measurable (wave i)) →
+      (∀ i, MemLp (wave i) 2 (volume : Measure Pos)) →
+      (∀ i, (∫ x : Pos, ‖wave i x‖^2) = 1) →
+      (∀ i j, i ≠ j → (∫ x : Pos, star (wave i x)*wave j x) = 0) →
+      (∀ i, 0 ≤ weight i) →
+      HasSum weight 1 →
+      let W : Phase → ℝ := fun r =>
+        (Real.pi^m)⁻¹ * ∑' i, weight i *
+          (∫ u : Pos, Complex.exp ((2*inner ℝ u (WithLp.snd r) : ℝ)*Complex.I) *
+            star (wave i (WithLp.fst r+u))*wave i (WithLp.fst r-u)).re
+      (∀ r, 0 ≤ W r) →
+      ENNReal.ofReal ((m : ℝ)*Real.log (2*Real.pi)+1/4000) <
+        ∫⁻ r : Phase, ENNReal.ofReal (-(W r)*Real.log (W r)) :=
