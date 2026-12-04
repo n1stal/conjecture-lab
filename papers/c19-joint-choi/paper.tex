@@ -1,0 +1,552 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\Exp}{\operatorname{Exp}}
+\title{Hidden Choi spectra in channel-induced ensembles:\\joint collisions and sharp inverse stability}
+\author{Jaime Nistal\\\small Conjecture Lab\\\small AI-assisted proof by OpenAI Codex}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the channel-induced ensemble introduced by Yu and Kos, well-separated local errors contribute through the tensor product of their normalized Choi states. We show that when only one qubit is retained, the inverse map from the exact limiting Born-weighted conditional-state law to this joint Choi spectrum is not injective for any number of errors. Specifically, for every $h\ge2$ we construct two lists of $h$ full-Choi-rank qubit Pauli channels, identical except at one site, whose joint Choi states have unequal purity but induce the same probability law of the entire complex conditional density matrix. The main theorem is kernel-verified in Lean. Its proof factorizes a finite Laurent polynomial which encodes a weighted mixture of exponential row norms. At $h=1$ our formula recovers Jinfu Gu's previously announced rank-four collision; the new target is its physically factorized extension to arbitrarily many errors. In separate, independently audited mathematical results not yet kernel-verified, any prescribed rank profile containing a rank-four factor or both ranks two and three admits a collision. Conversely the inverse map is injective within the class of reciprocal-symmetric spectra, which includes every tensor product of rank-one and rank-two local spectra. For retained dimension $D\ge3$, these companion results prove the globally sharp inverse-stability exponent $1/R$ when the hidden rank is bounded by $R$, and matching minimax sample complexity of order $\epsilon^{-2R}$ at fixed dimension for exact conditional-state samples. The upper constant is independent of $D$ and the result includes repeated and zero eigenvalues. This quantitative theorem extends Gu's prior exact identification result, not the forward circuit theorem. Our results concern the exact limiting ensemble, not raw-intensity observations, finite-copy tomography or finite-density noise.
+\end{abstract}
+
+\section{The inverse problem}
+Yu and Kos~\cite{yukos} describe a limiting ensemble of conditional states after scrambling in the presence of dilute local quantum errors. Their effective matrix for $h$ well-separated errors is the tensor product of the individual normalized Choi states (their Eqs.~(18) and (44), also Eqs.~(61)--(62)); it is not the Choi state of the sequential composition of the channels. As discussed in their Section VII, one might therefore try to recover the joint Choi spectrum from the conditional-state ensemble.
+
+We consider the case of one retained qubit. For a positive spectrum $\lambda=(\lambda_1,\ldots,\lambda_r)$, with $\sum_i\lambda_i=1$, let $G$ be a $2\times r$ matrix of independent circular complex Gaussians of mean zero and variance one. Set
+\begin{equation}
+ W=\frac12G\operatorname{diag}(\lambda)G^*,\qquad
+ T=\Tr W,\qquad X=W/T .
+ \label{eq:model}
+\end{equation}
+The Gaussian expectation of $T$ is one. The observed probability measure $\nu_\lambda$ on qubit density matrices is the law of $X$ under the weight $T$:
+\[
+ \int f(X)\,d\nu_\lambda=\E[Tf(W/T)].
+\]
+This is the normalized-matrix law of the CIE, not the unweighted Gaussian law and not the law of the pair $(X,T)$. Column-unitary invariance permits any normalized Choi matrix to be represented in an eigenbasis; its zero eigenvalues can be omitted without changing~\eqref{eq:model}.
+
+Gu~\cite{gu} has previously exhibited and classified the single-qubit-channel rank-four collision and established identifiability for a retained dimension at least three. The catalogue discussion~\cite{issue} explicitly distinguishes the remaining joint problem with several separated errors and one retained qubit. Our result addresses the physically constrained tensor-product problem.
+
+\begin{theorem}\label{thm:main}
+For every integer $h\ge2$ there exist two ordered lists of $h$ qubit Pauli channels, with full Choi rank four at each site, such that:
+\begin{enumerate}
+\item all but one of the $h$ channels are identical in the two lists;
+\item the effective joint normalized Choi states have distinct spectra and strictly unequal purities;
+\item the probability measures of their entire complex conditional density matrices in~\eqref{eq:model} are equal.
+\end{enumerate}
+Thus even knowledge of the number of errors, their Choi ranks and all but one of the channels cannot ensure recovery of the joint spectrum or purity from the exact limiting conditional-state law.
+\end{theorem}
+
+\noindent\textit{Verification status.} Theorem~\ref{thm:main} is fully kernel-verified in Lean. Sections 5--8 contain companion mathematical theorems and arguments subjected to independent internal mathematical audit, but not yet formalized in Lean.
+
+\section{An algebraic kernel for the full probability law}
+Suppose for now that the positive $\lambda_i$ are distinct. The two diagonal entries of $2W$ are independent copies $Z_1,Z_2$ of
+\[
+ Z=\sum_i\lambda_i E_i,\qquad E_i\ \text{independent with law }\Exp(1).
+\]
+Here $\Exp(a)$ denotes the exponential probability law of mean $a$. By partial fractions,
+\begin{equation}
+ \Law(Z)=\sum_i c_i\Exp(\lambda_i),\qquad
+ c_i=\frac{\lambda_i^{r-1}}{\prod_{j\ne i}(\lambda_i-\lambda_j)} .
+ \label{eq:hypo}
+\end{equation}
+The equality is of finite signed measures; the coefficients need not be positive. Indeed the characteristic functions agree by
+\[
+ \prod_i\frac1{1+\lambda_i u}
+   =\sum_i\frac{c_i}{1+\lambda_i u}.
+\]
+After denominators are cleared, evaluation at each $u=-1/\lambda_i$ proves the polynomial identity. Equality of the signed measures then follows from ordinary characteristic-function uniqueness by moving the negative terms to the other side. In particular
+$\sum_i c_i=\sum_i c_i\lambda_i=1$.
+
+Let $P=X_{00}=Z_1/(Z_1+Z_2)$. For a bounded Borel test function $f$ and $R>0$, define
+\[
+ K_R(f)=\E_{E,F}\left[\frac{RE+F}{2}
+     f\!\left(\frac{RE}{RE+F}\right)\right],
+ \qquad E,F\text{ independent }\Exp(1).
+\]
+Expanding~\eqref{eq:hypo} in both independent rows, and scaling their means by a common factor, yields
+\begin{equation}
+ \int f(P)\,d\nu_\lambda
+   =\sum_{i,j}c_i c_j\lambda_j K_{\lambda_i/\lambda_j}(f).
+ \label{eq:kernel}
+\end{equation}
+The expectations are absolutely integrable because $f$ is bounded and exponential random variables have finite first moments. This step explicitly keeps the Born weight $(Z_1+Z_2)/2$.
+
+Now suppose the hidden spectrum is a normalization of powers of one real $q>1$. For a finite exponent set $J\subset\mathbb N$, put
+\[
+ S_J=\sum_{e\in J}q^e,\qquad \lambda_e=q^e/S_J,\qquad
+ G_J(z)=\sum_{e\in J}c_e z^e,\qquad
+ H_J(z)=\frac{G_J(z)G_J(q/z)}{S_J}.
+\]
+The coefficient of $z^k$ in the Laurent polynomial $H_J$ is precisely
+$\sum_{e-f=k}c_e c_f\lambda_f$, the grouped coefficient of the common kernel $K_{q^k}$ in~\eqref{eq:kernel}. Also $H_J(1)=1$.
+
+\begin{lemma}\label{lem:law}
+If two such spectra use the same $q$ and their Laurent polynomials $H_J$ are equal, then their full Born-weighted complex matrix laws are equal.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:kernel} shows that the diagonal marginal laws agree for all bounded Borel tests. The matrix ensemble is invariant under unitary conjugation: left multiplication of $G$ by a unitary preserves its law and conjugates $W$ while fixing $T$.
+
+Write a qubit density matrix as $X=(\Id+b\cdot\sigma)/2$ for its Bloch vector $b\in\R^3$ and the Pauli matrices $\sigma$. Its third coordinate $b_z=2P-1$ has the same law for the two ensembles. For every $v\in\R^3$, the observable $v\cdot\sigma$ is unitarily conjugate to $\|v\|\sigma_z$, since it is traceless Hermitian with square $\|v\|^2\Id$. Consequently $v\cdot b=\Tr[X(v\cdot\sigma)]$ has the same distribution as $\|v\|b_z$. The characteristic functions of the Bloch-vector measures therefore agree at every $v$. Characteristic-function uniqueness, followed by the affine inverse Bloch map, gives equality of the entire matrix measures.
+\end{proof}
+
+\section{A missing exponent and a polynomial flip}
+Fix $r\ge3$ and define $J_j=\{0,1,\ldots,r\}\setminus\{j\}$ for $1\le j<r$. Write $G_j,H_j,S_j$ for the corresponding quantities. For $a=1,\ldots,r-1$ the polynomial $G_j$ vanishes at $q^{-a}$, because
+\[
+ G_j(q^{-a})=S_j^{-a}\sum_{e\in J_j}
+ \frac{\lambda_e^{r-1-a}}{\prod_{f\in J_j\setminus\{e\}}(\lambda_e-\lambda_f)}=0.
+\]
+The final sum is the coefficient of degree $r-1$ in the Lagrange interpolation of a monomial of degree less than $r-1$. Since $G_j$ has degree $r$ and its coefficient at $j$ vanishes, it follows that
+\[
+ G_j(z)=C_j L(z)(z+\eta_j),\qquad
+ L(z)=\prod_{a=1}^{r-1}(z-q^{-a}),\qquad
+ \eta_j=-\ell_{j-1}/\ell_j,
+\]
+where $\ell_b$ is the coefficient of $z^b$ in $L$ and $C_j\ne0$ is constant. Every $\ell_b$ is nonzero: the roots of $L$ are positive, so its coefficients are alternating elementary symmetric sums. The shift identity
+\[
+ (z-q^{-1}) L(qz)=q^{r-1}(z-q^{-r})L(z)
+\]
+gives, by comparing the coefficients at $j$,
+\begin{equation}
+ \eta_j=\frac{1-q^{-j}}{q^{r-j}-1}>0.
+ \label{eq:eta}
+\end{equation}
+
+\begin{lemma}\label{lem:flip}
+For two gaps $j,k$, if $\eta_j\eta_k=q$, then $\nu_{\lambda(J_j)}=\nu_{\lambda(J_k)}$.
+\end{lemma}
+\begin{proof}
+The identity
+\[
+ (z+\eta)(q/z+\eta)=\eta\left[z+q/z+\eta+q/\eta\right]
+\]
+shows that $H_j$ and $H_k$ are proportional, since $\eta_j+q/\eta_j=\eta_k+q/\eta_k$. Both evaluate to one at $z=1$, so they are equal. Apply Lemma~\ref{lem:law}.
+\end{proof}
+
+\section{Factorization into full-rank qubit channels}
+Set $L_0=4^{h-1}$, $r=4L_0$, $j=2L_0$ and $k=3L_0$. Choose $q>1$, and write $x=q^{L_0}$, so that
+\begin{equation}
+ qx^5=1+x+x^2.
+ \label{eq:root}
+\end{equation}
+Existence and uniqueness follow since $x^{5+1/L_0}/(1+x+x^2)$ is continuous and strictly increasing on $x\ge1$, starting at $1/3$ and tending to infinity. Its logarithmic derivative is positive because $(1+2x)/(1+x+x^2)<2/x$. From~\eqref{eq:eta},
+\[
+ \eta_j=x^{-2},\qquad \eta_k=(1+x+x^2)/x^3,
+\]
+and~\eqref{eq:root} is exactly the hypothesis of Lemma~\ref{lem:flip}.
+
+The crucial feature is that these two hidden spectra are both physical tensor-product spectra. Define the common digit sets
+\[
+ D_a=\{0,4^a,2\cdot4^a,3\cdot4^a\},
+ \qquad a=0,\ldots,h-2,
+\]
+and the last two possible digit sets
+\[
+ T_j=\{0,L_0,2L_0+1,3L_0+1\},\qquad
+ T_k=\{0,L_0,2L_0,3L_0+1\}.
+\]
+By uniqueness of base-four digits, the disjoint sum of the $D_a$ is $\{0,\ldots,L_0-1\}$. Adding each final digit set creates four disjoint length-$L_0$ intervals, leaving exactly one gap. Hence
+\[
+ J_j=D_0+\cdots+D_{h-2}+T_j,\qquad
+ J_k=D_0+\cdots+D_{h-2}+T_k,
+\]
+with no repeated exponents in either sum. Normalizing the powers $q^e$ therefore factors the spectrum into the corresponding product of normalized probability quadruples.
+
+For every probability quadruple $p=(p_0,\ldots,p_3)$ let
+\[
+ \mathcal N_p(A)=\sum_{i=0}^3p_i\sigma_i A\sigma_i^*,
+ \qquad \sigma_0=\Id.
+\]
+This is a completely positive trace-preserving map, with Kraus operators $\sqrt{p_i}\sigma_i$. Its normalized Choi state is
+\[
+ M_p=\sum_i p_i|\Omega_i\rangle\langle\Omega_i|,\qquad
+ |\Omega_i\rangle=(\Id\otimes\sigma_i)(|00\rangle+|11\rangle)/\sqrt2 .
+\]
+The four vectors are orthonormal by the Hilbert--Schmidt orthogonality of the Pauli matrices, so the Choi eigenvalues are exactly $p_i$. All four entries are positive in every digit set, and the first $h-1$ actual Pauli channels are identical.
+
+It remains to distinguish the purities. The last unnormalized quadruples are $(1,x,qx^2,qx^3)$ and $(1,x,x^2,qx^3)$. Put
+\[
+ B=1+x+qx^3,\quad A=1+x^2+(qx^3)^2,\quad y_1=x^2,\quad y_2=qx^2.
+\]
+By common denominators,
+\[
+ \frac{A+y_1^2}{(B+y_1)^2}-\frac{A+y_2^2}{(B+y_2)^2}
+ =\frac{(y_2-y_1)C}{(B+y_1)^2(B+y_2)^2},
+\]
+where $C=A(2B+y_1+y_2)-B^2(y_1+y_2)-2By_1y_2$. Substitution of $q=(1+x+x^2)/x^5$ gives the exact factorization
+\[
+ x^7 C=(1+x+x^2-x^5)(2x+2x^2+4x^3+2x^4+2x^5).
+\]
+The first factor on the right is $(q-1)x^5>0$, so $C>0$. Since $y_2>y_1$, the two final Choi purities differ strictly. The common earlier factors have positive purities, and tensor product purities multiply. Thus the joint purities also differ. Together with Lemma~\ref{lem:flip}, this proves Theorem~\ref{thm:main}.
+
+\paragraph{Relation to the previously known one-site pair.}
+At $h=1$, $L_0=1$ and $x=q$, so~\eqref{eq:root} becomes $q^6=1+q+q^2$ and the spectra are the normalized quadruples $(1,q,q^2,q^4)$ and $(1,q,q^3,q^4)$. This is exactly Gu's previously announced one-site counterexample~\cite{gu,issue}; the genuinely joint theorem is for $h\ge2$.
+
+\section{A rank-two by rank-three example}
+There is also a small mixed-rank joint collision. Set $r=6$ and choose the unique $q>1$ satisfying
+\begin{equation}
+ q^{10}=(1+q^2)(1+q+q^2+q^3+q^4).
+ \label{eq:root6}
+\end{equation}
+The ratio of the left side to the right is strictly increasing on $q>1$, starting from $1/10$ and tending to infinity. By~\eqref{eq:eta} the gaps $4,5$ obey the reciprocal condition of Lemma~\ref{lem:flip}. Their exponent sets have the two disjoint factorizations
+\[
+ \begin{aligned}
+ J_4&=\{0,1,2,3,5,6\}=\{0,1\}+\{0,2,5\},\\
+ J_5&=\{0,1,2,3,4,6\}=\{0,2\}+\{0,1,4\}.
+ \end{aligned}
+\]
+Thus each is a joint Choi spectrum of two Pauli channels of local ranks two and three, using zeros in the unused probability slots. Their conditional-state laws coincide.
+
+For strict purity separation set $B=\sum_{e=0}^6q^e$, $A=\sum_{e=0}^6q^{2e}$, $y_1=q^4$, $y_2=q^5$. The common-denominator numerator of the difference of purities of $J_5$ and $J_4$ is $(y_2-y_1)C$, now with
+\[
+ C=A(2B-y_1-y_2)-B^2(y_1+y_2)+2By_1y_2.
+\]
+Reducing $C$ modulo~\eqref{eq:root6} gives
+\[
+ 4+2q+8q^2+6q^3+10q^4+6q^5+10q^6+2q^7+6q^8>0.
+\]
+This proves another exact joint collision; both polynomial positivity identities can be checked using elementary integer-polynomial arithmetic.
+
+\section{Other prescribed local rank profiles}
+The full-rank construction has a simple mixed-radix extension. Here a rank profile means the ordered list of positive Choi ranks of the local channels. The positions may be permuted without changing the spectrum of the effective tensor product.
+
+\begin{corollary}\label{cor:profiles}
+Every prescribed profile with at least one rank-four factor admits unequal joint Choi purities with equal one-qubit CIE laws, even with all the other local channels identical between the two hypotheses. Every profile containing a rank-two and a rank-three factor also admits such a collision, with all other local channels identical.
+\end{corollary}
+\begin{proof}
+For the first claim, let $L_0$ be the product of the other prescribed ranks, each between one and four. Choose their common exponent sets by mixed radix: a factor of size $d$ with prefix product $b$ has exponents $0,b,\ldots,(d-1)b$. Their disjoint sum is $[0,L_0-1]$. The two final rank-four exponent sets and root~\eqref{eq:root} from the proof above are unchanged, as are the purity comparison and full-law equality.
+
+For the second claim, let $L_0$ be the product of all ranks other than the selected two and three. The same mixed-radix construction gives the common lower block $[0,L_0-1]$. Put $r=6L_0$, $x=q^{L_0}$, and choose the unique $q>1$ with
+\begin{equation}
+ qx^7=1+x^2.
+ \label{eq:mixedroot}
+\end{equation}
+Existence and uniqueness follow as in~\eqref{eq:root}, using the strictly increasing function $x^{7+1/L_0}/(1+x^2)$. For gaps $j=3L_0$ and $k=4L_0$, the values in~\eqref{eq:eta} are $x^{-3}$ and $(1+x^2)/x^4$, whose product is $q$ by~\eqref{eq:mixedroot}. The starting points of the six length-$L_0$ intervals factor as
+\[
+\begin{aligned}
+ T_j&=\{0,3L_0+1\}+\{0,L_0,2L_0\},\\
+ T_k&=\{0,L_0\}+\{0,2L_0,4L_0+1\}.
+\end{aligned}
+\]
+Each sum is disjoint and, with the common lower block, leaves exactly its designated one-point gap in $[0,6L_0]$. These are physically realized by rank-two and rank-three Pauli channels. Lemma~\ref{lem:flip} gives equal matrix laws.
+
+The common five unnormalized entries of the changed two-factor block are $1,x,x^2,qx^4,qx^5$ and the differing entry is either $y_1=x^3$ or $y_2=qx^3$. Define $B=1+x+x^2+qx^4+qx^5$, $A=1+x^2+x^4+q^2x^8+q^2x^{10}$. The numerator of the purity difference is again $(y_2-y_1)C$, where
+$C=A(2B+y_1+y_2)-B^2(y_1+y_2)-2By_1y_2$. Substitution of $q=(1+x^2)/x^7$ gives
+\[
+ x^{10} C=(1+x^2-x^7)(2x^2+4x^4+4x^6+2x^8)>0,
+\]
+since the first factor is $(q-1)x^7$. Multiplying by the common positive local purities preserves strict inequality.
+\end{proof}
+
+\section{A positive inverse theorem for reciprocal spectra}
+The negative result does not mean that every rank profile admits ambiguities. We now identify a class that is injective, even with repeated positive eigenvalues.
+
+Call a normalized spectrum \emph{reciprocal-symmetric} if its multiset of positive entries is invariant under $u\mapsto a^2/u$, where $a=(\prod_i\lambda_i)^{1/r}$ is the geometric mean. Every tensor product of rank-one and rank-two local spectra has this property, because simultaneously reversing the two entries of each binary factor preserves the product of paired eigenvalues.
+
+\begin{theorem}\label{thm:binary}
+The full Born-weighted normalized one-qubit CIE law identifies the positive spectrum, including multiplicities, within the class of reciprocal-symmetric spectra. Hence it identifies the joint spectrum of arbitrary products of local qubit channels of Choi ranks at most two, when both candidate channel lists obey that promise. In particular, if exactly $h$ nonunitary qubit errors are known and the observable joint rank equals $2^h$, their joint spectrum is identifiable.
+\end{theorem}
+\begin{proof}
+Write $Z=\sum_i\lambda_i E_i$ as before and $M(s)=\E Z^s$. First, the rank $r$ itself is determined by the diagonal law. For $t\downarrow0$ the CDF satisfies
+\[
+ F_Z(t)/t^r\longrightarrow K=1/(r!\prod_i\lambda_i)>0,
+ \qquad F_Z(t)\le Kt^r.
+\]
+Indeed the defining integral over the simplex of summands of sum at most $t$ has density $\prod_i\lambda_i^{-1}$ times an exponential tending to one after rescaling. Write $k=\epsilon/(1-\epsilon)$. Then
+\[
+ \nu_\lambda(P\le\epsilon)
+  =\tfrac12\E[(Z_1+Z_2)\mathbf 1_{Z_1\le kZ_2}].
+\]
+The $Z_1$ term is bounded by $k$ times the $Z_2$ term, which equals $\E[Z_2 F_Z(kZ_2)]$. Dominated convergence gives
+\[
+ \lim_{\epsilon\downarrow0}\epsilon^{-r}\nu_\lambda(P\le\epsilon)
+  =K\E Z^{r+1}/2>0 .
+\]
+Thus equal laws imply equal ranks.
+
+Set $g(s)=M(s)/\Gamma(s+1)$. For possible repeated values, let $m_u$ be the multiplicity of each distinct positive eigenvalue $u$. The rational Laplace transform of $Z$ has its ordinary partial-fraction expansion
+\[
+ \prod_u(1+uz)^{-m_u}
+     =\sum_u\sum_{k=1}^{m_u}c_{u,k}(1+uz)^{-k}.
+\]
+As in~\eqref{eq:hypo}, characteristic-function uniqueness identifies a signed mixture of Gamma laws of shape $k$ and scale $u$. Consequently
+\begin{equation}
+ g(s)=\sum_u u^s\sum_{k=1}^{m_u}
+       c_{u,k}\frac{(s+1)\cdots(s+k-1)}{(k-1)!}.
+ \label{eq:entire}
+\end{equation}
+The empty product is one. This is an entire exponential polynomial. Agreement with the moment definition holds on $\operatorname{Re}s>-r$, where the integral defining $M$ is holomorphic: comparison with $(\min\lambda_i)\sum E_i$ and $(\max\lambda_i)\sum E_i$ gives the needed local bounds for positive and negative moments. The continuation through the negative integers uses the entire reciprocal Gamma function. At the largest eigenvalue $u_{\max}$, the coefficient $c_{u_{\max},m_{\max}}=\prod_{v\ne u_{\max}}(1-v/u_{\max})^{-m_v}$ is strictly positive. Hence
+\begin{equation}
+ g(s)\sim C u_{\max}^s s^{m_{\max}-1},\qquad C>0,
+ \quad s\to+\infty.
+ \label{eq:asympt}
+\end{equation}
+
+For $s\in[0,1]$, independence gives the Born-weighted identity
+\[
+ \E_{\nu_\lambda}\!\left[(1-P)\left(\frac{P}{1-P}\right)^s\right]
+   =\frac{M(s)M(1-s)}2.
+\]
+Therefore equal observed laws imply equality of the entire functions $g(s)g(1-s)$, by~\eqref{eq:entire} and analytic continuation.
+
+For a distinct reciprocal-symmetric spectrum, let $u_i'=a^2/u_i$. In the simple-pole coefficients of~\eqref{eq:hypo}, comparison of paired denominators gives
+\[
+ c_i'=(-1)^{r-1}(a/u_i)^r c_i.
+\]
+Thus the centered function $A(s)=a^{-s}g(s)$ obeys
+\begin{equation}
+ A(s)=(-1)^{r-1}A(-r-s).
+ \label{eq:reflection}
+\end{equation}
+For repeated values, approximate the logarithms of the entries by distinct symmetric pairs, retaining one central entry if $r$ is odd, then normalize. The perturbed entries and their geometric means converge and are bounded away from zero. On the real strip $-r<s<0$, both moment arguments $s$ and $-r-s$ converge by dominated convergence, using the finite negative moments of $\sum E_i$. Hence~\eqref{eq:reflection} extends to repeated spectra there, and then everywhere by the entire formula~\eqref{eq:entire}.
+
+Now let two reciprocal spectra of the same observed rank $r$ have equal CIE laws and geometric means $a,b$. Denote their centered functions by $A,B$. Equality of $g(s)g(1-s)$ and~\eqref{eq:reflection} give
+\[
+ a A(s)A(s-r-1)=b B(s)B(s-r-1).
+\]
+For $s\ge0$ both centered functions are strictly positive. With $L=r+1$, $F(s)=A(s)/B(s)$ therefore obeys $F(s)F(s-L)=b/a$ for $s\ge L$. In particular $F(s+2L)=F(s)$ for $s\ge0$. It is continuous and bounded above and away from zero. By~\eqref{eq:asympt}, $F(s)$ is asymptotic to a positive constant times a real exponential times an integer power of $s$. Periodic upper and lower bounds force both the exponential rate and the power to be zero. So $F$ has a positive finite limit, and its periodicity forces it to be constant. Since $F(0)=1$, the entire functions satisfy $A=B$, and the preceding product identity then gives $a=b$.
+
+We have shown that the two original entire functions $g$ coincide. The values $M(it)=\Gamma(1+it)g(it)$ are the characteristic function of $\log Z$. The row-norm laws therefore coincide, as do their Laplace polynomials $\prod_i(1+\lambda_i u)$, which determine all the positive eigenvalues and multiplicities. Finally, for exactly $h$ nonunitary errors, each local positive rank is at least two. If the observable joint rank is $2^h$, the profile is necessarily all rank two, as claimed.
+\end{proof}
+
+The comparison class in Theorem~\ref{thm:binary} is essential. It does not assert uniqueness of a reciprocal-symmetric spectrum against arbitrary nonsymmetric spectra. Corollary~\ref{cor:profiles} and Theorem~\ref{thm:binary} leave, among fixed all-nonunitary profiles, the case of two or more rank-three factors and no rank-two or rank-four factor unresolved.
+
+\section{Sharp quantitative identification in retained dimension at least three}
+We turn to the positive identification problem when the retained dimension is $D\ge3$. Gu's finite-grid exact inversion in this regime is prior~\cite{gu,issue}; the discussion in~\cite{issue} explicitly leaves stability and finite sampling open. We prove a globally valid quantitative inverse, including repeated and zero eigenvalues, and its sharp fixed-dimensional statistical exponent.
+
+Throughout this section let
+\[
+ \Lambda_R=\{(\lambda_1,\ldots,\lambda_R):
+             \lambda_1\ge\cdots\ge\lambda_R\ge0,\quad
+             \textstyle\sum_i\lambda_i=1\},
+ \qquad R\ge2.
+\]
+The rank may be smaller than the known bound $R$. With $D\times R$ independent standard circular complex Gaussians $G$, define
+\[
+ W=D^{-1}G\operatorname{diag}(\lambda)G^*,\quad T=\Tr W,
+ \quad X=W/T .
+\]
+We denote the exact Born-weighted probability law of $X$ by $\nu_{\lambda,D}$; $T>0$ almost surely and $\E T=1$. Here and below $d_{\rm TV}$ denotes the supremum difference of probabilities of measurable events.
+
+\begin{theorem}\label{thm:stability}
+For each $R\ge2$ there exists a constant $C_R<\infty$ such that for every $D\ge3$ and every $\lambda,\mu\in\Lambda_R$,
+\begin{equation}
+ \|\lambda-\mu\|_\infty
+ \le C_R\, d_{\rm TV}(\nu_{\lambda,D},\nu_{\mu,D})^{1/R}.
+ \label{eq:TV}
+\end{equation}
+There is a finite vector of bounded matrix observables whose population expectations have a globally Lipschitz inverse in the elementary symmetric coefficients $e_2,\ldots,e_R$. From $N$ independent samples of the exact conditional density matrix, one can estimate $\lambda$ with supnorm error at most $\epsilon$ with probability at least $1-\delta$, uniformly over $\Lambda_R$ and all $D\ge3$, using
+\begin{equation}
+ N=O_R(\epsilon^{-2R}\log(R/\delta)).
+ \label{eq:upperrate}
+\end{equation}
+Conversely, for fixed $D\ge3$ and $R\ge2$, uniform success probability at least $3/4$ requires $N=\Omega_{R,D}(\epsilon^{-2R})$ for sufficiently small $\epsilon$. The exponent $1/R$ in~\eqref{eq:TV} is also optimal.
+\end{theorem}
+
+The observations here are exact independent matrices $X$, not single quantum measurement outcomes or estimates from finite-copy tomography. The lower bound is for the unrestricted rank-bounded spectral model. The upper bound applies also to every restricted joint tensor-product profile.
+
+\subsection{Bounded features and fractional row moments}
+The $D$ unnormalized diagonal variables $DW_{aa}$ are independent copies $Z_a$ of $Z=\sum_i\lambda_i E_i$ with independent mean-one exponentials. Put $M(s)=\E Z^s$ for $0\le s\le1$. By concavity and Jensen,
+\begin{equation}
+ 1\ge M(s)\ge\textstyle\sum_i\lambda_i\E E_i^s
+       =\Gamma(1+s)\ge e^{-2}=:c>0.
+ \label{eq:Mbound}
+\end{equation}
+The last bound follows by integrating over $[1,2]$. Also $M(0)=M(1)=1$.
+
+If $a,b,c'$ are three distinct row labels and $\alpha,\beta,\gamma$ are nonnegative exponents summing to one, the actual Born weight cancels the denominator:
+\begin{equation}
+ \E_{\nu_{\lambda,D}}X_{aa}^{\alpha}X_{bb}^{\beta}X_{c'c'}^\gamma
+   =D^{-1} M(\alpha)M(\beta)M(\gamma).
+ \label{eq:three}
+\end{equation}
+The corresponding two-row identity also holds. We take exponent-zero powers to equal one.
+
+Let $s_j=j/R$ for $j=1,\ldots,R$. Define the following observables, with sums over ordered distinct row labels:
+\begin{align}
+ A_j(X)&=\frac1{D-1}\sum_{a\ne b}X_{aa}^{s_j}X_{bb}^{1-s_j},
+                   &&1\le j\le R,\\
+ B_j(X)&=\frac1{(D-1)(D-2)}\sum_{a,b,c'\ \text{distinct}}
+          X_{aa}^{s_j}X_{bb}^{1/R}X_{c'c'}^{1-s_{j+1}},
+                   &&1\le j<R.
+\end{align}
+Every one of these observables lies in $[0,1]$ uniformly in $D$. Indeed weighted arithmetic-geometric mean bounds a summand by the weighted sum of its diagonal entries. Each index occurs $D-1$ times in each position of a pair, and $(D-1)(D-2)$ times in each position of a triple. Summing therefore gives at most $\Tr X=1$.
+
+By~\eqref{eq:three}, their population means satisfy
+\[
+ a_j=M(s_j)M(1-s_j),\qquad
+ b_j=M(s_j)M(s_1)M(1-s_{j+1}).
+\]
+If $r_j=b_j/a_{j+1}$ for $1\le j<R$, then
+\begin{equation}
+ M(s_1)=\left(\prod_{j=1}^{R-1}r_j\right)^{1/R},\qquad
+ M(s_j)=\frac{M(s_1)^j}{\prod_{\ell<j}r_\ell}.
+ \label{eq:momentinverse}
+\end{equation}
+This follows from $r_j=M(s_j)M(s_1)/M(s_{j+1})$ and $M(1)=1$.
+
+Write $F(\lambda)$ for the vector of the $2R-1$ population means. By~\eqref{eq:Mbound}, their entries lie in the compact box $[c^3,1]$, on which the rational and root operations in~\eqref{eq:momentinverse} have bounded derivatives. Hence for a constant $L_R$,
+\begin{equation}
+ \max_{1\le j<R}\big|M_\lambda(s_j)-M_\mu(s_j)\big|
+ \le L_R\|F(\lambda)-F(\mu)\|_\infty
+ \le L_R d_{\rm TV}(\nu_{\lambda,D},\nu_{\mu,D}).
+ \label{eq:momentstable}
+\end{equation}
+The last inequality uses the uniformly $[0,1]$-bounded features. Continuity of $F$ on $\Lambda_R$, including at zero entries, follows by coupling the same exponentials for all $\lambda$ and using dominated convergence with bound $1+\sum_i E_i$. The population feature map is independent of $D$.
+
+\subsection{A uniform inverse in polynomial coefficients}
+The main step is a sign-matching integral which rules out cancellation even at nearly repeated or vanishing eigenvalues.
+
+\begin{lemma}\label{lem:coeffstable}
+There is a constant $K_R<\infty$ such that for all $\lambda,\mu\in\Lambda_R$,
+\[
+ \max_{2\le k\le R}|e_k(\lambda)-e_k(\mu)|
+ \le K_R\max_{1\le j<R}|M_\lambda(s_j)-M_\mu(s_j)|.
+\]
+\end{lemma}
+\begin{proof}
+Let
+\[
+ P_\lambda(t)=\prod_i(1+\lambda_i t)
+             =1+t+\sum_{k=2}^R e_k(\lambda)t^k,\qquad
+ E(t)=P_\lambda(t)-P_\mu(t)=\sum_{k=2}^R d_k t^k.
+\]
+The Laplace transform of $Z$ is $1/P_\lambda(t)$. For $0<s<1$, integration by parts after rescaling gives
+\[
+ z^s=C_s\int_0^\infty(1-e^{-zt})t^{-s-1}\,dt,\qquad
+ C_s=s/\Gamma(1-s).
+\]
+Consequently, taking expectations and subtracting,
+\begin{equation}
+ \frac{M_\lambda(s)-M_\mu(s)}{C_s}
+ =\int_0^\infty\frac{E(t)t^{-s-1}}{P_\lambda(t)P_\mu(t)}\,dt .
+ \label{eq:fracint}
+\end{equation}
+These integrals converge absolutely: $E$ has at least a double zero at the origin and at infinity the denominator has degree at least one greater than $\deg E$, because each spectrum has positive rank at least one.
+
+Suppose $E\ne0$. Let $\xi_1,\ldots,\xi_\ell$ be its distinct positive real roots of odd multiplicity; $\ell\le R-2$. Set $u_i=\xi_i^{-1/R}$ and choose the overall sign in
+\[
+ Q(u)=\pm\prod_{i=1}^{\ell}\frac{u-u_i}{1+u_i}
+      =\sum_{j=0}^{R-2}q_j u^j
+\]
+so that $Q(t^{-1/R})$ and $E(t)$ have the same sign on one component of the positive line cut by the roots. They then have the same sign everywhere off the roots, since their sign changes occur at exactly the same points. Each normalized linear factor has coefficient $\ell^1$-norm one, so $\sum_j|q_j|\le1$. Summing~\eqref{eq:fracint} for $s=(j+1)/R$ with weights $q_j$ gives
+\begin{align}
+ \max_{1\le j<R}
+  \left|\frac{M_\lambda(s_j)-M_\mu(s_j)}{C_{s_j}}\right|
+ &\ge
+ \int_0^\infty\frac{|E(t)|\,|Q(t^{-1/R})|t^{-1-1/R}}
+                       {P_\lambda(t)P_\mu(t)}\,dt \notag\\
+ &\ge 3^{-2R}2^{-1-1/R}
+       \int_1^2 |E(t)|\,|Q(t^{-1/R})|\,dt .
+ \label{eq:signint}
+\end{align}
+The second bound uses $0\le\lambda_i,\mu_i\le1$ and nonnegativity of the entire integrand.
+
+Let $\eta=\max_k|d_k|>0$ and normalize $H=E/\eta$. We claim there is a positive $\kappa_R$ such that
+\begin{equation}
+ \int_1^2|H(t)|\,|Q(t^{-1/R})|\,dt\ge\kappa_R.
+ \label{eq:kappa}
+\end{equation}
+The possible $H$ coefficients lie in the compact set of $(R-1)$-tuples of maxnorm one. Each factor in $Q$ has the form $(1-\theta)u-\theta$ with $0<\theta<1$. Taking the compact closure $0\le\theta\le1$, and the finite union over $\ell=0,\ldots,R-2$, gives only nonzero polynomials $Q$, since each such factor is nonzero including at the endpoints. For every parameter choice, $H$ and $Q$ each have finitely many zeros. Thus the integral in~\eqref{eq:kappa} is strictly positive. It is continuous on the finite union of compact parameter sets by uniform boundedness on $[1,2]$, so its minimum is strictly positive.
+
+Combine~\eqref{eq:signint} and~\eqref{eq:kappa}; the fixed constants $C_{s_j}$ are positive. This proves the desired estimate on $\eta$. If $E=0$ the estimate is immediate.
+\end{proof}
+
+\subsection{Ordered root matching and sampling}
+Let $p(z)=\prod_i(z-\lambda_i)$ and $q(z)=\prod_i(z-\mu_i)$. Their corresponding coefficients differ by at most $\eta=\max_k|e_k(\lambda)-e_k(\mu)|$. For small positive $\eta$, put $a=(2R2^R\eta)^{1/R}<1/2$, and choose $b\in[a,2a]$ avoiding the finitely many tangencies between circles of radius $b$ about distinct roots $\lambda_i$. On the boundary of the union of these disks every distance to a root is at least $b$, so
+\[
+ |p(z)|\ge b^R,\qquad
+ |p(z)-q(z)|\le\eta R2^{R-1}<b^R
+\]
+because $|z|\le2$. Each connected component has a piecewise circular boundary with no hole: the centers are collinear and each nonempty vertical section is an interval containing the real axis. Rouch\'e's theorem gives equal root counts, with multiplicities, of $p$ and $q$ in every component. The diameter of a component with at most $R$ disks is at most $2Rb\le4Ra$. All roots are real, so matching them in sorted order within each component yields
+\begin{equation}
+ \|\lambda-\mu\|_\infty\le C'_R\eta^{1/R}.
+ \label{eq:rootstable}
+\end{equation}
+For large $\eta$ the estimate follows from the unit interval with a suitably increased constant; for $\eta=0$ the roots agree exactly. In particular, multiplicities and padded zeros require no separation assumption.
+
+Combining~\eqref{eq:momentstable}, Lemma~\ref{lem:coeffstable} and~\eqref{eq:rootstable} proves~\eqref{eq:TV} and the stronger finite-feature bound
+\begin{equation}
+ \|\lambda-\mu\|_\infty\le\widetilde C_R
+                       \|F(\lambda)-F(\mu)\|_\infty^{1/R}.
+ \label{eq:featurestable}
+\end{equation}
+It also gives the claimed Lipschitz inverse of the coefficient vector.
+
+For $N$ independent conditional matrices, take empirical means of our $[0,1]$-bounded observables. Hoeffding's inequality and a union bound show that their simultaneous supnorm error is at most
+\[
+ t_N=\sqrt{\frac{\log(2(2R-1)/\delta)}{2N}}
+\]
+with probability at least $1-\delta$. By compactness and continuity choose a fixed finite grid of spectra whose feature vectors approximate $F(\Lambda_R)$ to within $t_N$. As a measurable estimator take the first grid point minimizing supnorm mismatch to the empirical feature vector. On the good event its feature distance from the true spectrum is at most $3t_N$. Applying~\eqref{eq:featurestable} gives~\eqref{eq:upperrate} with a constant depending only on $R$. This is a statistical existence result, not a claim of efficient computation of the estimator.
+
+\subsection{Sharpness for the complete observed matrix law}
+Fix $R,D$. Choose distinct real numbers $a_i$ of sum zero. The polynomial $P(w)=\prod_i(w-a_i)$ has simple real roots. For some sufficiently small nonzero constant $c_0$, $Q(w)=P(w)+c_0$ also has $R$ distinct real roots $b_i$: choose pairwise disjoint intervals about the $a_i$ on whose endpoints the signs of $P$ are opposite, then take $|c_0|$ small enough to preserve every sign change. The coefficient equality at all nonconstant powers gives $e_k(a)=e_k(b)$ for $k<R$, but the two root multisets differ. Sort both and let $d_0=\|a-b\|_\infty>0$.
+
+Use the spectra
+\[
+ \lambda_i(\tau)=1/R+\tau a_i,\qquad \mu_i(\tau)=1/R+\tau b_i
+\]
+for small $\tau>0$, with all entries in $[3/(4R),5/(4R)]$. They are normalized and their spectral distance is $d_0\tau$. We will show that the \emph{whole} Born-weighted laws, not only our finite features, have $\chi^2$ divergence $O_{R,D}(\tau^{2R})$.
+
+Let $Y$ have independent complex Gaussian columns $y_i$ of covariance $\lambda_i I_D$. With respect to complex-coordinate Lebesgue measure its density is
+\[
+ f_\lambda(y)=\pi^{-DR}\prod_i\lambda_i^{-D}
+                \exp\!\left(-\sum_i\|y_i\|^2/\lambda_i\right).
+\]
+Under the weighted probability density $Tf_\lambda$, $W=YY^*/D$, $T=\Tr W$ and $X=W/T$ have the prescribed Born ensemble. All of these matrix quantities are invariant under permuting the columns. We may therefore use instead the weighted symmetrized density $T\bar f_\lambda$, where
+\[
+ \bar f_\lambda=\frac1{R!}\sum_{\pi\in S_R}f_{\pi\lambda}.
+\]
+For each fixed $y$, $\bar f_\lambda(y)$ is symmetric analytic in positive $\lambda$. The Taylor coefficient of order $k$ along $\lambda(\tau)$ at the uniform spectrum is a homogeneous symmetric polynomial of degree $k$ in the $a_i$. By the fundamental theorem of symmetric polynomials it depends only on $e_1(a),\ldots,e_k(a)$. Hence along the two paths the coefficients through order $R-1$ agree pointwise.
+
+Put $S=\sum_i\|y_i\|^2$. Along either path, derivatives of orders at most $R$ of the Gaussian density are bounded in absolute value by
+\[
+ C(1+S)^R\exp(-4RS/5)
+\]
+uniformly in the column permutation, $\tau$ in the chosen interval, and $y$. Indeed differentiating the finite product introduces bounded inverse powers of the $\lambda_i$ and a polynomial of degree at most $R$ in the squared norms. Taylor's remainder thus gives
+\[
+ |\bar f_\lambda(y)-\bar f_\mu(y)|
+ \le C\tau^R(1+S)^R e^{-4RS/5}.
+\]
+Also $\bar f_\mu(y)\ge c_1 e^{-4RS/3}$ for $c_1>0$, since each $\mu_i\ge3/(4R)$ and all prefactors are bounded below. Constants here may depend on the fixed $R,D,a,b$. Since $T=S/D$, the two weighted raw probability densities have divergence bounded by
+\begin{align}
+ \chi^2(T\bar f_\lambda\,\|\,T\bar f_\mu)
+ &=\int T\frac{(\bar f_\lambda-\bar f_\mu)^2}{\bar f_\mu}\,dy \notag\\
+ &\le C'\tau^{2R}\int (S/D)(1+S)^{2R}
+                  e^{-(8R/5-4R/3)S}\,dy
+ \le C_{R,D}\tau^{2R}.
+\end{align}
+The last integral is finite because $8/5-4/3>0$. The zero set $T=0$ has measure zero. Data processing for $\chi^2$ under the map $X=W/T$ follows by conditional expectation of the likelihood ratio and Jensen, thus it gives the same upper bound for $\chi^2(\nu_{\lambda,D}\|\nu_{\mu,D})$. In particular their total variation is $O_{R,D}(\tau^R)$ by Cauchy--Schwarz, showing optimality of the exponent in~\eqref{eq:TV}.
+
+For $N$ observations the product divergence satisfies $1+\chi^2_N=(1+\chi^2_1)^N$. If $N\le c_2\tau^{-2R}$ with sufficiently small fixed $c_2>0$, it is at most $1/4$. The product total variation is then at most $1/4$. But an estimator with error tolerance $d_0\tau/3$ and success probability at least $3/4$ at both spectra would distinguish the two laws by nearest estimated spectrum with each error probability at most $1/4$. This requires total variation at least $1/2$, a contradiction. Rescaling the target tolerance proves the claimed lower rate and completes Theorem~\ref{thm:stability}.
+
+\paragraph{Physical scope of the lower example.}
+For a single-site qudit of dimension $d$ with $R\le d^2$, any such probability spectrum is the actual normalized Choi spectrum of a generalized Pauli/Weyl mixture, using the orthonormal Hilbert--Schmidt unitary basis $X^aZ^b$ and appending zeros if needed. Thus the lower bound is physical in that allowed regime, not merely an abstract spectral construction. It is not a lower bound for every narrower tensor-product rank profile, whose spectra need not contain these perturbations.
+
+\section{Scope and provenance}
+The tensor-product factorization above gives a negative answer to the joint inverse-identifiability question for one retained qubit, even with the number of errors known and all but one actual channel fixed. The positive theorem is restricted to the reciprocal-symmetric comparison class; fixed profiles with only rank-three nonunitary factors remain open when there are two or more. We do not give a classification of all high-rank collision classes. For $D\ge3$ we resolve the separate sharp inverse-stability question and fixed-dimensional minimax exponent for rank-bounded spectra and independent exact conditional matrices, including all repeated/zero eigenvalues. The prior exact inversion is credited to Gu; standard mathematical ingredients in our quantitative proof are not claimed new. We do not claim an obstruction when the raw intensity is retained, experimental finite-time convergence, a finite-copy tomography guarantee, or a theorem on finite-density noise. The interpretation in circuit models inherits Yu and Kos's forward convergence assumptions. Their forward result that the ensemble depends only on the effective Choi spectrum is unaffected.
+
+We explicitly credit Gu's earlier one-site collision and finite high-rank pair tests, and the dimension-at-least-three identification result. The frozen companion manuscript links of~\cite{gu} could not be fetched during our internal audit, so we do not claim priority for the abstract missing-exponent algebraic mechanism independent of the physical tensor-product construction. The catalogue record~\cite{issue} expressly separates the earlier single-site result from the remaining joint problem.
+
+\paragraph{Formal verification.}
+Theorem~\ref{thm:main} is kernel-verified in Lean 4.36.0. The source manifest pins Mathlib revision \texttt{fc4f59e5}. The endpoint \texttt{C19.joint\_physical\_collision\_all\_h} covers every number $h\ge2$ of local errors. It constructs actual complex linear Pauli maps, checks complete positivity on arbitrary finite reference systems and trace preservation, and proves positivity of the local and tensor-product normalized Choi matrices. It then proves equal probability mass one and equality of the entire Born-weighted Borel measures on complex $2\times2$ matrices, with distinct joint purities. In the formal source the single changed channel is indexed by zero rather than by the final index in the displayed construction. The underlying proof uses signed finite measures, Gaussian characteristic functions, exact polynomial coefficients, left/right unitary invariance and the three real Bloch coordinates; it does not replace the problem by a numerical instance or an assumed law. The only axioms reported by the Lean kernel are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The companion rank-profile, reciprocal-symmetric identifiability and sharp inverse-stability results are independently checked mathematical arguments, not yet kernel-verified. The mathematical proof and Lean formalization were developed with OpenAI Codex under the author's direction. The independent internal mathematical and statement audits were AI-assisted and are not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{yukos} X.-H. Yu and P. Kos, \emph{Mixed State Deep Thermalization under Generic Quantum Errors}, arXiv:2610.31580v1, 22 October 2026. \url{https://arxiv.org/abs/2610.31580}.
+\bibitem{gu} J. Gu, \emph{Which channel spectra can be inferred from the limiting conditional-state law?}; companion QI-P04 v3.0.0, \emph{Hidden spectra in Born-weighted qubit ensembles: complete collision classes at ranks four and five}, frozen commit \texttt{540f120}, 30 November 2026. Prior result and exact source references linked in~\cite{issue}.
+\bibitem{issue} J. Gu and J.-P. Bruneton, Open Quantum Problems catalogue issue \#51 (submitted 30 November 2026; maintainer disposition 1 December 2026). \url{https://github.com/jpbruneton/open_quantum_problems/issues/51}. See also \url{https://openquantumproblems.com/p/C19}.
+\end{thebibliography}
+\end{document}
