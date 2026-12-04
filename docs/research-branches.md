@@ -93,7 +93,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-inverse-z-glued-cycles</code> | [0171bab](https://github.com/n1stal/conjecture-lab/tree/0171bab02e610a7f6ccc679903b6157c152dc5b6) |
 | <code>palomar/preflight-inverse-z-paired-graphs</code> | [c520189](https://github.com/n1stal/conjecture-lab/tree/c520189840961d63786893e54031b08dd81a7100) |
 | <code>palomar/preflight-jiang-polyanskii-c</code> | [23673de](https://github.com/n1stal/conjecture-lab/tree/23673de83ad71f15e0e8ec378597be18496ebdd4) |
-| <code>palomar/preflight-karpas-kotlov-20261204</code> | [11ec34c](https://github.com/n1stal/conjecture-lab/tree/11ec34cee911df40e6bac6f4f5bb57d38a68c097) |
+| <code>palomar/preflight-karpas-kotlov-20261204</code> | [a3d14bc](https://github.com/n1stal/conjecture-lab/tree/a3d14bc012a250939a7d755cd928cf77a3d48089) |
 | <code>palomar/preflight-kim-lee-oum-gamma</code> | [3c325f3](https://github.com/n1stal/conjecture-lab/tree/3c325f39a96b984619faec9e322070d8743de030) |
 | <code>palomar/preflight-kravitz-schur</code> | [573189e](https://github.com/n1stal/conjecture-lab/tree/573189e35fc6c525fcb65a231993c54f1da48df7) |
 | <code>palomar/preflight-kurz</code> | [7418586](https://github.com/n1stal/conjecture-lab/tree/741858683d75786b890d8b0a9541ee7bc078f119) |
@@ -109,7 +109,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-makowsky-rakita</code> | [3099f5b](https://github.com/n1stal/conjecture-lab/tree/3099f5b4cb894b2bff75fba5f3926d7d2d103e7f) |
 | <code>palomar/preflight-mizzi</code> | [370e32f](https://github.com/n1stal/conjecture-lab/tree/370e32fb5b877fb440871c29d6cd188608770932) |
 | <code>palomar/preflight-mpi</code> | [d9bf7ec](https://github.com/n1stal/conjecture-lab/tree/d9bf7ec33d4c6ab56fa0c8031c225852036874c3) |
-| <code>palomar/preflight-nonlocality-dichotomy-20261204</code> | [b8a71a1](https://github.com/n1stal/conjecture-lab/tree/b8a71a1ed596cb54bcc8c091f671dd61d3cfabf7) |
+| <code>palomar/preflight-nonlocality-dichotomy-20261204</code> | [208475b](https://github.com/n1stal/conjecture-lab/tree/208475b1cfcf78936504d55e615f87e05fa6c63b) |
 | <code>palomar/preflight-oboudi</code> | [dd038ea](https://github.com/n1stal/conjecture-lab/tree/dd038eab1f3585dd51de93d2a60410765345168e) |
 | <code>palomar/preflight-oboudi-galois</code> | [0a6286d](https://github.com/n1stal/conjecture-lab/tree/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08) |
 | <code>palomar/preflight-oscillation-mobius</code> | [4af38f6](https://github.com/n1stal/conjecture-lab/tree/4af38f67a85cdbf9891760c92c762218040e4d1a) |
