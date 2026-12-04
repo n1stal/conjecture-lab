@@ -27,6 +27,7 @@ A registry listing is not independent human peer review.
 ## Earlier verified versions
 - Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/9fe407ad48d42b0a815adec9eb1c3931c5853387/research/f16-wigner-entropy/README.md)
 - Earlier verified Shannon 1/4000 proof and independent registry checker: [proof](https://github.com/n1stal/conjecture-lab/blob/c1ab338753503ac6ca86f503cffd0df4557e041e/PalomarPackages/F16WignerEntropy/ORIGINAL-README.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/47252833372) · [paper](https://github.com/n1stal/conjecture-lab/blob/9fe407ad48d42b0a815adec9eb1c3931c5853387/papers/f16-wigner-entropy/paper.pdf)
+- Independent hosted mechanical comparison of strengthened Shannon and Rényi theorem: [proof](https://github.com/n1stal/conjecture-lab/blob/69f63ba11fd4dd438957281fe0975068d43630e0/PalomarPackages/F16WignerEntropy/ORIGINAL-README.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/47266585936) · [paper](https://github.com/n1stal/conjecture-lab/blob/952df286518bed32284afa226f1fffac3f3e5a40/papers/f16-wigner-entropy/paper.pdf)
 
 ## Lean declarations
 
