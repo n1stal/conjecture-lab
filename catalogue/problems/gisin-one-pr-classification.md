@@ -16,6 +16,6 @@ This is one original problem record; separate proofs and registrations are prese
 
 **Proof scope:** For every finite-dimensional bipartite pure state, all binary local projective-measurement statistics can be simulated with at most one PR box and classical shared randomness without communication only if the state is product or maximally entangled of Schmidt rank two. The negative classification for arbitrary unequal positive Schmidt amplitudes and uniform rank≥3 is verified on actual complex projective measurements and Born tables, with finite 169-ray certificate and fresh strict 23-module replay. Known positive cases are credited, not newly formalized. Prior Ramanathan three-output qutrit and generalized KS and Vértesi–Bene one-bit results credited. Mixed states, arbitrary quantum shared resources, communication, and unrestricted two PR boxes excluded from scope.
 
-**Verification:** Lean checked; not registered.
+**Verification:** Hosted mechanical verification passed; not registered.
 
 [PDF](../../papers/gisin-binary-one-pr/paper.pdf) · [LaTeX](../../papers/gisin-binary-one-pr/paper.tex)
