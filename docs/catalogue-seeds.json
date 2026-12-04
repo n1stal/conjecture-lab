@@ -2366,11 +2366,11 @@
     {
       "id": "nonlocality-finiteness-dichotomy",
       "title": "Finite versus finite-expected resources for exact bipartite nonlocal simulation",
-      "scope": "Every finite real bipartite nonsignalling table has an exact ordinary binary PR simulation with synchronized almost-sure termination, finite expected calls and polynomial common-denominator approximation cost. Conversely every fixed finite family of independent finite-alphabet nonsignalling resource boxes has an actual finite maximally entangled quantum experiment whose exact simulation is impossible for any budget preselected independently of resource outputs, including arbitrary ordinary seed mixtures. Explicit six-dimensional, sixteen-setting PR obstruction. Literal complex PVMs, actual raw adaptive product law, rational decomposition and stopping probabilities verified in 17 fresh Lean modules, standard axioms only. No physical signaling or multipartite claim. Grouped companions: exact randomized common fixed definite-order modular conversion iff target modulus divides a finite prefix capacity product (fresh 12 modules); exact optimal all-d expected binary PR cost E_d=∑(2^n mod d)/2^n attained by one-sided adaptive local order (fresh 10 modules, physical lower projection justified in the paper). Both separately audited; precise order notions distinguished. Three linked manuscripts, not three independent original-conjecture counts. Expanded common-order proof: literal finite arbitrary crossed/adaptive labeled trees yield exact denominator and average TV lower bound; actual three-PR output-dependent order gives synchronized exact mod-3 simulation, success 3/4 and mean four calls, answering the separate 2022 three-box question. Fresh 16-module replay includes unchanged 12 prior modules. Full homogeneous fixed-common-order uniform permutation-box classification: exact almost-sure simulation with arbitrary ordinary tapes iff the normalized monodromy group G is solvable and |G| divides a power of q, equivalently bounded finite common-order simulation. Actual same stable paired-digit local protocol model, 22 fresh strict modules and two independent raw audits. No heterogeneous-resource, dynamic-order or general NS coarse-graining claim.",
+      "scope": "Every finite real bipartite nonsignalling table has an exact ordinary binary PR simulation with synchronized almost-sure termination, finite expected calls and polynomial common-denominator approximation cost. Conversely every fixed finite family of independent finite-alphabet nonsignalling resource boxes has an actual finite maximally entangled quantum experiment whose exact simulation is impossible for any budget preselected independently of resource outputs, including arbitrary ordinary seed mixtures. Explicit six-dimensional, sixteen-setting PR obstruction. Literal complex PVMs, actual raw adaptive product law, rational decomposition and stopping probabilities verified in 17 fresh Lean modules, standard axioms only. No physical signaling or multipartite claim. Grouped companions: exact randomized common fixed definite-order modular conversion iff target modulus divides a finite prefix capacity product (fresh 12 modules); exact optimal all-d expected binary PR cost E_d=∑(2^n mod d)/2^n attained by one-sided adaptive local order (fresh 10 modules, physical lower projection justified in the paper). Both separately audited; precise order notions distinguished. Three linked manuscripts, not three independent original-conjecture counts. Expanded common-order proof: literal finite arbitrary crossed/adaptive labeled trees yield exact denominator and average TV lower bound; actual three-PR output-dependent order gives synchronized exact mod-3 simulation, success 3/4 and mean four calls, answering the separate 2022 three-box question. Fresh 16-module replay includes unchanged 12 prior modules. Full homogeneous fixed-common-order uniform permutation-box classification: exact almost-sure simulation with arbitrary ordinary tapes iff the normalized monodromy group G is solvable and |G| divides a power of q, equivalently bounded finite common-order simulation. Actual same stable paired-digit local protocol model, 22 fresh strict modules and two independent raw audits. No heterogeneous-resource, dynamic-order or general NS coarse-graining claim. Crossed finite adaptive local orders: every q-smooth finite abelian affine uniform permutation table and every table with q-smooth monodromy order is exactly realizable, without solvability. For arbitrary two-setting permutation tables with binary PR resources, finite exact realizability is equivalent to the gcd of actual normalized monodromy cycle lengths being a power of two, including necessity for arbitrary ordinary seeds selecting preselected finite budgets. Full joint law, fresh 47-module strict replay and two independent literal audits. No all-multiple-input crossed classification or history-dependent unbounded-stopping necessity.",
       "kind": "Exact finite-resource classification and full 2011 efficiency question",
       "source": "https://arxiv.org/abs/0808.0651v4",
       "location": "Forster–Wolf (2011) §III.C after Theorem 2 explicit denominator efficiency question; prior finite-budget nonuniversality and orthogonal-context geometry credited",
-      "commit": "8537daa8294bdd33fc7ee66dab4e1260f5987253",
+      "commit": "3d633adc31b38fbcb96800b781c0f9d973518d7f",
       "project": "research/nonlocality-finiteness-dichotomy",
       "theorems": [
         "SimplexQuantum.no_finite_quantum_unit",
@@ -2381,7 +2381,12 @@
         "OptimalModPR.optimal_exact_modular_conversion",
         "OptimalModPR.ordinary_seed_expected_lower_at_input",
         "CommonMonodromy.raw_common_order_exact_iff",
-        "CommonMonodromy.raw_common_order_bounded_iff"
+        "CommonMonodromy.raw_common_order_bounded_iff",
+        "CrossedAffine.affine_finite_crossed",
+        "CrossedAffine.smooth_group_crossed",
+        "FixedPermutation.finite_two_input_exact_iff",
+        "FixedPermutation.arbitrary_seed_finite_necessary",
+        "FixedPermutation.exact_arbitrary_seed_requires_dyadic_gcd"
       ],
       "preflight": null,
       "priority": 1,
@@ -3392,6 +3397,45 @@
         ],
         "preflight": null,
         "title": "Previous grouped exact finite/expected and expanded crossed modular proof"
+      },
+      {
+        "commit": "8537daa8294bdd33fc7ee66dab4e1260f5987253",
+        "project": "research/nonlocality-finiteness-dichotomy",
+        "proof": "COMPANIONS.md",
+        "lean": "lean/ExpectedSolution.lean",
+        "theorems": [
+          "SimplexQuantum.no_finite_quantum_unit",
+          "SimplexQuantum.FixedObstruction.no_ordinary_seed",
+          "ExpectedPR.exact_finite_expected_universality",
+          "ExpectedPR.protocol_at_denominator",
+          "SameOrderBox.probability_tapes_same_order_exact_iff",
+          "OptimalModPR.optimal_exact_modular_conversion",
+          "OptimalModPR.ordinary_seed_expected_lower_at_input",
+          "CommonMonodromy.raw_common_order_exact_iff",
+          "CommonMonodromy.raw_common_order_bounded_iff",
+          "CrossedAffine.affine_finite_crossed",
+          "CrossedAffine.smooth_group_crossed",
+          "FixedPermutation.finite_two_input_exact_iff",
+          "FixedPermutation.arbitrary_seed_finite_necessary",
+          "FixedPermutation.exact_arbitrary_seed_requires_dyadic_gcd"
+        ],
+        "preflight": null,
+        "title": "Previous exact homogeneous fixed common-order monodromy classification",
+        "paper": "https://github.com/n1stal/conjecture-lab/blob/8537daa8294bdd33fc7ee66dab4e1260f5987253/papers/nonlocality-finiteness-dichotomy/monodromy-common-order/paper.pdf"
+      },
+      {
+        "commit": "208475b1cfcf78936504d55e615f87e05fa6c63b",
+        "project": "PalomarPackages/NonlocalityFiniteness",
+        "proof": "PORT-STATUS.md",
+        "lean": "Solution.lean",
+        "theorems": [
+          "NonlocalDichotomy.fixed_finite_quantum_obstruction",
+          "NonlocalDichotomy.fixed_binary_PR_obstruction",
+          "NonlocalDichotomy.exact_all_NS_finite_expected",
+          "NonlocalDichotomy.permutation_quantitative"
+        ],
+        "preflight": 47265225168,
+        "title": "Independent hosted mechanical comparison of the original 17-module dichotomy only, not later companions"
       }
     ],
     "gisin-binary-one-pr": [
@@ -3405,6 +3449,19 @@
         ],
         "preflight": null,
         "title": "Canonical public all-rank proof and manuscript before independent raw wrapper"
+      }
+    ],
+    "karpas-kotlov-hypercube": [
+      {
+        "commit": "a3d14bc012a250939a7d755cd928cf77a3d48089",
+        "project": "PalomarPackages/KarpasKotlov",
+        "proof": "PROOF-AND-PROVENANCE.md",
+        "lean": "Solution.lean",
+        "theorems": [
+          "KotlovOrientation.palomar_main_result"
+        ],
+        "preflight": 47264080907,
+        "title": "Independent hosted mechanical comparison of the full first Karpas conjecture"
       }
     ]
   },

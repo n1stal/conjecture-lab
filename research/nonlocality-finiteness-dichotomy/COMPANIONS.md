@@ -21,3 +21,11 @@ The twelve original checked modules are unchanged. The revised proof additionall
 [Proof and exact 22-module replay](monodromy-common-order/README.md) · [Six-page paper](monodromy-common-order/paper.pdf).
 
 For a uniform finite permutation box with permutation table π, normalize at reference inputs and form the generated monodromy group G. With a homogeneous mod-q resource and one fixed predetermined common query order, exact almost-sure simulation with arbitrary ordinary tapes is possible if and only if G is solvable and its order divides a power of q; equivalently a fixed finite stopping bound is possible. The raw paired-digit local machine and its shared-tape law are literal, not a surrogate. All 22 modules passed a fresh strict replay and two independent raw semantic audits. This does not apply to general nonsignalling coarse-grainings, heterogeneous resources or dynamic/unequal local orders.
+
+## Exact finite crossed permutation-box classification
+
+[Proof and strict 47-module replay](crossed-affine-permutation/README.md) · [Seven-page paper](crossed-affine-permutation/paper.pdf).
+
+For arbitrary two-setting uniform permutation tables, exact finite binary PR simulation with separate adaptive local orders is possible if and only if the gcd of the normalized monodromy cycle lengths is a power of two. This includes necessity for arbitrary ordinary seeds selecting preselected finite budgets. The crossed affine and q-smooth group sufficiency theorems allow nonsolvable monodromy, in contrast with the common definite-order classification. The actual joint probabilities, Gray-tree construction and raw local labelled decisions are checked. No unrestricted crossed classification for more settings or history-dependent unbounded stopping is asserted.
+
+Independent hosted mechanical verification of the original dichotomy only: [run 47265225168](https://github.com/n1stal/conjecture-lab/actions/runs/47265225168) (not a production registry review).
