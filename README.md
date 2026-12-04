@@ -48,8 +48,9 @@ A curated selection of substantial results with standalone mathematical manuscri
 | [Wigner physicality and inner interference](catalogue/wigner-inner-interference.md) | Real normalized function satisfies the exact interference identity while its inverse operator is not positive. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/47247792437); not registered | [PDF](papers/wigner-inner-interference/paper.pdf) · [LaTeX](papers/wigner-inner-interference/paper.tex) |
 | [Quantitative Baxter nonlinear Fourier theory](catalogue/baxter-four-questions.md) | Four original questions resolved together: three inverse norm-control failures and sharp universal inverse radius 1. | Lean checked; not registered; not registered | [PDF](papers/baxter-four-questions/paper.pdf) · [LaTeX](papers/baxter-four-questions/paper.tex) |
 | [Duffus–Sands’s 1999 distributive-lattice inequality](catalogue/duffus-sands-1999.md) | Optimal universal base ≈1.615918 and eventual validity for every real c>1; both original questions answered. | Lean checked; not registered; not registered | [PDF](papers/duffus-sands-1999/paper.pdf) · [LaTeX](papers/duffus-sands-1999/paper.tex) |
+| [Stabilizer Rényi entropy: reference-basis classification](catalogue/schmidt-reference-renyi.md) | Universal paired-basis sorting holds exactly at integer orders ≥2; all other positive orders admit physical counterexamples. | Lean checked; not registered; not registered | [PDF](papers/schmidt-reference-renyi/paper.pdf) · [LaTeX](papers/schmidt-reference-renyi/paper.tex) |
 
-[Full research catalogue](results-index.md) (124 problem records; 133 proof records, including incomplete and prior-work formalizations).
+[Full research catalogue](results-index.md) (125 problem records; 134 proof records, including incomplete and prior-work formalizations).
 
 <!-- END CITABLE CATALOGUE -->
 

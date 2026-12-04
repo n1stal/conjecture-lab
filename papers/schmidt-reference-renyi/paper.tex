@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\title{Computational-basis ordering of Schmidt spectra:\\an exact R\'{e}nyi-index dichotomy}
+\author{Jaime Nistal\thanks{Mathematical exploration, proof development and formal verification assisted by OpenAI Codex (Astra and collaborating models).}}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Schmidt-reference-state conjecture asserts that assigning a decreasing Schmidt spectrum to the computational basis minimizes the stabilizer R\'{e}nyi entropy over local unitaries. We prove an exact classification for the restriction to paired computational-basis permutations. This restricted assertion holds universally exactly at the integer R\'{e}nyi orders $2,3,\ldots$. At every other positive order, including Shannon order, a finite, full-support decreasing Schmidt spectrum is strictly improved by swapping one pair of computational-basis labels simultaneously on the two parties. The counterexamples disprove the unrestricted all-orders conjecture of Liu and Cui. We give in particular a rational-amplitude example at order $5/2$ on two seven-qubit systems. The proof combines a polarization argument for integer moments with a Walsh majorant construction whose zero-frequency terms cancel exactly. The unrestricted unitary problem at integer orders, including order~$2$, is not settled here.
+\end{abstract}
+
+\section{Statement and relation to the conjecture}
+Write $G=\F_2^n$ and $d=2^n$. The ordinary increasing binary label of $x=(x_i)$ is $\ell(x)=\sum_{i=0}^{n-1}2^i x_i$. For a nonzero function $f:G\to[0,\infty)$, put
+\[
+ S(f)=\sum_x f(x)^2,\qquad
+ \ket{\Psi_f}=S(f)^{-1/2}\sum_{x\in G}f(x)\ket{x}\ket{x}.
+\]
+Call $f$ sorted if $\ell(x)\leq \ell(y)$ implies $f(x)\geq f(y)$. A permutation $\pi$ of $G$ maps $\Psi_f$ to $\Psi_{f\circ\pi}$ by the same local permutation matrix (with inverse convention if needed) on both subsystems. These are actual local unitaries; the Schmidt probabilities $f(x)^2/S(f)$ are unchanged.
+
+For a normalized state on the two $n$-qubit systems, use the stabilizer R\'{e}nyi entropy of Liu--Cui~\cite[Eq.~(1)]{liu-cui},
+\[
+ M_\alpha(\Psi)=\frac{1}{1-\alpha}\log_2
+ \left(\frac{1}{d^2}\sum_{P\in\mathcal P_{2n}}
+      |\langle\Psi,P\Psi\rangle|^{2\alpha}\right)
+ \quad (\alpha>0,\ \alpha\neq1).
+\]
+At $\alpha=1$ take the continuous Shannon extension, with $0\log 0=0$:
+\[
+ M_1(\Psi)=-\frac{1}{d^2}\sum_{P\in\mathcal P_{2n}}
+  |\langle\Psi,P\Psi\rangle|^2\log_2|\langle\Psi,P\Psi\rangle|^2.
+\]
+The Pauli strings have one copy of each unsigned Hermitian Pauli, with overall sign immaterial.
+
+\begin{theorem}[All positive orders]\label{thm:order}
+For a fixed real $\alpha>0$, the inequality
+\[
+   M_\alpha(\Psi_f)\leq M_\alpha(\Psi_{f\circ\pi})
+\]
+holds for every $n$, every nonzero sorted nonnegative $f$, and every permutation $\pi$ of $G$, if and only if $\alpha$ is an integer at least two. For each excluded order there is a counterexample with $f(x)>0$ for every label, and $\pi$ interchanging just one pair of labels.
+\end{theorem}
+
+Liu and Cui~\cite[Eq.~(6)]{liu-cui} conjecture equality between the sorted-reference SRE and the infimum over all paired local unitaries without restricting the index to integers. Since paired permutations are allowed in that minimization, the negative part of Theorem~\ref{thm:order} refutes this assertion at every excluded index. Cao, Cheng and Hamma~\cite[Theorem~4 and Appendix~D]{cao} already obtained the ordering principle at order~$2$ within the computational diagonal class. Sierant~\cite[Conjecture~1 and \S VIII.2]{sierant} treats the broader unitary problem at order~$2$ and asks about higher indices. Our positive theorem only concerns permutations, not arbitrary independent local unitaries. The obstruction is related to the classical Hardy--Littlewood majorant problem~\cite{rains,green-ruzsa}; the new step is the lift into a sorted full Schmidt spectrum with exact cancellation of its zero-character correlations.
+
+\section{Pauli--Walsh identity}
+Let $\chi_h(x)=(-1)^{h\cdot x}$ and write
+\[
+ A_f(a,h)=\sum_x f(x)f(x+a)\chi_h(x),\qquad
+ \widehat f(h)=\sum_x f(x)\chi_h(x).
+\]
+The actual local Pauli with shift $a$ and sign $b$ has entries
+\[
+ (P_{a,b})_{x,y}=
+ \mathbf 1_{x=y+a}\, i^{\#\{j:a_j=b_j=1\}}\chi_b(y).
+\]
+This is the product of the one-qubit matrices $I,X,Y,Z$. Expanding the expectation in $\Psi_f$ shows that unequal shifts on the two parties give zero, whereas for equal shifts
+\[
+ \big|\langle\Psi_f,P_{a,b}\otimes P_{a,c}\Psi_f\rangle\big|
+ =\frac{|A_f(a,b+c)|}{S(f)}.
+\]
+For $p>0$ each $h=b+c$ occurs $d$ times, and thus
+\begin{equation}\label{eq:moment}
+ \sum_P|\langle\Psi_f,P\Psi_f\rangle|^p=
+   \frac{d}{S(f)^p}\sum_{a,h}|A_f(a,h)|^p.
+\end{equation}
+All comparisons below use actual Pauli moments. At fixed Schmidt spectrum the prefactor is unchanged; for $p=2\alpha$, reducing the entropy means increasing the moment when $\alpha>1$ and decreasing it when $0<\alpha<1$. For Shannon comparisons it means increasing $\sum_{a,h}\phi(A_f(a,h))$, where $\phi(x)=x^2\ln(x^2)$ and $\phi(0)=0$. Indeed, orthogonality gives
+\begin{equation}\label{eq:parseval}
+ \sum_{a,h} A_f(a,h)^2=d\,S(f)^2,
+\end{equation}
+so the scale terms in the physical entropy cancel.
+
+\section{The positive integer orders}
+For integer $r\geq1$, character orthogonality yields
+\begin{equation}\label{eq:expand}
+ \sum_{a,h} A_f(a,h)^r
+ = d\sum_{a\in G}\sum_{\substack{x_1,\ldots,x_r\in G\\x_1+\cdots+x_r=0}}
+       \prod_{j=1}^r f(x_j)f(x_j+a).
+\end{equation}
+The variables $a,x_2,\ldots,x_r$ range independently and $x_1=\sum_{j=2}^r x_j$. Thus the right-hand side consists of a sum of products of $f$ evaluated at homogeneous Boolean linear forms.
+
+\begin{lemma}[Polarization]\label{lem:polar}
+For any finite list of homogeneous linear forms $L_j:G^s\to G$ with $\F_2$ coefficients, and any nonnegative $f$, the sum
+\[
+ \sum_{X\in G^s}\prod_j f(L_j X)
+\]
+cannot decrease if each pair $\{x,x+v\}$, for fixed $v\neq0$, is polarized by putting the larger value at the endpoint with bit $i$ zero, where $v_i=1$.
+\end{lemma}
+\begin{proof}
+Split every vector $x=z+bv$, with $z_i=0$ and $b\in\F_2$. For fixed low representatives of the $s$ variable vectors, each form has a fixed low representative $y_j$ and a linear sign bit $\beta_j(b_1,\ldots,b_s)$. Write
+\[
+ f(y_j+bv)=u_j+(-1)^b w_j,qquad
+ u_j=\tfrac12(f(y_j)+f(y_j+v))\geq0,
+ \quad w_j=\tfrac12(f(y_j)-f(y_j+v)).
+\]
+On summing the product over the $s$ sign bits, its expansion is a sum of monomials
+\[\prod_{j\in I}w_j\prod_{j\notin I}u_j,\]
+each with coefficient the sum of a Boolean character. Such a coefficient is either zero or $2^s$. Therefore replacing every $w_j$ by $|w_j|$ cannot decrease the sum. That replacement is precisely polarization.
+\end{proof}
+
+Apply the lemma to \eqref{eq:expand}. Among all maximizing arrangements of the given multiset of amplitudes, choose one minimizing $\sum_x\ell(x)f(x)$; the set of arrangements is finite. If it has an inversion $\ell(x)<\ell(y)$ and $f(x)<f(y)$, let $v=x+y$ and choose $i$ the highest nonzero bit of $v$. Every pair parallel to $v$ has smaller label at its bit-$i$ zero endpoint; polarization preserves the maximal objective and decreases the weighted label sum strictly, because it swaps at least $x,y$. Contradiction. Thus a sorted arrangement maximizes \eqref{eq:expand}. If $r=2m$ with integer $m\geq2$, the ordinary and absolute moments agree, and \eqref{eq:moment} proves the positive part of Theorem~\ref{thm:order}.
+
+\section{Walsh circuits and the sign obstruction}
+Choose an integer $k\geq5$ and put $K=\F_2^{k-1}$. Let $y_1,\ldots,y_{k-1}$ be its coordinate basis and $y_k=\sum_{i<k} y_i$. For $A\geq0$ define the sparse nonnegative vector $v$ and its signed version $v'$ by
+\[
+ v=A\mathbf1_{\{0\}}+\sum_{i=1}^k\mathbf1_{\{y_i\}},
+ \qquad v'=v-2\mathbf1_{\{y_1\}}.
+\]
+For each character, its values on the $k$ circuit vectors form one of the sign patterns of product $+1$, each exactly once. Flipping the first coefficient replaces the set of patterns by product $-1$. For any real test function $F$ this gives the identity
+\begin{equation}\label{eq:diff}
+ \sum_h F(\widehat v(h))-\sum_h F(\widehat v'(h))
+   =\Delta^kF(A),\qquad \Delta F(x)=F(x+1)-F(x-1).
+\end{equation}
+No nonempty proper subset of the $k$ circuit vectors sums to zero. In particular, the support $\{0,y_1,\ldots,y_k\}$ has no four distinct elements of sum zero. (If one is zero, the other three would be a proper dependency as well.) Hence for any nonzero shift $a$ there is at most one unordered support pair of difference $a$. Writing $C_v(a)=\sum_x v(x)v(x+a)$ for autocorrelation, we obtain
+\begin{equation}\label{eq:sidon}
+   C_{v'}(a)\in\{C_v(a),-C_v(a)\}
+   \quad\text{for every }a\in K,
+\end{equation}
+including $a=0$ because squares are unchanged.
+
+Here are exact signs for all the needed tests.
+\begin{itemize}
+\item For nonintegral $0<p<2$ take $l=\lfloor p\rfloor$, $k=l+5$, $A=k+1$. On the entire difference interval $[A-k,A+k]$ the $k$th derivative of $x^p$ is strictly positive: the falling product $p(p-1)\cdots(p-k+1)$ has four negative factors. Repeated application of the fundamental theorem of calculus shows $\Delta^k|x|^p(A)>0$.
+\item For nonintegral $p>2$ take $l=\lfloor p\rfloor$, $k=l+4$, $A=k+1$. Now the falling product has three negative factors, giving $\Delta^k|x|^p(A)<0$.
+\item For $p=1$ take $k=6,A=5$. For odd integral $p\geq3$ take $k=p+2,A=k-1$. In both cases the polynomial $x^p$ has vanishing $k$th difference, and the only grid point with negative argument is the lowest point $-1$. Replacing the polynomial there by the absolute power adds $2(-1)^k$. This is positive for $p=1$ and negative for odd $p\geq3$.
+\item For the Shannon test $\phi(x)=x^2\ln(x^2)$, take $k=6,A=0$. It is even and $\phi(0)=0$, giving
+\[
+ \Delta^6\phi(0)=2\phi(6)-12\phi(4)+30\phi(2)
+   =48\ln(27/256)<0.
+\]
+\end{itemize}
+
+\section{The sorted Schmidt lift}
+Introduce a new least-significant bit $b$, so $G=\F_2\times K$ and $d=2^k$. With ordinary increasing binary labels in $K$, set
+\[
+ u(x)=v(x)+2\sum_{\ell(y)>\ell(x)}v(y),\qquad
+ g(b,x)=u(x)+(-1)^b v(x),\qquad
+ g'(b,x)=u(x)+(-1)^b v'(x).
+\]
+The two consecutive values at each $x$ are respectively $2\sum_{\ell(y)\geq\ell(x)}v(y)$ and $2\sum_{\ell(y)>\ell(x)}v(y)$. This makes $g$ nonnegative and sorted by the label $2\ell(x)+b$. The function $g'$ is obtained by swapping the two entries at $x=y_1$ and leaving all others unchanged. For $t>0$, put
+\[
+ f_t=1+tg,\qquad f_t'=1+tg'.
+\]
+These amplitudes are strictly positive; they are a sorted spectrum and a paired permutation of it, respectively.
+
+The following lift identities are exact:
+\begin{align}
+ \widehat g(c,h)&=\begin{cases}
+        2\widehat u(h),&c=0,\\2\widehat v(h),&c=1,
+       \end{cases}\label{eq:lift-fourier}\\
+ C_g(c,a)&=2\big(C_u(a)+(-1)^c C_v(a)\big),\label{eq:lift-corr}
+\end{align}
+and analogous identities hold for $g'$. By \eqref{eq:sidon}, the autocorrelation multiset of $g$ equals that of $g'$ (pairwise in $a$), and their total sums agree. Expanding the ambiguity function gives
+\[
+ A_{f_t}(a,h)=d\mathbf1_{h=0}+t(1+\chi_h(a))\widehat g(h)+t^2 A_g(a,h).
+\]
+Consequently the multisets at $h=0$ for $f_t,f_t'$ agree exactly, for every $t$. This avoids any asymptotic approximation of the large constant terms.
+
+Write $L_g(a,h)=(1+\chi_h(a))\widehat g(h)$ and
+\[
+ D_F(t)=\sum_{h\ne0,a}
+       \left[F(L_g(a,h)+t A_g(a,h))
+       -F(L_{g'}(a,h)+t A_{g'}(a,h))\right].
+\]
+It is continuous at zero for continuous $F$. A nontrivial character is $+1$ on exactly half the shifts $a$; its other half contributes the common value $F(0)$. Using \eqref{eq:lift-fourier}, all $c=0$ terms in the leading difference cancel and
+\begin{equation}\label{eq:leading}
+ D_F(0)=\frac d2\left(\sum_h F(4\widehat v(h))
+                  -\sum_h F(4\widehat v'(h))\right).
+\end{equation}
+For $F(x)=|x|^p$ the full absolute moment difference is exactly $t^pD_F(t)$, as the zero-character terms cancel. At zero, \eqref{eq:leading} equals $\tfrac d2 4^p\Delta^k F(A)$, and hence its strictly nonzero sign persists for all sufficiently small positive $t$. The signs from the preceding section and the physical comparison \eqref{eq:moment} prove the negative part for $\alpha\ne1$.
+
+For the Shannon test, the scaling rule is
+\[
+ \phi(tz)=t^2\phi(z)+t^2\ln(t^2)z^2.
+\]
+The difference of the quadratic sums over nonzero characters vanishes exactly by the common norm, \eqref{eq:parseval}, and the equal zero-character multisets. Thus the full logarithmic ambiguity-moment difference is $t^2D_\phi(t)$. The quadratic term in $\phi(4z)=16\phi(z)+16\ln(16)z^2$ also cancels in the leading difference, because $\Delta^k x^2=0$ for $k\geq5$. So $D_\phi(0)<0$ by the exact log sign above. Continuity and the Shannon comparison prove the remaining counterexample.
+
+These strict inequalities persist on a relatively open set of positive, strictly decreasing spectra. To see this even when the constructed amplitudes have ties, perturb the sorted function by adding $\eta(d-\ell(x))$ for arbitrarily small $\eta>0$. This removes all ties while preserving order and positivity; continuity of the finite Pauli expressions at nonzero norm preserves the strict entropy gap. This also rules out an interpretation of the all-orders conjecture restricted to generic full-rank spectra.
+
+\section{An explicit rational witness at order five halves}
+Use $k=7$, $A=6$. In $K=\F_2^6$ the vector $v$ has value $6$ at $0$, value $1$ at each coordinate vector and the all-ones vector, and zero elsewhere. Use the binary lift of the preceding section with $t=2^{-80}$. Thus the actual Schmidt amplitudes, prior to common normalization, can be taken as the integers $2^{80}+g(x)$. Swap the entries of labels $2$ and $3$ simultaneously on the two parties. The signed circuit difference is exactly $\Delta^7|x|^5(6)=-2$, so with $d=128$,
+\[
+ D_{|\cdot|^5}(0)=-131072.
+\]
+For each lifted array $0\leq g,g'\leq32$ because $\sum v=13$. Thus $|L_g|,|L_{g'}|\leq8192$ and $|A_g|,|A_{g'}|\leq131072$. With $t=2^{-80}$ we have $|t A_g|\leq2^{-63}$ and $|L_g+t A_g|\leq2^{14}$, and likewise for $g'$. The elementary fifth-power difference inequality
+\[
+ \big||z+w|^5-|z|^5\big|\leq 5|w|\max(|z+w|,|z|)^4
+\]
+bounds each individual perturbation by $5/128<1$. The two sums in $D_F$ have at most $2\cdot128^2$ terms in total, so
+\[
+ D_F(2^{-80})\leq-131072+32768<0.
+\]
+This is a finite rational disproof with no numerical optimization or spectral sampling.
+
+\section{Scope}
+The result concerns the exact Schmidt-reference ordering at every positive index. It does not establish unrestricted local-unitary optimality at integer indices; the central order-two conjecture of Sierant and the narrower order-two problem in the Open Quantum Problems catalogue remain open. The negative theorem applies to the broader all-orders conjecture, and its examples work even for full Schmidt rank. The Fourier-majorant phenomenon itself is classical; the construction above is a bridge from that phenomenon to physical, sorted Schmidt amplitudes.
+
+\section{Formal verification}
+The actual physical all-index theorem is formalized in Lean 4.36.0,
+with the principal declarations
+\begin{quote}\small\ttfamily
+E27.actual\_cb\_order\_iff\\
+E27.excluded\_order\_counterexample\\
+E27.explicit\_fifth\_counterexample.
+\end{quote}
+The physical Shannon and fifth-order normalized witnesses are also
+formalized. The 22-module dependency cone was rebuilt from copied source
+into an empty object directory. Every module passed with warnings treated
+as errors, and the rebuilt objects were byte-identical to the staged
+objects. All printed dependency axiom sets were subsets of the standard
+axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+Mathlib is pinned to commit
+\begin{quote}\small\ttfamily
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+\end{quote}
+The formal universal assertion uses arbitrary paired permutations;
+the proof gives the stated one-swap witnesses explicitly, and the
+open-set refinement above follows mathematically by continuity.
+The accompanying source archive includes the mathematical source audit,
+build logs, hashes and a replay script.
+
+\begin{thebibliography}{9}
+\bibitem{liu-cui}
+L.-Y.-N. Liu and J. Cui, \emph{Nonlocal nonstabilizerness for slightly entangled quantum many-body states}, arXiv:2607.10714v2 (2026), \href{https://arxiv.org/abs/2607.10714v2}{preprint}; Eq.~(6).
+\bibitem{sierant}
+P. Sierant, \emph{Spectral geometry of nonlocal stabilizer entropy}, arXiv:2609.13106v2 (2026), \href{https://arxiv.org/abs/2609.13106v2}{preprint}.
+\bibitem{cao}
+C. Cao, G. Cheng and A. Hamma, \emph{Gravitational backreaction is Magical}, arXiv:2403.07056v4, \href{https://arxiv.org/abs/2403.07056v4}{preprint}.
+\bibitem{rains}
+M. Rains, On the upper majorant property for locally compact abelian groups, \emph{Canad. J. Math.} \textbf{30} (1978), 915--925. \href{https://doi.org/10.4153/CJM-1978-079-3}{doi:10.4153/CJM-1978-079-3}.
+\bibitem{green-ruzsa}
+B. Green and I. Z. Ruzsa, On the Hardy--Littlewood majorant problem,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{137} (2004), 511--517.
+\href{https://arxiv.org/abs/math/0303244}{arXiv:math/0303244}.
+\end{thebibliography}
+\end{document}
