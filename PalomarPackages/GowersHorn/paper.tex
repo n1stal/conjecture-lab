@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.82in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Hcal}{\mathcal H}
+\title{Frankl's conjecture for one disjunction per antecedent}
+\author{Jaime Nistal\thanks{Developed with substantial assistance from OpenAI Codex, including proof discovery, formalization, and manuscript preparation.}}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer affirmatively a question of Timothy Gowers from the 2016
+discussion of Frankl's conjecture. Let $V$ be a finite set with a designated
+neighbour set $B_v\subseteq V$ for each $v$. Among all subsets $A$ of $V$
+satisfying $v\in A\Rightarrow A\cap B_v\ne\varnothing$ for every $v$, some
+element appears at least half the time, provided a nonempty satisfying
+set exists. In fact the average incidence over any minimal nonempty
+satisfying set is at least one half. The proof identifies a permutation
+inside such a set and then analyzes its fibres. A separate proof in
+Lean~4 has been checked from fresh source. The unrestricted
+union-closed sets conjecture is not resolved here.
+\end{abstract}
+
+\section{The question}
+In his 13 February 2016 post on Frankl's union-closed sets conjecture,
+Gowers~\cite{gowers} discussed a description of union-closed families
+by monotone implications with a single antecedent, attributed there
+to Tobias Fritz. He explicitly asked whether the conjecture holds
+in the restricted case with one disjunction for each antecedent.
+We prove the following stronger form, which allows empty disjunctions.
+
+For a finite set $V$, let $B_v\subseteq V$ be given for each $v\in V$.
+Define the actual family of satisfying sets
+\[
+ \F=\{A\subseteq V:\ v\in A\ \Longrightarrow\ A\cap B_v\ne\varnothing
+                        \quad(v\in V)\}.
+\]
+It is union-closed and contains $\varnothing$: a vertex
+in a union of satisfying sets has a neighbour in at least one
+constituent containing that vertex, and therefore also in the union.
+Write $\F_v=\{A\in\F:v\in A\}$.
+
+\begin{theorem}\label{thm:main}
+If $\F$ has a nonempty member, then for every inclusion-minimal
+nonempty $C\in\F$,
+\[
+ 2\sum_{v\in C}|\F_v|\ge |C||\F|.
+\]
+In particular some $v\in\bigcup\F$ satisfies $|\F_v|\ge |\F|/2$.
+\end{theorem}
+
+When $V\ne\varnothing$ and every $B_v$ is nonempty, $V\in\F$,
+so the hypothesis is automatic. A directed cycle with no additional
+edges has just two satisfying sets, empty and full, showing that
+the constant one half is sharp.
+
+\section{A minimal satisfying core}
+\begin{lemma}
+For an inclusion-minimal nonempty $C\in\F$, there is a permutation
+$g:C\to C$ such that $B_v\cap C=\{g(v)\}$ for every $v\in C$.
+\end{lemma}
+\begin{proof}
+If $C=\{v\}$, its validity gives $v\in B_v$, as required.
+Otherwise fix $x\in C$. The nonempty set $C\setminus\{x\}$ is not
+valid. There is therefore $y_x\in C\setminus\{x\}$ whose neighbour
+set misses $C\setminus\{x\}$. Since $C$ is valid,
+$B_{y_x}\cap C=\{x\}$. The vertices $y_x$ for distinct $x$ must be
+distinct. Hence $x\mapsto y_x$ is a bijection of $C$ with itself.
+Its inverse is the required permutation.
+\end{proof}
+
+Fix a trace $U\subseteq V\setminus C$ outside the core. For $T\subseteq C$,
+validity of $U\cup T$ at a vertex $a\in T$ is automatic when
+$B_a\cap U\ne\varnothing$, and otherwise is precisely the condition
+$g(a)\in T$. Let
+\[
+ D_U=\{a\in C:B_a\cap U=\varnothing\},\qquad
+ \Lcal_U=\{T\subseteq C:a\in D_U\cap T\Rightarrow g(a)\in T\}.
+\]
+The actual fibre
+\[
+ \Hcal_U=\{T\subseteq C:U\cup T\in\F\}
+\]
+is an upper ideal relative to inclusion in $\Lcal_U$: given
+$T\in\Hcal_U$, $T\subseteq T'\in\Lcal_U$, the conditions at vertices
+of $T'$ hold by the definition of $\Lcal_U$, and at
+vertices of $U$ they hold because enlarging $T$ preserves the witnesses.
+
+\section{The fibre inequality}
+We claim
+\begin{equation}\label{eq:fibre}
+ 2\sum_{T\in\Hcal_U}|T|\ge |C||\Hcal_U|.
+\end{equation}
+The directed edges $a\to g(a)$, $a\in D_U$, form a disjoint union
+of directed paths and cycles, including isolated vertices.
+On a path with $r$ vertices, the masks obeying all implications
+are its suffixes, of sizes $0,1,\ldots,r$. On a directed cycle
+the masks are empty and full. Thus the possible restrictions
+on each of these components form a chain, with mean cardinality
+half the size of the component. Choices on different components
+are independent under the uniform measure on $\Lcal_U$.
+For fixed choices on all other components, the restrictions
+belonging to the upper ideal $\Hcal_U$ form a terminal segment
+of the same chain. In every nonempty such segment the mean
+cardinality is at least half the size of the component.
+Summing over component choices proves~\eqref{eq:fibre};
+if the fibre is empty, the assertion is immediate.
+
+As $U$ ranges over the distinct exterior traces of members of $\F$,
+the families $\{U\cup T:T\in\Hcal_U\}$ partition $\F$.
+Summing~\eqref{eq:fibre} and double-counting incidences gives
+\[
+ |C||\F|\le 2\sum_{A\in\F}|A\cap C|
+           =2\sum_{v\in C}|\F_v|.
+\]
+This proves Theorem~\ref{thm:main}.
+
+\section{Alternative finite proof and formal verification}
+Here is the alternative derivation of the fibre inequality used in
+the Lean proof. It avoids constructing paths or invoking a
+correlation theorem.
+
+First, the signed rank $s(T)=2|T|-|C|$ sums to zero over
+$\Lcal_U$. By inclusion--exclusion it suffices to prove the vanishing
+of the signed-rank sum over every intersection of specified
+violated implications. For a collection of tails $R\subseteq D_U$,
+the simultaneous violations force $R$ present and $g(R)$ absent.
+If these sets intersect the intersection is empty. Otherwise
+$|R|=|g(R)|$, and complementing all remaining free coordinates
+is an involution sending $s$ to $-s$. This also proves the zero
+sum for the empty collection.
+
+Second, consider any collection of implications on a finite
+core. Let $\Lcal$ be its satisfying masks and $\Hcal$ an upper
+ideal in $\Lcal$. For a vertex $x$, we claim
+\begin{equation}\label{eq:association}
+ |\Hcal||\Lcal_x|\le |\Lcal||\Hcal_x|,
+\end{equation}
+where the subscript indicates masks containing $x$. For a pair
+$(T,W)\in(\Hcal\setminus\Hcal_x)\times\Lcal_x$, consider the
+undirected graph of implications restricted to the symmetric
+difference $T\triangle W$. Its component $K$ containing $x$
+lies wholly in $W\setminus T$: vertices of opposite differences
+cannot be joined by an implication in either direction since
+one of $T,W$ would violate it. Transfer $K$ from $W$ to $T$.
+Both new masks obey the implications, since crossing edges
+have their other endpoint outside the symmetric difference,
+where $T,W$ agree. The enlarged mask belongs to $\Hcal$.
+The symmetric difference and $K$ are unchanged, so the
+transfer is injective, with inverse obtained by transferring
+$K$ back. This gives an injection into
+$\Hcal_x\times(\Lcal\setminus\Lcal_x)$, proving~\eqref{eq:association}.
+Summing over all vertices and using the signed-rank zero of
+$\Lcal_U$ proves~\eqref{eq:fibre} again.
+
+The auxiliary four-module Lean~4 source ends with
+\texttt{HornSingleMain}. It proves the endpoints
+\begin{quote}\small\ttfamily
+HornSingle.gowers\_one\_disjunction\\
+HornSingle.original\_gowers\_question\\
+HornSingle.minimal\_core\_balance
+\end{quote}
+with no premises standing in for the combinatorial conclusion. The internal
+permutation, inclusion--exclusion rank sum, component-transfer
+injection and exterior-fibre double count are proved in these modules.
+All four modules have been replayed in an isolated build using Lean
+4.36.0 and mathlib commit
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+The three endpoints use only the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+No numerical search or unverified premise is used.
+
+\section{Why two disjunctions are different}
+There is a simple distinction between one and two disjunctions per
+antecedent. Indeed, the case of at most two is already equivalent
+to unrestricted Frankl. This last observation is for context;
+it is not part of the Lean certificate.
+
+Every finite union-closed family containing $\varnothing$ can
+be written using arbitrary implications $x\in A\Rightarrow
+A\cap B\ne\varnothing$: for a nonmember $S$, some $x\in S$
+belongs to no native subset of $S$, since otherwise the union
+of such subsets would equal $S$. The corresponding implication
+uses $B=V\setminus S$.
+If $x$ has $r$ such clauses, replace it by a cyclic list of
+$\max(1,r)$ copies. Impose the singleton implication from each
+copy to its successor, making all copies agree in any
+satisfying set. Attach one original clause to each copy,
+using one representative copy of every variable on the right.
+Now each copy has at most two clauses. The original satisfying
+sets and the cloned satisfying sets correspond bijectively,
+with unchanged frequencies of every copied element.
+Tautological clauses can pad a list if necessary.
+Adding $\varnothing$ reduces the general problem to families
+containing it.
+
+Thus Theorem~\ref{thm:main} resolves the one-disjunction
+question but not the corresponding two-disjunction generality.
+Related Boolean approaches include Lozin and Zamaraev's
+work on Horn functions~\cite{lozin}; in particular the
+quadratic-implicant/submodular case treated there is distinct
+from arbitrary disjunction lengths in our result.
+
+\begin{thebibliography}{9}
+\bibitem{gowers}
+T.~Gowers, \emph{FUNC3 --- further strengthenings and variants},
+13 February 2016, section \emph{Natural questions that arise},
+\url{https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/}.
+\bibitem{lozin}
+V.~Lozin and V.~Zamaraev, Union-closed sets and Horn Boolean functions,
+\emph{J. Combin. Theory Ser. A} \textbf{202} (2024), 105818.
+\href{https://doi.org/10.1016/j.jcta.2023.105818}{doi:10.1016/j.jcta.2023.105818}.
+\end{thebibliography}
+\end{document}

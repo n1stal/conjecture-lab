@@ -1,0 +1,1 @@
+Challenge imports only official mathlib finite-set modules and defines Valid, family and withBit from raw syntax identical to the proof modules. The two theorem headers match Solution up to their proof bodies. Solution imports HornSingleMain, no Challenge. All four checked proof files byte-identical to original. No comparator compile attempted. This is a private source draft.

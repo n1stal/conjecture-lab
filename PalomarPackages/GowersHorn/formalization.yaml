@@ -1,0 +1,42 @@
+version: "v0.4"
+project:
+  name: "Frankl's conjecture for one disjunction per antecedent"
+  description: >-
+    An affirmative answer to Timothy Gowers' 2016 full question about finite
+    families specified by exactly one disjunction per antecedent. The conclusion
+    holds for arbitrary finite directed neighbour systems, and the stronger
+    marked minimal-core incidence inequality is proved. This does not resolve
+    unrestricted Frankl. The original four-module Lean proof has a strict
+    fresh replay; this independent comparator port is source-only.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "06E30", "05C20"]
+sources:
+  - title: "FUNC3 — further strengthenings and variants"
+    authors: ["Timothy Gowers"]
+    type: "other"
+    location: "https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/"
+    relationship: "formalizes"
+    note: "13 February 2016, section Natural questions that arise, explicitly asks one disjunction per antecedent. The Horn description is credited there to Tobias Fritz."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Union-closed sets and Horn Boolean functions"
+    authors: ["Vadim Lozin", "Viktor Zamaraev"]
+    id: "doi:10.1016/j.jcta.2023.105818"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jcta.2023.105818"
+    relationship: "background"
+    note: "Related but distinct submodular and double Horn classes."
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Exact full 2016 restricted question; general union-closed conjecture remains
+    open. Independent Challenge/Solution port has not yet been compiled.
+    Two intentionally unresolved comparator theorems in Challenge only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
