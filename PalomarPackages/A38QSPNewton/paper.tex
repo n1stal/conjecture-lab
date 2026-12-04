@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\supnorm}[1]{\left\|#1\right\|_\infty}
+\title{Symmetric quantum signal processing: undamped Newton fails at arbitrarily small target norm}
+\author{Jaime Nistal\\\small Conjecture Lab\\\small AI-assisted proof by OpenAI Codex}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The zero-start Newton iteration for symmetric quantum signal processing has been observed to converge rapidly, including near the admissibility boundary, but a general convergence guarantee is open. We construct, for every $\varepsilon>0$, a real even polynomial of exact finite degree with uniform norm below $\min\{\varepsilon,1\}$ for which the second undamped Newton update does not exist. The first update is unique and takes the algorithm to phases whose physical response saturates at $1$ at a specified interior evaluation point. There, the evaluation functional annihilates the Jacobian image but not the required Newton residual. Thus the obstruction is an inconsistent exact linear system, not numerical ill-conditioning. Rudin--Shapiro signs keep the targets uniformly small; finite, uniformly bounded odd sine polynomials generate the sideband phases that reverse negative carrier rotations. The full main theorem, including the physical matrix product, Chebyshev coefficient map, and actual Fr\'echet derivative, is verified in Lean. In particular, no positive degree-independent uniform-norm ball can guarantee convergence of this undamped iteration. The result concerns the Newton algorithm, not the separate fixed-point iteration or adaptive globalization methods.
+\end{abstract}
+
+\section{The algorithm and the negative answer}
+
+Quantum signal processing (QSP) represents polynomial responses by products of two-dimensional unitary matrices. We use the even-degree symmetric convention of Dong, Lin, Ni and Wang~\cite{dlnw}, whose Algorithm~3.1 in the preprint (Algorithm 1 in the arXiv HTML view) applies Newton's method to the reduced phase-to-Chebyshev-coefficient map. Lin's ICM survey~\cite[Sec.~9]{lin} asks for theoretical guarantees for the striking observed convergence. The corresponding Newton question is listed in Open Quantum Problems A38~\cite{oqp}.
+
+Let $X,Y,Z$ be the Pauli matrices and put
+\[
+ W_\theta=e^{i\theta X},\qquad
+ R_z(\phi)=e^{i\phi Z},\qquad R_y(\phi)=e^{i\phi Y}.
+\]
+For an integer $m\ge1$ and reduced real phases $\Phi=(\phi_0,\ldots,\phi_m)$ define
+\begin{align}
+ V_m(\theta,\Phi)&=R_z(\phi_m)W_\theta\cdots R_z(\phi_1)W_\theta,\\
+ U_m(\theta,\Phi)&=V_m(\theta,\Phi)R_z(2\phi_0)V_m(\theta,\Phi)^T,\label{eq:physical}\\
+ g_\Phi(\cos\theta)&=\operatorname{Im}(U_m(\theta,\Phi)_{00}).
+\end{align}
+Here $T$ denotes ordinary transpose, not adjoint. Equation~\eqref{eq:physical} is exactly the palindromic QSP product with central phase $2\phi_0$ and $2m$ signal factors. The signal matrix is the source's $\left(\begin{smallmatrix}x&i\sqrt{1-x^2}\\ i\sqrt{1-x^2}&x\end{smallmatrix}\right)$ for $x=\cos\theta$, $0\le\theta\le\pi$.
+
+With $T_j$ the Chebyshev polynomials of the first kind, define the coefficient map $F_m$ by
+\[
+ g_\Phi(x)=\sum_{j=0}^m (F_m(\Phi))_j T_{2j}(x).
+\]
+For a target $f(x)=\sum_{j=0}^m c_j T_{2j}(x)$, the exact Newton updates from $\Phi_0=0$ solve
+\begin{equation}
+ DF_m(\Phi_n)(\Phi_{n+1}-\Phi_n)=c-F_m(\Phi_n).
+ \label{eq:newton}
+\end{equation}
+When the Jacobian is invertible, this is precisely the undamped inverse-Jacobian iteration.
+
+\begin{theorem}[Arbitrarily small target counterexamples]\label{thm:main}
+For every real $\varepsilon>0$ there exist an integer $m\ge1$ and real coefficients $c_0,\ldots,c_m$, with $c_m\ne0$, such that
+\[
+ f(x)=\sum_{j=0}^m c_j T_{2j}(x),\qquad
+ \deg f=2m,\qquad
+ \sup_{-1\le x\le1}|f(x)|<\min\{\varepsilon,1\}.
+\]
+For the literal symmetric QSP map above, $F_m(0)=0$ and $DF_m(0)=2I$. The first Newton iterate is uniquely $\Phi_1=c/2$, and
+\[
+ g_{\Phi_1}(1/\sqrt2)=1.
+\]
+The linear equation
+\[
+ DF_m(\Phi_1)v=c-F_m(\Phi_1)
+\]
+has no solution $v\in\R^{m+1}$. In particular, the second update of~\eqref{eq:newton} is impossible.
+\end{theorem}
+
+This settles the Newton convergence question negatively even for the class of strictly admissible even targets and rules out every positive sufficient radius stated solely in the target uniform norm, independently of degree. It does not contradict convergence guarantees on small coefficient $\ell^1$ balls or the good numerical performance on many target families. Nor does it resolve the neighboring fixed-point iteration question.
+
+\section{The precise zero-start differential}
+
+The physical product belongs to the real-coordinate family
+\[
+ U=aI+ibZ+icX,\qquad a,b,c\in\R,\quad a^2+b^2+c^2=1.
+\]
+Indeed, initially $U=R_z(2\phi_0)$, and extending the phase list sandwiches the old product first by $W_\theta$ and then by $R_z(\phi_j)$. With $t=\cos 2\theta$ and $s=\sin 2\theta$, the two updates on $(a,b,c)$ are
+\begin{align*}
+ (a,b,c)&\longmapsto(ta-sc,b,sa+tc),\\
+ (a,b,c)&\longmapsto(\cos(2\phi_j)a-\sin(2\phi_j)b,
+ \sin(2\phi_j)a+\cos(2\phi_j)b,c).
+\end{align*}
+They preserve the sum of squares, and $g_\Phi=b$. For fixed phases, inductively $a,b$ are polynomials in $t$ of degree at most $j$ at step $j$, and $c=s$ times a polynomial of degree at most $j-1$ (with $c=0$ initially). This also proves the claimed even Chebyshev expansion, since $T_{2j}(\cos\theta)=T_j(t)=\cos(2j\theta)$. Its coefficients are smooth functions of the phases, by this polynomial recursion and a fixed linear change of basis.
+
+At the all-zero phases, $b=0$, $a=\cos(2j\theta)$, $c=\sin(2j\theta)$ at step $j$. For a direction $v=(v_0,\ldots,v_m)$, differentiating the two updates at these zero phases gives
+\[
+ Dg_0(\cos\theta)[v]=2\sum_{j=0}^m v_j\cos(2j\theta).
+\]
+Comparing the unique Chebyshev coefficients yields $F_m(0)=0$ and $DF_m(0)=2I$.
+
+\begin{lemma}[Saturation obstructs Newton]\label{lem:obstruction}
+If $g_\Phi(x_*)=1$ at some $x_*\in[-1,1]$, and $f(x_*)<1$, then $DF_m(\Phi)v=c-F_m(\Phi)$ is inconsistent.
+\end{lemma}
+\begin{proof}
+For any real phase vector the physical product is unitary, and $g_\Phi(x_*)\le1$. Hence the differentiable scalar function $\Phi\mapsto g_\Phi(x_*)$ has zero derivative at the maximizing phase vector. The linear evaluation functional $E(w)=\sum_j w_j T_{2j}(x_*)$ annihilates $DF_m(\Phi)v$ for every $v$, while
+\[
+ E(c-F_m(\Phi))=f(x_*)-1<0.
+\]
+\end{proof}
+
+Thus it suffices to construct arbitrarily small targets with a saturated first iterate.
+
+\section{Two bounded trigonometric ingredients}
+
+We use a classical bounded-sign polynomial construction due to Rudin and Shapiro (see~\cite{rudin}). For $N=2^r$, $r\ge0$, take real signs $s_k\in\{-1,1\}$, $0\le k<N$, such that
+\begin{equation}
+ \left|\sum_{k=0}^{N-1}s_k\cos(kt+\delta)\right|\le\sqrt{2N}\qquad(t,\delta\in\R).
+ \label{eq:rs}
+\end{equation}
+For completeness, define $P_0=Q_0=1$ and
+\[
+ P_{r+1}=P_r+z^{2^r}Q_r,\qquad Q_{r+1}=P_r-z^{2^r}Q_r.
+\]
+The coefficients remain signs, with disjoint concatenated supports. On the unit circle, $|P_r|^2+|Q_r|^2=2^{r+1}$ by the parallelogram identity. The coefficients of $P_r$ give~\eqref{eq:rs} (or their common sign reversal).
+
+The second ingredient is a finite odd sine polynomial whose positive coefficients have arbitrarily large sum while its uniform norm remains bounded. For an integer $R\ge1$ and $M=2^{R+1}$ put
+\begin{equation}
+ h_R(v)=\sum_{k=0}^{R-1}2^{-k}\sum_{u=2^k}^{2^{k+1}-1}\sin((2u+1)v)
+      =\sum_{0<\ell<M} b_\ell\sin(\ell v).
+ \label{eq:dyadic}
+\end{equation}
+All $b_\ell\ge0$, they vanish for even $\ell$, and $\sum_\ell b_\ell=R$.
+
+\begin{lemma}[Uniform sideband bound]\label{lem:sideband}
+For every real $v$ and every integer $R\ge1$, $|h_R(v)|\le12$.
+\end{lemma}
+\begin{proof}
+Let $t=|\sin v|$ and denote the $k$th sum in~\eqref{eq:dyadic}, including its weight, by $B_k$. The addition formula implies $|\sin(nv)|\le n|\sin v|$ by induction, so $|B_k|\le4\cdot2^kt$. Also
+\[
+ 2\sin v\sin((2u+1)v)=\cos(2uv)-\cos(2(u+1)v).
+\]
+Telescoping gives $|B_k|\le1/(2^k t)$ when $t>0$. If $t=0$, every summand vanishes. Otherwise set $g=2^kt$ and use the bounded budget
+\[
+ B(g)=\begin{cases}8g,&0\le g\le1,\\12-4/g,&g>1.\end{cases}
+\]
+The two block bounds imply $|B_k|\le B(2g)-B(g)$. For $g\le1/2$, the difference is $8g$; for $g>1$, it is $2/g$. For $1/2<g\le1$ the inequality follows from
+\[
+ 12g-3-8g^2=1+8(g-1/2)(1-g)\ge0.
+\]
+Summing telescopically yields $|h_R(v)|\le B(2^Rt)-B(t)\le12$.
+\end{proof}
+
+\section{The polynomial family}
+
+Choose $N=2^r$ and $R\ge1$, with $M=2^{R+1}$ as above. Set
+\[
+ L=4M,\qquad C=L/2,\qquad
+ J_k=kL+C\ (0\le k<N),\quad m=NL+4,\quad
+ a=\frac{\pi}{2(N+1)}.
+\]
+All $J_k$ and $m$ are divisible by four. Define a real trigonometric polynomial
+\begin{align}
+ p(t)&=a\left(\sum_{k=0}^{N-1}s_k\cos(J_kt)+\cos(mt)\right)\notag\\
+ &\hspace{6mm}+\frac{2\pi}{R}\sum_{k:\,s_k=-1}\cos(J_kt)h_R(t-\pi/2).
+ \label{eq:target}
+\end{align}
+The final positive carrier at $m$ is a sentinel independent of the signs. Since $J_k\equiv0\pmod4$, we can equally write $\cos(J_k(t-\pi/2))=\cos(J_kt)$. Each sideband is a pure cosine: for odd $j$, $\sin(j(t-\pi/2))=-\sin(j\pi/2)\cos(jt)$, including the corresponding formula for negative indices. Expanding $\cos(J_kv)\sin(\ell v)$ as a sum of sines shows that each negative carrier produces equal side coefficients at $J_k\pm\ell$,
+\begin{equation}
+ c_{J_k+\ell}=c_{J_k-\ell}=-\frac{\pi}{R}b_\ell\sin(\ell\pi/2).
+ \label{eq:sidecoeff}
+\end{equation}
+All the bands lie strictly inside disjoint blocks of length $L$; $0<\ell<M<C$. Positive carrier blocks have no sidebands. Thus $p(t)=\sum_{j=0}^m c_j\cos jt$, with $c_0=0$, $c_{J_k}=as_k$, $c_m=a>0$, and all other coefficients determined by~\eqref{eq:sidecoeff} or zero.
+
+Equations~\eqref{eq:rs} and~\eqref{eq:dyadic} give the exact uniform estimate
+\begin{equation}
+ \supnorm{p}\le a(\sqrt{2N}+1)+\frac{24\pi N}{R}.
+ \label{eq:sup}
+\end{equation}
+First choose the power of two $N$ sufficiently large that the first term is below $\min\{1,\varepsilon\}/2$, then choose $R$ sufficiently large that the second term is below the same number. Both choices are finite. The real polynomial
+\[
+ f(x)=\sum_{j=0}^m c_j\,T_{2j}(x)
+\]
+has exact degree $2m$ and is even, because its highest coefficient $a$ is positive and no higher Chebyshev polynomial occurs. It satisfies $f(\cos\theta)=p(2\theta)$, so~\eqref{eq:sup} proves the strict target norm bound in Theorem~\ref{thm:main}.
+
+\section{Exact saturation of the first iterate}
+
+Evaluate the physical product at $\theta_*=\pi/4$, so $x_*=1/\sqrt2$. Hereafter $W=W_{\theta_*}$. Moving all signal factors to the left in the half product gives
+\begin{equation}
+ V_m=W^m\prod_{j=m,\ldots,1}\exp(i\phi_j A_j),\qquad
+ A_j=W^{-j}ZW^j
+     =\cos(j\pi/2)Z-\sin(j\pi/2)Y .
+ \label{eq:pull}
+\end{equation}
+The product in~\eqref{eq:pull} is in descending order. The axis cycles through $Z,-Y,-Z,Y$ as $j$ runs through the four residues modulo four. This follows either from the Pauli multiplication rules or directly from the $2\times2$ matrices.
+
+At the first iterate, $\phi_j=c_j/2$. For a positive carrier block, only its central phase is nonzero and the block contributes $R_z(a/2)$ to the product in~\eqref{eq:pull}. For a negative carrier, the central phase gives $R_z(-a/2)$. Equation~\eqref{eq:sidecoeff} and the axis cycle imply that the upper side frequencies $J_k+\ell$ contribute commuting $Y$ rotations with effective angles
+\[
+ \frac{\pi b_\ell}{2R}\qquad(\ell\text{ odd}),
+\]
+while the lower side frequencies $J_k-\ell$ contribute their negatives. Since $\sum_\ell b_\ell=R$, their respective total angles are $\pi/2$ and $-\pi/2$. In descending order the whole block is therefore
+\[
+ R_y(\pi/2)R_z(-a/2)R_y(-\pi/2)=R_z(a/2),
+\]
+where the identity follows from $YZY=-Z$. This reverses the negative central rotation without changing the target's negative coefficient.
+
+Consequently every carrier block contributes exactly the same positive rotation. The separated sentinel contributes $R_z(a/2)$ and all remaining factors are identities. The phase product in~\eqref{eq:pull} equals
+\[
+ R_z\big((N+1)a/2\big)=R_z(\pi/4).
+\]
+Because $m$ is a multiple of four, $W^m=\pm I$. Also $\phi_0=c_0/2=0$. It follows from the actual palindromic matrix product~\eqref{eq:physical} that
+\[
+ V_m=\pm R_z(\pi/4),\qquad
+ U_m=iZ,\qquad
+ g_{\Phi_1}(1/\sqrt2)=1.
+\]
+The zero-start differential established above gives the unique first update $\Phi_1=c/2$. The target satisfies $f(1/\sqrt2)<1$, so Lemma~\ref{lem:obstruction} makes the second update inconsistent. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Scope and verification}
+
+The obstruction is exact and concerns the original zero-start, undamped Newton step on real reduced Chebyshev coefficients; no floating-point calculation, Jacobian tolerance or alternative ansatz is used. In particular, increasing arithmetic precision cannot repair the inconsistent second system. The construction may have very large degree as the target norm decreases, which is sufficient to disprove a degree-independent uniform-norm convergence guarantee. We make no claim about a minimal degree of failure.
+
+Prior work established convergence of a fixed-point method in a small coefficient-norm regime~\cite{infinite}. Other QSP synthesis procedures have provable guarantees; see for example~\cite{factor}. These different methods and norms do not conflict with this counterexample. The Newton paper reports strong empirical behavior, rather than asserting a proved universal guarantee. The result here answers the subsequent open guarantee question. A bounded targeted literature review found no earlier counterexample with this arbitrary-small-norm property; this is not an absolute priority claim.
+
+The accompanying complete Lean development uses the literal complex $2\times2$ matrices, the palindromic product, the actual even Chebyshev polynomials, and Fr\'echet derivatives of the actual coefficient map. The finite sampling inverse is proved from distinct nodes and the polynomial degree bound, not assumed. The carrier and sine-block bounds and all rotation identities are strict Lean theorems. Its main endpoint is
+\begin{center}
+\texttt{A38.newton\_failure\_arbitrarily\_small}.
+\end{center}
+For every $\varepsilon>0$, the checked statement includes the exact degree, evenness, target bound, actual first derivative and first iterate uniqueness, physical saturation, and the inconsistency of every possible next Newton update. The finite-dimensional matrices and polynomial/derivative definitions are not surrogate tests.
+
+The supporting source-only replay uses Lean 4.36.0 and the pinned Mathlib revision
+\begin{center}\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.\end{center}
+The only axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Independent checks of the sideband construction, matrix phase ordering, and statement scope accompany the source. The proof and formalization were developed and cross-checked using OpenAI Codex research agents; the human-facing writeup is provided alongside the exact proof for inspection.
+
+\begin{thebibliography}{9}
+\bibitem{dlnw} Y. Dong, L. Lin, H. Ni and J. Wang, Robust iterative method for symmetric quantum signal processing in all parameter regimes. \emph{SIAM J. Sci. Comput.} 46 (2024), A2951--A2971. \href{https://doi.org/10.1137/23M1598192}{doi:10.1137/23M1598192}; \href{https://arxiv.org/abs/2307.12468v1}{arXiv:2307.12468v1}, Algorithm~3.1.
+\bibitem{lin} L. Lin, Mathematical and numerical analysis of quantum signal processing. \emph{Proceedings of the ICM} 7 (2026), 57. \href{https://doi.org/10.1137/25M1806120}{doi:10.1137/25M1806120}; \href{https://arxiv.org/abs/2510.00443v2}{arXiv:2510.00443v2}, Sec.~9.
+\bibitem{oqp} Open Quantum Problems, problem A38. \url{https://openquantumproblems.com/p/A38}.
+\bibitem{rudin} W. Rudin, Some theorems on Fourier coefficients. \emph{Proc. Amer. Math. Soc.} 10 (1959), 855--859.
+\bibitem{infinite} Y. Dong, L. Lin, H. Ni and J. Wang, Infinite quantum signal processing. \emph{Quantum} 8 (2024), 1558. \href{https://doi.org/10.22331/q-2024-12-10-1558}{doi:10.22331/q-2024-12-10-1558}; \href{https://arxiv.org/abs/2209.10162v3}{arXiv:2209.10162v3}.
+\bibitem{factor} M. Alexis, L. Lin, G. Mnatsakanyan, C. Thiele and J. Wang, Infinite quantum signal processing for arbitrary Szeg\H{o} functions. \emph{Commun. Pure Appl. Math.} 79 (2026), 123--174. \href{https://doi.org/10.1002/cpa.70007}{doi:10.1002/cpa.70007}; \href{https://arxiv.org/abs/2407.05634v3}{arXiv:2407.05634v3}.
+\end{thebibliography}
+\end{document}

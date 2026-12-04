@@ -1,0 +1,153 @@
+version: "v0.4"
+project:
+  name: "Symmetric quantum signal processing: undamped Newton fails at arbitrarily small target norm"
+  description: >-
+    For every real ε>0 there is a strictly admissible even real polynomial of
+    exact degree 2m and uniform norm below min(ε,1) for which the zero-start
+    symmetric QSP Newton algorithm has a unique first update c/2, and the
+    second exact Jacobian linear system is inconsistent. The response
+    saturates at one at θ=π/4. The compared statement contains literal complex
+    physical matrices, the true Chebyshev-polynomial target, a unique map
+    synthesizing the actual full response at every phase, and the genuine
+    Fréchet derivative. This answers the Newton convergence branch of
+    Open Quantum Problems A38 negatively, not the separate FPI question
+    or adaptive globalized methods. No degree-independent positive
+    uniform-norm radius suffices for the literal undamped iteration.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph", "math.NA", "math.CA"]
+  msc2020: ["68Q12", "81P68", "65H10", "42C99", "03B35"]
+sources:
+  - title: "Robust iterative method for symmetric quantum signal processing in all parameter regimes"
+    authors: ["Yulong Dong", "Lin Lin", "Hongkang Ni", "Jiasu Wang"]
+    id: "doi:10.1137/23M1598192"
+    type: "paper"
+    location: "https://arxiv.org/abs/2307.12468v1"
+    relationship: "background"
+    note: >-
+      SIAM Journal on Scientific Computing 46 (2024), A2951–A2971.
+      The exact symmetric product and Algorithm 3.1 in the PDF
+      (Algorithm 1 in the arXiv HTML view) define the zero-start undamped
+      Newton method. Empirical success does not assert a proved
+      universal convergence theorem; the present counterexample addresses
+      the subsequently stated open guarantee question.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Mathematical and numerical analysis of quantum signal processing"
+    authors: ["Lin Lin"]
+    id: "doi:10.1137/25M1806120"
+    type: "paper"
+    location: "https://arxiv.org/abs/2510.00443v2"
+    relationship: "formalizes"
+    note: >-
+      ICM Proceedings 7 (2026), Section 9. Asks for theoretical guarantees
+      for the observed Newton convergence. The theorem rules out any
+      positive norm-only radius independent of degree for the original iteration.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Open Problems in Quantum Mechanics for AI Agents, A38"
+    authors: ["J.-P. Bruneton (maintainer)"]
+    type: "other"
+    location: "https://openquantumproblems.com/p/A38"
+    relationship: "background"
+    note: >-
+      Explicitly asks for convergence of the zero-start Newton method
+      for every admissible target or a counterexample. Also separately asks
+      about FPI. Only the Newton branch is answered here.
+    author_endorsement: "not-contacted"
+  - title: "Some theorems on Fourier coefficients"
+    authors: ["Walter Rudin"]
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      Proc. Amer. Math. Soc. 10 (1959), 855–859. Classical Rudin–Shapiro
+      bounded-sign trigonometric polynomials; the finite recursion and
+      parallelogram identity are rederived in Lean.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Infinite quantum signal processing"
+    authors: ["Yulong Dong", "Lin Lin", "Hongkang Ni", "Jiasu Wang"]
+    id: "doi:10.22331/q-2024-12-10-1558"
+    type: "paper"
+    location: "https://arxiv.org/abs/2209.10162v3"
+    relationship: "background"
+    note: >-
+      Quantum 8 (2024), 1558. FPI convergence in a small coefficient-l1 ball
+      and associated coefficient-map analysis; not contradicted by the
+      present uniform-norm Newton obstruction.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Infinite quantum signal processing for arbitrary Szegő functions"
+    authors: ["Michel Alexis", "Lin Lin", "Gevorg Mnatsakanyan", "Christoph Thiele", "Jiasu Wang"]
+    id: "doi:10.1002/cpa.70007"
+    type: "paper"
+    location: "https://arxiv.org/abs/2407.05634v3"
+    relationship: "background"
+    note: >-
+      Comm. Pure Appl. Math. 79 (2026), 123–174. Prior provably stable
+      alternative synthesis method; not contradicted by this result.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Exact physical source theorem A38.newton_failure_arbitrarily_small,
+    all 13 modules fresh strict replayed. The new import-prefix port
+    and independently expanded raw theorem wrapper await hosted strict
+    checking and comparison. All core source bodies are unchanged.
+    The universal Newton guarantee is false; FPI and adaptive methods
+    remain outside the formal claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: >-
+        Actual matrix and polynomial proof discovery, exact finite
+        trigonometric construction and Fréchet derivative, independent
+        mathematical and semantic audits, Lean 4.36.0 pinned Mathlib
+        and strict isolated source-only replay.
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Guarded serial CPU"
+  spend_usd: "Not tracked"
+  notes: "Substantial AI-assisted research, proof discovery, formalization, cross-checking and mathematical writing."
+fidelity:
+  divergences: >-
+    The original source includes both even and odd target parities;
+    the theorem provides counterexamples within the even subclass, which
+    refutes the universally quantified guarantee. Actual complete physical
+    response uses W(θ)=exp(iθX), equivalent to the source's W(x) for
+    x=cos θ, and the target uses actual Chebyshev polynomials T_(2j)(x).
+    V is the exact finite palindromic half product and transpose; the
+    central phase is doubled as in the source. The independently expanded
+    compared theorem requires existence and uniqueness of the coefficient
+    map for all reduced phases and signal angles, so it does not posit
+    an unspecified proxy map. The Newton equation uses actual fderiv,
+    not a finite difference or a numerical Jacobian. The uniform norm bound
+    is established via a common strict margin from the exact finite family.
+    The counterexamples may be high-degree; no minimal-degree or practical
+    standard-family claim. Not a result on separate FPI, wrapped/lifted
+    phase iterations, regularization or adaptive line search.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent AI mathematical and literal-source audits; no human peer review claimed"]
+  notes: >-
+    Original strict source and fresh isolated 13/13 replay passed with
+    standard axioms only. New wrapper not yet compiled or compared.
+    No absolute priority or author endorsement asserted.
+alignment:
+  namespace: "A38Registry"
+  statements:
+    - source: "OQP A38: zero-start undamped Newton convergence for admissible symmetric-QSP targets, or a counterexample"
+      lean: "A38Registry.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Actual arbitrarily-small-norm counterexamples with exact first update and inconsistent second update; original strict theorem passed, independent wrapper pending."
+acknowledgements: "Credit Dong, Lin, Ni, Wang, Rudin and Shapiro, Open Quantum Problems, and the Lean/Mathlib community. Substantial AI assistance by OpenAI Codex."
