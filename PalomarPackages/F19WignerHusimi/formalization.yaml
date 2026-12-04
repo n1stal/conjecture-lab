@@ -1,0 +1,91 @@
+version: "v0.4"
+project:
+  name: "The sharp multimode Wigner–Husimi inequality fails from three modes upward"
+  description: >-
+    Negative answer to the sharp multimode extension question in Gagatsos,
+    arXiv:2611.30969v1, Section VII(iii): for every integer m≥3 a genuine
+    normalized pure wavefunction violates the coefficient (8π)^(-m).
+    The proof computes physical Wigner and coherent-state Gaussian
+    integrals and proves all necessary integrability and finite separation.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph","math-ph"]
+  msc2020: ["81P16","42B10","46E30"]
+sources:
+  - title: "Wigner negativity costs phase-space area: A conjectured refinement of the Lieb–Solovej inequality at Rényi order one half"
+    authors: ["Christos N. Gagatsos"]
+    id: "arXiv:2611.30969v1"
+    location: "https://arxiv.org/abs/2611.30969v1"
+    type: "preprint"
+    relationship: "formalizes"
+    note: "Posted 23 November 2026. Conjecture 1, normalization Eq.(2)/(7), and the sharp multimode extension question in Section VII(iii), PDF p.6. Only the sharp multimode extension is refuted here; single mode and two modes remain unresolved."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Wigner entropy conjecture and the interference formula in quantum phase space"
+    authors: ["Zacharie Van Herstraeten","Nicolas J. Cerf"]
+    id: "doi:10.1103/1ftk-dm7l"
+    location: "https://doi.org/10.1103/1ftk-dm7l"
+    type: "paper"
+    relationship: "background"
+    note: "Phys. Rev. A 112, 062207 (2025), arXiv:2411.05562v2. Prior outer interference representation explicitly credited."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Proof of an entropy conjecture for Bloch coherent spin states and its generalizations"
+    authors: ["Elliott H. Lieb","Jan Philip Solovej"]
+    id: "arXiv:1208.3632v1"
+    location: "https://arxiv.org/abs/1208.3632v1"
+    type: "paper"
+    relationship: "background"
+    note: "Acta Math. 212, 379–398 (2014), generalized Wehrl inequality credited."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Source-only registry port of the actual 21-module theorem, which was
+    strictly replayed from fresh source before this port. The new
+    module-name prefix and independent literal wrapper await hosted strict
+    replay and raw comparator. The separate uniform weak and bilinear
+    bounds and dimensional-growth theorem in the paper are mathematical
+    companions, not asserted as formal results here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext","Classical.choice","Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: "Actual complex Gaussian/Fourier/Lebesgue proof discovery, independent semantic audit, Lean 4.36.0 with pinned Mathlib."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Guarded serial CPU; strict staged and fresh source replays"
+  spend_usd: "Not tracked"
+  notes: "Substantial AI assistance in proof development, formalization, auditing and mathematical writing."
+fidelity:
+  divergences: >-
+    The original source asks both the sharp (8π)^(-m) and weak
+    (4π)^(-m) multimode questions. The formal theorem refutes the sharp
+    one in every m≥3, already for a normalized pure state. The raw
+    independent statement reproduces actual physical position wavefunctions
+    and phase-space Lebesgue integrals, with the normalized coherent vacuum
+    and physical Wigner exponential. It does not substitute a discrete
+    phase space, Gaussian-envelope inequality, or an unnormalized state.
+    Integrability is part of the theorem. The explicit separation 10^40
+    and Schwartz regularity in the paper are not separate formal conjuncts.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent AI mathematical and literal-source audit; no human peer review claimed"]
+  notes: "Original 21-module proof strict fresh replay passed. The source-only registry port has not itself been replayed. No broad priority or author endorsement asserted."
+alignment:
+  namespace: "F19Registry"
+  statements:
+    - source: "Gagatsos arXiv:2611.30969v1, Section VII(iii), multimode coefficient (8π)^(-m)"
+      lean: "F19Registry.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Literal raw theorem independently duplicated in Challenge and Solution, combining actual strict existence and universal-false endpoints. Wrapper pending replay."
+acknowledgements: "Gagatsos for the question; Van Herstraeten and Cerf, Lieb and Solovej, and the Lean/Mathlib contributors. Substantial AI-assisted research by OpenAI Codex."
