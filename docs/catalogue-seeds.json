@@ -2211,16 +2211,16 @@
       "kind": "Full counterexample to strengthened irreducible open problem",
       "source": "https://open-quantum-problems.vercel.app/p/F12",
       "location": "F12, November 30, 2026 irreducible reformulation; original IQOQI Problem 42",
-      "commit": "402cc797d90112be61c2e2116a987b6c4298767c",
-      "project": "research/f12-irreducible-gpt",
+      "commit": "81d68a8d880b01c65b8d16b5ef56a8c6f0d568fd",
+      "project": "PalomarPackages/F12IrreducibleGPT",
       "theorems": [
-        "HybridGPT.irreducible_nonquantum_even_composite_embedding"
+        "HybridGPT.palomar_main_result"
       ],
-      "preflight": null,
+      "preflight": 47235260827,
       "priority": 1,
       "proof": "PROOF.md",
-      "lean": "lean/F12CompositeEmbedding.lean",
-      "verification": "local_lean_checked",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
       "date": "2026-12-03"
     },
     {
@@ -2259,6 +2259,26 @@
       "priority": 1,
       "proof": "README.md",
       "lean": "lean-draft/Solution.lean",
+      "verification": "local_lean_checked",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "borg-cross-signed",
+      "title": "Borg’s cross-intersection and strict signed-system conjectures",
+      "scope": "The exact three 2012 cross-intersecting hereditary-family conjectures 3.1, 3.2 and 3.5, including sharp product and all-parameter sum bounds and attaining families; and Borg’s full 2007 strict signed-system Conjecture 1.4 and 2009 restatement, with the precise binary equal-incidence exception. All 14 actual finite rational Lean modules passed fresh replay byte-identically. The cross-family proof builds on EFF’s 2026 Chvátal approach, and the weak signed bound follows prior weighted Chvátal; no independent priority claim for those prior theorems. Grouped proof, not a new Chvátal resolution.",
+      "kind": "Grouped original conjectures, consequences of recent spectral theory",
+      "source": "https://arxiv.org/abs/1103.3858",
+      "location": "Borg 2012 JCTA Conjectures 3.1, 3.2, 3.5; Borg 2007 EJC R41 Conj.1.4 and 2009 JLMS Conj.6.1",
+      "commit": "eacad12be4d1c706d22e7f1b097521750df76107",
+      "project": "research/borg-cross-signed",
+      "theorems": [
+        "BorgCross.borg_conjectures",
+        "BorgSigned.borg_signed_2007_2009"
+      ],
+      "preflight": null,
+      "priority": 1,
+      "proof": "PROOF-AND-PROVENANCE.md",
+      "lean": "lean/BorgSignedEndpoints.lean",
       "verification": "local_lean_checked",
       "date": "2026-12-04"
     }
@@ -2701,6 +2721,32 @@
         "url": "https://github.com/jpbruneton/open_quantum_problems/issues/51",
         "note": "Not claimed new; joint factorized h≥2 extension is the verified result."
       }
+    ],
+    "borg-cross-signed": [
+      {
+        "name": "Peter Borg",
+        "role": "Original 2012 cross-intersection conjectures",
+        "url": "https://doi.org/10.1016/j.jcta.2011.12.002",
+        "note": "Exact original source and attribution in the accompanying manuscript."
+      },
+      {
+        "name": "Peter Borg",
+        "role": "Original 2007 strict signed systems conjecture and 2009 restatement",
+        "url": "https://doi.org/10.37236/959",
+        "note": "The 2009 restatement DOI 10.1112/jlms/jdn062."
+      },
+      {
+        "name": "Ellis–Filmus–Friedgut",
+        "role": "Recent Chvátal Walsh spectral proof underpinning cross-extension",
+        "url": "https://arxiv.org/abs/2609.28404v3",
+        "note": "Exact original source and attribution in the accompanying manuscript."
+      },
+      {
+        "name": "Chang–Liu–Liu",
+        "role": "Prior weighted Chvátal theorem, implying weak signed bound",
+        "url": "https://arxiv.org/abs/2609.19123",
+        "note": "Exact original source and attribution in the accompanying manuscript."
+      }
     ]
   },
   "prior_versions": {
@@ -2827,6 +2873,19 @@
         "lean": "lean/SettingSolution.lean",
         "theorems": [
           "SettingSharp.quantum_cutoff_sharp"
+        ],
+        "preflight": null,
+        "title": "Canonical public Lean proof and manuscript before hosted independent registry port"
+      }
+    ],
+    "f12-irreducible-gpt": [
+      {
+        "commit": "402cc797d90112be61c2e2116a987b6c4298767c",
+        "project": "research/f12-irreducible-gpt",
+        "proof": "PROOF.md",
+        "lean": "lean/F12CompositeEmbedding.lean",
+        "theorems": [
+          "HybridGPT.irreducible_nonquantum_even_composite_embedding"
         ],
         "preflight": null,
         "title": "Canonical public Lean proof and manuscript before hosted independent registry port"
@@ -2973,6 +3032,11 @@
       "id": "c19-joint-choi",
       "title": "Joint quantum-channel inverse problem",
       "summary": "Arbitrarily many separated full-rank local errors can yield identical observed qubit laws despite unequal joint Choi purities."
+    },
+    {
+      "id": "borg-cross-signed",
+      "title": "Borg’s cross-intersection and signed-system conjectures",
+      "summary": "Sharp product/sum extremal laws and precise strict signed-star criterion, building on the recent Chvátal breakthrough."
     }
   ]
 }
