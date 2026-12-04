@@ -155,7 +155,7 @@ theorem finite_bridge (x:X)(y:Y)(a0 b0:A)(R:ℕ)(a b:A) :
     finiteLaw (eraseCircuit Q) x y a0 b0 R a b=
       ExpectedPR.finiteLaw Q x y a0 b0 R a b := by
   unfold finiteLaw ExpectedPR.finiteLaw
-  simp_rw [stop_bridge,success_mass_bridge] <;> rfl
+  simp_rw [stop_bridge,success_mass_bridge]
 
 theorem raw_norm_bridge (x:X)(y:Y) :
     ∑ α:Transcript X Y k,∑ β:Transcript X Y k,
@@ -214,7 +214,8 @@ theorem fixed_binary_PR_obstruction (S:Unit→Box Bool Bool Bool Bool)
     unfold FiniteQuantumNoUnit.marginalRing
     apply Algebra.adjoin_le
     rintro _ ⟨⟨r,x,a⟩,rfl⟩
-    rw [hl]
+    change (canonicalBox (S r)).left x a∈SimplexQuantum.Dyadic
+    rw [hl r x a]
     exact SimplexQuantum.one_half_dyadic
   have hm : (1/(3:ℝ))∉FiniteQuantumNoUnit.marginalRing (fun r=>canonicalBox (S r)) :=
     fun h=>SimplexQuantum.one_third_not_dyadic (hr h)
