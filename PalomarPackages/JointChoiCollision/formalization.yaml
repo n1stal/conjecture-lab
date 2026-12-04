@@ -1,0 +1,126 @@
+version: "v0.4"
+project:
+  name: "Hidden joint Choi spectra for one retained qubit"
+  description: >-
+    For every h at least two, two lists of h full-Choi-rank qubit Pauli channels,
+    identical at all but one site, have normalized tensor-product Choi states
+    with strictly unequal purities but exactly identical complete limiting
+    Born-weighted conditional qubit-state probability laws. The theorem uses
+    actual complex linear Pauli channels, arbitrary finite-reference complete
+    positivity and trace preservation, positive-definite local and joint
+    normalized Choi matrices, literal tensor products, complex Gaussian noise,
+    trace weighting, and equality of full Borel measures on complex 2x2 matrices.
+    It answers the residual joint inverse-identification question in Yu--Kos
+    (arXiv:2610.31580v1, II.2 and VII). Gu's earlier one-site obstruction and
+    dimension-at-least-three exact inversion are credited, not claimed anew.
+  authors:
+    - "Jaime Nistal"
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jaime Nistal"]
+classification:
+  arxiv: ["quant-ph", "math-ph"]
+  msc2020: ["81P40", "81P45", "60E10", "03B35"]
+sources:
+  - title: "Hidden Choi spectra in channel-induced ensembles: joint collisions and sharp inverse stability"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original full-rank all-h physical tensor-product collision and exact Lean
+      proof are presented in the accompanying mathematical manuscript. The
+      rank-profile, reciprocal-symmetric and quantitative stability companions
+      in that paper are mathematical-only and not in the compared theorem.
+  - title: "Mixed State Deep Thermalization under Generic Quantum Errors"
+    authors: ["Xie-Hang Yu", "Pavel Kos"]
+    id: "arXiv:2610.31580v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.31580"
+    relationship: "background"
+    note: >-
+      Eqs. (10), (12)--(18), (43), (44), (61), (62) define the limiting CIE and
+      the effective tensor-product normalized Choi state for separated errors.
+      Sec. VII raises inversion of the joint spectrum. We prove a noninjectivity
+      result for that inverse question at retained dimension two, not a
+      disproof of forward thermalization or a finite-density noise theorem.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Which channel spectra can be inferred from the limiting conditional-state law?"
+    authors: ["Jinfu Gu"]
+    id: "Open Quantum Problems issue 51, 30 November 2026"
+    type: "other"
+    location: "https://github.com/jpbruneton/open_quantum_problems/issues/51"
+    relationship: "background"
+    note: >-
+      Prior exact identification for retained dimension at least three and
+      one-site rank-four collision/classification. The maintainer's 1 December
+      discussion explicitly leaves the physically factorized joint problem with
+      several errors open. Gu's earlier algebraic one-site construction is
+      recovered at h=1; our novelty claim is only the all-h joint physical
+      factorization. No priority claim over inaccessible companion rank-four/
+      rank-five analyses.
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Formalizes the actual all-h full-rank local Pauli collision at retained
+    dimension two (one qubit), with all h-1 other channels fixed. The main
+    theorem checks literal local and joint Choi positivity, complete positivity
+    on arbitrary finite references, actual TP, both Born masses one, strict
+    joint purity inequality and equality of entire conditional matrix laws.
+    No claim of all possible collision classes, all-ternary-only rank profiles,
+    raw intensity inversion, finite-copy tomography or dynamical convergence.
+    The mixed-rank, reciprocal-symmetric and sharp stability companions are
+    not part of this compared result.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: >-
+        Mathematical derivation, exact rational scalar identities, Lean 4.36.0
+        with pinned Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842,
+        independent AI mathematical and raw statement audits, and strict
+        fresh source-only replay of all 23 underlying proof modules.
+      cost:
+        wall_time: "Not separately tracked; completed 2026-12-04."
+        spend_usd: "Not tracked"
+        hardware: "Computer-based Lean verification"
+      prompting_notes: "Use the original physical matrix probability law and exact all-parameter proof; no surrogate spectral-only endpoint."
+  spend_usd: "Not tracked"
+  notes: "Substantial AI assistance from OpenAI Codex for mathematical proof, formalization, internal audits and manuscript."
+fidelity:
+  divergences: >-
+    The original is an inverse question rather than a universal conjecture.
+    A single retained qubit means D_A=2 and the exact limiting Born law is
+    the actual probability measure on trace-one complex matrices. Our
+    theorem gives noninjectivity for every h>=2 within a concrete full-rank
+    physical subclass, all h-1 other channels equal. Labels are chosen so
+    the exceptional site is index zero. It does not alter Yu--Kos's forward
+    theorem. The known single-site result is credited.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent Codex mathematical and statement audits (AI; no human peer review claimed)"]
+  notes: >-
+    The exact underlying physical theorem passed independent mathematical
+    and raw Lean scope audits and fresh strict 23-module source replay.
+    The independent Challenge and Solution registry wrapper are staged
+    source-only and require hosted comparator checking before registration.
+alignment:
+  namespace: "C19"
+  statements:
+    - source: "Yu--Kos, arXiv:2610.31580v1, Sec. VII joint inverse proposal at D_A=2; residual question in Open Quantum Problems C19 / issue 51"
+      lean: "C19.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Literal normalized tensor-product Choi matrices from full-rank CPTP
+        local Pauli maps have unequal purity yet equal complete actual
+        Born-weighted matrix law, every h>=2, differing at only site zero.
+acknowledgements: >-
+  Yu and Kos for the original channel-induced ensemble and inverse proposal;
+  Jinfu Gu for the earlier single-site rank-four collision, high-rank tests
+  and exact D_A>=3 identification; the Open Quantum Problems catalogue for
+  documenting the residual joint question; Lean and Mathlib; substantial
+  AI assistance from OpenAI Codex.
