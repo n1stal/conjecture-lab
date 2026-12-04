@@ -1,8 +1,12 @@
-import KotlovWords
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.Choose
+module
+
+public import KotlovWords
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Tactic.Choose
+
+@[expose] public section
 
 /-! Finite simultaneous genericity over the rationals. We explicitly construct
 a one-variable polynomial path through the coordinate-permutation tests for

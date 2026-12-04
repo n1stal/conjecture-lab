@@ -1,6 +1,10 @@
-import KotlovClifford
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.Module.BigOperators
+module
+
+public import KotlovClifford
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.Module.BigOperators
+
+@[expose] public section
 
 /-! Fixed-order words indexed by the actual powerset of k generator slots.
 All products used in the argument include their suffixes. -/

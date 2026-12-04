@@ -1,4 +1,8 @@
-import KotlovWords
+module
+
+public import KotlovWords
+
+@[expose] public section
 
 /-! Componentwise no-leakage follows from the exact signed norm identity.
 The proof does not assume that cancellation across deleted vertices is

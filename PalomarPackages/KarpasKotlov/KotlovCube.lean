@@ -1,8 +1,12 @@
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Sort
-import Mathlib.Logic.Relation
+module
+
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-! Literal Boolean cube and ordinary graph components. -/
 set_option linter.unusedSectionVars false

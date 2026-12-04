@@ -1,7 +1,11 @@
-import KotlovGeneric
-import KotlovConfinement
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Tactic.Choose
+module
+
+public import KotlovGeneric
+public import KotlovConfinement
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Tactic.Choose
+
+@[expose] public section
 
 /-! Full original Karpas (MathOverflow, 2017), first conjecture, on actual
 Boolean vertices and ordinary edge-connected components. No assertion of

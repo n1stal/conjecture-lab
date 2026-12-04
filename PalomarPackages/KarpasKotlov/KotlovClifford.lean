@@ -1,12 +1,16 @@
-import KotlovCube
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Algebra.Group.Action.Defs
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.SplitIfs
+module
+
+public import KotlovCube
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Algebra.Group.Action.Defs
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.SplitIfs
+
+@[expose] public section
 
 /-! Exact signed Clifford coordinate flips, over any commutative ring for
 polynomial specialization, and local scaled isometries over the rationals. -/
