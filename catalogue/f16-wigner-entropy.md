@@ -2,17 +2,16 @@
 
 **Jaime Nistal · AI research and formalization: OpenAI Codex**
 
-**Scope.** For every m≥1 and every Wigner-positive density spectrum on complex L²(R^m), the actual physical Shannon entropy is strictly greater than m ln(2π)+1/4000. Countable normalized orthogonal eigenwaves, arbitrary mixed states, literal Fourier/Wigner integral and exact entropy; strict 19-module isolated replay, only standard axioms. The standard spectral theorem identifies this model with density operators. Stronger 1/960 Shannon and Rényi bounds are independently audited mathematical companions only. Prior fixed-mode gap by He is credited; sharp infimum and attainment remain open.
+**Scope.** For every m≥1, every Wigner-positive countable normalized orthogonal complex L² density spectrum has actual physical Shannon entropy >m ln(2π)+1/960; for every real 0<α<2 the physical Rényi entropy is >m ln(2π)+(2−α)/4000. Literal Fourier/Wigner integrals and extended moment inequality, including infinite moments and α=1; fresh 30-module isolated strict replay, original19 byte-identical, standard axioms only. Independent raw semantic audit passed. Standard spectral theorem identifies the model with all trace-class density operators. Prior fixed-mode gap by He credited; sharp infimum and attainment remain open. The earlier weaker Shannon version passed independent hosted mechanical verification; the strengthened version awaits its own independent check.
 
-**Status:** Hosted mechanical verification passed; not registered.
+**Status:** Lean checked; not registered.
 A registry listing is not independent human peer review.
 
-**Immutable source:** [`c1ab338753503ac6ca86f503cffd0df4557e041e`](https://github.com/n1stal/conjecture-lab/tree/c1ab338753503ac6ca86f503cffd0df4557e041e)
+**Immutable source:** [`952df286518bed32284afa226f1fffac3f3e5a40`](https://github.com/n1stal/conjecture-lab/tree/952df286518bed32284afa226f1fffac3f3e5a40)
 
-- [Lean source](https://github.com/n1stal/conjecture-lab/blob/c1ab338753503ac6ca86f503cffd0df4557e041e/PalomarPackages/F16WignerEntropy/Solution.lean)
+- [Lean source](https://github.com/n1stal/conjecture-lab/blob/952df286518bed32284afa226f1fffac3f3e5a40/research/f16-wigner-entropy/strengthened-v2/lean/StrongSolution.lean)
 - [Paper (PDF)](../papers/f16-wigner-entropy/paper.pdf) · [LaTeX source](../papers/f16-wigner-entropy/paper.tex)
-- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/c1ab338753503ac6ca86f503cffd0df4557e041e/PalomarPackages/F16WignerEntropy/ORIGINAL-README.md)
-- [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/47252833372)
+- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/952df286518bed32284afa226f1fffac3f3e5a40/research/f16-wigner-entropy/strengthened-v2/README.md)
 
 ## Original source and attribution
 - [Van Herstraeten–Cerf–Chabaud arXiv:2609.24670v1 Discussion and outlook; Open Quantum Problems F16 minimal explicit positive gap](https://arxiv.org/abs/2609.24670)
@@ -27,10 +26,13 @@ A registry listing is not independent human peer review.
 
 ## Earlier verified versions
 - Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/9fe407ad48d42b0a815adec9eb1c3931c5853387/research/f16-wigner-entropy/README.md)
+- Earlier verified Shannon 1/4000 proof and independent registry checker: [proof](https://github.com/n1stal/conjecture-lab/blob/c1ab338753503ac6ca86f503cffd0df4557e041e/PalomarPackages/F16WignerEntropy/ORIGINAL-README.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/47252833372) · [paper](https://github.com/n1stal/conjecture-lab/blob/9fe407ad48d42b0a815adec9eb1c3931c5853387/papers/f16-wigner-entropy/paper.pdf)
 
 ## Lean declarations
 
-- `F16Registry.palomar_main_result`
+- `F16.uniform_entropy_gaps`
+- `F16.uniform_shannon_gap_960`
+- `F16.uniform_renyi_gap`
 
 ## Cite this result
 
@@ -39,8 +41,8 @@ A registry listing is not independent human peer review.
   author = {Nistal, Jaime},
   title = {{An explicit mode-independent gap above the purity bound for Wigner entropy}},
   year = {2026},
-  url = {https://github.com/n1stal/conjecture-lab/tree/c1ab338753503ac6ca86f503cffd0df4557e041e},
-  note = {Conjecture Lab, source commit c1ab338753503ac6ca86f503cffd0df4557e041e; AI-assisted research and Lean formalization with OpenAI Codex}
+  url = {https://github.com/n1stal/conjecture-lab/tree/952df286518bed32284afa226f1fffac3f3e5a40},
+  note = {Conjecture Lab, source commit 952df286518bed32284afa226f1fffac3f3e5a40; AI-assisted research and Lean formalization with OpenAI Codex}
 }
 ```
 
