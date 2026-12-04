@@ -1,0 +1,65 @@
+namespace NonlocalDichotomy
+open Statement
+
+/-- Fixed finite actual quantum experiment excludes every finite
+preselected budget of the supplied finite NS resource family. -/
+theorem fixed_finite_quantum_obstruction {L X Y U V:Type}
+    [Finite L] [Finite X] [Finite Y] [Fintype U] [Fintype V]
+    (S:L→Box X Y U V) :
+    ∃ p:ℕ,p.Prime ∧ ∃ E:Projectors p,PhysicalObstruction S p E := by sorry
+
+/-- Explicit dimension-six, sixteen-setting quantum obstruction to
+arbitrarily many but finitely preselected ordinary binary PR boxes. -/
+theorem fixed_binary_PR_obstruction (S:Unit→Box Bool Bool Bool Bool)
+    (hp:∀ x y a b,(S ()).prob x y a b=prLaw x y a b) :
+    ∃ E:Projectors 3,PhysicalObstruction S 3 E := by sorry
+
+/-- Full arbitrary-real finite nonsignalling exact finite-expected
+universality, with an actual crossed ordinary binary PR circuit in
+each shared-randomness component and literal unconditional final law. -/
+theorem exact_all_NS_finite_expected {X Y U V:Type}
+    [Fintype X] [Fintype Y] [Fintype U] [Fintype V]
+    [DecidableEq X] [DecidableEq Y] [DecidableEq U] [DecidableEq V]
+    [Nonempty X] [Nonempty Y] (P:Box X Y U V) :
+    ∃ N:ℕ,∃ w:Fin N→ℝ,∃ d k:Fin N→ℕ,
+      ∃ Q:(j:Fin N)→Circuit X Y (Fin (d j)) (k j),
+      ∃ ra:(j:Fin N)→X→Fin (d j)→U,
+      ∃ rb:(j:Fin N)→Y→Fin (d j)→V,
+        (∀ j,0≤w j) ∧ (∑ j,w j=1) ∧
+        (∀ j,0<d j ∧ d j≤2^(k j) ∧ 2^(k j)<2*d j ∧
+          ∀ a,(Q j).decode ((Q j).encode a)=a) ∧
+        (∀ j x y α β,0<rawProb (Q j) x y α β→
+          (aliceAccept (Q j) α ↔ bobAccept (Q j) β)) ∧
+        (∀ j x y,∑ α:Transcript X Y (k j),∑ β:Transcript X Y (k j),
+          rawProb (Q j) x y α β=1) ∧
+        (∀ j x y,∑ a:Fin (d j),∑ b:Fin (d j),
+          successMass (Q j) x y a b=stoppingProbability (Fin (d j)) (k j)) ∧
+        (∀ j,(∑' r:ℕ,(1-stoppingProbability (Fin (d j)) (k j))^r*
+          stoppingProbability (Fin (d j)) (k j))=1) ∧
+        (∀ j,meanCalls X Y (Fin (d j)) (k j)≤
+          4*(d j:ℝ)*((k j*(Fintype.card X+Fintype.card Y):ℕ):ℝ)) ∧
+        (∀ x y a b,P.prob x y a b=
+          ∑ j,w j*coarseLaw (Q j) (ra j) (rb j) x y a b) := by sorry
+
+/-- Uniform permutation targets, including the rational lift of
+Forster--Wolf, with a polynomial-in-d expected bound and exact
+finite truncation total-variation estimate. -/
+theorem permutation_quantitative {X Y A:Type}
+    [Fintype X] [Fintype Y] [Fintype A] [DecidableEq X] [DecidableEq Y]
+    [DecidableEq A] [Nonempty X] [Nonempty Y] [Nonempty A]
+    (π:X→Y→(A≃A)) :
+    ∃ k:ℕ,∃ Q:Circuit X Y A k,Q.perm=π ∧
+      (∀ a,Q.decode (Q.encode a)=a) ∧
+      Fintype.card A≤2^k ∧ 2^k<2*Fintype.card A ∧
+      (∀ x y α β,0<rawProb Q x y α β→
+        (aliceAccept Q α ↔ bobAccept Q β)) ∧
+      (∀ x y,∑ α:Transcript X Y k,∑ β:Transcript X Y k,rawProb Q x y α β=1) ∧
+      (∀ x y,∑ a:A,∑ b:A,successMass Q x y a b=stoppingProbability A k) ∧
+      (∀ x y a b,finalLaw Q x y a b=permutationLaw Q x y a b) ∧
+      meanCalls X Y A k≤4*(Fintype.card A:ℝ)*
+        ((k*(Fintype.card X+Fintype.card Y):ℕ):ℝ) ∧
+      (∀ x y a0 b0 R,
+        (1/2:ℝ)*(∑ a:A,∑ b:A,|finiteLaw Q x y a0 b0 R a b-
+          permutationLaw Q x y a b|)≤
+          Real.exp (-(stoppingProbability A k)*(R:ℝ))) := by sorry
+end NonlocalDichotomy

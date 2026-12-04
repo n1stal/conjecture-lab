@@ -1,0 +1,215 @@
+version: v0.4
+project:
+  name: Finite versus finite-expected resources for exact bipartite nonlocal simulation
+  description: >-
+    We prove two complementary exact theorems about independent-copy
+    bipartite nonsignalling resource simulation. For every fixed finite
+    family of finite-input/output nonsignalling boxes with arbitrary
+    real probabilities, a single actual finite maximally entangled
+    projective-measurement experiment excludes every finite preselected
+    budget of those resources, even with arbitrary ordinary shared
+    randomness. An explicit Schmidt-dimension-six experiment has
+    sixteen settings and six outcomes per party and excludes every
+    finite preselected supply of binary PR boxes. In contrast, every
+    finite bipartite nonsignalling probability table, including
+    arbitrary real entries, has an exact ordinary binary PR simulation
+    with separate crossed local query batches, synchronized local
+    stopping, probability-one termination, and finite expected cost.
+    For a uniform permutation alphabet of size d and k=ceil(log2 d),
+    each trial costs k(|X|+|Y|) boxes, succeeds with probability d/4^k,
+    and yields an exact permutation output. The finite-expected count
+    is at most 4d k(|X|+|Y|); R-trial truncation has total-variation
+    error at most exp(-R d/4^k). This gives polynomial rather than
+    factorial denominator dependence in the explicit approximation
+    complexity question following Theorem 2 of Forster and Wolf (2011).
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: Apache-2.0
+classification:
+  arxiv: ["quant-ph", "math-ph"]
+  msc2020: ["81P40", "81P45", "03B35"]
+sources:
+  - title: "Bipartite Units of Non-Locality"
+    authors: ["Manuel Forster", "Stefan Wolf"]
+    id: "arXiv:0808.0651v4"
+    type: paper
+    location: "https://arxiv.org/abs/0808.0651v4"
+    relationship: formalizes
+    note: >-
+      Answers and formalizes the explicitly open efficiency question
+      after Theorem 2, p.9, concerning whether the number of binary PR
+      copies can be at most exponential in the permutation alphabet
+      parameter d. The present exact synchronized-herald protocol gives
+      a polynomial bound in d and an exact finite-expected simulation
+      for all finite nonsignalling targets. Their Lemma 5 rational
+      permutation lift and previous arbitrary-accuracy theorem are
+      expressly prior; the new proof does not claim these prior results
+      as its own.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "No nonlocal box is universal"
+    authors: ["Frederic Dupuis", "Nicolas Gisin", "Avinatan Hassidim", "Andre Allan Methot", "Haran Pilpel"]
+    id: "arXiv:quant-ph/0701142v2"
+    type: paper
+    location: "https://arxiv.org/abs/quant-ph/0701142v2"
+    relationship: other
+    note: >-
+      The finite-generated inverse-prime lemma and fixed-resource
+      nonuniversality for supraquantum modular targets are prior.
+      The new companion applies the inverse-prime obstruction to an
+      actual fixed finite quantum experiment, with ordinary random
+      preselection of arbitrary finite budgets. No independent
+      rediscovery of their established general NS nonuniversality
+      theorem is claimed.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Group-Valued Measures on the Lattice of Closed Subspaces of a Hilbert Space"
+    authors: ["John Harding", "Ekaterina Jager", "Derek Smith"]
+    id: "10.1007/s10773-005-3981-x"
+    type: paper
+    location: "https://doi.org/10.1007/s10773-005-3981-x"
+    relationship: formalizes
+    note: >-
+      The regular-simplex orthogonal context design and modular
+      incidence obstruction are precisely prior Lemmas 1 and 2.
+      The formalization uses an explicit Euclidean coordinate chart
+      with the same Gram and incidence structure, then gives the new
+      finite NS resource application with actual complex PVMs and
+      Born probabilities.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Error-free interconversion of nonlocal boxes"
+    authors: ["Andras Bodor", "Orsolya Kalman", "Matyas Koniorczyk"]
+    id: "arXiv:2201.09554v2"
+    type: paper
+    location: "https://arxiv.org/abs/2201.09554v2"
+    relationship: other
+    note: >-
+      Prior exact finite-expected crossed-wiring conversion of
+      extremal nonlocal two-input modular boxes. The present theorem
+      applies to arbitrary finite input and output alphabets and
+      arbitrary-real finite nonsignalling targets.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Linear equations mod n are pseudo-telepathic"
+    authors: ["Lorenzo Ciardo"]
+    id: "arXiv:2609.14632v1"
+    type: paper
+    location: "https://arxiv.org/abs/2609.14632v1"
+    relationship: other
+    note: Related contemporary use of the HJS geometry in modular pseudo-telepathy constraint languages, not claimed here.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Finite versus finite-expected resources for exact bipartite nonlocal simulation"
+    type: original-proof
+    relationship: other
+    note: Accompanying original AI-assisted mathematical proof and literal formalization of the grouped result.
+related_formalizations: []
+status:
+  scope: >-
+    Full arbitrary finite bipartite nonsignalling exact universality
+    with history-dependent almost-sure finite PR stopping, arbitrary
+    real probability entries, and polynomial common-denominator
+    approximation complexity; together with the actual finite quantum
+    obstruction for any fixed finite family of finite-alphabet
+    independent nonsignalling resources under finite preselected
+    consumption. The explicit PR dimension-six experiment is a
+    corollary within the same grouped result. No multipartite result,
+    minimum setting/dimension claim, optimal universal two-PR qubit
+    theorem, or finite predetermined PR exact universality is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.2-Astra"]
+      framework: OpenAI Codex and Dot
+      tool_setup: >-
+        Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+        Actual complex Born matrices, real regular-simplex coordinates,
+        finite query-tree marginal algebra, Chevalley finite-type prime
+        spectrum, actual raw PR product probabilities, exact parity
+        fiber cardinalities, geometric series and rational convex
+        support induction. Independent mathematical and raw source audits.
+      cost:
+        wall_time: "Not separately metered; fresh canonical 17-module strict replay approximately one minute"
+        spend_usd: "Not tracked"
+        hardware: "CPU, guarded serial Lean replay"
+  notes: >-
+    Jaime directed the research; AI assistants developed the arguments,
+    formalization, source comparisons, manuscript, and independent audits.
+    No human referee or source-author endorsement is claimed.
+fidelity:
+  divergences: >-
+    The independent Challenge contains only actual probability-table and
+    marginal laws, finite local query trees, explicit complex PVM/Born
+    model and actual labelled binary PR product probabilities. Its
+    PhysicalObstruction asks for real physical projective witnesses,
+    including rank-one trace, completeness, ket norm and zero-support
+    obstruction against finite deterministic trees and arbitrary
+    probability-measure ordinary random seeds. The excluded finite
+    marginal-tree class is a conservative superset of actual
+    independent-resource wirings, whose ordinary NS product-law
+    justification is in the mathematical paper. Arbitrary local
+    separate adaptive query orders are allowed. A genuinely unbounded
+    resource-history-dependent stopping rule is outside the negative
+    result.
+    The positive model's two labelled query batches use each local
+    input and earlier local transcript only, with raw per-label PR
+    mass. The independent theorem explicitly includes normalized raw
+    joint transcript law, actual success mass, synchronized local flags
+    on every positive-probability transcript, unconditional final
+    stopping law, termination, cost bound, and finite shared-randomness
+    mixture of exact local coarse readouts. This covers arbitrary real
+    NS tables through the strict finite rational convex-decomposition
+    theorem. The denominator-specific estimate uses the same uniform
+    permutation alphabet parameter as Forster and Wolf. The
+    independently copied definition module has byte-identical
+    Challenge definitions and no dependence on canonical proof modules.
+    The Solution bridges it to the canonical strict proof without
+    restrictive substitute models.
+review:
+  status: self-assessed
+  reviewers: ["Two independent AI mathematical and literal raw physical-model audits"]
+  notes: >-
+    Seventeen unchanged canonical proof modules passed a fresh isolated
+    source-only strict Lean replay, 4 December 2026, with only the
+    standard three axioms; both independent raw semantic and mathematical
+    audits passed. The independent Challenge/statement definition prefix
+    and the four Solution theorem signatures are byte-identical under
+    the included source audit. This wrapper is prepared source-only and
+    has not yet passed hosted comparator mechanical verification.
+alignment:
+  namespace: NonlocalDichotomy
+  statements:
+    - source: "Finite quantum extension of Dupuis et al. using prior HJS Lemmas 1-2"
+      lean: NonlocalDichotomy.fixed_finite_quantum_obstruction
+      module: Solution
+      status: proved
+      note: Actual finite dimension 2p PVM and Born witness, every finite preselected budget and ordinary random mixture.
+    - source: "Explicit dimension-six corollary of the grouped original theorem"
+      lean: NonlocalDichotomy.fixed_binary_PR_obstruction
+      module: Solution
+      status: proved
+      note: Actual binary PR law, sixteen settings and six outputs per party.
+    - source: "Exact finite-expected extension of Forster-Wolf 2011 and Bodor-Kalman-Koniorczyk 2022"
+      lean: NonlocalDichotomy.exact_all_NS_finite_expected
+      module: Solution
+      status: proved
+      note: All finite real NS tables, literal independent labelled PR product law, synchronized stopping, exact unconditional output and finite mean.
+    - source: "Forster-Wolf arXiv:0808.0651v4, question after Theorem 2, p.9"
+      lean: NonlocalDichotomy.permutation_quantitative
+      module: Solution
+      status: proved
+      note: General finite uniform permutation targets, polynomial expected resource bound and exponential finite truncation error.
+acknowledgements: >-
+  Harding, Jager and Smith for the prior context design and modular
+  incidence identity; Dupuis, Gisin, Hassidim, Methot and Pilpel for
+  the prior inverse-prime obstruction; Forster and Wolf for the exact
+  source complexity question, rational permutation lift and prior
+  approximation universality; Bodor, Kalman and Koniorczyk for the
+  prior crossed finite-expected modular conversion; Graham and Hoza
+  for the distinct quantum-resource nonuniversality problem; Ciardo
+  for the related modular pseudo-telepathy application; Lean/Mathlib
+  contributors and substantial AI research assistance.

@@ -1,0 +1,63 @@
+FIRST
+  obtain ⟨p,hp,H⟩:=SimplexQuantum.no_finite_quantum_unit
+    (fun r=>canonicalBox (S r))
+  exact ⟨p,hp,@SimplexQuantum.PVM p,physical_bridge hp.pos S H⟩
+SECOND
+  have hl (r:Unit)(x a:Bool) : (canonicalBox (S r)).left x a=1/2 := by
+    cases r
+    have h := (S ()).left_mass x false a
+    simp_rw [hp] at h
+    cases x <;> cases a <;> norm_num [prLaw,Fintype.sum_bool] at h <;> exact h.symm
+  have hr : FiniteQuantumNoUnit.marginalRing (fun r=>canonicalBox (S r))≤
+      SimplexQuantum.Dyadic := by
+    unfold FiniteQuantumNoUnit.marginalRing
+    apply Algebra.adjoin_le
+    rintro _ ⟨⟨r,x,a⟩,rfl⟩
+    rw [hl]
+    exact SimplexQuantum.one_half_dyadic
+  have hm : (1/(3:ℝ))∉FiniteQuantumNoUnit.marginalRing (fun r=>canonicalBox (S r)) :=
+    fun h=>SimplexQuantum.one_third_not_dyadic (hr h)
+  have H:=SimplexQuantum.obstruction_from_missing (fun r=>canonicalBox (S r))
+    (by decide : 0<(3:ℕ)) hm
+  exact ⟨@SimplexQuantum.PVM 3,physical_bridge (by decide) S H⟩
+THIRD
+  obtain ⟨N,w,C,k,Q,hw,hwn,hQ,hflag,hterm,hcost,hweighted,hRep⟩ :=
+    ExpectedPR.exact_finite_expected_universality (canonicalBox P)
+  refine ⟨N,w,fun j=>(C j).d,k,fun j=>eraseCircuit (Q j),
+    fun j=>ExpectedPR.leftRead (C j),fun j=>ExpectedPR.rightRead (C j),
+    hw,hwn,?_,?_,?_,?_,?_,?_,?_⟩
+  · intro j
+    exact ⟨(C j).positive,(hQ j).2.1,(hQ j).2.2,(Q j).left_inv⟩
+  · intro j x y α β hp
+    exact flag_bridge (Q j) x y α β hp
+  · intro j x y
+    exact raw_norm_bridge (Q j) x y
+  · intro j x y
+    exact success_total_bridge (Q j) x y
+  · intro j
+    simp_rw [stop_bridge]
+    exact hterm j
+  · intro j
+    rw [mean_bridge]
+    exact hcost j
+  · intro x y a b
+    simp_rw [coarse_bridge]
+    exact hRep x y a b
+FOURTH
+  obtain ⟨k,Q,hQ,h1,h2⟩:=ExpectedPR.data_of_perms π
+  refine ⟨k,eraseCircuit Q,hQ,Q.left_inv,h1,h2,?_,?_,?_,?_,?_,?_⟩
+  · intro x y α β hp
+    exact flag_bridge Q x y α β hp
+  · intro x y
+    exact raw_norm_bridge Q x y
+  · intro x y
+    exact success_total_bridge Q x y
+  · intro x y a b
+    rw [final_bridge,perm_bridge]
+    exact ExpectedPR.finalLaw_exact Q x y a b
+  · rw [mean_bridge]
+    exact ExpectedPR.meanCalls_poly Q h2
+  · intro x y a0 b0 R
+    simp_rw [finite_bridge,perm_bridge,stop_bridge]
+    exact (ExpectedPR.truncation_total_variation Q x y a0 b0 R).trans
+      (ExpectedPR.truncation_exp_bound Q R)

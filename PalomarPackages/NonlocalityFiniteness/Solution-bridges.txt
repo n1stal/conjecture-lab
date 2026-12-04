@@ -1,0 +1,187 @@
+module
+public import DichotomyStatement
+public import SimplexUniversalNegative
+public import SimplexPR
+public import SeedOrdinary
+public import ExpectedSolution
+@[expose] public section
+noncomputable section
+
+open scoped BigOperators Matrix MeasureTheory
+open MeasureTheory
+namespace NonlocalDichotomy
+open Statement
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 4096
+set_option linter.unusedVariables false
+set_option linter.unusedSectionVars false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySimpa false
+set_option linter.style.haveILetI false
+
+/-- Exact bridge from the independent raw probability record. -/
+def canonicalBox {X Y U V:Type} [Fintype U] [Fintype V]
+    (P:Box X Y U V) : FiniteQuantumNoUnit.NSBehavior X Y U V :=
+  ⟨P.prob,P.left,P.right,P.nonneg,P.left_mass,P.right_mass,P.left_norm,P.right_norm⟩
+
+def canonicalTree {L X U O:Type} : QueryTree L X U O→
+    FiniteQuantumNoUnit.LocalTree L X U O
+  | .leaf o => .leaf o
+  | .query l x children => .query l x (fun u=>canonicalTree (children u))
+
+theorem tree_eval_bridge {L X U O:Type} [Fintype U] [DecidableEq O]
+    (m:L→X→U→ℝ)(t:QueryTree L X U O)(o:O) :
+    (canonicalTree t).eval m o=t.eval m o := by
+  induction t with
+  | leaf a => rfl
+  | query l x children ih =>
+    simp only [canonicalTree,FiniteQuantumNoUnit.LocalTree.eval,QueryTree.eval,ih]
+
+theorem compatible_bridge {L X Y U V G O:Type} [Fintype U] [Fintype V]
+    [Fintype O] [DecidableEq O] {S:L→Box X Y U V}{P:Box G G O O}
+    (h:Compatible S P) :
+    FiniteQuantumNoUnit.LocalTreeCompatible (fun l=>canonicalBox (S l))
+      (canonicalBox P) := by
+  obtain ⟨t,ht⟩:=h
+  refine ⟨⟨fun g=>canonicalTree (t g),?_⟩⟩
+  intro g o
+  change P.left g o=(canonicalTree (t g)).eval (fun r=>(S r).left) o
+  rw [tree_eval_bridge]
+  exact ht g o
+
+theorem born_bridge {n:ℕ}(g h:Context n)(a b:Coord n) :
+    Born (@SimplexQuantum.PVM n) g h a b=SimplexQuantum.target g h a b := by
+  unfold Born SimplexQuantum.target FiniteQuantumNoUnit.diagBorn
+  simp [ket,FiniteQuantumNoUnit.diagonalKet,Finset.sum_const,nsmul_eq_mul]
+
+/-- No weakening of the actual independent statement: preserve all
+raw projectors, ket normalization, Born cells, and arbitrary seeds. -/
+theorem physical_bridge {L X Y U V:Type} [Fintype U] [Fintype V]
+    {n:ℕ}(hn:0<n)(S:L→Box X Y U V)
+    (H:SimplexQuantum.FixedObstruction (fun r=>canonicalBox (S r)) n) :
+    PhysicalObstruction S n (@SimplexQuantum.PVM n) := by
+  refine ⟨H.projective,H.hermitian,H.complete,?_,?_,?_,?_,?_,?_⟩
+  · intro g a
+    have ht := congrArg (fun t:ℝ=>(t:ℂ))
+      (SimplexQuantum.projector_trace hn (SimplexQuantum.basisLabel g a))
+    simpa [SimplexQuantum.PVM,SimplexQuantum.projector,Complex.ofReal_sum] using ht
+  · simpa [ket,FiniteQuantumNoUnit.diagonalKet] using H.ketNorm
+  · intro g h a b
+    rw [born_bridge]
+    exact H.born_nonneg g h a b
+  · intro g h
+    simp_rw [born_bridge]
+    exact H.born_norm g h
+  · intro P hP hw
+    apply H.no_det (canonicalBox P) (compatible_bridge hP)
+    intro g h a b ho
+    apply hw g h a b
+    rw [born_bridge]
+    exact H.quantum_perfect g h a b ho
+  · intro Ω iΩ μ iμ P hP hInt hw
+    have hc : ∀ᵐ ω ∂μ,FiniteQuantumNoUnit.LocalTreeCompatible
+        (fun r=>canonicalBox (S r)) (canonicalBox (P ω)) := by
+      filter_upwards [hP] with ω hω
+      exact compatible_bridge hω
+    apply H.no_ordinary_seed μ (fun ω=>canonicalBox (P ω)) hc hInt
+    intro g h a b ho
+    apply hw g h a b
+    rw [born_bridge]
+    exact H.quantum_perfect g h a b ho
+
+/-- Erase the proof field only; every bit/circuit function is identical. -/
+def eraseCircuit {X Y A:Type} {k:ℕ}(Q:ExpectedPR.Data X Y A k) :
+    Circuit X Y A k :=
+  ⟨Q.encode,Q.decode,Q.perm⟩
+
+section CircuitBridge
+variable {X Y A:Type} [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+variable [Fintype A] [DecidableEq A] {k:ℕ} (Q:ExpectedPR.Data X Y A k)
+
+theorem raw_bridge (x:X)(y:Y)(α β:Transcript X Y k) :
+    rawProb (eraseCircuit Q) x y α β=ExpectedPR.rawProb Q x y α β := rfl
+
+theorem alice_bridge (α:Transcript X Y k) :
+    aliceAccept (eraseCircuit Q) α ↔ ExpectedPR.aliceSuccess Q α := Iff.rfl
+
+theorem bob_bridge (β:Transcript X Y k) :
+    bobAccept (eraseCircuit Q) β ↔ ExpectedPR.bobSuccess Q β := Iff.rfl
+
+theorem flag_bridge (x:X)(y:Y)(α β:Transcript X Y k)
+    (hp:0<rawProb (eraseCircuit Q) x y α β) :
+    aliceAccept (eraseCircuit Q) α ↔ bobAccept (eraseCircuit Q) β := by
+  have he:β=ExpectedPR.forward Q x y α := by
+    by_contra h
+    rw [raw_bridge,ExpectedPR.rawProb_formula,ite_eq_right h] at hp
+    exact (lt_irrefl 0) hp
+  subst β
+  rw [alice_bridge,bob_bridge]
+  exact ExpectedPR.success_agreement Q x y α
+
+theorem success_mass_bridge (x:X)(y:Y)(a b:A) :
+    successMass (eraseCircuit Q) x y a b=ExpectedPR.successMass Q x y a b := by
+  classical
+  unfold successMass ExpectedPR.successMass
+  apply Finset.sum_congr rfl
+  intro α hα
+  apply Finset.sum_congr rfl
+  intro β hβ
+  by_cases h:ExpectedPR.aliceSuccess Q α ∧ ExpectedPR.aliceOut Q α=a ∧
+      ExpectedPR.bobOut Q β=b
+  · have h' : aliceAccept (eraseCircuit Q) α ∧
+        aliceOut (eraseCircuit Q) α=a ∧ bobOut (eraseCircuit Q) β=b := h
+    simp only [ite_eq_left h,ite_eq_left h',raw_bridge]
+  · have h' : ¬(aliceAccept (eraseCircuit Q) α ∧
+        aliceOut (eraseCircuit Q) α=a ∧ bobOut (eraseCircuit Q) β=b) := h
+    simp only [ite_eq_right h,ite_eq_right h']
+
+theorem stop_bridge (A:Type) [Fintype A] (k:ℕ) :
+    stoppingProbability A k=ExpectedPR.pSuccess (A:=A) (k:=k) := rfl
+
+theorem final_bridge (x:X)(y:Y)(a b:A) :
+    finalLaw (eraseCircuit Q) x y a b=ExpectedPR.finalLaw Q x y a b := by
+  unfold finalLaw ExpectedPR.finalLaw
+  simp_rw [stop_bridge,success_mass_bridge]
+
+theorem mean_bridge (X Y A:Type) [Fintype X] [Fintype Y] [Fintype A] (k:ℕ) :
+    meanCalls X Y A k=ExpectedPR.meanCalls X Y A k := rfl
+
+theorem perm_bridge (x:X)(y:Y)(a b:A) :
+    permutationLaw (eraseCircuit Q) x y a b=ExpectedPR.permutationLaw Q x y a b := rfl
+
+theorem finite_bridge (x:X)(y:Y)(a0 b0:A)(R:ℕ)(a b:A) :
+    finiteLaw (eraseCircuit Q) x y a0 b0 R a b=
+      ExpectedPR.finiteLaw Q x y a0 b0 R a b := by
+  unfold finiteLaw ExpectedPR.finiteLaw
+  simp_rw [stop_bridge,success_mass_bridge] <;> rfl
+
+theorem raw_norm_bridge (x:X)(y:Y) :
+    ∑ α:Transcript X Y k,∑ β:Transcript X Y k,
+      rawProb (eraseCircuit Q) x y α β=1 := by
+  simp_rw [raw_bridge,ExpectedPR.rawAlice_uniform]
+  simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  have hc : 0<(Fintype.card (Transcript X Y k):ℝ) :=
+    Nat.cast_pos.mpr Fintype.card_pos
+  field_simp [ne_of_gt hc]
+
+theorem success_total_bridge (x:X)(y:Y) :
+    ∑ a:A,∑ b:A,successMass (eraseCircuit Q) x y a b=
+      stoppingProbability A k := by
+  simp_rw [success_mass_bridge,stop_bridge]
+  exact ExpectedPR.successProbability_formula Q x y
+
+end CircuitBridge
+
+theorem coarse_bridge {X Y U V:Type} [Fintype X] [Fintype Y] [Fintype U] [Fintype V]
+    [DecidableEq X] [DecidableEq Y] [DecidableEq U] [DecidableEq V]
+    (C:ExpectedPR.Counts X Y U V){k:ℕ}(Q:ExpectedPR.Data X Y (Fin C.d) k)
+    (x:X)(y:Y)(a:U)(b:V) :
+    coarseLaw (eraseCircuit Q) (ExpectedPR.leftRead C) (ExpectedPR.rightRead C)
+      x y a b=ExpectedPR.coarseFinal C Q x y a b := by
+  classical
+  unfold coarseLaw ExpectedPR.coarseFinal
+  simp_rw [final_bridge]
+
+end NonlocalDichotomy
