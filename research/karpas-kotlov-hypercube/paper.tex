@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black,citecolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\{0,1\}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{All coordinate orientations in one component\\of a dense Boolean cube}
+\author{Jaime Nistal}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a conjecture of Ilan Karpas from 2017 generalizing Kotlov's
+bulky-subgraph theorem. If fewer than \(2^{n-k}\) vertices are removed
+from the \(n\)-dimensional cube, a single ordinary connected component
+contains a full \(k\)-dimensional coordinate subcube in each of the
+\(\binom nk\) possible orientations. The proof uses signed coordinate
+permutations from Huang's spectral method: generic ordered products
+enforce all orientations, and an exact norm identity confines their
+joint kernel to individual connected components. The threshold is
+sharp. The full theorem has also been verified in Lean~4.
+\end{abstract}
+
+\section{Statement}
+Write \(Q_n\) for the graph on \(V=\B^n\) in which two vertices are
+adjacent if and only if they differ in exactly one coordinate. For
+\(J\subseteq[n]\) of size \(k\), a \emph{face of orientation \(J\)} is a
+set
+\[
+ \{x\oplus\mathbf 1_I:I\subseteq J\}
+\]
+for some \(x\in V\); here \(\oplus\) is bitwise addition modulo two.
+The case \(k=1\) of the following statement is the theorem of
+Kotlov~\cite{kotlov}. Its higher-dimensional version was posed as the
+first conjecture in a MathOverflow question by Karpas~\cite{karpas} on
+13 November 2017.
+
+\begin{theorem}[Karpas's first conjecture]\label{main}
+Let \(1\le k<n\) and \(S\subseteq V(Q_n)\) with
+\[
+ |S|<2^{n-k}.
+\]
+There exists an ordinary connected component of the induced graph
+\(Q_n[V\setminus S]\) that contains a face of orientation \(J\) for
+every \(k\)-element subset \(J\subseteq[n]\).
+\end{theorem}
+
+The same proof works for \(k=0\) and \(k=n\). The strict threshold
+cannot be increased: fix \(J\) and delete one vertex in each of its
+\(2^{n-k}\) parallel faces. There is then no intact face of that
+orientation anywhere. Karpas's second conjecture asks instead for
+connectivity of the \(k\)-faces by shared \((k-1)\)-dimensional facets.
+The present argument establishes the ordinary-graph claim of
+Theorem~\ref{main}, and does not establish the second conjecture.
+
+\section{Signed coordinate shifts}
+
+All vector spaces in the proof may be taken over \(\Q\), with their
+usual Euclidean norm. For each coordinate \(i\in[n]\), define
+\(X_i:\Q^V\to\Q^V\) by
+\[
+ (X_i w)(x)=(-1)^{\sum_{j<i}x_j}w(x\oplus e_i).
+\]
+These are signed permutation matrices, with nonzero entries only
+on edges of the cube. They satisfy
+\[
+ X_i^*=X_i,\qquad X_i^2=1,\qquad
+ X_iX_j=-X_jX_i\quad(i\ne j).
+\]
+Indeed, the sign does not depend on \(x_i\), and when \(i<j\),
+flipping coordinate \(i\) reverses the sign for \(X_j\), whereas
+flipping \(j\) does not reverse the sign for \(X_i\).
+This is the standard signing behind Huang's proof of the sensitivity
+conjecture~\cite{huang}; see also the Clifford and exterior-algebra
+interpretations~\cite{mathews,karasev}.
+
+For \(v\in\Q^n\), let
+\[
+ H(v)=\sum_{i=1}^n v_i X_i.
+\]
+The cross terms cancel in the square. Consequently
+\begin{equation}\label{norm}
+ H(v)^*H(v)=\left(\sum_{i=1}^n v_i^2\right)1,
+ \qquad
+ \norm{H(v)w}^2=\norm v^2\norm w^2.
+\end{equation}
+In particular, \(H(v)\) is a scaled isometry and is local along
+cube edges.
+
+For \(B\subseteq V\), let \(P_B\) denote the coordinate projection
+onto vectors supported in \(B\). Put \(G=V\setminus S\).
+
+\begin{lemma}[Component confinement]\label{confine}
+Suppose \(z\) and \(H(v)z\) are both supported in \(G\).
+For every ordinary connected component \(C\) of \(Q_n[G]\),
+\[
+ H(v)P_Cz=P_CH(v)z.
+\]
+In particular, \(H(v)P_Cz\) is supported in \(C\).
+\end{lemma}
+\begin{proof}
+Write \(z_C=P_Cz\). There are no cube edges between different
+components of \(Q_n[G]\), so
+\[
+ P_CH(v)z=P_CH(v)z_C.
+\]
+By \eqref{norm} and the orthogonal decomposition of both \(z\) and
+\(H(v)z\) on the surviving components,
+\begin{align*}
+ \sum_C\norm{H(v)z_C}^2
+ &=\norm v^2\sum_C\norm{z_C}^2\\
+ &=\norm{H(v)z}^2
+ =\sum_C\norm{P_CH(v)z_C}^2.
+\end{align*}
+Every term on the left is at least its corresponding term on the
+right. Equality of the sums forces all these differences to vanish.
+Thus \(H(v)z_C\) has no coordinates outside \(C\), proving the
+claim. Notice that this argument proves componentwise confinement
+even though cancellation between different components at a deleted
+vertex might initially have been possible.
+\end{proof}
+
+\section{Generic products detect missing orientations}
+
+Take \(k\) coefficient vectors \(v_1,\ldots,v_k\in\Q^n\), and set
+\(H_j=H(v_j)\). For each \(I=\{i_1<\cdots<i_r\}\subseteq[k]\)
+write
+\[
+ H_I=H_{i_1}\cdots H_{i_r},\qquad H_\varnothing=1 .
+\]
+Products always have this fixed order. In particular, every suffix
+of a product is another product on the list.
+
+\begin{lemma}[Simultaneous genericity]\label{generic}
+Let \(\mathcal C\) be a finite collection of subsets of \(V\).
+Suppose that each \(C\in\mathcal C\) lacks a full face of at least
+one \(k\)-coordinate orientation (the missing orientation may
+depend on \(C\)). There exist rational vectors \(v_1,\ldots,v_k\)
+such that, for each \(C\in\mathcal C\), the only vector \(w\)
+supported in \(C\) with every \(H_Iw\) supported in \(C\) is
+\(w=0\).
+\end{lemma}
+\begin{proof}
+Fix \(C\) and enumerate one of its missing orientations as
+\(a_1,\ldots,a_k\). Consider the matrix of the map
+\[
+ M_C:(\Q^C)\longrightarrow
+       \bigoplus_{\varnothing\ne I\subseteq[k]}\Q^{V\setminus C},
+ \qquad
+ w\longmapsto\bigl(P_{V\setminus C}H_Iw\bigr)_I.
+\]
+Its entries are polynomials in the \(kn\) coefficients of all \(v_j\).
+Specialize these coefficients to \(v_j=e_{a_j}\). Under this
+specialization \(H_I\) is a signed permutation flipping precisely
+the coordinates \(\{a_j:j\in I\}\). For every \(x\in C\), because
+the orientation is missing, choose a nonempty subset \(I_x\) with
+\[
+ y_x=x\oplus\mathbf1_{\{a_j:j\in I_x\}}\notin C.
+\]
+Use the row \((I_x,y_x)\) of \(M_C\) for each \(x\in C\) to form a
+square matrix with columns indexed by \(C\). Its specialization is
+diagonal with nonzero diagonal entries, since the signed permutation
+in row \(x\) reads the coordinate at precisely \(x\). Therefore
+the determinant of this minor is a nonzero polynomial.
+
+Take such a minor for each \(C\in\mathcal C\). The product of their
+nonzero determinant polynomials is nonzero. A nonzero polynomial
+over the infinite field \(\Q\) cannot vanish at every rational
+coefficient array. Choose a rational array at which the product
+does not vanish. All the maps \(M_C\) are then injective, as
+required.
+\end{proof}
+
+\section{Proof of the theorem}
+
+Suppose, to the contrary, that every ordinary component of \(Q_n[G]\)
+lacks a face of some orientation. Choose the \(v_j\) by
+Lemma~\ref{generic}, simultaneously for these components.
+
+Consider the linear map
+\[
+ L:\Q^G\longrightarrow
+    \bigoplus_{\varnothing\ne I\subseteq[k]}\Q^S,
+ \qquad Lw=(P_SH_Iw)_I ,
+\]
+where vectors on \(G\) are extended by zero. This map has
+\(2^n-|S|\) input dimensions and \((2^k-1)|S|\) output dimensions.
+The latter is strictly smaller, since
+\[
+ (2^k-1)|S| < 2^n-|S|.
+\]
+Thus some \(w\ne0\) is supported in \(G\) and has every \(H_Iw\)
+supported in \(G\), including the empty product.
+
+Fix a component \(C\). Apply Lemma~\ref{confine} successively to the
+factors of any ordered product \(H_I\), starting from its rightmost
+factor. All suffixes lie among the monitored products. The induction
+gives
+\[
+ H_I P_Cw=P_C H_Iw
+ \quad\text{for every }I\subseteq[k].
+\]
+Hence \(P_Cw\) and all its ordered products are supported in \(C\).
+Lemma~\ref{generic} forces \(P_Cw=0\).
+This holds in every component, and \(w\) is supported in their
+union \(G\), contradicting \(w\ne0\).
+\hfill\(\square\)
+
+\clearpage
+\section{Formal verification and provenance}
+
+The accompanying Lean~4 source contains the full theorem on actual
+Boolean vertices. The principal declaration is
+\begin{center}
+\small\texttt{KotlovOrientation.karpas\_first\_kotlov\_generalization}.
+\end{center}
+The proof uses rational signed shifts, exact sums of squared
+coordinates, ordered subset words, and ordinary finite-graph reachability.
+To make the genericity step elementary in the formalization, assign
+distinct rational nodes \(t_C\) to the finitely many component
+anchors and use the interpolation polynomials
+\[
+ \ell_C(t)=\prod_{D\ne C}(t-t_D).
+\]
+For a chosen missing orientation \(a_1(C),\ldots,a_k(C)\), define
+the polynomial coefficients
+\[
+ v_{j,i}(t)=\sum_C\ell_C(t)\mathbf1_{i=a_j(C)}.
+\]
+At node \(t_C\) these specialize to \(\ell_C(t_C)e_{a_j(C)}\)
+with nonzero scalar. The minor from Lemma~\ref{generic} remains
+diagonal with nonzero entries. A single nonzero univariate polynomial
+therefore provides the common rational specialization. There is no
+numerical search or numerical tolerance in the proof.
+
+All six modules were kernel checked with Lean 4.36.0 and the
+pinned Mathlib revision
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+A subsequent isolated source-only replay produced six byte-identical
+checked objects. The endpoint uses only the ordinary axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+Sources, exact hashes, replay instructions, and logs accompany the paper.
+The result concerns the full first conjecture in~\cite{karpas}, not
+its stronger second conjecture nor the separate union-closed sets
+conjecture. The proof was developed and checked with substantial
+AI assistance (OpenAI Codex), including two independent internal
+mathematical audits. This disclosure does not substitute for the
+self-contained proof above.
+
+\begin{thebibliography}{9}
+\bibitem{kotlov}
+A. Kotlov, Bulky subgraphs of the hypercube,
+\emph{European Journal of Combinatorics} \textbf{21} (2000), 503--507.
+\href{https://doi.org/10.1006/eujc.1999.0362}{doi:10.1006/eujc.1999.0362}.
+
+\bibitem{karpas}
+I. Karpas, Two possible generalizations of a theorem of Kotlov about
+the Hamming Cube, MathOverflow question 285963, 13 November 2017.
+\url{https://mathoverflow.net/questions/285963}.
+
+\bibitem{huang}
+H. Huang, Induced subgraphs of hypercubes and a proof of the
+Sensitivity Conjecture, \emph{Annals of Mathematics} \textbf{190}
+(2019), 949--955.
+\href{https://doi.org/10.4007/annals.2019.190.3.6}{doi:10.4007/annals.2019.190.3.6}.
+
+\bibitem{mathews}
+D. V. Mathews, The sensitivity conjecture, induced subgraphs of cubes,
+and Clifford algebras, 2019, \href{https://arxiv.org/abs/1907.12357}{arXiv:1907.12357}.
+
+\bibitem{karasev}
+R. Karasev, Huang's theorem and the exterior algebra, 2019,
+\href{https://arxiv.org/abs/1907.11175}{arXiv:1907.11175}.
+\end{thebibliography}
+
+\end{document}
