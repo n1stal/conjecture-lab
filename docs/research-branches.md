@@ -60,6 +60,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-erdos617-pair-star</code> | [ffd0c62](https://github.com/n1stal/conjecture-lab/tree/ffd0c62d08aa36ec491dce19720ad707dc1536df) |
 | <code>palomar/preflight-erdos617-pair-star-double</code> | [581978b](https://github.com/n1stal/conjecture-lab/tree/581978b88cb7651e02715678c6e073dfc5776748) |
 | <code>palomar/preflight-f12-irreducible-20261203</code> | [81d68a8](https://github.com/n1stal/conjecture-lab/tree/81d68a8d880b01c65b8d16b5ef56a8c6f0d568fd) |
+| <code>palomar/preflight-f16-wigner-entropy-20261204</code> | [c1ab338](https://github.com/n1stal/conjecture-lab/tree/c1ab338753503ac6ca86f503cffd0df4557e041e) |
 | <code>palomar/preflight-f19-wigner-husimi-20261204</code> | [4fdc61a](https://github.com/n1stal/conjecture-lab/tree/4fdc61a7db9553c0d0ec191b91d186a6cf29c953) |
 | <code>palomar/preflight-fajtlowicz-equality</code> | [43ec721](https://github.com/n1stal/conjecture-lab/tree/43ec721ebc269aee3076fea318eafd511871249b) |
 | <code>palomar/preflight-falgas-ravry-20261203</code> | [e20e504](https://github.com/n1stal/conjecture-lab/tree/e20e50433fd4091ae8129d4b56057c4a40f9af5e) |
