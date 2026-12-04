@@ -8,6 +8,60 @@
   "status_note": "Lean verification and automated registry review are distinct from independent human peer review.",
   "results": [
     {
+      "id": "a38-qsp-newton",
+      "title": "Symmetric quantum signal processing: undamped Newton fails at arbitrarily small target norm",
+      "statement": "Full negative answer to the Newton branch of Open Quantum Problems A38 and the 2026 Lin ICM global-convergence question. For every ε>0 an admissible nonzero even real polynomial of exact degree 2m has sup norm below min(ε,1), the actual reduced Chebyshev response map satisfies F(0)=0, DF(0)=2I, its unique first Newton step is c/2, the physical complex QSP response equals 1 at x=1/√2, and the next undamped Newton linear system is inconsistent for every direction. Actual matrices, finite Chebyshev sampling inverse, true Fréchet derivative, and explicit Rudin–Shapiro/sideband construction in 13 strict fresh modules, only standard axioms, two independent mathematical and raw audits. No FPI, residual-aware damping, or general solver failure claim.",
+      "kind": "Full original Newton convergence question, arbitrarily small radius counterexamples",
+      "original_sources": [
+        {
+          "url": "https://arxiv.org/abs/2510.00443v2",
+          "location": "Lin Lin, 2026 ICM survey §9; Dong–Lin–Ni–Wang arXiv:2307.12468v1 Algorithm 3.1; OQP A38 Newton branch"
+        }
+      ],
+      "commit": "91ffd3eec56c337974d175d146fde7cf0c79a673",
+      "project": "research/a38-qsp-newton",
+      "publication_date": "2026-12-04",
+      "proof_url": "https://github.com/n1stal/conjecture-lab/blob/91ffd3eec56c337974d175d146fde7cf0c79a673/research/a38-qsp-newton/README.md",
+      "lean_url": "https://github.com/n1stal/conjecture-lab/blob/91ffd3eec56c337974d175d146fde7cf0c79a673/research/a38-qsp-newton/lean/Solution.lean",
+      "source_url": "https://github.com/n1stal/conjecture-lab/tree/91ffd3eec56c337974d175d146fde7cf0c79a673",
+      "theorems": [
+        "A38.newton_failure_arbitrarily_small"
+      ],
+      "verification_status": "local_lean_checked",
+      "preflight_url": null,
+      "palomar": null,
+      "priority": 1,
+      "citation_key": "nistal2026a38qspnewton",
+      "landing_url": "https://github.com/n1stal/conjecture-lab/blob/main/catalogue/a38-qsp-newton.md",
+      "project_page_url": "https://nist.al/projects/conjecture-lab/#a38-qsp-newton",
+      "verification_label": "Lean checked; not registered",
+      "received_citations": [],
+      "statement_credits": [
+        {
+          "name": "Lin Lin",
+          "role": "Original ICM open Newton convergence question",
+          "url": "https://arxiv.org/abs/2510.00443v2",
+          "note": "ICM 2026 §9, DOI 10.1137/25M1806120; the Newton branch is refuted, not FPI."
+        },
+        {
+          "name": "Dong, Lin, Ni and Wang",
+          "role": "Exact symmetric QSP algorithm and definitions",
+          "url": "https://arxiv.org/abs/2307.12468v1",
+          "note": "Algorithm 3.1, physical phase convention and coefficient map; prior ℓ¹ guarantees credited."
+        },
+        {
+          "name": "Open Quantum Problems",
+          "role": "A38 question catalogue",
+          "url": "https://openquantumproblems.com/p/A38",
+          "note": "Newton-only scope, no FPI claim."
+        }
+      ],
+      "prior_versions": [],
+      "paper_pdf_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/a38-qsp-newton/paper.pdf",
+      "paper_tex_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/a38-qsp-newton/paper.tex",
+      "problem_group": "a38-qsp-newton"
+    },
+    {
       "id": "all-m-uc-stability",
       "title": "Linear union-closed weight stability and dense marked-core Frankl-completeness",
       "statement": "For all cardinalities and finite grounds, an actual union-closed family lies within K times its weight excess of a canonical minimum-weight family. New verified dense marked-core extension: for every nonempty marked J in an arbitrary finite union-closed family, uniform average intersection size is at least |J|/2 at pure-subcube density ≥2/3, with an actual sharp witness below that density for every |J|≥3. A strictly lower explicit universal density 2/3−ε suffices for existence of an abundant marked coordinate across every arbitrary exterior extension of any actual configuration supported on J. Uniform mean is not extended below 2/3. This is not full Frankl or a claim of sharper ambient-density criterion. 33 independent fresh parents and 12 fresh exact companions, unchanged prior source and citations.",
@@ -561,6 +615,18 @@
           "preflight": 47252833372,
           "title": "Earlier verified Shannon 1/4000 proof and independent registry checker",
           "paper": "https://github.com/n1stal/conjecture-lab/blob/9fe407ad48d42b0a815adec9eb1c3931c5853387/papers/f16-wigner-entropy/paper.pdf"
+        },
+        {
+          "commit": "69f63ba11fd4dd438957281fe0975068d43630e0",
+          "project": "PalomarPackages/F16WignerEntropy",
+          "proof": "ORIGINAL-README.md",
+          "lean": "Solution.lean",
+          "theorems": [
+            "F16Registry.palomar_main_result"
+          ],
+          "preflight": 47266585936,
+          "title": "Independent hosted mechanical comparison of strengthened Shannon and Rényi theorem",
+          "paper": "https://github.com/n1stal/conjecture-lab/blob/952df286518bed32284afa226f1fffac3f3e5a40/papers/f16-wigner-entropy/paper.pdf"
         }
       ],
       "paper_pdf_url": "https://github.com/n1stal/conjecture-lab/blob/main/papers/f16-wigner-entropy/paper.pdf",
@@ -5557,6 +5623,14 @@
     }
   ],
   "problem_groups": [
+    {
+      "id": "a38-qsp-newton",
+      "title": "Symmetric quantum signal processing: undamped Newton fails at arbitrarily small target norm",
+      "members": [
+        "a38-qsp-newton"
+      ],
+      "scope": "Full original Newton convergence question, arbitrarily small radius counterexamples"
+    },
     {
       "id": "eccles-union-closed-weight-stability",
       "title": "Eccles: simply rooted and union-closed weight stability",

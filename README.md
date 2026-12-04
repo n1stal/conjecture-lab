@@ -47,7 +47,7 @@ A curated selection of substantial results with standalone mathematical manuscri
 | [Wigner–Husimi multimode sharp bound](catalogue/f19-wigner-husimi.md) | Actual pure physical counterexamples for every m≥3; single and two modes remain open. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/47250402446); not registered | [PDF](papers/f19-wigner-husimi/paper.pdf) · [LaTeX](papers/f19-wigner-husimi/paper.tex) |
 | [Wigner physicality and inner interference](catalogue/wigner-inner-interference.md) | Real normalized function satisfies the exact interference identity while its inverse operator is not positive. | [Mechanical pass](https://github.com/n1stal/conjecture-lab/actions/runs/47247792437); not registered | [PDF](papers/wigner-inner-interference/paper.pdf) · [LaTeX](papers/wigner-inner-interference/paper.tex) |
 
-[Full research catalogue](results-index.md) (121 problem records; 129 proof records, including incomplete and prior-work formalizations).
+[Full research catalogue](results-index.md) (122 problem records; 130 proof records, including incomplete and prior-work formalizations).
 
 <!-- END CITABLE CATALOGUE -->
 

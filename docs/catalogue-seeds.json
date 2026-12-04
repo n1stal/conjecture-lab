@@ -2434,6 +2434,25 @@
       "lean": "lean/HornSingleMain.lean",
       "verification": "local_lean_checked",
       "date": "2026-12-04"
+    },
+    {
+      "id": "a38-qsp-newton",
+      "title": "Symmetric quantum signal processing: undamped Newton fails at arbitrarily small target norm",
+      "scope": "Full negative answer to the Newton branch of Open Quantum Problems A38 and the 2026 Lin ICM global-convergence question. For every ε>0 an admissible nonzero even real polynomial of exact degree 2m has sup norm below min(ε,1), the actual reduced Chebyshev response map satisfies F(0)=0, DF(0)=2I, its unique first Newton step is c/2, the physical complex QSP response equals 1 at x=1/√2, and the next undamped Newton linear system is inconsistent for every direction. Actual matrices, finite Chebyshev sampling inverse, true Fréchet derivative, and explicit Rudin–Shapiro/sideband construction in 13 strict fresh modules, only standard axioms, two independent mathematical and raw audits. No FPI, residual-aware damping, or general solver failure claim.",
+      "kind": "Full original Newton convergence question, arbitrarily small radius counterexamples",
+      "source": "https://arxiv.org/abs/2510.00443v2",
+      "location": "Lin Lin, 2026 ICM survey §9; Dong–Lin–Ni–Wang arXiv:2307.12468v1 Algorithm 3.1; OQP A38 Newton branch",
+      "commit": "91ffd3eec56c337974d175d146fde7cf0c79a673",
+      "project": "research/a38-qsp-newton",
+      "theorems": [
+        "A38.newton_failure_arbitrarily_small"
+      ],
+      "preflight": null,
+      "priority": 1,
+      "proof": "README.md",
+      "lean": "lean/Solution.lean",
+      "verification": "local_lean_checked",
+      "date": "2026-12-04"
     }
   ],
   "registered_aliases": {
@@ -3106,6 +3125,26 @@
         "url": "https://doi.org/10.1016/j.jcta.2023.105818",
         "note": "2024 quadratic-implicant/submodular case is distinct from arbitrary disjunction lengths here."
       }
+    ],
+    "a38-qsp-newton": [
+      {
+        "name": "Lin Lin",
+        "role": "Original ICM open Newton convergence question",
+        "url": "https://arxiv.org/abs/2510.00443v2",
+        "note": "ICM 2026 §9, DOI 10.1137/25M1806120; the Newton branch is refuted, not FPI."
+      },
+      {
+        "name": "Dong, Lin, Ni and Wang",
+        "role": "Exact symmetric QSP algorithm and definitions",
+        "url": "https://arxiv.org/abs/2307.12468v1",
+        "note": "Algorithm 3.1, physical phase convention and coefficient map; prior ℓ¹ guarantees credited."
+      },
+      {
+        "name": "Open Quantum Problems",
+        "role": "A38 question catalogue",
+        "url": "https://openquantumproblems.com/p/A38",
+        "note": "Newton-only scope, no FPI claim."
+      }
     ]
   },
   "prior_versions": {
@@ -3342,6 +3381,18 @@
         "preflight": 47252833372,
         "title": "Earlier verified Shannon 1/4000 proof and independent registry checker",
         "paper": "https://github.com/n1stal/conjecture-lab/blob/9fe407ad48d42b0a815adec9eb1c3931c5853387/papers/f16-wigner-entropy/paper.pdf"
+      },
+      {
+        "commit": "69f63ba11fd4dd438957281fe0975068d43630e0",
+        "project": "PalomarPackages/F16WignerEntropy",
+        "proof": "ORIGINAL-README.md",
+        "lean": "Solution.lean",
+        "theorems": [
+          "F16Registry.palomar_main_result"
+        ],
+        "preflight": 47266585936,
+        "title": "Independent hosted mechanical comparison of strengthened Shannon and Rényi theorem",
+        "paper": "https://github.com/n1stal/conjecture-lab/blob/952df286518bed32284afa226f1fffac3f3e5a40/papers/f16-wigner-entropy/paper.pdf"
       }
     ],
     "nonlocality-finiteness-dichotomy": [

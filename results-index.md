@@ -2,10 +2,11 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-121 problem records; 129 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+122 problem records; 130 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
+| [Symmetric quantum signal processing: undamped Newton fails at arbitrarily small target norm](catalogue/a38-qsp-newton.md) | Full original Newton convergence question, arbitrarily small radius counterexamples | Lean checked; not registered | [PDF](papers/a38-qsp-newton/paper.pdf) · [LaTeX](papers/a38-qsp-newton/paper.tex) |
 | [Eccles: simply rooted and union-closed weight stability](catalogue/problems/eccles-union-closed-weight-stability.md) | Two original §7 rooted-family conjectures resolved; general all-cardinality union-closed weight stability and grouped marked-core dense FC extension, with sharp uniform 2/3 and explicit existential threshold below it. Not independent numbered conjecture wins; full Frankl remains open. | [Proof 1](catalogue/eccles-rooted-families.md): Lean checked; not registered<br>[Proof 2](catalogue/all-m-uc-stability.md): Lean checked; not registered | [PDF 1](papers/eccles-rooted-families/paper.pdf) · [LaTeX 1](papers/eccles-rooted-families/paper.tex)<br>[PDF 2](papers/all-m-uc-stability/paper.pdf) · [LaTeX 2](papers/all-m-uc-stability/paper.tex) |
 | [Borg’s cross-intersection and strict signed-system conjectures](catalogue/borg-cross-signed.md) | Grouped original conjectures, consequences of recent spectral theory | Hosted mechanical verification passed; not registered | [PDF](papers/borg-cross-signed/paper.pdf) · [LaTeX](papers/borg-cross-signed/paper.tex) |
 | [Joint Choi-spectrum collisions in channel-induced ensembles](catalogue/c19-joint-choi.md) | General joint inverse obstruction | Hosted mechanical verification passed; not registered | [PDF](papers/c19-joint-choi/paper.pdf) · [LaTeX](papers/c19-joint-choi/paper.tex) |
