@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-124 problem records; 133 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+125 problem records; 134 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Exact adaptive PPT-preserving-assisted capacity of general Platypus channels](catalogue/platypus-ppt-capacity.md) | Complete general assisted-capacity theorem | Hosted mechanical verification passed; not registered | [PDF](papers/platypus-ppt-capacity/paper.pdf) · [LaTeX](papers/platypus-ppt-capacity/paper.tex) |
 | [Polynomial amortized exact quantum-state mass production without extra qubits](catalogue/quantum-mass-production.md) | Full state-preparation question and asymptotic no-extra-qubit strengthening | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000021&version=1) | [PDF](papers/quantum-mass-production/paper.pdf) · [LaTeX](papers/quantum-mass-production/paper.tex) |
 | [Sharp quantum nonlocality measurement-setting cutoff](catalogue/quantum-setting-sharpness.md) | Full original open question | Hosted mechanical verification passed; not registered | [PDF](papers/quantum-setting-sharpness/paper.pdf) · [LaTeX](papers/quantum-setting-sharpness/paper.tex) |
+| [Exact Rényi-index classification for sorted Schmidt-reference permutations](catalogue/schmidt-reference-renyi.md) | Full broad original Rényi question, exact paired-permutation classification | Lean checked; not registered | [PDF](papers/schmidt-reference-renyi/paper.pdf) · [LaTeX](papers/schmidt-reference-renyi/paper.tex) |
 | [The Wigner inner-interference identity does not characterize physical states](catalogue/wigner-inner-interference.md) | Full original negative answer | Hosted mechanical verification passed; not registered | [PDF](papers/wigner-inner-interference/paper.pdf) · [LaTeX](papers/wigner-inner-interference/paper.tex) |
 | [Sharp finite and asymptotic Randić bounds in terms of matching number](catalogue/akbari-randic-sharp.md) | Full conjecture and optimal asymptotic | Hosted mechanical verification passed; not registered | — |
 | [Song–Chen Conjectures 12 and 13: extremal negativity and antisymmetric rigidity](catalogue/song-chen-witness-rigidity.md) | Two complete original conjectures, one source | Hosted mechanical verification passed; not registered | [PDF](papers/song-chen-witness-rigidity/paper.pdf) · [LaTeX](papers/song-chen-witness-rigidity/paper.tex) |
