@@ -1,0 +1,46 @@
+# Finite versus finite-expected resources for exact bipartite nonlocal simulation
+
+**Jaime Nistal · AI research and formalization: OpenAI Codex**
+
+**Scope.** Every finite real bipartite nonsignalling table has an exact ordinary binary PR simulation with synchronized almost-sure termination, finite expected calls and polynomial common-denominator approximation cost. Conversely every fixed finite family of independent finite-alphabet nonsignalling resource boxes has an actual finite maximally entangled quantum experiment whose exact simulation is impossible for any budget preselected independently of resource outputs, including arbitrary ordinary seed mixtures. Explicit six-dimensional, sixteen-setting PR obstruction. Literal complex PVMs, actual raw adaptive product law, rational decomposition and stopping probabilities verified in 17 fresh Lean modules, standard axioms only. No physical signaling or multipartite claim.
+
+**Status:** Lean checked; not registered.
+A registry listing is not independent human peer review.
+
+**Immutable source:** [`011dd5c1a80fefec616bb70de4d016cfa6b2589b`](https://github.com/n1stal/conjecture-lab/tree/011dd5c1a80fefec616bb70de4d016cfa6b2589b)
+
+- [Lean source](https://github.com/n1stal/conjecture-lab/blob/011dd5c1a80fefec616bb70de4d016cfa6b2589b/research/nonlocality-finiteness-dichotomy/lean/ExpectedSolution.lean)
+- [Paper (PDF)](../papers/nonlocality-finiteness-dichotomy/paper.pdf) · [LaTeX source](../papers/nonlocality-finiteness-dichotomy/paper.tex)
+- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/011dd5c1a80fefec616bb70de4d016cfa6b2589b/research/nonlocality-finiteness-dichotomy/PROOF.md)
+
+## Original source and attribution
+- [Forster–Wolf (2011) §III.C after Theorem 2 explicit denominator efficiency question; prior finite-budget nonuniversality and orthogonal-context geometry credited](https://arxiv.org/abs/0808.0651v4)
+
+## Statement and platform acknowledgements
+- [Forster–Wolf](https://arxiv.org/abs/0808.0651v4) — Original approximate universality and resource-efficiency question. 2011 theorem 2 and explicit open question; prior rational permutation lift credited.
+- [Harding–Jager–Smith](https://doi.org/10.1007/s10773-005-3981-x) — Prior orthogonal-context geometry. 2005 Lemma 1; the context construction itself is not new.
+- [Dupuis–Gisin–Hassidim–Méthot–Pilpel](https://arxiv.org/abs/quant-ph/0701142v2) — Prior finite-type marginal-ring obstruction. Prior general nonsignalling obstruction; physical quantum specialization distinguished.
+- [Graham–Hoza](https://doi.org/10.1103/PhysRevLett.119.050402) — Prior quantum-resource nonuniversality. Prior universal Bell correlation results credited.
+- [Bodor–Kálmán–Koniorczyk](https://arxiv.org/abs/2201.09554) — Prior exact binary-input shift-box interconversion. 2022 error-free interconversion and synchronized stopping context credited.
+- [L. Ciardo](https://arxiv.org/abs/2609.14632v1) — Prior context design in quantum linear equations. Recent use of context design in quantum CSP, distinct from resource simulation question.
+
+## Lean declarations
+
+- `SimplexQuantum.no_finite_quantum_unit`
+- `SimplexQuantum.FixedObstruction.no_ordinary_seed`
+- `ExpectedPR.exact_finite_expected_universality`
+- `ExpectedPR.protocol_at_denominator`
+
+## Cite this result
+
+```bibtex
+@misc{nistal2026nonlocalityfinitenessdichotomy,
+  author = {Nistal, Jaime},
+  title = {{Finite versus finite-expected resources for exact bipartite nonlocal simulation}},
+  year = {2026},
+  url = {https://github.com/n1stal/conjecture-lab/tree/011dd5c1a80fefec616bb70de4d016cfa6b2589b},
+  note = {Conjecture Lab, source commit 011dd5c1a80fefec616bb70de4d016cfa6b2589b; AI-assisted research and Lean formalization with OpenAI Codex}
+}
+```
+
+[All results](../results-index.md) · [Machine-readable index](../results.json)

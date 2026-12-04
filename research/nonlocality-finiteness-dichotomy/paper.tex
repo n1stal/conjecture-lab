@@ -1,0 +1,531 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tv}{d_{\mathrm{TV}}}
+\title{Finite versus finite-expected resources\\ for exact bipartite nonlocal simulation}
+\author{Jaime Nistal \\ \small Conjecture Lab, AI-assisted research}
+\date{4 December 2026\\\small Research manuscript}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a finiteness distinction for exact bipartite nonlocal-box
+simulation. For every fixed finite family of finite-alphabet
+nonsignalling resource boxes, there is a single finite experiment on
+a maximally entangled state whose correlations cannot be reproduced
+by any finite preselected number of copies of those resources,
+even with ordinary shared randomness and arbitrary separate adaptive
+local query orders. One concrete experiment excludes every finite
+supply of binary Popescu--Rohrlich (PR) boxes using Schmidt dimension
+six and sixteen settings per party. In contrast, every finite
+bipartite nonsignalling correlation, with arbitrary real probabilities,
+has an exact PR-box simulation without communication that terminates
+almost surely and uses a finite expected number of boxes. For a
+rational target with common denominator \(d\ge2\), \(m\) and \(n\)
+settings, the expected resource count is at most
+\(4d(m+n)\lceil\log_2d\rceil\); truncation incurs error at most
+\(\exp(-Rd/4^{\lceil\log_2d\rceil})\) after \(R\) rounds. In particular
+this gives a polynomial-in-\(d\) bound for the approximation
+complexity question left open by Forster and Wolf (2011). The
+negative proof combines their predecessors' finite-type marginal-ring
+obstruction with the orthogonal-context construction of Harding,
+Jager and Smith (2005); the positive proof is an elementary
+two-batch parity protocol with synchronized local termination.
+\end{abstract}
+
+\section{Model and main statements}
+
+A finite bipartite nonsignalling box is a table
+\(P(a,b\mid x,y)\ge0\), normalized for each pair of inputs, with
+marginals
+\[
+ \sum_b P(a,b\mid x,y)=P_A(a\mid x),\qquad
+ \sum_a P(a,b\mid x,y)=P_B(b\mid y).
+\]
+All input and output alphabets are finite and nonempty. The ordinary
+binary PR box has inputs and outputs in \(\Z_2\) and a uniform
+output pair subject to \(\alpha+\beta=ab\), where \(a,b\)
+are its two inputs. The parties receive their local input to
+the target and use ordinary local computations and arbitrary
+pre-agreed shared randomness; they exchange no messages.
+
+Each resource copy has a distinct shared label and independently
+supplied randomness. A local tree chooses the copy label and
+its local query input from its own past outputs. Every local
+end of a copy is queried at most once; the two parties may
+choose different orders. This is the independent-copy,
+immediate-local-output wiring model of \cite[Sec.~II.A]{FW}.
+A finite preselected budget means that after the ordinary random
+tapes have been chosen, the number of available copies is
+finite and not chosen by an unbounded resource-output stopping
+rule. It need not have one universal bound across the ordinary
+random seeds. A finite-expected protocol allows a countable
+reservoir and history-dependent stopping, with almost sure
+finite consumption and finite expected count.
+
+\begin{theorem}[Finite-budget obstruction]\label{thm:negative}
+For any fixed finite family of independent finite-alphabet
+nonsignalling resource boxes, there is a prime \(p\ge2\) and
+a quantum experiment with Schmidt dimension \(2p\),
+\((p+1)^2\) settings per party, and \(2p\) outcomes per setting,
+which cannot be exactly simulated with any finite preselected
+number of those boxes and ordinary shared randomness. In fact
+every such simulation fails at least one of the experiment's
+zero-probability orthogonal-ray constraints.
+\end{theorem}
+
+\begin{theorem}[Finite-expected universality]\label{thm:positive}
+Every finite bipartite nonsignalling box admits an exact PR
+simulation without communication, terminating almost surely
+and with finite expected resource count. If all probabilities
+have a common integer denominator \(d\), there is a protocol
+whose expected count is
+\[
+ K\frac{4^k}{d},\qquad
+ k=\lceil\log_2 d\rceil,\quad
+ K=k(\card X+\card Y).
+\]
+For \(d=1\) the target is local and costs zero. For \(d\ge2\)
+the expected count is less than \(4dK\).
+With \(R\) rounds followed by a local fallback, the worst-input
+total-variation error is at most
+\[
+ (1-d/4^k)^R\le\exp(-Rd/4^k).
+\]
+Consequently \(O(d\log d(\card X+\card Y)(1+\log(1/\epsilon)))\)
+boxes suffice for worst-input error \(\epsilon\in(0,1)\).
+\end{theorem}
+
+\begin{corollary}\label{cor:pr}
+There is a single finite real-projective measurement experiment
+on a maximally entangled pair of dimension six, with sixteen
+settings and six outcomes per party, which no finite preselected
+supply of binary PR boxes simulates exactly.
+\end{corollary}
+
+\paragraph{Relation to previous work.}
+Dupuis et al.~\cite{Dupuis} proved that no finite collection of
+finite-output nonsignalling resources is exact-universal for all
+nonsignalling targets with finite consumption; their target for
+the general obstruction is a modular, supraquantum box.
+Here the obstruction is already an actual finite quantum table.
+Graham and Hoza~\cite{GH} proved a different nonuniversality
+theorem for quantum-realizable resources, and their continuum
+target problem for qubits is not our finite-setting statement.
+The orthogonality design used below is due to Harding, Jager
+and Smith~\cite{HJS}; Ciardo~\cite{Ciardo} recently used it
+in a distinct modular pseudo-telepathy problem. Forster and
+Wolf~\cite{FW} established arbitrary-accuracy bipartite simulation
+from PR boxes and explicitly left open a substantially smaller
+resource bound in their denominator parameter. Bodor, Kálmán
+and Koniorczyk~\cite{BKK} established exact finite-expected
+interconversion of the extremal nonlocal two-input modular
+boxes. Theorem~\ref{thm:positive} applies to arbitrary finite
+input and output alphabets, and resolves the approximation
+bound question of \cite{FW}. We do not claim a new context
+design, a new inverse-prime lemma, or a multipartite theorem.
+
+\section{The finite-budget obstruction}
+
+\subsection{Adaptive marginals and the finite-type ring}
+
+We first justify the local marginal calculation even for
+different query orders. Fix ordinary random tapes and local
+query trees. A pair of complete local histories has probability
+the product of the joint resource probabilities for each copy
+used by both parties, the corresponding one-party marginal
+for each copy used only by one party, and \(1\) for unused
+copies. All local query inputs in this product are evaluated on
+the respective histories. To see this, one may draw Alice's
+entire history using her marginal branch probabilities, then
+draw Bob's history using, at each shared label, the conditional
+probability given Alice's recorded query and output. Zero
+marginal branches have zero mass and any normalized conditional
+law may be assigned there. The factors cancel to exactly the
+described product. Reversing the roles gives the same product,
+so each party's local marginal is its own marginal-tree law
+independent of the other party's input and query order.
+
+Let \(R\) be the subring of \(\R\) generated over \(\Z\)
+by all of Alice's input-conditioned resource marginals.
+This is a finitely generated integer algebra. Each terminal
+marginal of a deterministic finite local tree is a finite
+sum of finite products of those generators, hence belongs
+to \(R\).
+
+\begin{lemma}[Finite-type inverse-prime lemma, \cite{Dupuis}]\label{lem:ring}
+Only finitely many primes \(p\) satisfy \(1/p\in R\) for a
+finitely generated subring \(R\subset\R\).
+\end{lemma}
+\begin{proof}
+Choose a maximal algebraically independent subfamily
+\(t_1,\ldots,t_s\) of the generators over \(\Q\).
+Every remaining generator is algebraic over \(\Q(t_1,\ldots,t_s)\).
+Clear denominators in an algebraic equation for each such
+generator, and let \(F\ne0\) be the product of their leading
+coefficients in \(\Z[t_1,\ldots,t_s]\).
+All the generators are integral over
+\(B=\Z[t_1,\ldots,t_s,1/F]\).
+The ring \(C\) obtained by adjoining them to \(B\) contains
+\(R\) and is integral over \(B\).
+Except for the finitely many primes dividing every coefficient
+of \(F\), the reduction \(B/pB\) is a nonzero localization
+of \(\mathbb F_p[t_1,\ldots,t_s]\). Thus \(pB\) is proper.
+Lying-over supplies a prime of \(C\) containing \(p\), so
+\(p\) cannot be a unit of \(C\) or of \(R\).
+\end{proof}
+
+The formal proof uses the equivalent finite-type version:
+the map of prime spectra induced by \(\Z\to R\) has constructible
+image containing the generic point, by Chevalley's theorem;
+a basic constructible neighborhood of that point contains every
+sufficiently large prime. This gives an explicit prime ideal
+above any such prime, excluding its inverse.
+
+\subsection{A prior orthogonal context design}
+
+Fix \(n\ge2\). Harding, Jager and Smith~\cite[Lemma~1]{HJS}
+construct \((n+1)^2\) orthogonal bases in dimension \(2n\)
+from two regular simplices. We recall the design and give an
+explicit Euclidean coordinate chart. For \(i=1,\ldots,n\), put
+\[
+ s_0=\mathbf1,\qquad
+ s_i=\sqrt{n+1}\,e_i-\frac{1+\sqrt{n+1}}n\mathbf1
+ \quad\text{in }\R^n.
+\]
+Their Gram matrix is \(s_i\cdot s_j=n\) if \(i=j\) and
+\(-1\) otherwise. Indeed, setting \(c=\sqrt{n+1}\) and
+\(a=-(1+c)/n\), the mixed inner product is \(c+na=-1\),
+and \(2ca+na^2=((c+na)^2-c^2)/n=-1\).
+
+In \(\R^n\oplus\R^n\), define
+\[
+ u_{ij}=(s_i/\sqrt n,s_j),\qquad
+ v_{ij}=(s_i,-s_j/\sqrt n),\qquad 0\le i,j\le n.
+\]
+Each vector has squared norm \(n+1\). For context \((i,j)\),
+take
+\[
+ \mathcal B_{ij}
+ =\{u_{ik}:k\ne j\}\ \cup\ \{v_{\ell j}:\ell\ne i\}.
+\]
+These are \(2n\) orthogonal nonzero vectors: within each type
+the inner product of two distinct vectors is \(1-1=0\);
+across the types it is
+\((-1)/\sqrt n-(-1)/\sqrt n=0\).
+Each label \(u_{ik}\) occurs once in each of the \(n\)
+contexts with first index \(i\) and second index not \(k\);
+likewise for \(v_{\ell j}\).
+No assumption that different labels identify different rays
+is needed in the counting below.
+
+Write \(r_{ga}\) for the vector indexed by output \(a\) in
+context \(g\). The actual complex orthogonal projectors are
+\[
+ E_{ga}=\frac{r_{ga}r_{ga}^{T}}{n+1}.
+\]
+They are Hermitian idempotent, with sum the identity in each
+context. On the actual normalized maximally entangled state
+\(\ket{\Phi_{2n}}=(2n)^{-1/2}\sum_{\ell=1}^{2n}\ket{\ell\ell}\),
+the real PVMs give the raw Born table
+\begin{equation}\label{eq:born}
+ Q(a,b\mid g,h)
+ =\langle\Phi_{2n}|E_{ga}\otimes E_{hb}|\Phi_{2n}\rangle
+ =\frac{(r_{ga}\cdot r_{hb})^2}{2n(n+1)^2}.
+\end{equation}
+In particular this is a genuine quantum correlation, not
+a relaxation, and it vanishes for each orthogonal pair.
+
+\subsection{Incidence forces a missing inverse}
+
+Suppose a nonsignalling table \(P\) vanishes at every
+orthogonal pair in \eqref{eq:born}. If the same labelled
+ray occurs as \(a\) in \(g\) and \(b\) in \(h\), every
+other output \(b'\ne b\) of \(h\) is orthogonal to
+\(r_{ga}\). The corresponding marginal identity is
+\(P_A(a\mid g)=P(a,b\mid g,h)\).
+Similarly \(P_B(b\mid h)=P(a,b\mid g,h)\).
+Applying these equalities also within identical contexts
+identifies all the Alice and Bob marginal probabilities
+for that labelled ray. Write \(w_\ell\) for its common
+value.
+
+Every context has total weight one. Summing the normalization
+equations over the \((n+1)^2\) contexts and using the
+multiplicity \(n\) of each label gives
+\[
+ n\sum_\ell w_\ell=(n+1)^2,\qquad
+ \frac1n=\sum_\ell w_\ell-(n+2).
+\]
+For a deterministic finite resource wiring, every \(w_\ell\in R\).
+Choose \(n=p\) to be a prime missing from the inverse list
+of Lemma~\ref{lem:ring}. We have \(1/p\in R\), a contradiction.
+
+Ordinary shared or private random tapes cannot evade this
+argument. In an exact simulation each forbidden probability is
+a nonnegative random variable with expectation zero. Since the
+scenario is finite, almost every fixed tape satisfies all
+forbidden constraints simultaneously. For such a tape the
+preselected supply is finite and the preceding deterministic
+contradiction applies. This proves Theorem~\ref{thm:negative}.
+In the PR case every generator is \(1/2\), so
+\(R\subseteq\Z[1/2]\); taking \(p=3\) proves
+Corollary~\ref{cor:pr}. We do not claim that six or sixteen
+is minimal.
+
+\section{A two-batch exact herald for arbitrary permutations}
+
+Let a uniform permutation box have finite input alphabets
+\(X,Y\) and output alphabet \(A\) with \(\card A=d\).
+It is specified by permutations \(\pi_{xy}:A\to A\) and
+has target law
+\[
+ P_\pi(a,b\mid x,y)=\frac1d\,\mathbf1_{\{b=\pi_{xy}(a)\}}.
+\]
+Every \(d\ge1\) can be encoded injectively into \(k=\lceil
+\log_2d\rceil\) bits: fix \(E:A\hookrightarrow\Z_2^k\)
+and a decoder \(D:\Z_2^k\to A\) with \(DE=\mathrm{id}\).
+On invalid codewords \(D\) is arbitrary. Use \(K=k(\card X+
+\card Y)\) independent binary PR copies, labelled
+\[
+ U_{x',j}\quad(x'\in X,\ 1\le j\le k),\qquad
+ V_{y',j}\quad(y'\in Y,\ 1\le j\le k).
+\]
+Each local party queries its copies in the two batches
+shown in Table~\ref{tab:circuit}. Write \(\alpha_U,\alpha_V\)
+for Alice's local output blocks, and \(\beta_U,\beta_V\)
+for Bob's. Addition of bit words is coordinatewise XOR.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Alice (setting \(x\)) & Bob (setting \(y\))\\
+\midrule
+First batch & \(U_{x',j}\): input \(\mathbf1_{x'=x}\)
+ & \(V_{y',j}\): input \(\mathbf1_{y'=y}\)\\
+Decode & \(u=\bigoplus_{x'}\alpha_U(x'),\ a=D(u)\)
+ & \(w=\bigoplus_{y'}\beta_V(y'),\ b=D(w)\)\\
+Second batch & \(V_{y',j}\): input \(E(\pi_{xy'}(a))_j\)
+ & \(U_{x',j}\): input \(E(\pi^{-1}_{x'y}(b))_j\)\\
+Late parity & \(v=\bigoplus_{y'}\alpha_V(y')\)
+ & \(z=\bigoplus_{x'}\beta_U(x')\)\\
+Accept & \(E(a)=u,\ v=0\)
+ & \(E(b)=w,\ z=0\)\\
+\bottomrule
+\end{tabular}
+\caption{A single crossed-order trial. Every query input and the
+acceptance flag depend only on the local setting and local outputs.}
+\label{tab:circuit}
+\end{table}
+
+\begin{lemma}[Exact raw transcript law]\label{lem:raw}
+For every pair \(x,y\), Alice's full \(K\)-bit transcript is
+uniform, Bob's is uniform, and the two aggregated early/late
+Alice words \(u,v\) are independent uniform elements of
+\(\Z_2^k\). The raw PR constraints imply
+\begin{equation}\label{eq:parity}
+ w=v+E(\pi_{xy}(a)),\qquad
+ z=u+E(\pi^{-1}_{xy}(b)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given the full Alice transcript, first compute \(a\).
+Bob's \(V\)-outputs are uniquely forced by the PR equations:
+only the block with index \(y\) is toggled, by
+\(E(\pi_{xy}(a))\). This determines \(b\), after which his
+\(U\)-outputs are also uniquely forced, by toggling only
+the block \(x\) by \(E(\pi^{-1}_{xy}(b))\).
+Conversely, from Bob's full transcript, decode \(b\), undo
+the \(U\)-toggle to obtain \(a\), then undo the \(V\)-toggle.
+Thus the consistent transcript pairs form the graph of a
+bijection. Each has raw product probability \(2^{-K}\),
+because each of its individual PR constraints receives
+probability \(1/2\). This establishes both uniform full
+transcript laws, and the two displayed parity relations.
+The disjoint Alice blocks are independent uniform; each
+aggregated parity is uniform (one block can be varied freely
+with all others fixed).
+\end{proof}
+
+\begin{lemma}[Synchronized acceptance]\label{lem:herald}
+The two local acceptance flags agree on every consistent
+transcript pair. For each \(a_0\in A\), the joint mass of
+an accepted output \((a_0,\pi_{xy}(a_0))\) is \(4^{-k}\).
+The probability of acceptance is \(p=d/4^k\).
+\end{lemma}
+\begin{proof}
+If Alice accepts, \(u=E(a)\) and \(v=0\).
+Equation~\eqref{eq:parity} gives \(w=E(\pi_{xy}(a))\), hence
+\(b=\pi_{xy}(a)\). It also gives \(z=u+E(a)=0\),
+so Bob accepts. Conversely, if Bob accepts, \(w=E(b)\)
+and \(z=0\). Then \(u=E(\pi^{-1}_{xy}(b))\), so
+\(a=\pi^{-1}_{xy}(b)\), and the first relation gives
+\(v=0\), so Alice accepts. No statement about the decoder
+on invalid codewords is used.
+
+For accepted \(a=a_0\), the necessary and sufficient Alice
+conditions are \(u=E(a_0)\) and \(v=0\). By
+Lemma~\ref{lem:raw}, their joint probability is \(2^{-2k}\).
+Summing over \(d\) distinct codewords gives \(p=d/4^k\).
+\end{proof}
+
+\section{Repetition, rational lifting, and real probabilities}
+
+Repeat the trial with fresh labelled copies after each locally
+observed failed flag, and halt on acceptance. The flags always
+agree, so neither communication nor external postselection
+is involved. The number of trials is a positive integer
+geometric variable of parameter \(p\), and every pair
+\((a,\pi_{xy}(a))\) has unconditional final mass
+\[
+ \sum_{r=0}^{\infty}(1-p)^r4^{-k}
+ =4^{-k}/p=1/d.
+\]
+The total probability of eventual success is one and the
+mean number of calls is \(K/p=K4^k/d\). Since
+\(d\le2^k<2d\), this is less than \(4dK\) for \(d\ge2\).
+After \(R\) rounds, replace failure by an arbitrary local
+fallback distribution. The truncated law is the mixture
+of the desired distribution, of weight \(1-(1-p)^R\),
+and the fallback, of weight \((1-p)^R\). Its total-variation
+error is at most \((1-p)^R\le e^{-Rp}\), uniformly in
+the inputs.
+
+For completeness, let \(P\) be an arbitrary finite rational
+nonsignalling table with common denominator \(d\). Following
+\cite[Lemma~5]{FW}, take integers
+\[
+ c_{xyab}=dP(a,b\mid x,y),\qquad
+ \ell_{xa}=\sum_b c_{xyab},\qquad
+ r_{yb}=\sum_a c_{xyab}.
+\]
+By nonsignalling the last two are independent of the omitted
+setting and each sums to \(d\). For each \(x\), partition
+\([d]\) into blocks of sizes \(\ell_{xa}\); for each \(y\),
+partition \([d]\) into blocks of sizes \(r_{yb}\). At a pair
+\(x,y\), subdivide the two partitions using the common cell
+capacities \(c_{xyab}\), and bijectively match the respective
+pieces. This yields a permutation \(\pi_{xy}\) on \([d]\).
+The fixed local block-read maps then recover \(P\) from the
+uniform permutation box. The construction is exact, with
+the same expected count and a total-variation bound not
+increased by local coarse-graining.
+
+Finally, arbitrary real probabilities pose no obstruction
+because a fixed finite nonsignalling scenario is a bounded
+polytope defined by rational affine equalities and nonnegativity.
+It is the convex hull of finitely many rational vertices.
+For clarity, an elementary proof suffices: scale the table
+to have unit sum and append equations that fix every currently
+zero coordinate to zero. If the rational homogeneous system
+has zero kernel, a rational left inverse makes its unique
+solution rational. Otherwise there is a nonzero rational
+kernel direction supported on the positive coordinates.
+Its sum is zero, so it has both signs. Traveling in each
+direction to the first coordinate reaching zero expresses
+the original point as a convex combination of two feasible
+points with strictly smaller support. Induction terminates at
+rational points. Ordinary shared randomness selects this
+finite mixture's component with the corresponding real
+weight; its rational permutation simulator is then run.
+There is a finite maximum of the component expected costs.
+This proves the literal arbitrary-real statement of
+Theorem~\ref{thm:positive}.
+
+\paragraph{Complexity.}
+Choose \(R=\lceil (4^k/d)\log(1/\epsilon)\rceil\).
+Then \(RK\le K+(4^k/d)K\log(1/\epsilon)\).
+Thus the resource growth is polynomial in the denominator,
+rather than the factorial dependence in the earlier general
+recursion of \cite{FW}. Their explicit question following
+Theorem~2 on at most exponential growth in \(d\) is answered
+by this stronger bound. The denominator here has the same
+meaning as their rational permutation-lift alphabet, not the
+number of outcomes of an arbitrary irrational table.
+
+\section{Scope and verification}
+
+The two main theorems concern the same physical independent-copy
+wiring model but different meanings of finite resource consumption.
+The first even excludes any protocol whose finite supply is
+selected in advance by ordinary randomness. The second uses fresh
+resource outputs to determine a common stopping time, which need
+not be bounded in advance. The latter always produces an ordinary
+final output with probability one. Neither theorem concerns
+multipartite simulations, noisy PR distillation, quantum-only
+resource universality, or the separate question of an optimal
+uniform finite number of PR boxes for two-qubit projective
+measurements.
+
+The accompanying Lean development uses the actual complex
+rank-one projectors and normalized Schmidt-diagonal Born law,
+finite resource marginal trees, the raw labelled PR product
+probabilities, explicit transcript bijections and parity
+counts, the geometric stopping series, exact rational
+capacity matching, and a rational convex decomposition of
+arbitrary-real tables. The endpoints and pinned replay
+instructions are supplied alongside the manuscript. The
+negative result also has a formal arbitrary ordinary-randomness
+extension by simultaneous almost-everywhere elimination of all
+forbidden cells. The finite-family common
+alphabet assumption is without loss by padding each box
+with unused inputs and zero-probability outputs.
+
+\paragraph{AI assistance.}
+The mathematical investigations, source comparisons, formal
+proof development, and manuscript preparation used AI research
+assistants. Independent mathematical audits and isolated kernel
+replays are documented with the companion sources. This
+research manuscript is not a claim of peer review or of
+exhaustive historical priority.
+
+\begin{thebibliography}{9}
+\bibitem{HJS}
+J.~Harding, E.~Jager, and D.~Smith,
+Group-valued measures on the lattice of closed subspaces of a Hilbert
+space, \emph{Int.\ J.\ Theor.\ Phys.} \textbf{44}, 539--548 (2005).
+\href{https://doi.org/10.1007/s10773-005-3981-x}{doi:10.1007/s10773-005-3981-x}.
+
+\bibitem{Dupuis}
+F.~Dupuis, N.~Gisin, A.~Hassidim, A.~A.~M\'ethot, and H.~Pilpel,
+No nonlocal box is universal, \emph{J.\ Math.\ Phys.} (2007).
+\href{https://doi.org/10.1063/1.2767538}{doi:10.1063/1.2767538};
+\href{https://arxiv.org/abs/quant-ph/0701142v2}{arXiv:quant-ph/0701142v2}.
+
+\bibitem{FW}
+M.~Forster and S.~Wolf, Bipartite units of non-locality,
+\emph{Phys.\ Rev.\ A} \textbf{84}, 042112 (2011).
+\href{https://doi.org/10.1103/PhysRevA.84.042112}{doi:10.1103/PhysRevA.84.042112};
+\href{https://arxiv.org/abs/0808.0651v4}{arXiv:0808.0651v4}.
+
+\bibitem{GH}
+C.~A.~Graham and W.~M.~Hoza, Universal Bell correlations do not exist,
+\emph{Phys.\ Rev.\ Lett.} \textbf{119}, 050402 (2017).
+\href{https://doi.org/10.1103/PhysRevLett.119.050402}{doi:10.1103/PhysRevLett.119.050402}.
+
+\bibitem{BKK}
+A.~Bodor, O.~K\'alm\'an, and M.~Koniorczyk,
+Error-free interconversion of nonlocal boxes,
+\emph{Phys.\ Rev.\ A} \textbf{106}, 012223 (2022).
+\href{https://arxiv.org/abs/2201.09554}{arXiv:2201.09554}.
+
+\bibitem{Ciardo}
+L.~Ciardo, Linear equations mod \(n\) are pseudo-telepathic,
+\href{https://arxiv.org/abs/2609.14632v1}{arXiv:2609.14632v1} (2026).
+\end{thebibliography}
+\end{document}
