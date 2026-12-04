@@ -1,0 +1,1235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sstate}{\mathcal S}
+\newcommand{\bstate}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\title{When do individual quantum measurements attain the collective error prefactor?\\A finite classification for pure-state ensembles}
+\author{Jaime Nistal\\Conjecture Lab}
+\date{4 December 2026\\\small Private draft; arbitrary-phase equi-overlap theorem formally checked}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a finite ensemble of distinct pure states with arbitrary positive
+priors be given as \(N\) identical copies of an unknown state. We give
+a necessary and sufficient, finite semidefinite and semialgebraic
+criterion for whether adaptive measurements of individual copies
+attain the collective minimum-error probability to a multiplicative
+factor tending to one. It covers arbitrary complex states, arbitrary
+priors, and disconnected maximal-overlap graphs. On rejection the
+lower asymptotic ratio is strictly greater than one. Equality forces
+every connected component of the maximal-overlap graph, after rephasing
+its states, to have Gram entries \(r^{D_{ij}}\) for a positive integer
+metric \(D\), where \(r\) is the maximal modulus of an unequal overlap.
+The criterion is a terminating exact decision algorithm for algebraic
+input. Its converse combines exact harmonic-potential saturation, a
+bounded component-information phase, and a local orthogonal-star
+receiver. For every equal-prior equi-overlap ensemble of \(m\)
+states with arbitrary complex overlap phases and common magnitude
+\(r\), the local asymptotic error prefactor is at least \((m-1)^2/4\)
+and attains it exactly whenever \(r\le1/(m-1)\), giving ratio
+\(m-1\). In particular it equals \(d\) on a regular \(d\)-simplex.
+The previously established trine counterexample to the ratio-one
+reading of Vienna Problem~31 is credited; our results are a complete
+classification of the equality property and an extension of the
+exact arbitrary-phase ratio, not a claim of the first counterexample.
+\end{abstract}
+
+\section{Setting and main result}
+A normalized vector \(\psi_i\in\C^d\) is supplied as
+\(\psi_i^{\otimes N}\), where the label \(i\in[m]=\{1,\ldots,m\}\)
+has prior \(p_i^0>0\), \(\sum_i p_i^0=1\). Assume the rays are
+distinct and \(m\ge2\). Write
+\[
+ \Gamma_{ij}=\ip{\psi_i}{\psi_j},\qquad
+ r_{ij}=|\Gamma_{ij}|,\qquad r=\max_{i\ne j}r_{ij}\in(0,1).
+\]
+The inner product is conjugate-linear in its first entry.
+Let \(E_N\) denote the optimal error over all collective POVMs
+on the \(N\)-copy tensor-product space. Let \(L_N\) be the optimal
+error when each fresh copy is measured by an arbitrary POVM, the
+measurement can depend on the full preceding classical history
+and on \(N\), and no quantum system is retained between copies.
+A final classical decision is free. Throughout, posterior weights
+are \emph{unnormalized}:
+\[
+ p_i(y)=p_i\ip{\psi_i}{M_y\psi_i},\qquad \sum_y p_i(y)=p_i .
+\]
+The remaining copies are physically unaltered conditional on the
+label and history. The maximum a posteriori decision minimizes
+the terminal error. All sums over general measurement outcome
+spaces can be read as integrals.
+
+Let \(G\) be the graph of maximal-overlap edges, \(ij\in E(G)\)
+if \(r_{ij}=r\), \(i\ne j\). Its connected components
+\(C_1,\ldots,C_q\) include isolated vertices. Define
+\[
+ h(a,b)=\frac{ab}{a+b},\quad h(0,0)=0,\qquad
+ C(p)=\sum_{ij\in E(G)}h(p_i,p_j),\qquad C_*=C(p^0)>0 .
+\]
+For a policy of depth \(b\), \(C_b\) denotes the sum of this
+potential over all its depth-\(b\) histories.
+
+\begin{theorem}[Full equality classification]\label{thm:main}
+Under the hypotheses above, the following are equivalent:
+\begin{enumerate}
+\item \(\liminf_{N\to\infty} L_N/E_N=1\);
+\item \(\lim_{N\to\infty} L_N/E_N=1\);
+\item at every finite depth \(b\) some actual adaptive
+local policy has \(C_b=r^{2b}C_*\);
+\item a single infinite adaptive local policy with finite
+rank-one POVMs has \(C_b=r^{2b}C_*\) for every \(b\);
+\item the finite complex-positive-semidefinite viability test
+in Section~\ref{sec:test} accepts the Gram matrix and priors.
+\end{enumerate}
+If the test rejects, then \(\liminf L_N/E_N>1\).
+For algebraic Gram entries and priors the test is an exact
+terminating algorithm, without an asserted efficient complexity
+bound. In an accepted case, every nontrivial component admits a
+phase gauge with
+\begin{equation}\label{eq:metric}
+ \Gamma_{ij}=r^{D_{ij}}\qquad(i,j\text{ in that component}),
+\end{equation}
+where \(D\) is an integer metric, positive on distinct labels,
+\[
+ D_{ij}\le\operatorname{dist}_G(i,j),\qquad
+ D_{ij}\equiv\operatorname{dist}_G(i,j)\pmod 2 .
+\]
+In particular the component is bipartite, and vertices at graph
+distance two have overlap exactly \(r^2\). Cross-component Gram
+entries need not be real.
+\end{theorem}
+
+Zero-prior labels are omitted before defining \(r\). If there are
+identical positive-prior rays, only a largest-prior label in each
+identical-ray class can be an optimal declaration; both receivers
+approach the common irreducible error
+\(1-\sum_{\text{classes}}\max_i p_i^0>0\), so their limiting ratio is
+trivially one. Indeed the remaining distinct-ray discrimination
+problem with those subnormalized weights has vanishing local
+error. If the surviving distinct rays are mutually orthogonal or
+there is only one, the error is exactly zero after one copy and
+the literal \(0/0\) ratio is undefined.
+
+The problem goes back to Bae's 2005 question in the Vienna list
+\cite{bae}, for a finite cyclic unitary orbit of equally probable
+pure states. In that setting the collective square-root
+measurement is optimal \cite{eldar}. Exact binary adaptive
+optimality was established by Ac\'in et al.~\cite{acin}.
+Nair, Guha and Tan's sequential testing receiver
+\cite{nair} attains the pure-state collective error \emph{exponent};
+it need not attain its leading coefficient.
+The universal ratio-one interpretation is already false by
+Zhang's November 2026 exact trine prefactor theorem \cite{zhang}.
+Theorem~\ref{thm:main} instead decides the equality property for
+every finite ensemble, including all of that original class.
+It deals with minimum error, not the different zero-error
+identification problem of \cite{sentis} or the finite-grid
+approximate planning framework of \cite{jeong}.
+
+\section{Uniform collective expansion and the local potential}
+We first prove estimates which hold for arbitrary nonnegative
+unnormalized priors \(p\), including \(N\)-dependent weights.
+The notation \(E_N(p)\) denotes weighted minimum error.
+
+\begin{lemma}[Uniform collective prefactor]\label{lem:collective}
+For the fixed ensemble, uniformly over all \(p_i\ge0\),
+\[
+ E_N(p)=\sum_{i<j}h(p_i,p_j)r_{ij}^{2N}
+   +O_m\big((\textstyle\sum_i p_i)r^{3N}\big).
+\]
+In particular \(E_N(p^0)/r^{2N}\to C_*\).
+For every \(b\le N\), allowing any local \(b\)-copy prefix
+followed by even an optimal collective remainder gives
+\begin{equation}\label{eq:prefixlower}
+ L_N\ge
+ \frac{r^{2(N-b)}\inf C_b}{1+\frac12\binom m2 r^{N-b}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(e_{ik}=p_i\ip{\psi_i^{\otimes N}}{D_k\psi_i^{\otimes N}}\)
+for an arbitrary decision POVM. Set \(e=\sum_{i\ne k}e_{ik}\).
+Completeness and effect-wise Cauchy--Schwarz imply (compare the general pairwise approach in \cite{montanaro})
+\[
+ \sqrt{p_ip_j}\,r_{ij}^N
+ \le\sum_k\sqrt{e_{ik}e_{jk}}
+ \le\sqrt{p_i e_{ji}}+\sqrt{p_j e_{ij}}+e/2
+ \le\sqrt{(p_i+p_j)(e_{ij}+e_{ji})}+e/2 .
+\]
+For \(k\ne i,j\), the middle bound uses
+\(\sqrt{e_{ik}e_{jk}}\le(e_{ik}+e_{jk})/2\), summed within
+the total error. Squaring the positive part and using
+\(\sqrt{p_ip_j}/(p_i+p_j)\le1/2\) gives
+\[
+ e_{ij}+e_{ji}\ge h(p_i,p_j)r_{ij}^{2N}-e\,r_{ij}^N/2 .
+\]
+The zero-denominator pair is trivial. Sum all pairs, or just
+the maximal edges, to obtain the claimed lower expansion and
+\eqref{eq:prefixlower} after applying it at every history.
+Indeed the denominator can be replaced by
+\(1+\binom m2 r^{N-b}/2\), common to all histories.
+
+For the uniform upper expansion, the tensor Gram is \(I+R\)
+with diagonal of \(R\) zero, \(R_{ij}=\Gamma_{ij}^N\) otherwise,
+and \(\|R\|\le(m-1)r^N\). For sufficiently large \(N\) it is
+positive definite; if \(\Psi\) has the tensor kets as columns,
+\(\Psi(I+R)^{-1/2}\) has orthonormal columns. Rotate that actual
+measurement by \(e^K\), for skew-Hermitian \(K\) with
+\[
+ K_{ji}=\frac{p_i-p_j}{2(p_i+p_j)}R_{ji}\quad(i\ne j),
+ \qquad K_{ii}=0 ,
+\]
+using zero at a zero denominator. Its amplitude matrix is
+\[
+ e^{-K}(I+R)^{1/2}=I+R/2-K+O_m(r^{2N})
+\]
+in operator norm uniformly in \(p\). This follows from the
+Hermitian scalar square-root Taylor estimate on
+\([-1/2,1/2]\), the matrix exponential series, and
+\(\|K\|=O_m(r^N)\). The leading wrong-decision amplitude for
+true \(i\) and output \(j\) is \(p_j R_{ji}/(p_i+p_j)\);
+combining both directions gives exactly
+\(h(p_i,p_j)r_{ij}^{2N}\) in weighted squared error.
+Squaring the uniform remainder costs
+\(O_m((\sum_i p_i)r^{3N})\).
+Extend the projectors off the tensor-state span arbitrarily.
+This proves the upper expansion.
+\end{proof}
+
+For a one-copy local measurement and any pair \(i,j\),
+write \(A=p_i+p_j\), \(u=\sqrt{p_ip_j}/A\) if \(A>0\), and
+\(A_y,u_y\) for the corresponding updated weights. At zero
+denominators set \(u=0\). Then
+\[
+ \sum_y A_y=A,\qquad \sum_y A_yu_y\ge A u r_{ij},\qquad
+ h(p_i,p_j)=Au^2 .
+\]
+The middle inequality is the same Gram-completeness and positive
+effect Cauchy--Schwarz argument. It follows that
+\begin{equation}\label{eq:step}
+ \sum_y h(p_i(y),p_j(y))\ge r_{ij}^2h(p_i,p_j),
+\end{equation}
+with deficit at least \(\sum_y A_y(u_y-r_{ij}u)^2\).
+All statements extend to general outcomes by trace-dominated
+matrix-valued densities of a finite-dimensional POVM, applying
+the pointwise inequalities to the positive densities and
+integrating. Thus the normalized aggregate \(r^{-2b}C_b\)
+is nondecreasing under every actual local policy.
+
+\section{Exact saturation is necessary and has a finite-outcome realization}
+By \eqref{eq:prefixlower} and Lemma~\ref{lem:collective},
+condition 1 in Theorem~\ref{thm:main} implies
+\(\inf C_b=r^{2b}C_*\) for every fixed \(b\).
+We justify the attainment implicit in conditions 3 and 4.
+
+For any fixed remaining length, the value function obtained by
+minimizing the aggregate terminal \(C\) is concave and homogeneous
+on nonnegative prior weights. For a fixed policy its aggregate is
+concave because the history weights depend linearly on initial
+weights and \(h\) is concave; the infimum of concave functions
+remains concave. The partial derivatives of \(h\) on positive
+denominators are in \([0,1]\); hence its continuous extension is
+1-Lipschitz per coordinate. Together with weight preservation,
+every fixed policy's terminal aggregate has a common finite
+Lipschitz constant in the \(\ell^1\) prior norm. The infimum
+is continuous as well.
+
+Work on the signal span, of dimension \(d_0\). At one node
+spectral refinement of every positive effect into rank-one
+effects cannot increase the optimal continuation value by
+concavity and homogeneity. For general outcomes take the positive
+trace-measure density and refine its ordered eigenvalues and
+eigenspaces measurably (a fixed coordinate-pivot Gram--Schmidt
+choice suffices). A rank-one effect per unit trace is
+\(P_\xi=\ket{\xi}\bra{\xi}\), \(\|\xi\|=1\), and its
+optimal continuation cost per unit trace is the continuous
+function \(V((p_i|\ip{\xi}{\psi_i}|^2)_i)\).
+The pairs consisting of \(P_\xi\) and that scalar form a compact
+set in the real Hermitian matrix space plus one real coordinate.
+Carath\'eodory's theorem makes its convex hull compact. A POVM
+fixes the matrix coordinate \(I/d_0\) after normalization by
+total trace \(d_0\). The minimizing cost on this compact fiber
+is attained by at most \(d_0^2+2\) rank-one effects.
+Every arbitrary-outcome refined POVM yields an integral of the
+same compact set in its convex hull. Inducting over the remaining
+length gives a common branching cap and finite rank-one
+attainment at every finite depth.
+
+The space of ordered rank-at-most-one tuples of positive effects
+summing to identity with this cap, padded by zero effects, is
+compact. Extend a depth-\(b\) attaining tree arbitrarily to all
+levels of the common finite-branching tree. In an exact-saturating
+tree every prefix is exact as normalized cost cannot decrease.
+A diagonal compactness subsequence over the countably many nodes
+gives one infinite tree with exact costs at each depth, since
+finite-depth costs depend continuously on the finite list of
+actual effects. This proves \(1\Rightarrow3\Leftrightarrow4\).
+If there is no infinite exact policy, one finite-depth optimum
+has a strictly positive normalized gap; then
+\eqref{eq:prefixlower} implies a strict lower asymptotic ratio.
+The nontrivial converse will be proved in Sections~\ref{sec:star}
+--\ref{sec:error}.
+
+\section{The integer-power overlap geometry}
+Fix an infinite exact policy. Equality in \eqref{eq:step}
+at every positive maximal-edge node forces equality of the
+fidelity triangle inequality and the weighted Cauchy--Schwarz
+inequality: every positive-denominator child has \(u_y=ru\),
+with all effect-wise Gram contributions aligned on that edge.
+Thus for each component, a child either keeps all its labels
+positive or eliminates the entire component.
+
+For each nontrivial component, choose a root measurement row
+nonzero on its labels and rephase them to make those amplitudes
+positive. Edge equality forces each subsequent nonzero rank-one
+row on this component to have all its amplitudes positive real
+times one common complex phase. This also proves positivity of
+\emph{every} intra-component Gram entry by completeness, in the
+same fixed gauge. There is no analogous phase condition between
+components.
+
+Put \(\alpha=\log(1/r)>0\). For each maximal edge \(e=ij\) define
+\[
+ c_e=\frac{p_i^0+p_j^0}{2\sqrt{p_i^0p_j^0}}\ge1,\qquad
+ a_e(b)=\arcosh(c_e r^{-b}),\qquad T_e(b)=e^{a_e(b)} .
+\]
+The exact equality propagation gives on any positive component
+at depth \(b\ge1\)
+\begin{equation}\label{eq:sign}
+ \frac{\sqrt{p_ip_j}}{p_i+p_j}=\frac{r^b}{2c_e},\qquad
+ \log\sqrt{p_i/p_j}=\sigma_{ij}a_e(b),\quad
+ \sigma_{ij}\in\{-1,1\},\ \sigma_{ji}=-\sigma_{ij}.
+\end{equation}
+For every edge,
+\(a_e(b)=b\alpha+\log(2c_e)+O(r^{2b})\), uniformly over
+the finite ensemble. Around every cycle the signed edge
+log ratios must sum to zero. At large enough depths any
+sign pattern which occurs has leading integer sign-sum zero
+around each cycle: a nonzero integer multiple of \(b\alpha\)
+would dominate the bounded offsets. Thus it defines an
+integer leading height \(h_i^\sigma\), normalized by minimum
+zero, with \(h_i^\sigma-h_j^\sigma=\sigma_{ij}\) on each edge.
+It is bounded by the component diameter, and the sign pattern
+is determined by the leading heights. Along a fixed tree path,
+for any pair in the component,
+\begin{equation}\label{eq:offset}
+ \log\sqrt{p_i/p_j}
+   =(h_i^\sigma-h_j^\sigma)b\alpha+B_{\sigma,ij}+O(r^{2b})
+\end{equation}
+with fixed offsets indexed by the finitely many patterns.
+There is consequently a common \(K\ge1\) such that, if
+\(d'=h_i-h_j\), then
+\begin{equation}\label{eq:odds}
+ K^{-1}r^{-d'b}\le\sqrt{p_i/p_j}\le K r^{-d'b}.
+\end{equation}
+Completeness and positive intra-component phases also give
+the exact affinity identity
+\begin{equation}\label{eq:affinity}
+ \sum_{\text{histories at depth }b}\sqrt{p_i p_j}
+   =\sqrt{p_i^0p_j^0}\,\Gamma_{ij}^{\,b}
+ \qquad(i,j\text{ in one component}).
+\end{equation}
+
+\begin{lemma}[Metric and uniform prefix bound]\label{lem:metric}
+For each intra-component pair, the maximum absolute leading
+height gap over the positive histories of any infinite exact
+policy eventually stabilizes at an integer \(D_{ij}>0\) for
+distinct labels, with \(\Gamma_{ij}=r^{D_{ij}}\).
+Moreover at every sufficiently large viable prefix (a prefix
+admitting an infinite exact continuation) one has
+\begin{equation}\label{eq:gap}
+ |h_i-h_j|\le D_{ij}.
+\end{equation}
+The lower depth threshold for this bound can be chosen depending
+only on the ensemble and priors, not the policy.
+\end{lemma}
+\begin{proof}
+Let \(D_b\) be this maximum. If a history attaining an oriented
+gap \(d'=D_b\ge1\) had only surviving children with oriented
+gap at most \(d'-1\), \eqref{eq:odds} and summing its label
+weights would give
+\[
+ K^{-1}r^{-d'b}\le\sqrt{p_i/p_j}\le K r^{-(d'-1)(b+1)} .
+\]
+For all sufficiently large \(b\) this is impossible, uniformly
+in \(1\le d'\le m-1\). Eliminated children have both weights
+zero. Thus \(D_b\) eventually is nondecreasing and stabilizes
+at \(D\). At all sufficiently large histories,
+\(\sqrt{p_i p_j}\ge K^{-1}r^{Db}p_i\).
+Sum by \eqref{eq:affinity} and take \(b\)th roots to give
+\(\Gamma_{ij}\ge r^D\), in particular \(D>0\).
+
+For the reverse inequality, orient the pair so \(+D\) occurs
+at arbitrarily large depths. Among the finitely many such
+sign patterns occurring at infinitely many depths choose
+one minimizing the offset \(B_{\sigma,ij}\) in
+\eqref{eq:offset}. At arbitrarily large occurrences of that
+pattern no child of oriented gap \(+D\) has a smaller offset:
+discard once-and-for-all the finitely occurring patterns.
+The one-step amplitude ratio \(z_i/z_j\) in magnitude is the
+quotient of child and parent square-root posterior odds. Thus
+a child of gap \(+D\) has
+\(|z_j/z_i|\le r^D\exp(O(r^{2b}))\). A child of gap \(e<D\)
+has \(|z_i/z_j|\le K^2 r^{Db-e(b+1)}=O(r^b)\).
+Both amplitudes vanish on eliminated-component outcomes.
+Their inner products are positive in the chosen component
+gauge. Splitting the one-step Gram sum gives
+\[
+ \Gamma_{ij}=\sum_y |z_i z_j|
+ \le (r^D+o(1))\sum_{e=D}|z_i|^2
+       +O(r^b)\sum_{e<D}|z_j|^2\le r^D+o(1).
+\]
+The arbitrarily large chosen occurrences give equality.
+The constant \(D\) therefore depends only on \(\Gamma_{ij}\).
+Symmetry, triangle inequality, path-length upper bound and
+parity follow by taking maxima of leading height
+pseudometrics at a common stabilized depth. In particular
+a nonedge has \(D\ge2\), and distance two forces \(D=2\).
+
+Finally any viable prefix can be embedded in an infinite
+exact component policy from the original priors, retaining the
+given prefix on its branch and completing other branches by
+viable continuations. If one has already ceased imposing that
+component's constraints at some other branch, fill its future
+hypothetically using the viable component-only continuation at
+the stopping node. The uniform monotonicity threshold above
+would propagate any excessive gap to the limiting maximum,
+contradicting its unique value from the Gram entry. This proves
+\eqref{eq:gap}. Identity \eqref{eq:affinity} then bounds each
+subset of actual pre-stop or stop histories with this hypothetical
+completion; no hypothetical observations are used in any
+implemented policy.
+\end{proof}
+
+\section{The finite complex-PSD test}\label{sec:test}
+Gauge the maximal edges positive in each component by a
+spanning tree; check all remaining edges and strict positivity
+of all intra-component entries. Reject if these or
+bipartiteness fail. They are necessary by Lemma~\ref{lem:metric}.
+The remaining arbitrary per-component global phases have no
+effect on the following feasibility test.
+
+A state \(s\in\sstate\) consists of a nonempty set \(A_s\) of
+active components and an oriented edge sign assignment on
+each of them, with no signs in a singleton. The space is finite;
+not every sign pattern need be valid at a given depth. For
+each component choose a fixed root and spanning tree. At
+depth \(b\ge1\) its sign state defines positive relative
+amplitudes \(v_{b,s,i}\) by root value 1 and
+\[
+ v_{b,s,i}/v_{b,s,j}=T_e(b)^{\sigma_{ij}},\qquad
+ T_e(b)=c_e r^{-b}+\sqrt{c_e^2r^{-2b}-1}
+\]
+along tree edges. These are finite products or inverse products
+of the displayed positive factors. The state is valid at
+depth \(b\) if these relations hold on all remaining edges.
+A positive posterior shape in that state has
+\(p_i=M_c v_{b,s,i}^2\) for a positive scale \(M_c\) on each
+component \(c\). These scales need not be included in the state.
+
+Consider an allowed child set \(\bstate\subseteq\sstate\)
+closed under all nonempty restrictions of active components.
+For a valid parent \(s\) at depth \(b\), a child \(t\in\bstate\)
+must be valid at \(b+1\) and have \(A_t\subseteq A_s\).
+Put \(w_{s,t,i}=v_{b+1,t,i}/v_{b,s,i}\) for its surviving labels.
+The test is the existence of one Hermitian PSD complex
+matrix \(Q^t\) indexed by \(A_t\) for each allowed child, with
+\begin{equation}\label{eq:PSD}
+ \Gamma_{ij}=
+ \sum_{\substack{t\in\bstate\ {\rm valid}\\A_t\subseteq A_s\\c,d\in A_t}}
+      Q^t_{cd}\, w_{s,t,i}w_{s,t,j}
+ \quad
+ (i\in C_c,\ j\in C_d,\ c,d\in A_s).
+\end{equation}
+An invalid parent fails. For the root \(b=0\) use all components
+and \(v_{0,i}=\sqrt{p_i^0/p^0_{\mathrm{root\ in\ its\ comp}}}\)
+instead of a sign pattern.
+
+To see exactness, the amplitude row of a saturating rank-one
+measurement on the active span has, in any one child state
+\(t\), the form \(z_{yi}=\lambda_{y,c}w_{s,t,i}\) on
+\(i\in C_c\) for a complex component scalar, and zero on
+eliminated components. This follows from
+\eqref{eq:sign} and the aligned phases. The omitted parent
+scales cancel. Grouping all rows of that child yields
+\(Q^t_{cd}=\sum_y\overline{\lambda_{y,c}}\lambda_{y,d}\),
+proving \eqref{eq:PSD}. Conversely factor these PSD matrices
+into finite amplitude Grams. Each resulting row has the
+desired child shape on its nonzero components. If some
+coefficient vanishes, its actual child is a restriction of
+\(t\), still allowed. The constructed amplitude columns have
+the exact physical Gram \(\Gamma\) on all active labels.
+Identical Grams give an actual linear isometry of their span
+to the coordinate space (linear relations and norms of all
+linear combinations agree). Pull back the coordinate
+projections, and extend to the original space with an extra
+outcome on the orthogonal complement, zero on active labels.
+This is a complete physical POVM. All its positive children
+have the claimed edge equality and a state in \(\bstate\).
+
+Let \(f_b(\bstate)\) be the set of parents passing the test.
+It is monotone and takes restriction-closed sets to
+restriction-closed sets: restrict the Gram equations,
+use principal submatrices of \(Q^t\), and group terms of
+identical restricted child; empty children give nothing.
+Validity also restricts. These maps eventually stabilize.
+Indeed for every fixed parent and child set the test is
+semialgebraic in the single real variable \(x=r^{-b}\ge1\):
+introduce \(t_e,t'_e\ge1\) satisfying
+\[
+ t_e^2-2c_e x t_e+1=0,\qquad
+ {t'_e}^2-2c_e(x/r)t'_e+1=0 .
+\]
+These select the relevant larger roots. Cycle-validity and
+all Gram equations become polynomial after clearing the
+positive denominators. The finite PSD matrices can equivalently
+be written as \(W_t^*W_t\), with real and imaginary coordinates
+and bounded-size \(W_t\). By real quantifier elimination,
+a univariate semialgebraic truth set is a finite union of
+intervals and points. Its truth value is eventually constant.
+There are only finitely many parent and allowed-child-set
+choices, so \(f_b=f_\infty\) for every \(b\ge b_0\) for
+some \(b_0\).
+
+Iterate \(f_\infty\) down from \(\sstate\) to its greatest
+fixed point, in at most \(|\sstate|\) strict reductions.
+Necessity for infinite viability follows by membership in
+all finite iterates; sufficiency follows by selecting
+actual witnesses to \eqref{eq:PSD} at each node with
+children in the fixed point. Propagate the fixed point
+finitely backwards using the earlier \(f_b\), then run the
+actual root test. This is the criterion in
+Theorem~\ref{thm:main}, and proves \(4\Leftrightarrow5\).
+For algebraic Gram entries and priors all coefficients in
+the quantified formulas are real algebraic; quantifier
+elimination supplies an eventual threshold and exact
+decisions, and \(r^{-b}\) eventually exceeds that threshold.
+This is a mathematical finite reduction for arbitrary real
+inputs, not a claim about computations on unrepresented reals.
+
+\section{Posterior profiles and a local star receiver}\label{sec:star}
+Suppose there is an infinite exact policy.
+The following preparation uses Lemma~\ref{lem:metric} on
+large-depth viable prefixes. A component is \emph{canonical}
+if it has a unique highest leading label \(w\) with
+\(h_w-h_j=D_{wj}\) for every other label \(j\).
+A singleton is canonical. At a positive component profile,
+call its largest-leading-height labels \emph{tops}. If there
+is one top, its graph neighbors are its \emph{leading low}
+labels and all other lower labels are exceptional.
+If there are multiple tops, all lower labels are exceptional
+and there are no leading low labels. The actual weights of
+a tied set of leading tops are comparable by the fixed \(K\)
+in \eqref{eq:odds}, not necessarily equal.
+
+We record bounds on the aggregate weights over any subset of
+positive viable component histories at depth \(b\). They are
+uniform in all policies and subsets:
+\begin{align}
+ \text{noncanonical component mass} &= O(r^b),\label{eq:badmass}\\
+ \text{exceptional mass} &= O(r^{3b}),\label{eq:far}\\
+ \text{leading low mass in noncanonical profiles} &= O(r^{3b}).
+ \label{eq:badlow}
+\end{align}
+To prove \eqref{eq:badmass}, choose a top \(w\).
+In a noncanonical state some \(j\ne w\) has gap at most
+\(D_{wj}-1\), by \eqref{eq:gap}; thus
+\(p_w\le K r^{-(D_{wj}-1)b}\sqrt{p_w p_j}\).
+The component mass is at most \(mK^2p_w\).
+Sum the finite possibilities using \eqref{eq:affinity}.
+For multiple leading tops, every pair is nonadjacent
+and has overlap at most \(r^2\); their comparable weights
+are bounded by a fixed multiple of their pair square-root
+products. The aggregate top mass is \(O(r^{2b})\), and the
+lower weights are another factor \(O(r^{2b})\) smaller.
+For a unique top, a lower label at gap at least two weighs
+\(O(r^{4b})p_w\); an exceptional label at gap one is
+nonadjacent, so its weight is \(\le K r^b\sqrt{p_jp_w}\),
+whose aggregate is \(O(r^{3b})\) by
+\eqref{eq:affinity}. This proves \eqref{eq:far}.
+Every leading low label is exactly one leading height
+below the unique top. Thus their total weight at any
+single history is bounded by
+\begin{equation}\label{eq:lowmass}
+ C_1 r^{2b}(\text{component mass})
+\end{equation}
+with fixed \(C_1\) (e.g.\ \(mK^2\)), which also proves
+\eqref{eq:badlow}.
+
+Choose any component order and any classifications of their
+labels as above, frozen from some earlier histories. The
+receiver to be applied afterward depends on those data,
+not on the true label; changes in posterior weights after
+the classification are immaterial to its conditional bounds.
+Let
+\[
+ c_0=\max\{r^2,\ r_{ij}:i,j\text{ in different components}\}<r.
+\]
+At entry into a component of unique top \(w\), its neighbors
+\(v\) have vectors
+\[
+ \eta_v=(\psi_v-r\psi_w)/\sqrt{1-r^2}.
+\]
+They are orthonormal and orthogonal to \(\psi_w\):
+the Gram entry of two distinct neighbors equals \(r^2\)
+by Lemma~\ref{lem:metric}. Measure the complete projective
+measurement with \(P_w\), the \(P_{\eta_v}\), and the
+complement of their orthogonal sum. Repeat while \(P_w\)
+occurs. If outcome \(P_{\eta_v}\) occurs, change the current
+candidate to \(v\), thereafter test \(P_v\) versus \(I-P_v\);
+on rejection advance to the untested labels of that
+component in fixed order and then the other components,
+using ordinary projector tests. On the star complement
+outcome advance directly to its other labels, including
+neighbors not tested. If there are several tops, test all
+of them first in order, then all other labels, by ordinary
+projector tests. A singleton is just its projector test.
+Test each component's labels before advancing to the next.
+At the end output the current candidate, applying any
+last-copy advance to the final declaration. A true top
+of a star never leaves it; a true direct neighbor produces
+only \(P_w\) (probability \(r^2\)) or its own \(P_{\eta_v}\)
+(probability \(1-r^2\)), which identifies it immediately.
+All these operations are on individual fresh copies.
+
+\begin{lemma}[Uniform star receiver bounds]\label{lem:receiver}
+With fixed constants \(T,A,A_0,K_0\ge1\), independent of the
+classifications, component order and remaining length \(J\):
+\begin{align}
+ \Pr_i(\text{error}) &\le A(1+J)^T r^{2J}
+          &&\text{for every label};\label{eq:receiver1}\\
+ \Pr_i(\text{error}) &\le A_0(1+J)^T c_0^{2J}
+          &&\text{for every classified top};\label{eq:receiver2}\\
+ \Pr_i(\text{error}) &\le K_0 r^{2J}
+          &&\text{for every leading low label}.\label{eq:receiver3}
+\end{align}
+For a leading low label of the first component the exact
+error probability is \(r^{2J}\).
+\end{lemma}
+\begin{proof}
+The candidate order has a fixed finite bound \(T\), e.g.\
+\(3m+3\), on advance events before the true label is reached.
+At a wrong stay, the probability is the squared overlap
+with the tested pure state, at most \(r^2\). True labels
+are never skipped: their own ordinary or star-top test
+cannot reject them; a true leading neighbor produces only
+the stay at its top or its own identifying event; an
+exceptional label is never removed by the star.
+Thus a failure has at most \(T\) advances of finitely many
+types, at least \(J-T\) wrong stays. Count their positions
+and types to obtain \eqref{eq:receiver1}, including small
+\(J\) by increasing \(A\). For a classified top all earlier
+candidates are in different components or are other tops
+(nonadjacent). The same proof with \(c_0^2\) gives
+\eqref{eq:receiver2}.
+
+For a leading low label \(i\) of a later component, let \(D\)
+be the number of copies before entering that component in
+the infinite receiver. All wrong stays before that entry
+have squared overlap at most \(c_0^2\), so the same counting
+gives \(\Pr_i(D>s)\le A_0(1+s)^T c_0^{2s}\), enlarging
+\(A_0\) if necessary. Hence \(\E_i r^{-2D}\le K_0<\infty\)
+uniformly, since \(c_0<r\). After entry its exact star
+error is \(r^{2(J-D)}\) for \(D<J\); for \(D\ge J\)
+bound it by one. Both give \eqref{eq:receiver3}.
+A first-component neighbor has \(D=0\) and the asserted
+exact error. This is a refinement of the known sequential
+testing receiver \cite{nair}, using the necessary
+distance-two Gram geometry to prevent a loss of the
+leading coefficient.
+\end{proof}
+
+\section{A viable information step between components}
+Even with an infinite exact policy, component information need
+not arrive at the rate required for the collective error.
+We show how to gain a uniformly positive amount of such
+information while preserving the active constraints.
+Assume a large-depth node has \(k\ge2\) positive canonical
+active components and is viable. Let \(w_c\) be each component's
+canonical top. Choose any viable rank-one measurement first.
+It acts on the active span; extend to the full space.
+Let \(P_c\) denote its actual outcome law under \(w_c\), and
+\(A_c\) the event that its component remains positive with
+the same edge-sign state as at the parent.
+
+Under \(P_c\), elimination of that component has probability
+zero. If it survives but its sign state changes, the
+leading heights differ. By canonicality and \eqref{eq:gap}
+some \(j\) has child oriented gap \(e=h'_{w_c}-h'_j\le
+D_{w_cj}-1\). By \eqref{eq:odds}, its one-step amplitude
+ratio obeys
+\[
+ |z_j/z_{w_c}|\ge K^{-2}
+      r^{e(b+1)-D_{w_cj}b}\ge K_2 r^{-b}
+\]
+with fixed \(K_2>0\). On surviving outcomes its squared
+ratio has expectation 1 under \(P_c\), because \(\sum|z_j|^2=1\)
+and both amplitudes vanish on eliminated-component outcomes.
+Markov's inequality and the finite sum over \(j\) prove
+\begin{equation}\label{eq:retain}
+ P_c(A_c)\ge1-O(r^{2b}),
+\end{equation}
+uniformly in viable nodes and measurements. This is also
+immediate for a singleton.
+
+Let \(c_*=\max_{\rm different\ comps}r_{ij}<r\).
+Choose a fixed \(\epsilon_0>0\) small enough that
+\[
+ 1-\epsilon_0-\frac{(c_*+\epsilon_0)^2}{1-\epsilon_0}
+      > (1-c_*^2)/2>0,
+ \qquad
+ 0<\kappa\le\min\{\epsilon_0/(2q),(1-c_*^2)/4\}.
+\]
+At large enough depths the error in \eqref{eq:retain}
+is at most \(\epsilon_0/(2q)\). If some \(P_c,P_d\)
+are already separated by total variation at least \(\kappa\),
+keep this measurement. Otherwise
+\(P_c(A_d)\ge P_d(A_d)-\kappa\) for all active pairs, so
+\(A=\bigcap_d A_d\) has probability at least \(1-\epsilon_0\)
+under every \(P_c\). All rows in this group have the
+\emph{same complete child sign-state tuple}. Within each
+component they have fixed real ratios of label amplitudes.
+Choose two distinct tops with their amplitude columns
+restricted to this group denoted \(u,v\).
+Both squared norms are at least \(1-\epsilon_0\), and
+\(|\ip{u}{v}|\le c_*+\epsilon_0\) by the full complex
+Gram identity and Cauchy--Schwarz on the complement.
+Rotate the outcome coordinates of this one group so
+that \(u\) is on the first coordinate. This preserves
+the full Gram, and all surviving component sign states;
+if any coefficient becomes zero, the child is a viable
+restriction of the old state. The selected outcome has
+law under the first top at least \(1-\epsilon_0\), and
+under the second at most
+\((c_*+\epsilon_0)^2/(1-\epsilon_0)\).
+The new measurement is physical by the Gram isometry and
+extension, and remains viable. It gives the required
+separation. Notice that no phase alignment between different
+components was assumed.
+
+Finally, the actual conditional outcome law under a
+component, with its current normalized label weights,
+differs from its top law by \(O(r^{2b})\) in total variation
+by \eqref{eq:odds}. For all large enough \(b\) there is
+therefore a viable measurement with some pair of actual
+active-component mixture laws at distance at least
+\(\kappa/2\). This is uniform over relative component weights.
+
+\section{A bounded component-concentration phase}
+Fix a tolerance \(\delta>0\), and first follow the infinite exact
+policy through \(n=\lfloor\sqrt N\rfloor\) copies. Then run
+a concentration phase of length bounded by a constant depending
+on the ensemble and \(\delta\), not on \(N\). We will freeze
+each component's classification the moment we cease imposing
+its exact constraints; its actual posterior weights are updated
+through every subsequent measurement, and all of its labels
+remain in the final receiver.
+
+We give precise inductive caps. Set \(B_0=B_1=0\), choose
+\(\xi>0\) with \(qC_1K_0\xi<\delta/4\), and for
+\(k=2,\ldots,q\), after choosing \(B_{k-1}\), choose
+\[
+ 0<\tau_k<1/k,\qquad
+ qC_1K_0\tau_k r^{-2B_{k-1}}<\delta/4,
+ \qquad
+ L_k>\frac{16}{\xi\,\tau_k^2\kappa^2},
+ \quad B_k=L_k+B_{k-1},
+\]
+taking \(L_k\) integer. (For \(q=1\) there is no such stage.)
+The ordering is important: the possible number of future
+measurements \emph{after} a component is dropped is already
+bounded when we choose its small-weight threshold.
+
+At any phase history freeze all zero or noncanonical
+components. If no active component remains, stop the phase.
+If exactly one remains, freeze it there, place it first in
+the final receiver, and call it optimized.
+Otherwise \(k\ge2\) canonical components are active.
+Denote their total posterior mass by \(M\), and their
+normalized component weights by \(q_c\). If any
+\(q_c<\tau_k\), freeze and drop that component (one at a
+time) and start with smaller active count. Otherwise take
+a viable information measurement as in the previous section;
+continue this stage until a component reaches zero,
+noncanonical status or the small-weight threshold. When that
+happens freeze it and start a smaller-count stage with
+preserved viability (restriction of the surviving active
+state). If after \(L_k\) such measurements the original
+active set would still continue, stop the phase now as a
+timeout, freezing all its remaining components. Thus every
+branch uses at most \(B_q\) phase copies. Positive
+noncanonical drops at any check take precedence, and never
+increase the active count. All choices depend only on
+classical observations and the known ensemble.
+
+To control the timeout probability at a stage-start history,
+condition on the true label in its fixed initial active set.
+In that probability space the component posteriors \(q_c\)
+are martingales. Stop the process on stage exit and hold its
+last value for accounting. At every continued step all
+\(q_c\ge\tau_k\) and a pair of actual component mixture laws,
+say \(R_c,R_d\), has total variation distance at least
+\(\kappa/2\). For their overall mixture \(R=\sum q_cR_c\),
+one is at least \(\kappa/4\) from \(R\), giving
+\[
+ \E_R|q'_c-q_c|=q_c\sum_y|R_c(y)-R(y)|
+          \ge\tau_k\kappa/2 .
+\]
+By the martingale identity and Cauchy--Schwarz,
+\[
+ \E_R\sum_c(q'_c)^2-\sum_c q_c^2
+    =\sum_c\E_R(q'_c-q_c)^2\ge\tau_k^2\kappa^2/4.
+\]
+This includes the step ending the stage, using the old
+active-set posterior. The potential is bounded by one, so
+the expected number of continued steps is at most
+\(4/(\tau_k^2\kappa^2)\) and the conditional timeout
+probability is at most \(\xi\).
+The family of all stage-start histories of a fixed count
+\(k\) is prefix-free: on restarting, count strictly
+decreases. Their summed active masses are at most one.
+Hence the total \emph{actual active mass} of timeout
+histories, summed over counts, is at most \(q\xi\).
+This bound uses the conditional proof only to bound the
+unconditioned weight; no labels are discarded from the
+experiment.
+
+At each component's freeze depth \(b\) all its preceding
+measurements have obeyed exact edge equality. The ordinary
+stopped-normalized potential identity
+\begin{equation}\label{eq:stop}
+ \sum_{\text{its freeze histories}}r^{-2b}
+      C_{G|C_c}(p)=C_{G|C_c}(p^0)
+\end{equation}
+holds even at varying stopping depths: at each unfrozen
+branching node the sum of its child harmonic potentials
+equals \(r^2\) times its own, so use these normalized
+equalities in the finite depth-bounded stopping tree.
+Zero-mass components contribute zero. The same viable
+component-only completion as in Lemma~\ref{lem:metric}
+justifies the fixed-depth subset bounds
+\eqref{eq:badmass}--\eqref{eq:badlow} at any of its freeze
+histories. Every component is frozen just once on a branch.
+The receiver uses their frozen classifications, including
+all discarded-constraint components.
+
+\section{Completion of the asymptotic upper bound}\label{sec:error}
+After concentration, apply Lemma~\ref{lem:receiver}'s actual
+star-first receiver to the remaining \(J\) copies, with the
+optimized component (if any) first; all others are included
+in arbitrary fixed order. At every terminal phase branch
+\(J\ge N-n-B_q\). Any label's total posterior weight
+across descendants of its freeze history equals its weight
+at freeze, by physical measurement completeness. Hence we
+can charge any uniform conditional error bound to those
+earlier weights, without assuming anything about the later
+posteriors of a dropped component. Divide total error by
+\(r^{2N}\) and use the following exhaustive categories.
+
+\paragraph{Top labels.} By \eqref{eq:receiver2}, their summed
+normalized error is at most
+\[
+ A_0(1+N)^T c_0^{2(N-n-B_q)}/r^{2N}=o(1),
+\]
+since \(c_0<r\), \(n=o(N)\), and \(B_q\) is fixed.
+
+\paragraph{Exceptional labels.} Their aggregated freeze
+weight at each \(b\in[n,n+B_q]\) is \(O(r^{3b})\) by
+\eqref{eq:far}. Charge \eqref{eq:receiver1} over at most
+\(B_q\) later phase steps. Their normalized contribution
+is bounded by
+\[
+ O\left((1+N)^T r^{-2B_q}
+      \sum_{b=n}^{n+B_q}r^{-2b}r^{3b}\right)=o(1),
+\]
+as \(n=\lfloor\sqrt N\rfloor\).
+Leading low labels of noncanonical drops are handled by
+the identical bound using \eqref{eq:badlow} and
+\eqref{eq:receiver3}.
+
+\paragraph{Small-weight drops.} If a component is dropped at
+count \(k\) and depth \(b\) with normalized component
+weight \(<\tau_k\) in the current active mass \(M\), its
+leading low mass is at most \(C_1 r^{2b}\tau_k M\)
+by \eqref{eq:lowmass}. At most \(B_{k-1}\) more phase
+copies will occur. By \eqref{eq:receiver3} its normalized
+charge is at most \(C_1K_0\tau_k r^{-2B_{k-1}}M\).
+The histories producing that drop at a fixed count are
+prefix-free, so their \(M\)'s sum to at most one.
+By our threshold choice, the sum over counts is \(<\delta/4\).
+
+\paragraph{Timeout.} The active leading low mass when the
+phase stops at depth \(b\) is at most \(C_1 r^{2b}M\).
+Using \eqref{eq:receiver3} with \(J=N-b\) and the timeout
+active mass bound, its normalized error is at most
+\(C_1K_0 q\xi<\delta/4\).
+
+\paragraph{Optimized component.} It is frozen at the
+actual end of the phase and is placed first. Each of
+its leading low labels \(v\) adjacent to its unique top
+\(w\) makes an exact error \(r^{2(N-b)}\).
+By \eqref{eq:sign},
+\[
+ p_v/p_w=T_e(b)^{-2},\qquad
+ h(p_v,p_w)=\gamma_{e,b}p_v,\quad
+ \gamma_{e,b}=(1+T_e(b)^{-2})^{-1}\longrightarrow1 .
+\]
+Uniformly over all \(b\ge n\) and maximal edges,
+\(\gamma_{e,b}\ge\gamma_n\to1\).
+Their normalized error is therefore at most
+\(\gamma_n^{-1} C_*\), by summing the corresponding
+nonnegative edge terms in \eqref{eq:stop} over components.
+A singleton has no leading low labels.
+
+Adding all categories gives
+\(\limsup_{N\to\infty} L_N/r^{2N}\le C_*+\delta/2\).
+The proof produces a finite actual adaptive measurement policy
+for each horizon and fixed tolerance; the caps do not grow
+with \(N\). Since \(\delta\) is arbitrary and
+\(L_N\ge E_N\sim C_*r^{2N}\), this proves \(4\Rightarrow2\)
+and completes Theorem~\ref{thm:main}.
+The argument avoids assuming that exact harmonic saturation
+alone reveals the correct component at an adequate exponent.
+
+\section{Examples and explicit consequences}
+\paragraph{Product-code equality.}
+Let two pure states \(\phi_0,\phi_1\) have positive overlap
+\(r\), and take any distinct words \(s_i\in\{0,1\}^u\) with
+signals \(\psi_i=\bigotimes_\ell\phi_{s_{i,\ell}}\),
+uniform prior. Suppose at least one pair has Hamming
+distance one, so its overlap is maximal. On every fresh copy
+measure its internal factors with independent optimal adaptive
+binary protocols, auxiliary uniform priors on each factor and
+classical adaptation on that factor's previous outcomes.
+On a maximal edge the other factors' likelihoods cancel.
+Every edge ratio at depth \(b\) has magnitude \(T_e(b)\)
+as in \eqref{eq:sign}, with \(c_e=1\), and the binary
+amplitude rows can be chosen positive, yielding exact
+one-step harmonic equality. For clarity, for binary weights
+\(a,b>0\), choose \(t>1\) with
+\(t+t^{-1}=(a+b)/(r\sqrt{ab})\). The two candidate positive
+amplitude ratios \(\sqrt{b/a}\,t^{\pm1}\) bracket \(r\):
+their monic quadratic has value \(r^2-1<0\) at \(r\).
+Weights summing to one and with mean \(r\) then have
+second moment one by that quadratic. The resulting two
+rows give the actual binary Gram measurement with the
+required harmonic update. Iterate. Theorem~\ref{thm:main}
+now supplies the full ratio-one result for the product code,
+even if some words of the cube are missing or its maximal
+graph is disconnected.
+
+\paragraph{One separated copy is not the full criterion.}
+At uniform priors, let \(m=4,\ r=4/5\). For \(v=(1,2,1,2)\),
+\(w=(1,2,4,2)\), put
+\[
+ G_u=\frac1{\|u\|^2}\sum_{\pi\in C_4}(\pi u)(\pi u)^T,\qquad
+ \Gamma=\tfrac14 G_v+\tfrac34 G_w .
+\]
+This PSD Gram has diagonal one, cyclic adjacent entries
+\(4/5\), and opposite entries \(73/100\).
+Indeed the adjacent dot sums are \(8,20\) for respective
+norm squares \(10,25\), and opposite entries \(1,16/25\).
+Cyclic invariance supplies a genuine unitary orbit by equal
+Grams. The displayed positive amplitude rows have all
+adjacent ratios 2 or \(1/2\), hence exactly saturate the
+first-step harmonic cost (\(2+1/2=2/r\)). Lemma~\ref{lem:collective}
+and the uniform upper expansion show that separating just
+the first copy, then using a collective remainder, has asymptotic
+ratio one. But the graph is a four-cycle and its distance-two
+overlap \(73/100\ne16/25=r^2\). Lemma~\ref{lem:metric}
+rejects full sequential ratio one; the liminf is strictly
+larger. Thus checking one separated copy does not decide the
+original asymptotic equality, even for cyclic states.
+
+\section{Exact arbitrary-phase equi-overlap prefactors}
+\begin{theorem}[Sharp all-phase family]\label{thm:phase}
+Take any normalized complex pure ensemble of \(m\ge2\) states,
+uniform prior, and \(|\Gamma_{ij}|=r\in(0,1)\) for all \(i\ne j\).
+There is no restriction on phases or ambient dimension. Then
+\[
+ \lim_{N\to\infty}E_N/r^{2N}=(m-1)/4,\qquad
+ \liminf_{N\to\infty}L_N/r^{2N}\ge(m-1)^2/4.
+\]
+If \(r\le1/(m-1)\), the local limit is exactly \((m-1)^2/4\), hence
+\[
+ \boxed{\displaystyle \lim_{N\to\infty}L_N/E_N=m-1.}
+\]
+In particular every regular \(d\)-simplex has limiting ratio \(d\).
+\end{theorem}
+\begin{proof}
+For unnormalized nonnegative prior \(p\), put
+\[
+ M=\sum_i p_i,\quad B(p)=\sum_{i<j}\sqrt{p_ip_j},\quad
+ U(p)=B(p)^2/M,\qquad
+ G(p)=\sum_{i<j}\frac{(p_ip_j)^2}{(p_i+p_j)^3}.
+\]
+Zero denominators mean zero. All unequal pairs are maximal in this
+section, so \(C(p)=\sum_{i<j}h(p_i,p_j)\). Completeness and
+effect-wise Cauchy--Schwarz give
+\(\sum_y B(p(y))\ge r B(p)\) and \(\sum_y M(p(y))=M(p)\).
+Weighted Cauchy--Schwarz gives the phase-independent contraction
+\begin{equation}\label{eq:Ustep}
+ \sum_y U(p(y))\ge r^2 U(p).
+\end{equation}
+At the uniform root \(U=(m-1)^2/4\).
+
+For a terminal prior write \(w\) for a largest label,
+\(a=\sqrt{p_w}\), \(b=\sum_{i\ne w}\sqrt{p_i}\), and
+\(X=\sum_{i<j,\ i,j\ne w}\sqrt{p_ip_j}\).
+Then \(B=ab+X\), \(B\le m^2M\), and \(a^2\le M\), hence
+\[
+ U\le b^2+2m^2X=V_0+2(1+m^2)X,\qquad V_0=M-p_w.
+\]
+The MAP error obeys \(V_0\le2C,\ V_0\le C+4G\).
+Indeed for \(a'=p_w\ge b'=p_i\),
+\(a'b'/(a'+b')\ge b'/2\), and its difference from \(b'\)
+is \(b'^2/(a'+b')\le4(a'b')^2/(a'+b')^3\).
+For every \(\delta>0\), the elementary pair inequality
+\[
+ \sqrt{uv}\le \delta(u+v)+
+      \delta^{-3}(uv)^2/(u+v)^3,\quad u,v\ge0,
+\]
+follows by splitting whether \(\sqrt{uv}/(u+v)\le\delta\).
+Summing only over minority pairs gives
+\(2X\le2\delta m V_0+2\delta^{-3}G\). Therefore
+\begin{equation}\label{eq:Uterm}
+ U\le (1+4\delta m(1+m^2))C+
+       (4+2\delta^{-3}(1+m^2))G.
+\end{equation}
+
+It remains to connect the finite-horizon harmonic and MAP optima
+without assuming an attained common infinite policy. In the pair
+notation of \eqref{eq:step}, the fourth term is \(Au^4\).
+For this \(r<1\) there are \(0\le\lambda<r^2\) and \(c<\infty\)
+such that \(v^4\le\lambda u^4+c(v-ru)^2\) for \(0\le u,v\le1/2\):
+choose \(\alpha>0\) with \((1+\alpha)^4r^4<r^2\); if
+\(|v-ru|\le\alpha ru\) use the first term, otherwise use
+\(v\le(1+\alpha^{-1})|v-ru|\) and \(|v-ru|\le1\).
+The harmonic deficit in \eqref{eq:step} gives
+\[
+ G_{k+1}\le\lambda G_k+c(C_{k+1}-r^2 C_k)
+\]
+in aggregate on every tree. Let \(F_k=r^{-2k}\inf C_k\),
+nondecreasing. By \eqref{eq:prefixlower},
+\(\liminf L_N/r^{2N}\ge\sup_k F_k\).
+If \(F_\infty=\sup F_k<\infty\), choose horizon-\(N\) trees
+with normalized harmonic terminal value at most \(F_N+1/N\).
+Their normalized \(c_k=C_k/r^{2k}\) are nondecreasing and
+at least \(F_k\). Writing \(g_k=G_k/r^{2k}\) gives
+\[
+ g_{k+1}\le(\lambda/r^2)g_k+c(c_{k+1}-c_k).
+\]
+Iterate and split increments at any fixed prefix \(J\).
+The early contribution decays exponentially, while the later
+one is at most \(c(F_N+1/N-F_J)\). Letting \(N\) then \(J\)
+tend to infinity gives \(g_N\to0\).
+By \(V_0\le C+4G\) the same near-optimal finite policies imply
+\begin{equation}\label{eq:Finfty}
+ \lim L_N/r^{2N}=F_\infty
+\end{equation}
+also with value \(+\infty\) if the monotone supremum diverges.
+Applying \eqref{eq:Ustep} and \eqref{eq:Uterm} to these
+near-optimal terminal priors yields, after taking limits,
+\(U(p^0)\le(1+4\delta m(1+m^2))F_\infty\).
+Let \(\delta\downarrow0\). This proves the lower for any phases and
+any overlap modulus \(r\).
+
+For the matching physical upper at \(r\le1/(m-1)\), choose
+\(x,y>0\) with \(x^2+y^2=1/(m-1)\), \(2xy=r\).
+For each ordered pair \(i\ne j\), make one amplitude row with
+entries \(x\) in column \(i\) and \(y\,\Gamma_{ij}/r\) in column
+\(j\), zero elsewhere. Reverse orientation supplies the other
+row with conjugate phase. The column squared norm is exactly
+\((m-1)(x^2+y^2)=1\), and the two rows contributing to entry
+\(ij\) sum to \(2xy\,\Gamma_{ij}/r=\Gamma_{ij}\).
+The Gram isometry realizes these rows by an ordinary POVM on
+the physical span, extended off that span by a complementary
+effect. Thus every outcome leaves two labels, with weights
+\(x^2/m,y^2/m\) or reversed. The summed binary harmonic mass
+after the first copy is
+\[
+ m(m-1)\frac{x^2y^2}{m(x^2+y^2)}
+     =r^2(m-1)^2/4.
+\]
+Rephasing one ket makes any binary overlap real without changing
+physical probabilities. The actual binary adaptive protocol
+\cite{acin} on the remaining \(N-1\) copies attains the binary
+collective error. By Lemma~\ref{lem:collective}, the local upper
+coefficient is therefore \((m-1)^2/4\), matching the lower.
+
+Lemma~\ref{lem:collective} also gives the asserted collective
+coefficient \(C_*=(m-1)/4\). In the uniform case its upper admits
+the simpler exact spectral construction: the actual tensor Gram
+\(A_N=I+R_N\) is PSD, with \(|(R_N)_{ij}|=r^N\) off diagonal.
+Its Hermitian square root gives amplitude rows. By the Rayleigh
+bound each eigenvalue \(1+\lambda\) differs from 1 by at most
+\(m^2r^N\); the scalar identity
+\[
+ \sqrt{1+\lambda}-1-\lambda/2
+   =-\tfrac12(\sqrt{1+\lambda}-1)^2
+\]
+gives offdiagonal remainder at most \(m^5 r^{2N}/2\) by unitary
+diagonalization. Choosing each row's own label yields the
+explicit actual upper
+\((m-1)(r^N/2+m^5r^{2N}/2)^2\), equally valid at singular Grams.
+This is the phase-general collective construction formalized below.
+\end{proof}
+
+In the earlier negative family \(\Gamma_{ij}=-r\) the Gram is
+\((1+r)I-r\mathbf1\mathbf1^\top\), whose positivity imposes exactly
+the small-overlap bound. Cyclic relabeling is an isometry, so
+these ensembles include the geometrically uniform family.
+The theorem now covers arbitrary phase patterns in that range,
+not just this example. Its \(m=2\) case is known binary equality;
+\(m=3,r=1/2\) includes the previously solved trine \cite{zhang}.
+For larger \(r\), the universal factor lower remains valid, but
+no equality claim is made.
+
+\begin{proposition}[Arbitrary-prior allocation bound]\label{prop:allocation}
+In the same all-equal-modulus ensemble, allow arbitrary prior \(p\).
+Define
+\[
+ J(p)=\inf_{\substack{a_{ij}\ge0,\ a_{ii}=0\\
+                         \sum_{j\ne i}a_{ij}=p_i}}
+        \sum_{i<j}\frac{p_ip_j}{a_{ij}+a_{ji}},
+\]
+with zero numerator contributing zero and positive numerator over
+zero denominator \(+\infty\). Then
+\(\liminf r^{-2N}L_N(p)\ge J(p)\).
+If \(r(m-1)\le1\), the local coefficient is finite and at most
+\((m-1)C(p)\).
+\end{proposition}
+\begin{proof}
+The allocation set is compact and admits finite cost by equal
+row splits; lower semicontinuity gives a minimizer. Aggregate
+the minimizing child allocations. For each pair, weighted
+Cauchy--Schwarz and the same one-copy fidelity inequality give
+\[
+ \sum_y \frac{p_i(y)p_j(y)}{a_{ij}(y)+a_{ji}(y)}
+ \ge \frac{r^2 p_i p_j}{\sum_y (a_{ij}(y)+a_{ji}(y))}.
+\]
+The zero cases are valid since \(r>0\) and the child costs are
+finite. Thus \(\sum_y J(p(y))\ge r^2J(p)\).
+For a measurable outcome space the same inequality follows
+by measurable approximate minimizers (finite dense rational
+row-split proportions suffice on positive support) and limits.
+For the two largest labels \(w,z\), allocate
+\((1-\delta)p_i\) of each top row to their mutual edge and
+split the balance evenly. All other rows split evenly.
+For mass \(e'\) outside the two labels the cost is bounded by
+\(C/(1-\delta)+m(m-1)e'/\delta\), \(0<\delta<1\).
+If \(p_z>0\), each exceptional \(j\) obeys
+\(G_{zj}\ge p_j^2/(8p_z)\) and \(p_z\le2C\);
+if \(p_z=0\) the exceptional mass is zero. Hence
+\(e'\le4(m-2)\sqrt{CG}\).
+Cauchy--Schwarz over terminal histories and the same fourth-cost
+argument in the theorem prove the lower after \(\delta\downarrow0\).
+Finally equal allocation \(p_i/(m-1)\) gives per-pair Gram blocks
+with overlap modulus \(r(m-1)\le1\). The optimal binary realization
+of each block gives first-step harmonic cost
+\(r^2(m-1)h(p_i,p_j)\); the identical boundary is immediate.
+All remaining posteriors are binary, proving the finite upper.
+\end{proof}
+
+
+\section*{Scope, prior work and verification status}
+The underlying discrimination model and binary and exponent
+results are credited above. The 2005 Vienna universal question
+in its ratio-one formulation has an earlier negative solution
+on trine. The present general theorem is an equality-versus-gap
+classification, not a determination of every possible
+non-unit coefficient or a first resolution claim for that
+universal conjecture. The algorithm uses finite
+semialgebraic tests and is not a useful numerical complexity
+bound. We make no assertion about mixed-state discrimination,
+repeatedly disturbing one identical system, or the
+unambiguous-discrimination objective.
+
+Bounded primary-literature searches for adaptive individual
+versus collective pure-state error prefactors, cyclically
+geometrically uniform ensembles, finite viability criteria
+and maximal-overlap graphs located the binary and exponent
+theorems, finite-copy and trine studies, zero-error online
+identification \cite{sentis}, the projective sequential stopping study \cite{fields}, and approximate finite-horizon
+dynamic programming \cite{jeong}, but no matching all-ensemble
+ratio-one classification or exact arbitrary-phase family.
+This is not an exhaustive priority assertion.
+
+This manuscript was developed with substantial AI assistance
+using OpenAI Codex under Jaime Nistal's research direction.
+Independent AI-assisted adversarial mathematical reviews
+checked the precise mathematical proofs and source scope.
+The full classification (Theorem~\ref{thm:main}) is not yet formally
+verified. The all-phase uniform theorem (Theorem~\ref{thm:phase})
+is independently replayed in Lean~4.36.0 with all twenty-four source
+modules, using standard axioms only:
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The two literal endpoints in namespace \texttt{PurePrefactor} are
+\texttt{pure\_equi\_matrix\_actual\_full} and
+\texttt{pure\_equi\_matrix\_actual\_all\_lower}.
+They use arbitrary finite complex positive-semidefinite complete
+POVM matrices, actual Born posterior updates, exact tensor powers and
+adaptive classical-history trees; two-way representation equality to
+amplitude measurements is proved. The extension to unrestricted
+ordinary outcome spaces is the mathematical rank-one/trace-density
+argument above. No kernel-check claim is made for the remaining
+classification or arbitrary-prior allocation proposition. We make no claim of external referee endorsement.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{bae} J. Bae, \emph{Individual measurement strategies on
+geometrically uniform states}, IQOQI Vienna Open Quantum Problems,
+Problem 31 (2005).
+\href{https://oqp.iqoqi.oeaw.ac.at/individual-measurement-strategies-on-geometrically-uniform-states}{Problem page}.
+\bibitem{eldar} Y. C. Eldar and G. D. Forney Jr.,
+On quantum detection and the square-root measurement,
+\emph{IEEE Trans. Inform. Theory} \textbf{47}, 858 (2001).
+\href{https://arxiv.org/abs/quant-ph/0005132}{arXiv:quant-ph/0005132}.
+\bibitem{acin} A. Ac\'in, E. Bagan, M. Baig, Ll. Masanes and
+R. Mu\~noz-Tapia, Multiple-copy two-state discrimination with
+individual measurements, \emph{Phys. Rev. A} \textbf{71},
+032338 (2005).
+\href{https://doi.org/10.1103/PhysRevA.71.032338}{DOI}.
+\bibitem{nair} R. Nair, S. Guha and S.-H. Tan,
+Realizable receivers for discriminating arbitrary coherent-state
+waveforms and multi-copy quantum states near the quantum limit,
+\emph{Phys. Rev. A} \textbf{89}, 032318 (2014).
+\href{https://arxiv.org/abs/1212.2048}{arXiv:1212.2048}.
+\bibitem{montanaro} A. Montanaro, A lower bound on the
+probability of error in quantum state discrimination,
+IEEE Information Theory Workshop (2008).
+\href{https://arxiv.org/abs/0711.2012}{arXiv:0711.2012}.
+\bibitem{zhang} Y. Zhang, \emph{The error prefactor for sequential
+discrimination of trine states}, author manuscript v1.1,
+5 November 2026.
+\href{https://yuxuanzhang1995.github.io/assets/pdf/agentic/trine-error-prefactor-v1.1.pdf}{Manuscript}.
+\bibitem{sentis} G. Sent\'is, E. Mart\'inez-Vargas and
+R. Mu\~noz-Tapia, Online identification of symmetric pure states,
+\emph{Quantum} \textbf{6}, 658 (2022).
+\href{https://doi.org/10.22331/q-2022-02-21-658}{DOI}.
+\bibitem{fields} G. Fields, N. Sangwan, J. Postlewaite, S. Guha
+and T. Javidi, Sequential hypothesis testing of quantum states,
+IEEE ITW, 372--377 (2024).
+\href{https://doi.org/10.1109/ITW61385.2024.10807030}{DOI}.
+\bibitem{jeong} J. Jeong, D. Ji, H. Jang and K. Jeong,
+Projected dynamic programming for sequential quantum state
+discrimination (2026).
+\href{https://arxiv.org/abs/2604.15393}{arXiv:2604.15393}.
+\end{thebibliography}
+\end{document}
