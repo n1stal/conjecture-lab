@@ -163,6 +163,10 @@ theorem adaptive_three_PR :
           fun ss => .leaf (SameOrderBox.BodorThreePR.cycleLabel 1 ss.2 tt.2)),?_⟩
       simp [SameOrderBox.BodorThreePR.dim,
         show (1:ZMod 2) ≠ 0 by decide]
+      split_ifs with h
+      · change (1:ZMod 2)=0 at h
+        exact False.elim ((by decide : (1:ZMod 2)≠0) h)
+      · rfl
   · intro x y a b
     simpa [P,SameOrderBox.BodorThreePR.good] using
       SameOrderBox.BodorThreePR.actual_trial_mass x y a b
