@@ -4,6 +4,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 
 | Branch | Source commit |
 | --- | --- |
+| <code>palomar/preflight-a38-newton-20261204</code> | [ab3dc27](https://github.com/n1stal/conjecture-lab/tree/ab3dc274a39f0982475c73ca3077025f01cac033) |
 | <code>palomar/preflight-abdallah-hrr</code> | [91643a9](https://github.com/n1stal/conjecture-lab/tree/91643a91c4efed3099d2067206ab6106d8567d8a) |
 | <code>palomar/preflight-abelian-dichotomy</code> | [552cc5b](https://github.com/n1stal/conjecture-lab/tree/552cc5bcab7779a2aeaa4709489a90bdfd956d6b) |
 | <code>palomar/preflight-abms-spectral-20261203</code> | [8331bc4](https://github.com/n1stal/conjecture-lab/tree/8331bc4520cd913083b6597d58aeb7ec9c20340c) |
@@ -31,7 +32,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-cape-v3</code> | [a3ff3c5](https://github.com/n1stal/conjecture-lab/tree/a3ff3c58d1ba1027493b9797c3257cc7f2d839f3) |
 | <code>palomar/preflight-cardoso</code> | [4eb474b](https://github.com/n1stal/conjecture-lab/tree/4eb474bdc2dd04c58328a93b948e8361d768e0d5) |
 | <code>palomar/preflight-cardoso-recognition</code> | [8d5feb6](https://github.com/n1stal/conjecture-lab/tree/8d5feb6f5d8e2d2e0697a8dea3de43e50a5b7df5) |
-| <code>palomar/preflight-causal-group-20261204</code> | [b5db4d6](https://github.com/n1stal/conjecture-lab/tree/b5db4d6ec4ffaa595b3807bf80dbe1e36bc04f50) |
+| <code>palomar/preflight-causal-group-20261204</code> | [75960fa](https://github.com/n1stal/conjecture-lab/tree/75960fabbffad235ccace28eacf7f03b8e3d2e82) |
 | <code>palomar/preflight-cazenave-c2</code> | [2a5b608](https://github.com/n1stal/conjecture-lab/tree/2a5b608164c4579d7816f2fc9e15332b0321527f) |
 | <code>palomar/preflight-cazenave-rank</code> | [b3df77d](https://github.com/n1stal/conjecture-lab/tree/b3df77d871e2ef0702b26219c9bc060c37897c32) |
 | <code>palomar/preflight-cbl</code> | [ceb1b77](https://github.com/n1stal/conjecture-lab/tree/ceb1b771efae3f604313a789495fb840acccbb52) |
@@ -85,7 +86,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-gisin-isolated-20261203</code> | [33a1641](https://github.com/n1stal/conjecture-lab/tree/33a1641c20f28120909864f22635426e59e4e357) |
 | <code>palomar/preflight-gisin-one-pr-20261203</code> | [2859da7](https://github.com/n1stal/conjecture-lab/tree/2859da7d015f059c0c96586b634c1bdc24d0555e) |
 | <code>palomar/preflight-gisin-v2-20261203</code> | [7e15c2f](https://github.com/n1stal/conjecture-lab/tree/7e15c2f657d6010c46497105ee3bcbfc8cc61791) |
-| <code>palomar/preflight-gowers-horn-20261204</code> | [742187b](https://github.com/n1stal/conjecture-lab/tree/742187b4497c24cca316a746dea41dd89d447cc0) |
+| <code>palomar/preflight-gowers-horn-20261204</code> | [98d3b98](https://github.com/n1stal/conjecture-lab/tree/98d3b9811337b03b8b099719ce57afedc575296c) |
 | <code>palomar/preflight-grid-cayley</code> | [65c236d](https://github.com/n1stal/conjecture-lab/tree/65c236d2cb5c414a8404611b7e7d9645f002332b) |
 | <code>palomar/preflight-guiduli</code> | [1f2824b](https://github.com/n1stal/conjecture-lab/tree/1f2824b9725c6eb76f2f5fbe89644023cc6ba81f) |
 | <code>palomar/preflight-guiduli-v2</code> | [2e1b4b5](https://github.com/n1stal/conjecture-lab/tree/2e1b4b5b6d56b9394d291cbfe266f32e1414facf) |
