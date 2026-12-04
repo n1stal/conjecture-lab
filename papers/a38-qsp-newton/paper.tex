@@ -2,19 +2,20 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two obstructions to zero-start symmetric quantum signal processing iterations},pdfauthor={Jaime Nistal}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
 \newcommand{\supnorm}[1]{\left\|#1\right\|_\infty}
-\title{Symmetric quantum signal processing: undamped Newton fails at arbitrarily small target norm}
+\title{Two obstructions to zero-start symmetric quantum signal processing iterations}
 \author{Jaime Nistal\\\small Conjecture Lab\\\small AI-assisted proof by OpenAI Codex}
 \date{4 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-The zero-start Newton iteration for symmetric quantum signal processing has been observed to converge rapidly, including near the admissibility boundary, but a general convergence guarantee is open. We construct, for every $\varepsilon>0$, a real even polynomial of exact finite degree with uniform norm below $\min\{\varepsilon,1\}$ for which the second undamped Newton update does not exist. The first update is unique and takes the algorithm to phases whose physical response saturates at $1$ at a specified interior evaluation point. There, the evaluation functional annihilates the Jacobian image but not the required Newton residual. Thus the obstruction is an inconsistent exact linear system, not numerical ill-conditioning. Rudin--Shapiro signs keep the targets uniformly small; finite, uniformly bounded odd sine polynomials generate the sideband phases that reverse negative carrier rotations. The full main theorem, including the physical matrix product, Chebyshev coefficient map, and actual Fr\'echet derivative, is verified in Lean. In particular, no positive degree-independent uniform-norm ball can guarantee convergence of this undamped iteration. The result concerns the Newton algorithm, not the separate fixed-point iteration or adaptive globalization methods.
+The zero-start Newton iteration for symmetric quantum signal processing has been observed to converge rapidly, including near the admissibility boundary, but a general convergence guarantee is open. We construct, for every $\varepsilon>0$, a real even polynomial of exact finite degree with uniform norm below $\min\{\varepsilon,1\}$ for which the second undamped Newton update does not exist. The first update is unique and takes the algorithm to phases whose physical response saturates at $1$ at a specified interior evaluation point. There, the evaluation functional annihilates the Jacobian image but not the required Newton residual. Thus the obstruction is an inconsistent exact linear system, not numerical ill-conditioning. Rudin--Shapiro signs keep the targets uniformly small; finite, uniformly bounded odd sine polynomials generate the sideband phases that reverse negative carrier rotations. The full main theorem, including the physical matrix product, Chebyshev coefficient map, and actual Fr\'echet derivative, is verified in Lean. In particular, no positive degree-independent uniform-norm ball can guarantee convergence of this undamped iteration. We also prove a different obstruction for the separate fixed-point iteration: a strictly admissible degree-six target whose zero-start iterates stay separated from the maximal physical solution, even modulo phase periods. This second theorem uses connected attractive basins and an exact finite integer winding certificate. Both complete theorems, including the literal maximal complementary factor and all exact integer arithmetic, have been independently replayed in Lean from source. Neither result excludes successful globalization or a different nonmaximal representation.
 \end{abstract}
 
 \section{The algorithm and the negative answer}
@@ -202,11 +203,216 @@ Because $m$ is a multiple of four, $W^m=\pm I$. Also $\phi_0=c_0/2=0$. It follow
 \]
 The zero-start differential established above gives the unique first update $\Phi_1=c/2$. The target satisfies $f(1/\sqrt2)<1$, so Lemma~\ref{lem:obstruction} makes the second update inconsistent. This completes the proof of Theorem~\ref{thm:main}.
 
+\section{Fixed-point iteration: the maximal solution can fail at degree six}
+
+The separate zero-start fixed-point method of Dong, Lin, Ni and Wang~\cite{infinite} is provably convergent to the maximal choice in a coefficient $\ell^1$ ball. Open Quantum Problems A38 also asks about convergence to this choice beyond that small-coefficient guarantee. Numerical failures have been reported in~\cite{dlnw,niying}; we give a rigorous obstruction even after identifying phase periods.
+
+\begin{theorem}[Failure to approach the physical maximal branch]\label{thm:fpi}
+There exists a real even polynomial $f$ of exact degree six with $\supnorm f<1$ on $[-1,1]$ such that the actual symmetric-QSP fixed-point iteration
+\[
+ \Phi^{(0)}=0,\qquad
+ \Phi^{(n+1)}=\Phi^{(n)}+\tfrac12\big(c-F_3(\Phi^{(n)})\big)
+\]
+stays a strictly positive distance from every period representative of the positive-outer-factor maximal solution. In fact no subsequence of its complete physical matrix functions $U_3(\cdot,\Phi^{(n)})$ converges pointwise to that maximal matrix function.
+\end{theorem}
+
+The conclusion is stronger than failure of the literal unwrapped phase vector to converge. It does \emph{not} rule out small residuals or convergence to a physically different, nonmaximal representation. The proof certifies a winding event for one explicit rational target in a connected family and infers a maximal-branch obstruction at some target in that family, not necessarily at the rational endpoint.
+
+\subsection{The maximal path}
+
+Write $p=2\Phi$ and, in this section, $F(p)=F_3(p/2)$. For $0\le\alpha<\pi/6$ put
+\[
+ r(\alpha)=(\alpha,-2\alpha,2\alpha,2\alpha),\qquad
+ c(\alpha)=F(r(\alpha)).
+\]
+With $S=\sin\alpha$ and $C=\cos\alpha$, the actual coefficients are
+\begin{align}
+ b=c_3&=2SC^6,\qquad c_1=-b,\\
+ d=c_2&=2(SC^6+3S^3C^4),\\
+ c_0&=SC^6-S^3C^4+S^5C^2-S^7. \label{eq:fpi-coeff}
+\end{align}
+In particular $c_0+c_2=A=\sin(3\alpha)$, and the degree is exactly six for $\alpha>0$.
+
+We first establish strict admissibility and the maximal choice. In the $X$ eigenbasis, let $z=e^{2i\theta}$. After removal of the outer signal powers, the physical product has factors
+\[
+ M_j(z)=
+ \begin{pmatrix}
+ \cos\beta_j&i\sin\beta_j z^{-j}\\
+ i\sin\beta_j z^j&\cos\beta_j
+ \end{pmatrix},
+ \qquad j=-3,\ldots,3,
+\]
+in ascending update order (the descending matrix product), where $\beta_0=p_0$ and $\beta_{\pm j}=p_j/2$ for $j>0$. The first column $(a,i\widetilde b)$ is updated by
+\[
+ a'=\cos\beta_j\,a-\sin\beta_jz^{-j}\widetilde b,\qquad
+ \widetilde b'=\cos\beta_j\,\widetilde b+\sin\beta_j z^ja.
+ \label{eq:fpi-laurent}
+\]
+This follows directly by conjugating the signal matrix to diagonal form and pulling its powers out of the palindromic product. The initial column is $(1,0)$. On the reference path the seven pulse angles are $\alpha$ times the signs
+$+,+,-,+,-,+,+$. Setting $X_0=(S/C)^2$, the exact finite expansion is
+\[
+ a(z)=C^7P_6(X_0,z^{-1}),
+\]
+where (suppressing $X_0$ in the argument)
+\begin{align*}
+P_6(z)={}&1+2X_0z-(X_0+2X_0^2)z^2+4X_0^2z^3\\
+ &+(X_0-3X_0^2-3X_0^3)z^4-(2X_0+4X_0^2)z^5-X_0z^6.
+\end{align*}
+The symmetric Laurent coefficients of $\widetilde b/C^7$ are
+$q-q^3+q^5-q^7$ at zero, $-q$ at $\pm1$, $q+3q^3$ at $\pm2$, and $q$ at $\pm3$, where $q=S/C$. The response is $\widetilde b$ on the unit circle, yielding~\eqref{eq:fpi-coeff}.
+
+\begin{lemma}[Explicit maximal factor]\label{lem:fpi-outer}
+For $0\le X_0<1/3$, $P_6(X_0,z)$ has no zero in $|z|\le1$.
+\end{lemma}
+\begin{proof}
+For a real polynomial $P$ of assigned degree $n$, let $P^\#_n$ be coefficient reversal. Suppose $a_0>|a_n|$, $k>0$, and
+\[
+ a_0P-a_nP^\#_n=kQ
+\]
+for a polynomial $Q$ of assigned degree $d<n$ which is nonzero on the closed disk and satisfies $|Q^\#_d|\le|Q|$ there. Reverse the identity through degree $n$. Since $Q^\#_n=z^{n-d}Q^\#_d$, solving the two linear equations gives
+\begin{align*}
+ (a_0^2-a_n^2)P&=k(a_0Q+a_nQ^\#_n),\\
+ (a_0^2-a_n^2)P^\#_n&=k(a_0Q^\#_n+a_nQ).
+\end{align*}
+The first right-hand side is nonzero by $a_0>|a_n|$ and $|Q^\#_n|\le|Q|$. The squared norms of the two bracketed terms differ by
+$(a_0^2-a_n^2)(|Q|^2-|Q^\#_n|^2)\ge0$. Thus $P$ inherits zero-freeness and the reversal inequality.
+
+The explicit sequence of reductions from $P_6$ is
+\begin{align*}
+ P_5={}&1-X_0+(2X_0-4X_0^2)z-(X_0+3X_0^3)z^2
+       +4X_0^2z^3+(X_0-5X_0^2)z^4-2X_0z^5,\\
+ P_4={}&1+2X_0z-(X_0+X_0^2)z^2+2X_0^2z^3+X_0z^4,\\
+ P_2={}&1+2X_0z-X_0z^2,\qquad P_1=1-X_0+2X_0z,\qquad P_0=1.
+\end{align*}
+The factors $k$ in the five identities are respectively
+$1+X_0$, $(1+X_0)(1-3X_0)$, $1-X_0^2$, $1+X_0$, and $(1+X_0)(1-3X_0)$.
+They are positive, and the constant coefficient strictly dominates the absolute top coefficient in each reduction. Direct polynomial expansion verifies the identities; starting at $P_0=1$ proves the claim.
+\end{proof}
+
+Here $X_0<1/3$ because $\alpha<\pi/6$. Therefore $a(z)$ is zero-free on $|z|\ge1$, including infinity, and has positive constant coefficient $C^7$. Physical unitarity gives $|\widetilde b|^2+|a|^2=1$ on the circle. The real polynomial is strictly below one in absolute value, uniformly by compactness. In the complementary coordinates of the physical matrices, $z^3a(z)=A_{\mathrm{phys}}+iB_{\mathrm{phys}}$, where $A_{\mathrm{phys}}=\operatorname{Re}U_{00}$ and $B_{\mathrm{phys}}=\operatorname{Im}U_{01}$. The polynomial $z^6a(z)$ has positive leading coefficient and all its zeros strictly inside the disk. This is the source maximal convention of Wang, Dong and Lin~\cite[Sec.~4.2, Lemmas 18--19]{maximal}; in their signal variable $w=e^{i\theta}$, $z=w^2$. Passing to the real-response convention by adding $\pi/4$ to both outer phases changes the real target to $-f$ while retaining this complementary pair. The positive exterior outer factor is equivalently unique: the ratio of any two such factors with the same modulus, and its inverse, are analytic and zero-free on the exterior disk including infinity; the maximum modulus principle and the positive normalization give ratio one. Thus the reference is the physical maximal choice in the imaginary convention used by FPI.
+
+\subsection{Exact physical phase uniqueness}
+
+For clarity, one can prove the required phase equivalence directly in the same polynomial coordinates used for the coefficient map. Put $t=\cos2\theta$. At length $m$ write the physical matrix as
+\[
+ U_m=a_m(t)I+i b_m(t)Z+i\sin(2\theta)\,d_m(t)X
+\]
+with real polynomials $\deg a_m,\deg b_m\le m$ and $\deg d_m\le m-1$. These degree bounds and the recurrence follow from the literal matrices: the signal update sends $(a,b,d)$ to
+\[
+ (t a-(1-t^2)d,\ b,\ a+td),
+\]
+then the phase update rotates $(a,b)$ by the doubled reduced phase $p_m$ and leaves $d$ unchanged. Define $L_m=[t^{m-1}]d_m$ for $m\ge1$. Since the new first signal coordinate equals $t$ times the new third coordinate minus the previous third coordinate, its top coefficient is $L_m$, and the previous $b$ has degree at most $m-1$. Consequently
+\[
+ [t^m]a_m=\cos p_m\,L_m,\qquad
+ [t^m]b_m=\sin p_m\,L_m,\qquad
+ L_{m+1}=(1+\cos p_m)L_m,\quad L_1=\cos p_0.
+\]
+All these leading third-coordinate coefficients are positive on the reference path. Equality of complete physical matrix functions implies equality of the three polynomials (for the third, divide by the nonzero sine on an open interval). The top identities recover both $\cos p_m$ and $\sin p_m$. The two rotations are invertible, so one strips the last phase and signal, and repeats. At length zero one recovers $\cos p_0,\sin p_0$. Therefore equality with the reference holds precisely for $p=r(\alpha)+2\pi k$, $k\in\mathbb Z^4$. The converse is immediate from the doubled-phase trigonometric recurrence.
+
+\subsection{A connected family of attractive maximal lifts}
+
+For an arbitrary doubled vector put
+\[
+ E=p_0+p_2,\quad O=p_1+p_3,\quad u=p_3,\quad w=p_2.
+\]
+The target endpoint sums satisfy $c_0+c_2=A$ and $c_1+c_3=0$. At $t=\pm1$ the physical responses are $\sin(E\pm O)$, so $O=0$ is invariant from zero. In these coordinates the actual recurrence is exactly
+\begin{align}
+ E'&=E+A-\sin E,\nonumber\\
+ u'&=u+b-G_3(E,u,w),\label{eq:reduced-fpi}\\
+ w'&=w+d-G_2(E,u,w).\nonumber
+\end{align}
+where
+\begin{align*}
+ G_3&=\tfrac14\sin u(1+\cos u)\cos(E-w)(1+\cos w),\\
+ G_2&=\tfrac12\big[\sin^2u(1+\cos w)\sin(E-w)
+                    +(1+\cos u)\sin w\cos(E-w)\big].
+\end{align*}
+The stated coefficients follow by expanding the degree-three recurrence at $p=(E-w,-u,w,u)$ and converting powers of $t$ with the Chebyshev identities. They are exact, not approximations. The maximal root in $(E,u,w)$ is $R(\alpha)=(3\alpha,2\alpha,2\alpha)$.
+
+Differentiating at this root and simplifying the double-angle identities gives
+\[
+ \partial_uG_3=C^5(2\cos2\alpha-1),\quad
+ \partial_wG_3=0,\quad
+ \partial_wG_2=C^3(2\cos2\alpha-1).
+\]
+The derivative of~\eqref{eq:reduced-fpi} in $(E,u,w)$ is lower triangular with diagonal
+\[
+ 1-\cos3\alpha,\quad
+ 1-C^5(2\cos2\alpha-1),\quad
+ 1-C^3(2\cos2\alpha-1).
+\]
+All three entries are in $[0,1)$ for $0\le\alpha<\pi/6$. Multiplying coordinates successively by $1,\rho,\rho^2$ with sufficiently small $\rho>0$ makes the absolute row sums strictly below one, hence the derivative has strict contraction norm in the scaled sup norm. By continuity it is a contraction on a small ball. Since the derivative of the update is independent of the additive target $(A,b,d)$, this contraction persists uniformly for nearby targets around their continuous roots. It also holds after arbitrary shifts by $2\pi\mathbb Z^3$. Thus every maximal lift is locally attracting. Each parameter basin whose zero-start orbit converges to a particular maximal lift is relatively open: some finite iterate enters the uniform contraction ball, and every finite iterate depends continuously on $\alpha$.
+
+\subsection{An exactly certified winding event}
+
+Take
+\[
+ \sin\alpha_*=\frac{534000}{1071289},\qquad
+ \cos\alpha_*=\frac{928711}{1071289}.
+\]
+These positive rational coordinates have squared sum one and satisfy
+$3\sin^2\alpha_*<\cos^2\alpha_*$ by integer arithmetic, so $0<\alpha_*<\pi/6$. Equivalently $\alpha_*=2\arctan(267/1000)$. The three target numbers $(A,b,d)$ are rational by~\eqref{eq:fpi-coeff}; their common denominator and numerators are
+\begin{center}\small
+\begin{tabular}{lr}
+denominator&1619371602570492876653104726074972666617929\\
+$A$&1619348730390548739480755322699225025122000\\
+$b$&685259065779284046900294049669270016748000\\
+$d$&1364927936752672802751311262703654016748000
+\end{tabular}
+\end{center}
+The accompanying exact integer certificate evaluates 554 iterations. The top-coordinate approximation is
+\[
+ 6.741312425596120681216214\ldots>6.4.
+\]
+Here the displayed decimal is only a convenient description; the actual last comparison is an integer inequality. We give the complete error justification.
+
+Use common scale $Q=10^{700}$ and Euclidean floor division by positive divisors. For each integer angle numerator $h$ the trigonometric approximations are computed by backward Horner evaluation of the degree 600 (cosine) and 601 (sine) Taylor sums. For $\delta\in\{0,1\}$, initialize $H=Q$ and, for $k=299,\ldots,0$, replace
+\[
+ H\ \longleftarrow\ Q+
+ \left\lfloor\frac{-h^2H}{Q^2(2k+\delta+1)(2k+\delta+2)}\right\rfloor.
+\]
+The returned cosine is $H$ for $\delta=0$; the sine is $\lfloor hH/Q\rfloor$ for $\delta=1$. All four integer angle numerators $E,u,w,E-w$ in every one of the 554 updates are checked to have absolute value at most $8Q$. On $|x|\le8$, a Horner multiplier is at most $32$, and at most $1/2$ for $k\ge6$. Each scale-rounding error is at most $1/Q$. The backward budgets
+\[
+ B_k=\frac{2\cdot65^{\max(0,6-k)}}{Q}
+\]
+satisfy $Q^{-1}+(x^2/((2k+\delta+1)(2k+\delta+2)))B_{k+1}\le B_k$. Thus the Horner accumulator error at zero is at most $2\cdot65^6/Q$. The final sine multiplication amplifies this by at most eight with one extra rounding. The infinite-series tail is bounded by
+\[
+ \frac{2\cdot8^{602+\delta}}{(602+\delta)!}<Q^{-1},
+\]
+the final inequality being a literal integer comparison. Hence each sine and cosine error is below $10^{13}/Q$.
+
+Round the target rationals at scale $Q$. If $(s_u,c_u),(s_w,c_w),(s_a,c_a)$ are the integer trig pairs for $u,w,E-w$, respectively, the integer function values are
+\begin{align*}
+ I_3&=\left\lfloor\frac{s_u(Q+c_u)c_a(Q+c_w)}{4Q^3}\right\rfloor,\\
+ I_2&=\left\lfloor\frac{s_u^2(Q+c_w)s_a+Q(Q+c_u)s_wc_a}{2Q^3}\right\rfloor.
+\end{align*}
+Use the corresponding integer sine of $E$ and perform the updates~\eqref{eq:reduced-fpi} by addition and subtraction. A telescoping product bound gives at most $4\cdot3^3$ times the factor error for each four-factor term, since exact and approximate factors have absolute value at most three. Including the divisors, final truncations and target rounding, the total local update error is below $10^{20}/Q$.
+
+For the actual real map, the $G_3$ derivative absolute-coordinate bounds are $(1,2,2)$ and the $G_2$ bounds are $(2,3,4)$, directly from their displayed products and $|\sin|,|\cos|\le1$. Thus the update has global sup-norm Lipschitz constant at most $10$. Inductively the actual state and integer approximation after $n$ steps differ by at most
+\[
+ (10^n-1)\,\frac{10^{20}}{Q}.
+\]
+At $n=554$ this is below $10^{-100}$. The exact certificate checks the integer angle bounds and every step with these formulas; the final integer inequality is $10u_{\rm int}>64Q$. Therefore the actual top coordinate after step 554 is strictly above $2\pi$. A separate forward-Taylor-plus-double-angle certificate and a full Laurent-matrix evaluation independently reproduce the winding event.
+
+\subsection{Connectedness excludes maximal convergence}
+
+For every real input $|G_3(E,u,w)|\le|\sin u|$. If $u\ge2\pi$ and $b>0$, then
+\[
+ u'\ge u+b-|\sin u|\ge2\pi+b,
+\]
+using the global 1-Lipschitz sine function and $\sin2\pi=0$. Thus this half-line is forward invariant. At the certified endpoint the literal zero-start orbit cannot converge to the root $R(\alpha_*)$, which has top coordinate below $\pi/3$.
+
+Suppose that for \emph{every} parameter in $[0,\alpha_*]$ the orbit gets arbitrarily close at some iteration to a maximal lattice representative in $(E,u,w)$. For a fixed parameter, local attraction gives a positive-radius neighborhood of the maximal root which forces convergence when entered. Periodicity gives exactly the same radius about every lattice lift. Arbitrarily close approach therefore forces convergence to one particular literal lift. The disjoint attraction basins then cover the connected interval. They are relatively open by the argument above. The zero-lift basin contains $\alpha=0$, but not $\alpha_*$, which is impossible for a disjoint open partition. Consequently some $\alpha>0$ has a positive separation from all the maximal lattice lifts at \emph{every} iteration.
+
+The continuous map $p\mapsto(p_0+p_2,p_3,p_2)$ takes the four-dimensional maximal lattice to this three-dimensional one, so the same positive separation (with an inessential factor change) holds in the original reduced phases. Finally reduce each original phase modulo $\pi$ into the compact box $[0,\pi]^4$. If any subsequence of full physical matrices converged pointwise to the maximal matrix, a further subsequence of these representatives would converge in the box. Continuity of the physical matrices would force its limit to represent the maximal physical matrix. The phase uniqueness already proved makes that limit a maximal lattice representative, contradicting positive separation. This completes the proof of Theorem~\ref{thm:fpi}.
+
 \section{Scope and verification}
 
-The obstruction is exact and concerns the original zero-start, undamped Newton step on real reduced Chebyshev coefficients; no floating-point calculation, Jacobian tolerance or alternative ansatz is used. In particular, increasing arithmetic precision cannot repair the inconsistent second system. The construction may have very large degree as the target norm decreases, which is sufficient to disprove a degree-independent uniform-norm convergence guarantee. We make no claim about a minimal degree of failure.
+The Newton obstruction is exact and concerns the original zero-start, undamped Newton step on real reduced Chebyshev coefficients; no floating-point calculation, Jacobian tolerance or alternative ansatz is used. In particular, increasing arithmetic precision cannot repair the inconsistent second system. The construction may have very large degree as the target norm decreases, which is sufficient to disprove a degree-independent uniform-norm convergence guarantee. We make no claim about a minimal degree of failure.
 
-Prior work established convergence of a fixed-point method in a small coefficient-norm regime~\cite{infinite}. Other QSP synthesis procedures have provable guarantees; see for example~\cite{factor}. These different methods and norms do not conflict with this counterexample. The Newton paper reports strong empirical behavior, rather than asserting a proved universal guarantee. The result here answers the subsequent open guarantee question. A bounded targeted literature review found no earlier counterexample with this arbitrary-small-norm property; this is not an absolute priority claim.
+Prior work established convergence of a fixed-point method in a small coefficient-norm regime~\cite{infinite}. Theorem~\ref{thm:fpi} concerns precisely the maximal convergence question outside that sufficient coefficient regime, not failure of every representation. Other QSP synthesis procedures have guarantees, e.g.~\cite{factor}. These different methods and norms do not conflict with this counterexample. The Newton paper reports strong empirical behavior, rather than asserting a proved universal guarantee. The result here answers the subsequent open guarantee question. A bounded targeted literature review found no earlier counterexample with this arbitrary-small-norm property; this is not an absolute priority claim. 
+
+The prior numerical FPI failure is also documented in Wang's 2024 dissertation~\cite[Chapter~5, Fig.~5.1]{wangthesis}; we do not claim its first observation.
 
 The accompanying complete Lean development uses the literal complex $2\times2$ matrices, the palindromic product, the actual even Chebyshev polynomials, and Fr\'echet derivatives of the actual coefficient map. The finite sampling inverse is proved from distinct nodes and the polynomial degree bound, not assumed. The carrier and sine-block bounds and all rotation identities are strict Lean theorems. Its main endpoint is
 \begin{center}
@@ -214,7 +420,13 @@ The accompanying complete Lean development uses the literal complex $2\times2$ m
 \end{center}
 For every $\varepsilon>0$, the checked statement includes the exact degree, evenness, target bound, actual first derivative and first iterate uniqueness, physical saturation, and the inconsistency of every possible next Newton update. The finite-dimensional matrices and polynomial/derivative definitions are not surrogate tests.
 
-The supporting source-only replay uses Lean 4.36.0 and the pinned Mathlib revision
+The complete fixed-point companion is also verified in Lean. Its endpoint is
+\begin{center}
+\texttt{A38FPI.fpi\_failure\_physical\_maximal\_degree\_six}.
+\end{center}
+The strict statement includes the actual admissible even degree-six polynomial; a literal complex polynomial with positive real leading coefficient and no roots outside the open unit disk; the actual fixed-point trajectory; uniform positive distance from every phase-period representative; and nonconvergence of every subsequence of the complete physical matrices to the maximal physical matrix polynomial. An independent raw statement is verified as \texttt{A38FPIRegistry.palomar\_fpi\_result}, using the literal complex matrix recursion and the unique coefficient map defined by response synthesis, rather than auxiliary proof definitions. All 554 integer steps, 2216 trigonometric-pair equalities, finite argument bounds, and infinite-series error estimates are ordinary-kernel checked. The two theorems were replayed together from 63 source modules in a fresh object directory. No numerical oracle or unchecked native computation is used.
+
+The grouped source-only replay uses Lean 4.36.0 and the pinned Mathlib revision
 \begin{center}\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.\end{center}
 The only axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Independent checks of the sideband construction, matrix phase ordering, and statement scope accompany the source. The proof and formalization were developed and cross-checked using OpenAI Codex research agents; the human-facing writeup is provided alongside the exact proof for inspection.
 
@@ -224,6 +436,9 @@ The only axioms are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quo
 \bibitem{oqp} Open Quantum Problems, problem A38. \url{https://openquantumproblems.com/p/A38}.
 \bibitem{rudin} W. Rudin, Some theorems on Fourier coefficients. \emph{Proc. Amer. Math. Soc.} 10 (1959), 855--859.
 \bibitem{infinite} Y. Dong, L. Lin, H. Ni and J. Wang, Infinite quantum signal processing. \emph{Quantum} 8 (2024), 1558. \href{https://doi.org/10.22331/q-2024-12-10-1558}{doi:10.22331/q-2024-12-10-1558}; \href{https://arxiv.org/abs/2209.10162v3}{arXiv:2209.10162v3}.
+\bibitem{maximal} J. Wang, Y. Dong and L. Lin, On the energy landscape of symmetric quantum signal processing. \emph{Quantum} 6 (2022), 850. \href{https://doi.org/10.22331/q-2022-11-03-850}{doi:10.22331/q-2022-11-03-850}; \href{https://arxiv.org/abs/2110.04993v2}{arXiv:2110.04993v2}.
+\bibitem{niying} H. Ni and L. Ying, Fast Phase Factor Finding for Quantum Signal Processing, \href{https://arxiv.org/abs/2410.06409}{arXiv:2410.06409v2}.
 \bibitem{factor} M. Alexis, L. Lin, G. Mnatsakanyan, C. Thiele and J. Wang, Infinite quantum signal processing for arbitrary Szeg\H{o} functions. \emph{Commun. Pure Appl. Math.} 79 (2026), 123--174. \href{https://doi.org/10.1002/cpa.70007}{doi:10.1002/cpa.70007}; \href{https://arxiv.org/abs/2407.05634v3}{arXiv:2407.05634v3}.
+\bibitem{wangthesis} J. Wang, Mathematical Aspects of Quantum Signal Processing. Ph.D. thesis, University of California, Berkeley, 2024, Chapter 5. \href{https://escholarship.org/uc/item/7px7r53c}{eScholarship item 7px7r53c}.
 \end{thebibliography}
 \end{document}
