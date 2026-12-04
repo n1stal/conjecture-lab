@@ -21,6 +21,9 @@ A registry listing is not independent human peer review.
 - [Dong, Lin, Ni and Wang](https://arxiv.org/abs/2307.12468v1) — Exact symmetric QSP algorithm and definitions. Algorithm 3.1, physical phase convention and coefficient map; prior ℓ¹ guarantees credited.
 - [Open Quantum Problems](https://openquantumproblems.com/p/A38) — A38 question catalogue. Newton-only scope, no FPI claim.
 
+## Earlier verified versions
+- Independent hosted comparison of the literal Newton convergence counterexample: [proof](https://github.com/n1stal/conjecture-lab/blob/ab3dc274a39f0982475c73ca3077025f01cac033/PalomarPackages/A38QSPNewton/ORIGINAL-README.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/47277406440)
+
 ## Lean declarations
 
 - `A38.newton_failure_arbitrarily_small`

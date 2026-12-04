@@ -20,6 +20,9 @@ A registry listing is not independent human peer review.
 - [Timothy Gowers](https://gowers.wordpress.com/2016/02/13/func3-further-strengthenings-and-variants/) — Original 2016 Polymath FUNC3 question. Full one-disjunction case, not unrestricted Frankl.
 - [V. Lozin and V. Zamaraev](https://doi.org/10.1016/j.jcta.2023.105818) — Related prior Horn Boolean function approach. 2024 quadratic-implicant/submodular case is distinct from arbitrary disjunction lengths here.
 
+## Earlier verified versions
+- Independent hosted comparison of the actual Gowers single-Horn answer: [proof](https://github.com/n1stal/conjecture-lab/blob/98d3b9811337b03b8b099719ce57afedc575296c/PalomarPackages/GowersHorn/README.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/47276356974)
+
 ## Lean declarations
 
 - `HornSingle.gowers_one_disjunction`
