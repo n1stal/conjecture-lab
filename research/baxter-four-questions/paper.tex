@@ -1,0 +1,615 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wn}[1]{\left\|#1\right\|_{\A}}
+\newcommand{\sn}[1]{\left\|#1\right\|_\infty}
+\newcommand{\st}{^{*}}
+\title{The sharp Baxter radius and quantitative inverse obstructions for nonlinear Fourier transforms}
+\author{Jaime Nistal\\\small Conjecture Lab\\\small AI-assisted mathematical research by OpenAI Codex}
+\date{4 December 2026\\\small Private mathematical manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the four questions of Alexis, Mnatsakanyan and Oganesyan
+(arXiv:2610.01711v1) about quantitative Baxter estimates.
+The sharp open Wiener-norm radius for the outer $\mathrm{SU}(2)$
+nonlinear Fourier transform is $1$. In the normalization of the
+source, $B=\|b\|_{\mathcal A}<1$ implies
+$\|F\|_1\le B/(1-B^2)^{3/2}$ for every square-summable two-sided
+potential having outer diagonal data. The proof sums a genuine
+right-tail resolvent across all native positions rather than bounding
+each position separately.
+For each fixed $B>1$, actual finite inverse potentials in both
+$\mathrm{SU}(2)$ and $\mathrm{SU}(1,1)$ have $\|b\|_{\mathcal A}=B$
+and unbounded $\|F\|_1$, even with their circle data tending uniformly
+to the identity pair. A bounded-order dissociated sign bank and a
+finite-band spectral fixed point give the construction.
+Finally, a reflected two-packet echo has bounded joint Wiener data and
+unbounded inverse mass with every individual amplitude arbitrarily
+small. This disproves joint norm control and the proposed
+amplitude-capped inverse estimate. These are full answers to the
+four questions, not fixed-degree or numerical tests.
+\end{abstract}
+
+\section{Statements and normalization}
+
+Use the convention of Alexis--Mnatsakanyan--Oganesyan~\cite[Eq.~(1.1)]{amo}.
+For $\sigma=-1$ (compact) or $\sigma=1$ (split) and $z\in\T$, put
+\[
+ T_{\sigma,k}(f;z)=
+ \frac1{\sqrt{1-\sigma|f|^2}}
+ \begin{pmatrix}1&fz^k\\ \sigma\overline f z^{-k}&1\end{pmatrix}.
+\]
+In the split case $|f|<1$ is required. Products are in increasing
+native integer index. Write their entries as
+\[
+ G_\sigma(F)=\begin{pmatrix}a&b\\ \sigma b^*&a^*\end{pmatrix},
+ \qquad aa^*-\sigma bb^*=1,\qquad
+ f^*(z)=\overline{f(z)}.
+\]
+The Fourier coefficient of $f^*$ at $j$ is
+$\overline{\widehat f(-j)}$. We use
+$\wn{f}=\sum_{j\in\Z}|\widehat f(j)|$ and
+$\|F\|_1=\sum_{j\in\Z}|F_j|$.
+The diagonal $a$ has nonpositive Fourier support, with positive
+constant $a_0=a(\infty)$. Exterior Hardy outerness has its ordinary
+meaning; in particular it entails the normalized mean-log equality
+\[
+ \log a_0=\int_{\T}\log |a|\,dm,                         \tag{1}
+\]
+where $m$ is normalized Haar measure. A finite exterior analytic
+polynomial with positive constant and no zeros on the closed exterior
+disk is outer.
+
+\begin{theorem}[Four Baxter questions]\label{thm:main}
+The following hold for the actual ordered nonlinear Fourier transforms.
+\begin{enumerate}
+\item In $\mathrm{SU}(1,1)$ there is no universal constant $C$ for
+$\|F\|_1\le C\wn b$, even on finite native potentials.
+\item In outer $\mathrm{SU}(2)$ there is no universal constant $C$
+for $\|F\|_1\le C(\wn a+\wn b)$, even on finite native potentials.
+\item The largest $\tau$ such that, for every $\eta>0$,
+$\wn b<\tau-\eta$ and exterior outer $a$ imply
+$\|F\|_1\le C_\eta$ on all $F\in\ell^2(\Z)$ is $\tau=1$.
+More explicitly,
+\[
+ B=\wn b<1\quad\Longrightarrow\quad
+ \|F\|_1\le \frac{B}{(1-B^2)^{3/2}}.                      \tag{2}
+\]
+\item In outer $\mathrm{SU}(2)$, for every fixed $q>0$,
+no $C_q$ gives $\|F\|_1\le C_q\wn b$ throughout
+the finite subclass with $|F_j|<q$ at every $j$.
+In particular all caps $1-\eta>0$ asked about in the source fail.
+\end{enumerate}
+\end{theorem}
+The upper bound for the radius was already obtained in~\cite[Theorem 1]{amo};
+their lower bound was $1/\sqrt3$. We prove the exact lower radius,
+and also give a separate upper construction that works on every
+prescribed supercritical sphere and in both groups.
+
+\section{The positive radius: actual L\texorpdfstring{$^2$}{2} products and a resolvent}
+
+For a finite interval $I$ of native indices the compact product
+satisfies
+\[
+ a_{I,0}=\prod_{j\in I}(1+|F_j|^2)^{-1/2}.
+\]
+Induction on the largest site proves this and proves that $a_I$ has
+nonpositive support while $b_I$ is supported on $I$. In fact the
+additional off-diagonal term in the diagonal has strictly negative
+frequency. The same induction gives, at the last index $n$,
+$\widehat b_I(n)=F_n a_{I,0}$.
+By unitarity and Parseval,
+\[
+ \|a_I-1\|_2^2+\|b_I\|_2^2
+ =2(1-a_{I,0})\le \sum_{j\in I}|F_j|^2.
+\]
+Left or right multiplication by a compact pair preserves the actual
+pointwise pair distance. Consequently the products on $[-J,J]$ form
+a Cauchy sequence in the genuine Fourier $\ell^2$ space for
+$F\in\ell^2(\Z)$. Denote their entries $A_J,B_J$ and their limit $a,b$.
+Coefficient evaluation is continuous. The limit $a$ is anti-analytic,
+has $a_0>0$, and the compact determinant holds almost everywhere,
+by an $L^2$ subsequence or by $L^1$ convergence of squared moduli.
+
+Assume $B=\wn b<1$. In the complete Wiener algebra the series
+\[
+ \ell=-\sum_{r\ge1}\frac{(bb^*)^r}{r}=\log(1-|b|^2)
+\]
+converges absolutely. Let $P_-$ denote the strictly negative
+frequency projection plus half the zero mode. Put
+\[
+ a_c=\exp(P_-\ell),\qquad v=\exp(-P_-\ell).
+\]
+Both functions belong to the nonpositive-frequency Wiener algebra,
+$a_cv=1$, and $a_ca_c^*=1-bb^*$. Their constants are positive, since
+the zero mode of $\ell$ is real. By (1) the actual limit has
+$a_0=(a_c)_0=\exp(\widehat\ell(0)/2)$.
+
+We record why the actual $L^2$ limit coincides with this Wiener
+factor, without assuming regularity of $a$. Multiplication by $v$
+is bounded on Fourier $L^2$ by $\wn v$. The finite determinant gives
+\[
+ \|A_Jv\|_2^2+\|B_Jv\|_2^2=\|v\|_2^2.
+\]
+The second term tends to $\|bv\|_2^2$. The determinant of $a_c,b$ gives
+$1+\|bv\|_2^2=\|v\|_2^2$. Meanwhile the constant of $A_Jv$ tends
+to $a_0v_0=1$, since both factors have nonpositive support.
+Parseval now gives $\|A_Jv-1\|_2\to0$, hence
+$\|A_J-a_c\|_2\to0$. Thus $a=a_c$. Also
+\[
+ a_0\ge\sqrt{1-B^2},                                      \tag{3}
+\]
+because $|v(z)|\le(1-B^2)^{-1/2}$ on $\T$ and $v_0=1/a_0$.
+
+Fix an integer $n$. At a large finite cutoff $J\ge |n|$, let
+$(l,h)$ be the left product over $[-J,n]$ and $(r,s)$ the right
+product over $[n+1,J]$. Inverting the left factor yields
+\[
+ r=l^*A_J+hB_J^*,\qquad s=l^*B_J-hA_J^*.                 \tag{4}
+\]
+All four entries have circle modulus at most one. The two diagonals
+are anti-analytic, $h$ is supported at frequencies $\le n$, and
+$s$ strictly above $n$. Write $c=r_0\in(0,1]$, $u=l^*v^*$, and
+$\Delta_J=\|A_J-a\|_2+\|B_J-b\|_2\to0$.
+Let $P_+$ project onto frequencies $\ge0$ and $P_{\le n},P_{>n}$
+have their evident meaning. Multiplying the second equation of (4)
+by $v^*$, then projecting onto frequencies $\le n$, gives
+\[
+ h=P_{\le n}(bu)+e_J,\qquad \|e_J\|_2\le\wn v\,\Delta_J. \tag{5}
+\]
+Indeed $P_{\le n}(sv^*)=0$ by support, and each replacement
+of $A_J,B_J$ by their full limits has the stated error because
+the left entries are bounded by one.
+
+In the first equation of (4) use $l^*=ua^*$ and
+$aa^*=1-bb^*$. Projecting onto nonnegative frequencies gives
+\[
+ u-c-K_nu=E_J,\qquad
+ K_nf=P_+\bigl(b^*P_{>n}(bf)\bigr),\qquad
+ \|E_J\|_2\le (1+B\wn v)\Delta_J.                       \tag{6}
+\]
+This is the ordinary Riemann--Hilbert peeling relation
+of~\cite[\S2.1]{mna}, here obtained from finite products with an
+explicit residual. In both Fourier $L^2$ and Wiener norm,
+$\|K_n\|\le B^2$. Set
+\[
+ V_n=\sum_{r\ge0}K_n^r1,\qquad
+ W_n=\widehat{bV_n}(n).
+\]
+The genuine Wiener series converges absolutely. Its exact equation
+is $V_n=1+K_nV_n$. Subtracting (6) from its multiple by $c$ and
+using the contraction bound gives
+\[
+ \|u-cV_n\|_2\le\frac{1+B\wn v}{1-B^2}\Delta_J.          \tag{7}
+\]
+From (5) and extraction of the last coefficient,
+\[
+ l_0|F_n|\le |W_n|+
+ \left(\wn v+\frac{B(1+B\wn v)}{1-B^2}\right)\Delta_J.
+\]
+Here $c\le1$. Since the full constant is $l_0c\le l_0$ and
+tends to $a_0$, we obtain the pointwise exact inequality
+\[
+ a_0|F_n|\le |W_n|.                                      \tag{8}
+\]
+This avoids any need to assume separate left-cut convergence.
+
+It remains to sum (8). The central gain is that a uniform
+Wiener bound on every $V_n$ need not be summed infinitely many
+times. Define the positive-coefficient Laurent series
+$\beta(z)=\sum_j|\widehat b(j)|z^j$.
+Every projection deletes coefficients and convolution is
+majorized coefficientwise by positive convolution. For finite
+polynomials this proves by induction
+\[
+ \big|\widehat{bK_n^r1}(n)\big|
+ \le \widehat{\beta(\beta^*\beta)^r}(n).
+\]
+The right-hand side is one common series for all $n$.
+The inequality extends to arbitrary Wiener $b$ by density and
+continuity (or by absolutely convergent convolution).
+Consequently, for every finite $S\subset\Z$,
+\[
+ \sum_{n\in S}\big|\widehat{bK_n^r1}(n)\big|
+ \le\wn b^{\,2r+1}.
+\]
+Summing over $r$ and using absolute convergence gives
+$\sum_n|W_n|\le B/(1-B^2)$. Equations (3) and (8) prove
+summability and (2). If $B<1-\eta$ with $\eta>0$, then
+$1-B^2\ge\eta$ and $\sqrt{1-B^2}\ge1-B^2$; hence
+$C_\eta=\eta^{-2}$ suffices.
+
+\section{Supercritical data in both groups}
+
+We next construct finite pairs with genuine determinants, exterior
+inverse, fixed $\wn b=B>1$, arbitrarily large $\wn a$, and arbitrarily
+small $\sn{a-1}+\sn b$. They will be realized by actual finite
+nonlinear coefficients.
+
+\subsection{A bounded-order flat bank}
+
+For fixed integer $k\ge1$, there are constants $E,N_0$ such that
+for every integer $n\ge N_0$, $m=n^{4(k+1)}$, there are $m$
+nonnegative integer frequencies $a_i\le D=n^E$ with no nontrivial
+integer relation of total absolute multiplicity at most $4k$,
+and signs $\varepsilon_i\in\{-1,1\}$ satisfying
+\[
+ \sup_{z\in\T}\left|\sum_{i=1}^m\varepsilon_i z^{a_i}\right|
+ \le 2n^{2k+3}.                                         \tag{9}
+\]
+For completeness, take the frequencies
+$a_i=\sum_{h=0}^{4k-1}i^h M^h$ for a base
+$M>8k m^{4k-1}$. A putative short signed relation makes all
+its balanced base digits vanish. On its support, the resulting
+moment equations up to degree $4k-1$ are invertible by polynomial
+interpolation. Thus the relation is trivial. The largest frequency
+is polynomial in $n$ for fixed $k$.
+For the signs, independent fair choices give the even moment bound
+$\mathbb E|\sum_i\varepsilon_i u_i|^{2s}\le s^{2s}m^s$
+whenever $u_i\in[-1,1]$: a nonzero word must pair every index.
+Apply this to real and imaginary parts at a unit-circle mesh
+of cardinality $O((mD)^2)$ and mesh distance $O((mD)^{-1})$.
+The raw polynomial is $mD$-Lipschitz there. A sufficiently large
+fixed moment $s$, Markov's inequality and the finite union bound
+make the probability of exceeding $n^{2k+3}$ at any test tend to
+zero; the extension from the mesh costs at most a constant.
+This gives (9), with a polynomially larger initial $N_0$ if needed.
+
+For a Laurent polynomial supported on $[-D,D]$, the projection
+$P_-$ satisfies the circle estimate
+\[
+ \sn{P_-p}\le C\sn p,\qquad C=(E+4)n,\quad D=n^E,\quad n\ge3.
+                                                               \tag{10}
+\]
+One elementary proof uses discrete Fourier inversion on a rotated
+root-of-unity grid of length at least $2D+1$. The geometric-sum
+Dirichlet kernel is bounded by the reciprocal chord away from the
+zero grid index. Summing it gives a harmonic bound; grouping
+indices in dyadic or $n$-adic intervals gives
+$\sum_{j=1}^{n^E}j^{-1}\le1+E(n-1)$.
+The factor in (10) includes the half constant term. Thus no
+infinite Fourier projection theorem is needed here.
+
+Choose $b=(B/m)\sum_i\varepsilon_i z^{a_i}$ and $X=bb^*$.
+Then $\wn b=B$, $\sn b\le\delta=2B/n^{2k+1}$,
+$\sn X\le u=\delta^2$, and $X$ is Hermitian and supported
+in $[-D,D]$.
+
+\subsection{Homogeneous mass and finite spectral contraction}
+
+We seek $a=1+g$ anti-analytic with
+\[
+ g=P_-(\sigma X-gg^*).                                  \tag{11}
+\]
+The right side preserves the finite anti-band $[-D,0]$;
+a product of two such bands with one reflected lies in $[-D,D]$.
+If $8C^2u\le1$, (10) shows that (11) maps the circle-sup ball
+of radius $r=2Cu$ into itself and has Lipschitz constant at most
+$2Cr\le1/2$ there. Starting at zero gives a convergent sequence
+(in the finite-dimensional band, and in Wiener norm as well).
+Its fixed point has $\sn g\le r$. Since the input to $P_-$ is
+Hermitian, adding the reflected equation gives
+\[
+ (1+g)(1+g)^*=1+\sigma X.                               \tag{12}
+\]
+The constant of $g$ is real; as $r\to0$, the constant of $a$
+is positive and $a$ is zero-free on the closed reciprocal disk.
+The reciprocal belongs to the anti-analytic Wiener algebra.
+For example the powers of $g$ have Wiener norms at most
+$(Dj+1)r^j$, from the coefficient bound by the circle norm,
+so the geometric inverse series converges absolutely.
+
+To prove unbounded Wiener mass, let $H_1=P_-X_+$,
+$H_{j+1}=P_-\sum_{i=1}^{j}H_iH_{j+1-i}^*$, where $X_+$ is
+the symbol of the same bank with all signs positive.
+All coefficients of $H_j$ are nonnegative. As the total
+coefficient of a Hermitian polynomial splits in half under
+$P_-$, the masses $t_j=\wn{H_j}$ satisfy
+\[
+ t_1=B^2/2,\qquad t_{j+1}=\tfrac12\sum_{i=1}^{j}t_it_{j+1-i}.
+                                                               \tag{13}
+\]
+In particular $t_j=|\binom{1/2}{j}|B^{2j}$, and these are
+unbounded for $B>1$. This also follows directly from (13):
+if the $t_j$ were bounded, choose $x<1$ with $B^2x>1$.
+The convergent positive weighted sum would satisfy
+$S=B^2x/2+S^2/2$, which is impossible.
+
+The signed homogeneous terms $A_j$ for (11) have the same
+recursion with $A_1=\sigma P_-X$ and a minus sign in every later
+quadratic term. The common scalar sign at order $j$ is
+$(-1)^{j-1}\sigma^j$. For a Fourier word with net frequency
+$\sum_i c_i a_i$, changing the bank signs multiplies its
+coefficient by $\prod_i\varepsilon_i^{c_i}$.
+The bounded-order dissociation guarantees that for orders up
+to $k$ every native frequency has a unique net vector; repeated
+indices do not invalidate this assertion. Hence the coefficient
+magnitudes are unchanged by the sign twist.
+
+Let $\Omega$ be the support of the unsigned order-$k$ term
+excluding every frequency representable by a word of length
+at most $2k-1$. No lower homogeneous term, including the
+constant, contributes there. The size of $\Omega$ is at most
+$m^{2k}$. The coefficientwise majorant
+$H_k\preceq C_k X_+^k$ holds with a fixed integer $C_k$ by
+induction through the positive recurrence. In the word expansion
+of $X_+^k$ a frequency with shorter representation requires at
+least one collision between a positive and a negative index:
+otherwise its unique net vector has absolute multiplicity $2k$.
+There are at most $k^2m^{2k-1}$ such words. Therefore
+\[
+ \sum_{\omega\in\Omega}|\widehat A_k(\omega)|
+ \ge t_k-\frac{C_k k^2 B^{2k}}m.                         \tag{14}
+\]
+
+Here is an exact error estimate connecting the finite homogeneous
+sum to the true solution (11). Let $q=kC^2u\le1/2$ and
+$p_k=\sum_{j=1}^k A_j$. The fixed anti-band and (10) show inductively
+\[
+ \sn{A_j}\le Cu\,q^{j-1}\quad(1\le j\le k),\qquad
+ \sn{p_k}\le2Cu.
+\]
+The residual of $p_k$ in (11) consists precisely of the quadratic
+pairs of total degree greater than $k$. There are at most $k^2$
+of them, each bounded before projection by $(Cu)^2q^{k-1}$.
+The contraction consequently gives
+\[
+ \sn{g-p_k}\le2Ck^2(Cu)^2 q^{k-1}.                      \tag{15}
+\]
+Parseval and Cauchy--Schwarz bound the total coefficient error
+on $\Omega$ by $m^k$ times (15).
+For $C=(E+4)n$, $u=4B^2/n^{4k+2}$ and $m=n^{4(k+1)}$,
+this is exactly
+\[
+ m^k\,2Ck^2(Cu)^2q^{k-1}
+ =\frac{2k^{k+1}(E+4)^{2k+1}(4B^2)^{k+1}}n.            \tag{16}
+\]
+First choose $k$ with $t_k$ as large as desired.
+Then choose $n$ sufficiently large after $k$, meeting all the
+contraction and error bounds. By (14)--(16) the norm of the
+actual normalized exterior factor $a=1+g$ grows without bound,
+while $\wn b=B$ and the two circle deviations tend to zero.
+
+\section{Realizing the spectral pair by actual finite transfers}
+
+The preceding pairs have $a$ supported in $[-D,0]$ and $b$
+in $[0,D]$, determinant (12), positive $a_0$, and a genuine
+anti-analytic Wiener inverse. We give the elementary finite
+layer peeling to exclude any spectral surrogate.
+
+At the largest possible index $N$ put $f=b_N/a_0$ and
+$\lambda=(1-\sigma|f|^2)^{-1/2}$. In compact mode all $f$ are
+admissible; in split mode
+$z^{-N}b/a$ is anti-analytic and has circle modulus strictly
+below one by $aa^*=1+bb^*$. Its constant is $f$, so $|f|<1$.
+Multiply on the right by the inverse of $T_{\sigma,N}(f)$.
+The resulting pair is
+\[
+ \widetilde a=\lambda(a-\sigma b\overline f z^{-N}),
+ \qquad \widetilde b=\lambda(b-afz^N).
+\]
+The top coefficient of $\widetilde b$ vanishes by definition.
+The coefficient of the determinant at $-N$ is
+$a_{-N}\overline{a_0}-\sigma b_0\overline{b_N}=0$ for $N>0$,
+so the lowest coefficient of $\widetilde a$ also vanishes.
+The new bands are $[-N+1,0]$ and $[0,N-1]$, the determinant
+remains one, and $\widetilde a_0=a_0/\lambda>0$.
+In split mode inversion persists: the factor
+$1-\overline f z^{-N}b/a$ is anti-analytic, with its nonconstant
+perturbation of circle modulus below one, and has an actual
+Wiener reciprocal. To justify the last statement for an
+anti-analytic Wiener function $w$ with $\sn w<1$, approximate
+it in Wiener norm by anti-analytic finite polynomials $p$.
+For $w=p+y$ with $\wn y<\epsilon$ and $\sn p\le\sn w+\epsilon$,
+the binomial expansion and the power degree bound imply
+$\wn{w^j}\le(Dj+1)(\sn w+2\epsilon)^j$.
+Choose $\epsilon$ so the last base is below one and sum the
+geometric inverse. Compact peeling needs no intermediate outer
+hypothesis. At $N=0$ the pair is one constant transfer by its
+determinant. Induction produces precisely ordered physical
+transfers on $0,\ldots,D$, with all other native sites zero.
+
+Their norm obeys the genuine product estimate
+\[
+ \wn a+\wn b\le a_0\prod_j(1+|F_j|)\le a_0 e^{\|F\|_1}.
+\]
+As $a_0\to1$, unbounded $\wn a$ forces unbounded $\|F\|_1$.
+In fact each amplitude tends uniformly to zero: in compact
+mode every individual normalizer is at least their product
+$a_0$, so $a_0^2(1+|F_j|^2)\le1$; in split mode each is at
+most $a_0$, so $1\le a_0^2(1-|F_j|^2)$.
+This proves the first assertion of Theorem~\ref{thm:main}
+at the fixed sphere $B=2$.
+For the upper sharp radius, given $\tau>1$ choose
+$B=(\tau+1)/2$ and $\eta=(\tau-1)/4$, so $1<B<\tau-\eta$.
+The finite compact pairs are genuine normalized outer pairs;
+the finite products are also the literal bilateral $L^2$ transform
+since adding zero sites changes nothing. Thus they disprove the
+radius property for every $\tau>1$, completing the third assertion.
+
+
+\section{The echo construction and bounded joint data}
+
+The preceding construction makes the $a$-norm large. To settle joint norm control we instead use a reflection echo. The sign-block cancellation is based on the periodic-potential idea of~\cite[Proposition~1]{amo}. We give a self-contained palindromic Rudin--Shapiro variant; the original Legendre-symbol construction could equally be used.
+
+\begin{lemma}[An almost linear periodic packet]\label{lem:packet}
+Fix $M>0$. There are real palindromic finite potentials $H$ supported on $0,\ldots,p^2-1$, with $p\to\infty$ even, periodic sign pattern of period $p$, every coefficient of magnitude $M/p^2$, and $\|H\|_1=M$. If $\widehat H(z)=\sum H_jz^j$ and $(a_H,b_H)$ is the compact nonlinear transform, then
+\[
+ \wn{a_H-1}+\wn{b_H-\widehat H}\longrightarrow0. \tag{20}
+\]
+Also $\widehat H^*=z^{-(p^2-1)}\widehat H$, and for every integer $h$,
+\[
+ \wn{z^{hp}\widehat H-\widehat H}\le 2|h|p\frac{M}{p^2}. \tag{21}
+\]
+\end{lemma}
+\begin{proof}
+Take a Rudin--Shapiro sign polynomial $P_N$ of length $N=2^r$ with $\|P_N\|_\infty\le\sqrt{2N}$, as follows from the standard two-polynomial recurrence~\cite{rudin}. Put $p=2N$ and form the forward-and-reverse concatenation $\sigma_0,\ldots,\sigma_{p-1}$. It is a real palindrome and its polynomial has uniform norm at most $2\sqrt p$.
+For the cyclic autocorrelation
+$C_d=\sum_{j=0}^{p-1}\sigma_j\sigma_{j+d\bmod p}$,
+finite Fourier orthogonality on the cyclic group gives
+\[
+ \sum_{d=0}^{p-1}|C_d|^2
+ =\frac1p\sum_{\omega^p=1}|P(\omega)|^4\le4p^2,\qquad
+ \sum_d|C_d|\le2p^{3/2}. \tag{22}
+\]
+The bound follows because the transform of the correlation is $|P(\omega)|^2$, its supremum is at most $4p$, and the average of $|P|^2$ is $p$.
+
+Repeat the period $p$ times, with height $\eta=M/p^2$. For any truncation length $T\le p^2$ and $1\le d<T$, the unnormalized pair coefficients satisfy
+\[
+ R(T,d)=\eta^2\sum_{0\le j<T-d}\sigma_{j\bmod p}\sigma_{(j+d)\bmod p},
+ \qquad |R(T,d)|\le\eta^2(p|C_{d\bmod p}|+p).
+\]
+The incomplete last period costs at most $p$ terms. There are at most $p$ shifts in each residue class, so
+\[
+ \sum_{1\le d<T}|R(T,d)|
+ \le \eta^2(2p^{7/2}+p^3)=:\rho_p\longrightarrow0 . \tag{23}
+\]
+In the multilinear expansion of the actual ordered compact transfers, each term of order $m\ge2$ is indexed by $j_1<\cdots<j_m$, with alternating Fourier exponent and product of the real amplitudes (also alternating signs of the even switches). Fix the last $m-2$ indices. The first pair runs through a truncated packet below $j_3$ and costs at most $\rho_p$ in Wiener norm by (23). Multiplying by the remaining coefficients and summing yields the bound
+$\rho_p M^{m-2}/(m-2)!$ for that order (for $m=2$ use the full packet). Thus the sum of all orders at least two is $O_M(\rho_p e^M)$.
+The scalar normalization is $(1+\eta^2)^{-p^2/2}\to1$, with error at most $M^2/(2p^2)$. The constant and linear terms give exactly $1,\widehat H$, proving (20).
+The repeated finite palindrome proves the reflection identity, and period shifts agree on the overlapping indices; at most $2|h|p$ boundary indices remain, giving (21).
+\end{proof}
+
+In particular $b_H b_H^*=1-a_Ha_H^*\to0$ in $\A$. By (20), boundedness of $\wn{\widehat H}=M$ for fixed $M$, and the palindrome identity,
+\[
+ \wn{\widehat H^2}=\wn{\widehat H\widehat H^*}\to0,\qquad
+ \wn{b_H^2}\to0. \tag{24}
+\]
+The same identities and bounds hold for a translated packet, with an additional monomial in the reflection identity. We can freely make the errors arbitrarily small for each fixed $M$.
+
+Fix integers $L\ge2$ and choose a small angle $\delta\in(0,\pi/2)$. Let $G$ be the central block of $L$ positive real coefficients at the indices $0,p,\ldots,(L-1)p$, all equal to $\tan\theta$, where
+\[
+ \theta=\frac{\pi/2-\delta}{L}.
+\]
+Write its data $(c,d)$. At $z=1$ the transfers commute as rotations, so
+$c(1)=\sin\delta$ and $d(1)=\cos\delta$ is real.
+For every point of the circle,
+\[
+ \operatorname{Re}c(z)\ge\cos(L\theta)=\sin\delta. \tag{25}
+\]
+For example, regard $\mathrm{SU}(2)$ as unit quaternions: the angle $\arccos(\operatorname{Re}a)$ is subadditive under multiplication because the scalar product formula bounds the new scalar below by the cosine of the sum of the two angles (in the present range below $\pi/2$). Each transfer has angle $\theta$. A finite verification by induction gives (25). It implies that $c$ is outer: after reflection, its real part is positive on the closed disk by the harmonic minimum principle, hence its polynomial is zero-free there. Alternatively choose a large scalar $\lambda$ such that $\|1-c/\lambda\|_\infty<1$; the uniformly convergent analytic log series has nonpositive support and proves (1) directly.
+By the finite product norm estimate,
+\[
+ \wn c+\wn d\le(\cos\theta+\sin\theta)^L\le e^{L\theta}\le e^{\pi/2}. \tag{26}
+\]
+Both are $p$-grid Laurent polynomials with exponents between $-(L-1)p$ and $(L-1)p$: this follows from the alternating frequency sums of the ordered transfers.
+
+Translate the first packet $H_1$ entirely below the central block, for instance by $-D_0$ where $D_0=p^2+(L+1)p$. Let $(a_h,b_h)$ be its transformed pair. The translation changes $b_h,\widehat H$ by the same monomial and leaves $a_h$ unchanged. Take a second packet on the reflected positive indices with coefficients
+$(H_2)_j=-\overline{(H_1)_{-j}}$.
+Writing $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, the exact transfer identity is
+\[
+ G(H_2)=J^{-1}G(H_1)^{-1}J
+ =G(a_h,-b_h^*).
+\]
+Indeed reflection reverses the index order, and the displayed matrix conjugation is the corresponding single-layer identity. Thus the ordering of the actual three disjoint supports makes the transform of $F=H_1+G+H_2$ exactly $(a_h,b_h)(c,d)(a_h,-b_h^*)$. Expanding the two matrix products gives
+\begin{align}
+ a_F&=a_h^2c+a_hb_h(d-d^*)+b_h^2c^*,\\
+ b_F&=|a_h|^2d+a_h^*b_hc^*-a_hb_h^*c+|b_h|^2d^*. \tag{27}
+\end{align}
+
+For any $p$-grid polynomial $P$ with exponents $hp$, $|h|\le L$, the packet shift identity (21) gives
+\[
+ \wn{P\widehat H_1-P(1)\widehat H_1}
+ \le 2Lp\eta\,\wn P.
+\]
+The identical estimate holds with the reflected packet. Using (20) replaces the linear packet by $b_h$ or $b_h^*$ with another $o_{L,M}(1)$ error in Wiener norm. The coefficient sums at $1$ satisfy $(d-d^*)(1)=0$ and $c(1)=c^*(1)=\sin\delta$. Equations (20), (24), and (26)--(27) now imply
+\[
+ \wn{a_F-c}\longrightarrow0,\qquad
+ \wn{b_F-d}\le2M\sin\delta+o_{L,M}(1) \quad(p\to\infty). \tag{28}
+\]
+For fixed $L,M,\delta$, take $p$ so large that the first error is less than $\sin\delta/2$. Then $\operatorname{Re}a_F>0$ on the circle by (25), so $a_F$ is outer by the same zero-free or log-series argument.
+
+Finally let $M\to\infty$, choose $\delta=M^{-2}$, and let $L\to\infty$ at any desired rate; choose $p$ sufficiently large after all three choices to satisfy (28), make $\eta=M/p^2$ small, and preserve the outerness margin. The central $\ell^1$ norm is $L\tan((\pi/2-\delta)/L)$, bounded for $L\ge2$. The two packets are disjoint from one another and the central block. Consequently
+\[
+ \|F-G\|_1=2M,\quad
+ \|F\|_\infty=\max\{\eta,\tan\theta\}\to0,\quad
+ \wn{a_F-c}+\wn{b_F-d}\to0.
+\]
+Together with (26) this proves items 2 and 4 of Theorem~\ref{thm:main}. It also gives failure of uniform continuity of the inverse on a joint bounded-data region, not a claim of discontinuity at a single fixed outer pair.
+
+\section{Scope, attribution and verification}
+
+The target is the four numbered questions of~\cite[pp.~4--5 and \S7]{amo}.
+In the joint-data question the diagonal is interpreted in the exterior
+Hardy convention used throughout their paper (their printed disk
+notation is otherwise inconsistent with Eq.~(1.1)).
+We retain the original native coefficients $F_j$, not a reparametrized
+or truncated inverse. In the positive theorem the actual two-sided
+limit is defined for every square-summable native potential. The
+normalized mean-log equality (1) is expressed in Fourier form by
+the constant coefficient of the absolutely convergent boundary
+logarithm; Section 2 proves that it implies the explicitly
+constructed canonical factor, with no extra Wiener assumption on the
+actual diagonal. In the negative theorems genuine finite
+counterexamples suffice to refute the claimed universal estimates.
+
+The Riemann--Hilbert equations, normalized constants and peeling are
+the standard physical identities of~\cite{mna}; the novel aggregate
+estimate in Section 2 is the common positive coefficient envelope.
+The source's earlier radius upper bound and periodic-potential
+cancellation idea are expressly credited to~\cite{amo}. The reflected
+second packet in Section 5 replaces the source's single-tail geometry.
+Generic spectral-factor norm-control failures in Wiener algebras
+were studied earlier by Jacob--Partington~\cite{jp} and
+Boche--Pohl~\cite{bp1,bp2}. Our supercritical construction differs in
+fixing the Wiener norm of an actual off-diagonal datum at any
+prescribed $B>1$, making its uniform norm arbitrarily small, keeping
+the spectrum $1\pm|b|^2$ uniformly close to one, and explicitly
+realizing its exterior factor by the physical nonlinear transfers.
+The bounded-order frequency argument and the classical
+Rudin--Shapiro recursion do not claim novelty in their own right.
+
+A bounded primary-literature search through 4 December 2026 found
+the four questions, the source's preceding quantitative bounds,
+older factorization counterexamples and general norm-controlled
+inversion work, but no direct resolution of these exact four
+questions. This is a limited literature assessment, not a claim of
+absolute priority.
+
+\paragraph{Verification scope.}
+All four numbered assertions have a strict Lean 4.36.0 formal proof
+using the actual models just described, collected as
+\begin{center}
+\texttt{BaxterNLFT.all\_four\_baxter\_questions}.
+\end{center}
+The exact 67-module local import closure was built and then replayed
+from isolated source-only files; all 67 proof-object hashes were
+byte-identical. The printed endpoint depends only on
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The accompanying immutable source archive contains both checked build
+receipts, the local import graph, source hashes, and the replay command
+for pinned Mathlib revision \texttt{fc4f59e}. The mathematical
+argument and raw source model were independently audited. This is a
+formal proof result, not a claim of external editorial acceptance
+or exhaustive attribution.
+The separately preserved mathematical draft contains additional
+weighted phase, sharper norm and Lipschitz assertions. They are not
+needed for the four answers here and are not included in the core
+formal endpoint. In particular the estimate verified for the positive
+radius here is (2), not a claim that its multiplicative upper bound
+is itself numerically optimal. The mathematical strengthening of
+vanishing amplitudes in Section 4 is likewise not needed for the
+formal supercritical radius refutation; the independently checked
+echo construction does retain the arbitrary amplitude cap literally.
+
+
+\begin{thebibliography}{9}
+\bibitem{amo} M. Alexis, G. Mnatsakanyan and K. Oganesyan, Quantitative possibilities for Baxter's theorem in nonlinear Fourier analysis, \href{https://arxiv.org/abs/2610.01711v1}{arXiv:2610.01711v1} (1 Oct. 2026), \href{https://doi.org/10.48550/arXiv.2610.01711}{doi:10.48550/arXiv.2610.01711}, Questions 1--4, Proposition 1, Theorems 1 and 4--5, \S7.
+\bibitem{mna} G. Mnatsakanyan, $\ell^1$ mapping properties, smoothness and decay for $\mathrm{SU}(2)$-valued nonlinear Fourier transform, \href{https://arxiv.org/abs/2603.02021v1}{arXiv:2603.02021v1} (2 Mar. 2026), \S2.1 and (2.7), (2.11)--(2.12), \S4.
+\bibitem{jp} B. Jacob and J. R. Partington, On the boundedness and continuity of the spectral factorization mapping, \emph{SIAM J. Control Optim.} 40 (2001), 88--106, \href{https://doi.org/10.1137/S036301299935184X}{doi:10.1137/S036301299935184X}.
+\bibitem{bp1} H. Boche and V. Pohl, On the boundedness behavior of the spectral factorization in the Wiener algebra for FIR data, \emph{EUSIPCO 2007}, 1716--1720, \href{https://www.eurasip.org/Proceedings/Eusipco/Eusipco2007/Papers/c5p-h05.pdf}{primary PDF}, Theorem 8, Lemma 10.
+\bibitem{bp2} H. Boche and V. Pohl, On the boundedness of the spectral factorization mapping on decomposing Banach algebras, \emph{SIAM J. Control Optim.} (2008), \href{https://doi.org/10.1137/070680485}{doi:10.1137/070680485}.
+\bibitem{rudin} W. Rudin, Some theorems on Fourier coefficients, \emph{Proc. Amer. Math. Soc.} 10 (1959), 855--859.
+\end{thebibliography}
+\end{document}
+
