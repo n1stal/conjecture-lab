@@ -63,8 +63,23 @@ theorem palomar_main_result :
         BorgCross.M, BorgCross.star, Fintype.card_fin] using
         (BorgCross.borg_conjectures (α := Fin n) (β := Fin k) D hD hne hn hb)
     · intro n k inst hk D
-      simpa only [BorgSigned.Model.signed, BorgSigned.Model.baseGraphs,
-        BorgSigned.Model.graph, BorgSigned.Model.star, BorgSigned.Model.largestStar,
+      have hbase :
+          (BorgSigned.Model.baseGraphs (α := Fin n) (κ := ZMod k)) =
+            (fun A : Finset (Fin n) =>
+              (Finset.univ : Finset (Fin n → ZMod k)).image
+                (fun x => A.image (fun i => (i,x i)))) := by
+        funext A
+        rfl
+      have hsigned :
+          BorgSigned.Model.signed (κ := ZMod k) D =
+            (D.erase ∅).biUnion (fun A =>
+              (Finset.univ : Finset (Fin n → ZMod k)).image
+                (fun x => A.image (fun i => (i,x i)))) := by
+        change (D.erase ∅).biUnion (BorgSigned.Model.baseGraphs
+          (α := Fin n) (κ := ZMod k)) = _
+        exact congrArg (fun f : Finset (Fin n) → Finset (Finset (Fin n × ZMod k)) =>
+          (D.erase ∅).biUnion f) hbase
+      simpa only [BorgSigned.Model.star, BorgSigned.Model.largestStar, hsigned,
         BorgSigned.Model.Intersecting, BorgSigned.Strict.StrictEKR,
         BorgSigned.Strict.IsStar, BorgSigned.Strict.sameIncidence] using
         (BorgSigned.borg_signed_2007_2009 (α := Fin n) k hk D)
