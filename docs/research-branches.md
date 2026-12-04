@@ -31,6 +31,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-cape-v3</code> | [a3ff3c5](https://github.com/n1stal/conjecture-lab/tree/a3ff3c58d1ba1027493b9797c3257cc7f2d839f3) |
 | <code>palomar/preflight-cardoso</code> | [4eb474b](https://github.com/n1stal/conjecture-lab/tree/4eb474bdc2dd04c58328a93b948e8361d768e0d5) |
 | <code>palomar/preflight-cardoso-recognition</code> | [8d5feb6](https://github.com/n1stal/conjecture-lab/tree/8d5feb6f5d8e2d2e0697a8dea3de43e50a5b7df5) |
+| <code>palomar/preflight-causal-group-20261204</code> | [b0072af](https://github.com/n1stal/conjecture-lab/tree/b0072afcd0f3e728a73f1c1a02858c8da616804d) |
 | <code>palomar/preflight-cazenave-c2</code> | [2a5b608](https://github.com/n1stal/conjecture-lab/tree/2a5b608164c4579d7816f2fc9e15332b0321527f) |
 | <code>palomar/preflight-cazenave-rank</code> | [b3df77d](https://github.com/n1stal/conjecture-lab/tree/b3df77d871e2ef0702b26219c9bc060c37897c32) |
 | <code>palomar/preflight-cbl</code> | [ceb1b77](https://github.com/n1stal/conjecture-lab/tree/ceb1b771efae3f604313a789495fb840acccbb52) |
