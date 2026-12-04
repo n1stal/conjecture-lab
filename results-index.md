@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-117 problem records; 125 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+118 problem records; 126 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Dangniam–Han–Zhu: unbounded local measurement cover separation](catalogue/dangniam-han-zhu-unbounded-gap.md) | Full original conjecture disproof and stronger theorem | Hosted mechanical verification passed; not registered | — |
 | [Douai Conjecture 3.12: Ehrhart variance minima](catalogue/problems/douai-conjecture-3-12.md) | Both numbered clauses: rational attained minima and dimension monotonicity; precise fixed-dimensional Sylvester minimum. See each exact scope. | [Proof 1](catalogue/douai-dimension-monotonicity.md): Hosted mechanical verification passed; not registered<br>[Proof 2](catalogue/douai-global-minimizer.md): Hosted mechanical verification passed; not registered | — |
 | [Irreducible non-quantum theory with reversible entanglement (strengthened F12)](catalogue/f12-irreducible-gpt.md) | Full counterexample to strengthened irreducible open problem | Hosted mechanical verification passed; not registered | [PDF](papers/f12-irreducible-gpt/paper.pdf) · [LaTeX](papers/f12-irreducible-gpt/paper.tex) |
+| [An explicit mode-independent gap above the purity bound for Wigner entropy](catalogue/f16-wigner-entropy.md) | Uniform explicit positive gap (F16 minimal target) | Lean checked; not registered | [PDF](papers/f16-wigner-entropy/paper.pdf) · [LaTeX](papers/f16-wigner-entropy/paper.tex) |
 | [Sharp multimode Wigner-negativity extension is false for every m≥3](catalogue/f19-wigner-husimi.md) | Full counterexample to multimode sharp extension | Lean checked; not registered | [PDF](papers/f19-wigner-husimi/paper.pdf) · [LaTeX](papers/f19-wigner-husimi/paper.tex) |
 | [The critical weight of separating union-closed families](catalogue/falgas-ravry-critical-weight.md) | Full intended positive-order conjectures; one grouped result | Hosted mechanical verification passed; not registered | [PDF](papers/falgas-ravry-critical-weight/paper.pdf) · [LaTeX](papers/falgas-ravry-critical-weight/paper.tex) |
 | [A universal abundance bound above 0.385000001 for union-closed families](catalogue/frankl-bound-385.md) | Improved universal lower bound; full Frankl conjecture remains open | Lean checked; not registered | [PDF](papers/frankl-bound-385/paper.pdf) · [LaTeX](papers/frankl-bound-385/paper.tex) |
