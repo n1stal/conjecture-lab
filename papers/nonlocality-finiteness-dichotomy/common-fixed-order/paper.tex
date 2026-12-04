@@ -1,0 +1,479 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\title{Exact interconversion of nonlocal boxes\\in a common definite causal order}
+\author{Jaime Nistal\thanks{Research and formal verification developed with substantial AI assistance from OpenAI Codex.}}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let independent nonlocal boxes with binary inputs have output sizes
+\(d_0,d_1,\ldots\), and suppose both parties query them in the
+same fixed order. We prove that a target \(e\)-box is exactly simulable
+with almost-sure finite stopping if and only if \(e\) divides a finite
+prefix product \(\prod_{j<n}d_j\). The impossibility allows arbitrary
+adaptive local inputs and arbitrary classical shared and private
+randomness, and does not require a finite expected stopping time.
+In particular, no such protocol converts PR boxes exactly to a
+three-output box. This gives the precise divisibility obstruction for
+the common-definite-order version of the question in
+Bodor--K\'alm\'an--Koniorczyk (2022). The proof uses the exponent of
+a triangular transcript permutation and a four-input consistency
+cycle. We also obtain the exact finite-resource approximation error,
+and give a mathematical extension to expected consecutive-round
+budgets. The central almost-sure stopping theorem, including arbitrary
+probability laws of classical tapes, has been verified in Lean~4.
+\end{abstract}
+
+\section{Model and result}
+
+The standard \(d\)-box, for \(d\geq2\), has binary inputs \(x,y\) and
+outputs \(a,b\in\Z/d\), with law
+\begin{equation}
+ \Pp(a,b\mid x,y)=\frac1d\ind_{\{b-a=xy\pmod d\}}.
+ \label{eq:box}
+\end{equation}
+Barrett et al.~\cite{barrett} gave exact product and divisor
+conversions and arbitrarily accurate finite-resource approximations.
+Dupuis et al.~\cite{dupuis} established finite-resource nonuniversality.
+Bodor, K\'alm\'an and Koniorczyk~\cite{bkk} subsequently showed that
+different local query orders permit exact conversions between arbitrary
+such alphabets with finite expected resource consumption. Their
+conclusion explicitly raises the question of exact conversion without
+crossed wiring. We address the common fixed definite order, corresponding
+to the contrast with different definite orders made in their introduction.
+
+More precisely, the available resources are an ordered list of independent
+\(d_j\)-boxes, \(j=0,1,\ldots\). Alice and Bob use the same list in that
+order. The inputs into the next box can be arbitrary functions of each
+party's own external input, own previous outputs, and classical tape.
+The two stopping times may differ. Each is almost surely finite; the
+final output is determined by the local stopping prefix and tape.
+All classical tapes are sampled independently of the resources, with
+an arbitrary joint probability law; private and shared tapes are
+both allowed. We pad a side after it has stopped with dummy inputs
+whose outputs are ignored. Such padding leaves the declared output
+unchanged by nonsignalling. No communication, timing signal, or
+external postselection is permitted.
+
+Write
+\[
+ \Omega_n=\prod_{j<n}\Z/d_j,\qquad
+ D_n=|\Omega_n|=\prod_{j<n}d_j,\qquad D_0=1.
+\]
+The empty product is a singleton. Every local prefix of length \(n\)
+has uniform mass \(1/D_n\).
+
+\begin{theorem}[Exact common-definite-order criterion]\label{thm:main}
+Let \(d_j\geq2\) for every \(j\) and \(e\geq2\). A target \(e\)-box is
+exactly simulable by the above protocols if and only if
+\[
+              e\mid D_n\quad\text{for some finite }n.
+\]
+The necessity holds with no bound on the expected stopping time.
+\end{theorem}
+
+For a homogeneous \(d\)-box supply this is the condition
+\(e\mid d^n\) for some \(n\), equivalently every prime dividing \(e\)
+also divides \(d\). In particular \(2\)-boxes cannot exactly realize a
+\(3\)-box in this common order, even with an arbitrarily long
+almost-surely terminating protocol. This statement does not treat
+different or outcome-dependent local label orders as common fixed
+order; that distinction is essential.
+
+\section{Triangular transcript permutations}
+
+First fix all tapes. Let \(f_x(a_{<j})\) and \(g_y(b_{<j})\) be the
+binary inputs selected by the two local strategies at position \(j\).
+For each of the four external input pairs the physical law is generated
+by choosing Alice's transcript uniformly and setting
+\begin{equation}
+ b_j=a_j+f_x(a_{<j})g_y(b_{<j})\pmod {d_j}.
+ \label{eq:rec}
+\end{equation}
+Conditioned on the preceding paired histories, this is exactly
+\eqref{eq:box}. It defines a bijection \(T_{xy,n}:\Omega_n\to\Omega_n\):
+given \(b\), invert \eqref{eq:rec} recursively by subtraction.
+These bijections and their inverses commute with taking shorter
+prefixes. In particular both finite local marginals are uniform.
+
+A triangular translation on \(\Omega_{n+1}\) has the form
+\[
+          (a,z)\longmapsto(Sa,z+c(a)),
+\]
+where \(S\) is triangular on \(\Omega_n\) and \(c(a)\in\Z/d_n\).
+Composition and inversion preserve this form. At level zero the map is
+the identity.
+
+\begin{lemma}\label{lem:exp}
+Every triangular translation \(S\) on \(\Omega_n\) satisfies
+\(S^{D_n}=\operatorname{id}\).
+\end{lemma}
+\begin{proof}
+Induct on \(n\). For a map at level \(n+1\), its \(D_n\)-th power
+fixes the prefix by induction. It is therefore a translation of the
+last digit depending only on that fixed prefix. Its \(d_n\)-th power
+is the identity. Since \(D_{n+1}=D_nd_n\), this proves the assertion.
+\end{proof}
+
+Let \(T_{xy}\) denote the compatible full-transcript transformations,
+and define the four-input walk, at each prefix as well as on full
+transcripts, by
+\begin{equation}
+ T=T_{01}^{-1}T_{11}T_{10}^{-1}T_{00}.
+ \label{eq:loop}
+\end{equation}
+By Lemma~\ref{lem:exp}, the length-\(n\) prefix of \(T^{D_n}a\)
+equals that of \(a\).
+
+Whenever the five outputs along this walk have been determined and
+the four paired support equations are valid, the walk increments
+Alice's output at input~0. Indeed, writing
+\(b_0=T_{00}a\), \(a_1=T_{10}^{-1}b_0\),
+\(b_1=T_{11}a_1\) and \(a'=T_{01}^{-1}b_1\), exact support gives
+\[
+ A_0(a)=B_0(b_0)=A_1(a_1),\qquad
+ B_1(b_1)=A_1(a_1)+1=A_0(a').
+\]
+Thus
+\begin{equation}
+                   A_0(Ta)=A_0(a)+1\pmod e.
+ \label{eq:cocycle}
+\end{equation}
+
+\section{Almost-sure stopping and arbitrary random tapes}
+
+A halting prefix fixes the local output on every extension. Call a
+local halting predicate dense if every finite prefix admits a
+halting extension. Almost-sure stopping implies density: each prefix
+cylinder has positive uniform probability.
+
+For a fixed tape with exact support, every pair of corresponding
+finite prefixes on which both parties' outputs are determined must
+satisfy the modular relation. An illegal such pair would have positive
+cylinder mass, contrary to exactness.
+
+Take any halting prefix \(s\in\Omega_n\) for Alice at input 0, with
+value \(v\). A stable dense predicate remains stable and dense after
+precomposition by any invertible prefix-compatible map: extend
+the image prefix to a halt, and pull it back by the inverse.
+A finite list of stable dense predicates has a common extension of
+any given prefix, obtained by meeting them successively.
+
+Use those facts for the four local roles at each stage
+\(j=0,\ldots,D_n\) of the walk \eqref{eq:loop}. There is a single longer
+word extending \(s\) on which all required outputs are determined.
+Iterating \eqref{eq:cocycle} on this finite word \(D_n\) times changes
+its Alice-0 output by \(D_n\) modulo \(e\). But the first and final
+histories have the same prefix \(s\), by Lemma~\ref{lem:exp}, so both
+outputs are \(v\). Therefore \(e\mid D_n\). The same argument starting
+at a cyclically different role applies to its own halting prefix.
+
+Here is the random-tape reduction at the level of actual probabilities.
+Let \((\Lambda,\mu)\) be the probability space of all presampled
+classical tapes (of arbitrary support). For each fixed length \(n\),
+the probability of a finite event specified by \(E(\lambda,a)\) is
+\begin{equation}
+ \frac1{D_n}\sum_{a\in\Omega_n}
+       \mu\{\lambda:E(\lambda,a)\}.
+ \label{eq:tape}
+\end{equation}
+If a positive-measure set of tapes admitted no halting extension
+of a particular prefix \(s\in\Omega_n\), the mass of unhalted histories
+at every later level would be at least that measure divided by \(D_n\).
+This contradicts almost-sure stopping. There are only countably many
+prefixes and four local roles. Hence, for almost every tape, the local
+halting predicates are dense. Similarly, each illegal paired halted
+finite event has measure zero, since its probability in \eqref{eq:tape}
+is nonnegative and the exact target gives it mass zero. Countable
+intersection gives a tape satisfying all the necessary support and
+density conditions. Apply the deterministic argument to that tape.
+
+For sufficiency, use the mixed-radix carry construction of~\cite{barrett}.
+If \(e\mid D_n\), use the first \(n\) resources with the least significant
+digit first. Alice sends \(x\) until an earlier digit is nonmaximal,
+and then sends 0; Bob sends \(y\) to every resource. Let
+\(\alpha,\beta\) be the represented integers. They satisfy
+\begin{equation}
+       \alpha\text{ uniform on }\{0,\ldots,D_n-1\},\qquad
+       \beta=(\alpha+xy)\bmod D_n.
+ \label{eq:carry}
+\end{equation}
+Return \(\alpha\bmod e,\beta\bmod e\). The residues are uniform and
+have difference \(xy\bmod e\). The stopping length is \(n\) on both
+sides, independently of the tapes. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\section{Sharp finite-resource approximation}
+
+Use uniform averaging over the four external input pairs, and write
+\(\TV\) for half the \(\ell^1\) distance of the output distributions
+from the target distribution. Define
+\begin{equation}
+ g_n=\begin{cases}
+      0,&e\mid D_n,\\[2pt]
+      1/(4D_n),&e\nmid D_n.
+      \end{cases}
+ \label{eq:gn}
+\end{equation}
+
+\begin{theorem}\label{thm:finite}
+For the first \(n\) resources, the minimum average-input error and
+the minimum worst-input error, allowing classical shared randomness,
+both equal \(g_n\).
+\end{theorem}
+\begin{proof}
+For fixed deterministic tapes and \(e\nmid D_n\), not all \(4D_n\)
+input/history pairs can satisfy the support equation: otherwise the
+finite walk \eqref{eq:loop} and its exponent would give \(e\mid D_n\).
+At least one pair is illegal, hence the average support violation
+probability is at least \(1/(4D_n)\). This lower bound is preserved
+under arbitrary mixtures of tapes. Total variation is at least the
+probability of output outside the target support.
+
+The carry \eqref{eq:carry} violates the target relation, when
+\(e\nmid D_n\), only at \(x=y=1\) and \(\alpha=D_n-1\).
+Add one common independently uniform residue modulo \(e\) to both
+outputs. If the support violation probability for some input pair is
+\(\delta\), each legal pair now has mass \((1-\delta)/e\),
+and the total illegal mass is \(\delta\). Thus the variation distance
+is exactly \(\delta\), giving the average optimum.
+
+For the worst-input optimum, independently flip both external input
+bits by common fair bits \(s,t\). The internal inputs are
+\(x'=x\oplus s,\ y'=y\oplus t\). With \(\eta=(-1)^{s+t}\), transform
+the internal outputs \(A,B\) locally by
+\[
+ \begin{split}
+ A'&=\eta A+\eta t(-1)^s x+\eta st,\\
+ B'&=\eta B-\eta s(-1)^t y .
+ \end{split}
+\]
+Expanding \(x'y'\) shows that \(B'-A'=xy\) is equivalent to
+\(B-A=x'y'\) modulo \(e\). Each external pair now encounters internal
+input \(11\) with probability \(1/4\); the common additive residue
+makes legal masses equal as above. Its variation error is \(g_n\)
+at every external input. The lower bound on the worst-input error
+follows from that on the average.
+\end{proof}
+
+The permutation part of the lower bound has a useful stronger
+form, separate from the triangular-exponent argument. For any four
+bijective pairings of \(D_n\) equally likely finite transcripts,
+perfect support implies that every cycle of \(T\) has length divisible
+by \(e\). If \(r\) cycles have length not divisible by \(e\), at least
+\(r\) total input/history pairs must violate support. Conversely,
+label successive vertices of each cycle by successive residues
+modulo \(e\), and define the other three role outputs to satisfy the
+00, 10 and 11 equations. The 01 equation then fails exactly once
+per nondivisible cycle. Thus the optimal support-error fraction
+for given pairings is \(r/(4D_n)\).
+
+In fact, arbitrary adaptive orders of finitely many distinct labeled
+resource boxes produce such bijective pairing maps. Pad unused labels
+by ignored dummy actions. Given all labeled Alice outcomes, first
+compute Alice's inputs along her own local tree, then compute Bob's
+outcomes along his local tree using \eqref{eq:rec} at each label.
+The inverse first computes Bob's inputs from Bob's labeled outcomes
+and then Alice's outcomes by subtraction. The complete Alice
+assignments are uniform, and the paired-transcript law assigns
+\(1/D_n\) to each valid assignment. This gives the same finite
+denominator obstruction and lower bound even for crossed finite
+orders. It does not yield an obstruction to unbounded crossed use.
+
+\section{Two mathematical extensions}
+
+\subsection{Measurable outputs without a stopping rule}
+
+The necessity in Theorem~\ref{thm:main} continues to hold if the local
+outputs are arbitrary measurable functions of the entire countably
+infinite local transcripts. To see this, fix a tape with perfect
+support, and let
+\[
+ f(a)=\exp(2\pi i A_0(a)/e),\qquad \zeta=\exp(2\pi i/e).
+\]
+The cocycle gives \(f\circ T=\zeta f\) almost surely.
+Write \(\mathcal F_n\) for the length-\(n\) prefix sigma algebra and
+\(f_n=\E(f\mid\mathcal F_n)\). The map \(T\) is measure preserving
+and permutes prefix cylinders at every length. Consequently
+\(f_n\circ T=\zeta f_n\). Lemma~\ref{lem:exp} gives
+\(f_n=\zeta^{D_n}f_n\). If \(e\nmid D_n\), then \(f_n=0\).
+If this held for every \(n\), density of cylinder functions in
+\(L^2\) (or the conditional expectation convergence theorem) would
+force \(f=0\), contrary to \(|f|=1\).
+This additional analytic proof is not part of the checked Lean
+endpoint.
+
+\subsection{Expected consecutive-round budget}
+
+Suppose now that the number of consecutive resource positions queried
+on either side has finite expected maximum at most \(M\), averaging
+uniformly over external inputs. Count actual consecutive positions,
+not free sparse skips to labels far along the supply.
+Let \(\widetilde g\) be the continuous piecewise-linear interpolation
+of the sequence \eqref{eq:gn} on \([0,\infty)\).
+The exact minimum average and worst-input variation errors equal
+\(\widetilde g(M)\).
+
+For the lower bound, fix a tape for which all four roles halt almost
+surely, and let \(n_0\) be the shortest halting-prefix length of any
+of the four roles. Start the consistency walk at that role and a
+halting cylinder \(C\) of length \(n_0\). Its prefix orbit has length
+\(L\mid D_{n_0}\), with disjoint cylinders of mass \(1/D_{n_0}\).
+If \(e\nmid D_{n_0}\), then \(e\nmid L\). The output is fixed on \(C\),
+so for almost every \(a\in C\) one of the first \(L\) cocycle
+increments must fail. Let \(E\) denote the failed increment event.
+Measure preservation yields
+\[
+  \sum_{j<L}\mu_{\Omega}(E\cap T^j C)
+  =\int_C\sum_{j<L}\ind_E(T^ja)\,d\mu_{\Omega}(a)
+  \ \geq\ 1/D_{n_0}.
+\]
+Here \(\mu_\Omega\) is the uniform product transcript law.
+Disjointness gives \(\mu_\Omega(E)\geq1/D_{n_0}\); the four
+support equations bound \(\mu_\Omega(E)\) by the sum of their
+violation probabilities. The tape's average error is therefore at
+least \(g_{n_0}\).
+
+The sequence \(g_n\) is nonincreasing and discretely convex:
+until it vanishes, each next term is at most half the preceding
+one, and after a zero every term is zero. Thus
+\(\widetilde g\) is convex and nonincreasing. Every stopping length
+is at least the tape's \(n_0\), so \(\E n_0\leq M\). Jensen gives
+\[
+  \E g_{n_0}\ \geq\ \widetilde g(\E n_0)
+       \ \geq\ \widetilde g(M).
+\]
+This is attained by taking a shared random fixed length
+\(\lfloor M\rfloor\) or \(\lceil M\rceil\) with mean \(M\) and applying
+the symmetrized construction of Theorem~\ref{thm:finite}.
+Its legal probabilities never exceed the target probabilities,
+so the variation error of the mixture is exactly the interpolated
+support error. This expected-budget theorem is a mathematical
+companion, not a separate Lean-checked endpoint.
+
+\section{What the ordering hypothesis excludes}
+
+The obstruction is specific to the common definite order. One-sided
+output-dependent label order can already change the attainable exact
+resources. For example, take three named PR boxes \(R,S,T\).
+Bob always queries all three with input \(y\). At \(x=0\), Alice sends
+zero to all. At \(x=1\), she sends 1 to \(R\); if its output is 0, she
+queries \(S\) with zero and sends 1 to \(T\) exactly when the \(S\)
+output is zero. If the \(R\) output is 1, she queries \(T\) first with
+zero and sends 1 to \(S\) exactly when the \(T\) output is one.
+
+When \(xy=0\) the complete labeled transcript pairing is the identity.
+For \(xy=1\), writing Alice's transcript as \((r,st)\), its permutation
+has the cycle
+\[
+ (0,00),(1,01),(0,11),(1,11),(0,01),(1,00)
+\]
+and the two-cycle \((0,10),(1,10)\). Both parties check whether their
+last two labeled bits differ from \(10\), a synchronized success
+event of probability \(3/4\), and on the six-cycle return its position
+modulo 3. Repeat independently on failure. This exactly produces a
+\(3\)-box with expected four PR resources, using only classical
+output-dependent order. It addresses the three-box question raised
+alongside the crossed-wiring question in~\cite{bkk}; it is not a
+claim of coherent indefinite causal order or an improvement over
+the previously known crossed two-box protocol.
+
+A further mathematical companion gives the optimal expected number
+of PR boxes when label orders can adapt, and another supplies
+finite-expected crossed universality for arbitrary finite bipartite
+nonsignalling tables. These are documented separately in the
+grouped nonlocality project (compare the prior approximate universality of~\cite{forster}). Their results must not be conflated
+with the common-order theorem.
+
+\section{Formal verification and provenance}
+
+The source package contains twelve Lean~4 modules at Lean~4.36.0
+and the pinned Mathlib commit
+\begin{center}
+\small\ttfamily fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+\end{center}
+The literal model uses dependent products of actual \(\mathrm{ZMod}\)
+alphabets, local input functions, stable optional outputs, and the
+recursive physical pairing \eqref{eq:rec}. In namespace
+\texttt{SameOrderBox}, the principal statements are:
+\begin{itemize}
+ \item \texttt{same\_order\_exact\_iff}: the exact cumulative rational
+ finite-cylinder law and local almost-sure stopping criterion;
+ \item \texttt{probability\_tapes\_same\_order\_exact\_iff}:
+ the corresponding criterion for an arbitrary normalized measure
+ of all classical tapes, using the actual sums \eqref{eq:tape};
+ \item \texttt{finite\_optimal\_error}: finite support lower bound and carry attainer.
+ \item \texttt{twirledLaw\_TV\_exact}, \texttt{carry\_exact\_mean\_TV}:
+ the literal variation error.
+\end{itemize}
+The namespace \texttt{FiniteBoxPermutation} has two checked statements:
+\begin{itemize}
+ \item \texttt{perfect\_dvd\_card};
+ \item \texttt{average\_support\_error\_lower}.
+\end{itemize}
+
+
+Every module passed with warnings treated as errors. A fresh isolated
+replay from the twelve exact source files produced byte-identical
+compiled objects. Axiom prints for the endpoint theorems contain
+only \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. The arbitrary-order physical bridge, external
+input symmetrization, expected consecutive-round optimum, arbitrary
+measurable infinite-output argument, and the three-box example are
+mathematical companions, not additional verified source claims in
+this package. Exact source and replay receipts accompany the paper.
+
+The mixed-radix construction and the finite nonuniversality
+antecedents are explicitly credited to~\cite{barrett,dupuis}.
+The motivating crossed result and the two ordering questions are
+from~\cite{bkk}. A bounded literature check did not identify a
+previous full common-definite-order criterion with arbitrary
+almost-sure stopping. This is not a claim of priority based on an
+exhaustive citation review.
+
+\begin{small}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{barrett}
+J. Barrett, N. Linden, S. Massar, S. Pironio, S. Popescu and D. Roberts,
+Nonlocal correlations as an information-theoretic resource,
+\emph{Phys. Rev. A} \textbf{71}, 022101 (2005).
+\href{https://doi.org/10.1103/PhysRevA.71.022101}{doi:10.1103/PhysRevA.71.022101};
+\href{https://arxiv.org/abs/quant-ph/0404097}{arXiv:quant-ph/0404097}, Protocols 1--3.
+
+\bibitem{dupuis}
+F. Dupuis, N. Gisin, A. Hassidim, A. A. M\'ethot and H. Pilpel,
+No nonlocal box is universal,
+\emph{J. Math. Phys.} \textbf{48}, 082107 (2007).
+\href{https://doi.org/10.1063/1.2767538}{doi:10.1063/1.2767538};
+\href{https://arxiv.org/abs/quant-ph/0701142}{arXiv:quant-ph/0701142v2}.
+
+\bibitem{bkk}
+A. Bodor, O. K\'alm\'an and M. Koniorczyk,
+Error-free interconversion of nonlocal boxes,
+\emph{Phys. Rev. A} \textbf{106}, 012223 (2022).
+\href{https://doi.org/10.1103/PhysRevA.106.012223}{doi:10.1103/PhysRevA.106.012223};
+\href{https://arxiv.org/pdf/2201.09554v2}{arXiv:2201.09554v2}, \S I and \S IV.
+
+\bibitem{forster}
+M. Forster and S. Wolf,
+Bipartite units of nonlocality,
+\emph{Phys. Rev. A} \textbf{84}, 042112 (2011).
+\href{https://doi.org/10.1103/PhysRevA.84.042112}{doi:10.1103/PhysRevA.84.042112};
+\href{https://arxiv.org/abs/0808.0651}{arXiv:0808.0651v4}.
+\end{thebibliography}
+\end{small}
+\end{document}
+
