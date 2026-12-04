@@ -156,9 +156,11 @@ theorem adaptive_three_PR :
         (∃ C1, C ⟨0,1⟩=.query 2 false C1)
     unfold SameOrderBox.BodorThreePR.aliceTree
     refine ⟨_,rfl,?_,?_⟩
-    · refine ⟨_,?_⟩
-      simp
-    · refine ⟨_,?_⟩
+    · refine ⟨(fun ss => .query 2 (true && decide ((ss.2:ZMod 2)=0))
+          fun tt => .leaf (SameOrderBox.BodorThreePR.cycleLabel 0 ss.2 tt.2)),?_⟩
+      rfl
+    · refine ⟨(fun tt => .query 1 (true && decide ((tt.2:ZMod 2)=1))
+          fun ss => .leaf (SameOrderBox.BodorThreePR.cycleLabel 1 ss.2 tt.2)),?_⟩
       simp [SameOrderBox.BodorThreePR.dim,
         show (1:ZMod 2) ≠ 0 by decide]
   · intro x y a b
