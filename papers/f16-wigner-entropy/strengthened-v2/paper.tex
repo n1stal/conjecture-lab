@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\one}{\mathbf 1}
+\title{An explicit mode-independent gap above the purity bound for Wigner entropy}
+\author{Jaime Nistal\\\small Conjecture Lab\\\small AI-assisted proof by OpenAI Codex}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The vacuum-minimality conjecture for Wigner-positive states is false, and their optimal Wigner entropy remains unknown. We prove an explicit positive gap above the known purity bound, independent of the number of bosonic modes. Every Wigner-positive density operator on $L^2(\R^m)$, $m\ge1$, satisfies
+$h(W_\rho)>m\ln(2\pi)+1/960$.
+More generally, for $0<\alpha<2$ we prove
+$h_\alpha(W_\rho)>m\ln(2\pi)+(2-\alpha)/4000$.
+No energy, covariance, rank, or photon-tail bound is needed. The proof combines the near-equality shape of the entropy--purity inequality with the exact outer Wigner interference formula and a quantitative Fourier obstruction for indicators. A previous fixed-mode strict gap is due to He; the present estimates make the additive margin explicit and uniform in $m$. The sharp infimum and its attainment remain open. Both stated inequalities have accompanying end-to-end Lean proofs for the literal physical countable-spectrum model, with no axiomatized analytic bridges.
+\end{abstract}
+
+\section{Problem and main results}
+
+We use $\hbar=1$. For a positive trace-class operator $\rho$ on $L^2(\R^m)$ of trace one, its Wigner function is
+\begin{equation}
+ W_\rho(x,p)=\pi^{-m}\int e^{-2ip\cdot y}\langle x+y|\rho|x-y\rangle\,dy.
+ \label{eq:W}
+\end{equation}
+The equivalent displaced-parity expression makes this a well-defined continuous function, even when no pointwise integral kernel of $\rho$ is chosen. A Wigner-positive state is one with $W_\rho\ge0$. Its normalized Wigner function is a probability density with
+\[
+ h(W_\rho)=-\int W_\rho\ln W_\rho,\quad
+ h_\alpha(W_\rho)=\frac{\ln\int W_\rho^\alpha}{1-\alpha}\quad(\alpha>0,\ \alpha\ne1).
+\]
+Integrals are over physical Lebesgue phase space; infinite entropies are understood in the appropriate extended sense.
+
+Van Herstraeten and Cerf~\cite{vhc21} conjectured the single-mode vacuum lower bound $1+\ln\pi$. Dias and Prata~\cite{dp} established the universal lower bound $m\ln(2\pi)$ and the vacuum R\'enyi bound for $\alpha\ge2$. The original vacuum-minimality conjecture was refuted independently in 2026, by He~\cite{he-vac} and Van Herstraeten, Cerf and Chabaud~\cite{vhcc}; the latter authors asked for the sharp lower bound and its attainment. He~\cite[Sec.~9]{he} proved a strict gap above the purity floor for each fixed mode number without an energy bound; the stated constant depends on the mode number and is not claimed optimal. The problem of improving the purity floor by an explicit positive constant is recorded as a minimal target in Open Quantum Problems F16~\cite{oqp}.
+
+\begin{theorem}[Explicit uniform Shannon gap]\label{thm:shannon}
+For every integer $m\ge1$ and every Wigner-positive density operator on $L^2(\R^m)$,
+\[
+ \boxed{\quad h(W_\rho)>m\ln(2\pi)+\frac1{960}.\quad}
+\]
+\end{theorem}
+\begin{theorem}[Uniform R\'enyi gap]\label{thm:renyi}
+For every such state and every $0<\alpha<2$,
+\[
+ \boxed{\quad h_\alpha(W_\rho)>m\ln(2\pi)+\frac{2-\alpha}{4000}.\quad}
+\]
+\end{theorem}
+These estimates improve the purity floor in every dimension, but do not determine the optimum or resolve attainment. No linear-in-$m$ improvement is claimed. Both theorems are also verified in Lean with the exact constants stated here.
+
+\section{Physical normalization and Fourier identities}
+
+Put $M=2^m$, $z=(q,p)\in\R^{2m}$, and $d\mu(z)=dz/(2\pi)^m$. For $f,g\in L^2(\R^m)$ define the actual rescaled cross-Wigner function
+\begin{equation} A_{f,g}(q,p)=\int\overline{f(q/2+u)}g(q/2-u)e^{ip\cdot u}\,du.\label{eq:A}\end{equation}
+The integral exists at every point by Cauchy--Schwarz, and $|A_{f,g}|\le\|f\|_2\|g\|_2$. Let $A_f=A_{f,f}$, which is real. For a spectral decomposition $\rho=\sum_i\lambda_i|\psi_i\rangle\langle\psi_i|$ with orthonormal unit vectors and nonnegative weights summing to one, write
+\[
+ B(z)=\pi^m W_\rho(z/2)=\sum_i\lambda_i A_{\psi_i}(z).
+\]
+The series converges uniformly and in $L^2(\mu)$ by the preceding bound and the Moyal identity. In particular, $0\le B\le1$ when $\rho$ is Wigner-positive.
+Convolution below is relative to $\mu$. The symplectic Fourier transform
+\begin{equation}
+ (\mathcal F_s F)(x,y)=\int e^{i(x\cdot t-y\cdot s)}F(s,t)\,d\mu(s,t)
+ \label{eq:FS}
+\end{equation}
+is a unitary self-adjoint involution on $L^2(\mu)$, by ordinary Fourier Plancherel and antisymmetry of the phase.
+
+\begin{lemma}[Physical norm and convolution identities]\label{lem:phys}
+For normalized $f,g\in L^2(\R^m)$,
+\[
+ \|A_{f,g}\|_{L^2(\mu)}=1,\qquad
+ (A_f*A_g)(z)=|A_{f,g}(z/2)|^2.
+\]
+For the density operator above, if $B\ge0$ then
+\[
+ \int B\,d\mu=M,\qquad t:=\int B^2\,d\mu=\Tr\rho^2\le1.
+\]
+\end{lemma}
+\begin{proof}
+For Schwartz vectors use Fourier Plancherel in $p$ in~\eqref{eq:A}. The change of variables $(q,u)\mapsto(q/2+u,q/2-u)$ has absolute determinant one, giving the full Moyal identity
+\[
+ \langle A_{f,g},A_{f',g'}\rangle_{L^2(\mu)}=\langle f',f\rangle\langle g,g'\rangle
+\]
+with inner products conjugate-linear in the first entry.
+The outer interference formula is prior work~\cite[Eqs.~(19)--(22)]{vhc25}. In the convolution at $(Q,P)$, bilinear Plancherel in the momentum variable gives
+\[
+ \int dq\,du\,e^{iP\cdot u}
+ \overline{f(q/2+u)}f(q/2-u)
+ \overline{g((Q-q)/2+u)}g((Q-q)/2-u).
+\]
+Set $s=q/2+u-Q/4$, $t'=q/2-u-Q/4$. The absolute Jacobian is one; the two resulting integrals are conjugate, giving $|A_{f,g}(Q/2,P/2)|^2$. These are ordinary Plancherel computations on Schwartz slices, not distributional delta assumptions. By Schwartz density, the cross-Wigner transforms converge both uniformly (Cauchy--Schwarz in~\eqref{eq:A}) and in $L^2$ (Moyal); convolution is continuous from two $L^2$ factors to the uniform norm by Cauchy--Schwarz. This proves the identities for arbitrary $L^2$ waves using their actual continuous representatives. Moyal orthogonality and the spectral sum give $t=\sum_i\lambda_i^2$.
+
+The mass assertion requires no $L^1$ assumption on the pure terms. Use the Gaussian cutoff $e^{-|z|^2/(2R^2)}$. On multiplying $A_f$ by this cutoff, Gaussian Fourier integration in $p$ and the substitution $x=q/2$ give
+\[
+ \int A_f(z)e^{-|z|^2/(2R^2)}d\mu(z)
+ =M\int K_R(u)C_R(u)\,du,
+\]
+where
+\[
+ C_R(u)=\int e^{-2|x|^2/R^2}
+ \overline{f(x+u)}f(x-u)\,dx
+\]
+and $K_R(u)=(R/\sqrt{2\pi})^m e^{-R^2|u|^2/2}$ is a probability density. The inner integral is bounded in modulus by one. Substituting $u=v/R$, using $L^2$ translation continuity and dominated convergence of the bounded multiplication operators, gives convergence to $M$. Interchange the spectral sum with the finite Gaussian cutoff integral (uniform convergence), then use dominated convergence in the spectral weights. The same limit holds for $B$. Since $B\ge0$, monotone convergence yields $\int B\,d\mu=M$ and thus normalization of the physical Wigner density.
+\end{proof}
+
+\begin{lemma}[Shifted product Fourier symmetry]\label{lem:fixed}
+For every normalized $f\in L^2(\R^m)$ and every $h\in\R^{2m}$,
+\[
+ F_h(z):=A_f(z-h)A_f(-z-h)
+ \quad\text{obeys}\quad \mathcal F_sF_h=F_h
+ \quad\text{in }L^2(\mu).
+\]
+\end{lemma}
+\begin{proof}
+This is an ambiguity-function identity of the type used by Demange~\cite[Prop.~2.2]{dem}; we fix the precise normalization. For
+\[
+ a(U,V)(q,p)=\int\overline{U(t+q/2)}V(t-q/2)e^{ip\cdot t}\,dt,
+\]
+let $F=a(U,V)\overline{a(V,U)}$. For Schwartz $U,V$, bilinear Plancherel in the second variable of~\eqref{eq:FS} reduces its transform at $(x,y)$ to
+\[
+ \int ds\,du\,e^{-iy\cdot s}
+ \overline{U(u+s/2)}V(u-s/2)V(u+x+s/2)\overline{U(u+x-s/2)}.
+\]
+The substitution $P=u+s/2+x/2$, $Q=u-s/2+x/2$ has absolute Jacobian one and gives $a(U,V)(-x,-y)a(U,V)(x,y)=F(x,y)$. This Fourier identity extends by Schwartz density, since the Moyal and pointwise Cauchy--Schwarz bounds imply $L^2$ convergence of the products.
+Let $\Pi f(x)=f(-x)$ and
+$(D(a,b)f)(x)=e^{ib\cdot(x-a/2)}f(x-a)$.
+Take $U=D(h/2)f$, $V=D(-h/2)\Pi f$. For $h=(a,b)$ the displacement phases combine to $e^{-ib\cdot t}$, and the arguments of $f$ become $(q-a)/2+t$ and $(q-a)/2-t$. Thus $a(U,V)(z)=A_f(z-h)$ and conjugate reversal gives $A_f(-z-h)$.
+\end{proof}
+
+Choose a maximal spectral weight $\lambda$, which exists since the weights are summable. Then $\lambda\ge t$; let $A=A_{\psi_{\rm max}}$. Moyal orthogonality gives
+\begin{equation}
+ \|A-B\|_2^2=(1-\lambda)^2+\sum_{i\ne\rm max}\lambda_i^2\le2(1-t)^2.
+ \label{eq:near-pure}
+\end{equation}
+For a probability density $p$ relative to $\mu$, define
+$T(p)(h)=M^2(p*p)(2h)$, the density of the mean of two independent draws (the Jacobian of doubling in $2m$ dimensions is $M^2$).
+When $p=B/M$, Lemma~\ref{lem:phys}, uniform convolution convergence and Tonelli give
+\[
+ T(p)(h)=B*B(2h)=\sum_{i,j}\lambda_i\lambda_j|A_{\psi_i,\psi_j}(h)|^2.
+\]
+This is a probability mixture; the top spectral term has weight $\lambda^2$ and density $q_A=A^2$. Thus
+\begin{equation}
+ \TV(T(p),q_A)\le1-\lambda^2\le2(1-t),
+ \label{eq:TV-top}
+\end{equation}
+where $\TV(p,q)=\frac12\int|p-q|d\mu$.
+
+\section{Near equality in the entropy--purity inequality}
+Let $\Delta=h(W_\rho)-m\ln(2\pi)$, $p=B/M$, $q=B^2/t$.
+The mass transformation $W_\rho(r)dr=p(z)d\mu(z)$ for $z=2r$ gives
+\begin{equation}
+ D(p\|q)=\Delta+\ln t\ge0 .
+ \label{eq:KL}
+\end{equation}
+The identity uses $0\ln0=0$; infinite Shannon entropy is trivial for the desired lower bound. Hence $0\le1-t\le-\ln t\le\Delta$ and $D\le\Delta$.
+
+Put $c=t/M$, $k=t/M^2$, $x=B/c$, $E=\{x\ge1/2\}$, $L=\mu(E)$, $P=c\one_E$, and $z_*=kL$. Thus $p=kx$, $q=kx^2$, $k\int x=k\int x^2=1$. The divergence is the nonnegative Bregman expression
+\begin{equation} D(p\|q)=k\int x(x-1-\ln x)d\mu.\label{eq:Bregman}\end{equation}
+
+\begin{lemma}[Near-flat profile estimates]\label{lem:flat}
+\begin{align}
+ \|B-P\|_2^2&\le(8/3)\Delta,
+ &p(E^c)&\le(16/3)\Delta,\\
+ -(32/3)\Delta&\le z_*-1\le(8/3)\Delta,
+ &\|p-P/M\|_1&\le\sqrt{(8/3)z_*\Delta}+(16/3)\Delta .
+ \label{eq:flat}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $x\ge0$ with the continuous extension at zero,
+$(x-\one_{x\ge1/2})^2\le(8/3)x(x-1-\ln x)$.
+For $x\ge1/2$ and $x\ne1$, the ratio
+$g(x)=x(x-1-\ln x)/(x-1)^2$ is increasing: its derivative is
+$((x+1)\ln x-2(x-1))/(x-1)^3$, nonnegative since
+$(\ln x-2(x-1)/(x+1))'=(x-1)^2/[x(x+1)^2]\ge0$.
+The continuous limit at one is $1/2$. Its minimum on $[1/2,\infty)$ is $2\ln2-1>3/8$. For $0<x<1/2$, $(x-1-\ln x)/x$ is decreasing with the same value at $1/2$. The rational bound $\ln2>11/16$ follows by integrating $2/(1-u^2)\ge2(1+u^2)$ from zero to $1/3$.
+Since $c^2/k=t\le1$, the first estimate follows from~\eqref{eq:Bregman}. Outside $E$, $x-1-\ln x\ge\ln2-1/2>3/16$ gives the second. The exact identity
+\[
+ 1-z_*=k\int_{E^c}x(2-x)-k\int_E(x-1)^2
+\]
+follows by expansion and the two normalizations, giving the third. Cauchy--Schwarz on $E$ and the outside mass yield the fourth.
+\end{proof}
+
+Only small $\Delta$ is relevant below, so $0<L<\infty$.
+Let $U=\one_E/L$, $Q=\one_E/\sqrt L$ and $a=\|P\|_2=\sqrt{tz_*}$; thus $P=aQ$ and $\|Q\|_2=1$.
+Set $\epsilon=\sqrt{8\Delta/3}+\sqrt2\Delta$ and $\eta=\|A-Q\|_2^2$.
+Equation~\eqref{eq:near-pure} and Lemma~\ref{lem:flat} imply $\|A-P\|_2\le\epsilon$. The exact identity
+$\|A-P\|_2^2=(a-1)^2+a\eta$ and $a\ge1-\epsilon$ give
+\begin{equation}
+ \eta\le\frac{\epsilon^2}{1-\epsilon},\qquad
+ \TV(p,U)\le\frac{\|p-P/M\|_1+|z_*-1|}{2},\qquad
+ \TV(q_A,U)\le\sqrt\eta .
+ \label{eq:approx}
+\end{equation}
+The last inequality is Cauchy--Schwarz on $A^2-Q^2$. Convolution and dilation contract total variation, so
+\begin{equation}
+ \TV(T(U),U)\le2\TV(p,U)+2\Delta+\sqrt\eta .
+ \label{eq:TV-all}
+\end{equation}
+
+\section{A Fourier obstruction to near-flat profiles}
+For a measurable set $S$ of finite positive $\mu$-measure $r$, let
+$g_S=\Re\langle\one_S,\mathcal F_s\one_S\rangle/r$.
+The Fourier transform is the actual integral of the indicator.
+\begin{lemma}[Fourier doubling]\label{lem:double}
+For $r>0$, one has $g_S^2\le(r^2+r/M)/2$ and $|g_S|\le r$.
+\end{lemma}
+\begin{proof}
+Set $\phi=\mathcal F_s\one_S/r$; Plancherel gives $\|\phi\|_2^2=1/r$,
+and the mean of $\Re\phi$ over $S$ is $g_S/r$.
+Since $\Re\phi$ averages cosines of a real linear phase, the double-angle identity and Jensen twice yield
+\[
+ \frac1r\int_S\Re\phi(2u)d\mu(u)
+ \ge2\left(\frac1r\int_S\Re\phi(u)d\mu(u)\right)^2-1
+ =2(g_S/r)^2-1.
+\]
+On the other hand, Cauchy--Schwarz and the dilation Jacobian $M^2$ give
+\[
+ \left|\frac1r\int_S\Re\phi(2u)d\mu(u)\right|
+ \le r^{-1/2}M^{-1}\|\phi\|_2=1/(Mr).
+\]
+This gives the squared bound. The kernel modulus estimate
+$|\langle\one_S,\mathcal F_s\one_S\rangle|\le r^2$ gives the other claim.
+\end{proof}
+
+Let $R(s)=(\one_E*\one_E)(s)$, so $T(U)(h)=M^2R(2h)/L^2$.
+For $r_0>L/M^2=z_*/t$, the bad-set mass satisfies
+\begin{equation}
+ \Pr_{T(U)}\{R(2h)>r_0\}\le
+ \frac{\TV(T(U),U)}{1-(L/M^2)/r_0}.
+ \label{eq:bad}
+\end{equation}
+Indeed where $U>0$ on the bad set, $T(U)/U>r_0/(L/M^2)$; where $U=0$ the same lower estimate on $T(U)-U$ holds outright. Integration of the positive difference proves~\eqref{eq:bad}.
+
+For each $h$ let
+\[
+ C_h(z)=Q(z-h)Q(-z-h)=L^{-1}\one_{S_h}(z),
+ \qquad S_h=(E+h)\cap(-E-h).
+\]
+Its supporting measure is $r_h=R(-2h)$, and $\|C_h\|_2^2=r_h/L^2$.
+For the shifted pure product $F_h$ of Lemma~\ref{lem:fixed},
+$\mathcal F_sF_h=F_h$, hence
+\begin{equation}
+ \|F_h-C_h\|_2^2\ge\tfrac14\|C_h-\mathcal F_s C_h\|_2^2
+ =\tfrac12(1-g_{S_h})\|C_h\|_2^2,
+ \label{eq:projection}
+\end{equation}
+with zero right side when $r_h=0$.
+The map $(z,h)\mapsto(z-h,-z-h)$ has absolute determinant $M^2$, so
+\begin{align}
+ \int\|F_h-C_h\|_2^2d\mu(h)
+ &=M^{-2}\|A\otimes A-Q\otimes Q\|_2^2\notag\\
+ &=2M^{-2}(1-\langle A,Q\rangle^2)\le2\eta M^{-2}.
+ \label{eq:total}
+\end{align}
+The last inequality uses the real unit vectors $A,Q$ and $\eta=2-2\langle A,Q\rangle$.
+On the good set $r_h\le r_0$, Lemma~\ref{lem:double} gives
+$g_{S_h}\le g_0:=\sqrt{(r_0^2+r_0/M)/2}$.
+Moreover reflection of $h$ shows
+\[
+ \int_{r_h\le r_0}\|C_h\|_2^2d\mu(h)
+ =M^{-2}\Pr_{T(U)}\{R(2h)\le r_0\}.
+\]
+Combining~\eqref{eq:bad}--\eqref{eq:total} proves the necessary inequality
+\begin{equation}
+ \boxed{\quad
+ 2\eta\ge\frac{1-g_0}{2}
+ \left(1-\frac{\TV(T(U),U)}{1-(z_*/t)/r_0}\right)
+ \quad}
+ \label{eq:master}
+\end{equation}
+whenever $g_0<1$. All product integrals are justified by the boundedness of $A$, finite measure of $E$, Plancherel and Tonelli.
+
+\section{The dimension-uniform Shannon gap}
+
+Suppose $\Delta\le1/960$. Equations~\eqref{eq:flat}--\eqref{eq:approx} give the exact estimates
+\[
+ \epsilon<11/200,\qquad \eta<121/37800,\qquad \sqrt\eta<0.057.
+\]
+Indeed $\epsilon\le\sqrt{1/360}+\sqrt2/960<0.055$.
+Moreover $z_*\le361/360$, $|z_*-1|\le1/90$,
+\begin{gather*}
+ \|p-P/M\|_1\le19/360+1/180=7/120,\qquad
+ \TV(p,U)\le5/144,\\
+ \TV(T(U),U)<0.129,\qquad
+ \frac{z_*}{t}\le\frac{2888}{2877}<1.004.
+\end{gather*}
+For $m\ge2$, $M\ge4$. Take $r_0=121/100$.
+The bad mass from~\eqref{eq:bad} is below $0.758$; the good mass exceeds $0.242$.
+Lemma~\ref{lem:double} gives
+\[
+ g_0^2\le (1.4641+0.3025)/2=0.8833<(0.94)^2.
+\]
+The right side of~\eqref{eq:master} exceeds $(0.06/2)0.242=0.00726$, while the left side is below $242/37800<0.006403$. These are exact rational comparisons. This proves Theorem~\ref{thm:shannon} for $m\ge2$.
+
+For $m=1$ a single-shift argument permits the same constant. Now $M=2$, $t>499/500$, and
+\[
+ M^2\epsilon\le\sqrt{2/45}+\frac{\sqrt2}{240}
+ <\frac{17}{80}+\frac1{160}=\frac7{32}
+ <\frac9{40}(499/500)^2 .
+\]
+Thus $\epsilon<(9/40)c^2\le9/160$ and $a=\|P\|_2>151/160$.
+There exists $z_0\in E$ with $A(z_0)\ge187c/200$, since otherwise
+$\|A-P\|_2\ge(13/200)a>9/160$.
+Cauchy--Schwarz gives the uniform convolution bound
+$\|A*A-P*P\|_\infty\le\epsilon(2+\epsilon)$.
+The pure outer identity at $2z_0$ then yields
+\[
+ R(2z_0)\ge(187/200)^2-(9/40)(2+9/160)
+ =0.41156875>2/5 .
+\]
+The indicator convolution $R$ is continuous by $L^2$ translation continuity and Cauchy--Schwarz, and has finite integral $L^2$ on a plane of infinite measure. Thus some point has $R<2/5$, and the intermediate value theorem on a segment supplies an $h$ with $R(-2h)=2/5$.
+Use the unnormalized product
+$C'_h(z)=P(z-h)P(-z-h)=c^2\one_{S_h}(z)$.
+Because $\|A\|_\infty\le1$, $\|P\|_\infty=c$, and shifts and reflections preserve $L^2$,
+$\|F_h-C'_h\|_2\le(1+c)\epsilon$.
+The Fourier-fixed identity gives
+$\|C'_h-\mathcal F_s C'_h\|_2<(27/40)c^2$.
+But the simple kernel bound of Lemma~\ref{lem:double}, with $r=2/5$, gives
+\[
+ \|C'_h-\mathcal F_s C'_h\|_2^2
+ \ge 2c^4 r(1-r)=\tfrac{12}{25}c^4>(27/40)^2c^4 .
+\]
+This contradicts the preceding estimate and completes Theorem~\ref{thm:shannon}.
+
+\section{The uniform R\'enyi extension}
+
+For $1<\alpha<2$ put $r=\alpha-1$, $\beta=2-\alpha$ and
+$\Delta_\alpha=h_\alpha(W_\rho)-m\ln(2\pi)$.
+With $p=B/M,q=B^2/t$, the affinity
+\[
+ J=\int p^\beta q^r\,d\mu=k\int x^\alpha\,d\mu
+\]
+satisfies
+\begin{equation}
+ \ln J=-r(\Delta_\alpha+\ln t).
+ \label{eq:renyi}
+\end{equation}
+Indeed $\int W_\rho^\alpha=\pi^{-mr}M^{-1}\int B^\alpha d\mu$ and
+$J=M^{-\beta}t^{-r}\int B^\alpha d\mu$.
+A direct convexity estimate yields the needed Hellinger control without
+logarithmic interpolation: for every $x\ge0$,
+\begin{equation}
+ \beta x+r x^2-x^\alpha
+ \ge \min(r,\beta)(\sqrt x-x)^2 .
+ \label{eq:renyi-deficit}
+\end{equation}
+To see this, for $x>0$ interpolate the convex function $s\mapsto e^{s\ln x}$
+between $1$ and $3/2$ when $\alpha\le3/2$, and between $3/2$ and $2$ otherwise.
+In the first case $x^\alpha\le(3-2\alpha)x+2r x^{3/2}$; in the other
+$x^\alpha\le2\beta x^{3/2}+(2\alpha-3)x^2$. Subtracting gives
+\eqref{eq:renyi-deficit}; $x=0$ is immediate.
+Since $k\int x=k\int x^2=1$, integrating this estimate gives
+\[
+ 0\le \min(r,\beta)H^2\le 1-J,
+ \qquad H^2=\int(\sqrt p-\sqrt q)^2d\mu .
+\]
+Thus $J\le1$, and~\eqref{eq:renyi} gives $1-t\le-\ln t\le\Delta_\alpha$.
+If $\Delta_\alpha\le\beta/4000$, also $J\ge e^{-r\beta/4000}$ because
+$t\le1$. Then $1-J\le r\beta/4000$ by the exponential tangent,
+so $H^2\le1/4000$ and $1-t\le1/4000$.
+
+Retain $x,c,k,E,L,P,z_*$ from before.
+For all $x\ge0$, elementary squaring gives
+\[
+ (x-\one_{x\ge1/2})^2\le6(\sqrt x-x)^2,qquad
+ \one_{x<1/2}x\le12(\sqrt x-x)^2.
+\]
+On the upper branch the first ratio is $(1+1/\sqrt x)^2\le(1+\sqrt2)^2<6$, and on the lower it is $(\sqrt x/(1-\sqrt x))^2\le(1+\sqrt2)^2$. The second uses $(1-1/\sqrt2)^{-2}=6+4\sqrt2<12$. At zero and one the inequalities hold directly.
+Since $H^2=k\int(\sqrt x-x)^2$, the flat-profile estimates become
+\[
+ \|B-P\|_2^2\le6H^2,\quad p(E^c)\le12H^2,
+ \quad -24H^2\le z_*-1\le6H^2,
+\]
+and $\|p-P/M\|_1\le\sqrt{6z_*H^2}+12H^2$ as before.
+The new error is
+$\epsilon\le\sqrt{6/4000}+\sqrt2/4000<1/25$.
+Hence $\eta\le1/600$, $\sqrt\eta<0.041$, $z_*\le2003/2000$,
+$|z_*-1|\le0.006$ and
+\[
+ \|p-P/M\|_1\le\sqrt{6009}/2000+0.003<0.042.
+\]
+Thus $\TV(p,U)<0.024$, and~\eqref{eq:TV-all} with $\Delta_\alpha$ in place of $\Delta$ gives $\TV(T(U),U)<0.09$. Also $z_*/t\le4006/3999<1.002$.
+Choose $r_0=23/20$ for all $M\ge2$: the bad mass is below $0.700$.
+Lemma~\ref{lem:double} yields
+$g_0^2\le(1.3225+0.575)/2=0.94875<(0.975)^2$.
+The right side of~\eqref{eq:master} is then greater than
+$(0.025/2)0.300=0.00375$, while its left side is at most $1/300$.
+This proves the claim for $1<\alpha<2$. At $\alpha=1$ use Theorem~\ref{thm:shannon}.
+For $0<\alpha<1$, the claim is automatic when the physical power moment is infinite.
+Otherwise $\int B^\alpha$ is finite, and the exponential tangent gives
+$-B\ln B\le B^\alpha/(1-\alpha)$, so $L_0=M^{-1}\int-B\ln B$ is finite.
+Applying the same tangent pointwise to $e^{(1-\alpha)(-\ln B-L_0)}$ and integrating
+against $B/M$ yields $M^{-1}\int B^\alpha\ge e^{(1-\alpha)L_0}$.
+After restoring physical coordinates this is $h_\alpha\ge h_1$,
+and $1/960>(2-\alpha)/4000$. Theorem~\ref{thm:renyi} follows.
+
+\section{Scope and provenance}
+
+The proof uses physical countable spectral decompositions and Wigner/ambiguity integrals for arbitrary trace-class density operators, not just Gaussian states, finite Fock truncations or bounded-energy states. The Fourier geometry estimate~\eqref{eq:master} supplies an explicit obstruction to approaching the purity lower bound, independent of the mode number.
+The fixed-mode gap of He~\cite{he} predates this work and is explicitly credited. We do not claim first strictness at fixed dimension, optimal constants, attainment or comprehensive priority.
+The mathematical work was developed with OpenAI Codex under the author's direction and independently audited internally, not externally peer reviewed. The exact combined Lean theorem \texttt{F16.uniform\_entropy\_gaps} proves both stated gaps in 30 source modules, using only the standard axioms of the system. Its raw model is a countable orthogonal family of normalized measurable complex $L^2$ eigenwaves and a summable probability sequence of eigenvalues; by the usual trace-class spectral theorem this represents every state on $L^2(\R^m)$ for $m\ge1$. The formal theorem uses the literal unscaled physical Wigner integral, extended nonnegative Shannon integral and extended physical power moments. In particular the R\'enyi comparisons are written with the appropriate strict exponentiated moment inequality on either side of $\alpha=1$, so an infinite moment is never totalized to a zero logarithm.
+
+All analytic bridges, including Moyal, Fourier symmetry, interference, normalization and the entropy estimates, are proved rather than axiomatized. Using the spectral outer formula and Tonelli gives $\int (B*B)(2h)d\mu(h)=1$ and hence $(\int B\,d\mu)^2=M^2$. Exact $L^2$ convolution continuity gives the one-mode intermediate intersection size, and the convexity estimate~\eqref{eq:renyi-deficit} and exponential tangent give the full R\'enyi range.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{vhc21} Z. Van Herstraeten and N. J. Cerf, \emph{Quantum Wigner entropy}, Phys. Rev. A 104, 042211 (2021), arXiv:2105.12843.
+\bibitem{dp} N. C. Dias and J. N. Prata, \emph{On a recent conjecture by Z. Van Herstraeten and N. J. Cerf for the quantum Wigner entropy}, Ann. Henri Poincar\'e 24, 2341--2362 (2023), arXiv:2303.10531.
+\bibitem{vhcc} Z. Van Herstraeten, N. J. Cerf and U. Chabaud, \emph{Wigner-positive quantum states can have lower entropy than the vacuum}, arXiv:2609.24670v1 (21 September 2026), Discussion and outlook. \url{https://arxiv.org/abs/2609.24670}
+\bibitem{he-vac} Z. He, \emph{Physical Counterexamples to the Wigner Shannon Entropy Conjecture}, arXiv:2609.13312v1 (10 September 2026); revised title \emph{Wigner entropy below vacuum: physical counterexamples and stability limits}, v2 (24 September 2026). \url{https://arxiv.org/abs/2609.13312}
+\bibitem{he} Z. He, \emph{Distinct stability laws for Wigner entropy and non-Gaussian structure}, version 1.7 (25 October 2026), Sec.~9, Zenodo 23630636. \url{https://doi.org/10.5281/zenodo.23630636}
+\bibitem{vhc25} Z. Van Herstraeten and N. J. Cerf, \emph{Wigner entropy conjecture and the interference formula in quantum phase space}, Phys. Rev. A 112, 062207 (2025), arXiv:2411.05562v2.
+\bibitem{dem} B. Demange, \emph{Uncertainty principles for the ambiguity function}, J. London Math. Soc. 72, 717--730 (2005). \url{https://doi.org/10.1112/S0024610705006903}
+\bibitem{oqp} J.-P. Bruneton (maintainer), \emph{Open Problems in Quantum Mechanics for AI Agents}, F16, accessed 4 December 2026. \url{https://openquantumproblems.com/p/F16}
+\end{thebibliography}
+\end{document}
