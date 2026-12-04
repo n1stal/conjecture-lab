@@ -27,7 +27,7 @@ A registry listing is not independent human peer review.
 - [Combined problem record](problems/eccles-union-closed-weight-stability.md)
 
 ## Earlier verified versions
-- Original immutable 33-module all-cardinality stability proof and paper: [proof](https://github.com/n1stal/conjecture-lab/blob/28b789ace217bc3361e9f7a8a0b948d355a3cfb5/research/all-m-uc-stability/README.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/None)
+- Original immutable 33-module all-cardinality stability proof and paper: [proof](https://github.com/n1stal/conjecture-lab/blob/28b789ace217bc3361e9f7a8a0b948d355a3cfb5/research/all-m-uc-stability/README.md)
 
 ## Lean declarations
 

@@ -22,7 +22,7 @@ A registry listing is not independent human peer review.
 - [Wang–Duan](https://arxiv.org/abs/1606.09421v3) — Prior uniform two-label resource and PPT distillation. Known two-label rate and witness; no novelty claim for that special case.
 
 ## Earlier verified versions
-- Canonical public proof and manuscript before independent hosted registry-port check: [proof](https://github.com/n1stal/conjecture-lab/blob/7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3/research/platypus-ppt-capacity/MATHEMATICAL-PROOF-AUDITED.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/None)
+- Canonical public proof and manuscript before independent hosted registry-port check: [proof](https://github.com/n1stal/conjecture-lab/blob/7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3/research/platypus-ppt-capacity/MATHEMATICAL-PROOF-AUDITED.md)
 
 ## Lean declarations
 

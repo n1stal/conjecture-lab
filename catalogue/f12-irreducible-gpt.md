@@ -23,7 +23,7 @@ A registry listing is not independent human peer review.
 - [Müller–Garner](https://arxiv.org/abs/2112.09719) — Quantum embedding framework. Exact source and related proof credits in manuscript.
 
 ## Earlier verified versions
-- Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/402cc797d90112be61c2e2116a987b6c4298767c/research/f12-irreducible-gpt/PROOF.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/None)
+- Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/402cc797d90112be61c2e2116a987b6c4298767c/research/f12-irreducible-gpt/PROOF.md)
 
 ## Lean declarations
 
