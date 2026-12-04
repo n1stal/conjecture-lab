@@ -23,6 +23,9 @@ A registry listing is not independent human peer review.
 - [D. V. Mathews](https://arxiv.org/abs/1907.12357) — Prior Clifford-algebra interpretation. Prior Clifford interpretation explicitly credited.
 - [R. Karasev](https://arxiv.org/abs/1907.11175) — Prior exterior-algebra interpretation. Prior alternative proof of Huang credited.
 
+## Earlier verified versions
+- Independent hosted mechanical comparison of the full first Karpas conjecture: [proof](https://github.com/n1stal/conjecture-lab/blob/a3d14bc012a250939a7d755cd928cf77a3d48089/PalomarPackages/KarpasKotlov/PROOF-AND-PROVENANCE.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/47264080907)
+
 ## Lean declarations
 
 - `KotlovOrientation.karpas_first_kotlov_generalization`

@@ -2,16 +2,16 @@
 
 **Jaime Nistal · AI research and formalization: OpenAI Codex**
 
-**Scope.** Every finite real bipartite nonsignalling table has an exact ordinary binary PR simulation with synchronized almost-sure termination, finite expected calls and polynomial common-denominator approximation cost. Conversely every fixed finite family of independent finite-alphabet nonsignalling resource boxes has an actual finite maximally entangled quantum experiment whose exact simulation is impossible for any budget preselected independently of resource outputs, including arbitrary ordinary seed mixtures. Explicit six-dimensional, sixteen-setting PR obstruction. Literal complex PVMs, actual raw adaptive product law, rational decomposition and stopping probabilities verified in 17 fresh Lean modules, standard axioms only. No physical signaling or multipartite claim. Grouped companions: exact randomized common fixed definite-order modular conversion iff target modulus divides a finite prefix capacity product (fresh 12 modules); exact optimal all-d expected binary PR cost E_d=∑(2^n mod d)/2^n attained by one-sided adaptive local order (fresh 10 modules, physical lower projection justified in the paper). Both separately audited; precise order notions distinguished. Three linked manuscripts, not three independent original-conjecture counts. Expanded common-order proof: literal finite arbitrary crossed/adaptive labeled trees yield exact denominator and average TV lower bound; actual three-PR output-dependent order gives synchronized exact mod-3 simulation, success 3/4 and mean four calls, answering the separate 2022 three-box question. Fresh 16-module replay includes unchanged 12 prior modules. Full homogeneous fixed-common-order uniform permutation-box classification: exact almost-sure simulation with arbitrary ordinary tapes iff the normalized monodromy group G is solvable and |G| divides a power of q, equivalently bounded finite common-order simulation. Actual same stable paired-digit local protocol model, 22 fresh strict modules and two independent raw audits. No heterogeneous-resource, dynamic-order or general NS coarse-graining claim.
+**Scope.** Every finite real bipartite nonsignalling table has an exact ordinary binary PR simulation with synchronized almost-sure termination, finite expected calls and polynomial common-denominator approximation cost. Conversely every fixed finite family of independent finite-alphabet nonsignalling resource boxes has an actual finite maximally entangled quantum experiment whose exact simulation is impossible for any budget preselected independently of resource outputs, including arbitrary ordinary seed mixtures. Explicit six-dimensional, sixteen-setting PR obstruction. Literal complex PVMs, actual raw adaptive product law, rational decomposition and stopping probabilities verified in 17 fresh Lean modules, standard axioms only. No physical signaling or multipartite claim. Grouped companions: exact randomized common fixed definite-order modular conversion iff target modulus divides a finite prefix capacity product (fresh 12 modules); exact optimal all-d expected binary PR cost E_d=∑(2^n mod d)/2^n attained by one-sided adaptive local order (fresh 10 modules, physical lower projection justified in the paper). Both separately audited; precise order notions distinguished. Three linked manuscripts, not three independent original-conjecture counts. Expanded common-order proof: literal finite arbitrary crossed/adaptive labeled trees yield exact denominator and average TV lower bound; actual three-PR output-dependent order gives synchronized exact mod-3 simulation, success 3/4 and mean four calls, answering the separate 2022 three-box question. Fresh 16-module replay includes unchanged 12 prior modules. Full homogeneous fixed-common-order uniform permutation-box classification: exact almost-sure simulation with arbitrary ordinary tapes iff the normalized monodromy group G is solvable and |G| divides a power of q, equivalently bounded finite common-order simulation. Actual same stable paired-digit local protocol model, 22 fresh strict modules and two independent raw audits. No heterogeneous-resource, dynamic-order or general NS coarse-graining claim. Crossed finite adaptive local orders: every q-smooth finite abelian affine uniform permutation table and every table with q-smooth monodromy order is exactly realizable, without solvability. For arbitrary two-setting permutation tables with binary PR resources, finite exact realizability is equivalent to the gcd of actual normalized monodromy cycle lengths being a power of two, including necessity for arbitrary ordinary seeds selecting preselected finite budgets. Full joint law, fresh 47-module strict replay and two independent literal audits. No all-multiple-input crossed classification or history-dependent unbounded-stopping necessity.
 
 **Status:** Lean checked; not registered.
 A registry listing is not independent human peer review.
 
-**Immutable source:** [`8537daa8294bdd33fc7ee66dab4e1260f5987253`](https://github.com/n1stal/conjecture-lab/tree/8537daa8294bdd33fc7ee66dab4e1260f5987253)
+**Immutable source:** [`3d633adc31b38fbcb96800b781c0f9d973518d7f`](https://github.com/n1stal/conjecture-lab/tree/3d633adc31b38fbcb96800b781c0f9d973518d7f)
 
-- [Lean source](https://github.com/n1stal/conjecture-lab/blob/8537daa8294bdd33fc7ee66dab4e1260f5987253/research/nonlocality-finiteness-dichotomy/lean/ExpectedSolution.lean)
+- [Lean source](https://github.com/n1stal/conjecture-lab/blob/3d633adc31b38fbcb96800b781c0f9d973518d7f/research/nonlocality-finiteness-dichotomy/lean/ExpectedSolution.lean)
 - [Paper (PDF)](../papers/nonlocality-finiteness-dichotomy/paper.pdf) · [LaTeX source](../papers/nonlocality-finiteness-dichotomy/paper.tex)
-- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/8537daa8294bdd33fc7ee66dab4e1260f5987253/research/nonlocality-finiteness-dichotomy/COMPANIONS.md)
+- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/3d633adc31b38fbcb96800b781c0f9d973518d7f/research/nonlocality-finiteness-dichotomy/COMPANIONS.md)
 
 ## Original source and attribution
 - [Forster–Wolf (2011) §III.C after Theorem 2 explicit denominator efficiency question; prior finite-budget nonuniversality and orthogonal-context geometry credited](https://arxiv.org/abs/0808.0651v4)
@@ -30,6 +30,8 @@ A registry listing is not independent human peer review.
 - Original finite-versus-finite-expected proof and manuscript: [proof](https://github.com/n1stal/conjecture-lab/blob/011dd5c1a80fefec616bb70de4d016cfa6b2589b/research/nonlocality-finiteness-dichotomy/PROOF.md)
 - Grouped original dichotomy with initial common-order and optimal modular proof: [proof](https://github.com/n1stal/conjecture-lab/blob/7753ffa03a4a9cedd3d62d089a2f447e71c13da3/research/nonlocality-finiteness-dichotomy/COMPANIONS.md)
 - Previous grouped exact finite/expected and expanded crossed modular proof: [proof](https://github.com/n1stal/conjecture-lab/blob/f685cddbf8050870f6431e2852c7866a24505e1a/research/nonlocality-finiteness-dichotomy/COMPANIONS.md)
+- Previous exact homogeneous fixed common-order monodromy classification: [proof](https://github.com/n1stal/conjecture-lab/blob/8537daa8294bdd33fc7ee66dab4e1260f5987253/research/nonlocality-finiteness-dichotomy/COMPANIONS.md) · [paper](https://github.com/n1stal/conjecture-lab/blob/8537daa8294bdd33fc7ee66dab4e1260f5987253/papers/nonlocality-finiteness-dichotomy/monodromy-common-order/paper.pdf)
+- Independent hosted mechanical comparison of the original 17-module dichotomy only, not later companions: [proof](https://github.com/n1stal/conjecture-lab/blob/208475b1cfcf78936504d55e615f87e05fa6c63b/PalomarPackages/NonlocalityFiniteness/PORT-STATUS.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/47265225168)
 
 ## Lean declarations
 
@@ -42,6 +44,11 @@ A registry listing is not independent human peer review.
 - `OptimalModPR.ordinary_seed_expected_lower_at_input`
 - `CommonMonodromy.raw_common_order_exact_iff`
 - `CommonMonodromy.raw_common_order_bounded_iff`
+- `CrossedAffine.affine_finite_crossed`
+- `CrossedAffine.smooth_group_crossed`
+- `FixedPermutation.finite_two_input_exact_iff`
+- `FixedPermutation.arbitrary_seed_finite_necessary`
+- `FixedPermutation.exact_arbitrary_seed_requires_dyadic_gcd`
 
 ## Cite this result
 
@@ -50,8 +57,8 @@ A registry listing is not independent human peer review.
   author = {Nistal, Jaime},
   title = {{Finite versus finite-expected resources for exact bipartite nonlocal simulation}},
   year = {2026},
-  url = {https://github.com/n1stal/conjecture-lab/tree/8537daa8294bdd33fc7ee66dab4e1260f5987253},
-  note = {Conjecture Lab, source commit 8537daa8294bdd33fc7ee66dab4e1260f5987253; AI-assisted research and Lean formalization with OpenAI Codex}
+  url = {https://github.com/n1stal/conjecture-lab/tree/3d633adc31b38fbcb96800b781c0f9d973518d7f},
+  note = {Conjecture Lab, source commit 3d633adc31b38fbcb96800b781c0f9d973518d7f; AI-assisted research and Lean formalization with OpenAI Codex}
 }
 ```
 
