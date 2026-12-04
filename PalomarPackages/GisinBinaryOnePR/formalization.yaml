@@ -1,0 +1,109 @@
+version: "v0.4"
+project:
+  name: "One-PR-box simulation of finite pure-state binary projective correlations: complete negative classification"
+  description: >-
+    Resolves Gisin's 2007 question 2 on every strictly partially entangled
+    pure qubit pair, and extends the obstruction to every finite pure
+    state except the already-known simulable product and rank-two
+    maximally entangled cases (for binary local measurements).
+    The actual verified negative theorem gives finite Hermitian idempotent
+    complete binary PVMs with raw complex normalized Born probabilities,
+    against every finite mixture of unrestricted one-PR Boolean wirings.
+    All unequal positive Schmidt pairs with arbitrary remaining amplitudes
+    and all maximally entangled ranks d≥3 are covered.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph","math-ph"]
+  msc2020: ["81P40","81P45","03B35"]
+sources:
+  - title: "Bell inequalities: many questions, a few answers"
+    authors: ["Nicolas Gisin"]
+    id: "doi:10.1007/978-1-4020-9107-0_9"
+    location: "https://arxiv.org/abs/quant-ph/0702021v2"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Original 2007 Section III.C item 2, PDF p.5; published Springer 2009 chapter pp.125–138. Full all-intermediate-entanglement question; this package extends it to the complete pure-state binary negative classification. Not questions 1 or 3."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Entanglement and non-locality are different resources"
+    authors: ["Nicolas Brunner","Nicolas Gisin","Valerio Scarani"]
+    id: "doi:10.1088/1367-2630/7/1/088"
+    location: "https://arxiv.org/abs/quant-ph/0412109v5"
+    type: "paper"
+    relationship: "background"
+    note: "New J. Phys. 7, 88 (2005), earlier partial weak-entanglement obstruction."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Simulating maximal quantum entanglement without communication"
+    authors: ["Nicolas J. Cerf","Nicolas Gisin","Serge Massar","Sandu Popescu"]
+    id: "doi:10.1103/PhysRevLett.94.220403"
+    location: "https://doi.org/10.1103/PhysRevLett.94.220403"
+    type: "paper"
+    relationship: "background"
+    note: "Known positive singlet simulation. Product states local. Positive cases are prior work, not new formal endpoints."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Generalised Kochen–Specker theorem for finite non-deterministic outcome assignments"
+    authors: ["Ravishankar Ramanathan"]
+    id: "doi:10.1038/s41534-024-00895-w"
+    location: "https://arxiv.org/abs/2402.09186v2"
+    type: "paper"
+    relationship: "background"
+    note: "npj Quantum Inf. 10:99 (2024), Appendix D pre-existing half-integral frame obstruction and multi-output qutrit result. Here the binary exclusivity/completeness extraction is proved."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Source-only independent registry port of the actual 23-module strict
+    theorem, fresh source replayed before this port. The new import
+    prefixes and raw actual PVM-existence adapter await hosted verification.
+    The original Q2 and full all-rank negative pure binary classification
+    are grouped in one expanded result, not counted separately.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext","Classical.choice","Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: "Actual raw complex matrix Born, exact integer finite frame and Hardy-grid proof; independent mathematical and semantic audits; Lean 4.36.0 pinned Mathlib."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Guarded serial CPU; staged/fresh strict replay"
+  spend_usd: "Not tracked"
+  notes: "Substantial AI assistance in proof development, formalization, independent review and mathematical writing."
+fidelity:
+  divergences: >-
+    The original target is the strictly intermediate-entanglement two-qubit
+    question. Schmidt coordinate reduction with arbitrary additional real
+    amplitudes and actual block PVMs is unconditioned, so the unequal
+    two-amplitude result extends to every finite pure state with at least
+    two unequal positive Schmidt coefficients. The separate equal-amplitude
+    all-rank d≥3 result uses actual rank-one projectors, not a multi-outcome
+    frame proxy. The public comparator statement has no imported
+    proof-bearing model types: it quantifies finite ordinary setting
+    types and explicitly requires true complex Hermitian, idempotent,
+    complete binary PVMs, the full four-index normalized Born expression,
+    and nonexistence of all convex mixtures of raw Boolean one-copy PR
+    strategies. Local unitary coordinate change and zero-support padding
+    are the standard mathematical reduction. Known positive cases are
+    credited, not claimed newly kernel-formalized. No claim on arbitrary
+    mixed states, multi-outcome correlations, one classical bit, or two PR.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent AI mathematical, exact replay and literal physical-model audits; no human peer review"]
+  notes: "Canonical 23-module proof fresh strict pass; raw registry wrapper still pending. No priority or author endorsement asserted."
+alignment:
+  namespace: "GisinRegistry"
+  statements:
+    - source: "Gisin 2007, quant-ph/0702021v2 §III.C question 2 and all-rank binary pure companion"
+      lean: "GisinRegistry.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Independent proof-free literal matrix/PVM/Born/wire statement agrees with strict negative theorem via exact physical witness and reindexing bridge. New adapter awaits replay."
+acknowledgements: "Gisin for the original question; Brunner–Gisin–Scarani, Cerf–Gisin–Massar–Popescu, Ramanathan, Vértesi–Bene, and the other prior results cited in SOURCE-PRIORITY.md; Lean/Mathlib contributors and substantial AI-assisted Codex research."
