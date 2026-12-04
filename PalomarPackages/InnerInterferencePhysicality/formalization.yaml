@@ -1,0 +1,86 @@
+version: "v0.4"
+project:
+  name: "The inner-interference identity does not characterize physical Wigner functions"
+  description: >-
+    Negative answer to the published Appendix B physicality question:
+    a real normalized integrable phase function on R² satisfies the
+    inner-interference equality at every point, but the actual inverse-
+    Weyl quadratic form on a compact smooth test wave is exactly −1.
+    Actual Fourier fibres, inversion, integration by parts, Lebesgue
+    convolution and all needed integrability are established in Lean.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph","math-ph"]
+  msc2020: ["81P16","42B10"]
+sources:
+  - title: "Wigner entropy conjecture and the interference formula in quantum phase space"
+    authors: ["Zacharie Van Herstraeten","Nicolas J. Cerf"]
+    id: "doi:10.1103/1ftk-dm7l"
+    location: "https://doi.org/10.1103/1ftk-dm7l"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Phys. Rev. A 112, 062207 (2025), Appendix B p.062207-10, Eq.19/22; also arXiv:2411.05562v2 Appendix B p.11. Literal sufficiency question for real normalized F."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Application of the Wigner distribution to harmonic analysis of generalized stochastic processes"
+    authors: ["A. J. E. M. Janssen"]
+    type: "thesis"
+    relationship: "background"
+    note: "1979 Eindhoven Ph.D. thesis; interference formula antecedent identified in the target paper, Ref.23."
+    author_endorsement: "not-contacted"
+  - title: "Interference terms in the Wigner distribution"
+    authors: ["F. Hlawatsch"]
+    type: "paper"
+    relationship: "background"
+    note: "Proc. Dig. Sig. Proc. 363 (1984), Ref.24 in target paper."
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Source-only registry port of the actual seven-module strict proof, whose
+    legacy module names were replayed in staged and fresh separate source
+    directories, byte-identical all artifacts. New path prefix and Registry
+    wrapper still await strict replay and independent official comparator.
+    Only the rank-three actual physicality counterexample is verified;
+    additional arbitrary-rank classification, instability, moments and
+    finite-Fock rigor in the paper are mathematical companions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext","Classical.choice","Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: "Actual Fourier/Lebesgue proof discovery, independent math/source audit, Lean 4.36.0, pinned Mathlib."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Guarded serial CPU; two strict source replays"
+  spend_usd: "Not tracked"
+  notes: "Substantial AI assistance in proof development, formalization, auditing and paper writing."
+fidelity:
+  divergences: >-
+    The raw theorem uses actual real functions on R×R, ordinary Lebesgue
+    convolution, the exact scaling (2π)/4 and actual inverse Weyl kernel.
+    Rather than importing an abstract positivity predicate, an explicit
+    negative quadratic form on a compact smooth wave directly refutes
+    positivity of the inverse Weyl operator. All relevant integrals are
+    asserted integrable. The stronger mathematical Schwartz regularity of
+    the witness is not a formal conjunct, nor required by the published
+    question. No discrete phase space or operator-matrix replacement.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent AI mathematical and literal-source audit; no human peer review claimed"]
+  notes: "Strict original seven-module actual source, including raw theorem, fresh replayed independently. Registry port itself not yet replayed; no first-publication priority or author endorsement asserted."
+alignment:
+  namespace: "InnerRegistry"
+  statements:
+    - source: "Van Herstraeten–Cerf, Phys. Rev. A 112 (2025) 062207, DOI 10.1103/1ftk-dm7l, Appendix B (physicality of inner-interference normalized F)"
+      lean: "InnerRegistry.palomar_main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Proof-free independent literal Challenge type duplicated exactly in Solution. Underlying theorem is strict; wrapper still pending replay."
+acknowledgements: "Van Herstraeten and Cerf for the question and general cross formula; Janssen and Hlawatsch for the interference-formula antecedents; Lean/Mathlib contributors and substantial AI-assisted Codex research."
