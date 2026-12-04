@@ -18,7 +18,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-blt-robust-sumset-release</code> | [8be9886](https://github.com/n1stal/conjecture-lab/tree/8be988674d98fc9399022aba9f71854e71090cd2) |
 | <code>palomar/preflight-bonin-de-mier-tutte</code> | [1ceff02](https://github.com/n1stal/conjecture-lab/tree/1ceff02948b2be80296bf20d88b52c0960de10bf) |
 | <code>palomar/preflight-borda-drafts</code> | [08540b2](https://github.com/n1stal/conjecture-lab/tree/08540b2bcad897a038a3ab59add99b44300b9a92) |
-| <code>palomar/preflight-borg-hereditary-signed-20261204</code> | [dab1c41](https://github.com/n1stal/conjecture-lab/tree/dab1c4123d44724e450e1839d6f868d17f757765) |
+| <code>palomar/preflight-borg-hereditary-signed-20261204</code> | [0b91737](https://github.com/n1stal/conjecture-lab/tree/0b917375df160c3c0da7175e3c3c0bd29e562553) |
 | <code>palomar/preflight-brandt-boundary</code> | [9091ad1](https://github.com/n1stal/conjecture-lab/tree/9091ad1945b435646a69bf78e3b19803aada8cf6) |
 | <code>palomar/preflight-braun-ehrhart</code> | [6691aae](https://github.com/n1stal/conjecture-lab/tree/6691aae866d9d02e39b1c95037bd7cc20ff9b556) |
 | <code>palomar/preflight-braun-ehrhart-v3</code> | [4bd6a35](https://github.com/n1stal/conjecture-lab/tree/4bd6a3530d82100046012f46e28479e16403fb28) |
@@ -86,6 +86,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-hansen-lucas-products</code> | [3f36e2e](https://github.com/n1stal/conjecture-lab/tree/3f36e2e60ec359981887e61001d46d07993110fe) |
 | <code>palomar/preflight-hansen-lucas-ratio</code> | [988082d](https://github.com/n1stal/conjecture-lab/tree/988082d140f744971b1308d59bd9603a9e697d25) |
 | <code>palomar/preflight-hegarty</code> | [dc30622](https://github.com/n1stal/conjecture-lab/tree/dc3062288653272dea87425e04696817cfa0094d) |
+| <code>palomar/preflight-inner-interference-20261204</code> | [b81b567](https://github.com/n1stal/conjecture-lab/tree/b81b56766b51ea8bb49e0ac0353cbaabf3902462) |
 | <code>palomar/preflight-inverse-z-glued-cycles</code> | [0171bab](https://github.com/n1stal/conjecture-lab/tree/0171bab02e610a7f6ccc679903b6157c152dc5b6) |
 | <code>palomar/preflight-inverse-z-paired-graphs</code> | [c520189](https://github.com/n1stal/conjecture-lab/tree/c520189840961d63786893e54031b08dd81a7100) |
 | <code>palomar/preflight-jiang-polyanskii-c</code> | [23673de](https://github.com/n1stal/conjecture-lab/tree/23673de83ad71f15e0e8ec378597be18496ebdd4) |
