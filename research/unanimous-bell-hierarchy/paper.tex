@@ -1,0 +1,475 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title{Exact full-nonsignaling values and strict quantum separation\\for the parity-unanimous Bell family}
+\author{Jaime Nistal\\Conjecture Lab}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the parity-unanimous Bell family introduced by Faleiro, Hirsch,
+Zambrini Cruzeiro and Gisin, we calculate the exact full-nonsignaling
+maximum for every number of parties and outputs. It is two for even
+party counts, zero for odd counts with binary outputs, and
+\(2^N/(2^{N-1}+\binom{N-1}{(N-1)/2})\) for odd \(N\ge3\) and
+at least three outputs. An explicit three-output distribution attains
+the latter value. Furthermore, for every odd \(N\ge3\) and at least
+three outputs, the finite-dimensional quantum supremum is strictly
+between the classical value one and the nonsignaling maximum, with
+a dimension-independent positive deficit. A normalized \(N\)-qutrit
+reflection strategy witnesses the lower inequality. The upper bound
+comes from a majority-sign identity and approximate orthogonality of
+actual quantum event vectors. The even-party result establishes the
+previously numerical observation of the source. We do not settle
+its separate conjecture that qutrits attain the exact odd-party
+quantum optimum.
+\end{abstract}
+
+\section{Statement and model}
+
+There are \(N\) parties, each with binary input \(x_i\in\{0,1\}\)
+and output \(z_i\in[k]=\{0,\dots,k-1\}\). A behavior is a
+nonnegative normalized probability distribution \(P(z\mid x)\)
+at every input. Full nonsignaling means that the joint output
+marginal of any subset of parties is independent of the omitted
+inputs. It is equivalent to requiring, for every party \(i\),
+that the full complementary marginal is invariant under the
+flip of \(x_i\): summing out further parties and flipping their
+inputs one at a time gives the general condition.
+
+Write \(a^N=(a,\dots,a)\), and set
+\begin{equation}\label{eq:bell}
+ F_N(P)=\sum_{x\in\{0,1\}^N}(-1)^{|x|}\sum_{a\in[k]}P(a^N\mid x).
+\end{equation}
+This is precisely Eq.~(11) of \cite{faleiro}, whose Appendix~F gives
+the local bound for \(k\ge3\). The paragraph following that equation
+reports numerical evidence of the even-party equality between the
+local and nonsignaling values, and proposes a separate odd-party
+quantum dimension conjecture. Appendix~G.2 of that paper explicitly
+uses only single-party nonsignaling marginals. We consider the full
+subset condition above.
+
+Let \(L_{N,k}, Q_{N,k}, U_{N,k}\) denote respectively the maximum
+over local behaviors, the supremum over finite-dimensional tensor-product
+quantum behaviors (arbitrary density operators and local POVMs),
+and the maximum over full-nonsignaling behaviors. No upper bound on
+Hilbert dimensions is assumed.
+
+\begin{thm}\label{thm:main}
+For every \(N\ge2\) and \(k\ge2\), the following statements hold.
+\begin{enumerate}
+\item If \(N\) is even, then \(L_{N,k}=Q_{N,k}=U_{N,k}=2\).
+\item If \(N\) is odd and \(k=2\), then the functional is identically
+zero on the full-nonsignaling set.
+\item If \(N=2m+1\ge3\) and \(k\ge3\), put
+\[
+ M=2^{N-1},\quad C=M+\binom{2m}{m},\quad
+ U=\frac{2M}{C},\quad K=(M-1)\sqrt{2NM}.
+\]
+Then \(U_{N,k}=U\), attained by a full-nonsignaling behavior
+supported on three output labels, and
+\begin{equation}\label{eq:gap}
+  L_{N,k}=1<Q_{N,k}\le
+  U\left[1-\left(\frac{U-1}{U+K}\right)^2\right]<U.
+\end{equation}
+The first strict inequality is witnessed by an actual projective
+experiment in local dimension three.
+\end{enumerate}
+\end{thm}
+
+For example, the odd full-nonsignaling values for \(N=3,5,7\)
+are \(4/3,16/11,32/21\). The upper bound in \eqref{eq:gap}
+separates the quantum supremum from the nonsignaling value even
+when dimensions grow without bound. It does not identify the
+quantum supremum or the optimal dimension.
+
+\section{Marginal cancellation and exact majority patterns}
+
+For a full-nonsignaling behavior let \(P_+\) and \(P_-\) be the
+averages of \(P(\cdot\mid x)\) over even and odd input strings.
+Each average has \(M=2^{N-1}\) terms. Set \(\Delta=P_+-P_-\) and
+\(D=\sum_a\Delta(a^N)\).
+Pair the even input strings with the odd ones by flipping any
+specified coordinate. Nonsignaling gives
+\begin{equation}\label{eq:vanish}
+  \sum_{z_i\in[k]}\Delta(z)=0
+  \quad\text{for every }i\text{ and every fixed }(z_j)_{j\ne i}.
+\end{equation}
+Also, \(\|\Delta\|_1\le2\), and \(F_N(P)=MD\).
+
+Conversely, any nonzero real array \(W\) satisfying \eqref{eq:vanish}
+has total zero. Its positive and negative parts \(W^+,W^-\) have
+the same strictly positive mass \(T=\|W\|_1/2\). The behavior using
+\(W^+/T\) at each even input and \(W^-/T\) at each odd input
+is full-nonsignaling by the equality of all complementary marginals.
+This constructs actual probability tables.
+
+For a fixed output label \(a\) and subset \(I\subseteq[N]\) define
+\[
+ M_a(I)=\sum_{\{i:z_i=a\}=I}\Delta(z).
+\]
+The condition in the sum means equality exactly at the positions
+in \(I\), not merely inclusion.
+By summing over \(z_i\ne a\) at each missing position in turn,
+\eqref{eq:vanish} replaces that sum by the negative of the
+corresponding sum with \(z_i=a\). Induction yields
+\begin{equation}\label{eq:pattern}
+ M_a(I)=(-1)^{N-|I|}\Delta(a^N).
+\end{equation}
+
+Give a subset \(I\) weight one when \(|I|>N/2\), weight one half
+when \(|I|=N/2\), and weight zero otherwise. The sum of the
+weights is \(M\), by pairing subsets with their complements.
+For each output tuple \(z\), the weights of all labels'
+exact occurrence sets add to at most one: a strict majority
+is unique, and at most two labels occur exactly half the time.
+Multiplying the aggregate in \eqref{eq:pattern} by its sign and
+weight, then summing, gives
+\[
+ MD\le \sum_z |\Delta(z)|\le2.
+\]
+The deterministic outputs \(z_i=x_i\) attain two when \(N\)
+is even, since the unanimous tuples occur only for the all-zero
+and all-one input strings, both even. This proves the first
+assertion of Theorem~\ref{thm:main}. For \(k=2\), vanishing
+coordinate sums force \(\Delta\) to be a multiple of
+\((1,-1)^{\otimes N}\); hence \(D=0\) for odd \(N\).
+
+\section{Sharp odd-party identity}
+
+Suppose \(N=2m+1\) with \(m\ge1\). Let \(A\) consist of output
+tuples with maximum multiplicity at most \(m\) (no majority),
+and \(B\) those with maximum multiplicity exactly \(m+1\).
+By \eqref{eq:pattern} and uniqueness of strict majority,
+\begin{equation}\label{eq:boundary}
+ \sum_{z\in B}\Delta(z)=(-1)^m\binom{N}{m+1}D.
+\end{equation}
+For each deleted coordinate, sum its zero marginal
+\eqref{eq:vanish} over all predecessor tuples of length \(2m\)
+with maximum multiplicity at most \(m\). Then sum over the
+deleted coordinate. A tuple of \(A\) is counted \(N\) times;
+a tuple of \(B\) is counted \(m+1\) times, exactly for deletion
+of a majority entry; all other tuples are absent. Thus
+\[
+ 0=N\sum_{z\in A}\Delta(z)+(m+1)\sum_{z\in B}\Delta(z),
+\]
+and \((m+1)\binom{2m+1}{m+1}=(2m+1)\binom{2m}{m}\) gives
+\begin{equation}\label{eq:none}
+ \sum_{z\in A}\Delta(z)=(-1)^{m+1}\binom{2m}{m}D.
+\end{equation}
+Let \(r(z)\) be maximum multiplicity. Define
+\[
+ g(z)=\begin{cases}
+  (-1)^{N-r(z)},& r(z)>m,\\
+  (-1)^{m+1},& r(z)\le m.
+ \end{cases}
+\]
+Each strict-majority occurrence pattern contributes
+its signed diagonal term in \eqref{eq:pattern}. There are \(M\)
+such subsets. Combining this with \eqref{eq:none} yields the
+exact identity \(\sum_z g(z)\Delta(z)=CD\). Write
+\[
+ E=P_+(g=-1)+P_-(g=+1).
+\]
+Because \(g\) takes only the values \(\pm1\), the same sum equals
+\(2-2E\), so
+\begin{equation}\label{eq:error}
+ F_N(P)=U(1-E),\qquad E\ge0.
+\end{equation}
+In particular, \(F_N(P)\le U\).
+
+\section{Exact three-output attainment}
+
+Use only three labels. A symmetric signed array \(W\) can be
+specified by the three counts, whose sum is \(2m+1\). Set
+\(\epsilon=(-1)^{m+1}\). In the no-majority region assign
+\(W=\epsilon\) if the sorted counts are \((m,m,1)\) (up to order),
+and zero otherwise.
+
+Define values at the majority threshold \(r=m+1\) as follows.
+Delete one majority occurrence from such a tuple to obtain
+predecessor counts of total \(2m\) with maximum \(m\).
+If the predecessor has two equal maxima, its counts are
+\((m,m,0)\). The two majority extensions receive the same
+value \(-\epsilon/2\), and the remaining extension already has
+value \(\epsilon\). If the predecessor has unique maximum
+\(m\), its one majority extension is assigned minus the sum
+of the two already assigned no-majority extensions.
+Every threshold value has sign \((-1)^m\) or is zero.
+
+Now increase the majority count \(r\) successively from \(m+2\)
+to \(N\). Delete one majority entry of label \(a\); both
+extensions by labels different from \(a\) have majority
+count \(r-1\), already defined. Assign the extension by
+\(a\) minus the sum of those two values. Induction shows
+that all nonzero entries at majority count \(r\) have sign
+\((-1)^{N-r}\). Every rule depends only on the count vector
+and is invariant under permuting label names.
+
+Every coordinate sum is zero. For any predecessor with
+maximum less than \(m\), no extension can have a majority
+or the partition \((m,m,1)\), so all three values vanish.
+At maximum \(m\) the tie or unique-maximum rule makes the
+sum zero. At maximum greater than \(m\) the induction rule
+does the same. Thus \eqref{eq:vanish} holds for \(W\).
+The entry at \((m+1,m,0)\) is nonzero. By increasing the
+majority and decreasing the second count, the defining sums
+contain a nonzero previous-layer term of common sign.
+The diagonal entries are therefore strictly positive.
+
+For reproducibility, a closed integer form of twice this array
+is convenient. For a majority \(r>m\) with minority counts
+\(b,c\), put \(s=r-m-1\) and
+\[
+ h_m(s,t)=
+ \begin{cases}
+ 1,&m=1,\ t=0,\\
+ 2s+1,&m>1,\ t=0,\\
+ 2,&m>1,\ t=1,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+The doubled majority value is
+\((-1)^{b+c}\bigl(h_m(s,b)+h_m(s,c)\bigr)\);
+the doubled no-majority value is \(2\epsilon\) on
+\((m,m,1)\), zero elsewhere. At the threshold the formula
+is exactly the two rules above, and the recurrence
+\(h_m(s+1,t)=h_m(s,t)+h_m(s,t+1)\) proves it at every
+higher majority count.
+
+The signed array has \(g(z)W(z)\ge0\) everywhere, and its
+positive mass is strictly positive. Normalize its positive and
+negative halves as in Section~2. The resulting behavior has
+\(P_+(g=-1)=P_-(g=+1)=0\), so \eqref{eq:error} gives
+exactly \(F_N=U\). Zero padding preserves every marginal
+and the score for any \(k\ge3\). This proves sharp attainment.
+
+\section{Quantum upper bound in actual Hilbert space}
+
+Let \(P_i(x_i,a)\) be local projective measurements of a
+normalized pure joint state \(\psi\), with projections
+at distinct sites commuting. The upper argument also applies
+to any commuting-PVM model, not just tensor-local ones.
+For every even input \(s\) and output label \(a\), define
+\[
+ v_{s,a}=\left(\prod_i P_i(s_i,a)\right)\psi.
+\]
+The product is an orthogonal projection, so
+\(\lVert v_{s,a}\rVert^2=P(a^N\mid s)\) and
+\(\langle\psi,v_{s,a}\rangle=\lVert v_{s,a}\rVert^2\).
+For a party \(i\), let \(w\) be the product event vector
+omitting \(i\), let \(d_{s,a,i}\) be the probability at \(s\)
+that every other party outputs \(a\) while \(i\) does not,
+and let \(o_{t,a}=P(a^N\mid t)\) at an odd input \(t\).
+If \(s^i\) flips \(s_i\), orthogonality and completeness give
+\[
+ \|w-v_{s,a}\|^2=d_{s,a,i},\qquad
+ \|P_i(1-s_i,a)w\|^2=o_{s^i,a}.
+\]
+Contraction of a projection and the triangle inequality imply
+\begin{equation}\label{eq:approx}
+ \|P_i(1-s_i,a)v_{s,a}\|
+ \le \sqrt{d_{s,a,i}}+\sqrt{o_{s^i,a}}.
+\end{equation}
+For distinct labels \(a,b\) and even inputs \(s,t\),
+\(v_{s,a}\perp v_{t,b}\) exactly: two even strings of
+odd length cannot be complements, so there is a party
+at which their settings agree, and the two outcomes there are
+orthogonal. If \(a=b\) and \(s\ne t\), choose a site
+\(i=i(s,t)\) where the settings differ. Since \(v_{t,a}\)
+is in the range of \(P_i(1-s_i,a)\), \eqref{eq:approx}
+and Cauchy--Schwarz give
+\begin{equation}\label{eq:overlap}
+ |\langle v_{s,a},v_{t,a}\rangle|
+ \le (\sqrt{d_{s,a,i}}+\sqrt{o_{s^i,a}})\|v_{t,a}\|.
+\end{equation}
+
+Put \(S=\sum_{s\ \mathrm{even},a}\|v_{s,a}\|^2\); we have
+\(F_N\le S\). Unit norm of \(\psi\) and exact different-label
+orthogonality yield
+\[
+ S^2\le\left\|\sum_{s,a}v_{s,a}\right\|^2
+ \le S+\sum_{a,s\ne t}|\langle v_{s,a},v_{t,a}\rangle|.
+\]
+All sums over distinct input pairs here are ordered.
+Even one-dissent events have sign \(g=-1\); odd diagonal
+events have sign \(g=+1\). Write \(E=e_++e_-\) as in
+\eqref{eq:error}. Since \(N\ge3\), a one-dissent output
+identifies its majority label and dissent site uniquely.
+It follows that
+\[
+ \sum_{s,a,i}d_{s,a,i}\le M e_+,
+ \qquad \sum_{s,a,i}o_{s^i,a}\le NM e_-.
+\]
+The sum of squares of the first factors in
+\eqref{eq:overlap} is at most
+\[
+ 2(M-1)\sum_{s,a,i}(d_{s,a,i}+o_{s^i,a})
+ \le 2NM(M-1)E,
+\]
+and the sum of squares of the second factors is \((M-1)S\).
+Hence Cauchy--Schwarz gives
+\[
+ S^2\le S+K\sqrt{ES},\qquad K=(M-1)\sqrt{2NM}.
+\]
+If \(S\ge1\), division by \(\sqrt S\) proves
+\(S\le 1+K\sqrt E\); the same bound holds for \(S<1\).
+If \(F_N\ge0\), \eqref{eq:error} gives \(E\le1\).
+Consequently \(U-1\le K\sqrt E+UE\le(K+U)\sqrt E\).
+The central binomial coefficient is strictly smaller than
+\(2^{2m}\) for \(m\ge1\), so \(U>1\).
+Substituting the resulting lower bound
+\(E\ge((U-1)/(K+U))^2\) into \eqref{eq:error}
+proves \eqref{eq:gap}'s upper bound. Negative \(F_N\)
+automatically satisfies it.
+
+For completeness, arbitrary finite-dimensional POVMs reduce
+to this actual model without changing probabilities. For each
+party and setting, with effects \(A_a\), the map
+\(V\xi=\sum_a\sqrt{A_a}\xi\otimes\ket a\) is an isometry
+into the enlarged local space. Extend it from the fixed
+embedded input subspace \(\xi\mapsto\xi\otimes\ket0\)
+to a unitary, separately for each setting. Conjugating the
+standard ancilla outcome projections gives a projective
+measurement whose compression to the fixed embedding is
+the original POVM. Every party uses the same embedding for
+both settings. Their tensor product therefore preserves all
+joint probabilities. A mixed state can be purified with an
+additional environment on which each measurement acts as
+identity. This proves the mathematical bound for all finite
+tensor-product experiments, including arbitrary POVMs.
+
+\section{Physical qutrit lower and the local value}
+
+Let \(p=(p_0,p_1,p_2)\) be positive with sum one. On each real
+qutrit space take \(\phi=\sum_a\sqrt{p_a}\ket a\) and
+\(J=I-2\ket\phi\bra\phi\). Choose the standard rank-one
+projectors and their orthogonal conjugates \(J\ket a\bra a J\)
+as the two settings. Write
+\(u_a=\ket a-\sqrt{p_a}\phi\), so
+\(\langle\phi,u_a\rangle=0\) and
+\(\langle u_a,u_b\rangle=\delta_{ab}-\sqrt{p_a p_b}\).
+Their difference at outcome \(a\) is
+\[
+ D_a=2\sqrt{p_a}(\ket\phi\bra{u_a}+\ket{u_a}\bra\phi).
+\]
+The signed unanimous Bell operator is exactly
+\(\mathcal B=\sum_a D_a^{\otimes N}\), by factorization of
+the input sum in \eqref{eq:bell}. Put
+\[
+ \Phi=\phi^{\otimes N},\qquad
+ V=\mathcal B\Phi=2^N\sum_a p_a^{N/2}u_a^{\otimes N}.
+\]
+The nonzero vector \(V\) belongs to the all-perpendicular sector
+\((\phi^\perp)^{\otimes N}\), and \(\mathcal B V\) lies in
+the span of \(\Phi\). By symmetry of \(\mathcal B\),
+\(\mathcal B V=\|V\|^2\Phi\).
+Thus the physical normalized state
+\begin{equation}\label{eq:state}
+ \psi=\frac{\Phi+V/\|V\|}{\sqrt2}
+\end{equation}
+has score \(\|V\|\).
+For odd \(N\), the Gram identity above gives
+\[
+ \|V\|^2=4^N\left[\sum_a(p_a(1-p_a))^N-
+                     \sum_{a\ne b}(p_ap_b)^N\right].
+\]
+Take \(r=1/(N+1)\) and \(p=((1-r)/2,(1-r)/2,r)\).
+The squared value is exactly
+\begin{equation}\label{eq:value}
+ 2(1-r^2)^N-2(1-r)^{2N}+(2^N-4)[2r(1-r)]^N.
+\end{equation}
+Bernoulli's inequality gives
+\((1-r^2)^N\ge1-Nr^2>3/4\). The last strict inequality is
+\((N-1)^2>0\). Also
+\((1-r)^{-N}=(1+1/N)^N\ge2\), giving
+\((1-r)^{2N}\le1/4\). The last term of \eqref{eq:value}
+is nonnegative for \(N\ge3\). Hence \(\|V\|^2>1\).
+The state in \eqref{eq:state} is well-defined and its score
+strictly exceeds one. The real qutrit strategy is also a
+complex qutrit strategy by the usual real-coordinate inclusion.
+Zero projections pad any additional output labels.
+
+The odd local value one is known from \cite{faleiro}; a short
+direct check is useful here. For a deterministic output map
+\(f_i\) at each site, factorization gives
+\[
+ F_N=\sum_a\prod_i
+ \bigl(\ind\{f_i(0)=a\}-\ind\{f_i(1)=a\}\bigr).
+\]
+If one site has a constant map, every term is zero. Otherwise
+at most two output labels can give a nonzero term, as each
+site has only two possible labels. Every nonzero term is
+\(\pm1\); if two labels survive, their products are opposite
+because \(N\) is odd. Thus the score is at most one.
+Choose every \(f_i(0)=0\), with \(f_1(1)=2\) and all
+other \(f_i(1)=1\); only the all-zero label term survives,
+and the score is one. The same upper bound follows for
+arbitrary local behaviors by convexity. This finishes
+Theorem~\ref{thm:main}.
+
+\section{Formalization and scope}
+
+The companion Lean~4.36.0 source contains seventeen modules,
+all checked with warnings treated as errors from a clean
+source-only build against the pinned Mathlib revision, using
+only the standard axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The endpoint
+\texttt{UnanimousNS.unanimous\_ns\_complete} proves the exact
+full-nonsignaling maxima and the odd binary identity.
+\texttt{unanimous\_odd\_complete} combines actual normalized
+tensor qutrit measurements, exact local and nonsignaling
+statements, and a strict universal quantum upper bound in
+a literal complex commuting-PVM model. The formalized upper
+estimate uses the conservative constant \(K_0=2M^3\)
+instead of \(K\): for fixed even inputs \(s\ne t\), each
+of the sums \(\sum_a d_{s,a,i}\) and \(\sum_a o_{s^i,a}\)
+is at most \(ME\); also \(\sum_a\|v_{t,a}\|^2\le1\).
+Cauchy--Schwarz on \eqref{eq:overlap}, summed over at most
+\(M^2\) ordered pairs, bounds the cross sum by
+\(2M^3\sqrt E\). This gives \(S\le1+K_0\sqrt E\), and
+the same strict inequality with \(K_0\).
+The complex model is proved by restriction of scalars to the
+real Hilbert structure, which preserves every actual event
+norm. A separate endpoint proves the bound for genuine finite
+local shared-randomness probability mixtures.
+The sharper estimate in Section~5 and the finite-dimensional
+Naimark/purification reduction are mathematical arguments
+in this paper, not additional claims of kernel verification.
+
+The construction and proof apply at every party count,
+not just a tested finite range. The elementary integer-count
+replay accompanying the manuscript tests the closed signed
+array formula but is not the proof of its general validity.
+The work establishes an exact nonsignaling comparison and
+a strict quantum hierarchy, not the separate conjecture
+of qutrit optimality. No claim of exhaustive priority is
+made; the problem family and prior classical bound are
+credited to Faleiro, Hirsch, Zambrini Cruzeiro and Gisin.
+
+\paragraph{Disclosure.}
+The arguments, formal proof development, and manuscript
+preparation used substantial assistance from OpenAI Codex
+research agents. The exact source, clean verification
+receipts, and separate adversarial mathematical and
+semantic checks accompany the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{faleiro}
+R. Faleiro, F. Hirsch, E. Zambrini Cruzeiro and N. Gisin,
+\emph{Bell inequalities from outcome equalities},
+\href{https://arxiv.org/abs/2603.17030}{arXiv:2603.17030v2}
+(2026), Eq.~(11), Appendices~F and G;
+\href{https://doi.org/10.1103/wccm-zgnl}{doi:10.1103/wccm-zgnl}.
+\end{thebibliography}
+\end{document}
