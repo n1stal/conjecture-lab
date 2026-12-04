@@ -19,7 +19,7 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Tactic.FunProp
 
 @[expose] public section
-namespace C19
+namespace C19.Registry
 noncomputable section
 open Matrix Finset Complex MeasureTheory ProbabilityTheory
 open scoped BigOperators ENNReal ComplexConjugate ComplexOrder
@@ -115,7 +115,10 @@ def bornLaw (M : Op I) : Measure QOp :=
 
 end
 
-theorem palomar_main_result (h:ℕ) (hh:2 ≤ h) :
+/-- Literal original physical joint-collision statement. Every condition is
+part of the result: local CPTP and arbitrary-reference CP, full-rank joint
+normalized Choi states, unequal purity, and equality of complete Born laws. -/
+def JointPhysicalCollision (h:ℕ) : Prop :=
   ∃ p p' : Fin h→PIdx→ℝ,
     (∀ i,FullProb4 (p i) ∧ FullProb4 (p' i)) ∧
     (∀ i,IsCPTP (pauliChannel (p i)) ∧ IsCPTP (pauliChannel (p' i))) ∧
@@ -127,8 +130,13 @@ theorem palomar_main_result (h:ℕ) (hh:2 ≤ h) :
     (jointChoi p).trace=1 ∧ (jointChoi p').trace=1 ∧
     bornLaw (jointChoi p) Set.univ=1 ∧ bornLaw (jointChoi p') Set.univ=1 ∧
     (jointChoi p*jointChoi p).trace.re < (jointChoi p'*jointChoi p').trace.re ∧
-    bornLaw (jointChoi p)=bornLaw (jointChoi p') := by
-  sorry
+    bornLaw (jointChoi p)=bornLaw (jointChoi p')
 
 end
+end C19.Registry
+
+namespace C19
+theorem palomar_main_result (h:ℕ) (hh:2 ≤ h) :
+    Registry.JointPhysicalCollision h := by
+  sorry
 end C19

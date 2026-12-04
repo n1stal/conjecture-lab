@@ -1,16 +1,20 @@
-# Source-only independent Challenge / Solution port
-Underlying source-only strict replay: 23/23 passed, December 4 00:17 UTC,
-only propext, Classical.choice, Quot.sound. The formerly named Solution.lean
-is copied byte-for-byte as Proven.lean. All other 22 proof modules are
-unchanged. The new thin Solution.lean exposes the full literal existential
-statement as C19.palomar_main_result rather than an opaque proposition.
-Challenge.lean duplicates precisely the raw physical definitions, contains
-no imports of proof modules and only the one intentional theorem placeholder.
-The theorem statement text is identically copied into Challenge and Solution.
+# V4 source-only canonical raw model and extensional bridges
 
-This registry wrapper has NOT yet been compiled or structurally compared.
-It must pass both independent challenge elaboration and strict hosted
-solution/comparator checks before filing. This does not diminish the
-underlying independently verified theorem. No publication status implied.
-The accompanying mathematical-only companion results are not selected in
-the comparator.
+Hosted v3 source build succeeded, but Comparator rejected a structural comparison
+at C19.rawState (run 47240761269). The earlier rawState source was identical
+textual code elaborated under different import contexts. V4 avoids that
+structural ambiguity by independently elaborating all the literal physical
+definitions in exactly the same import context and exposed namespace
+C19.Registry, in two byte-identical source prefixes: Challenge.lean and
+RegistryModel.lean. Challenge imports ONLY allowlisted Mathlib; no project
+helper import and no proof import. Solution imports RegistryModel plus unchanged
+Proven.lean, using explicit equality/extensional bridges to the original
+physical definitions and original endpoint statement. Same all-h scope, all
+conjuncts, no spectral stand-in or changed physical law. The named proposition
+Registry.JointPhysicalCollision is fully exposed and its literal existential
+body is byte-identical to the earlier independently strict theorem.
+
+The V4 wrapper has not been compiled or structurally compared yet. Hosted
+preflight remains essential. The independently fresh 23/23 underlying
+proof files are byte-for-byte preserved. Only new canonical statement source,
+bridge wrapper, project root/module list, and status/manifest are changed.
