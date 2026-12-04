@@ -79,7 +79,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-genus-tutte-step-release</code> | [bd09287](https://github.com/n1stal/conjecture-lab/tree/bd09287375479b98901ce4b09e03d1199763f8ef) |
 | <code>palomar/preflight-genus-tutte-v2-release</code> | [52ae2dd](https://github.com/n1stal/conjecture-lab/tree/52ae2dd5ca37cf49ff33afe97cefb30472a9a890) |
 | <code>palomar/preflight-gerling-multiorbital</code> | [5a25339](https://github.com/n1stal/conjecture-lab/tree/5a25339ed39953c5f23f7fd047ba7c23413648a4) |
-| <code>palomar/preflight-gisin-expanded-20261204</code> | [c821427](https://github.com/n1stal/conjecture-lab/tree/c8214277a7880e414794a9b6ebf8a90994ce9d5d) |
+| <code>palomar/preflight-gisin-expanded-20261204</code> | [6f488da](https://github.com/n1stal/conjecture-lab/tree/6f488da8c13de41a73f062a8e80d362548c2cba0) |
 | <code>palomar/preflight-gisin-isolated-20261203</code> | [33a1641](https://github.com/n1stal/conjecture-lab/tree/33a1641c20f28120909864f22635426e59e4e357) |
 | <code>palomar/preflight-gisin-one-pr-20261203</code> | [2859da7](https://github.com/n1stal/conjecture-lab/tree/2859da7d015f059c0c96586b634c1bdc24d0555e) |
 | <code>palomar/preflight-gisin-v2-20261203</code> | [7e15c2f](https://github.com/n1stal/conjecture-lab/tree/7e15c2f657d6010c46497105ee3bcbfc8cc61791) |
@@ -108,6 +108,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-makowsky-rakita</code> | [3099f5b](https://github.com/n1stal/conjecture-lab/tree/3099f5b4cb894b2bff75fba5f3926d7d2d103e7f) |
 | <code>palomar/preflight-mizzi</code> | [370e32f](https://github.com/n1stal/conjecture-lab/tree/370e32fb5b877fb440871c29d6cd188608770932) |
 | <code>palomar/preflight-mpi</code> | [d9bf7ec](https://github.com/n1stal/conjecture-lab/tree/d9bf7ec33d4c6ab56fa0c8031c225852036874c3) |
+| <code>palomar/preflight-nonlocality-dichotomy-20261204</code> | [7176f06](https://github.com/n1stal/conjecture-lab/tree/7176f06dbecd204e833d29f92985064d2328907d) |
 | <code>palomar/preflight-oboudi</code> | [dd038ea](https://github.com/n1stal/conjecture-lab/tree/dd038eab1f3585dd51de93d2a60410765345168e) |
 | <code>palomar/preflight-oboudi-galois</code> | [0a6286d](https://github.com/n1stal/conjecture-lab/tree/0a6286d990dd2fb41c5da3f71a1b50c029a0bf08) |
 | <code>palomar/preflight-oscillation-mobius</code> | [4af38f6](https://github.com/n1stal/conjecture-lab/tree/4af38f67a85cdbf9891760c92c762218040e4d1a) |
