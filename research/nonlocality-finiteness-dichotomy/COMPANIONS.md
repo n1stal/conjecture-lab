@@ -15,3 +15,9 @@ All endpoints use only the standard three Lean axioms; mathematical-only corolla
 [Full revised proof and exact 16-module verification](common-fixed-order/expanded-v2/README.md) · [Seven-page paper](common-fixed-order/expanded-v2/manuscript/paper.pdf).
 
 The twelve original checked modules are unchanged. The revised proof additionally derives the genuine finite heterogeneous adaptive/crossed transcript bijection and the exact average-input total-variation lower bound, plus the three-PR output-dependent-order synchronized modular-3 conversion with success probability 3/4 and mean four calls. This explicitly answers the three-box order question in Bodor–Kálmán–Koniorczyk (2022), without confusing the particular construction with the separate all-d optimal-cost result. All sixteen modules passed the fresh replay and independent audit.
+
+## Exact homogeneous common-order monodromy classification
+
+[Proof and exact 22-module replay](monodromy-common-order/README.md) · [Six-page paper](monodromy-common-order/paper.pdf).
+
+For a uniform finite permutation box with permutation table π, normalize at reference inputs and form the generated monodromy group G. With a homogeneous mod-q resource and one fixed predetermined common query order, exact almost-sure simulation with arbitrary ordinary tapes is possible if and only if G is solvable and its order divides a power of q; equivalently a fixed finite stopping bound is possible. The raw paired-digit local machine and its shared-tape law are literal, not a surrogate. All 22 modules passed a fresh strict replay and two independent raw semantic audits. This does not apply to general nonsignalling coarse-grainings, heterogeneous resources or dynamic/unequal local orders.
