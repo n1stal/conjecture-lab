@@ -1,0 +1,72 @@
+/-- The common fixed definite order obstruction, including arbitrary
+ordinary probability tapes, adaptive local inputs and a.s. finite
+without a uniformly bounded stopping time. -/
+theorem common_fixed_order_modular (d : ℕ→ℕ) [∀ j, NeZero (d j)]
+    (e : ℕ) [NeZero e] {Ω : Type} [MeasurableSpace Ω]
+    (μ : Measure Ω) (hμ : μ Set.univ=1) (hd : ∀ j,2≤d j) :
+    (∃ P : Ω→SameOrderBox.Protocol d e, SameOrderBox.TapeExact μ P) ↔
+      ∃ n,e∣SameOrderBox.capacity d n := 
+
+/-- Full finite uniform permutation-box classification in one common
+fixed resource order. The group is the actual group of normalized
+target permutations, rather than just the group of one distinguished
+orbit or of possible abstract history pairings. -/
+theorem common_fixed_order_monodromy {q : ℕ} [NeZero q] (hq : 2≤q)
+    {X Y A : Type} [Fintype X] [Fintype Y] [Fintype A] [Nonempty A]
+    (π : X→Y→Equiv.Perm A) (x0 : X) (y0 : Y) :
+    (∃ (Ω : Type) (μ : OuterMeasure Ω)
+      (P : Ω→CommonMonodromy.GProtocol (CommonMonodromy.constantSizes q) X Y A),
+        μ Set.univ=1 ∧ CommonMonodromy.gTapeExact μ P π) ↔
+      CommonMonodromy.Admissible q
+        (CommonMonodromy.monodromy (CommonMonodromy.normalize π x0 y0)) := 
+
+/-- The group condition is already sufficient using a truly finite
+deterministic common budget, with only a uniform base-label seed. -/
+theorem common_fixed_order_finite_suffices {q : ℕ} [NeZero q] (hq : 2≤q)
+    {X Y A : Type} [Fintype X] [Fintype Y] [Fintype A] [Nonempty A]
+    (π : X→Y→Equiv.Perm A) (x0 : X) (y0 : Y) :
+    (∃ (n : ℕ) (P : A→CommonMonodromy.GProtocol (CommonMonodromy.constantSizes q) X Y A),
+      CommonMonodromy.StopsBy P n ∧
+        CommonMonodromy.gTapeExact (CommonMonodromy.uniformOuter A) P π) ↔
+    (∃ (Ω : Type) (μ : OuterMeasure Ω)
+      (P : Ω→CommonMonodromy.GProtocol (CommonMonodromy.constantSizes q) X Y A),
+      μ Set.univ=1 ∧ CommonMonodromy.gTapeExact μ P π) := 
+
+/-- Finite distinct labeled boxes with arbitrary local crossed and
+outcome-adaptive orders. The obstruction and the error lower bound
+refer to actual labelled causal trees and counted physical laws. -/
+theorem finite_crossed_denominator {L : Type} [DecidableEq L] [Fintype L]
+    (d : L→ℕ) [∀ i,NeZero (d i)] (e : ℕ) [NeZero e]
+    (P : SameOrderBox.Crossed.Protocol d e) :
+    (SameOrderBox.Crossed.Perfect P → e∣∏ i,d i) ∧
+    (¬e∣∏ i,d i →
+      1/(4*((∏ i,d i : ℕ):ℚ)) ≤
+        SameOrderBox.meanFour (fun x y=>
+          SameOrderBox.TV (SameOrderBox.Crossed.outputLaw P x y)
+            (SameOrderBox.targetLaw e x y))) := 
+
+/-- There is a genuine three-PR trial whose second Alice query label
+depends on the first outcome. The exact actual trial distribution
+makes failure flags coincide and gives a mod-3 box after independent
+fresh trials, with almost-sure success and expected four boxes.
+This says nothing about a quantum-superposition of query orders. -/
+theorem adaptive_three_PR :
+    let d := SameOrderBox.BodorThreePR.dim
+    ∃ P : SameOrderBox.Crossed.Protocol d 4,
+      (∃ C : SameOrderBox.Crossed.Tagged d→SameOrderBox.Crossed.Tree d 4,
+        P.alice true = .query 0 true C ∧
+        (∃ C0, C ⟨0,0⟩=.query 1 false C0) ∧
+        (∃ C1, C ⟨0,1⟩=.query 2 false C1)) ∧
+      (∀ x y (a b : ZMod 4),
+        SameOrderBox.Crossed.outputLaw P x y (a,b)=
+          if a=3 ∧ b=3 then (1:ℚ)/4
+          else if a.val<3 ∧ b.val<3 ∧
+            b.val=(a.val+(if x && y then 1 else 0))%3
+          then 1/4 else 0) ∧
+      (∀ x y (a b : Fin 3),
+        (∑' j : ℕ,(1/4:ℝ)^j*
+          (SameOrderBox.Crossed.outputLaw P x y
+            ((a.val:ZMod 4),(b.val:ZMod 4)):ℝ))=
+          if b.val=(a.val+(if x && y then 1 else 0))%3 then 1/3 else 0) ∧
+      ((∑' j : ℕ,(1/4:ℝ)^j*(3/4:ℝ))=1) ∧
+      (3*(∑' j : ℕ,(1/4:ℝ)^j)=4) := 

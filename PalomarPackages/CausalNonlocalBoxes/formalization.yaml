@@ -1,0 +1,107 @@
+version: "v0.4"
+project:
+  name: "Exact common-order nonlocal-box conversion and adaptive-order separation"
+  description: >-
+    A complete divisibility criterion for modular boxes with heterogeneous
+    resource sizes and arbitrary almost-sure finite common definite-order
+    classical wirings, a full solvable-monodromy criterion for finite uniform
+    permutation boxes using homogeneous modular resources, finite
+    adaptive/crossed denominator and variation lower bounds, and a concrete
+    three-PR output-dependent-order exact mod-3 protocol.
+  authors: ["Jaime Nistal"]
+  responsible_maintainers: ["Jaime Nistal"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["quant-ph","math.GR"]
+  msc2020: ["81P40","81P45","20D10"]
+sources:
+  - title: "Error-free interconversion of nonlocal boxes"
+    authors: ["András Bodor","Orsolya Kálmán","Mátyás Koniorczyk"]
+    id: "doi:10.1103/PhysRevA.106.012223"
+    location: "https://doi.org/10.1103/PhysRevA.106.012223"
+    type: "paper"
+    relationship: "formalizes"
+    note: "Phys. Rev. A 106, 012223 (2022); arXiv:2201.09554v2, p.2 and §IV p.5. The two open questions concern exact conversion without crossed wiring and useful three-box protocols whose query order depends on a prior output. The first is addressed for one common predetermined order, not merely the absence of opposite dependency edges."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Nonlocal correlations as an information-theoretic resource"
+    authors: ["Jonathan Barrett","Noah Linden","Serge Massar","Stefano Pironio","Sandu Popescu","David Roberts"]
+    id: "doi:10.1103/PhysRevA.71.022101"
+    location: "https://doi.org/10.1103/PhysRevA.71.022101"
+    type: "paper"
+    relationship: "background"
+    note: "Phys. Rev. A 71, 022101 (2005); arXiv:quant-ph/0404097. Product/divisor mixed-radix carries and finite approximations, Protocols 1–3, are credited prior constructions."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+related_formalizations: []
+status:
+  scope: >-
+    Source-only independent registry wrapper for two exact fresh Lean projects
+    (16 and 22 modules, with ten identical shared modules). Their 28 distinct
+    source files are preserved byte-for-byte except for local import prefixes.
+    The new wrapper and independent model extraction have not yet been compiled
+    or compared by the hosted verifier. No external peer review or priority
+    certification is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext","Classical.choice","Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (Codex)"]
+      framework: "Codex"
+      tool_setup: "Exact finite probabilities, stable local stopping, finite group theory, Lean 4.36.0 with pinned Mathlib, strict serial and independent fresh source replay."
+      cost:
+        wall_time: "Not separately metered"
+        spend_usd: "Not tracked"
+        hardware: "Guarded serial CPU"
+  spend_usd: "Not tracked"
+  notes: "Substantial AI assistance in proof discovery, formalization, auditing and mathematical writing."
+fidelity:
+  divergences: >-
+    Common order means the same predetermined sequence of actual resource
+    labels for both parties, independent of input and outcomes. It excludes
+    variable local query order even if no opposite dependency arrows occur.
+    The three-PR protocol explicitly uses output-dependent local order,
+    not a coherent quantum superposition of orders, and is not claimed
+    to improve the resource cost of Bodor et al.'s crossed two-box protocol.
+    The finite arbitrary-order lower bound is formalized for deterministic
+    distinct-label local decision trees; randomized mixtures and worst-input
+    twirl are mathematical companions. The permutation classification treats
+    finite uniform permutation tables and homogeneous q-box resources.
+    It includes arbitrary ordinary tape distributions with a broad outer-
+    measure necessity and an honest uniform finite sufficient construction.
+    No abstract unconstrained history permutations replace the resource law.
+review:
+  status: "self-assessed"
+  reviewers: ["Independent AI mathematical and literal-source audit; no human peer review claimed"]
+  notes: "Both underlying complete source closures were freshly checked. The independent wrapper is source-only pending replay."
+alignment:
+  namespace: "CausalBoxRegistry"
+  statements:
+    - source: "Bodor–Kálmán–Koniorczyk (2022), Section IV, first question, common fixed order"
+      lean: "CausalBoxRegistry.common_fixed_order_modular"
+      module: "Solution"
+      status: "proved"
+      note: "Actual heterogeneous local history and arbitrary probability tape model."
+    - source: "General finite uniform permutation-box extension of common-order question"
+      lean: "CausalBoxRegistry.common_fixed_order_monodromy"
+      module: "Solution"
+      status: "proved"
+      note: "Whole gauge-normalized monodromy group solvable and order divides a q-power; no finite stopping bound assumed."
+    - source: "General permutation-box extension, finite sufficiency"
+      lean: "CausalBoxRegistry.common_fixed_order_finite_suffices"
+      module: "Solution"
+      status: "proved"
+      note: "Same actual history model on both sides; finite uniform base-label seed suffices."
+    - source: "Finite arbitrary crossed/adaptive local orders"
+      lean: "CausalBoxRegistry.finite_crossed_denominator"
+      module: "Solution"
+      status: "proved"
+      note: "Denominator obstruction and exact mean input variation lower bound for the literal chronological tree."
+    - source: "Bodor–Kálmán–Koniorczyk (2022), Section IV, output-dependent three-box order question"
+      lean: "CausalBoxRegistry.adaptive_three_PR"
+      module: "Solution"
+      status: "proved"
+      note: "Actual branch order differs, synchronized independent trial success and exact mod-3 law; expected four PR resources."
+acknowledgements: "Bodor, Kálmán and Koniorczyk for the questions; Barrett, Linden, Massar, Pironio, Popescu and Roberts for mixed-radix conversion; and the Lean/Mathlib contributors. Substantial AI-assisted research by OpenAI Codex."
