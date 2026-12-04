@@ -19,6 +19,9 @@ A registry listing is not independent human peer review.
 ## Statement and platform acknowledgements
 - [Tom Eccles](https://arxiv.org/abs/1311.2298) — Original conjectures and rooted compression. Additional prior work and exact citation in the pinned proof and paper.
 
+## Related proofs of the same original problem
+- [Combined problem record](problems/eccles-union-closed-weight-stability.md)
+
 ## Lean declarations
 
 - `EcclesConj1.conjecture_false`
