@@ -21,7 +21,7 @@ A registry listing is not independent human peer review.
 - [Cruzeiro–Gisin](https://arxiv.org/abs/2611.37893v1) — Original question and maximal-facet construction. Full prior-work and source acknowledgements are in the pinned proof and paper.
 
 ## Earlier verified versions
-- Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3/research/quantum-setting-sharpness/PROOF.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/None)
+- Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3/research/quantum-setting-sharpness/PROOF.md)
 
 ## Lean declarations
 

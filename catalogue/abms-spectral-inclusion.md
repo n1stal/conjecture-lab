@@ -22,7 +22,7 @@ A registry listing is not independent human peer review.
 - [The Omega Institute](https://www.trureturing.org/research/abellanet-vidal-muller-rigat-rico-sanpera-2026-negativity-reduction-inclusion/) — Earlier ordinary non-FS counterexample, not spectral. Additional prior work and exact citation in the pinned proof and paper.
 
 ## Earlier verified versions
-- Canonical public proof and manuscript before independent hosted registry-port check: [proof](https://github.com/n1stal/conjecture-lab/blob/65d13a8534a36a0f5c8bcf094cebfffa40c7e5df/research/abms-spectral-inclusion/PROOF-MATHEMATICAL.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/None)
+- Canonical public proof and manuscript before independent hosted registry-port check: [proof](https://github.com/n1stal/conjecture-lab/blob/65d13a8534a36a0f5c8bcf094cebfffa40c7e5df/research/abms-spectral-inclusion/PROOF-MATHEMATICAL.md)
 
 ## Lean declarations
 

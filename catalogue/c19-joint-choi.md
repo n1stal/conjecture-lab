@@ -22,7 +22,7 @@ A registry listing is not independent human peer review.
 - [Jinfu Gu](https://github.com/jpbruneton/open_quantum_problems/issues/51) — Prior single-site collision and exact D≥3 identification, OQM issue #51. Not claimed new; joint factorized h≥2 extension is the verified result.
 
 ## Earlier verified versions
-- Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/66de2cbfa4dbd6b045b879dca874a4daf89ad6c9/research/c19-joint-choi/README.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/None)
+- Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/66de2cbfa4dbd6b045b879dca874a4daf89ad6c9/research/c19-joint-choi/README.md)
 
 ## Lean declarations
 
