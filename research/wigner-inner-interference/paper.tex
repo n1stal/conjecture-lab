@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\supp}{\operatorname{supp}}
+\title{The inner-interference identity does not characterize physical Wigner functions}
+\author{Jaime Nistal}
+\date{4 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Van Herstraeten and Cerf asked in Appendix B of \emph{Phys. Rev. A} 112,
+062207 (2025) whether their inner-interference identity is sufficient for
+a real normalized phase-space function to be the Weyl transform of a
+positive operator. We answer this question negatively with a real
+Schwartz function whose actual inverse Weyl kernel has an explicit
+negative quadratic form. The construction uses three orthogonal
+compact smooth wave packets with disjoint unordered-pair position
+strips. On any such separated-packet subspace, the equation detects
+vanishing two-by-two principal minors but not the consistency of
+phases around cycles. Consequences include examples of unbounded
+trace negativity and examples that approach pure-state Wigner
+functions in $L^p$ for $p>4/3$. We also explain why exact finite Fock
+truncations cannot produce a counterexample. The three-packet
+counterexample, including its true Lebesgue convolutions and inverse
+Weyl quadratic form, is formally verified in Lean; the additional
+mathematical consequences are not part of that formal verification.
+\end{abstract}
+
+\section{The question and conventions}
+Write $z=(x,p)\in\R^2$, with $[X,P]=i$. For real compact smooth
+wavefunctions $f,g$ use
+\begin{equation}\label{eq:w}
+ W_{fg}(x,p)=\frac{1}{2\pi}\int_{\R}e^{-ipy}
+ f(x+y/2)g(x-y/2)\,dy .
+\end{equation}
+For any of the real Hermitian finite-rank combinations below, the
+inverse Weyl kernel is
+\begin{equation}\label{eq:inv}
+ K_F(u,v)=\int_{\R}e^{ip(u-v)}F((u+v)/2,p)\,dp.
+\end{equation}
+Fourier inversion recovers $f(u)g(v)$ from $W_{fg}$; also
+$W_{gf}=\overline{W_{fg}}$ and $\int W_{fg}=\int fg$. The kernel in
+(\ref{eq:w}) is smooth and compactly supported in the two variables
+$(x,y)$, so its partial Fourier transform is Schwartz. All the
+integrals below converge for the stated functions.
+
+Van Herstraeten and Cerf \cite{VHC}, Appendix B, ask the sufficiency
+question for a real normalized $F$ satisfying
+\begin{equation}\label{eq:inner}
+ F*F=2\pi L_2[F^2],\qquad
+ L_2[H](z)=\frac{H(z/2)}4,
+\end{equation}
+where $*$ denotes ordinary convolution on $\R^2$. In particular,
+(\ref{eq:inner}) is an equality at every point of phase space, not a
+finite-dimensional array condition. The question is distinct from
+the Wigner entropy conjecture. The paper provides the general cross
+interference formula (their Eq.~(19)), attributed there to the
+signal-analysis work of Janssen and Hlawatsch
+\cite{Janssen,Hlawatsch}; we use it, and give its direct integral
+derivation below.
+
+\section{An exact three-packet counterexample}
+
+\begin{theorem}\label{thm:counter}
+There exists a real Schwartz function $F$ on $\R^2$ with
+$\int_{\R^2}F=1$ satisfying \eqref{eq:inner}, whose actual inverse Weyl
+kernel satisfies
+\[
+ \int_{\R}\int_{\R}\overline{a(u)}K_F(u,v)a(v)\,dv\,du=-1
+\]
+for some compact smooth wavefunction $a$. Thus $F$ cannot be the Weyl
+transform of a positive-semidefinite density operator.
+\end{theorem}
+
+Choose a real, nonzero, smooth bump $b$ supported in $(-1,1)$ and
+normalize $\int b^2=1$. For instance one may use a suitably normalized
+smooth transition of $1-x^2$. Set
+\[
+ q_0=0,\quad q_1=10,\quad q_2=30,\qquad f_i(x)=b(x-q_i).
+\]
+The packets are orthonormal. Write $W_{ij}=W_{f_i f_j}$.
+If $W_{ij}(x,p)\ne0$, then
+\begin{equation}\label{eq:strip}
+ |x-(q_i+q_j)/2|<1.
+\end{equation}
+Indeed, a nonzero integrand in \eqref{eq:w} requires both packet
+arguments to lie in their supports, and averaging the two arguments
+gives \eqref{eq:strip}. The six unordered pair-sums are
+$0,10,20,30,40,60$. Consequently
+\begin{equation}\label{eq:separate}
+ W_{ij}(z)W_{kl}(z)=0
+ \quad\text{unless }\{i,j\}=\{k,l\}\text{ as multisets}.
+\end{equation}
+
+Consider the matrix and operator
+\[
+ S=\begin{pmatrix}1&1&1\\1&1&-1\\1&-1&1\end{pmatrix},
+ \qquad
+ A=\frac13\sum_{i,j=0}^2 S_{ij}|f_i\rangle\langle f_j|,
+ \qquad
+ F=\frac13\sum_{i,j=0}^2 S_{ij}W_{ij}.
+\]
+The function is real by Hermitian symmetry, and the diagonal entries of
+$S$, orthonormality, and \eqref{eq:inv} give $\int F=\tr A=1$.
+Compare the physical pure function
+$W_\psi$, $\psi=(f_0+f_1+f_2)/\sqrt3$. On every strip of
+\eqref{eq:strip}, the two orientations of its active pair carry a
+common sign, so
+\begin{equation}\label{eq:squares}
+ F^2=W_\psi^2.
+\end{equation}
+
+The cross interference identity is
+\begin{equation}\label{eq:cross}
+ W_{ij}*W_{kl}=2\pi L_2[W_{kj}W_{il}].
+\end{equation}
+For clarity, it follows directly by fixing $z=(x,p)$, first integrating
+momentum in the convolution, and using ordinary Fourier convolution on
+the smooth compact fibres
+$K_{ij,u}(y)=f_i(u+y/2)f_j(u-y/2)$:
+\[
+ \int_{\R} W_{ij}(u,v)W_{kl}(x-u,p-v)\,dv
+ =\frac1{2\pi}\int_{\R}e^{-ipy}K_{ij,u}(y)K_{kl,x-u}(y)\,dy.
+\]
+One can also obtain this equality by expanding only the second momentum
+transform, interchanging two absolutely integrable integrals, and
+applying Fourier inversion to the first. Substitute $s=u+y/2$,
+$t=u-y/2$ in the remaining integral in $(u,y)$; the absolute Jacobian is
+one. The integrand factors as
+\[
+ [e^{-ips}f_i(s)f_l(x-s)]\,[e^{ipt}f_j(t)f_k(x-t)].
+\]
+By the one-dimensional affine substitutions underlying \eqref{eq:w},
+the two integrals of these factors equal, respectively,
+$\pi e^{-ipx/2}W_{il}(x/2,p/2)$ and
+$\pi e^{ipx/2}W_{kj}(x/2,p/2)$. Since the phases cancel, this proves
+\eqref{eq:cross}. These changes of order are justified by compact support
+and Fourier decay. Equivalently, the Jacobian-one substitution can be
+implemented as two single-variable substitutions with a Fubini swap.
+
+In the expansion of $F*F$ by \eqref{eq:cross}, a nonzero product
+$W_{kj}W_{il}$ implies, by \eqref{eq:separate}, either $k=i,j=l$ or
+$k=l,j=i$. In the first case $S_{ij}S_{kl}=S_{ij}^2=1$, and in the
+second both factors are diagonal. It follows that $F*F=W_\psi*W_\psi$.
+For the all-positive pure sum, \eqref{eq:cross} with a relabelling of
+the first two row indices gives
+$W_\psi*W_\psi=2\pi L_2[W_\psi^2]$. Together with \eqref{eq:squares}
+this proves the exact identity \eqref{eq:inner}.
+
+Finally $v=(-1,1,1)^T$ satisfies $Sv=-v$. Taking
+$a=-f_0+f_1+f_2$ and using the actual kernel inversion \eqref{eq:inv},
+orthonormality gives
+\[
+ \int\!\int\overline{a(u)}K_F(u,v')a(v')\,dv'\,du
+ =\frac13 v^T S v=-1 .
+\]
+A positive operator must have a nonnegative quadratic form on this
+smooth compact test. This proves Theorem~\ref{thm:counter}.
+
+\section{Additional mathematical consequences}
+The next statements are consequences of the same continuous
+construction. They are supplied as mathematical arguments; they are
+not part of the formally verified declaration in the source archive.
+
+\subsection{What the equation detects on separated packets}
+
+For any $N\ge3$ one can take $q_i=10\cdot3^i$, $0\le i<N$.
+Base-three uniqueness ensures all unordered sums $q_i+q_j$ are
+different, including repeated indices, and their associated strips
+are separated as before.
+
+\begin{proposition}\label{prop:class}
+Let $A=(a_{ij})$ be an arbitrary Hermitian trace-one matrix acting
+on these separated packets, and $F_A=\sum a_{ij}W_{ij}$. Then
+\begin{equation}\label{eq:defect}
+ F_A*F_A-2\pi L_2[F_A^2]
+ =4\pi L_2\left[\sum_{i<j}(a_{ii}a_{jj}-|a_{ij}|^2)|W_{ij}|^2\right].
+\end{equation}
+In particular the equation holds precisely when all two-by-two
+principal minors of $A$ vanish. Such solutions are exactly
+$A=\operatorname{diag}(c)S\operatorname{diag}(c)$, with $c_i\ge0$,
+$\sum c_i^2=1$, and Hermitian unit phases $S_{ij}$ on the nonzero
+diagonal support. The solution is physical exactly when the active
+phases factor as $S_{ij}=u_i\overline{u_j}$ with $|u_i|=1$.
+\end{proposition}
+
+\begin{proof}
+Expanding the two sides using \eqref{eq:cross}, and in the second
+sum swapping $i,k$, gives the difference
+\[
+ 2\pi L_2\left[\sum_{i,j,k,l}
+ (a_{ij}a_{kl}-a_{kj}a_{il})W_{kj}W_{il}\right].
+\]
+If $k=i,j=l$ the coefficient is zero. The other overlap,
+$k=l,j=i$, contributes
+$(a_{ii}a_{kk}-|a_{ik}|^2)|W_{ik}|^2$; every distinct unordered
+pair occurs twice. This gives \eqref{eq:defect}. Distinct strips do not
+intersect, and each $W_{ij}$ is nonzero by inverse Weyl Fourier
+inversion. Thus the individual coefficients must vanish.
+
+Trace one gives some strictly positive diagonal. The minor equations
+then give nonnegative diagonals and zero rows at zero diagonals.
+Factoring out $c_i=\sqrt{a_{ii}}$ gives the stated phase form.
+If $A$ is positive, its Gram vectors have pairwise equality in
+Cauchy--Schwarz and hence all nonzero vectors are collinear.
+Conversely a factored phase matrix is rank one and positive.
+Equivalently the phase products around all active triangles must be
+one. The inner equation imposes no such cycle condition.
+\end{proof}
+
+\subsection{Minimal rank and unbounded trace negativity}
+
+The usual Weyl $L^2$ isometry, by one-dimensional Plancherel in
+\eqref{eq:w} and the determinant-one change $(x,y)$ to the two kernel
+arguments, is
+$\tr A^2=2\pi\int F_A^2$ for Hermitian finite-rank kernels (and extends
+by Hilbert--Schmidt completion). Integration of \eqref{eq:inner} for
+normalized $F_A$ gives $\tr A^2=1$. If rank $A\le2$ then its eigenvalues
+satisfy $\lambda_1+\lambda_2=\lambda_1^2+\lambda_2^2=1$, whence
+$\lambda_1\lambda_2=0$. The rank-three counterexample is therefore
+minimal in operator rank.
+
+For $N=4^r$, index packets by the binary vector space of dimension
+$2r$ with a nondegenerate alternating bilinear form $B$. The real
+matrix $S_{ij}=(-1)^{B(i,j)}$ is symmetric, has diagonal one, and
+$S^2=NI$ by character orthogonality. Set $A=S/N$.
+Proposition~\ref{prop:class} applies, even with the square ambiguity
+\eqref{eq:squares}. Every eigenvalue has magnitude $1/\sqrt N$, so
+$\|A\|_1=\sqrt N$ and the negative spectral mass is
+$(\sqrt N-1)/2$, unbounded. Cauchy--Schwarz gives
+$\|A\|_1\le\sqrt{N\tr A^2}=\sqrt N$ for any such rank-$N$ Hermitian
+solution; our examples attain that bound exactly.
+
+\subsection{Instability even for exact solutions}
+
+Fix a main packet $f_0$, and add $N=4^r$ identical-shape far packets
+with all unordered pair strips separated. Let their total squared
+weight be $\varepsilon$, assigning $c_0^2=1-\varepsilon$ and
+$c_i^2=\varepsilon/N$ to the far packets. Extend the above Hadamard
+sign block with all main/far signs equal to $+1$. Proposition
+\ref{prop:class} gives the exact inner identity. The far compression
+has trace norm $\varepsilon\sqrt N$, so the trace norm of the whole
+operator is at least that value. Yet
+\[
+ \|A-|f_0\rangle\langle f_0|\|_2^2=2\varepsilon.
+\]
+In particular the $L^2$ distance of its actual Wigner function from
+the fixed main pure Wigner is $\sqrt{\varepsilon/\pi}$.
+
+Every complex cross kernel of the identical translates has the same
+$L^p$ norm as the main packet kernel: translation of the midpoint
+and multiplication by $e^{-ip'(q_i-q_j)}$ preserve the norm. Disjoint
+unordered strips and the triangle inequality on the two orientations
+therefore give, for fixed $1\le p<\infty$,
+\[
+ \|F_A-W_{00}\|_p^p
+ \le C_p\left(\varepsilon^p+
+ \varepsilon^{p/2}N^{1-p/2}+\varepsilon^pN^{2-p}\right).
+\]
+The three terms are the main diagonal change, main/far strips, and
+far/far strips. The sup norm is at most a fixed constant times
+$\max(\varepsilon,\sqrt{\varepsilon/N},\varepsilon/N)$.
+For any fixed $p>4/3$, choose
+$\max(0,2/p-1)<a<1/2$ and $\varepsilon=N^{-a}$ (for $p=\infty$ just
+$0<a<1/2$). Then $F_A$ converges in $L^p$ and sup norm to the pure
+function, while its negative spectral mass diverges.
+Normalized smooth compact cutoff approximations to a Gaussian packet
+give convergence instead to a pure Gaussian Wigner, by choosing $N$
+sufficiently large for each cutoff and rescaling the packet separations.
+No universal lower-$p$ theorem is asserted.
+
+\subsection{Identical characteristic strips and all moments}
+
+The ordinary characteristic transform of $W_{ij}$ in the momentum
+variable is $f_i(x-v/2)f_j(x+v/2)$, at dual momentum $v$, directly by
+Fourier inversion. This vanishes on an entire common strip
+$|v|<8$ for $i\ne j$ in the three-packet example. Thus the real
+nonphysical $F$, the pure $W_\psi$ of \eqref{eq:squares}, and the
+physical diagonal mixture $N^{-1}\sum W_{ii}$ have identical
+two-variable characteristic transforms on that strip. Increasing the
+packet separations increases its width arbitrarily. All derivatives of
+the characteristic functions at the origin agree, because the
+functions are Schwartz. Hence every polynomial Weyl-ordered moment,
+and every polynomial quadratic positivity test in $X,P$, agrees
+with the physical reference functions (ordering corrections are
+polynomial by the canonical commutator). This does not assert
+moment determinacy or equality of the complete characteristic
+functions.
+
+\section{Why finite Fock truncations miss the obstruction}
+
+For completeness we record a rigidity contrast, not part of the Lean
+verification. Suppose a Hermitian trace-one $A$ is supported within
+some finite oscillator Fock span and its Wigner function $F$ satisfies
+\eqref{eq:inner}. Then $A$ must be positive rank one.
+
+Indeed let $Q=B(A\otimes A)B^*$ for the $50$:$50$ beam splitter $B$,
+and $\Pi$ the parity on the relative output mode. Exchange of the input
+modes becomes relative parity, so $Q$ commutes with it. The two
+COM reduced Weyl functions are
+\[
+ W_{\tr_{\rm rel}Q}(z)=2(F*F)(\sqrt2 z),\qquad
+ W_{\tr_{\rm rel}(Q\Pi)}(z)=\pi F(z/\sqrt2)^2 .
+\]
+The second identity can be seen by writing the two original kernel
+difference arguments as
+$\eta=(y+2v)/\sqrt2$, $\theta=(y-2v)/\sqrt2$ in the parity trace,
+where $y$ is the COM kernel difference and $v$ the relative trace
+coordinate. Both original kernels have midpoint $x/\sqrt2$;
+$dy\,dv=d\eta\,d\theta/2$, and the Fourier phase separates. This
+gives the factor $\pi$ exactly. The first identity is the ordinary
+beam-splitter substitution with phase-space Jacobian two in the
+relative mode. Weyl injectivity and \eqref{eq:inner} imply the
+vanishing of the relative-odd block's partial trace:
+\begin{equation}\label{eq:odd}
+ \tr_{\rm rel}\bigl[Q(I-\Pi)/2\bigr]=0 .
+\end{equation}
+We do not infer that the odd block itself is zero.
+
+In Bargmann coordinates let $v_1,\ldots,v_r$ be a degree-echelon
+polynomial basis of the range of $A$, of strictly increasing degrees
+$d_1<\cdots<d_r$. Write $A=VCV^*$ with $C$ an invertible Hermitian
+coefficient matrix. If $r\ge2$, the input antisymmetric part has
+basis $v_i\wedge v_j$ ($i<j$) and coefficients
+$D_{ij,kl}=C_{ik}C_{jl}-C_{il}C_{jk}$. After the beam splitter, its
+vectors are odd-relative polynomials
+\[
+ P_{ij}(z,w)=v_i((z+w)/\sqrt2)v_j((z-w)/\sqrt2)
+            -v_j((z+w)/\sqrt2)v_i((z-w)/\sqrt2)
+            =\sum_{s\;\mathrm{odd}}w^sH_{ij,s}(z).
+\]
+Common wedge normalization factors do not affect the argument.
+$H_{ij,1}$ is a nonzero common multiple of the Wronskian of $v_i,v_j$
+at $z/\sqrt2$, and has degree $d_i+d_j-1$. The higher $s$ have degree
+at most $d_i+d_j-s$. The unique largest COM degree
+$L=d_{r-1}+d_r-1$ therefore occurs only in $H_{r-1,r;1}$.
+
+Equation \eqref{eq:odd} in the Bargmann monomial basis is, up to a
+nonzero constant,
+\[
+ \sum_{i<j,k<l} D_{ij,kl}\sum_{s\text{ odd}}s!
+ |H_{ij,s}\rangle\langle H_{kl,s}|=0.
+\]
+Taking the matrix row at monomial $z^L$ isolates the unique largest
+pair $p=(r-1,r)$ and $s=1$, so
+$\sum_{k<l}\overline{D_{p,kl}}H_{kl,1}=0$. This is the Wronskian of
+the two polynomials whose coefficients in the $v_k$ basis are the
+conjugates of rows $r-1,r$ of $C$, respectively, times a common
+nonzero scalar and rescaling. These two polynomials are linearly
+independent because $C$ is invertible; their Wronskian cannot vanish
+(the derivative of their quotient would be zero). Contradiction.
+Thus $r=1$, proving finite-Fock rigidity.
+
+Nevertheless Schwartz Hermite truncations of our fixed nonpositive
+three-packet operator converge in trace norm and Schwartz Wigner
+topology to it, after normalizing their traces to one. The negative
+Rayleigh form stays bounded away from zero and the inner-identity
+defect tends to zero in Schwartz. Thus exact finite-Fock rigidity is
+not a uniform stability theorem for approximate identities.
+
+\section{Formal verification and scope}
+The accompanying source proves Theorem~\ref{thm:counter}'s negative
+answer with actual ordinary Lebesgue integrals on $\R$ and $\R^2$.
+It constructs normalized compact smooth wave packets, proves
+joint momentum Fourier integrability using two genuine vertical
+derivatives and integration by parts, proves ordinary Fourier
+inversion and the exact cross-convolution formula by Fubini and
+affine changes of variables, and derives the negative inverse-Weyl
+test. The intermediate Wigner convention uses the positive Fourier
+sign; the real Hermitian sum is proved even in momentum, so the
+literal negative-sign convention and inverse \eqref{eq:inv} agree.
+No finite matrix is substituted for the phase-space equation.
+
+In namespace \texttt{InnerInterference}, the raw declaration
+\texttt{appendixB\_raw\_counterexample} has only the stated real/complex functions, their genuine
+integrability, compact smooth test and literal convolution and inverse
+Weyl integrals. The mathematical Schwartz regularity of the constructed
+function follows from its compact smooth joint kernel, but is not an
+extra conjunct in the Lean declaration: all conditions asked in the
+published question, and the negative inverse-quadratic witness, are
+encoded directly. Both it and the physical-kernel declaration
+\texttt{actual\_inner\_counterexample} have only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}
+as kernel axioms. The source archive contains the exact Lean and
+mathlib pins, hashes, separate clean replay receipts and source audit.
+The additional classification, unbounded negativity, moment and
+finite-Fock arguments in Sections 3--4 are mathematical companions,
+not verified declarations. The question of \cite{VHC} is explicitly
+credited, as is its cross interference formula and its cited
+signal-analysis antecedent. The bounded literature review did not
+establish first-publication priority. No claim about the Wigner
+entropy conjecture or other beam-splitter extremality questions is
+made.
+
+\paragraph{AI assistance.}
+Substantial AI-assisted mathematical research, proof development,
+formalization, checking and writing were carried out in OpenAI Codex.
+The mathematical proof and literal source were independently audited.
+The author is responsible for the mathematical claims; no independent
+human peer review or endorsement by the cited authors is claimed.
+
+\begin{thebibliography}{3}
+\bibitem{VHC} Z. Van Herstraeten and N. J. Cerf,
+\emph{Wigner entropy conjecture and the interference formula in quantum phase space},
+Phys. Rev. A \textbf{112}, 062207 (2025).
+\href{https://doi.org/10.1103/1ftk-dm7l}{doi:10.1103/1ftk-dm7l}.
+See Eq.~(19) and Appendix B, p.~062207-10.
+\href{https://arxiv.org/abs/2411.05562v2}{arXiv:2411.05562v2}.
+\bibitem{Janssen} A. J. E. M. Janssen,
+\emph{Application of the Wigner distribution to harmonic analysis of generalized stochastic processes},
+Ph.D. thesis, Technische Hogeschool Eindhoven (1979).
+Interference-formula antecedent cited as Ref.~23 in \cite{VHC}.
+\bibitem{Hlawatsch} F. Hlawatsch, Interference terms in the Wigner distribution,
+Proc. Dig. Sig. Proc., 363 (1984). Ref.~24 in \cite{VHC}.
+\end{thebibliography}
+\end{document}
