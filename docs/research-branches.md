@@ -26,7 +26,7 @@ These source snapshots include experiments, preflights and earlier versions of p
 | <code>palomar/preflight-brenti-hilbert-v4</code> | [9d72edf](https://github.com/n1stal/conjecture-lab/tree/9d72edfe5094c22affb1aa356a5d5a09a20de9be) |
 | <code>palomar/preflight-building-lattice</code> | [fcb63de](https://github.com/n1stal/conjecture-lab/tree/fcb63dea4d8502831e49c6c37eca36161e515391) |
 | <code>palomar/preflight-building-lattice-v2</code> | [41dcc5d](https://github.com/n1stal/conjecture-lab/tree/41dcc5d63ee5348ffa2f768bdd9538e43c59c550) |
-| <code>palomar/preflight-c19-joint-choi-20261204</code> | [7b410c7](https://github.com/n1stal/conjecture-lab/tree/7b410c799848344663fae15b30898f0808e8591b) |
+| <code>palomar/preflight-c19-joint-choi-20261204</code> | [81b7001](https://github.com/n1stal/conjecture-lab/tree/81b7001b346f567ea73bf98c7a86cf895082091a) |
 | <code>palomar/preflight-cape</code> | [41b53a9](https://github.com/n1stal/conjecture-lab/tree/41b53a984e15cb009f91f163890ecd9a92252e2e) |
 | <code>palomar/preflight-cape-v3</code> | [a3ff3c5](https://github.com/n1stal/conjecture-lab/tree/a3ff3c58d1ba1027493b9797c3257cc7f2d839f3) |
 | <code>palomar/preflight-cardoso</code> | [4eb474b](https://github.com/n1stal/conjecture-lab/tree/4eb474bdc2dd04c58328a93b948e8361d768e0d5) |
