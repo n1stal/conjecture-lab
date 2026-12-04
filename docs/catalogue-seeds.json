@@ -2349,16 +2349,16 @@
       "kind": "Uniform explicit positive gap (F16 minimal target)",
       "source": "https://arxiv.org/abs/2609.24670",
       "location": "Van Herstraeten–Cerf–Chabaud arXiv:2609.24670v1 Discussion and outlook; Open Quantum Problems F16 minimal explicit positive gap",
-      "commit": "9fe407ad48d42b0a815adec9eb1c3931c5853387",
-      "project": "research/f16-wigner-entropy",
+      "commit": "c1ab338753503ac6ca86f503cffd0df4557e041e",
+      "project": "PalomarPackages/F16WignerEntropy",
       "theorems": [
-        "F16.uniform_shannon_gap"
+        "F16Registry.palomar_main_result"
       ],
-      "preflight": null,
+      "preflight": 47252833372,
       "priority": 1,
-      "proof": "README.md",
-      "lean": "lean/MasterGap.lean",
-      "verification": "local_lean_checked",
+      "proof": "ORIGINAL-README.md",
+      "lean": "Solution.lean",
+      "verification": "hosted_mechanical_pass",
       "date": "2026-12-04"
     },
     {
@@ -2380,6 +2380,25 @@
       "priority": 1,
       "proof": "PROOF.md",
       "lean": "lean/ExpectedSolution.lean",
+      "verification": "local_lean_checked",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "karpas-kotlov-hypercube",
+      "title": "All coordinate orientations in one component of a dense Boolean cube",
+      "scope": "For all integers 1≤k<n, deleting fewer than 2^(n−k) vertices of the actual Boolean n-cube leaves a single ordinary connected component containing a complete k-face in every coordinate orientation. Full first 2017 Karpas conjecture; sharp threshold, signed Clifford norm confinement and simultaneous rational generic specialization. Six strict Lean modules, fresh byte-identical replay and two independent mathematical audits. Stronger facet-connectivity second conjecture remains open.",
+      "kind": "Full first 2017 named conjecture",
+      "source": "https://mathoverflow.net/questions/285963",
+      "location": "Ilan Karpas, 13 November 2017, Conjecture 1 generalizing Kotlov",
+      "commit": "074b8add7db06a9716ac709674bda0e5dfc64436",
+      "project": "research/karpas-kotlov-hypercube",
+      "theorems": [
+        "KotlovOrientation.karpas_first_kotlov_generalization"
+      ],
+      "preflight": null,
+      "priority": 1,
+      "proof": "PROOF-AND-PROVENANCE.md",
+      "lean": "lean/KotlovFinal.lean",
       "verification": "local_lean_checked",
       "date": "2026-12-04"
     }
@@ -2990,6 +3009,38 @@
         "url": "https://arxiv.org/abs/2609.14632v1",
         "note": "Recent use of context design in quantum CSP, distinct from resource simulation question."
       }
+    ],
+    "karpas-kotlov-hypercube": [
+      {
+        "name": "Ilan Karpas",
+        "role": "Original 2017 conjecture",
+        "url": "https://mathoverflow.net/questions/285963",
+        "note": "First conjecture only; stronger facet connectivity remains open."
+      },
+      {
+        "name": "A. Kotlov",
+        "role": "Bulky subgraphs of the hypercube",
+        "url": "https://doi.org/10.1006/eujc.1999.0362",
+        "note": "Original theorem generalized by Karpas."
+      },
+      {
+        "name": "H. Huang",
+        "role": "Signed hypercube spectral method",
+        "url": "https://doi.org/10.4007/annals.2019.190.3.6",
+        "note": "Prior signed coordinate construction, sensitivity conjecture."
+      },
+      {
+        "name": "D. V. Mathews",
+        "role": "Prior Clifford-algebra interpretation",
+        "url": "https://arxiv.org/abs/1907.12357",
+        "note": "Prior Clifford interpretation explicitly credited."
+      },
+      {
+        "name": "R. Karasev",
+        "role": "Prior exterior-algebra interpretation",
+        "url": "https://arxiv.org/abs/1907.11175",
+        "note": "Prior alternative proof of Huang credited."
+      }
     ]
   },
   "prior_versions": {
@@ -3198,6 +3249,19 @@
         "theorems": [
           "F19.sharp_multimode_counterexample",
           "F19.sharp_multimode_false"
+        ],
+        "preflight": null,
+        "title": "Canonical public Lean proof and manuscript before hosted independent registry port"
+      }
+    ],
+    "f16-wigner-entropy": [
+      {
+        "commit": "9fe407ad48d42b0a815adec9eb1c3931c5853387",
+        "project": "research/f16-wigner-entropy",
+        "proof": "README.md",
+        "lean": "lean/MasterGap.lean",
+        "theorems": [
+          "F16.uniform_shannon_gap"
         ],
         "preflight": null,
         "title": "Canonical public Lean proof and manuscript before hosted independent registry port"
