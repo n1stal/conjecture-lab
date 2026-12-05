@@ -48,3 +48,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 - [Clarisse Conjecture II.2: optimal Schmidt witnesses](clarisse-ii2-all-ranks/paper.pdf) · [LaTeX](clarisse-ii2-all-ranks/paper.tex) · [Exact source and verification](../catalogue/clarisse-ii2-all-ranks.md). Locally Lean-verified; not registered or peer reviewed.
 
 - [A universal abundance bound above 0.385000001 for union-closed families](frankl-bound-385/paper.pdf) · [LaTeX](frankl-bound-385/paper.tex) · [Exact Lean source, receipts and replay](../catalogue/frankl-bound-385.md). Staged end-to-end Lean verification with independent mathematical and source audit; not registered or peer reviewed. Earlier 0.38318 paper remains archived.
+
+- [Primitive reciprocal sums: a counterexample to the 1967 summability theorem and a sharp correction](erdos-sarkozy-szemeredi-1967-summability-correction/paper.pdf) · [LaTeX](erdos-sarkozy-szemeredi-1967-summability-correction/paper.tex) · [Exact source and verification](../catalogue/erdos-sarkozy-szemeredi-1967-summability-correction.md). Isolated fresh Lean replay; not registered or peer reviewed.
+
+- [Uniform convergence of the arithmetic means of a Lagrange interpolation process](erdos-1991-uniform-cesaro-convergence/paper.pdf) · [LaTeX](erdos-1991-uniform-cesaro-convergence/paper.tex) · [Exact source and verification](../catalogue/erdos-1991-uniform-cesaro-convergence.md). Isolated fresh Lean replay; not registered or peer reviewed.

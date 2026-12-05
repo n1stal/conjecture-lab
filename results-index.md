@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-128 problem records; 137 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+130 problem records; 139 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -40,11 +40,13 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Stanley–Zanello’s 2017 Gaussian-polynomial unimodality conjecture](catalogue/stanley-zanello-unimodality.md) | Full conjecture | Hosted mechanical verification passed; not registered | — |
 | [Cape–Zemel quadratic monotonicity and cubic counterexample](catalogue/cape-zemel-key-polynomials.md) | Full proof and disproof | Hosted mechanical verification passed; not registered | — |
 | [Douai’s exact optimal universal reflexive-polytope variance gap](catalogue/douai-sharp-variance.md) | Full open problem and sharpness | Hosted mechanical verification passed; not registered | — |
+| [Primitive reciprocal sums: a counterexample to the 1967 summability theorem and a sharp correction](catalogue/erdos-sarkozy-szemeredi-1967-summability-correction.md) | Historical printed theorem correction | Lean checked; not registered | [PDF](papers/erdos-sarkozy-szemeredi-1967-summability-correction/paper.pdf) · [LaTeX](papers/erdos-sarkozy-szemeredi-1967-summability-correction/paper.tex) |
 | [Ferroni–Morales–Panova printed shift bound obstruction](catalogue/fmp-printed-shift-bound.md) | Printed-bound disproof | Hosted mechanical verification passed; not registered | — |
 | [Sharp fractional vertex-arboricity of triangle-free planar graphs](catalogue/fractional-planar-arboricity-sharp.md) | Full conjecture disproof and sharp universal bound | Hosted mechanical verification passed; not registered | [PDF](papers/fractional-planar-arboricity-sharp/paper.pdf) · [LaTeX](papers/fractional-planar-arboricity-sharp/paper.tex) |
 | [Thiéry Conjecture 4.2 is false over every characteristic-zero field](catalogue/thiery-invariant-parameters.md) | Full original conjecture disproof and infinite family | Hosted mechanical verification passed; not registered | — |
 | [Tran: exact asymptotic relative volumes of absolute separability and absolute PPT](catalogue/tran-spectral-volume.md) | Full original asymptotic-ratio alternative | Lean checked; not registered | [PDF](papers/tran-spectral-volume/paper.pdf) · [LaTeX](papers/tran-spectral-volume/paper.tex) |
 | [Chan–Pak unrestricted relative linear-extension size bound is false](catalogue/chan-pak-relative-gap.md) | Full open question | Hosted mechanical verification passed; not registered | — |
+| [Uniform convergence of the arithmetic means of a Lagrange interpolation process](catalogue/erdos-1991-uniform-cesaro-convergence.md) | Historical open question answered negatively | Lean checked; not registered | [PDF](papers/erdos-1991-uniform-cesaro-convergence/paper.pdf) · [LaTeX](papers/erdos-1991-uniform-cesaro-convergence/paper.tex) |
 | [Abelian power–antipower dichotomy and finite Ramsey threshold](catalogue/abelian-power-antipower-dichotomy.md) | Full original problem and uniform finite threshold | Hosted mechanical verification passed; not registered | — |
 | [Unconditional sharpened Björner–Wachs order-polynomial inequality](catalogue/chan-pak-panova-sharp-bw.md) | Full open question | Hosted mechanical verification passed; not registered | — |
 | [Exact multilinear representability criterion for coordinate q-matroids](catalogue/coordinate-qmatroid-multilinear.md) | General exact criterion and open example resolutions | Hosted mechanical verification passed; not registered | — |

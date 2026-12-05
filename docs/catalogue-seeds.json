@@ -2622,6 +2622,49 @@
       "preflight": null,
       "priority": 8,
       "date": "2026-12-05"
+    },
+    {
+      "id": "erdos-sarkozy-szemeredi-1967-summability-correction",
+      "title": "Primitive reciprocal sums: a counterexample to the 1967 summability theorem and a sharp correction",
+      "scope": "For every prescribed unbounded real sequence of cutoffs above 100 there exists an infinite squarefree primitive set for which the first-power normalized reciprocal series diverges, refuting Theorem 2 as printed. Theorem 1 is unaffected. Under the historical geometric log-log spacing condition a corrected uniform logarithmic-gauge summability bound holds for every positive primitive set. Arbitrary-gauge sharpness and shell characterization are mathematical-only.",
+      "kind": "Historical printed theorem correction",
+      "source": "https://www.renyi.hu/~p_erdos/1967-09.pdf",
+      "location": "Theorem 2, printed p.15; DOI 10.1017/S1446788700005036",
+      "commit": "6af2c704a3535da605fd896a7c26e2a40cdfb7ff",
+      "project": "research/erdos-sarkozy-szemeredi-1967-summability-correction",
+      "proof": "STATEMENTS.md",
+      "lean": "source/ESSCorrectionReleaseFinal.lean",
+      "theorems": [
+        "ESS1967.ess1967_every_unbounded_prescribed_false",
+        "ESS1967.erdos_sarkozy_szemeredi_1967_theorem2_false",
+        "ESS1967.ess1967_corrected_orlicz_finite",
+        "ESS1967.ess1967_corrected_orlicz_summable"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 5,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "erdos-1991-uniform-cesaro-convergence",
+      "title": "Uniform convergence of the arithmetic means of a Lagrange interpolation process",
+      "scope": "There is one triangular array of actual distinct nodes in (−1,1), with exactly n nodes in row n, such that the ordinary cross-row arithmetic means of Lagrange interpolation polynomials converge uniformly on [−1,1] for every continuous real function. This negates the arbitrary-node divergence question posed in 1991. The separate fixed Chebyshev-root question is not claimed.",
+      "kind": "Historical open question answered negatively",
+      "source": "https://old.renyi.hu/bolyai_archivum/58.PDF",
+      "location": "Erdős, Problems and results on polynomials and interpolation, printed p.254",
+      "commit": "6af2c704a3535da605fd896a7c26e2a40cdfb7ff",
+      "project": "research/erdos-1991-uniform-cesaro-convergence",
+      "proof": "STATEMENTS.md",
+      "lean": "source/UniCesaroFinal.lean",
+      "theorems": [
+        "Erdos1991Cesaro.Uniform.exists_uniformly_bounded_array",
+        "Erdos1991Cesaro.Uniform.erdos1991_uniform_cesaro",
+        "Erdos1991Cesaro.Uniform.erdos1991_no_universal_divergence"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 6,
+      "date": "2026-12-05"
     }
   ],
   "registered_aliases": {
@@ -3431,6 +3474,22 @@
         "url": "https://real.mtak.hu/110466/1/simonovits1980.pdf",
         "note": "1980 §7 Problems 7.1, 7.2 (square grids), 7.3 and 7.4, printed pp. 312–313 and the final union question of §6 (p. 312)"
       }
+    ],
+    "erdos-sarkozy-szemeredi-1967-summability-correction": [
+      {
+        "name": "P. Erdős, A. Sárközy and E. Szemerédi",
+        "role": "Original historical statement",
+        "url": "https://www.renyi.hu/~p_erdos/1967-09.pdf",
+        "note": "Theorem 2, printed p.15; DOI 10.1017/S1446788700005036"
+      }
+    ],
+    "erdos-1991-uniform-cesaro-convergence": [
+      {
+        "name": "Paul Erdős",
+        "role": "Original historical statement",
+        "url": "https://old.renyi.hu/bolyai_archivum/58.PDF",
+        "note": "Erdős, Problems and results on polynomials and interpolation, printed p.254"
+      }
     ]
   },
   "prior_versions": {
@@ -4031,6 +4090,16 @@
       "id": "simonovits-sos-graph-intersections",
       "title": "Prescribed graph intersections",
       "summary": "Polynomial bounds for path forests and square grids, tree growth, and a counterexample to universal power-law asymptotics. Polynomial classes also need not be closed under union. Cartesian-product closure fails in general despite the positive square-grid result."
+    },
+    {
+      "id": "erdos-sarkozy-szemeredi-1967-summability-correction",
+      "title": "Erdős–Sárközy–Szemerédi (1967)",
+      "summary": "Printed Theorem 2 fails for every prescribed unbounded sequence; corrected logarithmic summability holds. Theorem 1 unaffected."
+    },
+    {
+      "id": "erdos-1991-uniform-cesaro-convergence",
+      "title": "Erdős (1991) interpolation",
+      "summary": "One actual triangular node array works for all continuous functions, with uniform convergence of arithmetic means."
     }
   ]
 }
