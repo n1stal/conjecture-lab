@@ -1,0 +1,573 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\one}{\mathbf 1}
+\title{An exact variational law for the maximum number of components of polynomial lemniscates}
+\author{Jaime Nistal and Codex (OpenAI)\thanks{AI-assisted mathematical research and formalization; not externally peer reviewed.}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every nonempty compact set $K\subset\C$, let $C_n(K)$ be the
+maximum number of connected components of the open unit lemniscate
+of a monic polynomial of degree $n$ whose roots all lie in $K$.
+We prove the exact all-degree variational law
+\[
+ \lim_{n\to\infty}\frac{C_n(K)}n
+ =\max_{\mu\in\Pp(K)}\mu\{U_\mu\ge0\}
+ =\sup_{\mu\in\Pp(K)}\mu\{U_\mu>0\},
+\]
+where $\Pp(K)$ is the space of all Borel probability measures on $K$
+and $U_\mu$ is the extended logarithmic potential, with
+$\log0=-\infty$. The maximum over the nonnegative locus is attained.
+The argument permits atoms and infinite negative energy in the
+competing laws. It combines a finite negative-region component
+charge, finite independent root sampling, and a bounded-density
+perturbation supported on the potential-zero locus. The latter
+uses strict conditional negative definiteness of logarithmic energy
+and an $L^2$ orthogonality argument. Thus the liminf and limsup
+studied by Ghosh and Ramachandran always agree, with no capacity,
+connectedness or regularity restriction.
+\end{abstract}
+
+\section{The problem and the statement}
+
+The questions of Erd\H os, Herzog, and Piranian on the components of
+polynomial lemniscates \cite{EHP} motivated a systematic extremal
+study by Ghosh and Ramachandran \cite{GR}. For $K\subset\C$ compact
+and nonempty let
+\[
+ \Pp_n(K)=\left\{p(z)=\prod_{j=1}^n(z-x_j): x_j\in K\right\},
+ \qquad \Lambda_p=\{z\in\C:|p(z)|<1\}.
+\]
+By the fundamental theorem of algebra these are exactly the monic
+polynomials of degree $n$ all of whose complex zeros are in $K$.
+Zeros may be repeated. Write $\pi_0$ for topological connected
+components, and put
+\[
+ C_n(K)=\max_{p\in\Pp_n(K)}\#\pi_0(\Lambda_p),\qquad
+ M(K)=\limsup_{n\to\infty}\frac{C_n(K)}n,\quad
+ m(K)=\liminf_{n\to\infty}\frac{C_n(K)}n.
+\]
+The maximum exists: the possible component counts are positive
+integers at most $n$ for $n\ge1$, as proved below.
+Ghosh and Ramachandran show $M(K)<1$ for each fixed compact set
+of positive subcritical capacity. They obtain several critical and
+supercritical cases, and following Theorem~2.1(b) ask which geometric
+features of $K$ determine the extremal quantities. Their preprint
+\S2.1.1 explicitly conjectures $M(K)=1$ for arbitrary compact sets
+of logarithmic capacity one. We give a general variational answer
+for the two extremal quantities, not just a critical-capacity case.
+
+For $\mu\in\Pp(K)$ define the extended potential
+\begin{equation}\label{eq:potential}
+ U_\mu(x)=\int_K\log|x-y|\,d\mu(y),\qquad x\in K,
+\end{equation}
+with $\log0=-\infty$. The kernel is bounded above, so this integral
+is defined in $[-\infty,\infty)$. In particular we do not discard the
+diagonal of the integral. Let
+\[
+ P_\mu=\{x\in K:U_\mu(x)>0\},\qquad
+ Z_\mu=\{x\in K:U_\mu(x)=0\},\qquad
+ H(\mu)=\mu(P_\mu\cup Z_\mu).
+\]
+
+\begin{theorem}[Exact variational law]\label{thm:main}
+For every nonempty compact $K\subset\C$, the normalized component
+maximum has a limit along all positive integer degrees. More precisely,
+\begin{equation}\label{eq:main}
+ m(K)=M(K)=\lim_{n\to\infty}\frac{C_n(K)}n
+ =\max_{\mu\in\Pp(K)}H(\mu)
+ =\sup_{\mu\in\Pp(K)}\mu(P_\mu).
+\end{equation}
+The maximum in the middle expression is attained by a Borel
+probability measure on $K$. All the probabilities in the variational
+problem are allowed, including atomic ones and laws of infinite
+negative total logarithmic energy.
+\end{theorem}
+
+The distinction between the maximum for the weak inequality and the
+supremum for the strict inequality is essential to our method. A
+measure on the zero-potential boundary may be extremal, but separation
+of individual roots requires strict positivity. We show how to move
+almost all the relevant mass across that boundary by perturbing the
+actual probability, even when its potential is $-\infty$ elsewhere.
+No assumption about the support of an equilibrium measure is needed.
+
+\section{Truncation and actual components}
+
+Fix $K$ for the rest of the proof, and take a finite $B\ge0$ for which
+$\log|x-y|\le B$ on $K\times K$ off the diagonal. For example one
+may take $B=\log\max(1,\diam K)$. For every nonnegative integer $R$,
+put
+\[
+ k_R(x,y)=\log\max\{|x-y|,e^{-R}\},\qquad
+ U_{\mu,R}(x)=\int k_R(x,y)\,d\mu(y).
+\]
+The diagonal value is $-R$. Each kernel is continuous and bounded
+on $K\times K$ and is bounded above by $B$. Monotone convergence
+applied to $B-k_R$ proves the exact identity
+\begin{equation}\label{eq:trunc}
+ U_\mu(x)=\inf_{R\in\mathbb N}U_{\mu,R}(x),
+\end{equation}
+including the value $-\infty$. For fixed $R$, the truncated potential
+is continuous in $x$ by bounded convergence. For fixed $x$, it is
+continuous in $\mu$ in the weak topology. Hence $U_\mu$ is upper
+semicontinuous on $K$ and Borel; the negative locus is relatively
+open, and $P_\mu,Z_\mu$ and $P_\mu\cup Z_\mu$ are measurable.
+In particular the weak locus is closed.
+
+\begin{lemma}[Finite row at a nonnegative anchor]\label{lem:row}
+If $U_\mu(x)\ge0$, then $\mu\{x\}=0$, the logarithmic kernel is
+absolutely integrable in the second variable at $x$, and
+\begin{equation}\label{eq:row}
+ \int_K |\log|x-y||\,d\mu(y)\le2B.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For every $R$, the nonnegative function $B-k_R(x,\cdot)$ has
+integral at most $B$. The increasing pointwise limit therefore
+has finite integral. It is infinite at $y=x$, which forces
+$\mu\{x\}=0$. Away from $x$, that limit is $B-\log|x-y|$;
+this and boundedness above give absolute integrability. Since
+$|r|\le2B-r$ for every real $r\le B$, we obtain
+\[
+ \int |\log|x-y||\,d\mu(y)\le2B-U_\mu(x)\le2B.
+\]
+This is a pointwise assertion at qualifying anchors, not a global
+atomlessness or finite-energy hypothesis on $\mu$.
+\end{proof}
+
+\begin{lemma}[Components contain roots]\label{lem:roots}
+For $p\in\Pp_n(K)$, each connected component of $\Lambda_p$ contains
+at least one zero of $p$. Consequently $\#\pi_0(\Lambda_p)\le n$.
+\end{lemma}
+\begin{proof}
+The set $\Lambda_p$ is bounded and open, as $p$ is a nonconstant
+polynomial. Its components are open, since discs are connected;
+the frontier of each component is outside $\Lambda_p$ and thus
+has $|p|\ge1$. If a component had no zero of $p$, the reciprocal
+would be holomorphic on it and continuous on its compact closure.
+The maximum modulus principle would give $|1/p|\le1$ inside,
+contradicting $|p|<1$. Distinct components are disjoint, so charging
+each to one root gives the bound, also for repeated roots.
+\end{proof}
+
+\section{An upper bound via finite negative-region charges}
+
+For a monic polynomial $p$ with degree $n\ge1$, denote its empirical
+zero law, counting multiplicity, by
+\[
+ \mu_p=\frac1n\sum_{i=1}^n\delta_{x_i}
+ \quad\text{if }p(z)=\prod_{i=1}^n(z-x_i).
+\]
+
+\begin{lemma}[Upper bound along weakly converging zeros]\label{lem:upper}
+Suppose $n_j\to\infty$, $p_j\in\Pp_{n_j}(K)$, and $\mu_{p_j}$
+converges weakly to $\mu\in\Pp(K)$. Then
+\begin{equation}\label{eq:upper}
+ \limsup_{j\to\infty}\frac{\#\pi_0(\Lambda_{p_j})}{n_j}\le H(\mu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix an anchor $a\in K$ with $U_\mu(a)<0$. By \eqref{eq:trunc},
+there are $R$ and $\eta>0$ such that $U_{\mu,R}(a)<-\eta$.
+The kernel with that fixed anchor is bounded and continuous, so
+$U_{\mu_{p_j},R}(a)<-\eta$ for all sufficiently large $j$.
+Let $b=e^{-R}$, and write $p_j(z)=\prod_i(z-x_{ji})$. For
+$|z-a|<b\eta/2$ and $d_i=\max(|a-x_{ji}|,b)>0$, the triangle
+inequality gives
+\[
+ |z-x_{ji}|\le d_i+b\eta/2\le d_i(1+\eta/2).
+\]
+Thus, with the product on the right strictly positive,
+\begin{align*}
+ |p_j(z)|&\le\prod_i [d_i(1+\eta/2)],\\
+ \log\left(\prod_i [d_i(1+\eta/2)]\right)
+ &= n_j\big(U_{\mu_{p_j},R}(a)+\log(1+\eta/2)\big)\\
+ &<-\eta n_j/2<0.
+\end{align*}
+Here $\log(1+t)\le t$ for $t\ge0$. The open disc centered at $a$
+of radius $b\eta/2$ lies in $\Lambda_{p_j}$ eventually. Its radius
+is fixed independently of the degree. No uniform convergence of
+untruncated potentials is needed.
+
+Write $N=K\setminus(P_\mu\cup Z_\mu)$ for the negative locus.
+Given $\varepsilon>0$, by inner regularity of a Borel probability
+on a compact metric space, take a compact $L\subset N$ with
+$\mu(L)>\mu(N)-\varepsilon$. Finitely many discs of the preceding
+form cover $L$; call their union $O\subset\C$ and their number $q$.
+For sufficiently large $j$, all these discs lie in $\Lambda_{p_j}$.
+Each disc is connected, hence at most $q$ distinct components meet
+$O$. Every other component contains a root outside $O$, by
+Lemma~\ref{lem:roots}. Counting such roots with multiplicity gives
+\begin{equation}\label{eq:charge}
+ \#\pi_0(\Lambda_{p_j})\le q+n_j\big(1-\mu_{p_j}(O\cap K)\big).
+\end{equation}
+The set $O\cap K$ is relatively open. The Portmanteau inequality
+implies $\liminf_j\mu_{p_j}(O\cap K)\ge\mu(O\cap K)\ge\mu(L)$.
+Divide \eqref{eq:charge} by $n_j$ and take the upper limit to find
+$\limsup_j\#\pi_0(\Lambda_{p_j})/n_j\le H(\mu)+\varepsilon$.
+Let $\varepsilon\downarrow0$.
+\end{proof}
+
+\section{A lower bound from finite independent samples}
+
+\begin{lemma}[Strict mass yields isolated roots]\label{lem:lower}
+For every $\mu\in\Pp(K)$ and every $c<\mu(P_\mu)$, one has
+$C_n(K)/n\ge c$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+There is $\gamma>0$ for which the measurable set
+$G=\{x:U_\mu(x)\ge\gamma\}$ has $\mu(G)>c$, by continuity from
+below of measure as positive thresholds decrease to zero.
+The conclusion is vacuous when $c<0$; below we may assume $c\ge0$.
+Take independent samples $X_1,\ldots,X_n$ with law $\mu$, allowing
+coincidences among the samples. Put $q_n=e^{-\gamma n/16}$.
+Call index $i$ good when $X_i\in G$ and both
+\begin{equation}\label{eq:good}
+ |X_i-X_j|>q_n\ \ (j\ne i),\qquad
+ \sum_{j\ne i}\log|X_i-X_j|\ge\frac{\gamma(n-1)}2
+\end{equation}
+hold. For an anchor $X_i=x\in G$, Lemma~\ref{lem:row} gives
+$\mu\{x\}=0$ and integrability of $Y=\log|x-X_j|$. The conditional
+success probability for the sum in \eqref{eq:good} tends to one
+by the weak law of large numbers for an integrable real variable.
+For clarity, only finite independent samples are needed: truncate
+$Y$ at absolute value $A$, apply the variance bound for its bounded
+part, and use Markov's inequality on the sample average of the
+absolute tail. Let $n\to\infty$ and then $A\to\infty$. The mean
+converges to $U_\mu(x)\ge\gamma$.
+
+Similarly, the conditional probability of a spacing failure is
+bounded by
+\[
+ (n-1)\Prob\{|Y|\ge\gamma n/16\}
+ \le\frac{16}{\gamma}\E\big[|Y|\one_{\{|Y|\ge\gamma n/16\}}\big]
+ \longrightarrow0,
+\]
+where the null singleton eliminates exact collisions and the
+integrability of $Y$ controls its tail. Thus the conditional
+success probability for both events tends to one at every $x\in G$.
+Dominated convergence in the anchor variable gives
+\[
+ \Prob\{i\text{ is good}\}\longrightarrow\mu(G).
+\]
+All labels have the same probability. The expectation of the number
+of good indices is therefore eventually greater than $cn$.
+For each sufficiently large $n$ there is a single actual sample with
+at least $cn$ good indices; no averaging of different polynomials
+is involved.
+
+Let $p(z)=\prod_{j=1}^n(z-X_j)$ be the polynomial of that sample.
+Set $r_n=q_n^2$ and take $n\ge2$ large enough that
+$q_n<\min(1/2,1-e^{-\gamma/8})$. For a good index $i$ and
+$|z-X_i|=r_n$ all factors are strictly positive. For $j\ne i$,
+\[
+ |z-X_j|\ge|X_i-X_j|-r_n\ge(1-q_n)|X_i-X_j|
+ >e^{-\gamma/8}|X_i-X_j|.
+\]
+Consequently
+\begin{align*}
+ \log|p(z)|
+ &\ge -\gamma n/8+\gamma(n-1)/2-\gamma(n-1)/8\\
+ &=\gamma(2n-3)/8>0.
+\end{align*}
+The component containing $X_i$ cannot cross this circle: a
+connected subset containing points at distances both below and
+above $r_n$ from $X_i$ would contain a point at distance $r_n$.
+The disc contains no other root by \eqref{eq:good}. Distinct good
+labels give distinct components. All non-good samples, including
+repeated ones, remain in the polynomial and were included in the
+logarithmic product. Thus the actual component count is at least
+$cn$.
+\end{proof}
+
+\section{The zero-level perturbation}
+
+We prove a density-bump statement without assuming an equilibrium
+identity. Its hypotheses concern an auxiliary probability only.
+
+\begin{lemma}[Strict signed log energy]\label{lem:energy}
+Let $\nu\in\Pp(K)$ be point-null and suppose there is a finite
+constant $D\ge0$ such that
+\[
+ \int_K|\log|x-y||\,d\nu(y)\le D
+ \quad\text{for }\nu\text{-almost every }x.
+\]
+For any real $g\in L^2(\nu)$ with $\int g\,d\nu=0$ and $g\ne0$
+in $L^2(\nu)$, one has
+\begin{equation}\label{eq:energy}
+ \iint\log|x-y|\,g(x)g(y)\,d\nu(x)d\nu(y)<0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The signed integrand is absolutely integrable. Indeed, use
+$2|g(x)g(y)|\le |g(x)|^2+|g(y)|^2$, symmetry, and the uniform
+row bound. The measure $d\tau=g\,d\nu$ is a nonzero finite real
+signed measure of total mass zero. The diagonal is product-null.
+For $d>0$ the Frullani identity is
+\[
+ \log d=\frac12\int_0^\infty(e^{-t}-e^{-td^2})\,\frac{dt}t.
+\]
+This follows, for example, by integrating the exponential
+parameters between $1$ and $d^2$. On any finite truncated
+$t$-interval the magnitude of the truncated integral is at most
+$|\log d|$, since the integrand has constant sign. Absolute
+integrability and dominated convergence therefore permit passage
+from the truncated integrals to the logarithmic bilinear form.
+The constant term integrates to zero. It remains the negative
+of one half of the integral of the Gaussian energy
+\[
+ Q(t)=\iint e^{-t|x-y|^2}\,d\tau(x)d\tau(y),\qquad t>0,
+\]
+against $dt/t$. Writing complex points as pairs of real coordinates,
+expand the cross factors to obtain
+\[
+ Q(t)=\sum_{a,b\ge0}\frac{(2t)^{a+b}}{a!b!}
+ \left(\int x_1^a x_2^b e^{-t|x|^2}\,d\tau(x)\right)^2.
+\]
+For fixed $t$ the expansion is absolutely and uniformly convergent
+on the compact product, so it may be integrated term by term.
+Every term is nonnegative. If all weighted polynomial moments
+vanished, Stone--Weierstrass density of the real coordinate
+polynomials on $K$ would force the signed measure
+$e^{-t|x|^2}\tau$ to vanish. The weight is strictly positive,
+so this would contradict $\tau\ne0$. Therefore $Q(t)>0$ for all
+$t>0$. Continuity of $Q$ on positive finite $t$-intervals and
+the Frullani representation yield the strict inequality
+\eqref{eq:energy}.
+\end{proof}
+
+\begin{lemma}[A general positive-potential bump]\label{lem:bump}
+Under the hypotheses of Lemma~\ref{lem:energy}, for every
+$\delta>0$ there is a bounded measurable real function $f$ of
+$\nu$-mean zero, and a measurable set $G$ with
+$\nu(G)>1-2\delta$, such that
+\[
+ (Tf)(x):=\int\log|x-y|f(y)\,d\nu(y)\ge\tfrac12
+ \quad(x\in G).
+\]
+\end{lemma}
+\begin{proof}
+The uniform absolute row bound and symmetry give the Schur
+estimate on real $L^2(\nu)$,
+\[
+ \|Tg\|_2\le D\|g\|_2.
+\]
+Indeed at almost every $x$, Cauchy--Schwarz under
+$|\log|x-y||\,d\nu(y)$ bounds $|Tg(x)|^2$ by $D$ times
+$\int |\log|x-y||g(y)^2d\nu(y)$; integrate in $x$ and use the
+same row bound in the other variable. The signed bilinear pairing
+is symmetric by absolute integrability, as in the previous proof.
+Let $V$ be the $L^2$-closure of the linear space of $Tf$ for
+bounded measurable real $f$ with $\int f\,d\nu=0$. If $g\perp V$,
+then symmetry shows
+\[
+ \int(\one_A-\nu(A))Tg\,d\nu=0
+ \quad\text{for every measurable }A.
+\]
+Thus $Tg$ is constant almost everywhere. If additionally
+$\int g\,d\nu=0$, its signed energy $\int gTg\,d\nu$ vanishes,
+so Lemma~\ref{lem:energy} implies $g=0$. The mean functional
+is therefore injective on $V^\perp$. This real vector space has
+dimension at most one.
+
+If $V^\perp=\{0\}$, then $V=L^2(\nu)$ and the function
+$\psi=1$ lies in $V$. Otherwise choose $0\ne g\in V^\perp$;
+$V=g^\perp$. There exists a measurable set $A$ with
+$\nu(A)<\delta$ and $\int_Ag\,d\nu\ne0$: take a measurable
+region of one strict sign of $g$, bounded away from zero, and
+choose a small subset of positive mass. To see that arbitrarily
+small positive subsets exist, normalize the restriction to the
+region. It is point-null; decreasing balls about a support point
+have positive mass tending to the mass of the singleton, zero.
+Intersect the ball with the region. Define
+\[
+ \psi=1-\frac{\int g\,d\nu}{\int_Ag\,d\nu}\one_A.
+\]
+Then $\psi\in V$, is bounded, and is one outside $A$. In the
+first case set $A=\varnothing$. By the definition of $V$, there
+exists a bounded zero-mean $f$ such that
+$\int|Tf-\psi|^2d\nu<\delta/4$. The set on which
+$|Tf-\psi|^2\ge1/4$ has measure less than $\delta$ by Markov's
+inequality. Outside its union with $A$ one has $Tf>1/2$;
+this supplies the claimed measurable $G$. Null sets on which a
+row integral is not defined can be omitted.
+\end{proof}
+
+\begin{lemma}[Strict approximation of weak mass]\label{lem:perturb}
+For every $\mu\in\Pp(K)$ and $\varepsilon>0$, there is
+$\sigma\in\Pp(K)$ such that
+\begin{equation}\label{eq:perturb}
+ \sigma(P_\sigma)>H(\mu)-\varepsilon.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $P=P_\mu$, $Z=Z_\mu$ and $s=\mu(Z)$.
+If $s=0$, take $\sigma=\mu$. Otherwise the actual probability
+$\nu=s^{-1}\mu|_Z$ is point-null by Lemma~\ref{lem:row}.
+For every $x\in Z$, the absolute log row against $\nu$ is
+bounded by $2B/s$. Consequently the two preceding lemmas apply
+to $\nu$, although the original $\mu$ need not have finite energy.
+
+Choose $0<\delta<\min(1/16,\varepsilon/4)$. There is a positive
+threshold $a$ such that $P_a=\{U_\mu\ge a\}\subset P$ has
+$\mu(P_a)>\mu(P)-\delta$. By Lemma~\ref{lem:bump} choose
+$f$ and $G$ with $\nu(G)>1-2\delta$ and $T_\nu f\ge1/2$ on $G$,
+where $T_\nu$ denotes the potential operator against $\nu$.
+Take a finite $C\ge0$ such that $|f|\le C$, put $h=\one_Zf$,
+and define the probability perturbation
+\[
+                  d\sigma=(1+t h)\,d\mu,
+\]
+where $t>0$ is chosen sufficiently small that $tC\le\delta$ and
+$t(2BC)\le a/2$. The density is nonnegative, and its integral
+is one since $\int h\,d\mu=s\int f\,d\nu=0$.
+
+For every $x$ in $P\cup Z$, the original row is absolutely
+integrable and its singleton null; the same holds for $\sigma$,
+which has bounded density with respect to $\mu$. Thus we may
+compute the genuine extended potentials there as real integrals:
+\[
+ U_\sigma(x)=U_\mu(x)+t\int\log|x-y|h(y)\,d\mu(y)
+            =U_\mu(x)+ts(T_\nu f)(x).
+\]
+On $P_a$ the absolute value of the perturbation term is bounded
+by $t(2BC)\le a/2$, so that $U_\sigma>0$. On $G\cap Z$, one has
+$U_\mu=0$ and $U_\sigma\ge ts/2>0$.
+Let $J=P_a\cup(G\cap Z)$, a disjoint union. We obtain
+\[
+ \mu(J)>\mu(P)-\delta+s(1-2\delta)
+ \ge H(\mu)-3\delta.
+\]
+The density of $\sigma$ is at least $1-\delta$, so
+$\sigma(J)\ge(1-\delta)\mu(J)>H(\mu)-4\delta$,
+using $\mu(J)\le1$. Since $J\subset P_\sigma$ and
+$4\delta<\varepsilon$, we have \eqref{eq:perturb}.
+\end{proof}
+
+\section{Proof of the limit and of attainment}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $S=\sup_{\mu\in\Pp(K)}\mu(P_\mu)\in[0,1]$. Since
+$\mu(P_\mu)\le H(\mu)$, Lemma~\ref{lem:perturb} gives
+\begin{equation}\label{eq:sup}
+             S=\sup_{\mu\in\Pp(K)}H(\mu).
+\end{equation}
+Indeed for every $\mu$ and $\varepsilon>0$ it provides a law with
+strict mass greater than $H(\mu)-\varepsilon$, so $H(\mu)\le S$.
+By Lemma~\ref{lem:lower}, for every $\varepsilon>0$ and every
+sufficiently large degree, $C_n(K)/n\ge S-\varepsilon$:
+choose a law having strict mass greater than $S-\varepsilon$.
+
+For each $n$ choose a maximizing polynomial. The weak topology
+on $\Pp(K)$ is compact and metrizable, so along a subsequence of
+these degrees tending to infinity the actual empirical zero laws
+converge weakly to some $\mu$. Lemma~\ref{lem:upper} gives an upper
+limit at most $H(\mu)$. The preceding eventual lower bound gives
+an inferior limit at least $S$. Since $H(\mu)\le S$ by
+\eqref{eq:sup}, we have $H(\mu)=S$: the weak maximum is attained.
+In fact this reasoning applies to every weak cluster point of
+empirical zero laws of maximizing polynomials along diverging degrees.
+
+Finally, suppose that for some $\varepsilon>0$ there were infinitely
+many $n$ with $C_n(K)/n>S+\varepsilon$. Extract a subsequence of
+such degrees with weakly convergent empirical zero laws, say to $\nu$.
+Lemma~\ref{lem:upper} gives an upper limit at most $H(\nu)\le S$,
+a contradiction. The eventual upper and lower bounds prove the
+full-sequence limit and all the equalities in \eqref{eq:main}.
+\end{proof}
+
+\section{Relationship to the classical questions and formal scope}
+
+The paper of Ghosh and Ramachandran \cite{GR} establishes, among
+other results, a fixed-set gap at subcritical capacity and several
+critical/supercritical cases. The variational law does not re-claim
+those earlier results. Its new content is the existence and exact
+value of the normalized limit for every compact set, expressed via all
+Borel probabilities with the true singular logarithmic potential.
+The elementary negative-disc and isolated-root arguments are closely
+related to techniques of \cite{GR}; the passage from strict to weak
+mass is the additional ingredient that makes them match for arbitrary
+sets. A separate critical-capacity proof establishes the original
+capacity-one conjecture of \cite[\S2.1.1]{GR} under their actual
+energy-capacity convention. Neither that conjecture nor the present
+variational formula asserts an eventual exact count $C_n(K)=n$ for
+all capacity-one sets. A recent exact-degree universal refutation
+\cite{LTS} concerns a different statement.
+The original 1958 Problem~6 \cite{EHP} also discusses whether the
+subcritical gap could depend only on the transfinite diameter;
+that quantifier is addressed separately, and not by merely observing
+that equal-capacity sets can have different limits.
+
+Ghosh’s 2025 thesis \cite[Chapter 4, p.~62, Question 1]{Thesis} explicitly asks whether the limsup and liminf agree for sufficiently nice compact sets. The present theorem answers this in the affirmative without imposing any regularity on the compact. The thesis also asks in Chapter 3, p.~43, Remark 3.2.2 which further geometric features determine the limits. Priority statements remain qualified by the bounded literature search. The author’s June 2026 seminar abstract \cite{HUJI}
+still describes the critical-capacity result in the regular-Jordan
+case. This supports the scope distinction but is not a proof of
+exhaustive priority.
+
+The corresponding Lean 4 endpoint is named
+\texttt{GHRAOne.all\_compact\_component\_variational}. It quantifies
+all nonempty compact subsets of $\C$, uses actual monic polynomials
+of exact degree and actual connected components of $\{|p|<1\}$,
+and defines the extended potential by precisely the countable
+truncation \eqref{eq:trunc}. Its conclusion simultaneously asserts
+attainment of the weak mass by a Borel probability, convergence of
+the entire degree sequence to that mass, equality with the strict
+mass supremum, and dominance over every competing weak mass. The
+finite independent sampling, root-product and component-count
+lemmas are those described here. An isolated clean Lean 4 replay checked all 23 project modules and 29 pinned Mathlib dependencies. Both the exact variational endpoint and the supporting weak-limit component upper bound depend only on propext, Classical.choice, and Quot.sound. Independent mathematical, source/semantic and raw/archive audits passed within the project. Arbitrary exponential levels,
+spatial recovery, and slow-rate constructions are separate mathematical
+supplements and are not within this formal endpoint.
+
+\begin{thebibliography}{9}
+\bibitem{EHP}
+P. Erd\H os, F. Herzog, and G. Piranian,
+Metric properties of polynomials,
+\emph{J. Analyse Math.} \textbf{6} (1958), 125--148,
+especially Problem~6, p.~139.
+\href{https://doi.org/10.1007/BF02790232}{DOI};
+\href{https://users.renyi.hu/~p_erdos/1958-05.pdf#page=15}{primary scan}.
+
+\bibitem{GR}
+S. Ghosh and K. Ramachandran,
+Number of components of polynomial lemniscates: a problem of
+Erd\H os, Herzog, and Piranian,
+\emph{J. Math. Anal. Appl.} \textbf{540} (2024), 128571.
+\href{https://doi.org/10.1016/j.jmaa.2024.128571}{DOI};
+\href{https://arxiv.org/abs/2312.13673}{arXiv:2312.13673}.
+Section and theorem numbering refers to the preprint.
+
+\bibitem{Thesis}
+S. Ghosh, \emph{On the number of connected components of polynomial
+lemniscates: Deterministic and Random}, Ph.D. thesis, TIFR Centre
+for Applicable Mathematics, 2025.
+\href{https://ghosubhajit.github.io/publications/}{Author's thesis listing};
+\href{https://shodhganga.inflibnet.ac.in/handle/10603/632493}{repository record}.
+\href{https://drive.google.com/file/d/1iBYlIHhb3trBE3FcFBOMv0Se_rBkcEMO/view}{Author-hosted full thesis}, printed pp.43, 62; Chapter 4, Question 1.
+
+\bibitem{HUJI}
+S. Ghosh, \emph{Number of connected components of polynomial
+lemniscates}, analysis seminar, Einstein Institute of Mathematics,
+Hebrew University of Jerusalem, 18 June 2026.
+\href{https://mathematics.huji.ac.il/event/analysis-seminar-subhajit-ghosh-bar-ilan?ref_tid=3352}{Seminar abstract}.
+
+\bibitem{LTS}
+\texttt{@tbarton16}, refutation of Erd\H os Problem 1042,
+universal exact-degree variant, recorded as Lean-checked by
+Left to Solve, 28 November 2026.
+\href{https://lefttosolve.com/p/Erdos1042.erdos_1042.variants.universal}{Result record};
+\href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/16365}{source pull request}.
+\end{thebibliography}
+\end{document}

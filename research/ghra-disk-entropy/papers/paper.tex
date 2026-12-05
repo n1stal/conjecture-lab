@@ -1,0 +1,637 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathbb D}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{An exact entropy law for the maximum number of lemniscate components in disks}
+\author{Jaime Nistal and Codex (OpenAI)\thanks{AI-assisted mathematical research and formalization; not externally peer reviewed.}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For monic polynomials of degree $n$ rooted in the closed disk
+$D_r=\{z\in\C:|z|\le r\}$, let $C_n(D_r)$ be the largest number
+of connected components of their open unit lemniscates.
+We determine the limit of $C_n(D_r)/n$ at every radius.
+It is zero for $0\le r\le 1/2$, one for $r\ge1$, and
+$2h^{-1}(\log(2r))$ in between, where $h$ is natural-log binary entropy
+restricted to $[0,1/2]$. This answers deterministic Question~2
+on p.~62 of Ghosh's 2025 thesis.
+The proof compares any competing root law, including atomic or
+infinite-energy laws, with an explicit weighted circular
+equilibrium by using the unweighted equilibrium of its good-potential
+set. The resulting comparison is sharp, and the optimizing weak
+good mass is exhibited by an arc law with a single atom.
+The same limit holds for every compact set between the circle of radius
+$r$ and $D_r$. In particular, strict inclusion of smooth compact
+annuli into disks need not increase the limit even at intermediate
+values, providing a nontrivial negative answer to the thesis's
+deterministic Question~3.
+\end{abstract}
+
+\section{Problem and exact answer}
+
+The extremal questions of Erd\H os, Herzog, and Piranian
+\cite{EHP} concern components of polynomial lemniscates.
+Following Ghosh and Ramachandran \cite{GR} and Ghosh \cite{Thesis},
+for nonempty compact $K\subset\C$ and $n\ge1$ let
+\[
+ \Pp_n(K)=\left\{\prod_{j=1}^n(z-x_j):x_j\in K\right\},\qquad
+ \Lambda_p=\{z\in\C:|p(z)|<1\}.
+\]
+These are exactly the monic complex polynomials of degree $n$ whose
+zeros lie in $K$, with multiplicities permitted. Write $\pi_0$ for
+topological connected components and set
+\[
+ C_n(K)=\max_{p\in\Pp_n(K)}\#\pi_0(\Lambda_p),\qquad
+ M(K)=\limsup_{n\to\infty}\frac{C_n(K)}n,\quad
+ m(K)=\liminf_{n\to\infty}\frac{C_n(K)}n.
+\]
+Each component contains a zero by the minimum-modulus principle,
+since its boundary lies at modulus one and the lemniscate is bounded.
+Consequently $1\le C_n(K)\le n$ and the maximum exists.
+
+Ghosh's thesis, Chapter~3, gives the same definitions in (3.2),
+proves strict subcritical bounds in Theorem~3.2.1, and notes in
+Remark~3.2.2 that capacity alone does not determine the limiting
+quantities. In Chapter~4, p.~62, the second deterministic question
+asks for the values of $M(D_r)$ and $m(D_r)$ when $1/2<r<1$,
+and the third asks whether both quantities strictly increase under
+proper inclusion. We answer the entire continuum of radii in the
+second question and give a proper-inclusion counterexample with
+neither quantity at a saturated endpoint.
+
+Define
+\begin{equation}\label{eq:C}
+ E(b)=\frac{(1+b)\log(1+b)+(1-b)\log(1-b)}2,\quad 0\le b\le1,
+\end{equation}
+with $0\log0=0$, and let $h(q)=-q\log q-(1-q)\log(1-q)$.
+All logarithms are natural. The function $E$ is continuous on $[0,1]$,
+$E(0)=0$, $E(1)=\log 2$, and $E'(b)=\operatorname{arctanh}b>0$
+on $(0,1)$.
+
+\begin{theorem}\label{thm:disk}
+Let $D_r=\{z:|z|\le r\}$, $S_r=\{z:|z|=r\}$, $r\ge0$.
+For every compact $K$ satisfying $S_r\subset K\subset D_r$,
+\[
+  m(K)=M(K)=\lim_{n\to\infty}\frac{C_n(K)}n
+  =F(r):=
+  \begin{cases}
+   0,&0\le r\le1/2,\\
+   2(h|_{[0,1/2]})^{-1}(\log(2r)),&1/2<r<1,\\
+   1,&r\ge1 .
+  \end{cases}
+\]
+Equivalently, if $1/2<r<1$, then $F(r)=1-b_r$ for the unique
+$b_r\in(0,1)$ such that $E(b_r)=-\log r$.
+In particular, the formula applies both to the disk and its boundary
+circle.
+\end{theorem}
+
+\begin{corollary}\label{cor:q3}
+For every $1/2<r<1$, the two distinct compacts
+\[
+ K_1=\{z:r/2\le |z|\le r\}\subsetneq K_2=D_r
+\]
+are closures of bounded connected smooth domains and satisfy
+\[
+  0<m(K_1)=M(K_1)=m(K_2)=M(K_2)=F(r)<1.
+\]
+Thus the proposed strict inequalities in deterministic Question~3
+of \cite[Chapter~4, p.~62]{Thesis} both fail.
+\end{corollary}
+
+\section{Variational input and conventions}
+
+Let $\Pp(K)$ denote all Borel probability laws on $K$.
+For $\mu\in\Pp(K)$, write
+\[
+ U_\mu(z)=\int_K\log|z-w|\,d\mu(w).
+\]
+This is the genuine extended logarithmic potential, with
+$\log0=-\infty$. The integrand is bounded above on any fixed bounded
+region. Equivalently,
+\begin{equation}\label{eq:trunc}
+ U_\mu(z)=\inf_{j\in\mathbb N}\int_K
+ k_j(z,w)\,d\mu(w),\qquad
+ k_j(z,w)=\log\max\{|z-w|,e^{-j}\}.
+\end{equation}
+In particular, $k_j(w,w)=-j$. This convention is important for
+arbitrary competitors: no replacement of the singular diagonal by a
+finite value is made. Each truncated potential is continuous and
+the limit is upper semicontinuous.
+
+We use the all-compact variational theorem proved in the companion
+manuscript \cite{Variational}:
+\begin{equation}\label{eq:var}
+ \lim_{n\to\infty}\frac{C_n(K)}n
+ =\max_{\mu\in\Pp(K)}\mu\{z\in K:U_\mu(z)\ge0\}
+ =\sup_{\mu\in\Pp(K)}\mu\{z\in K:U_\mu(z)>0\}.
+\end{equation}
+Its upper bound groups roots in finitely many small negative-potential
+disks along a weakly convergent sequence of empirical root laws.
+Its lower bound takes finite independent root samples and isolates
+most strictly positive-potential roots by small circles on which the
+polynomial modulus exceeds one. A bounded density perturbation of
+the zero-potential locus makes the strict supremum equal to the
+attained weak maximum. The theorem is for actual all-degree monic
+polynomials, not just measures or a surrogate component statistic.
+
+We need to evaluate the maximum in \eqref{eq:var}. For $r>0$, scaling
+by $r$ sends the unit disk $D_1$ to $D_r$, and adds $\log r$ to the
+potential. Thus for a subcritical radius the problem becomes
+\begin{equation}\label{eq:mass}
+  \max_{\mu\in\Pp(D_1)}
+       \mu\{z\in D_1:U_\mu(z)\ge s\},\qquad s=-\log r>0 .
+\end{equation}
+We first construct a family of test laws whose maximum potential
+is known exactly, then use it to bound \emph{every} probability
+law in \eqref{eq:mass}. The test family is not assumed a priori to
+contain an optimizer.
+
+\section{An explicit test law}
+
+Fix $0<b<1$. Let
+\[
+ a_u=\sqrt{u^{-2}-1}\quad(0<u<1),\qquad
+ \tau_a(dt)=\frac{\mathbf 1_{\{|t|<a\}}}{\pi\sqrt{a^2-t^2}}\,dt
+ \quad(a>0)
+\]
+be the arcsine probability on $[-a,a]$. Define finite real-line
+measures by the nonnegative mixture
+\[
+ \nu_b=\int_b^1\tau_{a_u}\,du,\qquad
+ \nu_0=\int_0^1\tau_{a_u}\,du .
+\]
+Their masses are $1-b$ and one respectively. By Tonelli, for
+$0\le b<1$ the density of $\nu_b$ is
+\begin{equation}\label{eq:density}
+ f_b(t)=\frac{\sqrt{(1-b^2(1+t^2))_+}}{\pi(1+t^2)} .
+\end{equation}
+Indeed the integrand in the mixture, for $u<1/\sqrt{1+t^2}$,
+is $u/(\pi\sqrt{1-u^2(1+t^2)})$. Integrating it from $b$ to that
+endpoint gives \eqref{eq:density}, and if the interval is empty the
+density is zero. In particular $\nu_b$ for $b>0$ has bounded density
+and compact support $[-a_b,a_b]$, whereas $\nu_0$ is the standard
+Cauchy probability.
+
+Let $z(t)=(t+i)/(t-i)$ for real $t$. This parametrizes the unit
+circle with the point $1$ removed. Write
+\[
+ \sigma_b=z_*\nu_b,\qquad \eta_b=\sigma_b+b\delta_1 .
+\]
+The latter is a probability, and its non-atomic part has mass $1-b$
+supported on the arc $A_b=z([-a_b,a_b])$. The point $1$ is separated
+from that arc.
+
+\begin{lemma}[Test potential]\label{lem:test}
+For $0<b<1$, the law $\eta_b$ satisfies
+\[
+ U_{\eta_b}(w)\le E(b)\quad(w\in D_1),\qquad
+ U_{\eta_b}(w)=E(b)\quad(w\in A_b),\qquad
+ U_{\eta_b}(1)=-\infty .
+\]
+For every $y\in S_1$ the rotated law
+$\eta_{b,y}=(w\mapsto yw)_*\eta_b=\sigma_{b,y}+b\delta_y$
+has the corresponding properties.
+\end{lemma}
+
+\begin{proof}
+Two exact chord identities are
+\[
+ |z(x)-1|=\frac2{\sqrt{1+x^2}},\qquad
+ |z(x)-z(t)|=\frac{2|x-t|}{\sqrt{1+x^2}\sqrt{1+t^2}} .
+\]
+Put $L_a(x)=\int\log|x-t|\,d\tau_a(t)$. The identity for the
+boundary potential becomes
+\begin{equation}\label{eq:chord}
+ U_{\eta_b}(z(x))=\log2+\int_b^1 L_{a_u}(x)\,du
+                  -\frac12\log(1+x^2)
+                  -\frac12\int\log(1+t^2)\,d\nu_b(t).
+\end{equation}
+All the displayed integrals are finite: the density \eqref{eq:density}
+is bounded, and for $b>0$ has compact support. The same is true of
+the integrals at $b=0$, since the Cauchy tails integrate logarithmic
+growth. Thus Fubini for the mixture is justified by absolute
+integrability, including the logarithmic singularity at $t=x$.
+
+The elementary arcsine identities are
+\begin{align}
+ L_a(x)&=
+ \begin{cases}
+ \log(a/2),& |x|\le a,\\
+ \log\big((|x|+\sqrt{x^2-a^2})/2\big),& |x|\ge a,
+ \end{cases}\label{eq:arc1}\\
+ \frac12\int\log(1+t^2)\,d\tau_a(t)
+   &=\log\big((1+\sqrt{1+a^2})/2\big).\label{eq:arc2}
+\end{align}
+For completeness, $\tau_a$ is the pushforward of uniform angle
+on the circle under $\theta\mapsto a\cos\theta$.
+For any $\zeta\in\C$ choose $v$ with $|v|\ge1$ and
+$v+v^{-1}=2\zeta/a$. The factorization
+\[
+ \zeta-a\cos\theta=\frac{a}{2v}
+  (v-e^{i\theta})(v-e^{-i\theta})
+\]
+and the logarithmic circle mean
+\[
+ \frac1{2\pi}\int_0^{2\pi}\log|v-e^{i\theta}|\,d\theta
+       =\log|v| \qquad (|v|\ge1)
+\]
+give $\int\log|\zeta-t|\,d\tau_a(t)=\log(a/2)+\log|v|$.
+This circle mean is Jensen's formula, including its integrable
+boundary case. Taking $\zeta=x\in\R$ or $\zeta=i$ proves
+\eqref{eq:arc1}--\eqref{eq:arc2}.
+
+We can obtain the maximum in \eqref{eq:chord} without
+differentiation through a singular moving endpoint.
+The law $\nu_0$ has density $dt/(\pi(1+t^2))$,
+so the change of variable $t=\cot(\theta/2)$ shows that
+$z_*\nu_0$ is normalized arclength on $S_1$.
+Its potential equals zero on $S_1$ by the same logarithmic circle
+mean. Therefore \eqref{eq:chord} with $b=0$ gives
+\begin{equation}\label{eq:cauchy}
+ \int_0^1(L_{a_u}(x)-L_{a_u}(0))\,du
+       =\frac12\log(1+x^2).
+\end{equation}
+Subtracting the value of \eqref{eq:chord} at $x=0$, and using
+\eqref{eq:cauchy}, yields the simple comparison
+\[
+ U_{\eta_b}(z(x))-U_{\eta_b}(-1)
+    =-\int_0^b (L_{a_u}(x)-L_{a_u}(0))\,du\le0.
+\]
+The last inequality follows from \eqref{eq:arc1}.
+For $|x|\le a_b$ it is an equality, because $a_u\ge a_b$ for
+$0<u<b$. At the omitted point $1$ the atom forces potential
+$-\infty$. Thus the boundary maximum is attained throughout $A_b$.
+
+Its value is computed at $-1$ using \eqref{eq:arc1}--\eqref{eq:arc2}:
+\begin{align*}
+ U_{\eta_b}(-1)
+   &=\log2+\int_b^1
+          \log\frac{a_u}{1+\sqrt{1+a_u^2}}\,du\\
+   &=\log2+\frac12\int_b^1\big(\log(1-u)-\log(1+u)\big)\,du\\
+   &=E(b).
+\end{align*}
+The second identity uses $\sqrt{1+a_u^2}=1/u$.
+The endpoint logarithmic singularity at $u=1$ is integrable;
+the last identity follows directly by integration, or from the
+antiderivative of $\operatorname{arctanh}u$.
+
+Finally logarithmic potentials of compactly supported positive
+measures are subharmonic, so their maximum on a disk is attained
+on its boundary. The bound extends to the whole closed disk.
+For the singular atom this also follows from the elementary
+truncated maximum argument in the next section. Rotation preserves
+all distances and completes the proof.
+\end{proof}
+
+The density \eqref{eq:density} is an instance of a known weighted
+equilibrium: it is not itself a new distribution. We give the
+calculation above to show explicitly the normalization, the
+pointwise upper bound and the potential constant required in the
+next step. See Section~\ref{sec:scope} for precise attribution.
+
+\section{The equilibrium comparison}
+
+We record the elementary equilibrium facts in the sign convention
+used here. This also explains why no regularity or absence of atoms
+in the original competing law will be required.
+
+\begin{lemma}[Constrained equilibrium]\label{lem:equil}
+Let $G\subset D_1$ be a nonempty closed set admitting a probability
+of finite logarithmic energy. There exist a probability $\omega$
+supported on $G$ and a finite real number
+\[
+ I=\iint\log|z-w|\,d\omega(z)\,d\omega(w)
+ =\max_{\pi\in\Pp(G)}\iint\log|z-w|\,d\pi(z)\,d\pi(w)
+\]
+such that $U_\omega=I$ almost everywhere for $\omega$ and
+$U_\omega(z)\ge I$ for every $z\in D_1$.
+For every finite-energy probability $\lambda$ supported on $G$,
+\[
+ \int U_\omega\,d\lambda=I .
+\]
+For every probability $\rho$ on $D_1$, the mixed log kernel is
+absolutely integrable under $\omega\otimes\rho$, and
+$\int U_\omega\,d\rho=\int U_\rho\,d\omega$.
+\end{lemma}
+
+\begin{proof}
+The sign of the global inequality is that of $\log|z-w|$,
+the negative of the more usual repulsive logarithmic kernel.
+One may use the classical equilibrium theorem, but the following
+argument makes the singular-kernel and mixed-integral details explicit.
+
+There is a finite-energy competitor, and all log kernels are bounded
+above by $\log2$ on $D_1\times D_1$. The energy is an infimum of
+continuous truncated energies by \eqref{eq:trunc} and monotone
+convergence after subtraction from a common upper bound.
+Weak compactness of $\Pp(G)$ gives a maximizer $\omega$ of finite
+energy $I\le\log2$. Finite energy implies absence of atoms and
+integrability of the absolute log kernel under $\omega\otimes\omega$.
+For any finite-energy probability $\pi$ supported on $G$ with finite
+cross energy, apply maximality to $(1-t)\omega+t\pi$.
+Expanding the quadratic energy at $t=0$ gives
+\begin{equation}\label{eq:firstvar}
+ \int U_\omega\,d\pi\le I .
+\end{equation}
+Taking normalized positive-mass restrictions of $\omega$ as $\pi$
+is legitimate by bounded density. It forces $U_\omega\le I$
+$\omega$-almost everywhere. The integral of this potential against
+$\omega$ equals $I$, hence equality holds almost everywhere.
+
+Put $T=\supp\omega$. Upper semicontinuity now gives
+$U_\omega\ge I$ at every point of $T$: otherwise a neighborhood
+with potential strictly below $I$ has positive $\omega$ mass.
+For $x\notin T$ choose a nearest point $y\in T$, set $d=|x-y|$,
+and fix $\delta>d$. For any $w\in T$,
+\[
+ |x-w|\ge\tfrac12|y-w|,\qquad
+ |x-w|\ge(1-d/\delta)|y-w|\text{ if }|y-w|\ge\delta .
+\]
+The first follows from nearest-point minimality and the triangle
+inequality, the second directly from the triangle inequality.
+Consequently
+\begin{equation}\label{eq:collar}
+ U_\omega(x)\ge U_\omega(y)
+        -\omega(B(y,\delta))\log2+\log(1-d/\delta).
+\end{equation}
+Because $T$ is compact and $\omega$ is atomless,
+$\sup_{y\in T}\omega(B(y,\delta))\to0$ as $\delta\downarrow0$.
+Indeed, otherwise a sequence of shrinking balls of uniformly positive
+mass has centers converging along a subsequence; every neighborhood
+of the limit then has that positive mass, giving an atom.
+Equation \eqref{eq:collar} proves the uniform lower approach bound
+$I-o(1)$ as $\dist(x,T)\downarrow0$.
+
+For $|x|=3$ every root in $D_1$ has distance at least $2$ from $x$,
+so $U_\omega(x)\ge\log2\ge I$. Off $T$ the potential is harmonic
+and continuous, by uniform separation from the log singularity.
+On the region $\{x:\dist(x,T)>d_0,\ |x|<3\}$, where $d_0>0$
+is chosen small, the frontier bound from \eqref{eq:collar} and
+the outer circle is $I-\varepsilon$. The minimum principle gives
+$U_\omega\ge I-\varepsilon$ there.
+For each fixed $x\in D_1\setminus T$ one may do this with
+$d_0<\dist(x,T)$ and arbitrary $\varepsilon>0$.
+Thus $U_\omega\ge I$ on the whole disk.
+
+Now $I\le U_\omega(z)\le\log2$ on $D_1$. Tonelli applied to
+$\log2-\log|z-w|\ge0$ proves absolute mixed-log integrability
+against any probability $\rho$ on $D_1$, and Fubini proves the
+mixed-potential identity. In particular \eqref{eq:firstvar} applies
+to any finite-energy $\lambda$ supported on $G$; the reverse
+inequality follows from the global lower bound.
+\end{proof}
+
+\paragraph{Circle-mean form of the maximum principle.}
+The elementary principles used above hold directly at the level of
+continuous truncations \eqref{eq:trunc}. The circle average of
+$\log|z-w|$ on a circle of center $x$ and radius $a>0$ is
+$\log\max\{a,|x-w|\}$. The average of $k_j$ is at least that
+number and also at least $-j$, hence at least $k_j(x,w)$.
+Integrating in $w$ shows the submean inequality for truncated
+potentials. A continuous submean function on a closed disk attains
+its maximum on the boundary: if its farthest-from-origin
+maximizer were interior, a small circle around it would consist
+entirely of maximizers by the submean inequality, contradicting
+the maximal radius. For exact means, the same argument with
+minimizers proves the minimum principle on bounded regions.
+For log potentials away from support, a sufficiently deep
+truncation equals the true potential on the entire separated
+region, and the circle mean is exact for small circles.
+To pass to the extended maximum on the disk, choose maximizing
+boundary points for the decreasing sequence of continuous
+truncated potentials. Compactness and comparison with each fixed
+truncation show that a subsequential boundary limit attains the
+extended maximum. In our application that maximum is finite.
+
+\begin{proposition}[Arbitrary-law mass bound]\label{prop:upper}
+For any $\mu\in\Pp(D_1)$ and $s>0$, write
+\[
+  G=\{z\in D_1:U_\mu(z)\ge s\},\qquad
+  \alpha=\mu(G),\quad \beta=1-\alpha .
+\]
+If $\alpha>0$, then $s\le E(\beta)$.
+\end{proposition}
+
+\begin{proof}
+The set $G$ is closed by upper semicontinuity. Let
+$\lambda=\mu|_G/\alpha$ and let $\rho=\mu|_{D_1\setminus G}$ be
+the unnormalized complementary restriction of mass $\beta$.
+Because all logarithms are bounded above by $\log2$ on the disk,
+for $z\in G$ we have
+\[
+ U_\lambda(z)\ge\frac{s-\beta\log2}{\alpha}>-\infty .
+\]
+For this identity with extended integrals, split the nonnegative
+kernel $\log2-\log|z-w|$ over $G$ and its complement.
+In particular $\lambda$ has finite absolute log energy.
+Lemma~\ref{lem:equil} applied to $G$ supplies $\omega,I$,
+and the mixed-log integral identity holds even against the original
+$\mu$.
+
+Choose a boundary point $y\in S_1$ at which $U_\omega$ attains
+its maximum $L$ on $D_1$, with $L\ge I$. Since $\omega$ is supported
+on $G$,
+\begin{equation}\label{eq:upperbridge}
+ s\le\int U_\mu\,d\omega
+   =\alpha\int U_\omega\,d\lambda+\int U_\omega\,d\rho
+   \le (1-\beta)I+\beta L .
+\end{equation}
+For every $b\in(0,1)$ the explicit test law of Lemma~\ref{lem:test},
+rotated to have its atom at $y$, yields
+\begin{equation}\label{eq:lowerbridge}
+ (1-b)I+bL\le
+ \int U_\omega\,d\eta_{b,y}
+ =\int U_{\eta_{b,y}}\,d\omega\le E(b).
+\end{equation}
+Here the first inequality uses the global lower $I$ for the
+non-atomic part, whose mass is $1-b$; the last uses the global
+upper potential of the test law. Mixed-log integrability is
+provided by Lemma~\ref{lem:equil} even at the atom of $\eta_{b,y}$.
+
+Since $\alpha>0$, we have $\beta<1$. Take $b>\beta$ with
+$b<1$. The right-hand expression in \eqref{eq:upperbridge}
+is nondecreasing in $\beta$, since $L\ge I$. Combining it with
+\eqref{eq:lowerbridge} gives $s\le E(b)$.
+Letting $b\downarrow\beta$ proves $s\le E(\beta)$, also if
+$\beta=0$. This is why a normalized complementary law need not
+exist, and no separate assumption on its energy is needed.
+\end{proof}
+
+The comparison \eqref{eq:upperbridge}--\eqref{eq:lowerbridge}
+is the essential step. A solution of the weighted equilibrium
+problem alone would not show that the selected law controls
+the good-potential mass of all possible competing root laws.
+Here the unweighted equilibrium on the arbitrary closed good set
+turns the desired mass constraint into the sharp bound.
+
+\section{Proof of the entropy law}
+
+\begin{proof}[Proof of Theorem~\ref{thm:disk}]
+Assume first that $1/2<r<1$. Then $0<s=-\log r<\log2$,
+and there is a unique $b_r\in(0,1)$ such that $E(b_r)=s$.
+Proposition~\ref{prop:upper} implies that every probability on
+$D_1$ has $\mu\{U_\mu\ge s\}\le1-b_r$: if its mass is
+positive, $E(\beta)\ge E(b_r)$ forces $\beta\ge b_r$.
+The test law $\eta_{b_r}$ has exactly $1-b_r$ weak good mass,
+because its non-atomic part has potential $E(b_r)=s$ and its
+atom has potential $-\infty$.
+Scaling this law to radius $r$ shows that the weak maximum in
+\eqref{eq:var} for any $S_r\subset K\subset D_r$ is $1-b_r$,
+since the lower construction is supported on $S_r$ and the upper
+bound applies to all laws supported on $D_r$.
+For completeness the strict supremum also has this value directly:
+use $b\in(b_r,1)$ tending down to $b_r$.
+The resulting laws have strictly positive potential on their
+non-atomic parts after scaling, of masses $1-b\uparrow1-b_r$.
+
+If $0<r\le1/2$, then $s\ge\log2$.
+Any positive good mass would give $\beta<1$ and
+$s\le E(\beta)<\log2$, a contradiction. Hence the weak maximum
+on the disk and on any sandwiched compact is zero. If $r=0$,
+the compact is a singleton, and the lemniscate of $z^n$ has exactly
+one component for all $n$.
+
+For $r\ge1$, normalized arclength on $S_r$ has potential $\log r$
+at all its support points by the logarithmic circle mean.
+The weak maximum is therefore one on every sandwiched compact.
+This also follows from the explicit polynomials $z^n-r^n$:
+the open disk $\{w:|w-r^n|<1\}$ avoids zero even when $r=1$,
+and its preimage under $z\mapsto z^n$ has $n$ distinct components.
+
+Apply \eqref{eq:var} in each case. Finally, expanding the binary
+entropy with $q=(1-b)/2$ gives
+\[
+ E(b)=\log2-h\big((1-b)/2\big).
+\]
+The function $h$ restricted to $[0,1/2]$ is continuous and
+strictly increasing from $0$ to $\log2$. Consequently
+$E(b_r)=-\log r$ if and only if
+\[
+     1-b_r=2(h|_{[0,1/2]})^{-1}(\log(2r)),
+\]
+as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:q3}]
+The annulus contains $S_r$ and is a proper subset of $D_r$
+because it omits the origin. Both it and the disk satisfy the
+sandwich hypothesis of Theorem~\ref{thm:disk}, and their boundaries
+are smooth circles. The common value is strictly between zero and
+one by $0<b_r<1$.
+\end{proof}
+
+The radius formula is continuous, including at $1/2$ and $1$.
+If the disk is instead taken open at positive radius, the same
+asymptotic follows by inclusion between closed disks with
+radii tending up to $r$ and the closed disk of radius $r$.
+
+\section{Prior work and scope}\label{sec:scope}
+
+There is precise older weighted-equilibrium work behind
+\eqref{eq:density}. For example, Dubickas and Pritsker
+\cite[Theorem~2.1]{DP} give the real-line equilibrium for
+weight $|x-i|^{-t}$, $t>1$. Substituting $t=1/(1-b)$ and
+multiplying their normalized probability by $1-b$ gives exactly
+$f_b(t)\,dt$ in \eqref{eq:density}, with support endpoints
+$\pm\sqrt{b^{-2}-1}$. In the circular setting, Bourgade, Nikeghbali,
+and Rouault \cite[(5.5)--(5.7), Theorem~5.5]{BNR}
+give the circular Jacobi equilibrium; taking their real parameter
+$d=b/(1-b)$ and multiplying by $1-b$ yields the same circular arc
+density. Pritsker's earlier weighted-circle theorem \cite{P}
+covers polynomial weights including a power of $|z-1|$.
+
+The new assertion here is not the weighted equilibrium law in
+isolation. It is its sharp use in the arbitrary-law mass comparison
+\eqref{eq:upperbridge}--\eqref{eq:lowerbridge}, the resulting
+exact component entropy law for every radius, and the nontrivial
+annulus consequence. The construction supplies a particular
+attaining weak law but does not claim uniqueness of optimizers
+or a classification of all extremal shapes. Nor does it determine
+the exact finite-degree count at intermediate radii. No other
+random-lemniscate question on p.~62 of \cite{Thesis} is addressed.
+The priority assessment is provisional: the cited weighted
+equilibrium formulas are prior, and we have found no earlier
+deterministic entropy formula or this mass comparison in our
+bounded literature review.
+
+\begin{sloppypar}\small
+The corresponding Lean source endpoints are named
+\texttt{GHRAOne.disk\_entropy\_component\_ratio},
+\texttt{GHRAOne.disk\_entropy\_interior}, and
+\texttt{GHRAOne.entropy\_annulus\_disk\_proper\_equal}.
+They use actual monic polynomial degrees and connected component
+counts from \cite{Variational}, together with genuine extended
+potentials, actual compact disk and annulus definitions,
+and the unique entropy root in \eqref{eq:C}.
+An isolated clean Lean 4 replay checked all 38 project modules (15 new and 23 previously verified) and 54 pinned Mathlib dependencies. The five literal endpoints, including the arbitrary-root-law upper bound and the sandwich component-ratio theorem, depend only on propext, Classical.choice, and Quot.sound. Independent mathematical, source/semantic and raw/archive audits passed within the project.
+The general optimizer-geometry and arbitrary single-outlier
+reductions are separate mathematical supplements, not claims of
+these endpoints.
+\end{sloppypar}
+
+\begin{thebibliography}{9}
+\bibitem{EHP}
+P. Erd\H os, F. Herzog, and G. Piranian,
+Metric properties of polynomials,
+\emph{J. Analyse Math.} \textbf{6} (1958), 125--148,
+especially Problem~6, p.~139.
+\href{https://doi.org/10.1007/BF02790232}{DOI};
+\href{https://users.renyi.hu/~p_erdos/1958-05.pdf#page=15}{primary scan}.
+
+\bibitem{GR}
+S. Ghosh and K. Ramachandran,
+Number of components of polynomial lemniscates: a problem of
+Erd\H os, Herzog, and Piranian,
+\emph{J. Math. Anal. Appl.} \textbf{540} (2024), 128571.
+\href{https://doi.org/10.1016/j.jmaa.2024.128571}{DOI};
+\href{https://arxiv.org/abs/2312.13673}{arXiv:2312.13673}.
+
+\bibitem{Thesis}
+S. Ghosh, \emph{On the number of connected components of polynomial
+lemniscates: Deterministic and Random}, Ph.D. thesis,
+TIFR Centre for Applicable Mathematics, 2025.
+\href{https://drive.google.com/file/d/17Ug1EFh0cHObYkirNXT90cxawNa-XAID/view}{Chapter 3,
+pp.~41--61}; \href{https://drive.google.com/file/d/1iBYlIHhb3trBE3FcFBOMv0Se_rBkcEMO/view}{Chapter 4,
+p.~62, deterministic Questions 2 and 3};
+\href{https://ghosubhajit.github.io/publications/}{author's thesis listing}.
+
+\bibitem{Variational}
+Conjecture Lab,
+\emph{An exact variational law for the maximum number of components
+of polynomial lemniscates}, private companion manuscript,
+5 December 2026. Exact all-compact theorem and Lean proof archive.
+
+\bibitem{P}
+I. E. Pritsker, Weighted energy problem on the unit circle,
+\emph{Constr. Approx.} \textbf{23} (2006), 103--120.
+\href{https://doi.org/10.1007/s00365-005-0595-8}{DOI};
+\href{https://arxiv.org/abs/1307.5454}{arXiv version}.
+
+\bibitem{BNR}
+P. Bourgade, A. Nikeghbali, and A. Rouault,
+Circular Jacobi ensembles and deformed Verblunsky coefficients,
+\emph{Int. Math. Res. Not.} (2009).
+\href{https://doi.org/10.1093/imrn/rnp092}{DOI};
+\href{https://arxiv.org/abs/0804.4512}{arXiv:0804.4512}.
+
+\bibitem{DP}
+A. Dubickas and I. Pritsker,
+Weighted Fekete points on the real line and the unit circle,
+\emph{Comput. Methods Funct. Theory} (2020).
+\href{https://arxiv.org/abs/1902.08348}{arXiv:1902.08348},
+Theorem~2.1.
+\end{thebibliography}
+\end{document}
