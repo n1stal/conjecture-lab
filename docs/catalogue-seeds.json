@@ -3169,6 +3169,113 @@
       "verification": "local_lean_checked",
       "preflight": null,
       "date": "2026-12-05"
+    },
+    {
+      "id": "erdos-sos-weak-intersections-problem7-1986",
+      "title": "A multiscale counterexample to a weak-intersection conjecture of Erdős and Sós",
+      "scope": "A universal positive constant C and arbitrarily large finite simple graphs G exist with an actual family of vertex subsets of normalized weak-intersection size arbitrarily close to 1/2, while every vertex subset S contains an independent I with |S|≤C²|I|². Both properties hold simultaneously on the same graph. Refutes the proposed hereditary-square-root independence uniform gap; no triangle-free assertion.",
+      "kind": "Historical open question answered negatively",
+      "source": "https://www.renyi.hu/~p_erdos/1986-14.pdf#page=8",
+      "location": "Erdős–Sós (1986), Problem 7, printed pp.68–69",
+      "commit": "09e61b4b3c04bb09bb98bdc924eae7365747fcda",
+      "project": "research/erdos-sos-weak-intersections-problem7-1986",
+      "proof": "STATEMENTS.md",
+      "lean": "source/ESWeakP7Final.lean",
+      "theorems": [
+        "ErdosSos1986.P7.problem7_hereditary_sqrt_false"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 8,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "faudree-schelp-sos-equality-classifications-1986",
+      "title": "Equality cases in two block-agreement theorems of Faudree, Schelp and Sós",
+      "scope": "Full necessity and sufficiency classifications of equality in Theorems 1 and 3 for actual binary functions on arbitrary finite nonempty blocks, every 0<k≤q. Cyclic consecutive and arbitrary agreement are both classified, including boundary, parity and locally compatible edge-field regimes. The authors’ size bounds and the earlier binary diametric equality theorem are credited. The separate arbitrary-pattern cyclic translate question is not claimed.",
+      "kind": "Two historical equality-classification questions resolved",
+      "source": "https://real.mtak.hu/110572/1/Faudree1986_Article_SomeIntersectionTheoremsOnTwo-.pdf",
+      "location": "Faudree–Schelp–Sós, Combinatorica 6 (1986), 327–333, printed p.332 final Problems paragraph, Theorems 1 and 3",
+      "commit": "09e61b4b3c04bb09bb98bdc924eae7365747fcda",
+      "project": "research/faudree-schelp-sos-equality-classifications-1986",
+      "proof": "STATEMENTS.md",
+      "lean": "source/FSSLiteralCard.lean",
+      "theorems": [
+        "FSS1986.fss1986_cyclic_literal",
+        "FSS1986.fss1986_arbitrary_literal",
+        "FSS1986.cyclic_upper_literal"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 8,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "erdos-sos-weak-intersections-high-girth-1986",
+      "title": "A uniform gap from one half for high-girth weak-intersection families",
+      "scope": "Every finite four-cycle-free simple graph on n≥2 vertices and every actual vertex-subset family whose distinct pair intersections contain a graph edge have family density at most 1/2−10⁻²¹. This resolves negatively the expressly stronger high-girth near-half clause of Problem 2; not the separate first triangle-free one-quarter question.",
+      "kind": "Historical open question clause answered negatively",
+      "source": "https://www.renyi.hu/~p_erdos/1986-14.pdf#page=8",
+      "location": "Erdős–Sós (1986), Problem 2, printed p.68, second clause",
+      "commit": "09e61b4b3c04bb09bb98bdc924eae7365747fcda",
+      "project": "research/erdos-sos-weak-intersections-high-girth-1986",
+      "proof": "STATEMENTS.md",
+      "lean": "source/ESWeakP2Final.lean",
+      "theorems": [
+        "ErdosSos1986.P2.fourCycleFree_weak_gap",
+        "ErdosSos1986.P2.weak_fourCycleFree_actual_sets",
+        "ErdosSos1986.P2.high_girth_second_clause_gap"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 8,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "erdos539-logarithmic-scale",
+      "title": "The logarithmic correction scale in Erdős’s cofactor-set problem",
+      "scope": "Research progress on Erdős #539: for every sufficiently large n, the literal zero-inclusive cofactor threshold is at least sqrt(n) exp(sqrt(log n)/64000). Together with the credited prior upper bound for positive integer sets, this yields H(n)=sqrt(n) exp(Θ(sqrt(log n))). The new lower bound is Lean verified; the prior upper is recalled with attribution. The exact multiplicative Θ-order and optimal exponent coefficient remain open; no stronger mathematical-only coefficient claim is included.",
+      "kind": "Research progress: matching logarithmic correction scale",
+      "source": "https://www.renyi.hu/~p_erdos/1973-21.pdf",
+      "location": "Erdős, Problems and results on combinatorial number theory (1973), p.125 §5; numbered Erdős Problem 539",
+      "project": "research/erdos539-logarithmic-scale",
+      "proof": "STATEMENTS.md",
+      "lean": "lean/SharpSolution.lean",
+      "theorems": [
+        "Erdos539Sharp.finite_log_growth",
+        "Erdos539Sharp.small_projection",
+        "Erdos539Sharp.positive_cofactor_log",
+        "Erdos539Sharp.erdos539_sqrtlog_lower"
+      ],
+      "priority": 8,
+      "commit": "09e61b4b3c04bb09bb98bdc924eae7365747fcda",
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "date": "2026-12-04"
+    },
+    {
+      "id": "knill-1991-weak-matching-density",
+      "title": "Counterexamples to Knill's weak matching and poset-density questions",
+      "scope": "Both universal finite-poset questions in Knill's 1991 thesis are false on genuine finite lattices. Rank-three uniform matroid lattices fail the weak downward matching property for a fixed 17-element star for every n≥4, or a four-element star for n≥64. One fixed 29-element cyclic closure lattice fails the P-density property for every complete two-layer poset with r≥50 elements per layer; all-map count ≤29^(r+1) while filter-count times every eligible full-type count ≥32^r. Original ordinary Frankl one-point conjecture remains unaffected.",
+      "kind": "Two historical universal questions answered negatively",
+      "source": "https://arxiv.org/abs/math/9411220",
+      "location": "Knill 1991 dissertation, Section 4.2 printed p.54 and Section 4.8 printed p.73",
+      "commit": "09e61b4b3c04bb09bb98bdc924eae7365747fcda",
+      "project": "research/knill-1991-weak-matching-density",
+      "proof": "STATEMENTS.md",
+      "lean": "source/KnillDensityDisproof.lean",
+      "theorems": [
+        "KnillWeak.knill_weak_downward_question_false",
+        "KnillDensity.fixed_lattice_density_false",
+        "KnillDensity.knill_density_question_false",
+        "KnillWeak.rank_three_weak_downward_false",
+        "KnillWeak.four_element_poset_failure",
+        "KnillDensity.density_separation"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 8,
+      "date": "2026-12-05"
     }
   ],
   "registered_aliases": {
@@ -4236,6 +4343,46 @@
         "url": "https://www.renyi.hu/~p_erdos/1980-31.pdf",
         "note": "Problems and results on polynomials and interpolation (1980), p.390; Turán’s wrong-limit question; see manuscript bibliography and proof-package credits."
       }
+    ],
+    "erdos-sos-weak-intersections-problem7-1986": [
+      {
+        "name": "Original source and credited prior work",
+        "role": "Original statement and attribution",
+        "url": "https://www.renyi.hu/~p_erdos/1986-14.pdf#page=8",
+        "note": "Erdős–Sós (1986), Problem 7, printed pp.68–69; see manuscript bibliography and proof-package credits."
+      }
+    ],
+    "faudree-schelp-sos-equality-classifications-1986": [
+      {
+        "name": "Original source and credited prior work",
+        "role": "Original statement and attribution",
+        "url": "https://real.mtak.hu/110572/1/Faudree1986_Article_SomeIntersectionTheoremsOnTwo-.pdf",
+        "note": "Faudree–Schelp–Sós, Combinatorica 6 (1986), 327–333, printed p.332 final Problems paragraph, Theorems 1 and 3; see manuscript bibliography and proof-package credits."
+      }
+    ],
+    "erdos-sos-weak-intersections-high-girth-1986": [
+      {
+        "name": "Original source and credited prior work",
+        "role": "Original statement and attribution",
+        "url": "https://www.renyi.hu/~p_erdos/1986-14.pdf#page=8",
+        "note": "Erdős–Sós (1986), Problem 2, printed p.68, second clause; see manuscript bibliography and proof-package credits."
+      }
+    ],
+    "erdos539-logarithmic-scale": [
+      {
+        "name": "Original source and credited prior work",
+        "role": "Original statement and attribution",
+        "url": "https://www.renyi.hu/~p_erdos/1973-21.pdf",
+        "note": "Erdős, Problems and results on combinatorial number theory (1973), p.125 §5; numbered Erdős Problem 539; see manuscript bibliography and proof-package credits."
+      }
+    ],
+    "knill-1991-weak-matching-density": [
+      {
+        "name": "Original source and credited prior work",
+        "role": "Original statement and attribution",
+        "url": "https://arxiv.org/abs/math/9411220",
+        "note": "Knill 1991 dissertation, Section 4.2 printed p.54 and Section 4.8 printed p.73; see manuscript bibliography and proof-package credits."
+      }
     ]
   },
   "prior_versions": {
@@ -4956,6 +5103,31 @@
       "id": "turan-erdos-1980-wrong-limit",
       "title": "Wrong almost-everywhere limits of Lagrange interpolation at dense, equidistributed nodes",
       "summary": "One continuous real f with 1<f<3 on [-1,1], and globally pairwise-distinct interior triangular interpolation nodes, gives vanishing mesh, empirical measures tending weakly to the uniform probability, uniformly bounded actual Lagrange interpolants, and convergence of the full interpolant sequence to zero almost everywhere."
+    },
+    {
+      "id": "erdos-sos-weak-intersections-problem7-1986",
+      "title": "A multiscale counterexample to a weak-intersection conjecture of Erdős and Sós",
+      "summary": "A universal positive constant C and arbitrarily large finite simple graphs G exist with an actual family of vertex subsets of normalized weak-intersection size arbitrarily close to 1/2, while every vertex subset S contains an independent I with |S|≤C²|I|²."
+    },
+    {
+      "id": "faudree-schelp-sos-equality-classifications-1986",
+      "title": "Equality cases in two block-agreement theorems of Faudree, Schelp and Sós",
+      "summary": "Full necessity and sufficiency classifications of equality in Theorems 1 and 3 for actual binary functions on arbitrary finite nonempty blocks, every 0<k≤q."
+    },
+    {
+      "id": "erdos-sos-weak-intersections-high-girth-1986",
+      "title": "A uniform gap from one half for high-girth weak-intersection families",
+      "summary": "Every finite four-cycle-free simple graph on n≥2 vertices and every actual vertex-subset family whose distinct pair intersections contain a graph edge have family density at most 1/2−10⁻²¹."
+    },
+    {
+      "id": "erdos539-logarithmic-scale",
+      "title": "The logarithmic correction scale in Erdős’s cofactor-set problem",
+      "summary": "Research progress on Erdős #539: for every sufficiently large n, the literal zero-inclusive cofactor threshold is at least sqrt(n) exp(sqrt(log n)/64000)."
+    },
+    {
+      "id": "knill-1991-weak-matching-density",
+      "title": "Counterexamples to Knill's weak matching and poset-density questions",
+      "summary": "Both universal finite-poset questions in Knill's 1991 thesis are false on genuine finite lattices."
     }
   ]
 }
