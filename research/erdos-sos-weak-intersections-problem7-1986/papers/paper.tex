@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\ind}{\alpha}
+\DeclareMathOperator{\card}{card}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{A multiscale counterexample to a weak-intersection conjecture of Erd\H{o}s and S\'os}
+\author{Jaime Nistal \and Codex}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s and S\'os asked in 1986 whether a uniform lower bound
+$\varepsilon\sqrt{|U|}$ on the independence number of every large
+induced subgraph would force a fixed gap below one half in the
+normalized maximum size of an edge-intersecting family of vertex
+subsets. We give a negative answer, even when the lower bound
+holds for every nonempty induced subgraph. A multiscale random graph
+has this hereditary independence bound while its weighted independence
+number is negligible compared with the Euclidean norm of a suitable
+weight vector. Weighted majority families then have normalized size
+tending to one half. The main proof is elementary; in particular, no
+asymptotic estimate for extremal triangle-free graphs is required.
+\end{abstract}
+
+\section{The question and main result}
+For a finite simple graph $G=(V,E)$, call $\F\subseteq 2^V$
+edge-intersecting if for all distinct $A,B\in\F$ the set $A\cap B$
+contains both endpoints of some edge of $G$. Put
+\[
+ \mu(G)=2^{-|V|}\max\{|\F|:\F\text{ is edge-intersecting for }G\}.
+\]
+This is the normalized weak-intersection quantity of Erd\H{o}s and
+S\'os~\cite{ES}, pp.~61, 64. Problem~7, pp.~68--69, asks if for each
+$\varepsilon>0$ there exists $\delta(\varepsilon)>0$ such that the
+hereditary independence lower bound
+$\alpha(G[U])>\varepsilon\sqrt{|U|}$ for all sufficiently large
+sets $U$ forces $\mu(G)<1/2-\delta(\varepsilon)$.
+
+\begin{theorem}\label{thm:main}
+There exist $\varepsilon>0$ and a sequence of finite simple graphs
+$G_N=(V_N,E_N)$ with $|V_N|\to\infty$, such that
+\[
+ \alpha(G_N[U])\ge\varepsilon\sqrt{|U|}\qquad
+ (\emptyset\ne U\subseteq V_N),
+ \qquad\qquad \mu(G_N)\longrightarrow\frac12.
+\]
+\end{theorem}
+
+This refutes the proposed implication even with no small-subset
+exception. The construction is not triangle-free; it does not decide
+Problem~2 of the same paper. For any nonempty graph, the upper bound
+$\mu(G)\le1/2$ follows by pairing complementary subsets. Thus only
+the matching lower limit needs construction.
+
+\section{A multiscale random graph}
+Fix a sufficiently large integer $L_0$, independent of the size
+parameter $N$. Take pairwise disjoint levels $V_i$ of size $4^i$,
+for $L_0\le i\le N$. Give each vertex of $V_i$ weight $2^{-i}$.
+For distinct vertices in levels $i\le j\le2i$, independently
+put an edge with probability $p_i=i2^{-i}$. For $j>2i$, put no edge.
+For a set of vertices $A$ write $w(A)$ for its total weight
+and $e(A)$ for the number of induced edges.
+
+For any integer $L\ge L_0$, let $W_L$ be the union of levels
+$L\le i<2L$, truncated to $i\le N$. Set $M=4^L$ and $p=L2^{-L}$.
+The slab $W_L$ has fewer than $2^{4L}$ vertices. Every pair is
+eligible for an edge, with probability at most $p$ and at least
+$L\max\{w(u),w(v)\}$.
+
+\begin{lemma}\label{lem:slab}
+For every $N$ there is a realization of the graph such that, for
+all slabs $W_L$ with $L_0\le L\le N$, the following hold:
+\begin{align}
+ e(U)&\le32\bigl(p|U|^2+L|U|\bigr) &&(U\subseteq W_L),\label{eq:D}\\
+ e(U)&\le64|U|^{3/2} &&(U\subseteq W_L,\ |U|\le M/L^2),\label{eq:S}\\
+ w(I)&<32 &&(I\subseteq W_L\text{ independent}).\label{eq:W}
+\end{align}
+\end{lemma}
+\begin{proof}
+For a fixed $s$-set $U$ and integer $t>0$, the union bound on
+$t$ chosen candidate edges gives
+\[
+ \Prb(e(U)\ge t)\le
+ \binom{\binom{s}{2}}{t}p^t
+ \le \left(\frac{\mathrm e p s^2}{2t}\right)^t,
+\]
+with the probability zero if $t>\binom{s}{2}$.
+Taking $t=\lceil16(ps^2+Ls)\rceil$, the last base is at most
+$\mathrm e/32<1/8$, so the probability is at most $2^{-48Ls}$.
+There are at most $2^{4Ls}$ choices of $U$. Summing over $s\ge1$
+bounds the failure probability for~\eqref{eq:D} by $2^{-43L}$.
+
+For $s<L^2$ take $t=\lceil16s^{3/2}\rceil$. The base is then
+at most $(\mathrm e/32)L^2/2^L\le2^{-L/2}$ for large $L$.
+Thus the probability is at most $2^{-8Ls^{3/2}}$, and another
+union bound over all small sets gives a failure probability
+at most $2^{-3L}$. In the remaining range $L^2\le s\le M/L^2$,
+both terms on the right of~\eqref{eq:D} before its factor 32
+are at most $s^{3/2}$. This proves~\eqref{eq:S}.
+
+For a fixed $s$-set with $s\ge2$ and $w(U)\ge32$, the sum of
+its edge probabilities is at least
+\[
+ \frac L2\sum_{\{u,v\}\subseteq U}(w(u)+w(v))
+ =\frac L2(s-1)w(U)\ge8Ls.
+\]
+Hence its probability of being independent is at most $e^{-8Ls}$.
+There are at most $2^{4Ls}$ such sets; the sum over $s\ge2$
+is at most $e^{-9L}$ for large $L$. Singletons cannot violate
+the weight bound. This proves~\eqref{eq:W} with the stated
+failure probability.
+
+Finally, the sum over all $L\ge L_0$ of
+$2^{-43L}+2^{-3L}+e^{-9L}$ is less than one for large fixed $L_0$.
+The slabs overlap, but only the union bound is used, so no
+independence assumption between slabs is necessary.
+\end{proof}
+
+\section{Local independence in a good slab}
+We use the following elementary estimate, including its proof in
+order to keep the argument self-contained.
+
+\begin{lemma}\label{lem:tri}
+If a triangle-free graph has $h$ vertices and maximum degree at most
+$D\ge2$, then its independence number is at least
+$h\log_2D/(16D)$.
+\end{lemma}
+\begin{proof}
+Choose an independent set $I$ uniformly among all independent
+sets. For a vertex $v$, condition on the chosen set outside
+the closed neighborhood of $v$. Let $z$ be the number of
+neighbors of $v$ having no neighbor among those conditioned
+vertices. The neighbors of $v$ are independent, so the choices
+inside the closed neighborhood are precisely the singleton
+$\{v\}$ and the $2^z$ subsets of the $z$ available neighbors.
+Consequently, conditionally,
+\[
+ \Prb(v\in I)=\frac1{1+2^z},\qquad
+ \E|I\cap N(v)|=\frac{z2^{z-1}}{1+2^z}.
+\]
+If $z\ge\frac12\log_2D$, the second quantity is at least
+$\log_2D/8$; otherwise $D$ times the first is at least
+$D/(1+\sqrt D)\ge\log_2D/8$. Averaging and summing over $v$ gives
+\[
+ 2D\,\E|I|\ge
+ \sum_v\bigl(D\Prb(v\in I)+\E|I\cap N(v)|\bigr)
+ \ge h\log_2D/8.
+\]
+This implies the stated lower bound.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+In a realization from Lemma~\ref{lem:slab}, every subset
+$U\subseteq W_L$ with $1\le s=|U|\le4M$ satisfies
+$\alpha(G_N[U])\ge10^{-6}\sqrt s$.
+\end{lemma}
+\begin{proof}
+If $s\le M/L^2$, then~\eqref{eq:S} and the usual random-order
+greedy independent-set bound give $\alpha\ge s/(1+128\sqrt s)
+\ge\sqrt s/129$. The greedy bound follows by including a vertex
+when it precedes every neighbor in a uniform ordering and then
+applying Cauchy--Schwarz.
+
+Otherwise $ps>2^L/L\gg L$. Condition~\eqref{eq:D} bounds
+the average degree by $128ps$. Discard vertices of degree
+greater than $256ps$, leaving an induced graph $H$ on
+$h\ge s/2$ vertices of maximum degree at most
+$D=\lceil256ps\rceil\le257ps$. Also $D\ge256\cdot2^L/L$.
+By~\eqref{eq:D}, each neighborhood in $H$ spans at most
+$32(pD^2+LD)$ edges. For large fixed $L_0$,
+\[
+ 32(p+L/D)\le32L2^{-L}+L^2/(8\cdot2^L)\le2^{-L/2}.
+\]
+Thus, writing $f=2^{L/2}$, the number of triangles of $H$
+is at most $hD^2/(3f)$.
+
+Sample a subset $R$ of the vertices of $H$ independently at
+rate $q=2^{L/4}/(4D)\le1$. The expected number of sampled
+vertices is $hq$; the expected number of sampled triangles is
+at most $hD^2q^3/(3f)=hq/48$; and
+$\E[2e(R)/(4qD)]\le hq/4$.
+Some $R$ therefore has
+\[
+ |R|-\#\{\text{triangles in }H[R]\}-\frac{2e(R)}{4qD}
+ \ge hq/2.
+\]
+Delete one vertex per triangle and all vertices whose degree in
+$H[R]$ exceeds $4qD$. The surviving induced graph is triangle-free,
+has at least $hq/2$ vertices, and has maximum degree at most
+$D'=4qD=2^{L/4}$. Applying Lemma~\ref{lem:tri},
+\begin{align*}
+ \alpha(G_N[U])&\ge\frac{hq}{2}\cdot
+                  \frac{L/4}{16\cdot4qD}
+ =\frac{hL}{512D}\ge\frac{sL}{1024\cdot257ps}\\
+ &=\frac{2^L}{263168}
+ \ge\frac{\sqrt s}{526336}\ge10^{-6}\sqrt s.
+\end{align*}
+Here the penultimate inequality uses $s\le4M$.
+\end{proof}
+
+\section{The global unweighted and weighted bounds}
+Fix the good realization. Let $U$ be any nonempty vertex subset
+of size $k$. For $k<4^{L_0}$, a singleton gives
+$\alpha(G_N[U])\ge2^{-L_0}\sqrt k$.
+Otherwise choose an integer $J\ge L_0$ with
+$4^J\le k<4^{J+1}$. The levels below $J$ together have fewer
+than $4^J/3\le k/3$ vertices. Partition the remaining levels
+into slabs starting at $J,2J,4J,\ldots$, and retain the parity
+of these slabs containing more vertices of $U$. At least
+$k/3$ vertices remain. Distinct retained slabs have no edges
+between them, since the larger level index is strictly more
+than twice the smaller one. The subset in a retained slab
+starting at $L$ has size $s_L\le k<4\cdot4^J\le4\cdot4^L$.
+Lemma~\ref{lem:local} applies in each; their independent
+sets may be combined, giving
+\[
+ \alpha(G_N[U])\ge10^{-6}\sum_L\sqrt{s_L}
+ \ge10^{-6}\sqrt{k/3}.
+\]
+Thus a single $\varepsilon=\min\{2^{-L_0},10^{-6}/\sqrt3\}$
+works for every $N$ and every $U$. If a strict inequality is
+desired, replace it by $\varepsilon/2$.
+
+In contrast, partition all levels into slabs starting at
+$L_0,2L_0,4L_0,\ldots$. By~\eqref{eq:W}, any independent set
+$I$ has total weight at most
+\[
+ a_N=32\bigl(1+\lfloor\log_2(N/L_0)\rfloor\bigr).
+\]
+But $\sum_{v\in V_N}w(v)^2=N-L_0+1$, as each entire level
+contributes exactly one unit. Hence the weighted independence
+number is $o(\|w\|_2)$ despite the hereditary unweighted lower bound.
+
+\section{Weighted majority and completion of the proof}
+Let $W=w(V_N)$ and consider the actual family
+\[
+ \F_N=\left\{X\subseteq V_N:w(X)>\frac{W+a_N}{2}\right\}.
+\]
+For any $X,Y\in\F_N$, inclusion--exclusion gives
+$w(X\cap Y)>a_N$. Their intersection therefore cannot be
+independent. This is exactly the required weak intersection.
+
+For a uniformly random vertex subset $X$, let
+$Z=2w(X)-W=\sum_{i=L_0}^N Y_i$, where $Y_i$ is the sum of
+$4^i$ independent fair signs, scaled by $2^{-i}$. The $Y_i$
+are independent, symmetric, with second moment one and
+fourth moment $3-2/4^i\le3$. The variance of $Z$ is
+$m=N-L_0+1$. Since the sum of the absolute third moments of the
+individual weighted signs is at most $\sum_i2^{-i}<\infty$,
+the elementary central limit theorem (in its Lyapunov form)
+applies, and $a_N=o(\sqrt m)$ gives
+$\Prb(Z>a_N)\to1/2$.
+
+For completeness, one can avoid the central limit theorem.
+Cauchy--Schwarz implies
+\[
+ 1=\E Y_i^2\le\tfrac14+
+       \sqrt{3\Prb(|Y_i|\ge1/2)},
+\]
+so $\Prb(|Y_i|\ge1/2)\ge3/16$. By independence and
+Chebyshev's inequality, with probability $1-O(1/m)$ at least
+$m/10$ levels have magnitude at least $1/2$. Condition on all
+magnitudes and on the signs of all other levels. The remaining
+signs are independent and fair. For any interval of width
+less than one, those choices of positive-sign positions whose
+sum lies in the interval form an antichain: a proper inclusion
+raises the sum by at least one. Sperner's theorem bounds their
+fraction by $O(m^{-1/2})$. Cover $[-a_N,a_N]$ by
+$O(a_N+1)$ such intervals. Consequently
+\[
+ \Prb(|Z|\le a_N)=O(m^{-1}+(a_N+1)m^{-1/2})=o(1).
+\]
+By symmetry, $\Prb(Z>a_N)\to1/2$ also follows this way.
+This is precisely the normalized cardinality of $\F_N$, and
+completes Theorem~\ref{thm:main}.
+
+\section*{Scope and verification}
+The argument answers the original Problem~7 in the negative.
+It does not use a triangle-free graph or prove the distinct
+Problem~2. The finite Lean companion uses rescaled dyadic levels, actual rational
+graph probabilities, and finite anti-concentration in place of a limit
+theorem. Its checked terminal statement gives one positive integer $C$
+and, for every positive integer $t$, an actual graph on $n\ge t$
+vertices and a weak-intersecting family $\mathcal F$ with
+$|\mathcal F|/2^n\ge(1-1/t)/2$. Every vertex subset $S$ contains an
+independent $I$ with $|S|\le C^2 |I|^2$. Thus the finite statement
+implies the theorem above, with no small-set exception. The
+Lean statement and axiom receipt are included with the source
+distribution.
+This manuscript was developed with substantial AI assistance.
+Our bounded literature search did not locate an earlier answer to
+Problem~7, but does not establish priority.
+
+\begin{thebibliography}{9}
+\bibitem{ES} P. Erd\H{o}s and V. T. S\'os,
+Problems and results on intersections of set systems of structural
+type, \emph{Utilitas Mathematica} \textbf{29} (1986), 61--70.
+\url{https://www.renyi.hu/~p_erdos/1986-14.pdf}.
+\bibitem{AKS} N. Alon, M. Krivelevich, and B. Sudakov,
+Coloring graphs with sparse neighborhoods,
+\emph{J. Combin. Theory Ser. B} \textbf{77} (1999), 73--82.
+(A standard stronger local-sparsity result, not required by the
+self-contained proof above.)
+\end{thebibliography}
+\end{document}

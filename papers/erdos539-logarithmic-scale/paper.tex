@@ -1,0 +1,500 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\pos}{^{+}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title{The logarithmic correction scale in Erd\H{o}s's cofactor-set problem}
+\author{Jaime Nistal\\\small AI-assisted proof by Codex}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H(n)$ be the minimum number of distinct cofactors
+$a/\gcd(a,b)$ determined by $n$ distinct positive integers.
+We prove that $H(n)\ge \sqrt n\exp(c\sqrt{\ln n})$ for an absolute
+$c>0$ and all sufficiently large $n$. Together with the earlier
+upper construction of Schmitt et al., this establishes
+$\ln(H(n)/\sqrt n)=\Theta(\sqrt{\ln n})$. The lower bound combines
+a dimension-sensitive theorem about positive parts of vector
+differences with a direct coordinate-compression reduction.
+No inverse theorem from additive combinatorics is required.
+The complete new lower bound, including its literal
+zero-inclusive arithmetic formulation, is formalized in Lean.
+This determines the logarithmic correction scale, not the
+multiplicative $\Theta$-order of $H(n)$ itself or the optimal
+constant in its exponent.
+\end{abstract}
+
+\section{The problem and statement}
+For a nonempty finite set $A$ of positive integers put
+\[
+ \mathcal Q(A)=\{a/\gcd(a,b):a,b\in A\},\qquad
+ H(n)=\min_{\card A=n}\card{\mathcal Q(A)}.
+\]
+Erd\H{o}s asked for improved bounds for this function in 1973
+\cite[p.~125, \S5]{erdos}. The question is collected as problem
+539 in the current Erd\H{o}s problems ledger. The elementary
+square-root lower bound is not the new result: the earlier
+construction in \cite[Appendix A, Theorem A.1]{proofcouncil}
+gives the upper bound $\sqrt n\exp(O(\sqrt{\ln n}))$, and
+Kitamura \cite{kitamura} has proved $H(n)/\sqrt n\to\infty$.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $c,C>0$ such that for every
+sufficiently large integer $n$,
+\[
+ \sqrt n\exp(c\sqrt{\ln n})
+ \ \le H(n)\le\
+ \sqrt n\exp(C\sqrt{\ln n}).
+\]
+In the lower bound one may take $c=1/64000$, even when the
+minimization is over finite sets of nonnegative integers with
+natural-number division, so that it matches the
+Formal Conjectures threshold convention.
+\end{theorem}
+
+The new assertion is the lower bound. The upper construction is
+recalled in Section~\ref{sec:upper}, with credit. In particular,
+the earlier power-exponent answer $\ln H(n)/\ln n\to 1/2$ is
+not claimed here as new. The precise order up to multiplicative
+constants and the best coefficient in the exponent remain
+undetermined.
+
+\section{Local labels and regular prefixes}
+For a finite nonempty $F\subset\R^d$, write $z\pos$ for the
+componentwise positive part of $z$, and set
+\[
+ \mathcal D(F)=\{(x-y)\pos:x,y\in F\},\quad
+ a_F(x)=\card{\{(x-y)\pos:y\in F\}},\quad
+ b_F(x)=\card{\{(y-x)\pos:y\in F\}},
+\]
+\[
+ g(F)=\max_{x\in F}\sqrt{a_F(x)b_F(x)}.
+\]
+Subtracting the two labels of a point recovers its difference
+from the pivot; hence $a_F(x)b_F(x)\ge\card F$ and
+$\sqrt{\card F}\le g(F)\le\card{\mathcal D(F)}$.
+Both label counts are monotone under adding points.
+For $n\ge1$ let
+\[
+ L(n)=1+\lfloor\log_2 n\rfloor,\quad Z(n)=16L(n),\quad
+ R(n)=\ln Z(n).
+\]
+
+\begin{lemma}\label{lem:pivot}
+If $d\ge1$ and $\card F=n$, there is a point $x\in F$ with
+$a_F(x),b_F(x)\ge\sqrt n/Z(n)^d$.
+\end{lemma}
+\begin{proof}
+For each $x\in F$ let $r_i(x)$ be the size of its fibre after
+specifying its first $i$ coordinates ($0\le i\le d$).
+Classify $x$ by the vector
+\[
+ e_i(x)=\left\lfloor\log_2\left\lfloor
+           r_{i-1}(x)/r_i(x)\right\rfloor\right\rfloor
+ \quad (1\le i\le d).
+\]
+There are at most $L(n)^d$ classes; a largest class $E$ has
+$m\ge n/L(n)^d$ points. Within it let $B_i=2^{e_i}$.
+Then
+\begin{equation}\label{eq:regular}
+ B_i r_i(x)\le r_{i-1}(x)<2B_i r_i(x),\qquad
+ \prod_i B_i\le n.
+\end{equation}
+The product bound follows along one selected leaf by telescoping.
+At each occupied prefix in $E$ the number of occupied
+next prefixes is at most $2B_i$: their disjoint original
+fibres each have size greater than $r_{i-1}/(2B_i)$.
+Consequently every fibre of the projection of $E$ to a
+coordinate set $I$ has size at most
+\[
+ \operatorname{cap}(I)=\prod_{i\notin I}2B_i.
+\]
+
+Among ordered pairs $(x,y)\in E^2$, some weak comparison
+type $I=\{i:y_i\le x_i\}$ occurs at least $m^2/2^d$ times.
+For a fixed first point, its forward positive label determines
+the second point's coordinates on $I$, so the number of
+pairs with that first point is at most $A\operatorname{cap}(I)$,
+where $A=\max_F a_F$. For a fixed second point, using that
+point as forward pivot determines the first point's
+coordinates on the complement of $I$, giving the analogous
+bound with $\operatorname{cap}(I^c)$.
+Thus
+\[
+ m\le2^d A\operatorname{cap}(I),\quad
+ m\le2^d A\operatorname{cap}(I^c),\quad
+ \operatorname{cap}(I)\operatorname{cap}(I^c)\le2^dn.
+\]
+It follows that
+\begin{equation}\label{eq:oneside}
+ \max_F a_F\ \ge\ \frac{\sqrt n}{2^{3d/2}L(n)^d}.
+\end{equation}
+Reflection gives the same result for $\max_F b_F$.
+
+If at least $n/4$ points had $a_F(x)<\sqrt n/Z(n)^d$,
+apply \eqref{eq:oneside} to that set, using monotonicity
+and $2^{1+3d/2}\le16^d$. This is a contradiction.
+The same argument applies to the bad $b_F$ points.
+Their union has fewer than $n/2$ points, proving the lemma.
+\end{proof}
+
+\section{A two-sided product lemma}
+Write
+\[
+ \alpha_d=\frac{d}{2d-1}=\frac12+\frac1{4d-2},\qquad
+ \ell_d(N)=32d\ln2+32\log_2(2d)R(N).
+\]
+Here and below all dimensions appearing in $\alpha_d,\ell_d$
+are positive.
+
+\begin{lemma}\label{lem:product}
+Suppose $E\subset\R^p\times\R^q$ is finite nonempty, of
+size $m\le N$, with $x$ distinct left coordinates and $y$
+distinct right coordinates. Suppose that for all nonempty
+sets $F$ of size at most $N$ in the respective left and right
+spaces we have
+\[
+ \ln g(F)\ge A\ln\card F-c_1,\qquad
+ \ln g(F)\ge B\ln\card F-c_2
+\]
+respectively, where $A,B\ge0$. Then
+\begin{align}
+ \ln g(E)\ge {}&
+ A(\ln m-\ln y-\ln(12L(N)))\nonumber\\
+ &+B(\ln m-\ln x-\ln4)-c_1-c_2-\tfrac12\ln2.
+ \label{eq:product}
+\end{align}
+\end{lemma}
+\begin{proof}
+Regard $E$ as rows $E_u=\{v:(u,v)\in E\}$.
+Rows with size at least $m/(2x)$ contain at least $m/2$
+points. Put $G=B(\ln m-\ln x-\ln4)-c_2$.
+In each such row, at least half its points $v$ satisfy
+$\frac12(\ln a_{E_u}(v)+\ln b_{E_u}(v))\ge G$.
+Otherwise the unmarked subset has size at least
+$m/(4x)$; apply the right-space hypothesis to this
+subset and use monotonicity of both local counts.
+Thus there are at least $m/4$ marked pairs.
+
+For a marked pair let
+$j=\lfloor\log_2 a_{E_u}(v)\rfloor-
+       \lfloor\log_2 b_{E_u}(v)\rfloor$.
+At most $3L(N)$ integers $j$ can occur. Retain one class
+with at least $m/(12L(N))$ marked pairs, and a column
+$v_0$ containing at least $m/(12L(N)y)$ of them.
+Let $U$ be its distinct marked rows. For every $u\in U$,
+\[
+ \ln a_{E_u}(v_0)\ge G+\tfrac12(j-1)\ln2,\qquad
+ \ln b_{E_u}(v_0)\ge G-\tfrac12(j+1)\ln2.
+\]
+Choose a left-space pivot $u_0\in U$ using the hypothesis.
+Every distinct forward left label of $U$ at $u_0$
+can be represented by a row $u\in U$. In that row
+the right forward labels at $v_0$ supply at least
+$\exp(G+(j-1)\ln2/2)$ distinct right components of
+full forward labels at $(u_0,v_0)\in E$.
+Different left labels give disjoint full labels.
+The reverse direction gives the analogous count with
+$G-(j+1)\ln2/2$. Taking the geometric mean and applying
+the left hypothesis on $U$ gives \eqref{eq:product}.
+\end{proof}
+
+\section{A dimension-sensitive positive-orthant bound}
+\begin{theorem}\label{thm:geom}
+Every finite nonempty $F\subset\R^d$ with $d\ge1$ and
+$\card F=n$ satisfies
+\[
+ g(F)\ge \frac{n^{\,d/(2d-1)}}
+ {2^{32d}Z(n)^{32\log_2(2d)}}.
+\]
+\end{theorem}
+\begin{proof}
+We induct on $d$. A median in one dimension has each
+label count at least $n/2$, proving the base.
+Put $T=\ln n$, $R=R(n)$ and $M=\ln g(F)$.
+We know $M\ge T/2$ and $R\ge\ln2$.
+If $T\le64dR$, the excess
+$(\alpha_d-1/2)T\le32R\le\ell_d(n)$ suffices.
+We may assume $d\ge2$ and $T>64dR$.
+
+Choose the common pivot $x_0$ in Lemma~\ref{lem:pivot}.
+A largest orthant about it contains a subset $E\subset F$
+of size $m\ge n/2^d$. In a pure-sign orthant, one label
+count at $x_0$ is at least $m$ and the other is at least
+$\sqrt n/Z(n)^d$. Then
+$M\ge 3T/4-d(\ln2+R)/2$.
+Because $\alpha_d\le2/3$, the assumed lower bound on $T$
+already implies $M\ge\alpha_dT$ in this case.
+
+Otherwise split the coordinates into the two sign classes,
+of sizes $p\le q$ after exchanging their roles if necessary.
+There are $x$ and $y$ distinct projections of $E$ onto
+the two classes. One projection is determined by each
+type of local label at $x_0$, whence
+\[
+ \ln x+\ln y\le2M,\qquad
+ \ln y\le2M-\tfrac12T+dR.
+\]
+Apply Lemma~\ref{lem:product} using the induction hypotheses
+with $N=n$, $A=\alpha_p\ge B=\alpha_q$, and
+$c_1=\ell_p(n),c_2=\ell_q(n)$.
+The span of both classes is exactly the original coordinate
+space, so no projection or reflection changes the full label
+counts. Using $\ln m\ge T-d\ln2$ we obtain
+\begin{equation}\label{eq:rec}
+ (1+2A)M\ge \frac{3A+B}{2}T-\mathcal L-(A-B)dR,
+\end{equation}
+where
+\[
+ \mathcal L=\ell_p(n)+\ell_q(n)+d(A+B)\ln2+
+                    A\ln(12L(n))+B\ln4+\tfrac12\ln2.
+\]
+The elementary inequality $4pq\le d^2$ yields
+$\mathcal L\le2\ell_d(n)-2R$:
+indeed the child logarithmic costs sum to at most
+$32d\ln2+64\log_2 d\,R$, and the other costs are at most
+$2d\ln2+R+\frac52\ln2$.
+
+Set $a=4p-2$, $b=4q-2$, $c=4d-2=a+b+2$. Direct algebra gives
+\[
+ \sigma=\frac{3A+B}{2}-(1+2A)\alpha_d
+       =\frac{(b-a)(b-a-2)}{2abc}\ge0.
+\]
+Nonnegativity uses $b-a\in4\N\cup\{0\}$.
+For $q\le2p$ we have $(A-B)dR\le dR/(2p)\le3R/2$.
+For $q>2p$, use $b\ge2a$, $c\le2b$ and $b-a\ge4$:
+the numerator is at least $b^2/8$ and the denominator
+at most $16p b^2$, so $\sigma\ge1/(128p)$.
+Then $\sigma T\ge dR/(2p)\ge(A-B)dR$.
+In either case $(A-B)dR\le\sigma T+2R$.
+Equation~\eqref{eq:rec} gives
+\[
+ (1+2A)M\ge(1+2A)\alpha_dT-2\ell_d(n).
+\]
+Since $1+2A\ge2$, this proves the claimed bound.
+\end{proof}
+
+\section{Reducing the dimension by compression}
+The following elementary reduction concerns coordinate
+projections of the original set, not an affine-rank assertion
+about a subset. It uses the standard initial-interval
+compression method \cite[Lemma 2.8]{greentao}.
+
+\begin{lemma}\label{lem:projection}
+Let $F\subset\Z^D$ be finite nonempty, $\card F=n$, with
+$\card{F-F}\le Kn$, $K\ge1$. There is a coordinate set $I$
+with
+\[
+ \card I\le2+2\log_2 K,\qquad
+ \card{\pi_I F}\ge n/(4K).
+\]
+\end{lemma}
+\begin{proof}
+Compress a coordinate $i$ by replacing each finite scalar
+fibre $A_u$ above the other coordinates by
+$\{0,\ldots,\card{A_u}-1\}$; write $C_i(F)$.
+This preserves cardinality. For any two finite sets,
+$C_i(F)+C_i(H)\subset C_i(F+H)$: the scalar sum of two
+nonempty fibres of sizes $a,b$ has at least $a+b-1$
+elements, since the two translates by the opposite extreme
+elements overlap only at one element. The corresponding
+compressed interval is thus contained in the compressed
+original sumset fibre. Compression cannot increase any
+coordinate-projection cardinality. If the projection omits
+$i$ it is unchanged, and otherwise the projected compressed
+set is contained in the compression of the original
+projection, because each original projected fibre contains
+the scalar values of the corresponding full fibre.
+Compression in one coordinate preserves downward closure
+in a different already compressed coordinate, by nesting
+of original fibres under decreasing that coordinate.
+
+Apply all coordinate compressions to $F$ and $-F$
+simultaneously. After compressing coordinates $J$, the
+second set is the reflection of the first in the
+uncompressed coordinates: compression erases that fibre's
+sign flip and commutes with all other sign flips.
+At the end both are the same downset $G\subset\Z_{\ge0}^D$,
+with
+\[
+ \card G=n,\qquad \card{G+G}\le Kn,\qquad
+ \card{\pi_I G}\le\card{\pi_I F}\quad\text{for every }I.
+\]
+For any $x\in G$, all $2^{\card{\operatorname{supp}x}}$
+vectors $2x-\varepsilon$, with $\varepsilon$ a zero-one
+vector supported on the positive coordinates of $x$, lie
+in $G+G$. These vectors arising from different $x$ are
+disjoint by the componentwise ceiling-half decoder.
+Consequently
+\[
+ \sum_{x\in G}2^{\card{\operatorname{supp}x}}\le Kn.
+\]
+At least $n/2$ points have support size at most
+$\log_2(2K)$. Some sum $z$ has at least $n/(4K)$ ordered
+representations using only these points. Each first
+endpoint is distinct, and is supported on $I=\operatorname{supp}z$
+by nonnegativity. The support of $z$ is the union of the
+supports of any representing pair, so $\card I\le2+2\log_2 K$.
+Projection to $I$ is injective on these first endpoints,
+and the projection inequality transfers the bound to $F$.
+\end{proof}
+
+\section{The arithmetic lower bound}
+Map each positive integer in a finite set $A$ to its
+integer vector of valuations at the finite set of primes
+dividing at least one member. This is injective, and unique
+factorization gives
+\[
+ v(a/\gcd(a,b))=(v(a)-v(b))\pos .
+\]
+Put $F=v(A)$, $n=\card A$ and $Q=\card{\mathcal Q(A)}$.
+Each ordinary difference is determined by its two positive
+parts in opposite directions, so
+$n\le\card{F-F}\le Q^2$.
+Let $K=Q^2/n\ge1$, $s=\ln n$, $t=\ln K$.
+Lemma~\ref{lem:projection} supplies a projection $B$ of
+size $m\ge n/(4K)$, dimension $d\le2+2\log_2 K$, and
+$\card{\mathcal D(B)}\le Q$. If $d=0$, then
+$t\ge s-\ln4$ and we are done. Otherwise
+Theorem~\ref{thm:geom} gives
+\[
+ \ln Q\ge\alpha_d(s-t-\ln4)-\ell_d(m),\qquad
+ \ln Q=(s+t)/2.
+\]
+Writing $\delta_d=1/(4d-2)$,
+\begin{equation}\label{eq:asym}
+ \delta_d s\le(\alpha_d+\tfrac12)t+\alpha_d\ln4+
+                       \ell_d(m).
+\end{equation}
+Here $m\le n$, $d=O(t+1)$, and
+$\ell_d(m)=O(d+\ln(d+1)\ln(s+1))$.
+Multiplying by $4d$ yields
+$s\le O((t+1)^2)+O((t+1)\ln(t+2)\ln(s+1))$.
+If $t\ge\sqrt s$, the theorem follows. Otherwise the
+second term is $o(s)$ uniformly, so
+$t\ge c'\sqrt s$ and $\ln Q\ge s/2+c'\sqrt s/2$.
+
+For clarity, the checked proof makes the constants explicit.
+Take $s\ge S_*:=12000000^8$, $u=t+1$.
+Using $\frac12\le\ln2\le1$, the weaker inequality
+\[
+ s\le70du+128d^2+256d\ln(2d)R(m)
+\]
+follows from \eqref{eq:asym}; also $d\le80u+1$ and
+$R(m)\le\ln(96s)$. If $u\ge\sqrt s$ we immediately have
+$t\ge\sqrt s/8000$. Otherwise write $v=s^{1/8}$.
+Since $d\le81v^4$, the elementary inequality
+$\ln x\le4y$ when $0<x\le y^4$ gives
+$\ln(2d)\le16v$ and $R(m)\le16v^2$.
+The last term is at most $6000000v^7\le s/2$.
+Moreover $70du+128d^2\le1000000(u+1)^2$.
+It follows that $\sqrt s\le2000(u+1)$, whence
+$t\ge\sqrt s/8000$. Thus for positive $A$,
+\[
+ \ln Q\ge s/2+\sqrt s/16000.
+\]
+If $A$ is allowed to contain zero, erase it. For
+$s\ge S_*+1$ the remaining set has size at least $n/2$,
+its logarithmic size is at least $S_*$, and its square-root
+logarithm is at least $\sqrt{s}/2$. Monotonicity of $\mathcal Q$
+therefore gives $\ln Q\ge s/2-\ln2/2+\sqrt{s}/32000
+\ge s/2+\sqrt{s}/64000$. This completes the new lower bound.
+
+\section{The prior upper scale}\label{sec:upper}
+Here is a short separated-suspension version of the upper
+construction of \cite[Appendix A]{proofcouncil}. For an
+integer $W\ge2$ and finite $F\subset\Z^d$, take $M$
+greater than its coordinatewise diameter, and form
+\[
+ E=\bigcup_{j=0}^{W-1}(F+jM\mathbf{1})\times
+                              (F-jM\mathbf{1}) .
+\]
+Writing $m=\card F$, $q=\card{\mathcal D(F)}$ and
+$r=\card{F-F}$, the new values satisfy
+$m'=Wm^2$, $r'\le2Wr^2$, $q'\le q^2+2Wr$.
+For distinct levels only one coordinate block contributes
+to the positive part, with its sign fixed by the ordering
+of the levels, so these bounds follow directly.
+Start with $\{0,\ldots,W-1\}$ and repeatedly double the
+dimension. At dimension $d=2^j$ the resulting set has
+$m=W^{2d-1}$, $r\le(2W)^{2d-1}$ and
+$q\le2^{3d-1}W^d$. Choose $d$ with
+$d\le\sqrt{\ln n}<2d$ and
+$W=\lceil n^{1/(2d-1)}\rceil$. Trim to size $n$, translate
+coordinates to be nonnegative, and encode them by
+distinct primes. This proves
+\[
+ H(n)\le\sqrt n\exp((1+4\ln2)\sqrt{\ln n})
+\]
+for sufficiently large $n$. This upper scale is prior work.
+
+\section{Formal verification and provenance}
+The new lower bound uses only finite-set arguments,
+elementary real logarithms, and unique factorization.
+The Lean development proves the dimension-sensitive
+geometric theorem, the simultaneous downset compression,
+the original-coordinate projection lemma, the actual
+prime-valuation bridge, and the universal arithmetic
+threshold bound. The central endpoint
+\begin{center}
+\small\texttt{Erdos539Sharp.erdos539\_sqrtlog\_lower}
+\end{center}
+uses the literal zero-inclusive threshold
+$\sup\{m:\forall A,\card A=n\Rightarrow
+ m\le\card{\mathcal Q(A)}\}$.
+This lower-bound endpoint and its exact source archive
+are checked with Lean 4.36.0 and pinned Mathlib.
+The upper construction in Section~\ref{sec:upper} is
+mathematical prior work, not part of the new kernel endpoint.
+
+Granville--Roesler \cite{gr} and Holzman--Lev--Pinchasi
+\cite{hlp} developed the positive-orthant problem and
+its fixed-dimensional bounds; their projection/fibre
+methods are important antecedents. The weak integer
+polynomial Freiman--Ruzsa approach of Kitamura \cite{kitamura}
+established the earlier qualitative divergence. The
+direct coordinate reduction here is elementary, based on
+the initial-interval compression method of Green--Tao
+\cite{greentao}; neither PFR nor Pl\"unnecke is needed.
+Bounded literature searches did not locate a preceding
+matching logarithmic-scale lower bound, but this is not an
+exhaustive priority assertion. No separate claim is made
+for the earlier power-exponent or qualitative divergence
+results.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s,
+\emph{Problems and results on combinatorial number theory},
+1973, p.~125.
+\href{https://www.renyi.hu/~p_erdos/1973-21.pdf}{Author archive}.
+\bibitem{gr} A. Granville and F. Roesler,
+The set of differences of a given set,
+\emph{American Mathematical Monthly} 106 (1999), 338--344.
+\href{https://doi.org/10.1080/00029890.1999.12005050}{DOI}.
+\bibitem{hlp} R. Holzman, V. F. Lev and R. Pinchasi,
+Projecting difference sets on the positive orthant,
+\emph{Combinatorics, Probability and Computing} 17 (2008),
+681--688.
+\href{https://doi.org/10.1017/S0963548308009139}{DOI}.
+\bibitem{greentao} B. Green and T. Tao,
+Compressions, convex geometry and the Freiman--Bilu theorem,
+\href{https://arxiv.org/abs/math/0511069}{arXiv:math/0511069v2},
+Lemma 2.8.
+\bibitem{proofcouncil}
+J. Schmitt, T. Gehrunger, J. Dekoninck, G. B{\'e}rczi, U. Kreitner, L. Price and D. Holmes,
+ProofCouncil: An LLM Agent for Solving Open Mathematical Problems,
+\href{https://arxiv.org/abs/2607.09474}{arXiv:2607.09474v1},
+Appendix A, Theorem A.1 (2026).
+\bibitem{kitamura}
+K. Kitamura, Erd\H{o}s Problem 539 square-root disproof,
+\href{https://github.com/KitaKen1/erdos-539-sqrt-disproof}{public repository},
+commit \path{78e0a02a462321e110c182b58e48dbbb8280ad4b}.
+\end{thebibliography}
+\end{document}

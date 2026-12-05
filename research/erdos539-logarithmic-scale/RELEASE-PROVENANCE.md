@@ -1,0 +1,3 @@
+# Archived verification and release integrity
+
+Exact previously sealed source/paper archive SHA256 `57e8dc8fef3d5142e6626c256f67aeac87322e0a47f94b8819637b7dd18befcc`. Verified all 43 archived manifest records and all 13 exact per-module source/log hashes, successful raw codes, no warnings/errors, and four final standard-three axiom lists from the original fresh replay. Exact independent math/semantic receipt and object-hash records are included. No new Lean run in this staging step. The exact archived 13-module source and paired PDF/TeX are unchanged. The archived paper includes the cited prior upper construction; the verified new result is the lower scale, not the full exact-order conjecture.

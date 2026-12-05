@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\pr}{Pr}
+\newcommand{\F}{\mathcal F}
+\newcommand{\I}{\mathcal I}
+\newcommand{\E}{\mathbb E}
+\title{A uniform gap from one half for high-girth weak-intersection families}
+\author{Jaime Nistal \and Codex (OpenAI)}
+\date{December 5, 2026}
+\hypersetup{pdftitle={A uniform gap from one half for high-girth weak-intersection families},pdfauthor={Jaime Nistal and Codex (OpenAI)}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s and T. S\'os (1986, Problem 2) asked, among other things, whether arbitrarily high-girth graphs can support families of vertex subsets with density arbitrarily close to one half, such that every two distinct members share an entire graph edge. We answer this question negatively. Four-cycle-free hosts already satisfy a dimension-independent gap of at least $10^{-21}$. The proof combines adaptive product-noise concentration and additive expansion with weighted even-cycle counting and three-colorability. The separate question of whether any triangle-free host can exceed density one quarter is not settled.
+\end{abstract}
+\section{Statement}
+For a finite simple graph $G=(V,E)$ on $n\ge2$ vertices, let $\mu(G)$ be the maximum of $2^{-n}|\F|$ over families $\F\subseteq 2^V$ such that whenever $A,B\in\F$ and $A\ne B$, the intersection $A\cap B$ contains an edge of $G$. This is the weak-intersection parameter of Erd\H{o}s and S\'os~\cite{ES}. Their Problem 2 (p.~68) first asks whether some triangle-free graph has $\mu(G)>1/4$, and then poses an expressly stronger question: can graphs excluding all cycles up to an arbitrarily prescribed length have $\mu(G)$ arbitrarily close to $1/2$?
+\begin{theorem}\label{thm:main}
+If $G$ has no four-cycle as a subgraph (whether induced or not), then
+\[
+\mu(G)\le\tfrac12-10^{-21}.
+\]
+\end{theorem}
+In particular, girth at least five suffices for a uniform gap, answering the latter historical question negatively. The statement includes hosts with triangles but no four-cycle. The lower endpoint $n\ge2$ avoids a vacuous singleton on a one-vertex edgeless graph under the distinct-pair convention.
+
+\section{Weighted cycles}
+\begin{lemma}\label{lem:cycles}
+Suppose any two distinct vertices of $G$ have at most one common neighbor, and independently retain vertex $v$ with probability $p_v\in[0,1]$, yielding $Y$. Put $K=\sum_v p_v^2$. The expected number of simple even cycles in $G[Y]$ is at most
+\[
+\sum_{m\ge2}K^m,
+\]
+whenever this series converges.
+\end{lemma}
+\begin{proof}
+Count ordered injective cyclic tuples of length $2m$ whose successive vertices (including the last and first) are adjacent. Their alternating odd and even ordered subtuples each determine the other with at most one choice: each intervening vertex is a common neighbor of two distinct prescribed endpoints. Apply Cauchy--Schwarz to the product of the two alternating weights. The square sum of either weight over the actual cyclic tuples is at most $K^m$, since the square sum over all ordered $m$-tuples, admitting repetitions, is exactly $K^m$. The total weight is thus at most $K^m$. Each actual injective cycle occurs in $G[Y]$ with probability $\prod_v p_v$, and the ordered count overcounts the cycles, which suffices.
+\end{proof}
+\begin{lemma}\label{lem:degen}
+A graph containing no simple even cycle is $2$-degenerate, and hence $3$-colorable.
+\end{lemma}
+\begin{proof}
+If a nonempty subgraph has minimum degree at least three, take a longest simple path. One endpoint has three distinct neighbors on that path. Two have path indices of the same parity; their segment together with the two edges to the endpoint forms a simple even cycle of length at least four. This is impossible, so every nonempty subgraph has a vertex of degree at most two. Induction proves the coloring assertion.
+\end{proof}
+In the sequel set
+\[
+ C=10^{-16},\qquad K_0=100C=10^{-14},\qquad
+ h=10^{-21},\qquad \eta=10^{-20}.
+\]
+A four-cycle-free graph has at most one common neighbor for every pair of distinct vertices. By Lemmas~\ref{lem:cycles} and~\ref{lem:degen}, for arbitrary independent vertex retention with $K\le K_0$, the probability that $G[Y]$ is not $3$-colorable is at most $K_0^2/(1-K_0)<h$.
+
+\section{An elementary product-noise concentration lemma}
+We use the adaptive perturbation idea of Gillott~\cite{Gillott}, as developed for intersection problems by Han--Wang~\cite{HanWang} and Keevash~\cite{Keevash}. A direct finite proof with explicit small constants is given here to make the quantitative argument self-contained.
+\begin{lemma}\label{lem:noise}
+If $A\subseteq\mathbb F_2^n$ has density at least $1/2-\eta$, then at least a fraction $1/2+\eta$ of the cube consists of points $x$ for which one can choose independent Bernoulli noise $Y_p$ with $\sum_i p_i^2\le K_0$ and $\pr(x+Y_p\in A)>h$.
+\end{lemma}
+\begin{proof}
+Reveal a uniformly random $x$ one bit at a time, choosing each noise probability after the corresponding reveal. On a prefix of length $i$ let $W_i$ be the probability that the eventual vector lies in $A$ when the first $i$ revealed bits are independently flipped with their already chosen probabilities and the other bits are uniform. Initially $W_0=\mu(A)$. Before the next reveal, the two conditional probabilities computed without a new flip have the form $W_i\pm O_{i+1}$, where $0\le O_{i+1}\le1/2$. Choose one favorable bit if tied. Set the new flip probability to $0$ on the favorable reveal and $CO_{i+1}$ otherwise. The two increments in $W_i$ are respectively
+\[
+ O_{i+1},\qquad -O_{i+1}+2CO_{i+1}^2.
+\]
+At the end, the noise probabilities are fixed functions of this revealed point and $W_n=\pr(x+Y_{p(x)}\in A)$.
+
+Put $B=\E W_n-W_0$. Finite conditional averaging gives
+\[
+ B=C\sum_i\E O_i^2\ge0,\qquad
+ \E\sum_i p_i^2=CB/2,
+\]
+hence $\pr(\sum_i p_i^2>K_0)\le B/200$. Further,
+$M_i=W_i-C\sum_{j\le i}O_j^2$ has opposite conditional increments $\pm(O_i-CO_i^2)$. Products of two distinct increments average to zero by first averaging the later increment over its two possible outcomes. Therefore
+\[
+ \E(M_n-W_0)^2\le B/C,
+ \qquad W_n\ge M_n.
+\]
+If $B<C/100$, then on $W_n\le h$ we have $|M_n-W_0|>48/100$. Markov's inequality gives $\pr(W_n\le h)<(1/100)/(48/100)^2<1/20$. Adding the budget failure probability, at most $1/200$ since $B\le1$, suffices.
+
+Otherwise $B\ge C/100=100\eta$, and $h\le B/1000$. Since $0\le W_n\le1$,
+\[
+ \pr(W_n\le h)\le\frac{1/2+\eta-B}{1-h}
+ \le\tfrac12+\eta-B+2h .
+\]
+Here the numerator lies in $[0,1]$. Adding $B/200$ gives at most $1/2+\eta-(99/100)B\le1/2-\eta$, as required.
+\end{proof}
+
+\section{Additive expansion}
+All additions are sumsets in a finite abelian group.
+\begin{lemma}[Petridis]\label{lem:petridis}
+If $A,I$ are nonempty and $m\ge1$, some nonempty $X\subseteq A$ satisfies
+\[
+|X+mI|\le\left(\frac{|A+I|}{|A|}\right)^m|X|.
+\]
+\end{lemma}
+\begin{proof}
+Choose $X$ minimizing $\rho=|X+I|/|X|$ among nonempty subsets of $A$. We show $|X+I+T|\le\rho|X+T|$ for all finite $T$ by induction on $|T|$. For $T=\varnothing$ this is immediate. Otherwise write $T=T'\cup\{z\}$ and let $Y=\{x\in X:x+z\in X+T'\}$. The new elements of $X+T$ number $|X|-|Y|$, whereas the new elements after addition of $I$ number at most $|X+I|-|Y+I|\le\rho(|X|-|Y|)$. The inequality for $Y=\varnothing$ is included. This closes the induction. Iteration gives the conclusion.
+\end{proof}
+\begin{lemma}[Han--Wang]\label{lem:booster}
+Let $\Gamma$ have order $N\ge2$, and let $S$ contain zero and generate $\Gamma$. Suppose, for $0<\eta<1/4$, that
+\[
+ |A|\ge (1/2-\eta)N\ \Longrightarrow\ |A+S|\ge(1/2+\eta)N.
+\]
+Then $|X+S|\ge(1+2\eta)|X|$ for every nonempty $X$ with $|X|\le N/2$.
+\end{lemma}
+\begin{proof}
+Among eligible $X$, choose a minimizer of $\rho=|X+S|/|X|$, of smallest size subject to minimization. Suppose $\rho<1+2\eta<2$. If $|X|\le N/(2\rho)$, then for each $s\in S$ the union $U=X\cup(X+s)$ has size at most $N/2$, and the intersection $I=X\cap(X+s)$ is nonempty. By minimality and the sumset inclusions,
+\[
+ \rho(|I|+|U|)\le|I+S|+|U+S|\le2|X+S|
+ =\rho(|I|+|U|).
+\]
+Thus $I$ is a minimizer, so $I=X$. Every $s$ preserves $X$, contradicting generation. Hence $|X|>N/(2\rho)>(1/2-\eta)N$. The hypothesized expansion now gives $|X+S|\ge(1/2+\eta)N$, contradicting $\rho<1+2\eta$.
+\end{proof}
+We identify subsets with the binary-vector group, and let $\I$ be the independent vertex sets of $G$, including $\varnothing$. Suppose every Bernoulli perturbation $Y_p$ with squared budget at most $K_0$ has probability $<h$ of lying outside $S=m\I$. For a set $A$ of density at least $1/2-\eta$, each good point $x$ from Lemma~\ref{lem:noise} has positive probability of jointly satisfying $x+Y_p\in A$ and $Y_p\in S$; hence $x\in A+S$. The hypothesis of Lemma~\ref{lem:booster} follows. Since the empty set and every singleton are in $S$, it generates the cube.
+
+Now take any weak-intersecting $\F$ of size at least two. Every member itself contains an edge. Complementary pairs show its density $\alpha$ is at most $1/2$. Moreover
+\[
+ (\F+\I)\cap(\F+\{\mathbf1\})=\varnothing:
+\]
+if $A+I=B+\mathbf1$, then $A\cap B\subseteq I$, incompatible with their common edge. In particular $|\F+\I|/|\F|\le(1-\alpha)/\alpha$. Applying Lemma~\ref{lem:petridis} with Lemma~\ref{lem:booster} gives
+\begin{equation}\label{eq:ratio}
+ 1+2\eta\le\left(\frac{1-\alpha}{\alpha}\right)^m.
+\end{equation}
+This deduction is the concentration--Pl\"unnecke synthesis used in recent work~\cite{HanWang,Keevash}.
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Section 2 every perturbation with the given budget is $3$-colorable except with probability $<h$, so it belongs to $3\I$ with the required probability. Equation~\eqref{eq:ratio} applies with $m=3$. If $\alpha>1/2-\eta/10$, then
+\[
+ ((1-\alpha)/\alpha)^3<((5+\eta)/(5-\eta))^3<1+2\eta.
+\]
+The last inequality follows by expansion, since $100\eta-150\eta^2+28\eta^3-2\eta^4>0$. This contradicts~\eqref{eq:ratio}. Families of size at most one on at least two vertices have density at most $1/4$ and need no further argument.
+\end{proof}
+
+\section*{Provenance and verification status}
+This research used coordinated AI-assisted mathematical discovery, proof drafting and independent internal review. The original problem is credited to P. Erd\H{o}s and V. T. S\'os. The adaptive perturbation and sumset ingredients have the stated prior sources; neither is claimed new. The weighted even-cycle calculation for a four-cycle-free host is the specific ingredient used here. A bounded literature check did not locate an earlier matching resolution of the high-girth question; this is not a certification of priority. The companion Lean source checks the exact finite graph and family statement of Theorem~\ref{thm:main} using Mathlib, including the literal vertex-set encoding and a fixed rational gap. The three terminal statements require only the standard axioms of Lean: propositional extensionality, classical choice, and quotient soundness. All 19 project modules passed isolated fresh replay. This edition contains only the verified high-girth theorem and its proof. Independent external review is welcome.
+
+\begin{thebibliography}{9}
+\bibitem{ES} P. Erd\H{o}s and V. T. S\'os, \emph{Problems and results on intersections of set systems of structural type}, Utilitas Math. \textbf{29} (1986), 61--70, Problem 2, p.~68.
+\href{https://www.renyi.hu/~p_erdos/1986-14.pdf}{Author PDF}.
+\bibitem{Gillott} B. Gillott, \emph{A Generalisation of the Concentration-of-Measure Phenomenon with Applications to Intersection Problems}, arXiv:2606.30351 (2026), \href{https://arxiv.org/abs/2606.30351}{preprint}.
+\bibitem{HanWang} J. Han and B. Wang, \emph{On P4-intersecting families of graphs}, arXiv:2609.13145 (2026), \href{https://arxiv.org/abs/2609.13145}{preprint}.
+\bibitem{Keevash} P. Keevash, \emph{A non-trivial bound for 3AP-intersecting families}, arXiv:2609.18870 (2026), \href{https://arxiv.org/abs/2609.18870}{preprint}.
+\end{thebibliography}
+\end{document}

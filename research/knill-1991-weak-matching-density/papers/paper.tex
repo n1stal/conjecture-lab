@@ -1,0 +1,159 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\up}[1]{\mathord{\uparrow}#1}
+\newcommand{\down}[1]{\mathord{\downarrow}#1}
+\title[Counterexamples to Knill's poset-density questions]{Counterexamples to Knill's weak matching and poset-density questions}
+\author{Jaime Nistal}
+\date{December 5, 2026}
+\hypersetup{pdftitle={Counterexamples to Knill's weak matching and poset-density questions},pdfauthor={Jaime Nistal}}
+\begin{document}
+\begin{abstract}
+In his 1991 dissertation, Emanuel Knill asked whether every nontrivial finite semilattice has the weak downward matching property and the $P$-density property for every finite poset $P$. We give negative answers to both questions, using genuine finite lattices. The first construction is the rank-three uniform matroid lattice, with a fixed seventeen-element source poset. The second uses one $29$-element cyclic closure lattice and complete two-layer source posets, proving an explicit exponential separation between the relevant cardinalities. Both original universal disproofs have been verified in Lean. Neither is a disproof of the ordinary union-closed sets conjecture.
+\end{abstract}
+\maketitle
+
+\section{The two questions}
+For finite posets $P$ and $L$, write $L^P$ for the set of order-preserving functions from $P$ to $L$. A \emph{filter} in $P$ is an upward-closed subset, including the empty set and $P$ itself. Put $p(P)=\card{\{F:F\text{ is a filter in }P\}}$.
+
+Let $L$ be a finite lattice, with join $\vee$ and least element $0$. Following Knill \cite[Section 4.1]{Knill}, we call $a\in L$ join-irreducible if
+\[
+ b\vee c=a\quad\Longrightarrow\quad b=a\text{ or }c=a\qquad(b,c\in L).
+\]
+This convention includes $0$; a proper join-irreducible means one other than $0$. For a filter $F\subseteq P$, define the actual type class
+\[
+ T_a(F)=\{f\in L^P: a\le f(x)\ \Longleftrightarrow\ x\in F\text{ for every }x\in P\}.
+\]
+Write $\up a=\{b\in L:a\le b\}$. In particular,
+$T_a(P)=(\up a)^P$. Knill's two properties are:
+\begin{enumerate}
+\item The \emph{weak downward matching property} for $P$ holds if there exists a join-irreducible $a$ such that
+\[
+       \card{T_a(P)}\le\card{T_a(F)}
+       \qquad\text{for every filter }F\subseteq P.
+\]
+\item The \emph{$P$-density property} holds if there exists a join-irreducible $a$ such that
+\[
+        \frac{\card{(\up a)^P}}{\card{L^P}}\le\frac1{p(P)}.
+\]
+\end{enumerate}
+Every map has a unique filter of values lying above $a$, so the first property implies the second by summing the inequalities over filters. The converse need not follow.
+
+In his thesis Knill explicitly left the first universal question open in Section 4.2, printed p.~54, following Example 4.2.7, and the second in Section 4.8, printed p.~73. For a one-element $P$, the $P$-density property is the lattice formulation of the ordinary union-closed sets conjecture. Knill's Example 4.2.7 already shows failure of a stronger monotonicity condition on type counts, and Example 4.2.8 shows failure of the top downward matching condition. Neither establishes failure of the weaker count comparison posed in Section 4.2. Our witnesses concern the two stated universal questions with arbitrary $P$.
+
+\section{The weak matching property fails}
+For $n\ge4$, let
+\[
+     L_n=\{A\subseteq[n]:\card{A}\le2\}\cup\{[n]\},
+\]
+ordered by inclusion. This is a lattice: meet is intersection, and join is the union unless its cardinality exceeds two, in which case the join is $[n]$. It is the lattice of flats of the uniform rank-three matroid. Its proper join-irreducibles are precisely the singleton atoms. For $k\ge1$ let $S_k$ be the poset of $k$ incomparable elements lying below a sole greatest element.
+
+\begin{theorem}\label{thm:weak}
+For every $n\ge4$, the nontrivial lattice $L_n$ fails the weak downward matching property for $S_{16}$. Moreover $S_3$ suffices whenever $n\ge64$.
+\end{theorem}
+\begin{proof}
+Fix a singleton atom $a=\{i\}$. For the full type, set the value at the greatest element to $[n]$. The other $k$ values can be chosen independently among the $n+1$ closed supersets of $a$: the singleton itself, the $n-1$ pairs containing it, and $[n]$. All resulting maps are monotone and distinct. Thus
+\[
+      \card{T_a(S_k)}\ge(n+1)^k.
+\]
+For the empty type, the greatest value must omit $i$ and hence be a set of size at most two. Such a set can be injectively recorded by an ordered pair of optional points of $[n]$: list its points in increasing order and fill unoccupied positions with a distinguished blank symbol. There are at most $(n+1)^2$ such records. For each greatest value, each lower image is one of its at most four subsets. Therefore
+\[
+      \card{T_a(\varnothing)}\le(n+1)^2 4^k.
+\]
+For $k=16$ and $n\ge4$, the elementary inequality $5^{14}>4^{16}$ gives
+\[
+      (n+1)^2 4^{16}<(n+1)^{16}.
+\]
+For $k=3$ and $n\ge64$, one similarly has
+$(n+1)^2 4^3<(n+1)^3$, because $n+1>64$.
+The empty filter violates the required inequality for every atom. The bottom cannot satisfy it either, because $T_0(\varnothing)$ is empty while $T_0(S_k)$ is nonempty. This exhausts the join-irreducibles and proves the two asserted witness ranges.
+\end{proof}
+
+Already the $12$-element lattice $L_4$ and the fixed $17$-element source poset give a counterexample to the universal weak matching assertion.
+
+\section{The poset-density property fails}
+We next give a different fixed lattice to disprove the weaker $P$-density assertion.
+
+Let $X=\mathbb Z/6\mathbb Z$, and let
+\[
+     L=\{A\subseteq X: i,i+2\in A\ \Longrightarrow\ i+1\in A
+         \text{ for all }i\in X\}.
+\]
+The family is closed under intersections and contains both $\varnothing$ and $X$. It is therefore a lattice, with meet given by intersection and join given by closure of union. Each singleton is a closed set, so every element is the join of the singleton atoms it contains. The only proper join-irreducibles are these six atoms.
+
+For $x\in L$, put $d(x)=\card{\down x}$ and $u(x)=\card{\up x}$.
+
+\begin{lemma}\label{lem:table}
+The lattice $L$ has $29$ elements, and $d(x)u(x)\le29$ for every $x\in L$. Every singleton $a$ belongs to a closed interval $x$ of three consecutive points, centered at $a$, such that
+\[
+        \card{\down x\cap\up a}=4,\qquad u(x)=4.
+\]
+\end{lemma}
+\begin{proof}
+A nonempty proper closed set, viewed as a cyclic binary string, has no zero-run of length one. A string with one run of ones is a cyclic interval of length one through four. For two or more runs of ones, the six points allow only two singleton one-runs, separated by two zeros on each side. These give the three pairs of opposite points.
+
+There are six intervals of each of the four lengths, three opposite pairs and two extreme sets. The following table follows by listing the closed subsets and closed supersets of each indicated type. For example, an interval of length three has seven closed subsets (the empty set, the three singletons, the two adjacent pairs, and itself), and its supersets are itself, the two intervals of length four extending it, and the full set. Complementation is not used in these counts.
+\[
+\begin{array}{l|r|r|r|r}
+\text{closed set type}&\text{number}&d(x)&u(x)&d(x)u(x)\\ \hline
+\varnothing &1&1&29&29\\
+\text{singleton}&6&2&12&24\\
+\text{interval of length }2&6&4&7&28\\
+\text{interval of length }3&6&7&4&28\\
+\text{interval of length }4&6&12&2&24\\
+\text{opposite pair}&3&4&4&16\\
+X&1&29&1&29
+\end{array}
+\]
+For the centered triple $x$, its four closed subsets containing $a$ consist of $a$, the two adjacent pairs through $a$, and $x$ itself. This proves all assertions.
+\end{proof}
+
+For $r\ge1$, define $P_r$ to be the poset with $r$ incomparable lower elements and $r$ incomparable upper elements, with each lower element below each upper element and no other strict comparabilities. Its number of filters $p_r=p(P_r)$ is at least $2^r$, because all subsets of the upper layer are filters.
+
+\begin{theorem}\label{thm:density}
+For the above fixed $29$-element lattice $L$, for every positive integer $r$ and every join-irreducible $a$,
+\[
+  \card{L^{P_r}}\le29^{r+1},\qquad
+  p_r\card{(\up a)^{P_r}}\ge32^r.
+\]
+Consequently $L$ fails the $P_r$-density property for every $r\ge50$.
+\end{theorem}
+\begin{proof}
+For any monotone map $f:P_r\to L$, let $x$ be the join of the $r$ lower images. Every lower image lies in $\down x$, and every upper image lies in $\up x$. This gives the cardinality bound
+\[
+        \card{L^{P_r}}
+        \le \sum_{x\in L} d(x)^r u(x)^r
+        \le 29^{r+1}.
+\]
+It is not necessary that the join be exactly $x$ for every tuple counted on the right.
+
+For a singleton atom $a$, choose the centered triple $x$ from Lemma~\ref{lem:table}. Independently choose the $r$ lower images in $\down x\cap\up a$ and the $r$ upper images in $\up x$. All such maps are distinct, monotone, and take values above $a$. Hence
+\[
+      \card{(\up a)^{P_r}}\ge4^r4^r=16^r.
+\]
+The same lower bound holds for the bottom, whose principal filter is $L$. Since $p_r\ge2^r$, the second cardinality bound follows. For $r\ge50$, $32^r>29^{r+1}$: indeed
+$(32/29)^{10}>1+30/29>2$, whence $(32/29)^{50}>32>29$.
+\end{proof}
+
+\newpage
+\section{Scope and formal verification}
+Our counterexamples use actual lattices and actual finite source posets. They refute the two universal questions in Knill's 1991 thesis, and are not the stronger matching failures he had already exhibited. The chain results in his Section 4.9 and the results for modular lattices are unaffected. In particular, the examples do not settle the original Frankl conjecture, which concerns the one-element source poset. An open-problem listing maintained by West \cite{West} also discusses Knill's density question; the upward-filter convention in the original dissertation is the one used here. Our search for later work addressing these exact two universal questions is bounded, not an exhaustive assertion of priority.
+
+The accompanying Lean development uses genuine finite lattice instances, monotone map subtypes, upper order ideals, and the inclusive join-irreducible definition. All seven project modules passed a clean replay of Lean~4.36.0 with pinned Mathlib; all three central endpoints use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Theorem~\ref{thm:weak} uses the native map counts and the checked cardinality inequalities for the two source-poset sizes. Theorem~\ref{thm:density} uses actual finite set closure, the checked finite lattice cardinalities, the two-layer monotone maps and explicit integer inequalities. The source crosswalk names the three central endpoint declarations. This edition contains only the machine-checked universal disproofs and their proofs.
+
+Independent internal reviews checked the literal historical statements and proof scope. AI assistance contributed to the research, writing and Lean implementation; these checks do not constitute human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Knill} E. Knill, \emph{Generalized degrees and densities for families of sets}, Ph.D. thesis, University of Colorado at Boulder, 1991. \href{https://arxiv.org/pdf/math/9411220}{arXiv:math/9411220}, posted 1994. See Section 4.1, p.~50; Section 4.2, p.~54; and Section 4.8, pp.~72--73.
+\bibitem{West} D. B. West, \emph{Union-Closed Sets Conjecture}, University of Illinois open-problem listing. \href{https://www.dwest.web.illinois.edu/openp/unionclos.html}{Problem page}.
+\end{thebibliography}
+\end{document}

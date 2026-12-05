@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Equality cases in two block-agreement theorems of Faudree, Schelp and S\'os}
+\author{Jaime Nistal \and Codex (OpenAI)}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Faudree, Schelp and S\'os (1986) determine the largest families of binary functions whose pairs agree somewhere in each of either $k$ cyclically consecutive blocks or at least $k$ blocks of a fixed partition. They ask for all equality families in both theorems. We give a classification for every nonempty-block partition and all $k$. For cyclic consecutive agreement, away from the elementary boundary cases, every equality family is a direct product of complement selectors on $k-1$ consecutive blocks and one selector on the union of their two neighboring endpoint blocks, with the other blocks free. For arbitrary block agreement, the even-codimension equality families are threshold products of local selectors; the odd-codimension ones are precisely the neighborhoods of locally compatible edge-valued fields on the product of complementary-word pairs. The local edge condition suffices globally. Our proof reduces cyclic interval rigidity to a square-persistence argument and an exceptional residue-one calculation. We use the known diametric equality theorem of Frankl, for which an elementary derivation is also included.
+\end{abstract}
+
+\section{The question and the answers}
+
+Let $X=X_0\sqcup\cdots\sqcup X_{\ell-1}$ be a partition into nonempty blocks, with $n=|X|$. A binary word means a function $X\to\{0,1\}$. Two words \emph{agree in block $i$} if they have equal values at some coordinate of $X_i$; either common value is allowed. For $1\le k\le\ell$, write $J_s=\{s,s+1,\ldots,s+k-1\}$ with indices modulo $\ell$.
+Faudree, Schelp and S\'os~\cite{fss} impose the following two conditions:
+\begin{description}
+\item[(I1)] Every pair of words in $\F$ agrees in each block of some $J_s$.
+\item[(I2)] Every pair of words in $\F$ agrees in at least $k$ distinct blocks.
+\end{description}
+Their Theorems 1 and 3 give the sharp bounds $2^{n-k}$ for (I1) and $2^{n-\ell}M(\ell,\ell-k)$ for (I2), where
+\[
+ M(\ell,2r)=\sum_{j=0}^r\binom{\ell}{j},\qquad
+ M(\ell,2r+1)=2\sum_{j=0}^r\binom{\ell-1}{j}.
+\]
+Their final Problems paragraph (printed p.~332) asks for all equality families in both theorems. We answer this question. The arbitrary-pattern cyclic translate conjecture (I3) in the same paper is a distinct, unresolved question; we make no claim about it.
+
+For a nonempty coordinate set $V$, a \emph{selector} is a set $H\subseteq\{0,1\}^V$ containing exactly one of every complementary pair $\{u,\bar u\}$. Selectors need not be monotone. In particular their cardinality is $2^{|V|-1}$.
+
+\begin{theorem}[Cyclic consecutive agreement]\label{thm:cyc}
+All equality families for (I1) are as follows.
+\begin{enumerate}
+\item If $k=1$, any selector on $X$.
+\item If $k=\ell$, any product of selectors on the individual blocks.
+\item If $\ell\ge5$ and $2\le k\le\ell-2$, choose any $s$. Choose arbitrary independent selectors on the $k-1$ blocks $X_{s+1},\ldots,X_{s+k-1}$ and one selector on $X_s\sqcup X_{s+k}$. All other coordinates are free.
+\item If $(\ell,k)=(4,2)$, choose independent selectors on $X_0\sqcup X_2$ and $X_1\sqcup X_3$.
+\item If $k=\ell-1\ge2$, use the odd case of Theorem~\ref{thm:arb} with $r=0$.
+\end{enumerate}
+In particular, when every block is a singleton and $k\ge2$, an equality family consists of all words taking prescribed values on one cyclic $k$-interval.
+\end{theorem}
+
+To describe the second answer, choose a representative of each complementary pair in the word cube of block $i$, indexed by $\Q_i$. Let $\Q=\prod_i\Q_i$. Each full word is uniquely given by $(x,a)$ with $x\in\Q$ and $a\in\{0,1\}^{\ell}$, by flipping the chosen representative on precisely the blocks with $a_i=1$. Distances on orientation words use the Hamming metric. A cube edge is the two-element set of all words with one coordinate free and every other coordinate prescribed.
+
+\begin{theorem}[Arbitrary block agreement]\label{thm:arb}
+For (I2), when $k=1$ all equality families are selectors on $X$. Assume $k\ge2$ and put $d=\ell-k$.
+\begin{enumerate}
+\item If $d=2r$, choose arbitrary selectors $H_i$ on the individual blocks. Include all full words whose $i$th local word belongs to $H_i$ for at least $\ell-r$ indices.
+\item If $d=2r+1$, assign to each $x\in\Q$ a cube edge $E_x\subseteq\{0,1\}^{\ell}$, subject only to the following local rule: whenever $x,y$ differ in exactly one input coordinate $i$, the union of their edges projected onto $[\ell]\setminus\{i\}$ has Hamming diameter at most one. Include all $(x,a)$ for which $\dist(a,E_x)\le r$.
+\end{enumerate}
+These conditions are both necessary and sufficient. In the odd case there is no further condition on distant input pairs.
+\end{theorem}
+
+\section{Block orbits and the arbitrary-block theorem}
+
+Let $\F_x$ be the set of orientation words of $\F$ with quotient input $x$. For a pair of quotient inputs $x,y$, write
+\[
+ D=\{i:x_i\ne y_i\},\qquad U=[\ell]\setminus D.
+\]
+Every pair of orientations automatically agrees at some coordinate of each changed block in $D$, since two words from different complementary pairs cannot be exact complements. On each unchanged block, agreement is equivalent to equality of the orientation bits. Thus (I2) means that the projected mismatch count on $U$ is at most $d$. In particular each orbit has Hamming diameter at most $d$, and equality in the global bound forces equality in every orbit.
+
+For $k\ge2$, the known diameter equality theorem \cite{frankl} says that maximal orbit sets for even $d=2r$ are radius-$r$ balls about one point, and for odd $d=2r+1$ they are the radius-$r$ neighborhoods of one edge. The cases $d=0,1$ are immediate. A derivation of the requisite prior theorem is included in Section~\ref{sec:prior}.
+
+For two center sets $C,C'$ (points or edges), their radius-$r$ neighborhoods projected to $U$ have maximum cross distance
+\begin{equation}\label{eq:cross}
+ \min\{|U|,2r+\max_{b\in C,\,b'\in C'}\dist_U(b,b')\}.
+\end{equation}
+Indeed, start with a maximally separated center pair and flip disjoint sets of at most $r$ currently equal coordinates on the two sides. The triangle inequality gives the reverse bound. If $|D|\ge k$, compatibility is automatic; otherwise $|U|>d$ and \eqref{eq:cross} proves that compatibility is equivalent to equal projected centers in the even case, or projected center union of diameter at most one in the odd case.
+
+In the even case we may take $D=\{i\}$. The center bit at every other coordinate $j$ stays constant under updates of $i$. Hence center bit $j$ depends only on $x_j$, and selecting that preferred orientation defines a selector on $X_j$. Conversely these choices give equal centers on every unchanged projection. This proves the even case.
+
+For the odd case, necessity of the local rule follows in the same way. We prove its sufficiency.
+\begin{lemma}[Edge-field propagation]\label{lem:edge}
+Suppose an edge-valued field on a product of binary-complement-pair input sets satisfies the local rule of Theorem~\ref{thm:arb}. For any two inputs $x,y$, the union of their edges projected onto the coordinates where $x,y$ agree has diameter at most one.
+\end{lemma}
+\begin{proof}
+Patch the changed input coordinates one at a time, with no repetitions, and project all edge centers onto $U$. At an update of $i$, if neither the old nor the new free coordinate is $i$, the local rule forces the projected edges onto the complement of $i$ to be identical (in particular the free coordinates are the same). If only the new free coordinate is $i$, the projection can shrink to an endpoint. If only the old free coordinate is $i$, it can expand from a point into an edge containing it. If both are $i$, the projected points are equal or adjacent.
+
+Once the free label is a processed input coordinate, it can only stay there or switch to the newly processed coordinate; the $U$-projection is then a point that never changes. If the initial free label lies in $U$, its edge is unchanged until it possibly shrinks once to an endpoint and becomes processed. If the initial free label lies in the unprocessed changed coordinates, its projection is a point. It stays the same while the free label moves among unprocessed changed coordinates. At the first same-label update it can jump to an adjacent point and then freezes; alternatively it can expand into an edge in $U$, which may later shrink to a contained endpoint and freeze. Every case leaves the initial and final projected center sets in one edge or point.
+\end{proof}
+Equation~\eqref{eq:cross} and the lemma prove the odd case, and every maximal slice has the required cardinality, so equality is attained. For $k=1$ the sole exclusion is a pair of globally complementary words and the answer is immediate. This finishes Theorem~\ref{thm:arb}.
+
+\section{Rigidity of interval-face systems}
+
+An interval face on $q$ cyclic orientation positions fixes prescribed bits on a cyclic $k$-interval and leaves the other positions free. Suppose a cyclic-$k$-agreeing family has a complete interval face in every complementary-block orbit, write $J_x$ for its fixed interval and $c_x$ for its prescribed bits.
+
+\begin{lemma}[Local interval-face factorization]\label{lem:factor}
+For $q\ge5$ and $2\le k\le q-2$, every such family is a product of $k-1$ independent selectors on consecutive individual blocks and one selector on the union of their two endpoint-neighbor blocks.
+\end{lemma}
+\begin{proof}
+For an update of just input $i$, choose orientations so that at every unchanged position where either word is free, the pair disagrees. The only guaranteed agreement positions are then $i$ and common fixed positions with equal prescribed bits. They must contain a cyclic $k$-interval.
+
+If the fixed intervals differ, their intersection must have $k-1$ elements. They therefore are adjacent shifts, and all common bits must be identical. The update is one of the two swapped endpoints. If the interval stays $J_s$, a changed fixed input can change its own bit only. A changed free input can change at most one fixed bit; the only possibilities are that input $s+k$ changes bit $s$, or input $s-1$ changes bit $s+k-1$. This follows because replacing the changed fixed bit by $i$ must again be a cyclic $k$-interval.
+
+We first show that all interval labels lie in at most two adjacent positions. A transition between starts $s,s+1$ can occur only by updating one of the trigger pair $P=\{s,s+k\}$. Trigger pairs for consecutive transition edges are disjoint. If every single-input update leaves the label unchanged there is nothing to prove. Otherwise take inputs $x,x'$ differing in one coordinate and labeled $s,s+1$. Simultaneously change any input $j\notin P$ in both states, to the same value. The new first label can only be $s$ or $s-1$; the new second only $s+1$ or $s+2$. They must themselves be equal or adjacent, because the two new states still differ only in the original input. As $q\ge5$, the only possibility is $s,s+1$. Thus the transition persists under arbitrary updates of inputs outside $P$. To reach any target input, first patch all coordinates outside $P$ from $x$, retaining label $s$; then patch the two inputs in $P$. These cannot leave $\{s,s+1\}$ because the outward transition edges have disjoint trigger pairs. This proves the assertion.
+
+Consider a globally constant label $J_s$. The interior prescribed bits depend only on their own inputs. The two boundary bits can depend only on their own inputs and the opposite exterior neighbor, as described above. Both cross-dependencies cannot be genuine: their input pairs are disjoint, so one could change the two exterior inputs simultaneously, keeping the other inputs fixed and changing both boundary prescribed bits. The worst pair of orientations then agrees only at the $k-2$ interior fixed coordinates and the two exterior neighbors. Those $k$ positions are not a cyclic $k$-interval: for $k\ge3$ the missing endpoints separate the nonempty interior from the exterior; for $k=2$ the exterior neighbors are not adjacent because $q\ge5$. So at most one boundary can have an exterior dependency. Merge that boundary block with its opposite exterior neighbor (or either such pair if neither dependency occurs). Its preferred fixed orientation chooses exactly one of each pair of jointly complementary words on the merged block. The other $k-1$ fixed blocks have independent selectors.
+
+Now suppose both labels $J_s,J_{s+1}$ occur. The label choice depends only on the quotient inputs at $s,s+k$. Each of the $k-1$ common prescribed bits is independent of both these inputs by the local rule. An update outside the endpoint pair can affect a common bit under $J_s$ only when the bit is $s+k-1$ and input $s-1$ changes; under $J_{s+1}$ only when the bit is $s+1$ and input $s+k+1$ changes. These ordered pairs are different (the sole exception $k=2,q=4$ was excluded). We can set the endpoint inputs to a state with the other label, without affecting the common bits, so an update cannot affect either. Thus every common bit depends only on its own input. The selected endpoint bit and label depend only on the endpoint-pair inputs: changing any other input cannot change the label or that selected bit. Their combined orientation constraint defines a selector on the merged pair of blocks, independent of the common-block selectors. This gives the claimed product.
+
+Conversely any stated product has agreement on the common $k-1$ blocks and on at least one of the two neighbors, and has density $2^{-k}$.
+\end{proof}
+
+\section{Singleton intervals and the cyclic-block theorem}
+
+We next prove singleton rigidity, using the grouping in the original proof of FSS Theorem 1. We need one observation about selectors.
+\begin{lemma}[Pivotal coordinates]\label{lem:pivot}
+Suppose an interval-agreeing equality family on singleton cyclic positions factors into $k\ge2$ selectors on disjoint nonempty coordinate groups, with other coordinates free. Then it fixes prescribed values on a cyclic $k$-interval.
+\end{lemma}
+\begin{proof}
+A selector depends only on its essential coordinates, those where changing one bit can change membership. For an essential coordinate $v$, take $u$ in the selector whose flip at $v$ is absent. The complement of the flipped word is in the selector, and these two words agree exactly at $v$. Conversely any pair from a selector agrees at some essential coordinate; otherwise their essential bits would be complementary. A selector has at least one essential coordinate.
+
+Choose one essential coordinate per factor and the two corresponding local words. Fill free coordinates oppositely. The resulting full pair agrees precisely at those $k$ coordinates, so their set is a $k$-interval. Fix the $k-1$ choices from the other factors. At most two distinct cyclic $k$-intervals can contain that $(k-1)$-set: when $k\le\ell-2$ a different interval sharing $k-1$ positions with a given one must be one adjacent shift, and the two possible shifts omit different endpoints; when $k=\ell-1$ the same assertion follows from the singleton complements; for $k=\ell$ there is only one interval. Each possible essential coordinate in the remaining factor gives a different such interval, so there are at most two essential coordinates. A Boolean function choosing one representative of each complementary pair and depending on at most two bits must fix one bit (in two bits the four possible selector choices are the four one-bit conditions). This applies independently to all factors, and their fixed positions form an interval.
+\end{proof}
+
+Write $\ell=mk+r$ with $0\le r<k$. Form $k$ residue groups
+\[
+ W_i=\{i,i+k,\ldots,i+(m-1)k\}\quad(0\le i<k),
+\]
+and $r$ singleton tail groups $W_{k+j}=\{mk+j\}$. Let $q=k+r$. Every original cyclic $k$-interval maps to a cyclic $k$-interval of distinct groups in the $q$-cycle: in the repeated residue portion it sees one of each residue, and at the tail it follows the consecutive group labels. The family therefore satisfies coarse cyclic agreement. If $r=0$, it agrees in every coarse group; equality forces independent selectors (each local projection has at most half the words, and their product must attain the bound). Lemma~\ref{lem:pivot} finishes this case.
+
+Suppose $r>0$. In the $q$-cube, a difference set between any two admissible orientation words is contained in a cyclic $r$-interval. If two coordinates at cyclic distance between $r$ and $k$ are both nonconstant, their two-bit projection must contain a complementary pair, impossible. Thus if $U$ denotes the nonconstant coordinates, $U$ and $U+[r,k]$ are disjoint. Any nonempty proper cyclic set grows by at least one under addition of $\{0,1\}$, hence
+\[
+ |U+[r,k]|\ge \min(q,|U|+k-r),\qquad |U|\le r.
+\]
+This gives the sharp $2^r$ bound in each coarse orbit. Equality forces $|U|=r$ and every word on $U$ to be present. Moreover there is equality in the consecutive expansion; since $k-r\ge1$, already $|U+\{0,1\}|=|U|+1$. The number of cyclic components of a proper set is this increment, so $U$ is a single interval and its complement is a fixed $k$-interval. All coarse orbits of a global equality family are therefore complete interval faces.
+
+For $r\ge2$ we have $q\ge5$, $k\le q-2$. Apply Lemma~\ref{lem:factor} on the coarse groups and then Lemma~\ref{lem:pivot} on the original singleton positions.
+
+We give the remaining $r=1$ argument. Each coarse face is a cube edge, and the quotient input on the singleton tail group $W_k$ is constant. A non-tail group $W_h$ has its occurrences spaced $k$ apart, with one wraparound gap of $k+1$. The only original $k$-interval disjoint from $W_h$ is the $k$ positions in this one larger gap; it requires one specific coordinate of every other group. The local restrictions for two edge centers follow from Lemma~\ref{lem:edge}'s diameter-one condition: on a change of input $i$, distinct free labels must be $i$ and another label $j$; if both free labels are $i$, at most one other prescribed bit can change; in all other cases common fixed bits outside $i$ do not change.
+
+If a label changes between two non-tail labels $i,j$ on an update of $i$, choose the free orientation on $W_j$ so the pair disagrees throughout that group. Only its unique avoiding interval could witness fine agreement. Choose the free orientation on $W_i$ to disagree at the required coordinate of that interval. This is possible independently and gives a contradiction. Thus every label switch is between the updated input and the tail. The predicate that a fixed non-tail label $j$ is free depends only on input $j$; at most one non-tail label can occur, as distinct such predicates could be made true simultaneously in the product of inputs.
+
+If both free labels equal a non-tail $i$ during its update, a fixed bit flipping at another non-tail $h$ would make the pair disagree throughout $W_h$. Again choose the free orientation at $W_i$ to disagree at the unique required fine coordinate. Thus only the tail bit can change. If the only free label is the tail, all non-tail preferred bits are consequently local. Otherwise let $j$ be the possible non-tail free label. All other non-tail preferred bits are local, and the two-bit edge condition on $W_j,W_k$ depends only on their inputs. This gives $k-1$ independent selectors and a selector on $W_j\sqcup W_k$, or $k$ independent non-tail selectors if only the tail is free. Lemma~\ref{lem:pivot} completes singleton rigidity.
+
+Finally return to arbitrary nonempty original blocks. Equality in the sharp orbit bound forces every original orbit to be a maximal singleton family, hence an interval face by the just-proved rigidity if $k\ge2$. Apply Lemma~\ref{lem:factor} for the middle range. If $k=\ell-1$, (I1) and (I2) coincide. If $(\ell,k)=(4,2)$, agreement on an odd and an even block is necessary and sufficient, so equality factors into selectors on the two merged groups. At $k=\ell$ the individual projection-product argument applies, and $k=1$ is the global selector case. All cases attain the stated sharp cardinality. This proves Theorem~\ref{thm:cyc}.
+
+\section{A derivation of the prior diameter equality theorem}\label{sec:prior}
+
+We include an elementary proof of the precise prior result used above, credited to Katona~\cite{katona}, Kleitman~\cite{kleitman} and Frankl~\cite{frankl}. It is not a new claim.
+
+The elementary directed-rank compression recurrence was also indicated in a public proof summary on Prove2Me~\cite{p2m}; the equality proof and all source here were independently rederived. First, for $t=n-2r>0$, a $t$-intersecting collection of subsets of an $n$-point set has at most as many members as the family of all subsets of size at least $n-r$; if $t\ge2$ equality forces that family. Induct on $n$. The cases $r=0$ and $t=1$ are immediate (for $t=1$ use complementary pairs and do not assert uniqueness). Otherwise fix a coordinate $z$ and repeatedly perform size-preserving shifts $i\to z$ whenever the target subset is absent. These preserve $t$-intersection: if exactly one row shifts and the intersection shrinks, the unshifted row had its shifted target present, giving an equally small original intersection. The number of $z$-absent rows strictly decreases at each effective operation. At termination, the absent slice is $(t+1)$-intersecting, since an intersection of exactly $t$ could move a common point into $z$ and violate the condition. The present slice with $z$ removed is $(t-1)$-intersecting. Apply induction on the two slices with radii $r-1,r$, respectively. The top family splits into exactly these bounds.
+
+At equality, the absent slice is its entire top family by induction, as $t+1\ge3$. Every reduced present set $A$ meets all absent sets in at least $t$. Choose $D\subseteq A$ of size $\min(|A|,r-1)$ and take the absent set to be the complement of $D$ on the reduced ground. Thus $|A|-\min(|A|,r-1)\ge t$, implying $|A|\ge n-1-r$. Exact size then gives the full top present slice. The shifted family is the entire top family, and all original rank counts were preserved. This proves the assertion.
+
+For even diameter $2r$, $n\ge2r+2$, ordinary one-coordinate downshifts preserve the diameter and cardinality, and decrease total rank at each effective operation, producing a downset. In a downset $|A\cup B|=\dist(A,B\setminus A)\le2r$. Complementing gives the previous intersection theorem. At equality the compressed family is the radius-$r$ ball about zero.
+
+We undo one downshift when its output is a ball of center $C$. Since the output is downward stable in the shifted coordinate $z$, its center excludes $z$ (otherwise take a boundary $r$-flip set excluding $z$). Below the radius boundary in the projected cube both $z$-orientations are present, above it none, and on the boundary one. This is also true in the original family. Opposite orientations of two disjoint boundary $r$-sets would violate diameter $2r$, so such orientations are equal. The disjointness graph on $r$-sets of an $(n-1)$-point ground is connected when $n-1\ge2r+1$: two sets differing by one exchange have a common disjoint $r$-set, and exchange moves connect the whole rank. Hence all boundary orientations are equal. The original family is the ball centered at $C$ or $C+z$. Iterating proves the even classification.
+
+For odd diameter $2r+1$, $n\ge2r+3$, split words into their two weight-parity classes and delete a fixed coordinate $z$ in each. The deletion is injective on each class, and the projected diameters are at most $2r$. Thus the bound is twice the even ball size in dimension $n-1$. At equality the two projections are radius-$r$ balls with centers $C_0,C_1$. They differ in at most one coordinate; otherwise their cross distance can reach $2r+2$ by \eqref{eq:cross}. If the centers coincide, the original family is a ball with free coordinate $z$. Otherwise they differ at $j$. Write the projected center common off $j$ as $W$, and $t$ for distance of the word from $W$ after removing $j,z$. When $t<r$, all four $j,z$ orientations occur; when $t>r$, none. At $t=r$, membership requires $\delta=p$, where $\delta$ is the disagreement at $j$ with $C_0$ and $p$ is total weight parity. As parity of the word off $j,z$ is $r+|W|$ modulo two, the condition is exactly that the $z$-bit equals $r+|C_0|$ modulo two, independently of the $j$-bit. Therefore the family is a radius-$r$ edge neighborhood with free coordinate $j$. The converse is direct.
+
+\section*{Verification and priority}
+This work arose from AI-assisted mathematical research directed by Jaime Nistal using Codex (OpenAI). Two separate AI reviewers independently checked the complete mathematical proof; this is not human peer review. The companion native Lean source explicitly quantifies arbitrary finite nonempty block types, all admissible $k$, and the printed extremal cardinalities. All 42 project modules have checked successfully, including the credited prerequisite diameter theorem; the 13 printed endpoint axiom lists contain only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The literal original equality statements are \texttt{FSS1986.fss1986\_cyclic\_literal} and \texttt{FSS1986.fss1986\_arbitrary\_literal}. The accompanying portable archive supplies an independent isolated replay record. We found no earlier resolution of the equality-family question in a targeted literature search. This is not an exhaustive novelty guarantee. Chung, Graham, Frankl and Shearer~\cite{cgfs} independently obtained related sharp partition bounds, using the agreement-orbit viewpoint, and treated common-one cyclic interval kernel systems. These earlier results are distinct from the arbitrary-block either-value equality classification here; the singleton size bounds are not claimed as novel. The 1988 follow-up~\cite{sss} and Shastri's 1991 anticluster paper~\cite{shastri} address $t$-valued and generalized translate bounds rather than the present equality classification.
+
+\begin{thebibliography}{9}
+\bibitem{fss} R. J. Faudree, R. H. Schelp and V. T. S\'os, Some intersection theorems on two-valued functions, \emph{Combinatorica} 6 (1986), 327--333. \url{https://real.mtak.hu/110572/1/Faudree1986_Article_SomeIntersectionTheoremsOnTwo-.pdf}
+\bibitem{cgfs} F. R. K. Chung, R. L. Graham, P. Frankl and J. B. Shearer, Some intersection theorems for ordered sets and graphs, \emph{J. Combin. Theory Ser. A} 43 (1986), 23--37. \url{https://mathweb.ucsd.edu/~ronspubs/86_03_intersection.pdf}
+\bibitem{sss} R. H. Schelp, M. Simonovits and V. T. S\'os, Intersection theorems for $t$-valued functions, \emph{European J. Combin.} 9 (1988), 531--536.
+\bibitem{shastri} A. Shastri, Anticlusters and intersecting families of sets and $t$-valued functions, \emph{Ars Combinatoria} 32 (1991), 17--31.
+\bibitem{p2m} Prove2Me, public proof summary for the even-parity Katona bound, \url{https://prove2.me/theorems/7b465856-d968-4f12-af62-4a275e565a44}.
+\bibitem{katona} G. O. H. Katona, Intersection theorems for systems of finite sets, \emph{Acta Math. Acad. Sci. Hungar.} 15 (1964), 329--337.
+\bibitem{kleitman} D. J. Kleitman, On a combinatorial conjecture of Erd\H{o}s, \emph{J. Combin. Theory} 1 (1966), 209--214.
+\bibitem{frankl} P. Frankl, A stability result for families with fixed diameter, \emph{Combin. Probab. Comput.} 26 (2017), 506--516. \url{https://users.renyi.hu/~pfrankl/2016-6.pdf}
+\end{thebibliography}
+\end{document}

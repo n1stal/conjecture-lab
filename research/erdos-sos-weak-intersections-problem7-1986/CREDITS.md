@@ -1,0 +1,4 @@
+# Credit, prior work and scope
+Paul Erdős and Vera T. Sós posed these questions in *Problems and results on intersections of set systems of structural type*, Utilitas Mathematica 29 (1986), 61–70. They did not participate in this work or endorse it. The finite-dimensional elementary sparse-neighborhood independence argument is given in full. N. Alon, M. Krivelevich and B. Sudakov (JCTB 77, 1999, 73–82) provide related stronger local sparsity results; the new proof does not claim their general bound.
+
+Jaime Nistal directed the research. OpenAI Codex contributed to discovery, synthesis, proof writing, Lean implementation and review. Separate AI workers performed independent internal checks; this is not human peer review. A bounded prior-art search does not establish priority. Code in this package is newly written; the externally pinned mathlib and Lean toolchain retain their respective licenses. The historical papers are referenced, not redistributed.
