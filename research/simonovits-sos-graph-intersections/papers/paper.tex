@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\cart}{\mathbin{\vcenter{\hbox{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.58em}\rule{.58em}{0pt}}}}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\LCP}{\operatorname{lcp}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{2em}
+\title{Extremal families with prescribed graph intersections}
+\author{Jaime Nistal \and Codex}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose every pair of graphs in a labelled family on $n$ vertices intersects in $k$ disjoint paths on $k$ vertices each, where $k\ge3$ can vary with the pair. Then the family has $O(n^6)$ members. If instead each pair intersects in a square grid of variable side length, there are $O(n^{17})$ members. These are affirmative answers to Problem~7.1 and the square-grid question in Problem~7.2 of Simonovits and T.~S\'os (1980). The grid argument extends to all fixed-dimensional Cartesian powers of equal paths. The common ingredient is a two-word encoding of a pair intersection: after choosing a monotone subsequence, differences of consecutive edge-incidence vectors have nonpositive pairwise inner products.
+ For tree intersections we show that the logarithm of the maximum family size is asymptotic to $n\log n$. Finally, we construct a fixed class for which the maximum is $O(n^6)$ but the ratio to $n^6$ has finite positive upper limit and zero lower limit. This disproves the power-law assertion of their Problem~7.4.
+ The final union question of their \S6 has a negative answer even for two classes made only of disjoint unions of even cycles: their individual maxima are polynomial, but the maximum family for their union has at least $2^{\lfloor\sqrt n/16384\rfloor}$ members on every sufficiently large host. The same construction yields two polynomial classes whose Cartesian product is not polynomial, in contrast to the square-grid example.
+\end{abstract}
+
+\section{Two intersection problems}
+Write $P_k$ for the path on $k$ vertices. Throughout, graphs are simple and share a fixed labelled vertex set $[n]$. By their intersection we mean the graph of all their common edges, discarding isolated vertices. If $\mathcal H$ is a set of unlabelled graphs, write $f(n,\mathcal H)$ for the maximum size of a family of distinct graphs on $[n]$ in which the intersection of each two distinct members is isomorphic to some member of $\mathcal H$. It does not suffice that the intersection \emph{contains} such a member.
+
+Simonovits and T.~S\'os \cite[p.~312]{ss} asked whether $f$ is bounded by a power of $n$ for each of two particular infinite lists of graphs. It would not suffice to bound the answer separately for each prescribed value of $k$: the parameter may change from pair to pair. We write $m=\binom n2$.
+\begin{theorem}\label{paths}
+Let $L_k$ be the vertex-disjoint union of $k$ copies of $P_k$. Then
+\[
+ f(n,\{L_k:k\ge3\})\le 1+n\binom{n-1}{3}+m(4m+1)^2.
+\]
+\end{theorem}
+\begin{theorem}\label{grids}
+Fix $d\ge2$, and write $Q_{d,k}=P_k^{\times d}$ for the $d$-dimensional Cartesian grid with $k$ vertices on each side. Then
+\[
+ f(n,\{Q_{d,k}:k\ge2\})\le 1+n\binom{n-1}{2d+1}
+       +4\sum_{j=0}^{3}\binom mj+n^{2d^2+2d+1}(4m+1)^2 .
+\]
+In particular the concrete square-grid problem has a polynomial bound. We do not assert that either displayed polynomial has the least possible degree, and the Cartesian-product result at the end of the paper shows that the square-grid conclusion does not extend to general pairs of polynomial classes.
+\end{theorem}
+
+\section{Two words and a rank estimate}
+For finite words $u,v$ over an ordered alphabet, let $\LCP(u,v)$ be the length of their longest common initial segment. The order on words is lexicographic, putting a proper prefix before the longer word.
+
+\begin{lemma}\label{encoding}
+Let $x_1,\ldots,x_s$ be distinct vectors in $\mathbb R^m$. Associate two words $(u_i,v_i)$ to vector $x_i$. Suppose there is a polynomial $\Phi$ in two variables with nonnegative real coefficients such that, whenever $i\ne j$,
+\[
+ \langle x_i,x_j\rangle=
+ \Phi\big(\LCP(u_i,u_j),\LCP(v_i,v_j)\big).
+\]
+No identity is assumed on the diagonal. Then $s\le(4m+1)^2$.
+\end{lemma}
+\begin{proof}
+Order the rows by their first word, breaking ties arbitrarily. Rank their second words in increasing order, again breaking ties. The resulting permutation has an increasing or decreasing subsequence of length $t\ge\sqrt{s}$. Indeed, label each position by the lengths of the longest increasing and decreasing subsequences ending there. These ordered pairs are distinct, since one of the two lengths increases between each earlier and later position. Restrict to a longest such monotone subsequence and use its induced order.
+
+For each nonempty prefix $p$ of a word in the first column, write $z_p$ for the indicator of the positions whose first word begins with $p$. Its support is an interval, since the words are sorted. The same is true of the second-column prefix indicators, even if their column is in reverse order. The matrix of common prefix lengths in each column is the sum of $z_p z_p^{\mathsf T}$ over the corresponding distinct prefixes. Products of entries of these matrices are sums of outer products of interval indicators as well: one multiplies two indicators by intersecting their intervals. The constant term uses the whole interval of positions. Thus evaluating $\Phi$ entrywise gives a matrix $K$ that is a nonnegative linear combination of such outer products and agrees off the diagonal with the Gram matrix of the selected vectors.
+
+Pair consecutive positions and put $h_i=x_{2i}-x_{2i-1}$ for $1\le i\le r=\lfloor t/2\rfloor$, where these indices now run through the selected subsequence. The vectors $h_i$ are nonzero. For $i\ne j$, all four Gram entries in $\langle h_i,h_j\rangle$ are off diagonal. An interval indicator $z$ contributes, up to its nonnegative coefficient,
+\[
+  (z(2i)-z(2i-1))(z(2j)-z(2j-1))\le0 .
+\]
+Indeed an interval indicator has at most one upward and one downward transition, and these are disjoint pairs of positions. It follows that the $h_i$ have nonpositive mutual inner products.
+
+For completeness, normalize them to unit vectors $y_i$ and let $H$ be their Gram matrix. Each off-diagonal entry $h$ lies in $[-1,0]$, hence $h^2\le-h$. Consequently
+\[
+ \mathrm{tr}(H^2)\le r-\sum_{i\ne j}H_{ij}
+      =2r-\left\|\sum_i y_i\right\|^2\le2r .
+\]
+On its nonzero eigenvalues, Cauchy's inequality gives $r^2=(\mathrm{tr}\,H)^2\le\operatorname{rank}(H)\mathrm{tr}(H^2)\le2mr$. This also gives $r\le2m$ when $r=0$. Thus $t\le4m+1$ and $s\le t^2$, as claimed.
+\end{proof}
+
+\section{The path-forest problem}
+Assume $\abs{\F}\ge2$. If a member has a vertex of degree at least three, select three of its incident edges. That labelled star cannot occur in any other member, since intersections have maximum degree two. There are at most $n\binom{n-1}{3}$ such members. Each remaining member has at least one edge, so we can partition these members into at most $m$ classes by a chosen edge.
+
+Within one class fix an orientation $u\to v$ of its edge. Each member has maximum degree two. Starting at $v$ with $u$ as predecessor, record each successive vertex, always taking the unique edge other than the incoming edge. Stop at a path endpoint or, in a cycle, upon returning to $u$ (without traversing the anchor edge again). This is the first word; the second is defined with the opposite orientation. Take distinct members $G,H$ and write $a,b$ for the two common prefix lengths.
+
+The anchor lies in one of the path components of $G\cap H$. In each orientation the common prefix follows that path until its endpoint: at an interior vertex the outgoing edge of the common path is the only possible continuation in either row. At a path endpoint a common next edge would be a further edge of $G\cap H$, which cannot exist. Word termination on closing an anchor cycle cannot prematurely end a common path: traversing the complementary arc back to its anchor endpoint would put the entire cycle in the intersection. Thus the component has precisely $r=1+a+b$ edges. If the entire intersection is $L_k$, then $k=r+1$, so
+\[
+ \abs{E(G)\cap E(H)}=r(r+1)=(1+a+b)(2+a+b).
+\]
+The left side is the inner product of the ordinary $m$-coordinate edge indicators. The polynomial on the right has nonnegative coefficients. Lemma~\ref{encoding} gives at most $(4m+1)^2$ members in each class. Adding the high-degree rows proves Theorem~\ref{paths}.
+
+\section{Recognizing a grid from a ray}
+In $Q_{d,k}$ label the coordinates $0,\ldots,k-1$ in each dimension. A vertex is \emph{interior} if all its coordinates are strictly between the endpoints; equivalently, its grid degree is $2d$. Each simple $4$-cycle in the grid is a unit square: the four coordinate steps must cancel in opposite pairs, and using only one axis forces a vertex to repeat. Two outgoing edges on different axes belong to a square whenever both exist, including at boundary vertices. Two opposite edges on one axis do not.
+
+Remove all members with some vertex of degree at least $2d+1$. As before, each furnishes a private labelled star, accounting for at most $n\binom{n-1}{2d+1}$ members. Let $B_d$ be the graph induced by the sites of $\ell_1$-distance at most two from the origin in $\mathbb Z^d$, with the usual unit edges. It has $1+2d+2d+4\binom d2=2d^2+2d+1$ vertices. Among the remaining members, set aside those containing no copy of $B_d$ even as a subgraph. Pair intersections within this exceptional subfamily must have $k\le4$, since $Q_{d,k}$ for $k\ge5$ contains the radius-two ball around $(2,\ldots,2)$. Their edge counts lie in the three-element set
+\[
+ \Lambda=\{d(k-1)k^{d-1}:k=2,3,4\}.
+\]
+
+Here is a short rank bound for that subfamily. Partition its members into four classes: three specified sizes in $\Lambda$, and sizes outside $\Lambda$. In the fourth class write $p(t)=\prod_{\lambda\in\Lambda}(t-\lambda)$. In the class of size $\lambda$, omit the factor $t-\lambda$, since distinct equal-size members cannot intersect in their whole size. In either case the matrix $p(\langle x_i,x_j\rangle)$ of edge indicators is diagonal and everywhere nonzero on the diagonal. Its rank is at most $\sum_{j=0}^3\binom mj$: expanding powers of the inner product into sums of monomials, and using that edge indicators take only the values zero and one, each resulting column is in the span of indicators that a row contains a given set of at most three edges. This proves the stated bound on the four classes.
+
+Each remaining member contains an embedded $B_d$. Choose its labelled embedding and partition by this choice, obtaining at most $n^{2d^2+2d+1}$ classes. Fix one class with at least two members; a singleton class needs no argument. The same embedded motif, not merely an isomorphic copy, is present in each pair intersection in this class.
+
+\paragraph{The common directions.}
+Consider this motif inside any pair intersection $Q_{d,k}$. At its centre $o$ and at all $2d$ sites adjacent to $o$, the motif supplies $2d$ incident edges. Each such site therefore maps to an interior site of the intersection, and the incident edges exhaust its grid degree. In particular every grid neighbor of the image of $o$ is interior, so $o$ is at distance at least two from every boundary face. At $o$ each pair of perpendicular motif edges belongs to a unit square in $B_d$, and hence maps to a pair on different axes in $Q_{d,k}$. Both sets of incident edges have exactly the same number of unordered perpendicular pairs; the bijection therefore also preserves opposite pairs. Choose a single motif axis once for the class; its two adjacent vertex labels at $o$ remain fixed.
+
+\paragraph{The word of a row.}
+Start at $o$ with the prescribed first edge in one of these signs. If $v$ is the current vertex and $u$ its predecessor, consider all neighbors $w\ne u$ such that the two edges $vu$ and $vw$ occur together in no simple $4$-cycle of the actual row. Continue exactly when there is a unique such $w$ and it has not yet been visited. Record the successive vertex labels after $o$, including the prescribed first neighbor. Do this in each sign. Both words are finite and depend only on the row, not on a partner.
+
+\begin{lemma}\label{ray}
+For two rows in the class, their common prefix length in either sign is exactly the distance from $o$ to the corresponding boundary face in their common grid.
+\end{lemma}
+\begin{proof}
+Reflect and permute the coordinates of their common grid so that the chosen sign points in the increasing first coordinate, and write $x_0$ for the first coordinate of $o$. Every transverse coordinate along the straight ray has distance at least two from both its boundaries.
+
+The common first edge is prescribed. Suppose the ray has arrived after $j\ge1$ steps at a vertex $v$ with first coordinate $x=x_0+j\le k-2$. Then $v$ is interior, so each row has at $v$ exactly the grid neighbors: the grid already supplies the maximum allowed degree $2d$. Perpendicular alternatives occur in grid squares with the incoming edge, so are disallowed. The straight forward edge exists, and cannot occur with the incoming edge in an extra square of either row. Indeed let $u$ be the predecessor of $v$ and let $w$ be its forward neighbor. The vertex $u$ is interior, and each of its neighbors $z\ne v$ is interior as well. For the further backward neighbor this uses $x-2=x_0+j-2\ge1$; for a transverse neighbor it uses the two-site margin. Thus both $u$ and each such $z$ have no additional row neighbors. A hypothetical square $v,u,z,w,v$ would consequently be a grid square through two opposite edges, which is impossible. This proves that the unique eligible continuation in each row is the straight forward neighbor; its first coordinate ensures it is new.
+
+On reaching the boundary, all shared outgoing edges except the incoming edge are perpendicular and already belong to forbidden squares. Thus the words cannot share a further label, whether they stop or take different extra edges. This proves the lemma in the chosen sign and hence in both.
+\end{proof}
+
+If $a,b$ are the two common prefix lengths, Lemma~\ref{ray} gives $a+b=k-1$. The common grid therefore has
+\[
+ \abs{E(G)\cap E(H)}=d(a+b)(a+b+1)^{d-1}
+\]
+edges. This is again a polynomial with nonnegative coefficients. Lemma~\ref{encoding} bounds each motif class by $(4m+1)^2$. Adding the two exceptional subfamilies proves Theorem~\ref{grids}.
+
+
+\section{The logarithmic growth for tree intersections}\label{sec:trees}
+Let $\mathcal T$ be the list of trees with at least one edge. Simonovits and T.~S\'os \cite[Problem~7.3]{ss} ask for the first-order asymptotic of the logarithm of $f(n,\mathcal T)$. Intersections need not span the ambient vertex set.
+\begin{theorem}\label{trees}
+\[
+  \log f(n,\mathcal T)=(1+o(1))\,n\log n .
+\]
+\end{theorem}
+\begin{proof}
+For $2\le b\le n$ fix a tree on $b$ labelled backbone vertices. For each of the $n-b$ other vertices, choose one of the $b$ backbone vertices and attach it by a single edge. This gives $b^{n-b}$ distinct trees. Any two intersect in the backbone together with precisely the leaves whose attachment choices agree, hence in a tree. Taking $b=\lfloor n/\log n\rfloor$ gives the desired logarithmic lower bound.
+
+Conversely, for every graph in an admissible family, retain an arbitrary $n$ of its edges if it has at least that many, and otherwise keep its entire edge set. No two large graphs can receive the same code: then their intersection would have at least $n$ edges, more than a tree on at most $n$ vertices. A small graph cannot share a code with a large graph, and two small graphs with the same code are identical. Thus
+\[
+ f(n,\mathcal T)\le\sum_{j=0}^{n}\binom{\binom n2}{j}
+       \le\sum_{j=0}^n\binom{n^2}{j} \le (en)^n.
+\]
+The last inequality follows, for $n\ge1$, on multiplying the sum by $n^{-n}$ and bounding by $(1+1/n)^{n^2}\le e^n$. Taking logarithms finishes the proof.
+\end{proof}
+
+\section{A polynomial intersection problem without a power law}
+Simonovits and T.~S\'os \cite[Problem~7.4]{ss} ask whether polynomial boundedness of $f(n,\mathcal H)$ ensures a nonzero finite limit after division by a suitable integer power of $n$. The answer is negative. The class in the construction is fixed before $n$ is chosen and is independent of vertex names.
+\begin{theorem}\label{osc}
+There is one isomorphism-invariant class $\mathcal H$ for which
+\[
+ 0=\liminf_{n\to\infty}\frac{f(n,\mathcal H)}{n^6}
+   <\limsup_{n\to\infty}\frac{f(n,\mathcal H)}{n^6}<\infty.
+\]
+In particular no real power of $n$ normalizes $f(n,\mathcal H)$ to a finite positive limit.
+\end{theorem}
+Call a nonempty connected cubic graph a \emph{marker}; cubic means every nonisolated vertex has degree three. Inside a graph of maximum degree three any marker is an entire connected component: all three incident edges of each of its vertices are already present in the marker. In particular two embedded markers in such a graph coincide or have disjoint supports. The \emph{support} of an edge set is its set of nonisolated vertices.
+
+For $t$ a positive multiple of twelve, call a graph a \emph{level-$t$ graph} if its maximum degree is three or less, its support has exactly $2t$ vertices and can be covered by two closed balls of radius $2t$, it has exactly one marker and that marker has $t$ vertices, and the number of edges is one of $3t/2+t-1,\,3t/2+t,\,3t/2+t+1$. All these conditions are invariant under adding or deleting isolated ambient vertices. A disjoint union of a $t$-vertex marker and a connected noncubic $t$-vertex subcubic graph with $t-1$, $t$ or $t+1$ edges is an example. We shall choose an infinite set of levels; $\mathcal H$ will consist of all graphs at the chosen levels.
+
+Here is a rigidity property used twice below. If one level graph is contained in another, its marker sits inside the larger graph, hence agrees with the unique marker there. Thus the levels coincide and the support inclusion is an equality.
+
+\paragraph{Peaks.}
+Fix $b\ge3$ and put $t=12b$. Take a $t$-cycle on one vertex block together with its antipodal matching, a connected cubic graph. On a disjoint block take a fixed path through vertices $0,\ldots,t-1$ in order. In this second block choose six disjoint sets of $b$ vertices each: use indices $2jb,\ldots,(2j+1)b-1$ for $j=0,\ldots,5$. For $j=0,1,2$, choose and add one edge between block $j$ and block $j+3$. This gives $b^6$ different rows. Two distinct rows share at most two of the three extra edges. Their endpoints are in disjoint slots, and the last vertex of the common path remains a leaf. Thus the common second component is connected and noncubic of maximum degree at most three, with one of the three allowed edge counts. The other component is the same marker. Consequently
+\[
+ f(24b,\mathcal H)\ge b^6\qquad\text{whenever }12b\text{ is a chosen level}.
+\]
+
+\paragraph{Global polynomial bound.}
+Remove members of the family having degree at least four at any vertex. Each such member has a private labelled four-star, so at most $n^5$ are removed. In the remaining family $\mathcal A$, associate to each graph the set of its labelled marker components, at most $n$ of them. The lists of any two different graphs have exactly one entry in common: a marker of the intersection gives a component of both; conversely, every common component in the two lists equals that unique marker.
+
+If there is no marker common to all lists, fix one list $R$. For each marker $M$ in $R$ choose a list $T$ not containing it. A row whose list contains $M$ must share a marker $J$ with $T$. Two different such rows cannot share the same $J$, since they already share $M\ne J$. At most $n$ rows therefore contain $M$. Every row except the chosen one shares a marker with $R$, giving $\abs{\mathcal A}\le1+n^2$ (empty and singleton families cause no difficulty). If instead every row contains the same marker, all pair intersections are at one fixed level, with at most three possible edge counts. The finite-intersection-size rank argument of the grid proof gives $\abs{\mathcal A}\le4\sum_{j=0}^{3}\binom mj$. Thus $f(n,\mathcal H)=O(n^6)$ with a constant independent of the chosen levels.
+
+\paragraph{A finite-prefix bound.}
+If only levels $t\le K$ can occur, then for some finite $C(K)$
+\[
+ f(n,\mathcal H)\le C(K)(n+1)^5 .
+\]
+After the same high-degree deletion, fix one remaining anchor graph $R$ and temporarily set it aside. Each common subgraph $H=G\cap R$ is covered on its support by two radius-$2K$ balls in $R$. A closed ball of radius $r$ in a subcubic graph has at most $4^r$ vertices by induction. There are at most $n^2$ choices of the two centres, and for fixed centres at most $2^{(2\cdot4^{2K})^2}$ edge subsets on the two balls. Thus there are at most $O_K(n^2)$ different possible labelled $H$.
+Group the rows $G$ by $H$. Two different rows in the same group meet in a level graph containing $H$, whose support therefore equals that of $H$ by rigidity. Hence edges with at least one endpoint outside that fixed support are private within the group. There are at most $n^2$ rows using any such edge; all others are among at most $2^{(2K)^2}$ subsets of the edges inside the support. After restoring $R$ and the deleted rows, the asserted bound follows.
+
+\paragraph{Choosing the levels.}
+Start with $b_1=3$. After choosing $b_i$, take $b_{i+1}$ greater than both $24b_i$ and $32i\,C(12b_i)$. Use all levels $12b_i$. At the ground size $n_i=b_{i+1}$ no level later than $12b_i$ can occur: the next level would require $24b_{i+1}$ nonisolated vertices. The prefix bound yields $f(n_i,\mathcal H)/n_i^6\le1/i$. The peaks $24b_i$ have ratio at least $24^{-6}$, and the global bound is uniform. These statements prove Theorem~\ref{osc}: any exponent $r<6$ gives an unbounded ratio along the peaks; for $r\ge6$ the ratio tends to zero along the troughs. The construction uses a deliberately sparse list of allowed graphs, as permitted in the question. It does not prescribe the behavior of natural fixed-template families.
+
+\section{Polynomial intersection classes are not closed under union}\label{sec:union}
+In the last question of \cite[\S6, p.~312]{ss}, Simonovits and T.~S\'os ask whether a pair of polynomial classes can have a nonpolynomial union. The coloring argument that motivates the question applies to set intersections. For graphs one must recover the labels in an \emph{arbitrary} ambient family, not merely in subfamilies of a chosen construction. Here is one way to do so with graphs of maximum degree three.
+\begin{theorem}\label{union}
+There exist two fixed isomorphism-invariant graph classes $\mathcal H_0,\mathcal H_1$ with $f(n,\mathcal H_b)\le103(n+1)^5$ for $b=0,1$, such that $f(n,\mathcal H_0\cup\mathcal H_1)$ is not bounded by any polynomial in $n$.
+\end{theorem}
+
+\paragraph{An intersection template.}
+Let $p\ge100000$ be prime, $t=\lfloor p/100000\rfloor$, $N=p^{t+1}$ and $s=p2^p$. Index $N$ witnesses by the polynomials $u$ of degree at most $t$ over $\mathbb F_p$ (including the zero polynomial). On a ground set of $s$ positions $(x,\beta)$, $x\in\mathbb F_p$ and $\beta:\mathbb F_p\to\{0,1\}$, set
+\[
+ A_u=\{(x,\beta):\beta(u(x))=1\},\qquad S_{uv}=A_u\cap A_v\quad(u\ne v).
+\]
+Every event involving the membership bits of $r\le16$ distinct witnesses has density within $0.0012$ of its probability for $r$ independent fair bits. Indeed for all but $\binom r2t\le0.0012p$ values of $x$ their evaluations are distinct and the possible $\beta$ give each of the $2^r$ bit strings equally often. In particular:
+\begin{enumerate}
+\item $|A_u|=s/2$ and $0.24s\le |S_{uv}|\le0.26s$;
+\item distinct unordered pairs of indices give labels with intersection at most $0.14s$ (at least three independent bits must be one);
+\item labels of eight vertex-disjoint witness pairs have union of size at least $0.85s$ (ideal density $1-(3/4)^8$);
+\item labels at a common witness and eight distinct partners cover all but $0.01s$ of the common witness set (ideal uncovered density $2^{-9}$).
+\end{enumerate}
+Choose a two-coloring of the witness pairs in which all monochromatic cliques have at most $s$ vertices. To see existence, put $h=4p^2$. If $N\ge2h$, the probability of a monochromatic complete bipartition on two specified disjoint $h$-sets of witnesses is $2^{1-h^2}$. There are at most $N^{2h}$ ordered choices, and $N\le2^{p^2}$ makes their expected number less than one. If $N<2h$ the claim is immediate. Finally $2h\le s$. Write $I_b$ for the set of labels of color $b$.
+
+\begin{lemma}\label{mono}
+If all complete pair intersections of a family $\mathcal B$ of distinct subsets of $[s]$ lie in $I_b$, then $|\mathcal B|\le100(s+1)$.
+\end{lemma}
+\begin{proof}
+For each $B\in\mathcal B$ form the simple graph $J_B$ of witness pairs $uv$ with $S_{uv}\subseteq B$, irrespective of color. At most one row has size at least $0.85s$, since two such rows intersect in at least $0.70s$. For every other row (3) precludes an eight-edge matching in $J_B$. The endpoints of a maximal matching therefore cover all its edges with at most 14 vertices. If its maximum degree is at most seven, it has at most 98 edges. The witness labels are incomparable by (1)--(2). Consequently the rows containing one fixed label have exactly that label as each pair intersection, and their parts outside it are disjoint. There are at most $s+1$ such rows. Fixing $B$, every other row belongs to one of the at most 98 groups specified by the labels it shares with $B$, proving the bound in this case.
+
+Otherwise every row except the possible large row has an index $u$ incident with at least eight of its labels. By (4), $B$ misses at most $0.01s$ of $A_u$. Different rows choose different indices, since two choosing $u$ would intersect in at least $0.48s$. Rows choosing $u,v$ have an intersection that contains at least $0.22s$ points of $S_{uv}$ by (1). As their intersection is itself an allowed label, (2) identifies it as $S_{uv}$, of color $b$. The chosen indices form a monochromatic clique, so the total is at most $s+1$.
+\end{proof}
+
+\paragraph{A graph that remembers its labels.}
+Put $L=4s-2$. Start with $L$ disjoint triangles identified by indices $0,\ldots,L-1$, with vertices $(i,0),(i,1),(i,2)$ in triangle $i$. Join $(i,0)$ to $(i+1,1)$ for $0\le i<L-1$. Introduce a vertex adjacent to the two unused end vertices $(0,1),(L-1,0)$. Introduce one further vertex for each of the following distinct pairs of triangle indices:
+\[
+ \{0,1\},\quad \{L-1,2\},\quad \{3,4\},\{5,6\},\ldots,\{L-3,L-2\}.
+\]
+For a pair $\{i,j\}$ join its new vertex to $(i,2)$ and $(j,2)$. The $2s$ vertices just introduced are the \emph{ports}; the $3L$ original vertices are the \emph{core}. All core vertices have degree three, and each port has degree two and is attached to two different triangles. Fix a perfect matching of the ports, and label its $s$ edges by $[s]$. Write $H_s(T)$ for the resulting backbone together with precisely the matching edges labelled by $T\subseteq[s]$. Its support has $14s-6$ vertices.
+
+If $H_s(T)$ occurs even as a subgraph of a graph $G$ of maximum degree three, all edges incident with the core have already been specified, since its vertices are saturated. A port cannot lie in any triangle of $G$: it has at most one additional neighbor, its two core neighbors belong to different triangles and are not adjacent, and the other two neighbors of each of those core vertices are its saturated triangle mates, not adjacent to that same port. Thus the core is exactly the connected component of the graph induced on the triangle-containing vertices of $G$ that contains a chosen core vertex. All its incident edges recover the labelled backbone. Within a core its triangles are exactly the prescribed ones, since the edges between triangles form a matching joining consecutive blocks. On contracting the triangles the core becomes a path, whose only automorphisms are the identity and reversal. But reversal sends the port incidence $\{0,1\}$ to the absent pair $\{L-1,L-2\}$. With the triangle indices fixed, each port is fixed by its distinct pair of incident triangles, including the end pair $\{0,L-1\}$. The core vertices are then distinguished within their triangle by the outside port or neighboring triangle they meet. Consequently even if two copies have been recognized independently, a shared backbone gives exactly the \emph{same} labelling of the matching, and its size gives the same $s$.
+
+\paragraph{The two classes.}
+Use all sufficiently large primes $p$, choosing a coloring as above for each. Let $\mathcal H_b$ consist of the isomorphism classes of all $H_s(S_{uv})$ for witness edges of color $b$ at these levels. Consider any graph family $\mathcal F$ with all its pair intersections in $\mathcal H_b$. A row having a vertex of degree at least four has a private four-star; remove at most $n^5$ such rows. Set one remaining reference row $R$ aside. For every other row $G$, choose one core vertex $x$ in $G\cap R$ and group the rows by $x$, using at most $n$ groups.
+
+In one group, recovery in $R$ identifies the same core component at $x$ for each row, thus also the same $s$ and labelled backbone. Any pair of group rows meets in an allowed graph containing that backbone. Its own copy has $x$ as a core vertex (the common triangle is present); recovery in either row then gives back the same core and all its incident edges. Rigidity identifies its matching labels. Thus a row having any edge outside this backbone and matching has such an edge privately within its group. This accounts for at most $\binom n2$ rows per group. The remaining rows are exactly the backbone with distinct subsets of the matching, whose pair intersections have labels in $I_b$. By Lemma~\ref{mono} there are at most $100(s+1)\le100(n+1)$ of them. Summation gives
+\[
+ f(n,\mathcal H_b)\le n^5+1+n\{\tbinom n2+100(n+1)\}\le103(n+1)^5 .
+\]
+The empty and singleton families obey the same bound.
+
+Conversely, on $n=14p2^p-6$ labelled vertices use every $H_s(A_u)$. The witnesses are distinct by (1). Every pair meets in precisely the backbone with matching subset $S_{uv}$, so all $p^{t+1}$ rows are allowed for $\mathcal H_0\cup\mathcal H_1$. Since $\log(p^{t+1})/\log(14p2^p)\to\infty$ as primes $p\to\infty$, no polynomial envelope is possible. This proves Theorem~\ref{union}. The negative result concerns unrestricted graph classes as in the original question; neither class is claimed to be hereditary.
+
+
+\section{The union counterexample using only even cycles}\label{even}
+The negative answer to the union question does not require a rigid graph with vertices of degree three. The next result uses only unions of cycles, and gives a uniform quantitative lower bound for every sufficiently large host.
+\begin{theorem}\label{cyc}
+There are two fixed classes $\mathcal C_0,\mathcal C_1$ consisting entirely of disjoint unions of even cycles such that
+\[
+ f(n,\mathcal C_b)\le 8(n+1)^6\quad(b=0,1),\qquad
+ f(n,\mathcal C_0\cup\mathcal C_1)\ge 2^{\lfloor\sqrt n/16384\rfloor}
+\]
+for all sufficiently large $n$ in the second inequality. The individual upper bounds apply to \emph{arbitrary} simple graphs as family members.
+\end{theorem}
+
+\paragraph{Codes with identifiable intersections.}
+At level $q\ge0$ set $L=4\cdot2^q$, $Q=4096$, $s=QL$ and $N=2^{2L}$. There are at least $N$ words of length $L$ on $Q$ letters so that distinct words agree at fewer than $L/4$ positions. Indeed, choose a maximal code with this property. For each chosen word, the number of words agreeing with it in at least $L/4$ positions is at most $2^L Q^{3L/4}$, by selecting positions of agreement. These sets cover all $Q^L$ words, so the code has size at least $Q^{L/4}/2^L=2^{2L}$. Use exactly $N$ codewords.
+
+Index the $s$ coordinates by position-letter pairs $(v,y)$ and put $A_i=\{(v,y):y\ne i(v)\}$ for codeword $i$. The intersection $A(J)=\bigcap_{i\in J}A_i$ identifies $J$ among subsets of at most four witnesses (use $A(\varnothing)=[s]$). For if $i\notin J$, there is a position $v$ where $i$ differs from all codewords in $J$: all its agreements with these codewords together cover fewer than $L$ positions. The coordinate $(v,i(v))$ belongs to $A(J)$ but not $A_i$. Write $S_{ij}=A(\{i,j\})$. Choose a two-coloring of witness pairs with monochromatic clique number at most $s$. For instance, the expected number of monochromatic $t$-cliques in a random coloring is at most $2N^t2^{-\binom t2}$; use $t=8L+2\le s$.
+
+For $0\le j<s$ prescribe the even length $\ell_{s,j}=2(s+j+4)$. These lengths are distinct not only within a level but also across levels, since successive $s$ double. Let $D_s(T)$ have one cycle of each prescribed length and an additional cycle at coordinate $j$ exactly when $j\in T$, all cycles vertex-disjoint. Define $\mathcal C_b$ to consist of the isomorphism classes of $D_s(S_{ij})$ for all levels and all witness pairs of color $b$. The classes are disjoint since the lengths identify the level and the label identifies its witness pair.
+
+\paragraph{A triangle constraint.}
+Suppose pairs of distinct rows in a complete graph carry labels $e_{AB}$ which are two-element sets of witness indices, all of color $b$. Suppose for each triple of distinct rows
+\[
+ e_{AB}\cup e_{AC}=e_{AB}\cup e_{BC}=e_{AC}\cup e_{BC}.             \tag{*}
+\]
+Then either all labels are the same, there are at most four rows, or all row labels arise as the edges of an injectively labelled witness clique of color $b$. To verify this, equal edges in a triangle force the third to equal both. Distinct edges on a triangle cannot be disjoint (the third would have to contain both), and $xy,xz$ uniquely force the third edge $yz$. Start from a nonconstant row triangle, naming its vertices $X,Y,Z$ so that the labels on $XY,XZ,YZ$ are $xy,xz,yz$ respectively. Such a triangle exists unless all labels agree. For another row $U$ the label on $XU$ meets $xy$ and $xz$, but cannot equal either: equality to $xy$, for instance, gives $YU=xy$ and $ZU=yz$, contradicting the repeated-label rule on $UYZ$. Thus either $XU=xw$ with $w\notin\{x,y,z\}$, giving $YU=yw,ZU=zw$, or $XU=yz$, giving $YU=xz,ZU=xy$. In this latter case there cannot be a fifth row: a new $xw$ would be disjoint from $yz$ at $X$, and two rows of the latter type would force their joining edge both to be $yz$ (at $X$) and $xz$ (at $Y$). Otherwise each new $w$ is distinct by the repeated-label rule at $X,Y$, and triangle consistency forces the edge between two new rows to be $ww'$. This proves the assertion.
+
+\paragraph{An arbitrary monochromatic family.}
+A high-degree row, containing a vertex of degree at least three, has a private three-star. Charge at most $n^4$ such rows and remove them. In the remaining graph rows, of maximum degree two, call any entire labelled cycle component an \emph{atom}. All distinct atoms across these rows are edge-disjoint: if two rows share an edge, their whole intersection covers it by a cycle, and every vertex of that cycle is saturated in both rows. The cycle component in both rows is therefore the same. The global number of atoms is at most $n^2$.
+
+Remove next every row having three different atoms of any one length. A chosen triple of these atoms is private to that row, since a permitted intersection contains at most two cycles of each length. At most $n^6$ such rows are removed. From the remaining family set aside a reference row $R$ (unless empty). For every other row select one actual cycle in its intersection with $R$, and group by this labelled cycle. There are at most $n$ groups. Every pair intersection within one group contains its fixed cycle, whose length identifies a single level. If the group is nonsingleton, $s\le n$ since the intersection itself has at least $s$ disjoint cycles.
+
+For every row $G$ of that group, let $B_{G,j}$ be the set of its cycle atoms of length $\ell_{s,j}$, of cardinality at most two by deletion. Within the group write $T_{GH}=S_{e_{GH}}$ for the optional-coordinate label of the whole intersection $G\cap H$. Thus $j\in T_{GH}$ if and only if $B_{G,j}=B_{H,j}$ is a two-element set. It follows that $T_{GH}\cap T_{GK}=T_{GH}\cap T_{HK}=T_{GK}\cap T_{HK}$: membership in any of these intersections says that all three atom sets are the same two-element set. These intersections are precisely the $A(J)$ for the three unions of witness pairs. Their identifiability proves (*).
+
+Unless all payloads are one pair, the group has size at most $\max(4,s)$ by the triangle argument and the witness clique bound. If all payloads agree, every two distinct graph rows intersect in a fixed number $k$ of edges. At most one row has exactly $k$ edges (it is contained in every other), and none has fewer, provided the group has at least two rows. For all remaining rows the Gram matrix of their edge vectors equals $\mathrm{diag}(|G|-k)+k\mathbf 1\mathbf 1^\mathsf T$, positive definite. There are therefore at most $\binom n2+1$ rows in this case. The $n$ groups together with the three earlier charges yield the stated upper bound.
+
+\paragraph{Witnesses on every large host.}
+On $n_s=2s(4s+8)$ vertices reserve two disjoint blocks of $4s+8$ vertices per coordinate. In each block fix a cycle of the prescribed length, ignoring unused vertices. For each codeword $i$ take every first cycle and the second cycle on precisely $A_i$. These $N$ rows are distinct, and their complete pair intersections are precisely the fixed labelled realizations of $D_s(S_{ij})$. For every $n\ge n_{s_0}$ choose the last level with $n_s\le n$ and add isolated vertices. At the next level $s'=2s$ we have $n<n_{2s}=4s(8s+8)\le64s^2$, since $s\ge1$. Therefore $\sqrt n/16384\le8s/16384=2L$, and $N=2^{2L}$ proves the lower bound. No assumption of hereditary closure, connectivity of all targets, or cubic structure is needed in this example.
+
+\section{Why the grid bound does not imply Cartesian-product closure}
+For fixed classes $\mathcal L,\mathcal M$, let $\mathcal L\cart\mathcal M$ denote all ordinary Cartesian products $P\cart Q$, where $P\in\mathcal L$ and $Q\in\mathcal M$. Two vertices of such a product are adjacent if and only if one coordinate is unchanged and the other traverses an edge. Alongside their square-grid example, Simonovits and T.~S\'os asked which graph products preserve polynomial growth. The following gives a negative answer for this particular product operator. It does not classify graph products.
+
+\begin{corollary}
+There exist two fixed graph classes $\mathcal L,\mathcal M$, each consisting only of bipartite graphs of maximum degree at most two, for which $f(n,\mathcal L)$ and $f(n,\mathcal M)$ are bounded by polynomials, whereas for all sufficiently large $n$,
+\[
+ f(n,\mathcal L\cart\mathcal M)\ \ge\
+ 2^{\lfloor\sqrt{\lfloor n/2\rfloor}/16384\rfloor}.
+\]
+\end{corollary}
+\begin{proof}
+First, adjoining the single-edge graph $K_2$ preserves polynomial growth. A family on $n$ vertices has at most $1+\binom n2$ distinct rows with at most one edge. From every other row, designate two distinct edges. Within each of the $O(n^4)$ groups with the same designation, no two rows intersect in just $K_2$, so the original polynomial bound applies.
+
+Apply this observation to $\mathcal L=\mathcal C_0\cup\{K_2\}$ and $\mathcal M=\mathcal C_1\cup\{K_2\}$, using the two fixed even-cycle classes of the preceding section. In its construction the witness rows $G_i$ consist of selected components of the same disjoint bank of cycles. Consequently their nonisolated supports obey
+\[
+ \operatorname{supp}(G_i)\cap\operatorname{supp}(G_j)
+    =\operatorname{supp}(G_i\cap G_j).
+\]
+This identity would not hold for arbitrary graph rows. On two layers of the common host, place a copy of every edge of $G_i$ in each layer, joining corresponding vertices vertically exactly on $\operatorname{supp}(G_i)$. A fixed horizontal layer recovers $G_i$, so the lifted rows are distinct. Their complete intersection is exactly the prism $(G_i\cap G_j)\cart K_2$, including precisely the correct vertical matching by the displayed identity. If the intersection is in $\mathcal C_0$ it supplies the first factor; if it is in $\mathcal C_1$ interchange the two factors. Now apply the preceding lower bound on $\lfloor n/2\rfloor$ vertices and pad with isolated vertices.
+\end{proof}
+
+\paragraph{Scope and provenance.}
+The historical questions and strong-intersection convention are due to Simonovits and T.~S\'os. The proofs use Erd\H{o}s--Szekeres monotone subsequences, the elementary obtuse-vector bound, and the finite-intersection-size polynomial method as indicated above. They do not give optimal exponents. This manuscript was developed with substantial AI assistance. A bounded literature check is not a certificate of priority.
+\begin{thebibliography}{9}
+\bibitem{ss} M.~Simonovits and V.~T.~S\'os, Intersection theorems on structures, \emph{Annals of Discrete Mathematics} \textbf{6} (1980), 301--313. \href{https://doi.org/10.1016/S0167-5060(08)70715-5}{doi:10.1016/S0167-5060(08)70715-5}.
+\end{thebibliography}
+\end{document}

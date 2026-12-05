@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\setlength{\emergencystretch}{2em}
+\title{Two questions of Simonovits and T. S\'os on arithmetic-progression intersections}
+\author{Jaime Nistal \and Codex}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\mathcal F$ be a family of subsets of an integer interval such that each two distinct members intersect in an arithmetic progression of at least $k$ elements. We answer two questions of Simonovits and T.~S\'os from 1980. First, if every member is a nonprogression and $k\ge2$, then $\abs{\mathcal F}=O(n^{3/2})$, lowering their exponent $5/3$. Second, for all sufficiently large $n$, simultaneously for all $2\le k<n$, every maximum-cardinality family consists entirely of progressions. We prove the latter by replacing nonprogressions with missing intervals and bounding the number of possible arithmetic directions at each exceptional site. We also determine the order of the deficit from $\pi^2n^2/24$ and give a discrete transition at $k=(3-2\sqrt2)n+O(1)$: above it only ordinary intervals maximize, below it ordinary intervals alone never maximize, and at infinitely many ties both kinds of maximizers exist. We do not determine the optimal exponent in the first bound or the finite threshold in the second theorem.
+\end{abstract}
+
+\section{The question}
+
+An arithmetic progression is a set of consecutive sites on an integer lattice: it has the form $\{a,a+d,\ldots,a+(k-1)d\}$ with $d>0$. We insist that the \emph{entire} intersection be a progression; containing a progression does not suffice.
+
+\begin{theorem}\label{t}
+For every $n\ge1$, let $\F$ be a family of distinct subsets of $[n]=\{1,\ldots,n\}$ such that no member is an arithmetic progression. If $S\cap T$ is an arithmetic progression with at least two elements for every distinct $S,T\in\F$, then $\abs\F\le Cn^{3/2}$ for an absolute constant $C$.
+\end{theorem}
+
+Simonovits and T.~S\'os first stated the upper bound $O(n^{5/3}\log^3 n)$ in Theorem~5.2 of their survey~\cite{ss80}, asking in Remark~(ii) whether the power could be lowered. Their subsequent paper~\cite[Theorem~2 and the discussion after (3)]{ss81} gave the proof and repeated the sharpness question. Theorem~\ref{t} lowers that power, simultaneously for every required minimum intersection size $k\ge2$. For $k=1$ the same assertion is false: almost every triple through one fixed point is a nonprogression, yet any two such triples meet in one or two points, hence in a progression. The separate unrestricted extremal question allowing progression members, often studied in the $k=1$ formulation of Erd\H{o}s Problem~272, is not the subject of Theorem~\ref{t}.
+
+\section{A pencil through a pair}
+
+Fix a pair $e=\{a,b\}$ with $a<b$. The \emph{pencil} is the set of members of $\F$ containing $e$. In each such member $S$, retain $a,b$ and every point shared with any other member of the pencil. Call what remains $J_e(S)$, its \emph{shared core}. The discarded parts are pairwise disjoint, and their total size in a pencil is at most $n$. This is a refinement of the determining-triple method used in \cite{ss81,sz99}.
+
+\begin{lemma}\label{pencil}
+For fixed $e=\{a,b\}$ at most $O(\sqrt n)$ members of its pencil have a shared core which is not an arithmetic progression.
+\end{lemma}
+\begin{proof}
+Put $g=b-a$. Pruning does not change the intersection of any two members. Nonprogression cores cannot be identical, and every $z$ of any such core $J$ lies with $a,b$ in an arithmetic progression contained in $J$: for $z$ outside the pair, use any other member sharing $z$. In particular $J$ contains the arithmetic hull of $a,b,z$, the progression between their extremes whose step is $\gcd(b-a,z-a)$.
+
+For $m\mid g$, let $G_m$ be the full $(m+1)$-point grid from $a$ to $b$. With $J$ fixed, write $D=\{m:G_m\subseteq J\}$. This is a divisor downset, and $J\cap[a,b]$ is the union of its grids. If $D$ is not the set of all divisors of one integer, it is not closed under least common multiples. Choose $u,v\in D$ with $\ell=\mathrm{lcm}(u,v)\notin D$. No other nonprogression core can have the same pair $u,v$ as a chosen witness: the intersection of those cores would be an arithmetic progression containing $G_u,G_v$, hence containing $G_\ell$. This accounts for at most $\tau(g)^2$ cores, where $\tau$ is the divisor function.
+
+Otherwise $D$ consists of the divisors of $m$, and put $d=g/m$. Every point of $J$ is congruent to $a$ modulo $d$, since its hull with $a,b$ includes the anchor grid of denominator $g/\gcd(g,z-a)$, a divisor of $m$. In particular $a+d$ belongs to $J$. There is some $z\in J$ such that the complete $d$-grid between the extremes of $\{a,a+d,z\}$ is \emph{not} contained in $J$; otherwise $J$ would be an interval on this lattice. Choose an arithmetic progression in $J$ containing $a,b,z$. Its step $d'$ divides $g$. Assign to this core the code $(d,d',\operatorname{side}_a(z))$. If two distinct cores share a code, choose the $z$ nearer to $a$. The progression assigned to the farther point contains the nearer one: they are on the same side and both on the $d'$-grid through $a$. The two cores now share $a,a+d,z$ and their intersection must contain the missing $d$-grid, a contradiction. This accounts for at most $2\tau(g)^2$ further cores.
+
+Finally $\tau(g)\ll g^{1/4}$. Indeed $j+1\le 2^j\le p^{j/4}$ for every prime $p\ge16$, and for each of the finitely many smaller primes the ratio $(j+1)/p^{j/4}$ is bounded. Multiplying over prime powers gives the estimate. Thus $\tau(g)^2=O(\sqrt n)$ as claimed.
+\end{proof}
+
+\section{Long progressions and their directions}
+
+For $S\in\F$ choose a longest progression $P_S\subset S$ and put $s=\abs S$. Call $S$ \emph{near} if $\abs{P_S}>9s/10$, and \emph{diffuse} otherwise. The exterior $Z_S=S\setminus P_S$ is always nonempty.
+
+\begin{lemma}\label{dir}
+If $D$ is a set of distinct positive integers such that $d/\gcd(d,e)\le H$ for every $d,e\in D$, then $\abs D=O(H)$.
+\end{lemma}
+\begin{proof}
+Choose a prime $p$ with $H<p\le 2\lceil H\rceil+2$ by Bertrand's postulate. All members have the same $p$-adic valuation, since otherwise one of the reduced quotients is divisible by $p$. Divide every member by this common prime power. Reduction modulo $p$ is now injective on the normalized set: equal residues give equal residues after cancelling the (invertible) gcd of the two integers, but the resulting positive numerator and denominator are both smaller than $p$. Hence they equal one another.
+\end{proof}
+
+Consider a dyadic band $h\le s<2h$ with $h\ge64$. For a near member its progression has step $d\le2n/h$. For fixed $d$ and residue modulo $d$, number the sites in $[n]$ in native order. Group progressions according to which consecutive bin of $h/8$ sites contains the leftmost site. All progressions in a bucket lie in a window $W$ of at most $3h$ native sites.
+
+\begin{lemma}\label{buckets}
+Within a bucket the exteriors $Z_S$ are pairwise disjoint. If a bucket is called heavy when it has more than $4h$ members, there are $O(1)$ heavy buckets per step and $O(h)$ heavy steps.
+\end{lemma}
+\begin{proof}
+Two progressions in the same bucket have a common run of more than $.9h-h/8>.77h$ consecutive native sites. A point common to both exteriors would force the AP intersection to contain this run and that point. Its step must divide $d$. A proper divisor inserts at least one exterior site into every gap of the run, but each exterior has size $<.2h$. At step $d$ the purported common point would force the native extension of each maximal progression toward it. Neither is possible. Thus exteriors are disjoint, and there are at most $n$ members in the bucket.
+
+The windows of any two heavy buckets have at least two sites in common. Choose $S$ in the first with $Z_S$ disjoint from the second window; fewer than $4h$ disjoint exteriors can hit that window. Choose $T$ in the second with $Z_T$ disjoint from all of $S$, again possible since $\abs S<2h$. The two or more points of $S\cap T$ then belong to both windows. For a fixed step $d$, all heavy windows consequently have the same residue and contain a common native point, by the interval property. Since their start bins have spacing $h/8$, at most $25$ such bins occur. For two distinct heavy steps $d,e$, the difference between two common window points is a positive multiple of $\mathrm{lcm}(d,e)$; it spans fewer than $3h$ native steps in each window. Thus $d/\gcd(d,e)$ and $e/\gcd(d,e)$ are both less than $3h$, and Lemma~\ref{dir} bounds the number of heavy directions.
+\end{proof}
+
+\section{Proof of the bound}
+
+First count diffuse members of size at least $\sqrt n$. For each of their at least $\binom{\lceil\sqrt n\rceil}{2}$ anchor pairs, either the shared core is nonprogressive, or at least $\sqrt n/10$ points have been discarded, since every contained progression has length at most $.9s$. For fixed anchors there are $O(\sqrt n)$ members of the first sort by Lemma~\ref{pencil}, and at most $10\sqrt n$ of the second by the disjoint-tip bound. Double counting over fewer than $n^2$ anchor pairs gives $O(n^{3/2})$ large diffuse members. Bounded $n$ can be absorbed in the absolute constant.
+
+For large near members, fix a band $h$. For each step $d$ there are at most $8n/h+d$ start bins over all residues, so the light buckets have $O(n)$ members. The heavy ones have $O(n)$ members per step too, by Lemma~\ref{buckets}. Summing over $d\le2n/h$ costs $O(n^2/h)$. The dyadic sum for $h\ge\sqrt n/2$ is $O(n^{3/2})$.
+
+If the family is nonempty, choose a smallest member $R$, of size $r$. When $r\le128$, every member except possibly $R$ can be assigned a pair of $R\cap S$. Any fixed pencil has at most $n+O(\sqrt n)$ members: each non-exceptional member has a progression core and must have lost a tip, as it is not itself progressive. Thus $O(n)$ suffices. We may suppose $r>128$ and that some small members remain, so $r<\sqrt n$.
+
+Consider small diffuse members and small near members for which $P_S$ misses $R$. Assign each a pair from $R\cap S$; $R$ itself may be omitted and counted separately. Unless the shared core $J$ is an exception or cost at least $r/20$ disjoint tips, $J$ is a progression of size $>.95s$. This is impossible for a diffuse member. For a near member $\abs{J\cap P_S}>.85s$, more than half the length of either progression rounded up. Progressions with different steps cannot have this large an overlap: their common points have step a multiple of the larger lcm, at least twice the smaller native step. Hence $J,P_S$ overlap on the same lattice. As $J$ contains the two assigned anchors outside $P_S$, their union contradicts maximality of $P_S$. These small members therefore number at most
+\[
+  \binom r2\bigl(O(\sqrt n)+20n/r\bigr)=O(n^{3/2}).
+\]
+
+Finally suppose $S$ is small and near and $P_S$ meets $R$. In one nonempty dyadic band we have $r<2h$ and $h<\sqrt n$. For fixed $d$, each site of $R$ determines a residue and at most $18$ eligible start bins, since the leftmost site of any such progression lies within $2h$ native sites to its left. Light buckets thus give $O(rh)$ members per step, or $O(nr)=O(nh)$ members over all steps. Heavy buckets give $O(nh)$ members per band by Lemma~\ref{buckets} itself. Summing $O(nh)$ over dyadic $h<\sqrt n$ completes the proof of Theorem~\ref{t}.
+
+The linear lower bound from nonprogressive triples through $\{1,2\}$ leaves the optimal growth rate open.
+
+
+\section{Extremal families when the intersection has at least two points}
+
+We turn to the related question in the same survey~\cite[\S5]{ss80}, repeated as Problem~2 in~\cite{ss81}, by Szab\'o~\cite[\S6]{sz99}, and by Yang~\cite[\S7]{yang}. Now progression members are allowed. A family is \emph{extremal} if no admissible family on the same ground set has more members.
+
+\begin{theorem}\label{pure}
+For each fixed $k\ge2$ there exists $n_k$ such that, for $n\ge n_k$, every extremal family of subsets of $[n]$ whose pairwise intersections are progressions of length at least $k$ consists entirely of arithmetic progressions.
+\end{theorem}
+
+The assertion is deliberately eventual. At $k=2,n=4$, the four triples form an extremal family, including two nonprogressions. Indeed a two-element member forces every member to contain it, leaving at most four choices. Without a two-element member, the only candidates in a family of at least two are the four triples and the whole set, which is incompatible with the nonprogression triples. Theorem~\ref{pure} does not give the exact maximum or classify every possible family of progressions. Theorem~\ref{t} and Theorem~\ref{pure} are not the unrestricted one-point-intersection problem.
+
+\paragraph{Directional saturation.}
+Fix $k$ and take $n$ sufficiently large in terms of $k$. In an extremal family write $\mathcal A$ for the progression members, $\mathcal C$ for the others and $a_d$ for the number of members of exact step $d$. All rows have at least $k$ points. Theorem~\ref{t} gives $\abs{\mathcal C}=O(n^{3/2})$. For fixed $d$ the rows counted by $a_d$ belong to one residue class (any two meet) and, as intervals in native lattice order, they all share a common site. Counting left and right endpoints gives
+\[
+   a_d\le U_d:=\frac{(n/d+2)^2}4 .
+\]
+Indeed the number of available sites is at most $\lceil n/d\rceil$, and one plus this number bounds the sum of the two endpoint counts. We need the following quantitative strengthening of near-saturation:
+\begin{equation}\label{satur}
+  \sum_{d=1}^{n-1}(U_d-a_d)\le Bn^{3/2},\qquad B=B(k).
+\end{equation}
+For completeness, take $D_0=\lfloor\sqrt{n/(8k)}\rfloor$, $c=\lfloor(n+1)/2\rfloor$, and the progressions $\{c+jd:-L\le j\le R\}\subset[n]$ with $1\le d\le D_0$, $L,R\ge(k-1)d$ and $\max(L,R)\ge(k-1)D_0$. For $d<e$, the $d$-row extends at least $(k-1)e$ native steps on some side and the $e$-row extends at least $(k-1)d$ on both sides. They therefore share $k$ sites in steps $de$. The equal-step case is immediate, and the entire intersection of two intersecting progressions is itself a progression. The unrestricted endpoint rectangle for step $d$ has $n^2/(4d^2)+O(n/d+1)$ cells. The two forbidden strips cost $O_k(n+d)$ cells, and the doubly short square costs $O_k(D_0^2)$ more. Summing to $D_0$, and using $\sum_{d>D_0}d^{-2}\le1/D_0$, gives at least $\sum_{d<n}U_d-O_k(n^{3/2})$ distinct admissible progressions. Extremality, followed by subtraction of the $O(n^{3/2})$ nonprogressions, proves~\eqref{satur}.
+
+\paragraph{Exchange and localization.}
+The unit-step rows share an adjacent pair $c,c+1$: the intervals with largest left and smallest right endpoint meet in at least $k$. Let $\mathcal R=\{(u,v):1\le u\le c<c+1\le v\le n\}$. This rectangle contains the endpoint pairs of all unit rows. It has $c(n-c)\le n^2/4$ cells; by~\eqref{satur} only $O_k(n^{3/2})$ are missing and $c=n/2+O_k(n^{3/4})$. Thus there is a member $U=[u,v]$ with $n/4\le u\le n/3$ and $2n/3\le v\le3n/4$. Let $t$ count the unit intervals containing $U$ that do not belong to $\F$. They can all replace $\mathcal C$ simultaneously: each meets every original progression member in at least $k$ points because $U$ does (also when that member is $U$), the intersection is a progression, and the new members all contain $U$. Consequently
+\begin{equation}\label{exchange} t\le\abs{\mathcal C}=O(n^{3/2}).\end{equation}
+
+For $S\in\mathcal C$, the trace $S\cap U$ is a progression of some positive step $d$. Extend it maximally in $S$ as a contiguous progression $P$ on that same lattice. Call points of $S\setminus P$ anomalies. At least one exists. Every interval $I$ containing $U$ and an anomaly $x$ is missing. Otherwise the step of the progression $S\cap I$ divides $d$; a proper divisor inserts a point in $U$ between consecutive sites of $S\cap U$, whereas step $d$ makes $(S\cap I)\cup P$ a contiguous extension of $P$ containing $x$. Both are impossible. If $x<u$ this forbids $x(n-v+1)$ intervals, and if $x>v$ it forbids $u(n-x+1)$. Thus \emph{every} anomaly lies in the same set
+\[
+ X=[1,m]\cup[n-m+1,n],\qquad m=\lfloor4t/n\rfloor=O(\sqrt n).
+\]
+On $J=[m+1,n-m]$ we have $S\cap J=P\cap J$. In particular $[n/4,3n/4]\cap\mathbb Z\subset J$.
+
+\paragraph{Actual strong directions.}
+Call $e$ strong if some member $Q_e\in\mathcal A$ of step $e$ lies entirely in $J$. If $e$ is not strong, each step-$e$ row has an endpoint in $X$. Since these rows lie in one residue class,
+\[
+  a_e\le 2(m/e+1)(n/e+1).
+\]
+Every fixed positive integer $K$ is therefore strong for sufficiently large $n$: otherwise $a_K=O_K(n^{3/2})$ despite $U_K\gg_K n^2$ and~\eqref{satur}. Fix a small constant $\delta>0$ depending on $B$, and let $D=\lfloor\delta\sqrt n\rfloor$. For $e\in[D,2D]$, a nonstrong direction has $a_e=O_\delta(\sqrt n)$, while $U_e\ge n/(16\delta^2)$. For large $n$ its loss is at least $n/(32\delta^2)$. Choosing $\delta<1/(256(B+1))$,~\eqref{satur} shows that the set $E$ of strong directions in this band has at least $D/2$ members.
+
+The core $P$ of any $S\in\mathcal C$ meets each actual strong row $Q_e$ in at least two sites: $Q_e\subset J$ and $S= P$ on $J$. The difference of these sites is divisible by $\mathop{\rm lcm}(d,e)$, whence
+\begin{equation}\label{feas}
+  de\le n\gcd(d,e)\quad(e\in E).
+\end{equation}
+For each strong $e$, the residue of $P$ modulo $d$ is fixed modulo $\gcd(d,e)$ by $Q_e$. In particular, for each $d$ the total number of possible residues is at most $\min\{d/\gcd(d,K),\,n/D\}$ when $K$ is fixed and $n$ sufficiently large.
+
+\begin{lemma}\label{sieve}
+For fixed $\delta>0$, let $D=\lfloor\delta\sqrt n\rfloor$, $E\subset[D,2D]\cap\mathbb Z$, $\abs E\ge D/2$. Write $\mathcal D$ for the positive $d\le n$ obeying~\eqref{feas}. For any $\varepsilon>0$ one can choose a fixed $K$, then $n_0$, such that for $n\ge n_0$, uniformly in $E$,
+\[
+  \sum_{d\in\mathcal D}\min\!\left\{\frac d{\gcd(d,K)},\,\frac nD\right\}
+       (1+\sqrt n/d)\le\varepsilon n.
+\]
+\end{lemma}
+\begin{proof}
+For $d\in [R,2R)$ with $R\ge A\sqrt n$, put $L=RD/n\ge1$. If $d\in\mathcal D$, every $e\in E$ has $\gcd(d,e)\ge L$. Counting multiples of each possible common divisor $g\in[L,2D]$ gives
+\[
+ D/2\le\sum_{\substack{g\mid d\\L\le g\le2D}}(D/g+1)
+  \le3D\sum_{\substack{g\mid d\\g\ge L}}\frac1g.
+\]
+Squaring and summing over $d\le2R$, the number of feasible $d$ in the band is at most
+\[
+ 72R\sum_{g,h\ge L}\frac1{gh\,\mathop{\rm lcm}(g,h)}
+ =72R\sum_{g,h\ge L}\frac{\gcd(g,h)}{g^2h^2}
+ \ll R\,\frac{1+\log(2L)}{L^2}.
+\]
+For the last bound put $g=ta,h=tb$, $t=\gcd(g,h)$, and drop the coprimality of $a,b$. The bound is
+$\sum_{t\ge1}t^{-3}(\sum_{a\ge\max(1,L/t)}a^{-2})^2
+ \ll L^{-2}\sum_{t\le L}1/t+\sum_{t>L}t^{-3}$.
+Each term in the band has weight at most $2n/D$. Since $R=Ln/D$, the contribution is $\ll_\delta n(1+\log(2L))/L$. Summing over dyadically increasing $R$ shows that the large-step contribution is at most $\varepsilon n/2$ for sufficiently large fixed $A$.
+
+For $d\le A\sqrt n$ the contribution is at most
+$(A+1)\sqrt n\sum_{d\le A\sqrt n}1/\gcd(d,K)$.
+Choose fixed squarefree $K$. By the Chinese remainder theorem the mean of $1/\gcd(d,K)$ on a residue period equals
+$\prod_{p\mid K}(1-1/p+1/p^2)$. This can be made arbitrarily small by taking enough primes, since $\sum_p1/p$ diverges. For fixed $K$ the incomplete last period contributes at most $K$ to the sum. Choose $K$ after $A$, then take $n$ sufficiently large. Both estimates are uniform in $E$.
+\end{proof}
+
+\paragraph{A private ticket for each nonprogression.}
+Choose a constant $H$ with $H/12$ larger than the implied deficit constant for $\mathcal R$. There are actual unit rows $V^-$ and $V^+$ of the following shapes: the first starts in $[n/4,n/3]$ and ends in $[c+1,c+H\sqrt n]$; the second starts in $[c-H\sqrt n,c]$ and ends in $[2n/3,3n/4]$. In each case there are more endpoint choices than missing cells. Both intervals are contained in $J$ for large $n$. Put $\ell=c-H\sqrt n$ and $u'=c+H\sqrt n$. Every core $P$ has two sites in $J$ at most $u'$ (from $V^-$) and two sites there at least $\ell$ (from $V^+$). Consequently its contiguous trace $P\cap J$ has adjacent native sites $y,y+d$ with $\ell-d\le y\le u'$. Indeed, if the trace meets $[\ell,u']$, choose a point there and a neighbor; otherwise take the consecutive pair straddling that interval. For a given step and residue at most $2+2H\sqrt n/d$ lower sites $y$ are possible. By Lemma~\ref{sieve}, with the fixed $K$ strong once $n$ is large, the total number of possible pairs $(d,y)$ is $o(n)$ uniformly in $\F$.
+
+Assign to $S\in\mathcal C$ an anomaly $x$ and a pair $(d,y)$ just described. This assignment is injective. Two distinct members with the same triple share $x,y,y+d$. A proper divisor of $d$ as step of their intersection would insert an intermediate site in $J$, where $S$ agrees with its core. Step $d$ would extend $P$ towards $x$ inside $S$. No other step can divide the difference $d$. This proves
+\[
+  \abs{\mathcal C}\le \abs X\,o(n)\le (8t/n)o(n).
+\]
+For sufficiently large $n$ this is incompatible with $t\le\abs{\mathcal C}$ unless $\mathcal C$ is empty. This proves Theorem~\ref{pure}.
+
+
+\section{Uniformity when the minimum intersection size varies}
+
+\begin{theorem}\label{uniform}
+There is an absolute $N$ such that for all $n\ge N$ and \emph{simultaneously} all integers $2\le k<n$, every maximum family in $[n]$ with progression intersections of at least $k$ sites consists entirely of progressions.
+\end{theorem}
+The strict upper limit $k<n$ matters: at $k=n$ no two distinct sets can coexist, and the unique member of a singleton family need not be a progression.
+
+\begin{proof}
+Put $s=k-1$, $x=\sqrt{n/s}$. We refine the estimates preceding Theorem~\ref{pure}, tracking constants absolutely. When $s\le n/32$ the same centered construction, with directions at most $D_0=\lfloor\sqrt{n/(8s)}\rfloor$, takes arm lengths $L,R\ge sd$ with $\max(L,R)\ge sD_0$. For two directions $d\le e$, the $d$-row has an arm of at least $se$ native positions, while both arms of the $e$-row have at least $sd$; in this common direction lie $s+1$ multiples of $de$ about the center. Per direction the two thin discarded strips cost $O(sn)$ choices and the discarded square has at most $s^2D_0^2$ choices. The tail of $\sum_d1/d^2$ costs $O(n^2/D_0)$ and rounding $O(n\log n)$. Thus the total number of missing direction cells is $O(n^{3/2}\sqrt s)=O(n^2/x)$ for any extremizer, where the subfamily of nonprogressions has size $O(n^{3/2})$ by Theorem~\ref{t}. For $s>n/32$ this estimate is trivial. Here and below all constants in these bounds are independent of $k$.
+
+It suffices to exclude a sequence of counterexamples with $s/n\to\alpha\in[0,1]$. First let $\alpha=0$, so $x\to\infty$. The unit rectangle is missing $O(n^2/x)$ cells; its center lies at $n/2+O(n/\sqrt x)$. Choose a broad actual row $U$ exactly as before. Its $t$ missing supersets pay for themselves under replacement, so $t\le|\mathcal C|$, and every anomaly lies in the two fringes of width $m\le4t/n=O(\sqrt n)$. Every fixed positive direction $K$ is strong: its cell budget is $\gg_K n^2$, while the total deficit is $o(n^2)$ and nonstrong rows of that direction number $O_K(n^{3/2})$.
+
+Take $D=\lfloor\delta x\rfloor$ with sufficiently small fixed $\delta>0$. Each nonstrong $e\in[D,2D]$ loses $\gg n^2/(\delta x)^2$ cells: the possible fringe endpoints bound its size by $2(m/e+2)(n/e+1)$, which is $o(n^2/e^2)$ uniformly. Compared with the total $O(n^2/x)$ deficit this leaves at least $D/2$ strong directions in that band. Intersecting a safe $e$-row with one anomalous row on its native $d$-lattice now gives $s+1$ common sites. Their span enforces $de\le x^2\gcd(d,e)$. In the two narrow strips use width $Hn/x=Hsx$ instead of $H\sqrt n$: both contain more cells than the total missing, for large absolute $H$. The resulting number of possible $y$ for each step and residue is at most $2+2Hsx/d\le s(2+2Hx/d)$. Apply the divisor sieve of Lemma~\ref{sieve} at effective size $x^2$ and multiply by $s$. Its elementary proof works with real $x^2$ or with $\lfloor n/s\rfloor$ (the lcm is integral). It gives $o(sx^2)=o(n)$ possible pairs $(d,y)$ per anomaly, uniformly along every such sequence. Thus $|\mathcal C|\le 2m\,o(n)<t$ if $\mathcal C$ is nonempty.
+
+Next suppose $0<\alpha\le\tfrac12$. Finitely many steps $d\le(n-1)/s=O_\alpha(1)$ occur. If a $d$-class is nonempty, its intervals on one residue lattice share a common run of $k$ sites, by interval Helly; one member is covered by its own size. Thus its cardinality is at most $( (n-k)/d+3)^2/4$: the sum of the two endpoint-choice counts is at most $n/d-k+3$. All ordinary intervals containing a central $k$-site interval form an admissible competitor of size $\lfloor(n-k+2)^2/4\rfloor$. Since $\sum_{d\ge2}d^{-2}<1$, comparison with the sum of the $d\ge2$ upper bounds and with $|\mathcal C|=o(n^2)$ leaves $\gg_\alpha n^2$ actual unit rows. Among those choose $U=[u,v]$ with $u,n-v+1\ge\delta_\alpha n$: at most $2\delta_\alpha n^2+O(n)$ choices fail. Its $t$ missing supersets again give a fringe of width $m\le t/(\delta_\alpha n)$. For a chosen anomaly, each nonprogression now has at least $k-1=s$ distinct adjacent native pairs in $S\cap U$. Each ticket $(d,y)$ is exclusive to one row with that anomaly, by the same gap/extension argument within $U$. There are only $O_\alpha(n)$ candidate tickets for each site. Thus $s|\mathcal C|\le2m\,O_\alpha(n)$, giving $|\mathcal C|\le O_\alpha(t/n)<t$ unless $\mathcal C$ is empty. This calculation also covers values approaching $1/2$ from either side.
+
+Finally, when $k>(n+1)/2$ every $k$-site progression in $[n]$ has step one. Every row $S$ has a unique maximal ordinary interval component $J_S$ of length at least $k$: it contains an intersection with another row, and two disjoint such runs cannot fit. Every shared site lies in $J_S$, so all sites in $S\setminus J_S$ are globally private. The $J_S$ share a common $k$-site interval $[u,v]$. Put $L=u-1$, $R=n-v$ and $h=L+R=n-k$. Let $p$ be the largest anomalous site to the left of $u$ (zero if absent), and $q$ the largest distance $n-z+1$ of an anomalous site to the right (again zero if absent). There are at most $p+q$ noninterval rows by privacy, but at least $p(R+1)+q(L+1)-pq$ missing interval supersets of the common run: containing an anomaly and the run would force an intersection across a missing site of its row. Their excess is $p(R-q)+qL$, positive if $L,R>0$ and an anomaly exists. When one arm is zero the family has at most $h+1$ members, beaten by a balanced interval construction for $h\ge2$. For $h=1$ a row containing its $k$-run plus an anomaly would be the whole ground, impossible. This proves uniform purity. 
+\end{proof}
+
+
+\section{The deficit from the Basel leading term}
+Write $M(n,k)$ for the unrestricted maximum. Uniformly for all sufficiently large $n$ and all $2\le k<n$,
+\[
+ \frac{\pi^2}{24}n^2-M(n,k)\asymp n^{3/2}\sqrt{k-1},
+\]
+with absolute implied constants. In particular for every fixed $k\ge2$ the error has order exactly $n^{3/2}$. The formula is a two-sided estimate, not a second-order coefficient.
+
+Put $s=k-1$ and $w=1+\lfloor\sqrt{n/s}\rfloor$. For a fixed native direction $d$, all rows in that direction are intervals on the same residue lattice and share a site. Hence the best unrestricted endpoint count is at most $U_d=\lfloor(\lfloor n/d\rfloor+3)^2/4\rfloor$, using the maximal lattice length and balanced arms about a common site; in particular
+\[
+ \sum_{d\le n} U_d=\frac{n^2}{4}\sum_{d=1}^{\infty}d^{-2}+O(n\log n)
+ =\frac{\pi^2}{24}n^2+O(n\log n).
+\]
+Here the finite error follows by expanding the two rounded arm lengths and summing $O(n/d+1)$; the tail of $\sum d^{-2}$ past $n$ is $O(1/n)$. By uniform purity we can count all rows by native direction. The asymmetric construction in the proof of that theorem loses at most $O(nsw)$ such cells.
+
+For the converse, group the $2w$ directions $2w,\ldots,4w-1$ into $w$ consecutive disjoint pairs. For $n$ large these indices are at most $n$. Directions $d$ and $d+1$ cannot both occur, since a common progression of $s+1$ sites would require span at least $sd(d+1)>n$. Every missing direction in these pairs costs $\gg n^2/w^2$ endpoint cells. This loses $\gg n^2/w\asymp nsw$ cells in total. The $O(n\log n)$ baseline error is $o(nsw)$ uniformly. This proves the assertion.
+
+\section{An irrational transition with exact ties}
+The largest all-interval family has cardinality
+\[
+ I=I(n,k)=\Big\lfloor\frac{(n-k+2)^2}{4}\Big\rfloor.
+\]
+Indeed its members contain a common $k$-site subinterval, and one balances the possible left and right endpoints around it. Surprisingly this simple competitor ceases to be optimal at an irrational slope. Here is an exact version including rounding.
+
+Set $X=n-1$, $s=k-1$, $\alpha=s/X$ and $P=(X\bmod2)+(s\bmod2)$. Put
+\[
+ R=(X-3s+4-P)^2-8k^2+D,
+ \qquad
+ \begin{array}{c|rrrr}
+  D & s\equiv0&1&2&3\\\hline
+  X\equiv0 &8&0&-12&-4\\
+  1&8&0&4&-4\\
+  2&-12&-4&8&0\\
+  3&4&-4&8&0
+ \end{array}
+ \quad(\bmod\ 4).
+\]
+\begin{theorem}
+For every sufficiently large $n$ and every $2\le k<n$, the sign of $R$ determines exactly when ordinary intervals suffice:
+\begin{itemize}
+\item $R<0$: every largest family consists of ordinary intervals and $M(n,k)=I$.
+\item $R>0$: no largest family consists entirely of ordinary intervals.
+\item $R=0$: both an all-interval and a genuinely mixed largest family exist.
+\end{itemize}
+For $17/100\le\alpha\le9/50$, $M(n,k)=I+\max(0,R)/16$. There are infinitely many ties.
+\end{theorem}
+\begin{proof}
+Work on the zero-based ground $[0,X]$. Uniform purity permits us to consider only genuine progressions in a maximizing family. All its members have at least $k$ sites. Let $D_*$ be the largest occurring step. Every $d$-row spans at least $sD_*$, by intersecting a $D_*$-row or by its own size if it has this direction. Its two exterior margins, measured from the ends of the ground, thus lie in a triangle of side $X-sD_*$ on a mesh of width $d$. There are at most
+\[
+ \frac{(X-sD_*)^2}{2d^2}+O(X/d+1)
+\]
+possible such rows. If $\alpha>1/6$ only $D_*\le5$ can occur. For $D_*\ge4$ sum the displayed bound over $d$, using $\sum d^{-2}<2$ and $(1-D_*\alpha)/(1-\alpha)\le2/5$. The count is smaller than $I$ by order $X^2$. If $D_*=3$, steps 2 and 3 cannot coexist since $6s>X$, and the corresponding bound is at most $(5/9)(X-3s)^2+O(X)<I$. Thus on and above the critical band only steps one and two need examination; step two alone loses to $I$ by its single-mesh count.
+
+For orientation, consider both classes after rescaling the ground to $[0,1]$. Write $t=1-2\alpha$, $u=(1-\alpha)/2$, and write $l_d,r_d$ for the largest exterior margins of rows of step $d$. Geometric constraints give $l_1+r_1\le2u$, $l_2+r_2\le t$, $l_1+r_2,l_2+r_1\le t$, and each individual pair of exterior margins must sum to at most $t$. A clipped rectangle with fixed sum of its arms has largest area at equal arms: subtract from $t^2/2$ the two missing triangular corners and add back their intersection. With $a=(l_1+r_1)/2$, $b=(l_2+r_2)/2$, this bounds the normalized count by the area of $[0,a]^2\cap\{x+y\le t\}$ plus $b^2/4$. The error in the count before normalization is $O(n)$, uniformly, by the mesh boundary. One has $a\le u$, $b\le t/2$ and $a+b\le t$. When $a\ge t/2$ the optimum over $b$ equals $t^2/2-3(t-a)^2/4$, maximized at $a=\min(u,t)$; the case $a\le t/2$ is no better. For $\alpha\le1/3$ the resulting coefficient is
+\[
+ f_{12}=u^2-\frac{\alpha^2}{2}+\frac{(1-3\alpha)^2}{16}.
+\]
+This is attained to error $O(n)$ throughout the range up to the critical band: take unit outer margins at most $u-O(1/X)$ with sum at most $t-O(1/X)$; take even-lattice rows with both margins at most $t-u-O(1/X)$. Concretely, shrinking each arm by $4/X$ and the sum cutoff by $8/X$ guarantees the required $s+1$ lattice sites in every mixed intersection. For $\alpha<.17$ this beats $I$ by a uniform quadratic margin, without needing to exclude other steps in that range. For $.18<\alpha\le1/3$ it is strictly worse than $I$; for $1/3\le\alpha\le1/2$ the bound is $t^2/2<I/X^2-O(1/n)$ with uniform gap. Beyond $1/2$ step two is impossible. The continuum crossing is at $1-6\alpha+\alpha^2=0$, i.e.\ $\alpha=3-2\sqrt2$.
+
+It remains to resolve the integer competition on $[.17,.18]$. A common parity lattice has first site $\lambda$, last site $X-\rho$, with $\lambda,\rho\in\{0,1\}$ and $\lambda+\rho\equiv X\pmod2$. Set $T=(X-\lambda-\rho)/2-s$. Write
+\[
+ L=\lambda+2u-\varepsilon,\quad H=\rho+2v-\eta
+\]
+for the extremal unit margins, where $\varepsilon,\eta\in\{0,1\}$ and $u,v$ are their inward-rounded lattice-unit margins. Now $L+H\le X-s$, $u,v\le T$. For step-two largest margins $a,b$ in lattice units we must have $a+b\le T$, $u+b,v+a\le T$. Conversely these conditions suffice if unit rows are clipped by the sum of their inward-rounded margins being at most $T$. To see this, the intersection condition is that the maximum of the two left lattice margins plus the maximum of the two right margins is at most $T$; expand this as four separate inequalities. Thus all available rows in these rectangles may be included.
+
+Put $z=u+v$. For $z\le T$ the count is at most $5(1-2\alpha)^2X^2/16+O(X)$ by the two balanced uncut rectangles. This is less than $X^2 f_{12}+O(X)$ by order $X^2$ on the band (coefficient difference $3\alpha(2-5\alpha)/16$). For $z>T$ the largest compatible step-two rectangle has $a=T-v$, $b=T-u$. Let $m=z-T$, $c=\lambda+1-\varepsilon$, $d=\rho+1-\eta$. In the unit rectangle the omitted inward-margin pairs have deficits $p,q\ge0$ from their maxima with $p+q<m$. Each fiber contributes two choices of actual endpoint except for the shortened extreme fibers, giving $2m(m+1)-2m(\varepsilon+\eta)+\varepsilon\eta$ omitted rows. The exact combined count is
+\[
+ (2u+c)(2v+d)+(T+1-u)(T+1-v)
+ -2m(m+1)+2m(\varepsilon+\eta)-\varepsilon\eta .
+\]
+At fixed $z$ only $5uv+2du+2cv$ varies: its maximizing integer $u$ is nearest to $z/2+(d-c)/5$, and the resulting variable terms are $5\lfloor z^2/4\rfloor+(c+d)z+|c-d|(z\bmod2)$. The maximum increases with $z$ on this range: the one-step increment is at least $3T-3z/2-5>0$ for large $n$. Consequently take
+\[
+ z=\left\lfloor (X-s-\lambda-\rho+\varepsilon+\eta)/2\right\rfloor.
+\]
+This choice is attainable with balanced arms, since on the band $T<z<2T-1$ for large $n$ and neither arm exceeds $T$.
+
+It remains only to compare eight parity possibilities. For reproducibility, for each $X,s\bmod4$ compute the preceding count using $\lfloor z^2/4\rfloor=(z^2-(z\bmod2))/4$ and the legal endpoint bits. The maximum, multiplied by $16$ and diminished by $16I$, is the integer $R$ displayed above. One can verify the maximizer without a choice depending on large coefficients: for even $X$ take the longer lattice $\lambda=\rho=0$, with $\varepsilon=\eta=0$ if $s$ is even and exactly one of them one otherwise. For odd $X$ use $\lambda=0,\rho=1$ by reflection; take both bits zero if $s$ is even, and if $s$ is odd choose $(1,0)$ for odd $z$ and $(0,1)$ for even $z$. In these last two choices $z$ only depends on the sum of the bits. Subtraction of any of the competing counts, after multiplying by 16, gives either $0,16$ or $4j(X-3s)+c_0$ with $j\in\{1,2,3\}$ and $c_0\ge-28$, nonnegative on this band for large $X$. Every winning parity and balanced arm construction fills an admissible rectangle and contains both steps. Outside the band the sign agrees with the strict continuum comparisons since $R/X^2=1-6\alpha+\alpha^2+O(1/X)$ uniformly.
+
+Finally take $k_r+z_r\sqrt2=(3+2\sqrt2)^r$, so $k_r^2-2z_r^2=1$, $k_r$ is odd and $z_r$ is even. For $n_r=3k_r-6+4z_r$ one has $P=0,D=8$ and $X-3s+4=4z_r$, hence $R=0$. Since $n_r$ grows without bound, the equality case occurs infinitely often.
+\end{proof}
+
+\paragraph{Formalization and disclosure.} The research and the Lean formalization were developed with OpenAI's Codex agents under Jaime Nistal's direction. This private manuscript makes no claim of external peer review. The argument concerns genuine finite subsets with arithmetic-progression intersections; anchored and unanchored families are both included.
+
+\begin{thebibliography}{9}
+\bibitem{ss80} M.~Simonovits and V.~T.~S\'os, Intersection theorems on structures, \emph{Ann. Discrete Math.} \textbf{6} (1980), 301--313. \href{https://real.mtak.hu/110466/1/simonovits1980.pdf}{Author manuscript scan}.
+\bibitem{ss81} M.~Simonovits and V.~T.~S\'os, Intersection properties of subsets of integers, \emph{European J. Combin.} \textbf{2} (1981), 363--372. \href{https://doi.org/10.1016/S0195-6698(81)80044-3}{doi:10.1016/S0195-6698(81)80044-3}.
+\bibitem{sz99} T.~Szab\'o, Intersection properties of subsets of integers, \emph{European J. Combin.} \textbf{20} (1999), 429--444. \href{https://page.mi.fu-berlin.de/szabo/PDF/aps.pdf}{Author copy}.
+\bibitem{yang} Z.~Yang, Exact values and exact upper bounds for families of integers with arithmetic progression intersections (Erd\H{o}s Problem \#272), preprint (2026), \href{https://arxiv.org/abs/2607.23004}{arXiv:2607.23004}.
+\end{thebibliography}
+\end{document}

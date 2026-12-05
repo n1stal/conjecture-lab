@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-126 problem records; 135 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+128 problem records; 137 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -53,9 +53,11 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Abdallah–McDaniel complex Hodge–Riemann conjecture fails](catalogue/abdallah-mcdaniel-hrr.md) | Full disproof of complex HRR clause | Hosted mechanical verification passed; not registered | — |
 | [Oboudi’s 2016 conjecture on real-rooted domination polynomials](catalogue/oboudi-domination.md) | Full conjecture | Production mechanical verification passed; awaiting editorial review | — |
 | [Sharp asymptotic count of ternary Dowling geometry extensions](catalogue/redlin-dowling-asymptotic.md) | Full missing upper bound; full asymptotic via published inputs | Hosted mechanical verification passed; not registered | — |
+| [Extremal families with prescribed graph intersections](catalogue/simonovits-sos-graph-intersections.md) | Historical graph-intersection questions | Lean checked; not registered | [PDF](papers/simonovits-sos-graph-intersections/paper.pdf) · [LaTeX](papers/simonovits-sos-graph-intersections/paper.tex) |
 | [Castaño-Bernard–Luca eventual partition-ratio conjecture is false](catalogue/castano-bernard-luca-partition-monotonicity.md) | Full conjecture disproof | Hosted mechanical verification passed; not registered | — |
 | [No nontrivial odd-order Galois group of a domination polynomial](catalogue/domination-galois-odd.md) | Full open problem | Hosted mechanical verification passed; not registered | — |
 | [Ferroni independence-polytope real-rootedness is false](catalogue/ferroni-independence-realrootedness.md) | Disproof of a distinct source clause | Hosted mechanical verification passed; not registered | — |
+| [Two questions of Simonovits and T. Sós on arithmetic-progression intersections](catalogue/simonovits-sos-arithmetic-intersections.md) | Two historical questions; uniform extremal theorem | Lean checked; not registered | [PDF](papers/simonovits-sos-arithmetic-intersections/paper.pdf) · [LaTeX](papers/simonovits-sos-arithmetic-intersections/paper.tex) |
 | [Alfarano–Degen Section 7: pure multilinear q-matroids](catalogue/problems/alfarano-degen-section-7.md) | Section 7(a),(b),(c), with the precise width restrictions of the source. Each component is separately checked. | [Proof 1](catalogue/alfarano-degen-pure-nonpappus.md): Hosted mechanical verification passed; not registered<br>[Proof 2](catalogue/alfarano-degen-subcritical.md): Hosted mechanical verification passed; not registered | — |
 | [Limbupasiriporn binary 2-club nonexistence and general linear-set cardinality gap](catalogue/binary-club-gap.md) | Full original problem and general strengthening | Hosted mechanical verification passed; not registered | — |
 | [Sharp lower threshold for binary Merino–Welsh inequality](catalogue/binary-merino-welsh-threshold.md) | Sharp threshold lower bound | Hosted mechanical verification passed; not registered | — |

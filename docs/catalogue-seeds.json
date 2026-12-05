@@ -2563,6 +2563,65 @@
       "lean": "lean/PurePhaseSolution.lean",
       "verification": "local_lean_checked",
       "date": "2026-12-04"
+    },
+    {
+      "id": "simonovits-sos-arithmetic-intersections",
+      "title": "Two questions of Simonovits and T. Sós on arithmetic-progression intersections",
+      "scope": "Whole pair intersections of size ≥2 that are progressions: the size of a family consisting entirely of nonprogressions is O(n^{3/2}), improving the historical 5/3 power. One absolute N suffices for every 2≤k<n: every extremizer on [n] for n≥N consists entirely of progressions. Not the all-n k=1 Erdős problem. An exact signed criterion, with infinitely many ties, determines when ordinary intervals are extremal; the transition slope is 3−2√2. The deficit from π²n²/24 has sharp uniform order n^(3/2)√(k−1).",
+      "kind": "Two historical questions; uniform extremal theorem",
+      "source": "https://real.mtak.hu/110466/1/simonovits1980.pdf",
+      "location": "1980 §5, Theorem 5.2 and its remarks (printed p. 310); 1981 Theorem 2 after (3), and closing Problem 2",
+      "commit": "b9bc833cf2201be759b5a86c8ebddfec0f00f996",
+      "project": "research/simonovits-sos-arithmetic-intersections",
+      "proof": "STATEMENTS.md",
+      "lean": "source/SSUnifFinal.lean",
+      "theorems": [
+        "SimonovitsSos.crooked_progression_intersections_three_halves",
+        "SimonovitsSos.crooked_card_square_bound",
+        "SimonovitsSos.exponent_five_thirds_not_sharp",
+        "SimonovitsSos.eventually_all_extremizers_are_progressions",
+        "SimonovitsSos.simonovits_sos_extremizer_question",
+        "SimonovitsSos.eventually_attained_by_progressions",
+        "SimonovitsSos.uniform_extremizer_purity",
+        "SimonovitsSos.uniform_attained_by_progressions",
+        "SimonovitsSos.phaseExact_band_maximum",
+        "SimonovitsSos.phaseExact_band_ties",
+        "SimonovitsSos.phaseExact_mixed_maximum",
+        "SimonovitsSos.phaseExact_all_k_transition",
+        "SimonovitsSos.phaseExact_infinitely_many_ties",
+        "SimonovitsSos.uniform_basel_second_order"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 9,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "simonovits-sos-graph-intersections",
+      "title": "Extremal families with prescribed graph intersections",
+      "scope": "Complete graph intersections, ignoring isolated vertices: polynomial bounds for equal-path forests and square grids; log f(n,trees) ∼ n log n; a fixed invariant class of polynomial growth with no positive finite power-law asymptotic. The square-grid assertion does not resolve arbitrary product classes. Two polynomial intersection classes can have a superpolynomial union. The two classes in the strengthened construction contain only unions of even cycles. In contrast to square grids, Cartesian products of two polynomial classes need not have polynomial maxima; this does not classify graph products.",
+      "kind": "Historical graph-intersection questions",
+      "source": "https://real.mtak.hu/110466/1/simonovits1980.pdf",
+      "location": "1980 §7 Problems 7.1, 7.2 (square grids), 7.3 and 7.4, printed pp. 312–313 and the final union question of §6 (p. 312)",
+      "commit": "b9bc833cf2201be759b5a86c8ebddfec0f00f996",
+      "project": "research/simonovits-sos-graph-intersections",
+      "proof": "STATEMENTS.md",
+      "lean": "source/SSOscFinal.lean",
+      "theorems": [
+        "SSGraphIntersections.polynomial_path_union_intersections",
+        "SSGraphIntersections.polynomial_square_grid_intersections",
+        "SSGraphIntersections.tree_intersections_log_asymptotic",
+        "SSGraphIntersections.polynomial_intersections_without_power_asymptotic",
+        "SSGraphIntersections.UnionCounterexample.polynomial_graph_classes_not_closed_under_union",
+        "SSGraphIntersections.UnionCounterexample.polynomial_even_cycle_graph_classes_not_closed_under_union",
+        "SSGraphIntersections.UnionCounterexample.even_cycle_union_exponential_root",
+        "SSGraphIntersections.named_polynomial_graph_questions",
+        "SSGraphIntersections.UnionCounterexample.cartesian_not_closed"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 8,
+      "date": "2026-12-05"
     }
   ],
   "registered_aliases": {
@@ -3331,6 +3390,47 @@
         "url": "https://oqp.iqoqi.oeaw.ac.at/",
         "note": "Problem 31; prior trine counterexample credited in the manuscript."
       }
+    ],
+    "simonovits-sos-arithmetic-intersections": [
+      {
+        "name": "Miklós Simonovits and Vera T. Sós",
+        "role": "Authors of the historical questions",
+        "url": "https://real.mtak.hu/110466/1/simonovits1980.pdf",
+        "note": "1980 §5, Theorem 5.2 and its remarks (printed p. 310); 1981 Theorem 2 after (3), and closing Problem 2"
+      },
+      {
+        "name": "Miklós Simonovits and Vera T. Sós",
+        "role": "Foundational 1981 paper",
+        "url": "https://doi.org/10.1016/S0195-6698(81)80044-3",
+        "note": "Theorem 2 and the eventual extremizer question."
+      },
+      {
+        "name": "Tibor Szabó",
+        "role": "Prior extremal geometry",
+        "url": "https://page.mi.fu-berlin.de/szabo/PDF/aps.pdf",
+        "note": "This package builds on his published 1999 theorem."
+      },
+      {
+        "name": "gdyan2022",
+        "role": "Prior Lean formalization of Szabó’s theorem",
+        "platform": "Left to Solve / Open Math Agents",
+        "url": "https://github.com/lefttosolve2/open-math-agents/blob/e20a98c15999376de242292cfeaca1225453dc24/proofs/Erdos272.erdos_272.variants.szabo.lean",
+        "note": "Modularized Apache-licensed source, not author of these new arguments."
+      },
+      {
+        "name": "Google DeepMind Formal Conjectures",
+        "role": "Formalization of arithmetic progression intersection definitions",
+        "url": "https://github.com/google-deepmind/formal-conjectures/blob/9eff2f0c9a99a20a3509096edee655025c1c44f1/FormalConjectures/ErdosProblems/272.lean",
+        "note": "Definition source. See bundled credits, license and notices."
+      }
+    ],
+    "simonovits-sos-graph-intersections": [
+      {
+        "name": "Miklós Simonovits and Vera T. Sós",
+        "role": "Authors of the historical questions",
+        "url": "https://real.mtak.hu/110466/1/simonovits1980.pdf",
+        "note": "1980 §7 Problems 7.1, 7.2 (square grids), 7.3 and 7.4, printed pp. 312–313 and the final union question of §6 (p. 312)"
+      }
     ]
   },
   "prior_versions": {
@@ -3921,6 +4021,16 @@
       "id": "schmidt-reference-renyi",
       "title": "Stabilizer Rényi entropy: reference-basis classification",
       "summary": "Universal paired-basis sorting holds exactly at integer orders ≥2; all other positive orders admit physical counterexamples."
+    },
+    {
+      "id": "simonovits-sos-arithmetic-intersections",
+      "title": "Arithmetic-progression intersections",
+      "summary": "A 3/2 bound for nonprogression rows and eventual purity of every extremizer, uniform in 2≤k<n. An irrational threshold decides when ordinary intervals alone maximize, including exact ties."
+    },
+    {
+      "id": "simonovits-sos-graph-intersections",
+      "title": "Prescribed graph intersections",
+      "summary": "Polynomial bounds for path forests and square grids, tree growth, and a counterexample to universal power-law asymptotics. Polynomial classes also need not be closed under union. Cartesian-product closure fails in general despite the positive square-grid result."
     }
   ]
 }
