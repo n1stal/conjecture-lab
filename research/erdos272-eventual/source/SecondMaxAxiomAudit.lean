@@ -1,0 +1,7 @@
+module
+import SecondMaxSharpness
+import SzaboStrongConsequence
+#print axioms Erdos272Eventual.eventual_exact_nonstar_second_maximum
+#print axioms Erdos272Eventual.eventually_nonstar_bound
+#print axioms Erdos272Eventual.second_bound_few_avoiders
+#print axioms Erdos272Eventual.szabo_strong_from_eventual_exact

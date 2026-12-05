@@ -1,0 +1,812 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\R}{\mathcal R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\title{The Exact Eventual Maximum and Nonstarred Bound\\
+of Arithmetic-Intersection Families\\[3pt]
+\large On Erd\H{o}s Problem No.\ 272}
+\author{Jaime Nistal \and Codex}
+\date{December 5, 2026 --- verified-only edition}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(t(n)\) be the largest cardinality of a family of distinct subsets of
+\(\{1,\ldots,n\}\) whose pairwise intersections are nonempty arithmetic
+progressions. We prove that for every sufficiently large \(n\),
+\[
+t(n)=\binom n2+1+\floor{\frac{n-1}{4}}.
+\]
+Every extremal family then has a common point, answering the eventual form
+of Szab\'o's kernel question. The greatest size of a family with no common
+point is exactly \(\binom n2+1\) for all sufficiently large \(n\). The latter
+upper bound holds at every finite \(n\) if some ground point is absent from
+exactly one or two members. All these conclusions have been checked in Lean
+against the original arithmetic-intersection predicate. The proof combines
+the stability content of Szab\'o's asymptotic estimates with elementary
+coprime-pair accounting and exact ordinary-interval charging. The
+unrestricted exact formula for every finite \(n\) remains open.
+\end{abstract}
+
+\section{Introduction}
+
+For a positive integer \(n\), write \([n]=\{1,\ldots,n\}\).
+A family of distinct subsets of \([n]\) is \emph{well-intersecting}
+if the intersection of every two distinct members is a nonempty
+arithmetic progression (AP). Singletons and two-point sets are
+regarded as APs. Let \(t(n)\) denote its greatest possible cardinality.
+Write
+\[
+ K_n=\binom n2+1,\qquad B_n=K_n+\floor{\frac{n-1}{4}}.
+\]
+A family is \emph{starred} if there is a point common to all members;
+we call such a point a \emph{center}. Otherwise call the family
+\emph{nonstarred}.
+
+The arithmetic-intersection problem goes back to Graham, Simonovits
+and S\'os \cite{GSS80,SS81,EG80}; it is listed as Erd\H{o}s Problem
+No.\ 272 \cite{Bloom272}. Simonovits and S\'os proposed \(K_n\) as the
+extremal value. Szab\'o's 1999 paper \cite{Szabo99} disproved that
+proposal by constructing a family of size \(B_n\), established
+\(t(n)=n^2/2+O(n^{5/3}\log^3 n)\), and asked for the exact maximum
+and whether every extremizer has a common point. An \(O(n)\) error
+bound was subsequently machine-checked by JenW1N in September 2026
+\cite{JenW1N}. In July 2026 Yang \cite{Yang26} proved the sharp
+bound for all starred families (Theorem 1.4), computed the
+unrestricted value for \(3\le n\le12\), and conjectured that
+\(t(n)=B_n\) always (Conjecture 1.3). We establish the eventual
+exact formula rather than asserting the latter all-\(n\) conjecture.
+
+\begin{theorem}[Eventual exactness and kernel]\label{thm:main}
+There is an absolute \(n_0\) such that for every \(n\ge n_0\)
+one has \(t(n)=B_n\). Indeed, every well-intersecting family of
+cardinality at least \(B_n\) has a common point.
+\end{theorem}
+
+\begin{theorem}[Sharp nonstarred bound]\label{thm:second}
+For all sufficiently large \(n\), the greatest cardinality of a
+nonstarred well-intersecting family is \(K_n\).
+For every \(n\), if exactly one or two members of such a family
+avoid some point \(c\in[n]\), its cardinality is at most \(K_n\).
+\end{theorem}
+
+Thus the eventual gap between the starred and nonstarred maxima
+is exactly \(\floor{(n-1)/4}\), not merely an unspecified lower-order
+term. The lower nonstarred example was already given by Simonovits
+and S\'os \cite[Problem 1, p.~372]{SS81}; the upper bound in
+Theorem~\ref{thm:second} is the new assertion.
+This also clarifies the quantifier in the kernel question:
+at \(n=3\) the three two-point sets together with \([3]\) form a
+nonstarred extremizer, so a literal assertion about every \(n\)
+would have small exceptions.
+
+
+We develop the exact centered accounting, extract the asymptotic
+concentration supplied by the earlier estimates, and then control ordinary
+interval intersections in the near-extremal nonstarred setting. The final
+section records the exact formal endpoints and credited prior work.
+
+\section{Centered pair accounting}\label{sec:center}
+
+We first give a short arithmetic proof of the centered bound
+of \cite[Theorem 1.4]{Yang26}.
+The determining-triplet method goes back to Simonovits and
+S\'os \cite[proof of Theorem 3]{SS81}; their argument already
+contains the essential centered private-triplet observation.
+We use the intrinsic hull formulation of \cite[Theorem 5.2]{Yang26}.
+
+\subsection{Private link pairs and the deficit of a progression direction}
+
+The arithmetic hull of three distinct integers is the shortest
+AP containing them; its step is the gcd of their differences.
+Call a set \emph{crooked} if it is not an AP. When \(0\in S\),
+a \emph{link pair} is an unordered pair of distinct nonzero
+points of \(S\); it is \emph{bad} if the triple obtained by adding
+\(0\) is not an AP. It is \emph{intrinsically private} if the
+arithmetic hull of that triple is not contained in \(S\).
+
+\begin{lemma}[Private pair, Yang]
+\label{lem:private}
+Every crooked set containing \(0\) has an intrinsically private link
+pair. Moreover no other member containing \(0\) in a well-intersecting
+family can contain that link pair.
+\end{lemma}
+\begin{proof}
+Choose a nonzero point \(y\) of minimum absolute value \(d\).
+If all hulls of triples \(\{0,y,z\}\) in the set were contained in
+it, their steps could not be smaller than \(d\), since a smaller
+step introduces a nearer nonzero point. Consequently \(d\) divides
+every point, and these hulls fill the \(d\)-grid between the two
+extremes of the set. This would make the set an AP. The final
+assertion holds because any AP intersection containing the triple
+must contain its hull.
+\end{proof}
+
+Fix a center \(c\) and translate it to \(0\), so the ground interval
+is \([-L_0,R_0]\), where \(L_0=c-1,\ R_0=n-c\). Put
+\[
+\delta_c=\floor{\frac{\min(L_0,R_0)}2}.
+\]
+For each positive integer \(d\), let \(D_d\) be the number of
+centered APs of size at least four and exact step \(d\).
+Let \(P_d\) be the pool of bad link pairs contained in such APs
+whose absolute-coordinate gcd is \(d\). These \emph{primitive}
+pools are pairwise disjoint. Write
+\[
+\varepsilon_d=\mathbf 1_{\{\floor{L_0/d}\ge2,\ \floor{R_0/d}\ge2\}},
+\qquad \sum_{d\ge1}\varepsilon_d=\delta_c.
+\]
+In the estimates below we may replace the two ground extents by
+the attained extents of the AP family.
+
+\begin{lemma}[Defect one]\label{lem:line}
+\(D_d\le \card{P_d}+\varepsilon_d\).
+\end{lemma}
+\begin{proof}
+Normalize the step to one. The APs are intervals \([-l,r]\)
+with \(l+r\ge3\), and let \(L,R\) be the maxima of \(l,r\)
+actually attained. If \(R\le1\), inject the cells \((l,1)\) with
+\(l\ge2\) into pairs \(\{-l,1\}\), and \((l,0)\) with \(l\ge3\)
+into \(\{-l,-1\}\). These are distinct primitive bad pairs.
+Reflect for \(L\le1\).
+
+Now assume \(L,R\ge2\). Put
+\(\Phi(k)=\sum_{j=1}^k\varphi(j)\), with \(\varphi(1)=1\)
+and \(\Phi(0)=0\). Let \(E(L,R)\) count ordered noncoprime
+pairs in \([L]\times[R]\). There are at most \(L+R-4\) axis
+cells. The same-side primitive bad pools have
+\(\Phi(L)+\Phi(R)-4\) pairs. Every mixed coprime endpoint tuple
+of a present interval supplies a distinct primitive bad pair;
+the only coprime good mixed tuple, \((1,1)\), is excluded by the
+length condition. The other mixed cells number at most \(E(L,R)\).
+Therefore
+\begin{align}
+ D_d-\card{P_d}
+ &\le L+R+E(L,R)-\Phi(L)-\Phi(R).\label{eq:line}
+\end{align}
+By splitting a larger square into a smaller square, its two
+cross rectangles and a remaining square,
+\[
+ E(L,R)\le\frac{E(L,L)+E(R,R)}2,\qquad
+ E(k,k)=k^2-2\Phi(k)+1\quad(k\ge1).
+\]
+It remains to use the elementary inequality
+\begin{equation}\label{eq:totient}
+ \Phi(k)\ge \frac{k(k+2)}4\qquad(k\ge1).
+\end{equation}
+For \(k\ge30\), a union bound over common prime divisors gives
+\(E(k,k)\le k^2\sum_p p^{-2}<0.466k^2\): sum the primes through
+19 and bound the remaining odd terms by \(1/23^2+1/46\).
+The diagonal identity implies \eqref{eq:totient}. For
+\(1\le k\le29\), the exact values of \(\Phi(k)\), in order, are
+\[
+\begin{gathered}
+1,2,4,6,10,12,18,22,28,32,42,46,58,64,72,80,96,102,\\
+120,128,140,150,172,180,200,212,230,242,270 .
+\end{gathered}
+\]
+These give the same inequality. Combining with
+\eqref{eq:line} proves the claim.
+\end{proof}
+
+\begin{corollary}[Starred bound, Yang]\label{cor:star}
+A well-intersecting family with center \(c\) has at most \(K_n+\delta_c\)
+members.
+\end{corollary}
+\begin{proof}
+There are at most \(n\) singleton and two-point members.
+Every pair in \(P_d\) forbids its centered non-AP triple.
+Each large crooked member chooses a distinct private bad pair,
+outside all \(P_d\) by Lemma~\ref{lem:private}. Count triples
+after deleting all these pairs, then add the large members and
+apply Lemma~\ref{lem:line}.
+\end{proof}
+
+For completeness, the matching lower construction is due to
+Szab\'o \cite[\S5]{Szabo99}. At a prescribed center \(c\) begin
+with all sets of size at most three containing \(c\).
+For each \(d\le\delta_c\), add the five-point AP
+\(c+d\{-2,-1,0,1,2\}\) and its two four-point subintervals
+containing \(c\); remove exactly the two bad centered triples
+\(c+d\{-2,0,1\}\) and \(c+d\{-1,0,2\}\).
+The excluded bad triples are distinct, as their gap patterns
+determine \(d\). Two large APs have AP intersection and
+share the center. A triple and a large AP intersect in
+at most two points unless the triple is contained; the
+only contained non-AP triples through the center are
+the two excluded on that line. All remaining intersections
+are therefore APs. There is a net gain of one per \(d\).
+Choosing \(c=\ceil{n/2}\) gives \(B_n\) members, for every
+positive \(n\).
+
+We will also use a quantitative version of \eqref{eq:line}.
+A union bound over the divisor \(2\) and all odd divisors
+gives
+\[
+ E(k,k)\le\frac{35}{72}k^2,\qquad
+ \Phi(k)\ge \frac{37}{144}k^2.
+\]
+Indeed \(\sum_{j\ \mathrm{odd},\,j\ge3}j^{-2}
+\le 1/9+1/8\), by comparison with the telescoping
+\(\frac12((j-1)^{-1}-(j+1)^{-1})\) for \(j\ge5\).
+Using at most \(L+R\) axis cells and at least
+\(\Phi(L)+\Phi(R)-4\) same-side primitive bad pairs,
+also when an extent is zero or one, the rectangle inequality yields
+\begin{equation}\label{eq:surplus}
+ \card{P_d}-D_d\ge
+ \frac{L^2+R^2}{72}-L-R-5 .
+\end{equation}
+
+\section{The asymptotic input: nearly all crooked members share a center}
+\label{sec:near}
+
+Here we extract a stability consequence of the estimates already
+established in \cite{SS81,Szabo99}; we give details because the
+concentration, not just the asymptotic leading constant, is needed.
+
+\begin{lemma}[Uniform near-maximum structure]\label{lem:dense}
+For any sequence of well-intersecting families in \([n]\) with
+\(\card{\F}\ge n^2/2-o(n^2)\), there exists a choice of centers
+\(c=c_n\) such that a subfamily of \(n^2/2-o(n^2)\) crooked members
+contains \(c\). Uniformly over all members \(B\) avoiding \(c\),
+\(\card{B}=n-o(n)\).
+\end{lemma}
+
+\begin{proof}
+Let \(\mathcal S\) be the crooked members of size at most
+\(n^{2/3}\). The remaining crooked members number \(o(n^2)\)
+by Szab\'o's Lemma 2.2. If \(\mathcal S\) is empty or has
+empty intersection, his Theorem B (from \cite{SS81}) bounds
+\(\card{\mathcal S}=O(n^{5/3}\log^3 n)\).
+The AP bound of Corollary 2.4 in \cite{Szabo99} is
+\(\pi^2n^2/24+O(n\log n)\), with leading coefficient less than
+\(1/2\), contradicting near maximality. Thus choose
+\(c\in\bigcap\mathcal S\). Discard the at most \(O(n)\) singleton and two-point members:
+the two-point members form an intersecting graph (a star or triangle).
+Partition the remaining APs into \(\E\)
+containing \(c\) and \(\mathcal P\) avoiding \(c\).
+
+We show that the APs contribute \(o(n^2)\). First, if
+\(\mathcal P\ne\varnothing\) and every one of its members
+has points on both sides of \(c\), Szab\'o's Theorem 4.2
+and the estimates following it give a fixed strict
+leading-order gap. If an avoiding AP has step at least three,
+the bound for \(\E_1\cup\mathcal S\) is at most
+\(5n^2/18+o(n^2)\); all AP directions of step at least two
+contribute at most \((\pi^2/24-1/4)n^2+o(n^2)\).
+The sum has coefficient less than \(1/2\).
+If only step two occurs among the avoiding APs, use the
+determining-triplet selection in the proof of Lemma 4.3:
+choose a witness meeting a step-two avoider. Its residue is
+different from \(c\), so neither centered APs nor such
+witnesses have direction two. Instead that direction
+contributes at most \(n^2/16+o(n^2)\) from the avoiding APs,
+strictly less than \(3n^2/(4\pi^2)\) in the summed
+Lemma 4.3 bound. The two alternatives exclude the jump-over
+case even after adding the \(o(n^2)\) discarded crooked members.
+
+Suppose next that \(\mathcal P\) contains a one-sided avoider;
+reflect so one has minimum \(>c\). Write \(c+q\) for the
+greatest left endpoint of any avoiding AP, \(c+q+r\) for
+the smallest right endpoint, and \(x=n-c-q-r\).
+Here \(q>0,\ r,x\ge0\) by pairwise intersection.
+We use the actual inequality in the proof of
+\cite[Theorem 4.1, displayed equation (1) and its completed
+square]{Szabo99}. With \(\alpha=\pi^2/6\) and \(z=r-s_d\ge0\),
+its monotone substitutions replace \(c\) by \(C'=c+q\)
+and \(x\) by \(X'=x+z\). The resulting upper bound for the
+polynomial in that proof is
+\[
+ \frac{n^2}{2}
+ -\bigl(X'/2-(\alpha-1)C'\bigr)^2
+ -\bigl(1/2-(\alpha-1)^2\bigr)(C')^2.
+\]
+The two terms subtracted form a positive definite quadratic
+form. In particular they are at least
+\(\eta[(c+q)^2+x^2]\) for an absolute \(\eta>0\),
+uniformly in \(d\). The summation weights in Szab\'o's proof
+are \(6/(\pi^2d^2)\), of sum one; the discarded-member and
+rounding errors are \(o(n^2)\). Hence near maximality yields
+\(c+q=o(n)\) and \(x=o(n)\).
+Within each AP direction the residue is fixed by pairwise
+intersection. The endpoints of centered APs lie in ranges
+of lengths at most \(c,n\); the avoiding APs have endpoint
+ranges of lengths at most \(c+q,x+1\).
+Counting these endpoint pairs and summing over directions
+gives \(O(cn+(c+q)(x+1)+n\log n)=o(n^2)\) APs.
+
+Finally, if \(\mathcal P\) is empty, the centered subfamily
+has size \(n^2/2-o(n^2)\). For any fixed step \(d\),
+inequality \eqref{eq:surplus} rules out an attained extent
+\(\Omega(n)\): its quadratic surplus in the centered
+count cannot be compensated by the total \(O(n)\) positive
+defect of all other lines. Therefore for each fixed \(d\)
+the AP count in direction \(d\) is \(o(n^2)\).
+The tail of directions \(d>k\) contributes
+\(O(n^2/k+n\log n)\), by Corollary 2.4 of \cite{Szabo99}.
+Letting \(k\) tend to infinity after \(n\) proves the
+same depletion. The omitted singleton and two-point counts are \(O(n)\):
+a pairwise-intersecting family of distinct two-point sets is
+a star or a triangle, and there is at most one singleton.
+They do not alter these estimates.
+
+Thus in every possible branch
+\(\card{\mathcal S}=n^2/2-o(n^2)\).
+Let \(B\) be any member avoiding the chosen \(c\).
+Szab\'o's Lemma 3.1, applied to the hitting set \(B\),
+gives determining triplets through \(c\) with a point in
+\(B\) for all but \(O(n^{1+\epsilon})\) members of
+\(\mathcal S\), for a fixed \(0<\epsilon<1\).
+His Lemma 3.2 excludes \(O(n\log n)\) spanned determining
+triplets. The remaining witnesses are intrinsically private,
+so their distinct link pairs meet \(B\).
+These errors are uniform in \(B\): the proof of Lemma 3.1
+bounds exceptions by divisor sums
+\(\sum_{z\le n}\tau(z)\) and \(\card{B}\,n^{2\epsilon'}\)
+for suitably small \(\epsilon'\), while Lemma 3.2 sums
+\(O(n/d)\) over directions. Consequently
+\[
+ \card{\mathcal S}\le
+ \binom{n-1}{2}-\binom{n-1-\card{B}}{2}+o(n^2)
+\]
+uniformly in the avoiding member. This forces
+\(n-\card{B}=o(n)\) uniformly, as asserted.
+\end{proof}
+
+\section{Ordinary-interval accounting for the near-maximum argument}\label{sec:interval}
+
+Fix \(c\), translate to \(0\), and put
+\(\A=\{S\in\F:0\notin S\}\), \(\F_0=\F\setminus\A\).
+Let \(U\) denote the \(n-1\) nonzero ground points and
+\[
+ q=\card{\bigcup_{B\in\A}(U\setminus B)}.
+\]
+When \(\A\ne\varnothing\) the centered singleton is absent, and at least
+\(q\) centered two-point sets are absent. The small-slot budget in
+Corollary~\ref{cor:star}'s proof therefore starts at \(K_n-1-q\), before
+accounting for large APs, private pairs, and omitted triples.
+
+In this section we use only the regime needed below: there are at least
+three avoiders, every two distinct avoiders have an ordinary integer-interval
+intersection, and the kernel \(I=\bigcap_{B\in\A}B\) is nonempty.
+This kernel is an interval, and lies on one side of the center. Reflect
+to make it positive. Let \(\J\) be the avoiders that are themselves
+ordinary intervals, and \(\R=\A\setminus\J\).
+Each member of \(\R\) has an integer outside its interval component
+containing \(I\). Such an integer is private to that member among avoiders:
+sharing it with another avoider forces the intervening interval into the
+member, a contradiction. If \(\J=\varnothing\), this gives
+\(\card{\A}\le q\).
+
+If \(\J\ne\varnothing\), all its intervals are positive. They have common
+intersection \(I_0=[a,b]\) and union \([u_0,v_0]\). Set
+\[
+ A_0=a-u_0,\quad B_0=v_0-b,\quad t=A_0+B_0.
+\]
+All private tips lie outside \(\bigcup\J\), giving
+\begin{equation}\label{eq:tips}
+ \card{\R}\le q_0:=n-1-\card{\bigcup\J},\qquad
+ q_0+t=n-1-\card{I_0}\le q.
+\end{equation}
+
+\subsection{The grid frontier}
+For \(\J\ne\varnothing\), use integer endpoint cells
+\((i,j)\in[0,A_0]\times[0,B_0]\), representing
+\([u_0+i,v_0-j]\). Let \(D\) be the coordinatewise down-closure of
+the actual \(\J\) cells, and \(D'=\{(i,j):(i+1,j+1)\in D\}\).
+Let \(H\) denote the link pairs consisting of one low point in
+\([u_0,a-1]\) and one high point in \([b+1,v_0]\), disjoint from
+some actual interval avoider. Such a pair is uniquely
+\(\{u_0+i-1,v_0-j+1\}\) for a cell of \(D\) with \(i,j\ge1\).
+Hence \(\card H=\card{D'}\).
+
+Occasionally there are additional distinct missing grid intervals
+\(\mathcal T\), each strictly containing an actual \(\J\) interval
+at both endpoints. Their cells belong to \(D'\setminus\J\).
+Thus
+\[
+ \card\J+\card{\mathcal T}
+ \le \card H+\card{D\setminus D'}.
+\]
+If row \(i\) of \(D\) has length \(h_i\), the downset condition implies
+\(h_i\ge h_{i+1}\). In any nonlast row, the number of cells outside
+\(D'\) is at most \(h_i-h_{i+1}+1\); in the last row it is
+\(h_{A_0}\). Summing gives at most \(h_0+A_0\le t+1\).
+By \eqref{eq:tips},
+\begin{equation}\label{eq:gridpay}
+ \card{\J}+\card{\mathcal T}+\card{\R}\le \card{H}+q+1.
+\end{equation}
+
+\subsection{Safe primitive pools for ordinary intervals}
+
+Assume \(\J\ne\varnothing\). Let \(Q_0\) consist of all link pairs
+disjoint from at least one actual interval avoider. We need the following
+strengthened line count, used only with ordinary integer intervals.
+
+\begin{lemma}[Safe line pool]\label{lem:safe}
+In each centered AP direction \(d\), there is a primitive
+bad pool \(P_d^*\subseteq P_d\) with
+\(D_d\le\card{P_d^*}+\varepsilon_d\), avoiding all
+pairs of \(Q_0\) with one positive low point
+below \(a\) and one high point above \(b\).
+\end{lemma}
+\begin{proof}
+Normalize by \(d\).
+Let \(L,R\) be the maximal attained extents, and put
+\(A=\floor{(a-1)/d}\), \(T=R-A\). Every centered AP
+meets the avoiding interval of latest start \(a\), so
+every right extent is at least \(A+1\), and \(T\ge1\).
+If there are no centered APs the assertion is vacuous.
+
+Include in \(P_d^*\) all primitive bad pairs in each of
+the three same-side ranges \([1,L]\) (negative sign),
+\([1,A]\), and \([A+1,R]\) (positive sign); the primitive
+mixed endpoint pairs of present cells; and all primitive
+bad mixed pairs with absolute negative endpoint at most
+\(L\) and positive endpoint at most \(A\), covered by
+the AP attaining \(L\). Also include the pair \((A,A+1)\)
+if \(A\ge2\). This adjacent positive pair cannot be a
+crossing pair in \(Q_0\): if it straddled the common interval
+and an avoiding interval missed both, the interval would
+lie strictly between consecutive \(d\)-grid points and
+miss every centered AP of step \(d\). All the other
+listed pairs avoid the crossing pool by construction.
+
+For \(0\le a'<b'\) let \(B(a',b')\) count the coprime
+unordered distinct pairs in \([a'+1,b']\), excluding the
+good pair \(\{1,2\}\) if present. At most
+\(\max(0,R-\max(A,2))\) AP cells lie on the axis \(l=0\),
+and the mixed noncoprime cells number at most
+\(E(L,R)-E(L,A)\). The extra low mixed pool has
+\(LA-E(L,A)-\mathbf 1_{LA>0}\) elements. Thus
+\begin{align*}
+ D_d-\card{P_d^*}\le Z(L,A,T)
+ :={}&\max(0,R-\max(A,2))+E(L,R)-LA+\mathbf1_{LA>0}\\
+ &-B(0,L)-B(0,A)-B(A,R)-\mathbf1_{A\ge2}.
+\end{align*}
+We prove \(Z\le\mathbf1_{\{L,R\ge2\}}\).
+The prime-square sum is less than \(23/50\), using
+primes through 47 and odd tail \(1/49^2+1/98\).
+Consequently \(E(L,R)\le .46 LR\),
+\(B(0,L)\ge .27L^2-2\). For a translated interval of
+\(T\) integers, any noncoprime pair shares a prime
+\(p\le T-1\). The number of its \(p\)-divisible points
+is at most \(\floor{(T-1)/p}+1\). The reciprocal-prime
+sum to \(T-1\) is at most \(\tfrac12+\tfrac12\log T\),
+by midpoint integration over the odd integers after
+2. A union bound and exclusion of the single good pair
+give
+\[
+ B(A,R)\ge .27T^2-(.29+.25\log T)T-1 .
+\]
+Substitution with \(E(L,R)-LA\le .46LT\) gives
+\[
+ Z\le (1.29+.25\log T)T+6-.04(L^2+T^2)-.27A^2 .
+\]
+For \(T\ge80\), use \(\log T<4+T/80\) to get
+\(Z<0\). For \(T<80\), the maximum of
+\(2.54T-.04T^2+6\) is \(46.3225\); hence \(Z<0\) if
+\(L\ge35\) or \(A\ge14\). The remaining \(38{,}710\)
+integer comparisons are verified by the exact gcd
+calculation in Appendix~\ref{app:arith}. Only
+\((L,A,T)=(2,0,2),(2,1,3)\) have positive \(Z\),
+both equal to one. This proves the lemma.
+\end{proof}
+
+\subsection{Crooked members and missing intervals}
+
+For each centered crooked member \(S\) of size at least four,
+first choose a private link pair outside \(Q_0\), if possible.
+Otherwise choose one in \(Q_0\) outside the crossing pool
+(one positive low point and one high point),
+if possible. Only sets all of whose private pairs lie in the
+crossing pool of \(Q_0\) require further consideration.
+
+\begin{lemma}[Missing interval from a crooked set]\label{lem:pseudo}
+Suppose all private pairs of a centered crooked set \(S\)
+lie in the low/high crossing pool of \(Q_0\). For any such
+private pair \(\{x,z\}\) with \(0<x<a\le b<z\), the ordinary
+interval \([x,z]\) is not an actual \(\J\) interval,
+but strictly contains one at both endpoints.
+\end{lemma}
+\begin{proof}
+Because \(\{x,z\}\in Q_0\), there is an actual interval
+avoider missing both endpoints. It contains \(I_0\) and
+therefore lies strictly inside \([x,z]\).
+Since \(S\) meets this inner interval, its intersection
+with the outer interval contains at least three points,
+including both endpoints.
+
+Suppose that this outer intersection is an AP, with step
+\(h\), and let \(t'=z-h\) be its penultimate point.
+If \(t'\ge a\), then the centered link pair \(\{t',z\}\)
+is not a low/high pair and hence its hull is spanned in
+\(S\). Its step \(\gcd(t',z)=\gcd(h,z)\) divides
+both \(x,z\), so that hull contains the hull of
+\(\{0,x,z\}\), contradicting privacy.
+
+If \(t'<a\), the prefix \(S_0=S\cap(-\infty,b]\) is an AP
+through \(0\): any private pair in this prefix would
+also be private in \(S\) but could not be low/high.
+Write its step as \(d\). The first two points \(x,x+h\)
+of the hypothetical outer AP both lie in this prefix.
+The prefix has step \(h_0=d\).
+Consecutiveness in the outer AP forces \(h=h_0\):
+otherwise there is an extra prefix point
+between \(x,x+h\). Now \(x,t',z\) are multiples of
+\(h_0\), the prefix contains the complete \(h_0\)-grid
+from \(0\) to \(t'\), and \(z=t'+h_0\) is present.
+The hull of \(\{0,x,z\}\) is thus spanned here as well,
+a contradiction.
+
+The outer interval cannot have an AP intersection with
+\(S\), so is not an actual avoider.
+\end{proof}
+
+If the private pair of Lemma~\ref{lem:pseudo} has an endpoint
+outside \(\bigcup\J\), reserve the pair itself, outside \(H\).
+Otherwise reserve the missing grid interval \([x,z]\)
+as a member of \(\mathcal T\) in \eqref{eq:gridpay}.
+Distinct such sets give distinct pseudo-intervals because
+the witness pairs are intrinsically private.
+
+\subsection{Charging all deficits in the nonstarred case}
+
+The safe AP pools are disjoint by gcd direction and avoid \(H\). Distinct
+private pairs of the other crooked sets are disjoint from these AP pools
+and outside \(H\); the remaining large crooked members are paid as the
+\(\card{\mathcal T}\) missing intervals. Every pair of \(H\) forbids its
+centered triple.
+
+For each direction that may have a positive line allowance
+\(\varepsilon_d=1\), reserve the additional good pair \(\{-d,-2d\}\).
+The ground extents ensure its existence. These pairs are distinct and
+cannot belong to the primitive bad pools or the private bad pairs.
+Because all actual interval avoiders are positive, these good pairs
+are omitted by every such avoider, and they avoid \(H\).
+Thus the losses pay every positive line allowance in the centered count.
+Including the missing singleton and \(q\) missing two-point sets gives
+\[
+ \card{\F_0}\le K_n-1-q-\card H+\card{\mathcal T}.
+\]
+Adding \(\card\J+\card\R\) and using \eqref{eq:gridpay} yields
+\(\card\F\le K_n\).
+
+If \(\J=\varnothing\), use the original primitive pools instead of the
+safe pools, and choose one private bad pair per large crooked member.
+Every negative integer belongs to at most one avoider: if it were shared,
+the pairwise interval intersection containing it and \(I\) would contain
+the forbidden center. As there are at least three avoiders, each of the
+good negative pairs above misses some avoider. These omitted pairs,
+again distinct from the primitive and private bad pairs, pay every
+positive line allowance. Hence \(\card{\F_0}\le K_n-1-q\).
+Since \(\card\A\le q\), we again obtain the required bound.
+
+\section{Completing the two theorems}\label{sec:end}
+
+First suppose exactly one or two members avoid the chosen center. Write
+\(E_+\) for the number of directions with positive defect
+\(D_d-\card{P_d}=1\) in the full primitive accounting. In each such direction
+there exists an actual centered AP containing the four nonzero points
+\(\{-2d,-d,d,2d\}\). To see this, assume contrariwise that every
+present normalized cell \((l,r)\) has \(l\le1\) or \(r\le1\).
+Map each axis cell with \(l=0\) to \(\{1,r\}\), each axis cell with
+\(r=0\) to \(\{-l,-1\}\), and each mixed cell to \(\{-l,r\}\).
+These are distinct primitive bad pairs covered by the corresponding
+actual APs. Indeed axis cells have the nonzero extent at least three,
+and for the mixed cells at least one extent is one. Thus the map is an
+injection into \(P_d\), contradicting positive defect.
+
+Any avoider \(B\) omits at least two of the four displayed points. If it
+contained at least three, two would be consecutive on the same side and
+one would be on the opposite side. Their AP intersection with the
+centered member would have step dividing \(d\) and cross zero, forcing
+the center into \(B\). Put \(q_B=\card{U\setminus B}\). Each omitted
+point can be one of the four displayed points at at most two scales,
+\(|x|\) and \(|x|/2\); double counting gives \(E_+\le q_B\).
+Consequently the centered count is at most
+\[
+ \card{\F_0}\le K_n-1-q+E_+.
+\]
+For one avoider \(q=q_B\); for two distinct avoiders,
+\(q\ge\min_B q_B+1\). Adding the one or two avoiders proves the
+finite assertion of Theorem~\ref{thm:second}.
+
+Now suppose an unbounded sequence of nonstarred families had size
+greater than \(K_n\). Lemma~\ref{lem:dense} applies. Every avoider of
+its chosen center omits \(o(n)\) points uniformly, so any two distinct
+avoiders have intersection of size \(n-o(n)>(n+1)/2\). Such an AP
+must be an ordinary interval because any step at least two has at
+most \((n+1)/2\) points. There are at least three avoiders, by the
+finite assertion just proved. Their common kernel is a nonempty
+interval: if each omits at most \(s=o(n)\) points, their pairwise
+intersections are intervals containing \([2s+1,n-2s]\). This kernel
+omits the center and lies to one side of it. The ordinary-interval
+charging of Section~\ref{sec:interval} proves \(\card\F\le K_n\), a
+contradiction. Thus the nonstarred bound holds for all sufficiently
+large \(n\).
+
+For sharpness use the construction of Simonovits and S\'os
+\cite[Problem 1, p.~372]{SS81}: for \(n\ge3\) and any \(c\), take all
+pairs and triples through \(c\), and add the sole avoider
+\([n]\setminus\{c\}\). Omit the singleton. Centered intersections have at
+most two points and contain \(c\); intersections with the sole avoider
+have one or two points. The family is nonstarred and well-intersecting,
+of exactly \(K_n\) members.
+
+This finishes Theorem~\ref{thm:second}. Theorem~\ref{thm:main} follows
+from Szab\'o's lower construction and Corollary~\ref{cor:star}, since
+\(B_n>K_n\) for \(n\ge5\).
+
+\section{Scope and verification}
+The unrestricted all-finite-\(n\) conjecture of
+\cite[Conjecture 1.3]{Yang26} remains open.
+Theorems~\ref{thm:main} and \ref{thm:second}, including the all-\(n\)
+upper bound when exactly one or two members omit some point, were
+formally proved against the actual predicate of the Formal Conjectures
+project \cite{FC272}, with Lean 4.36.0 and Mathlib commit
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+
+The exact current clean edition was checked in one full isolated
+fresh replay of all 114 scheduled modules (87 project, three licensed
+compatibility/source-slice modules and 24 pinned official modules).
+Every target object was initially absent. The unchanged serial resource
+guard reported all 114 modules successful with no errors or
+\texttt{sorryAx}. All eight terminal declarations have precisely the
+standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. The replay retained 223 historical cosmetic
+warnings; none was suppressed. The actual wall time was 1055.4 seconds
+and the maximum sampled RSS was 2110436 KiB. The new source is
+identical to the previously verified licensed proof outside ordinary
+comment headers. The fresh ledger has SHA-256 prefix
+\texttt{39ba66a28f38b613}; its full digest, actual per-module logs,
+and source hashes are preserved in the companion proof distribution.
+
+The verified proof incorporates and credits the pinned Apache-2.0
+formal proof of Szab\'o's asymptotic estimate by \texttt{@gdyan2022}
+\cite{LTS272}, without the September 2026 proof \cite{JenW1N} or its
+proof objects. The mathematical derivation is arranged for readability;
+the exact source, dependency pins, licenses, manifests and raw replay
+logs are in the companion proof distribution. This edition presents
+only the verified eventual exact, kernel, nonstarred, lower-construction
+and few-avoider conclusions, not a full solution of the original all-\(n\)
+problem.
+
+\appendix
+\section{Exact arithmetic base for Lemma~\ref{lem:safe}}\label{app:arith}
+
+The analytic tail in Lemma~\ref{lem:safe} leaves only
+\(0\le L<35,\ 0\le A<14,\ 1\le T<80\).
+The following ordinary Python code uses exact rational and integer
+arithmetic; it checks the displayed inequality directly.
+It is not an enumeration of families of subsets or a numerical
+check of the original conjecture.
+
+\begin{verbatim}
+from math import gcd
+from fractions import Fraction as F
+from functools import lru_cache
+
+primes = (2,3,5,7,11,13,17,19,23,29,31,37,41,43,47)
+assert (sum(F(1,p*p) for p in primes)
+        + F(1,49**2) + F(1,98) < F(23,50))
+
+E = [[0]*100 for _ in range(100)]
+for l in range(1,100):
+    for r in range(1,100):
+        E[l][r] = (E[l-1][r] + E[l][r-1]
+                   - E[l-1][r-1] + int(gcd(l,r)>1))
+
+@lru_cache(None)
+def B(a,b):
+    return sum(gcd(i,j)==1 and (i,j)!=(1,2)
+               for i in range(a+1,b+1)
+               for j in range(i+1,b+1))
+
+positive = []
+for L in range(35):
+    for A in range(14):
+        for T in range(1,80):
+            R = A+T
+            z = (max(0,R-max(A,2)) + E[L][R] - L*A
+                 + int(L*A>0) - B(0,L) - B(0,A)
+                 - B(A,R) - int(A>=2))
+            assert z <= int(L>=2 and R>=2)
+            if z>0:
+                positive.append((L,A,T,z))
+assert positive == [(2,0,2,1),(2,1,3,1)]
+\end{verbatim}
+
+The finite totient comparison in Lemma~\ref{lem:line} is
+similarly checked by the displayed 29 values (or by the direct
+definition \(\varphi(j)=\sum_{i=1}^j\mathbf1_{\{\gcd(i,j)=1\}}\)).
+No probabilistic or approximate arithmetic enters either check.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{EG80}
+P.~Erd\H{o}s and R.~L.~Graham,
+\emph{Old and new problems and results in combinatorial number theory},
+Monographies de L'Enseignement Math\'ematique, no.~28, Geneva, 1980.
+
+\bibitem{GSS80}
+R.~L.~Graham, M.~Simonovits and V.~T.~S\'os,
+A note on the intersection properties of subsets of integers,
+\emph{J. Combin. Theory Ser. A} \textbf{28} (1980), 106--110.
+\href{https://doi.org/10.1016/0097-3165(80)90064-3}{doi:10.1016/0097-3165(80)90064-3}.
+
+\bibitem{SS81}
+M.~Simonovits and V.~T.~S\'os,
+Intersection properties of subsets of integers,
+\emph{European J. Combin.} \textbf{2} (1981), 363--372.
+\href{https://doi.org/10.1016/S0195-6698(81)80044-3}{doi:10.1016/S0195-6698(81)80044-3}.
+
+\bibitem{Szabo99}
+T.~Szab\'o,
+Intersection properties of subsets of integers,
+\emph{European J. Combin.} \textbf{20} (1999), 429--444.
+\href{https://doi.org/10.1006/eujc.1997.0176}{doi:10.1006/eujc.1997.0176}.
+\href{https://page.mi.fu-berlin.de/szabo/PDF/aps.pdf}{Author's copy}.
+
+\bibitem{Yang26}
+Z.~Yang,
+Exact values and exact upper bounds for families of integers with
+arithmetic progression intersections (Erd\H{o}s Problem \#272),
+\href{https://arxiv.org/abs/2607.23004v1}{arXiv:2607.23004v1},
+25 July 2026.
+
+\bibitem{Bloom272}
+T.~F.~Bloom (maintainer),
+\emph{Erd\H{o}s Problems}, No.~272.
+\url{https://www.erdosproblems.com/272}.
+
+\bibitem{FC272}
+Google DeepMind, \emph{Formal Conjectures}, arithmetic-intersection
+predicate and problem 272 statement.
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/272.lean}{FormalConjectures/ErdosProblems/272.lean}.
+
+\bibitem{JenW1N}
+JenW1N, formal proof of the Szab\'o strong (\(O(n)\)) variant of
+Erd\H{o}s Problem 272, 14 September 2026,
+\href{https://conjectures.io/results/c3277f4a-d573-42a9-bfca-e45fb2cb39ff}
+{Conjectures.io result c3277f4a-d573-42a9-bfca-e45fb2cb39ff}.
+
+\bibitem{LTS272}
+\texttt{@gdyan2022}, formal proof of the Szab\'o asymptotic variant,
+Left to Solve / Open Math Agents, November 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/e20a98c15999376de242292cfeaca1225453dc24/proofs/Erdos272.erdos_272.variants.szabo.lean}
+{Pinned Apache-2.0 source}, commit
+\texttt{e20a98c15999376de242292cfeaca1225453dc24}.
+
+\end{thebibliography}
+
+\paragraph{Acknowledgment.}
+This work was prepared using AI-assisted mathematical proof search,
+independent checking, and formalization. The results and formal
+verification claims are distinguished explicitly above.
+
+\end{document}

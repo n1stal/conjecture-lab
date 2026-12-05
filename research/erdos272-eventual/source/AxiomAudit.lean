@@ -1,0 +1,6 @@
+module
+import EventualKernel
+#print axioms Erdos272Eventual.erdos272_eventual_exact_and_kernel
+#print axioms Erdos272Eventual.eventual_kernel
+#print axioms Erdos272Eventual.eventual_exact_value
+#print axioms Erdos272Eventual.exact_lower_bound
