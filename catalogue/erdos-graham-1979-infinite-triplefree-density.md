@@ -1,0 +1,43 @@
+# Sharp natural and logarithmic densities of infinite triple-free sets
+
+**Jaime Nistal · AI research and formalization: OpenAI Codex**
+
+**Scope.** The greatest existing natural density, greatest lower natural density, and greatest upper logarithmic density of infinite sets avoiding every positive-integer triple {x,2x,3x} are exactly 3/4, attained by even 3-adic valuation. An explicit infinite avoiding set has upper natural density at least 7/9, answering the second historical question affirmatively. The finite extremal constant and its irrationality (numbered Erdős problem 168) remain open; the rigidity theorem is independently audited mathematics only.
+
+**Status:** Lean checked; not registered.
+A registry listing is not independent human peer review.
+
+**Immutable source:** [`037c0b129a8c2f293dbe8617d6365b7380daf46b`](https://github.com/n1stal/conjecture-lab/tree/037c0b129a8c2f293dbe8617d6365b7380daf46b)
+
+- [Lean source](https://github.com/n1stal/conjecture-lab/blob/037c0b129a8c2f293dbe8617d6365b7380daf46b/research/erdos-graham-1979-infinite-triplefree-density/source/EG1979Final.lean)
+- [Paper (PDF)](../papers/erdos-graham-1979-infinite-triplefree-density/paper.pdf) · [LaTeX source](../papers/erdos-graham-1979-infinite-triplefree-density/paper.tex)
+- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/037c0b129a8c2f293dbe8617d6365b7380daf46b/research/erdos-graham-1979-infinite-triplefree-density/STATEMENTS.md)
+
+## Original source and attribution
+- [Erdős–Graham, Old and new problems and results in combinatorial number theory (1979), printed p.336; 1980 monograph p.20](https://users.renyi.hu/~p_erdos/1979-07.pdf#page=12)
+
+## Statement and platform acknowledgements
+- [Original source and credited prior work](https://users.renyi.hu/~p_erdos/1979-07.pdf#page=12) — Original statement and attribution. Erdős–Graham, Old and new problems and results in combinatorial number theory (1979), printed p.336; 1980 monograph p.20; see manuscript bibliography and proof-package credits.
+
+## Lean declarations
+
+- `ErdosGraham1979.erdos_graham1979_infinite_density_questions`
+- `ErdosGraham1979.max_natural_density`
+- `ErdosGraham1979.max_lower_density`
+- `ErdosGraham1979.max_upper_log_density`
+- `ErdosGraham1979.upper_density_can_be_larger`
+- `ErdosGraham1979.mass_dual_bound`
+
+## Cite this result
+
+```bibtex
+@misc{nistal2026erdosgraham1979infinitetriplefreedensity,
+  author = {Nistal, Jaime},
+  title = {{Sharp natural and logarithmic densities of infinite triple-free sets}},
+  year = {2026},
+  url = {https://github.com/n1stal/conjecture-lab/tree/037c0b129a8c2f293dbe8617d6365b7380daf46b},
+  note = {Conjecture Lab, source commit 037c0b129a8c2f293dbe8617d6365b7380daf46b; AI-assisted research and Lean formalization with OpenAI Codex}
+}
+```
+
+[All results](../results-index.md) · [Machine-readable index](../results.json)
