@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $\mathcal F$ be a family of subsets of an integer interval such that each two distinct members intersect in an arithmetic progression of at least $k$ elements. We answer two questions of Simonovits and T.~S\'os from 1980. First, if every member is a nonprogression and $k\ge2$, then $\abs{\mathcal F}=O(n^{3/2})$, lowering their exponent $5/3$. Second, for all sufficiently large $n$, simultaneously for all $2\le k<n$, every maximum-cardinality family consists entirely of progressions. We prove the latter by replacing nonprogressions with missing intervals and bounding the number of possible arithmetic directions at each exceptional site. We do not determine the optimal exponent in the first bound or the finite threshold in the second theorem.
+Let $\mathcal F$ be a family of subsets of an integer interval such that each two distinct members intersect in an arithmetic progression of at least $k$ elements. We answer two questions of Simonovits and T.~S\'os from 1980. First, if every member is a nonprogression and $k\ge2$, then $\abs{\mathcal F}=O(n^{3/2})$, lowering their exponent $5/3$. Second, for all sufficiently large $n$, simultaneously for all $2\le k<n$, every maximum-cardinality family consists entirely of progressions. We prove the latter by replacing nonprogressions with missing intervals and bounding the number of possible arithmetic directions at each exceptional site. We also determine the order of the deficit from $\pi^2n^2/24$ and give a discrete transition at $k=(3-2\sqrt2)n+O(1)$: above it only ordinary intervals maximize, below it ordinary intervals alone never maximize, and at infinitely many ties both kinds of maximizers exist. We do not determine the optimal exponent in the first bound or the finite threshold in the second theorem.
 \end{abstract}
 
 \section{The question}
@@ -187,6 +187,86 @@ Next suppose $0<\alpha\le\tfrac12$. Finitely many steps $d\le(n-1)/s=O_\alpha(1)
 Finally, when $k>(n+1)/2$ every $k$-site progression in $[n]$ has step one. Every row $S$ has a unique maximal ordinary interval component $J_S$ of length at least $k$: it contains an intersection with another row, and two disjoint such runs cannot fit. Every shared site lies in $J_S$, so all sites in $S\setminus J_S$ are globally private. The $J_S$ share a common $k$-site interval $[u,v]$. Put $L=u-1$, $R=n-v$ and $h=L+R=n-k$. Let $p$ be the largest anomalous site to the left of $u$ (zero if absent), and $q$ the largest distance $n-z+1$ of an anomalous site to the right (again zero if absent). There are at most $p+q$ noninterval rows by privacy, but at least $p(R+1)+q(L+1)-pq$ missing interval supersets of the common run: containing an anomaly and the run would force an intersection across a missing site of its row. Their excess is $p(R-q)+qL$, positive if $L,R>0$ and an anomaly exists. When one arm is zero the family has at most $h+1$ members, beaten by a balanced interval construction for $h\ge2$. For $h=1$ a row containing its $k$-run plus an anomaly would be the whole ground, impossible. This proves uniform purity. 
 \end{proof}
 
+
+\section{The deficit from the Basel leading term}
+Write $M(n,k)$ for the unrestricted maximum. Uniformly for all sufficiently large $n$ and all $2\le k<n$,
+\[
+ \frac{\pi^2}{24}n^2-M(n,k)\asymp n^{3/2}\sqrt{k-1},
+\]
+with absolute implied constants. In particular for every fixed $k\ge2$ the error has order exactly $n^{3/2}$. The formula is a two-sided estimate, not a second-order coefficient.
+
+Put $s=k-1$ and $w=1+\lfloor\sqrt{n/s}\rfloor$. For a fixed native direction $d$, all rows in that direction are intervals on the same residue lattice and share a site. Hence the best unrestricted endpoint count is at most $U_d=\lfloor(\lfloor n/d\rfloor+3)^2/4\rfloor$, using the maximal lattice length and balanced arms about a common site; in particular
+\[
+ \sum_{d\le n} U_d=\frac{n^2}{4}\sum_{d=1}^{\infty}d^{-2}+O(n\log n)
+ =\frac{\pi^2}{24}n^2+O(n\log n).
+\]
+Here the finite error follows by expanding the two rounded arm lengths and summing $O(n/d+1)$; the tail of $\sum d^{-2}$ past $n$ is $O(1/n)$. By uniform purity we can count all rows by native direction. The asymmetric construction in the proof of that theorem loses at most $O(nsw)$ such cells.
+
+For the converse, group the $2w$ directions $2w,\ldots,4w-1$ into $w$ consecutive disjoint pairs. For $n$ large these indices are at most $n$. Directions $d$ and $d+1$ cannot both occur, since a common progression of $s+1$ sites would require span at least $sd(d+1)>n$. Every missing direction in these pairs costs $\gg n^2/w^2$ endpoint cells. This loses $\gg n^2/w\asymp nsw$ cells in total. The $O(n\log n)$ baseline error is $o(nsw)$ uniformly. This proves the assertion.
+
+\section{An irrational transition with exact ties}
+The largest all-interval family has cardinality
+\[
+ I=I(n,k)=\Big\lfloor\frac{(n-k+2)^2}{4}\Big\rfloor.
+\]
+Indeed its members contain a common $k$-site subinterval, and one balances the possible left and right endpoints around it. Surprisingly this simple competitor ceases to be optimal at an irrational slope. Here is an exact version including rounding.
+
+Set $X=n-1$, $s=k-1$, $\alpha=s/X$ and $P=(X\bmod2)+(s\bmod2)$. Put
+\[
+ R=(X-3s+4-P)^2-8k^2+D,
+ \qquad
+ \begin{array}{c|rrrr}
+  D & s\equiv0&1&2&3\\\hline
+  X\equiv0 &8&0&-12&-4\\
+  1&8&0&4&-4\\
+  2&-12&-4&8&0\\
+  3&4&-4&8&0
+ \end{array}
+ \quad(\bmod\ 4).
+\]
+\begin{theorem}
+For every sufficiently large $n$ and every $2\le k<n$, the sign of $R$ determines exactly when ordinary intervals suffice:
+\begin{itemize}
+\item $R<0$: every largest family consists of ordinary intervals and $M(n,k)=I$.
+\item $R>0$: no largest family consists entirely of ordinary intervals.
+\item $R=0$: both an all-interval and a genuinely mixed largest family exist.
+\end{itemize}
+For $17/100\le\alpha\le9/50$, $M(n,k)=I+\max(0,R)/16$. There are infinitely many ties.
+\end{theorem}
+\begin{proof}
+Work on the zero-based ground $[0,X]$. Uniform purity permits us to consider only genuine progressions in a maximizing family. All its members have at least $k$ sites. Let $D_*$ be the largest occurring step. Every $d$-row spans at least $sD_*$, by intersecting a $D_*$-row or by its own size if it has this direction. Its two exterior margins, measured from the ends of the ground, thus lie in a triangle of side $X-sD_*$ on a mesh of width $d$. There are at most
+\[
+ \frac{(X-sD_*)^2}{2d^2}+O(X/d+1)
+\]
+possible such rows. If $\alpha>1/6$ only $D_*\le5$ can occur. For $D_*\ge4$ sum the displayed bound over $d$, using $\sum d^{-2}<2$ and $(1-D_*\alpha)/(1-\alpha)\le2/5$. The count is smaller than $I$ by order $X^2$. If $D_*=3$, steps 2 and 3 cannot coexist since $6s>X$, and the corresponding bound is at most $(5/9)(X-3s)^2+O(X)<I$. Thus on and above the critical band only steps one and two need examination; step two alone loses to $I$ by its single-mesh count.
+
+For orientation, consider both classes after rescaling the ground to $[0,1]$. Write $t=1-2\alpha$, $u=(1-\alpha)/2$, and write $l_d,r_d$ for the largest exterior margins of rows of step $d$. Geometric constraints give $l_1+r_1\le2u$, $l_2+r_2\le t$, $l_1+r_2,l_2+r_1\le t$, and each individual pair of exterior margins must sum to at most $t$. A clipped rectangle with fixed sum of its arms has largest area at equal arms: subtract from $t^2/2$ the two missing triangular corners and add back their intersection. With $a=(l_1+r_1)/2$, $b=(l_2+r_2)/2$, this bounds the normalized count by the area of $[0,a]^2\cap\{x+y\le t\}$ plus $b^2/4$. The error in the count before normalization is $O(n)$, uniformly, by the mesh boundary. One has $a\le u$, $b\le t/2$ and $a+b\le t$. When $a\ge t/2$ the optimum over $b$ equals $t^2/2-3(t-a)^2/4$, maximized at $a=\min(u,t)$; the case $a\le t/2$ is no better. For $\alpha\le1/3$ the resulting coefficient is
+\[
+ f_{12}=u^2-\frac{\alpha^2}{2}+\frac{(1-3\alpha)^2}{16}.
+\]
+This is attained to error $O(n)$ throughout the range up to the critical band: take unit outer margins at most $u-O(1/X)$ with sum at most $t-O(1/X)$; take even-lattice rows with both margins at most $t-u-O(1/X)$. Concretely, shrinking each arm by $4/X$ and the sum cutoff by $8/X$ guarantees the required $s+1$ lattice sites in every mixed intersection. For $\alpha<.17$ this beats $I$ by a uniform quadratic margin, without needing to exclude other steps in that range. For $.18<\alpha\le1/3$ it is strictly worse than $I$; for $1/3\le\alpha\le1/2$ the bound is $t^2/2<I/X^2-O(1/n)$ with uniform gap. Beyond $1/2$ step two is impossible. The continuum crossing is at $1-6\alpha+\alpha^2=0$, i.e.\ $\alpha=3-2\sqrt2$.
+
+It remains to resolve the integer competition on $[.17,.18]$. A common parity lattice has first site $\lambda$, last site $X-\rho$, with $\lambda,\rho\in\{0,1\}$ and $\lambda+\rho\equiv X\pmod2$. Set $T=(X-\lambda-\rho)/2-s$. Write
+\[
+ L=\lambda+2u-\varepsilon,\quad H=\rho+2v-\eta
+\]
+for the extremal unit margins, where $\varepsilon,\eta\in\{0,1\}$ and $u,v$ are their inward-rounded lattice-unit margins. Now $L+H\le X-s$, $u,v\le T$. For step-two largest margins $a,b$ in lattice units we must have $a+b\le T$, $u+b,v+a\le T$. Conversely these conditions suffice if unit rows are clipped by the sum of their inward-rounded margins being at most $T$. To see this, the intersection condition is that the maximum of the two left lattice margins plus the maximum of the two right margins is at most $T$; expand this as four separate inequalities. Thus all available rows in these rectangles may be included.
+
+Put $z=u+v$. For $z\le T$ the count is at most $5(1-2\alpha)^2X^2/16+O(X)$ by the two balanced uncut rectangles. This is less than $X^2 f_{12}+O(X)$ by order $X^2$ on the band (coefficient difference $3\alpha(2-5\alpha)/16$). For $z>T$ the largest compatible step-two rectangle has $a=T-v$, $b=T-u$. Let $m=z-T$, $c=\lambda+1-\varepsilon$, $d=\rho+1-\eta$. In the unit rectangle the omitted inward-margin pairs have deficits $p,q\ge0$ from their maxima with $p+q<m$. Each fiber contributes two choices of actual endpoint except for the shortened extreme fibers, giving $2m(m+1)-2m(\varepsilon+\eta)+\varepsilon\eta$ omitted rows. The exact combined count is
+\[
+ (2u+c)(2v+d)+(T+1-u)(T+1-v)
+ -2m(m+1)+2m(\varepsilon+\eta)-\varepsilon\eta .
+\]
+At fixed $z$ only $5uv+2du+2cv$ varies: its maximizing integer $u$ is nearest to $z/2+(d-c)/5$, and the resulting variable terms are $5\lfloor z^2/4\rfloor+(c+d)z+|c-d|(z\bmod2)$. The maximum increases with $z$ on this range: the one-step increment is at least $3T-3z/2-5>0$ for large $n$. Consequently take
+\[
+ z=\left\lfloor (X-s-\lambda-\rho+\varepsilon+\eta)/2\right\rfloor.
+\]
+This choice is attainable with balanced arms, since on the band $T<z<2T-1$ for large $n$ and neither arm exceeds $T$.
+
+It remains only to compare eight parity possibilities. For reproducibility, for each $X,s\bmod4$ compute the preceding count using $\lfloor z^2/4\rfloor=(z^2-(z\bmod2))/4$ and the legal endpoint bits. The maximum, multiplied by $16$ and diminished by $16I$, is the integer $R$ displayed above. One can verify the maximizer without a choice depending on large coefficients: for even $X$ take the longer lattice $\lambda=\rho=0$, with $\varepsilon=\eta=0$ if $s$ is even and exactly one of them one otherwise. For odd $X$ use $\lambda=0,\rho=1$ by reflection; take both bits zero if $s$ is even, and if $s$ is odd choose $(1,0)$ for odd $z$ and $(0,1)$ for even $z$. In these last two choices $z$ only depends on the sum of the bits. Subtraction of any of the competing counts, after multiplying by 16, gives either $0,16$ or $4j(X-3s)+c_0$ with $j\in\{1,2,3\}$ and $c_0\ge-28$, nonnegative on this band for large $X$. Every winning parity and balanced arm construction fills an admissible rectangle and contains both steps. Outside the band the sign agrees with the strict continuum comparisons since $R/X^2=1-6\alpha+\alpha^2+O(1/X)$ uniformly.
+
+Finally take $k_r+z_r\sqrt2=(3+2\sqrt2)^r$, so $k_r^2-2z_r^2=1$, $k_r$ is odd and $z_r$ is even. For $n_r=3k_r-6+4z_r$ one has $P=0,D=8$ and $X-3s+4=4z_r$, hence $R=0$. Since $n_r$ grows without bound, the equality case occurs infinitely often.
+\end{proof}
 
 \paragraph{Formalization and disclosure.} The research and the Lean formalization were developed with OpenAI's Codex agents under Jaime Nistal's direction. This private manuscript makes no claim of external peer review. The argument concerns genuine finite subsets with arithmetic-progression intersections; anchored and unanchored families are both included.
 
