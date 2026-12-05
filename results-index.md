@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-131 problem records; 140 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+133 problem records; 142 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -51,7 +51,9 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Abelian power–antipower dichotomy and finite Ramsey threshold](catalogue/abelian-power-antipower-dichotomy.md) | Full original problem and uniform finite threshold | Hosted mechanical verification passed; not registered | — |
 | [Unconditional sharpened Björner–Wachs order-polynomial inequality](catalogue/chan-pak-panova-sharp-bw.md) | Full open question | Hosted mechanical verification passed; not registered | — |
 | [Exact multilinear representability criterion for coordinate q-matroids](catalogue/coordinate-qmatroid-multilinear.md) | General exact criterion and open example resolutions | Hosted mechanical verification passed; not registered | — |
+| [A capacity-only gap for polynomial lemniscate components does not exist](catalogue/ehp-1958-capacity-only-gap.md) | Historical open question answered negatively | Lean checked; not registered | [PDF](papers/ehp-1958-capacity-only-gap/paper.pdf) · [LaTeX](papers/ehp-1958-capacity-only-gap/paper.tex) |
 | [Square-root induced saturation is sharp for a fixed forbidden poset family](catalogue/freschi-poset-saturation-sqrt.md) | Full open question | Hosted mechanical verification passed; not registered | — |
+| [The capacity-one conjecture for components of polynomial lemniscates](catalogue/ghra-capacity-one.md) | Historical conjecture resolved | Lean checked; not registered | [PDF](papers/ghra-capacity-one/paper.pdf) · [LaTeX](papers/ghra-capacity-one/paper.tex) |
 | [Shapiro’s weighted spectral invariant parameter question is false](catalogue/shapiro-spectral-nullcone.md) | Full weighted parameter branch and strengthening | Hosted mechanical verification passed; not registered | — |
 | [Abdallah–McDaniel complex Hodge–Riemann conjecture fails](catalogue/abdallah-mcdaniel-hrr.md) | Full disproof of complex HRR clause | Hosted mechanical verification passed; not registered | — |
 | [Oboudi’s 2016 conjecture on real-rooted domination polynomials](catalogue/oboudi-domination.md) | Full conjecture | Production mechanical verification passed; awaiting editorial review | — |

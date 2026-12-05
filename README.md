@@ -54,8 +54,10 @@ A curated selection of substantial results with standalone mathematical manuscri
 | [Erdős–Sárközy–Szemerédi (1967)](catalogue/erdos-sarkozy-szemeredi-1967-summability-correction.md) | Printed Theorem 2 fails for every prescribed unbounded sequence; corrected logarithmic summability holds. Theorem 1 unaffected. | Lean checked; not registered; not registered | [PDF](papers/erdos-sarkozy-szemeredi-1967-summability-correction/paper.pdf) · [LaTeX](papers/erdos-sarkozy-szemeredi-1967-summability-correction/paper.tex) |
 | [Erdős (1991) interpolation](catalogue/erdos-1991-uniform-cesaro-convergence.md) | One actual triangular node array works for all continuous functions, with uniform convergence of arithmetic means. | Lean checked; not registered; not registered | [PDF](papers/erdos-1991-uniform-cesaro-convergence/paper.pdf) · [LaTeX](papers/erdos-1991-uniform-cesaro-convergence/paper.tex) |
 | [Erdős (1991) fixed Chebyshev interpolation](catalogue/erdos-1991-fixed-chebyshev-dimension.md) | Every continuous function has a convergence set of full Hausdorff dimension in every subinterval, refuting everywhere divergence. | Lean checked; not registered; not registered | [PDF](papers/erdos-1991-fixed-chebyshev-dimension/paper.pdf) · [LaTeX](papers/erdos-1991-fixed-chebyshev-dimension/paper.tex) |
+| [Ghosh–Ramachandran capacity-one conjecture](catalogue/ghra-capacity-one.md) | The actual extremal component ratio tends to one for every compact of logarithmic capacity one. | Lean checked; not registered; not registered | [PDF](papers/ghra-capacity-one/paper.pdf) · [LaTeX](papers/ghra-capacity-one/paper.tex) |
+| [Erdős–Herzog–Piranian (1958) capacity-only gap](catalogue/ehp-1958-capacity-only-gap.md) | No positive gap depends only on prescribed subunit capacity, even for compacts outside every closed unit disk. | Lean checked; not registered; not registered | [PDF](papers/ehp-1958-capacity-only-gap/paper.pdf) · [LaTeX](papers/ehp-1958-capacity-only-gap/paper.tex) |
 
-[Full research catalogue](results-index.md) (131 problem records; 140 proof records, including incomplete and prior-work formalizations).
+[Full research catalogue](results-index.md) (133 problem records; 142 proof records, including incomplete and prior-work formalizations).
 
 <!-- END CITABLE CATALOGUE -->
 

@@ -54,3 +54,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 - [Uniform convergence of the arithmetic means of a Lagrange interpolation process](erdos-1991-uniform-cesaro-convergence/paper.pdf) · [LaTeX](erdos-1991-uniform-cesaro-convergence/paper.tex) · [Exact source and verification](../catalogue/erdos-1991-uniform-cesaro-convergence.md). Isolated fresh Lean replay; not registered or peer reviewed.
 
 - [The convergence set of signed arithmetic means of Chebyshev interpolation has full Hausdorff dimension](erdos-1991-fixed-chebyshev-dimension/paper.pdf) · [LaTeX](erdos-1991-fixed-chebyshev-dimension/paper.tex) · [Exact source and verification](../catalogue/erdos-1991-fixed-chebyshev-dimension.md). Isolated fresh Lean replay; not registered or peer reviewed.
+
+- [The capacity-one conjecture for components of polynomial lemniscates](ghra-capacity-one/paper.pdf) · [LaTeX](ghra-capacity-one/paper.tex) · [Exact source and verification](../catalogue/ghra-capacity-one.md). Isolated fresh Lean replay; not registered or peer reviewed.
+
+- [A capacity-only gap for polynomial lemniscate components does not exist](ehp-1958-capacity-only-gap/paper.pdf) · [LaTeX](ehp-1958-capacity-only-gap/paper.tex) · [Exact source and verification](../catalogue/ehp-1958-capacity-only-gap.md). Isolated fresh Lean replay; not registered or peer reviewed.

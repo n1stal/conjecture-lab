@@ -2685,6 +2685,49 @@
       "preflight": null,
       "priority": 6,
       "date": "2026-12-05"
+    },
+    {
+      "id": "ghra-capacity-one",
+      "title": "The capacity-one conjecture for components of polynomial lemniscates",
+      "scope": "For every nonempty compact K of original logarithmic-energy capacity one, C_n(K)/n tends to 1, where C_n is the maximal number of connected components of the open unit lemniscate of an actual monic degree-n polynomial whose zeros lie in K. Resolves the arbitrary-compact capacity-one asymptotic conjecture, not the exact-n variant. The general all-compact profile formula remains math-only.",
+      "kind": "Historical conjecture resolved",
+      "source": "https://arxiv.org/abs/2312.13673",
+      "location": "Ghosh–Ramachandran §2.1.1 (arXiv 2312.13673; JMAA 2024), stemming from EHP1958 Problem 6",
+      "commit": "ac79cc02548ce3cdf568b87490edb37c36b0c483",
+      "project": "research/ghra-capacity-one",
+      "proof": "STATEMENTS.md",
+      "lean": "source/GHRAOneFinal.lean",
+      "theorems": [
+        "GHRAOne.capacityOne_many_components",
+        "GHRAOne.capacityOne_component_ratio",
+        "GHRAOne.original_capacityOne_component_ratio"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 7,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "ehp-1958-capacity-only-gap",
+      "title": "A capacity-only gap for polynomial lemniscate components does not exist",
+      "scope": "For every prescribed positive subunit transfinite diameter c and each target fraction t<1, a fixed compact K of exact diameter-capacity c satisfies C_n(K)>tn for all sufficiently large n; K can be chosen outside all closed unit disks. Refutes the explicit 1958 capacity-only parenthetical; the known set-dependent gap remains valid.",
+      "kind": "Historical open question answered negatively",
+      "source": "https://users.renyi.hu/~p_erdos/1958-05.pdf",
+      "location": "Erdős–Herzog–Piranian, Metric properties of polynomials (1958), Problem 6 printed p.139, capacity-only parenthetical",
+      "commit": "ac79cc02548ce3cdf568b87490edb37c36b0c483",
+      "project": "research/ehp-1958-capacity-only-gap",
+      "proof": "STATEMENTS.md",
+      "lean": "source/EHPUniformFinal.lean",
+      "theorems": [
+        "GHRAOne.fixed_capacity_many_components_outside_unit_disk",
+        "GHRAOne.no_capacity_only_uniform_gap_outside_unit_disk",
+        "GHRAOne.fixed_capacity_many_components",
+        "GHRAOne.no_capacity_only_uniform_gap"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 7,
+      "date": "2026-12-05"
     }
   ],
   "registered_aliases": {
@@ -3524,6 +3567,34 @@
         "url": "https://www.impan.pl/shop/publication/transaction/download/product/86006#page=8",
         "note": "Problem 4.6(D), printed p.258; prior almost-everywhere divergence theorem is unaffected."
       }
+    ],
+    "ghra-capacity-one": [
+      {
+        "name": "Subhajit Ghosh and K. Ramachandran",
+        "role": "Authors of the arbitrary-compact capacity-one conjecture",
+        "url": "https://arxiv.org/abs/2312.13673",
+        "note": "Section 2.1.1; prior set-dependent gap and special cases credited."
+      },
+      {
+        "name": "Paul Erdős, Fritz Herzog and George Piranian",
+        "role": "Historical problem",
+        "url": "https://users.renyi.hu/~p_erdos/1958-05.pdf",
+        "note": "1958 Problem 6, printed p.139; the exact-degree variant is distinct."
+      }
+    ],
+    "ehp-1958-capacity-only-gap": [
+      {
+        "name": "Paul Erdős, Fritz Herzog and George Piranian",
+        "role": "Authors of the original historical alternatives",
+        "url": "https://users.renyi.hu/~p_erdos/1958-05.pdf",
+        "note": "Problem 6, printed p.139, explicit capacity-only parenthetical."
+      },
+      {
+        "name": "Subhajit Ghosh and K. Ramachandran",
+        "role": "Prior set-dependent bound",
+        "url": "https://arxiv.org/abs/2312.13673",
+        "note": "Theorem 2.1(a); their known set-dependent gap is unaffected."
+      }
     ]
   },
   "prior_versions": {
@@ -4139,6 +4210,16 @@
       "id": "erdos-1991-fixed-chebyshev-dimension",
       "title": "Erdős (1991) fixed Chebyshev interpolation",
       "summary": "Every continuous function has a convergence set of full Hausdorff dimension in every subinterval, refuting everywhere divergence."
+    },
+    {
+      "id": "ghra-capacity-one",
+      "title": "Ghosh–Ramachandran capacity-one conjecture",
+      "summary": "The actual extremal component ratio tends to one for every compact of logarithmic capacity one."
+    },
+    {
+      "id": "ehp-1958-capacity-only-gap",
+      "title": "Erdős–Herzog–Piranian (1958) capacity-only gap",
+      "summary": "No positive gap depends only on prescribed subunit capacity, even for compacts outside every closed unit disk."
     }
   ]
 }
