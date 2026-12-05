@@ -53,8 +53,9 @@ A curated selection of substantial results with standalone mathematical manuscri
 | [Prescribed graph intersections](catalogue/simonovits-sos-graph-intersections.md) | Polynomial bounds for path forests and square grids, tree growth, and a counterexample to universal power-law asymptotics. Polynomial classes also need not be closed under union. Cartesian-product closure fails in general despite the positive square-grid result. | Lean checked; not registered; not registered | [PDF](papers/simonovits-sos-graph-intersections/paper.pdf) · [LaTeX](papers/simonovits-sos-graph-intersections/paper.tex) |
 | [Erdős–Sárközy–Szemerédi (1967)](catalogue/erdos-sarkozy-szemeredi-1967-summability-correction.md) | Printed Theorem 2 fails for every prescribed unbounded sequence; corrected logarithmic summability holds. Theorem 1 unaffected. | Lean checked; not registered; not registered | [PDF](papers/erdos-sarkozy-szemeredi-1967-summability-correction/paper.pdf) · [LaTeX](papers/erdos-sarkozy-szemeredi-1967-summability-correction/paper.tex) |
 | [Erdős (1991) interpolation](catalogue/erdos-1991-uniform-cesaro-convergence.md) | One actual triangular node array works for all continuous functions, with uniform convergence of arithmetic means. | Lean checked; not registered; not registered | [PDF](papers/erdos-1991-uniform-cesaro-convergence/paper.pdf) · [LaTeX](papers/erdos-1991-uniform-cesaro-convergence/paper.tex) |
+| [Erdős (1991) fixed Chebyshev interpolation](catalogue/erdos-1991-fixed-chebyshev-dimension.md) | Every continuous function has a convergence set of full Hausdorff dimension in every subinterval, refuting everywhere divergence. | Lean checked; not registered; not registered | [PDF](papers/erdos-1991-fixed-chebyshev-dimension/paper.pdf) · [LaTeX](papers/erdos-1991-fixed-chebyshev-dimension/paper.tex) |
 
-[Full research catalogue](results-index.md) (130 problem records; 139 proof records, including incomplete and prior-work formalizations).
+[Full research catalogue](results-index.md) (131 problem records; 140 proof records, including incomplete and prior-work formalizations).
 
 <!-- END CITABLE CATALOGUE -->
 

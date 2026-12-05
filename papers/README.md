@@ -52,3 +52,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 - [Primitive reciprocal sums: a counterexample to the 1967 summability theorem and a sharp correction](erdos-sarkozy-szemeredi-1967-summability-correction/paper.pdf) · [LaTeX](erdos-sarkozy-szemeredi-1967-summability-correction/paper.tex) · [Exact source and verification](../catalogue/erdos-sarkozy-szemeredi-1967-summability-correction.md). Isolated fresh Lean replay; not registered or peer reviewed.
 
 - [Uniform convergence of the arithmetic means of a Lagrange interpolation process](erdos-1991-uniform-cesaro-convergence/paper.pdf) · [LaTeX](erdos-1991-uniform-cesaro-convergence/paper.tex) · [Exact source and verification](../catalogue/erdos-1991-uniform-cesaro-convergence.md). Isolated fresh Lean replay; not registered or peer reviewed.
+
+- [The convergence set of signed arithmetic means of Chebyshev interpolation has full Hausdorff dimension](erdos-1991-fixed-chebyshev-dimension/paper.pdf) · [LaTeX](erdos-1991-fixed-chebyshev-dimension/paper.tex) · [Exact source and verification](../catalogue/erdos-1991-fixed-chebyshev-dimension.md). Isolated fresh Lean replay; not registered or peer reviewed.

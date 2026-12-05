@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-130 problem records; 139 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+131 problem records; 140 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -46,6 +46,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Thiéry Conjecture 4.2 is false over every characteristic-zero field](catalogue/thiery-invariant-parameters.md) | Full original conjecture disproof and infinite family | Hosted mechanical verification passed; not registered | — |
 | [Tran: exact asymptotic relative volumes of absolute separability and absolute PPT](catalogue/tran-spectral-volume.md) | Full original asymptotic-ratio alternative | Lean checked; not registered | [PDF](papers/tran-spectral-volume/paper.pdf) · [LaTeX](papers/tran-spectral-volume/paper.tex) |
 | [Chan–Pak unrestricted relative linear-extension size bound is false](catalogue/chan-pak-relative-gap.md) | Full open question | Hosted mechanical verification passed; not registered | — |
+| [The convergence set of signed arithmetic means of Chebyshev interpolation has full Hausdorff dimension](catalogue/erdos-1991-fixed-chebyshev-dimension.md) | Historical open question answered negatively | Lean checked; not registered | [PDF](papers/erdos-1991-fixed-chebyshev-dimension/paper.pdf) · [LaTeX](papers/erdos-1991-fixed-chebyshev-dimension/paper.tex) |
 | [Uniform convergence of the arithmetic means of a Lagrange interpolation process](catalogue/erdos-1991-uniform-cesaro-convergence.md) | Historical open question answered negatively | Lean checked; not registered | [PDF](papers/erdos-1991-uniform-cesaro-convergence/paper.pdf) · [LaTeX](papers/erdos-1991-uniform-cesaro-convergence/paper.tex) |
 | [Abelian power–antipower dichotomy and finite Ramsey threshold](catalogue/abelian-power-antipower-dichotomy.md) | Full original problem and uniform finite threshold | Hosted mechanical verification passed; not registered | — |
 | [Unconditional sharpened Björner–Wachs order-polynomial inequality](catalogue/chan-pak-panova-sharp-bw.md) | Full open question | Hosted mechanical verification passed; not registered | — |
