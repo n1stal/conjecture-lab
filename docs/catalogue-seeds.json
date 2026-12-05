@@ -2728,6 +2728,49 @@
       "preflight": null,
       "priority": 7,
       "date": "2026-12-05"
+    },
+    {
+      "id": "ghra-all-compact-variational",
+      "title": "An exact variational law for the maximum number of components of polynomial lemniscates",
+      "scope": "For every nonempty compact K, the maximal actual open unit lemniscate component count of monic degree-n polynomials with all roots in K, divided by n, converges to the maximal nonnegative extended logarithmic-potential mass over Borel probability measures on K. This weak maximum is attained and equals the strict-positive-mass supremum, including arbitrary atomic root laws. Resolves Ghosh thesis 2025 Question 1 beyond nice compacts. Arbitrary exponential levels and spatial profile remain math-only.",
+      "kind": "Exact all-compact variational theorem; thesis question resolved",
+      "source": "https://drive.google.com/file/d/1iBYlIHhb3trBE3FcFBOMv0Se_rBkcEMO/view",
+      "location": "Chapter 4, printed p.62, Question 1; Chapter 3, p.43, Remark 3.2.2",
+      "commit": "12838637c09810385e85406a4f9ef985c70c0ed2",
+      "project": "research/ghra-all-compact-variational",
+      "proof": "STATEMENTS.md",
+      "lean": "source/GHRAAllFinal.lean",
+      "theorems": [
+        "GHRAOne.weakLimit_component_upper",
+        "GHRAOne.all_compact_component_variational"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 7,
+      "date": "2026-12-05"
+    },
+    {
+      "id": "ghra-disk-entropy",
+      "title": "An exact entropy law for the maximum number of lemniscate components in disks",
+      "scope": "For every radius r≥0, actual maximal normalized component count tends to 0 for r≤1/2, to 1 for r≥1, and to 1−β for 1/2<r<1, where ((1+β)log(1+β)+(1−β)log(1−β))/2=−log r. Same limit for every compact circle–disk sandwich. Proper annulus and disk have the same strictly intermediate limit, refuting strict monotonicity. Resolves thesis Questions 2 and 3; prior weighted law credited, optimizer-shape/general single-outlier law math-only.",
+      "kind": "Two thesis questions resolved; exact continuum law",
+      "source": "https://drive.google.com/file/d/1iBYlIHhb3trBE3FcFBOMv0Se_rBkcEMO/view",
+      "location": "Chapter 4, printed p.62, Questions 2 and 3; historical EHP 1958 Problem 6",
+      "commit": "12838637c09810385e85406a4f9ef985c70c0ed2",
+      "project": "research/ghra-disk-entropy",
+      "proof": "STATEMENTS.md",
+      "lean": "source/GHRAEntropyFinal.lean",
+      "theorems": [
+        "GHRAOne.entropy_good_mass_upper",
+        "GHRAOne.entropy_sandwich_component_ratio",
+        "GHRAOne.disk_entropy_component_ratio",
+        "GHRAOne.disk_entropy_interior",
+        "GHRAOne.entropy_annulus_disk_proper_equal"
+      ],
+      "verification": "local_lean_checked",
+      "preflight": null,
+      "priority": 7,
+      "date": "2026-12-05"
     }
   ],
   "registered_aliases": {
@@ -3595,6 +3638,40 @@
         "url": "https://arxiv.org/abs/2312.13673",
         "note": "Theorem 2.1(a); their known set-dependent gap is unaffected."
       }
+    ],
+    "ghra-all-compact-variational": [
+      {
+        "name": "Subhajit Ghosh",
+        "role": "Author of the original thesis questions",
+        "url": "https://drive.google.com/file/d/1iBYlIHhb3trBE3FcFBOMv0Se_rBkcEMO/view",
+        "note": "Chapter 4, printed p.62, Question 1; Chapter 3, p.43, Remark 3.2.2"
+      },
+      {
+        "name": "Subhajit Ghosh and Koushik Ramachandran",
+        "role": "Prior deterministic lemniscate results",
+        "url": "https://arxiv.org/abs/2312.13673",
+        "note": "JMAA 2024; prior special cases and set-dependent gap credited."
+      }
+    ],
+    "ghra-disk-entropy": [
+      {
+        "name": "Subhajit Ghosh",
+        "role": "Author of the original thesis questions",
+        "url": "https://drive.google.com/file/d/1iBYlIHhb3trBE3FcFBOMv0Se_rBkcEMO/view",
+        "note": "Chapter 4, printed p.62, Questions 2 and 3; historical EHP 1958 Problem 6"
+      },
+      {
+        "name": "Subhajit Ghosh and Koushik Ramachandran",
+        "role": "Prior deterministic lemniscate results",
+        "url": "https://arxiv.org/abs/2312.13673",
+        "note": "JMAA 2024; prior special cases and set-dependent gap credited."
+      },
+      {
+        "name": "Bourgade, Nikeghbali and Rouault; Pritsker; Dubickas and Pritsker",
+        "role": "Prior weighted equilibrium density",
+        "url": "https://arxiv.org/abs/0804.4512",
+        "note": "Prior pinned-charge distribution; novel contribution here is deterministic extremal comparison. Additional references in paper."
+      }
     ]
   },
   "prior_versions": {
@@ -4220,6 +4297,16 @@
       "id": "ehp-1958-capacity-only-gap",
       "title": "Erdős–Herzog–Piranian (1958) capacity-only gap",
       "summary": "No positive gap depends only on prescribed subunit capacity, even for compacts outside every closed unit disk."
+    },
+    {
+      "id": "ghra-all-compact-variational",
+      "title": "Ghosh (2025) all-compact variational law",
+      "summary": "The full extremal component-density limit equals an attained logarithmic-potential variational maximum for all nonempty compacts."
+    },
+    {
+      "id": "ghra-disk-entropy",
+      "title": "Ghosh (2025) disk entropy and monotonicity",
+      "summary": "Exact inverse binary-entropy disk limit for every radius; proper annulus refutes strict monotonicity at intermediate density."
     }
   ]
 }

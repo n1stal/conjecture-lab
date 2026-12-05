@@ -56,8 +56,10 @@ A curated selection of substantial results with standalone mathematical manuscri
 | [Erdős (1991) fixed Chebyshev interpolation](catalogue/erdos-1991-fixed-chebyshev-dimension.md) | Every continuous function has a convergence set of full Hausdorff dimension in every subinterval, refuting everywhere divergence. | Lean checked; not registered; not registered | [PDF](papers/erdos-1991-fixed-chebyshev-dimension/paper.pdf) · [LaTeX](papers/erdos-1991-fixed-chebyshev-dimension/paper.tex) |
 | [Ghosh–Ramachandran capacity-one conjecture](catalogue/ghra-capacity-one.md) | The actual extremal component ratio tends to one for every compact of logarithmic capacity one. | Lean checked; not registered; not registered | [PDF](papers/ghra-capacity-one/paper.pdf) · [LaTeX](papers/ghra-capacity-one/paper.tex) |
 | [Erdős–Herzog–Piranian (1958) capacity-only gap](catalogue/ehp-1958-capacity-only-gap.md) | No positive gap depends only on prescribed subunit capacity, even for compacts outside every closed unit disk. | Lean checked; not registered; not registered | [PDF](papers/ehp-1958-capacity-only-gap/paper.pdf) · [LaTeX](papers/ehp-1958-capacity-only-gap/paper.tex) |
+| [Ghosh (2025) all-compact variational law](catalogue/ghra-all-compact-variational.md) | The full extremal component-density limit equals an attained logarithmic-potential variational maximum for all nonempty compacts. | Lean checked; not registered; not registered | [PDF](papers/ghra-all-compact-variational/paper.pdf) · [LaTeX](papers/ghra-all-compact-variational/paper.tex) |
+| [Ghosh (2025) disk entropy and monotonicity](catalogue/ghra-disk-entropy.md) | Exact inverse binary-entropy disk limit for every radius; proper annulus refutes strict monotonicity at intermediate density. | Lean checked; not registered; not registered | [PDF](papers/ghra-disk-entropy/paper.pdf) · [LaTeX](papers/ghra-disk-entropy/paper.tex) |
 
-[Full research catalogue](results-index.md) (133 problem records; 142 proof records, including incomplete and prior-work formalizations).
+[Full research catalogue](results-index.md) (135 problem records; 144 proof records, including incomplete and prior-work formalizations).
 
 <!-- END CITABLE CATALOGUE -->
 

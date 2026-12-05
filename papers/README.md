@@ -58,3 +58,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 - [The capacity-one conjecture for components of polynomial lemniscates](ghra-capacity-one/paper.pdf) · [LaTeX](ghra-capacity-one/paper.tex) · [Exact source and verification](../catalogue/ghra-capacity-one.md). Isolated fresh Lean replay; not registered or peer reviewed.
 
 - [A capacity-only gap for polynomial lemniscate components does not exist](ehp-1958-capacity-only-gap/paper.pdf) · [LaTeX](ehp-1958-capacity-only-gap/paper.tex) · [Exact source and verification](../catalogue/ehp-1958-capacity-only-gap.md). Isolated fresh Lean replay; not registered or peer reviewed.
+
+- [An exact variational law for the maximum number of components of polynomial lemniscates](ghra-all-compact-variational/paper.pdf) · [LaTeX](ghra-all-compact-variational/paper.tex) · [Exact source and verification](../catalogue/ghra-all-compact-variational.md). Isolated fresh Lean replay; not registered or peer reviewed.
+
+- [An exact entropy law for the maximum number of lemniscate components in disks](ghra-disk-entropy/paper.pdf) · [LaTeX](ghra-disk-entropy/paper.tex) · [Exact source and verification](../catalogue/ghra-disk-entropy.md). Isolated fresh Lean replay; not registered or peer reviewed.
