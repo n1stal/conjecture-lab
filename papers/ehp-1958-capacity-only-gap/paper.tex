@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\caplog}{cap}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Leb}{\operatorname{Leb}}
+\title{A capacity-only gap for polynomial lemniscate components does not exist\\[3pt]
+\large On the parenthetical question of Erd\H{o}s, Herzog and Piranian (1958)}
+\author{Jaime Nistal and Codex (OpenAI)}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a nonempty compact set $K\subset\C$, let $C_n(K)$ be the largest number of connected components of $\{z:|p(z)|<1\}$ over monic degree-$n$ polynomials all of whose zeros lie in $K$. Erd\H{o}s, Herzog and Piranian asked in 1958 whether, for transfinite diameter below one, there is a positive relative upper gap for $C_n(K)$ which might depend on the transfinite diameter alone. Ghosh and Ramachandran proved in 2024 that each fixed compact of subunit positive capacity has a positive set-dependent gap. We show that the dependence on the set is essential: for every $0<c<1$,
+\[
+ \sup_{\substack{K\subset\C\ \mathrm{nonempty\ compact}\\\caplog(K)=c}}
+ \liminf_{n\to\infty}\frac{C_n(K)}{n}=1.
+\]
+The construction is elementary: a circle of radius $c$ together with a single sufficiently distant point. An explicit polynomial family exhibits the claimed component fraction in every sufficiently large degree, with the compact fixed before the degree tends to infinity.
+\end{abstract}
+
+\section{The historical question}
+For a monic complex polynomial $p$ of positive degree, write
+\[
+ \Lambda(p)=\{z\in\C: |p(z)|<1\},\qquad N(p)=\#\{\text{connected components of }\Lambda(p)\}.
+\]
+For a nonempty compact $K\subset\C$ and integer $n\ge1$ set
+\begin{align*}
+ \mathcal P_n(K)&=\left\{\prod_{j=1}^n (z-z_j):z_j\in K\right\},\\
+ C_n(K)&=\max_{p\in\mathcal P_n(K)} N(p),\\
+ M(K)&=\limsup_{n\to\infty}C_n(K)/n,\qquad
+ m(K)=\liminf_{n\to\infty}C_n(K)/n.
+\end{align*}
+Here zeros are counted with multiplicity in the product. We always use the strict open sublevel, not the closed lemniscate. The inequality $N(p)\le n$ is classical: every component contains a zero of $p$. Indeed $\Lambda(p)$ is bounded and open, and the boundary of each component has $|p|=1$. A component without a zero would admit the holomorphic function $1/p$, continuous on its compact closure, with modulus one on its boundary but greater than one in its interior, contradicting the maximum modulus principle. Different components are disjoint and hence contain different zeros. In particular the maximum defining $C_n(K)$ exists, as its possible values form a nonempty subset of $\{1,\ldots,n\}$.
+
+We use the literal transfinite diameter of a compact set. For $N\ge2$ its $N$-point approximant is
+\begin{equation}\label{eq:td}
+ d_N(K)=\max_{w_1,\ldots,w_N\in K}
+       \left(\prod_{1\le i<j\le N}|w_i-w_j|\right)^{2/[N(N-1)]}.
+\end{equation}
+Compactness supplies the maximum. The limit is the transfinite diameter, which equals the logarithmic capacity $\caplog(K)$. We will calculate this limit directly for the chosen sets, so neither the general equivalence with the energy definition nor the invariance under adjoining polar sets is needed for the construction.
+
+Problem~6 of Erd\H{o}s, Herzog and Piranian's paper \emph{Metric properties of polynomials} \cite[p.~139]{EHP} asks two questions. The first concerns $n$ distinct components when the transfinite diameter is one but the allowed zero set is not contained in a closed unit disk. The second asks whether transfinite diameter below one forces a positive relative upper gap for the number of components when the degree is large. Importantly, the authors append the alternative
+\begin{quote}
+ ``depending on $F$, or perhaps only on the transfinite diameter of $F$''.
+\end{quote}
+Thus there are two genuinely different assertions in the second question. In modern notation they are, respectively,
+\begin{align*}
+ &(\forall K:0<\caplog(K)<1)\quad M(K)<1; \tag{A}\\
+ &(\forall c\in(0,1))(\exists\delta>0)(\forall K:\caplog(K)=c)
+       \quad M(K)\le1-\delta. \tag{B}
+\end{align*}
+All sets in these formulations may be restricted to nonempty compacts. Assertion (A) allows the gap to depend on the compact, whereas (B) demands a strictly positive gap uniform over the entire class of compacts of a fixed capacity. Equivalently for the existence of a positive gap, (B) asks for an eventual bound $C_n(K)\le (1-\delta(c))n$, allowing the eventual threshold to depend on $K$. Indeed an eventual bound gives the limsup bound; conversely a limsup bound with gap $\delta$ gives an eventual bound with gap $\delta/2$.
+
+Theorem~2.1(a) of Ghosh and Ramachandran \cite{GR} establishes (A): $M(K)<1$ for every nonempty compact of positive capacity less than one. Their Question~1.2 formulates the subcritical problem in this set-dependent form. Their discussion of a disk and a segment of equal capacity $1/2$ illustrates that the limiting component density can differ between sets of the same capacity. That observation, by itself, does not refute (B): two unequal densities may both be bounded away from one by a uniform positive amount. The remaining capacity-only alternative is the specific question addressed here.
+
+\section{A compact of fixed capacity with many components}
+Our principal result is the following stronger, all-large-degrees assertion.
+
+\begin{theorem}\label{thm:main}
+For each $c\in(0,1)$ and each real $t<1$ there is a nonempty compact set $K\subset\C$ of transfinite diameter $c$ and an integer $n_0$ such that for every $n\ge n_0$ there exists $p_n\in\mathcal P_n(K)$ with
+\[
+       N(p_n)>tn.
+\]
+One can take $K=\{z:|z|=c\}\cup\{D\}$ for a suitable fixed positive real $D$ depending only on $c$ and $t$.
+\end{theorem}
+
+The two steps establish the exact capacity and the separation of components, respectively.
+
+\begin{lemma}\label{lem:cap}
+For $c>0$ and $D>c$, the compact set
+\[
+        K(c,D)=\{z\in\C:|z|=c\}\cup\{D\}
+\]
+has transfinite diameter exactly $c$.
+\end{lemma}
+
+\begin{proof}
+Write $S_c=\{z:|z|=c\}$. For $N$ points $w_1,\ldots,w_N$ on the unit circle the absolute value of their Vandermonde determinant is the product of pairwise distances. Hadamard's determinant inequality, since every row has Euclidean norm $\sqrt N$, gives
+\[
+ \prod_{i<j}|w_i-w_j|\le N^{N/2}.
+\]
+Equality is attained by the $N$th roots of unity, for which the rows are orthogonal. Scaling by $c$ gives the exact formula
+\begin{equation}\label{eq:circle}
+ d_N(S_c)=c\,N^{1/(N-1)}.
+\end{equation}
+Consequently $d_N(S_c)\to c$. Inclusion gives $d_N(K(c,D))\ge d_N(S_c)$.
+
+For the upper bound, a tuple with a repeated coordinate has product zero. Any tuple of distinct points in $K(c,D)$ either lies entirely in $S_c$ or uses $D$ exactly once. In the latter case its distances from $D$ are at most $D+c$, and the Vandermonde bound for the remaining $N-1$ points gives
+\[
+ \prod_{i<j}|w_i-w_j|
+ \le (D+c)^{N-1}c^{(N-1)(N-2)/2}(N-1)^{(N-1)/2}.
+\]
+The exponent in \eqref{eq:td} now yields
+\[
+ d_N(K(c,D))\le\max\left\{ cN^{1/(N-1)},\,
+      (D+c)^{2/N}c^{(N-2)/N}(N-1)^{1/N}\right\}.
+\]
+For fixed $c,D$, both expressions tend to $c$. Combining with the lower bound proves the lemma directly from \eqref{eq:td}.
+\end{proof}
+
+\begin{lemma}\label{lem:poly}
+Let $0<c<1$ and $0<s<1$. Choose $B>1$ with $c^s B^{1-s}>1$ and put $D=2c+B$. For every sufficiently large integer $n$, set $m=\lfloor sn\rfloor$ and define
+\begin{equation}\label{eq:polynomial}
+         p_n(z)=(z^m-c^m)(z-D)^{n-m}.
+\end{equation}
+Then $p_n\in\mathcal P_n(K(c,D))$ and $N(p_n)\ge m$.
+\end{lemma}
+
+\begin{proof}
+For all sufficiently large $n$ we have $2\le m<n$. The polynomial is monic of degree $n$. Its first $m$ distinct zeros are $x_j=c e^{2\pi i j/m}$ for $0\le j<m$, and its remaining zero is $D$ of multiplicity $n-m$. Thus all zeros lie in the compact $K(c,D)$.
+
+Consider the circle of radius $r=c/(4m)$ about each $x_j$. If $|z-x_j|=r$, write $z=x_j(1+w)$ with $|w|=1/(4m)$. Then
+\[
+ |z^m-c^m|=c^m |(1+w)^m-1|.
+\]
+The binomial theorem and the reverse triangle inequality show that
+\begin{align*}
+ |(1+w)^m-1|
+ &\ge m|w|-\sum_{k=2}^m\binom mk|w|^k\\
+ &\ge \frac14-\sum_{k=2}^{\infty}(1/4)^k
+   =\frac16.
+\end{align*}
+We used only $\binom mk\le m^k$. On each such circle $|z|\le c+r<2c$, so
+\[
+ |z-D|\ge D-|z|>D-2c=B.
+\]
+It follows that on each barrier circle
+\begin{equation}\label{eq:barrier}
+ |p_n(z)|\ge \frac16 c^m B^{n-m}
+ \ge\frac16\big(c^s B^{1-s}\big)^n>1
+\end{equation}
+for all sufficiently large $n$. The second inequality uses $m\le sn$ and $c/B<1$. The last is exponential growth of a fixed base greater than one.
+
+Each $x_j$ belongs to $\Lambda(p_n)$. The component containing $x_j$ is contained in the open disk $|z-x_j|<r$: otherwise the continuous distance function on this connected component would take the value $r$, contradicting \eqref{eq:barrier}. The disks are pairwise disjoint (in fact the distance between nearest distinct $x_j$ is $2c\sin(\pi/m)\ge4c/m$ by concavity of sine on $[0,\pi/2]$). Thus these $m$ zeros lie in different connected components. The outlier $D$ is also a zero outside the disks, but its additional component is not needed for the claimed bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose any $s\in(\max\{0,t\},1)$ and a real $B>\max\{1,c^{-s/(1-s)}\}$. Set $D=2c+B$ and $K=K(c,D)$. Lemma~\ref{lem:cap} gives $\caplog(K)=c$, exactly. Lemma~\ref{lem:poly} yields $N(p_n)\ge\lfloor sn\rfloor$ in every sufficiently large degree. Since $s>t$, one also has $\lfloor sn\rfloor>tn$ for all sufficiently large $n$. In this proof $c,s,B,D,K$ are chosen once, before considering the degree, as required.
+\end{proof}
+
+\section{Consequences and scope}
+\begin{corollary}\label{cor:uniform}
+For every $c\in(0,1)$,
+\[
+ \sup_{\substack{K\subset\C\ \mathrm{nonempty\ compact}\\\caplog(K)=c}}m(K)
+ =\sup_{\substack{K\subset\C\ \mathrm{nonempty\ compact}\\\caplog(K)=c}}M(K)=1.
+\]
+In particular no positive relative component-count gap depending solely on the subunit capacity can hold, even when the eventual degree threshold is permitted to depend arbitrarily on $K$.
+\end{corollary}
+\begin{proof}
+The component count is at most the degree, so both suprema are at most one. Theorem~\ref{thm:main} gives $m(K)\ge t$ for every prescribed $t<1$ with a possibly different fixed $K$; hence the first supremum is at least one. The second follows from $M(K)\ge m(K)$. If a uniform eventual gap $\delta(c)>0$ existed, applying Theorem~\ref{thm:main} with $t=1-\delta(c)$ gives a fixed compact with a strict reverse inequality for every sufficiently large degree. Its eventual bound and the proposed upper bound contradict one another for the same degree. This does not require a uniform degree threshold among the compacts.
+\end{proof}
+
+For every fixed $K(c,D)$ of subunit capacity, the set-dependent assertion $M(K(c,D))<1$ of \cite{GR} still applies. In Theorem~\ref{thm:main}, $D$ increases as the desired density tends to one; the theorem does not produce a single compact of subunit capacity with $M(K)=1$. Neither does it assert any bound uniform over compacts of additionally bounded geometric diameter. The outlier's role is to multiply all near-circle barrier values by a factor which is exponential in its multiplicity without changing the limiting transfinite diameter. This explains why the compact-dependent gap and the absence of a capacity-only gap coexist.
+
+The exact-$n$ question at critical capacity $1$ from the first part of Problem~6 is separate. Ghosh and Ramachandran's Proposition~2.3 establishes $C_n(K)=n$ along infinitely many degrees for closed polynomial lemniscates. In particular the compact $\{z:|z^2-1|\le1\}$ has capacity one and contains $\pm\sqrt2$, so it is not contained in a closed disk of radius one; this answers the existential critical version. The universal exact-$n$ version has a distinct reported refutation on Left to Solve \cite{LTS}. No claim about either of these previously treated critical exact-$n$ questions is made here. Our proof resolves the literal capacity-only subcritical alternative, not the entirety of the modern catalogue entry for Erd\H{o}s Problem 1042 anew. The same-capacity limiting-density example of \cite{GR} and the capacity-only distinction have also been explicitly separated in the research notes for that catalogue entry \cite{Catalogue}.
+
+\section*{Proof formalization and verification}
+The private accompanying source formalizes the same mathematical statements using the actual indexed finite distance products, topological connected components, and monic polynomial zeros (not discrete proxies). Its capacity calculation uses the weaker but sufficient unit-circle Vandermonde bound by $N!$, followed by scaling and deletion of the possible outlier. Instead of the explicit regular-polygon barriers in Lemma~\ref{lem:poly}, the formal route reuses the unit-circle capacity-one sampling theorem to obtain isolated component circles on the unit circle, then scales the circle by $c$ and appends the repeated distant root. For a good unit-circle root, the separating radius is less than $2$, so every scaled barrier lies in $|z|\le3c$. Choosing an integer $d$ and $D=3c+(c^d)^{-1}$, the exact degree decomposition $n=(d+1)q+a$, $0\le a\le d$, allocates $dq$ circle roots and $q+a$ copies of $D$. The extra distance factors then compensate the scaling loss since
+\[
+ c^{dq}(D-3c)^{q+a}=(c^d\,(c^d)^{-1})^q(c^d)^{-a}\ge1.
+\]
+By taking $d$ large and the missing fraction of good circle roots small, this yields the same every-large-degree strict component density bound. The actual endpoint names in the source are \texttt{fixed\_capacity\_many\_components} and \texttt{no\_capacity\_only\_uniform\_gap}, in namespace \texttt{GHRAOne}. An isolated clean Lean 4 replay checked all 20 project modules (six new and fourteen previously verified) and 32 pinned Mathlib dependencies. Both named endpoints and their explicit outside-every-closed-unit-disk strengthenings depend only on propext, Classical.choice, and Quot.sound. Independent mathematical, semantic/source and raw/archive audits passed within the project. The direct elementary proof above does not rely on the general capacity-one theorem. AI-assisted research; not externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{EHP} P. Erd\H{o}s, F. Herzog and G. Piranian, \emph{Metric properties of polynomials}, Journal d'Analyse Math\'ematique \textbf{6} (1958), 125--148, especially Problem~6, p.~139. \href{https://doi.org/10.1007/BF02790232}{doi:10.1007/BF02790232}. \href{https://www.renyi.hu/~p_erdos/1958-05.pdf}{Primary archival scan}.
+\bibitem{GR} S. Ghosh and K. Ramachandran, \emph{Number of components of polynomial lemniscates: a problem of Erd\H{o}s, Herzog, and Piranian}, Journal of Mathematical Analysis and Applications \textbf{540} (2024), 128571. \href{https://doi.org/10.1016/j.jmaa.2024.128571}{doi:10.1016/j.jmaa.2024.128571}. \href{https://arxiv.org/abs/2312.13673}{arXiv:2312.13673}. In particular Question~1.2, Theorem~2.1(a), the following discussion, and Proposition~2.3.
+\bibitem{Catalogue} T. F. Bloom, \emph{Erd\H{o}s Problem~1042}, \href{https://www.erdosproblems.com/1042}{erdosproblems.com/1042}; see also the mathematical source notes on the capacity-only distinction at \href{https://erdosproblems.ai/wiki/problems/analysis/E1042}{erdosproblems.ai/wiki/problems/analysis/E1042}, accessed 5 Dec.~2026. These catalogue notes are contextual, not premises of the theorem.
+\bibitem{LTS} \texttt{@tbarton16}, \emph{Refutation of Erd\H{o}s Problem 1042, universal variant}, Left to Solve, 28 Nov.~2026, \href{https://lefttosolve.com/p/Erdos1042.erdos_1042.variants.universal}{result and exact statement}; \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/16365}{associated proof record}. Cited only to distinguish the separate exact-$n$ critical question.
+\end{thebibliography}
+
+\end{document}

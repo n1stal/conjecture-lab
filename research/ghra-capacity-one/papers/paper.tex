@@ -1,0 +1,559 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\title{The capacity-one conjecture for components of polynomial lemniscates}
+\author{Jaime Nistal and Codex (OpenAI)\thanks{AI-assisted research and formalization. This work has not received external human peer review.}}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $K$ be a nonempty compact subset of the complex plane with
+logarithmic capacity one, and let $C_n(K)$ be the maximum number of
+connected components of the open unit lemniscate of a monic polynomial
+of degree $n$ whose zeros all lie in $K$. We prove
+\[
+             \lim_{n\to\infty}\frac{C_n(K)}{n}=1.
+\]
+This establishes, and strengthens from a limsup to a limit, the
+capacity-one conjecture of Ghosh and Ramachandran. No connectedness,
+boundary regularity, or power-law small-ball estimate is required.
+The key step is a bounded-density perturbation of the equilibrium
+measure whose logarithmic potential is strictly positive on a set
+of mass arbitrarily close to one. Strict negative definiteness of
+the logarithmic energy on zero-mean signed densities yields this
+perturbation through a Hilbert-space argument. A finite independent
+sample from the perturbed law then gives nearly one isolated root
+component per degree.
+\end{abstract}
+
+\section{The conjecture and the exact statement}
+
+The study of extremal metric and topological properties of polynomial
+lemniscates was initiated by Erd\H os, Herzog, and Piranian
+\cite{EHP}. For a nonempty compact set $K\subset\C$, put
+\[
+ \mathcal P_n(K)=\left\{p(z)=\prod_{j=1}^n(z-x_j):x_j\in K\right\},
+ \qquad \Lambda_p=\{z\in\C:|p(z)|<1\},
+\]
+where repetitions among the zeros are allowed. Let
+\[
+ C_n(K)=\max_{p\in\mathcal P_n(K)}\#\pi_0(\Lambda_p),
+ \qquad M(K)=\limsup_{n\to\infty}C_n(K)/n,\quad
+ m(K)=\liminf_{n\to\infty}C_n(K)/n.
+\]
+Here $\pi_0$ denotes actual topological connected components, not
+components of a graph on the zeros. Each component of $\Lambda_p$
+contains at least one zero: the component is bounded and open,
+and its frontier lies in $\{|p|\ge1\}$; if no zero lay inside, the
+maximum modulus principle applied to $1/p$ would contradict
+$|p|<1$ there. Consequently $1\le C_n(K)\le n$ for $n\ge1$;
+the maximum exists because the possible counts are integers and
+there are admissible polynomials.
+
+We use precisely the energy convention of Ghosh and Ramachandran
+\cite[Definition 1.1]{GR}. For $\mu\in\Pp(K)$, the Borel probability
+measures on $K$, set
+\[
+ U_\mu(x)=\int_K\log|x-y|\,d\mu(y),\qquad
+ I(\mu)=\iint_{K\times K}\log|x-y|\,d\mu(x)d\mu(y),
+\]
+where $\log0=-\infty$. The log kernel is bounded above on $K\times K$,
+so $I(\mu)$ is defined in $[-\infty,\infty)$. The logarithmic capacity
+of $K$ is
+\begin{equation}\label{eq:cap}
+  c(K)=\exp\left(\sup_{\mu\in\Pp(K)}I(\mu)\right).
+\end{equation}
+The supremum is over all Borel probabilities, including those with
+infinite negative energy; the diagonal is not discarded.
+
+In \cite[\S2.1.1, p.~7 of the preprint]{GR}, Ghosh and Ramachandran
+conjectured $M(K)=1$ for arbitrary compact $K$ with $c(K)=1$.
+Their proof for regular Jordan boundaries uses approximation by
+lemniscates; their Theorem~2.4 also supplies $m(K)\ge1/2$ in
+a smooth Jordan case. At capacity one the equilibrium potential
+equals the critical level on its own measure. A weak approximation
+to that law alone does not provide the strict positivity needed
+to isolate roots. We resolve that obstruction.
+
+\begin{theorem}\label{thm:main}
+For every nonempty compact $K\subset\C$ of logarithmic capacity one,
+\[
+                         m(K)=M(K)=1.
+\]
+Equivalently, for every $\varepsilon>0$ and every sufficiently large
+integer $n$, there is a monic polynomial $p_n$ of degree $n$, all of
+whose zeros belong to $K$, with at least $(1-\varepsilon)n$
+distinct connected components of $\{|p_n|<1\}$.
+\end{theorem}
+
+This is the normalized asymptotic question of \cite{GR}, not the
+stronger universal interpretation of the exact-degree question in
+\cite[Problem 6, p.~139]{EHP}. A counterexample to the assertion
+that $C_n(K)=n$ infinitely often for every capacity-one compact
+not contained in a closed unit disk is publicly recorded in
+\cite{LTS}. The two conclusions are compatible.
+
+\section{The critical equilibrium measure}
+
+For $R\ge0$ let
+\[
+                  k_R(x,y)=\log\max\{|x-y|,e^{-R}\}.
+\]
+This is continuous on $K\times K$, takes the value $-R$ on the
+diagonal and decreases to the extended logarithmic kernel.
+Define $I_R(\mu)=\iint k_R\,d\mu\,d\mu$.
+Writing $B=\log\max\{1,\diam K\}$, monotone convergence applied
+to the nonnegative functions $B-k_R$ shows that
+\begin{equation}\label{eq:trunc}
+                      I(\mu)=\inf_{R\in\mathbb N}I_R(\mu).
+\end{equation}
+Thus the truncation convention gives exactly the energy in
+\eqref{eq:cap}, including the value $-\infty$. Similarly, the truncated
+potentials are continuous on $K$ and decrease to $U_\mu$, so the
+extended potential is Borel measurable.
+
+\begin{lemma}\label{lem:equilibrium}
+If $c(K)=1$, there exists a probability $\omega$ on $K$ such that
+$I(\omega)=0$, $\omega$ has no point masses, and
+\[
+ U_\omega(x)=0\quad\text{for }\omega\text{-a.e. }x,
+ \qquad
+ \int_K|\log|x-y||\,d\omega(y)\le2B
+       \quad\text{for }\omega\text{-a.e. }x.
+\]
+\end{lemma}
+\begin{proof}
+Choose $\mu_j\in\Pp(K)$ with $I(\mu_j)>-1/j$. Compactness of
+$\Pp(K)$ in the weak topology gives a weakly convergent subsequence,
+with limit $\omega$. For fixed $R$, $I_R$ is weakly continuous:
+a continuous function on $K\times K$ is uniformly approximable
+by finite sums of products of continuous functions on $K$.
+Since $I_R(\mu_j)\ge I(\mu_j)$, we have $I_R(\omega)\ge0$ for
+each $R$. Equations \eqref{eq:cap} and \eqref{eq:trunc} give
+$I(\omega)=0$.
+
+Finiteness of the energy forces the diagonal to be null for
+$\omega\otimes\omega$. An atom of mass $a>0$ would contribute
+$-Ra^2$ to $I_R(\omega)$, whereas the remainder is bounded above
+by $B$. As the positive part of the logarithm is bounded by $B$,
+the finite energy also implies $\log|x-y|\in
+L^1(\omega\otimes\omega)$.
+
+For a Borel set $A\subset K$, put $a=\omega(A)$ and
+$\omega_A=\omega|_A$ (without normalization). For $0\le s\le1$,
+the measure $\rho_s=(1-sa)\omega+s\omega_A$ is a probability,
+with bounded density relative to $\omega$.
+All energy integrals in the following expansion are absolutely
+convergent. Maximality of $I(\omega)=0$ implies
+\[
+ 0\ge I(\rho_s)
+ =2s(1-sa)\int_AU_\omega(x)\,d\omega(x)+s^2I(\omega_A).
+\]
+Divide by $s>0$ and let $s\downarrow0$. Thus
+$\int_A U_\omega\,d\omega\le0$ for every Borel $A$, giving
+$U_\omega\le0$ almost everywhere. Since $\int_K U_\omega\,d\omega=0$,
+the potential equals zero almost everywhere.
+At such a point the positive log part has integral at most $B$,
+and the negative log part has the same integral as the positive
+part. This proves the absolute row bound.
+\end{proof}
+
+Only the equality of the potential on its own measure is used;
+there is no appeal to regularity or to a pointwise Frostman
+equality on every point of $K$.
+
+\section{Strict signed logarithmic energy}
+
+Let $\omega$ be as in Lemma~\ref{lem:equilibrium}, and write
+$k(x,y)=\log|x-y|$ off the diagonal. Its finite representative on
+the null diagonal does not affect integrals. Put
+$H=L^2(K,\omega;\R)$ and
+\[
+                (Tg)(x)=\int_K k(x,y)g(y)\,d\omega(y).
+\]
+The uniform absolute row bound of Lemma~\ref{lem:equilibrium}
+makes $T$ a bounded self-adjoint operator on $H$.
+For $D=1+2B$, weighted Cauchy--Schwarz gives
+\[
+ |Tg(x)|^2\le D\int_K|k(x,y)|\,|g(y)|^2\,d\omega(y)
+\]
+at almost every $x$. By symmetry and Tonelli, the integral of
+the right-hand side in $x$ is at most $D^2\|g\|_2^2$.
+The defining integral therefore exists almost everywhere,
+and $\|Tg\|_2\le D\|g\|_2$. For $f,g\in H$ the mixed integral
+is absolutely convergent: use
+$2|f(x)g(y)|\le |f(x)|^2+|g(y)|^2$ and the row bound.
+Fubini and symmetry give self-adjointness, and
+Lemma~\ref{lem:equilibrium} says $T\one=0$.
+
+\begin{lemma}[Strict signed energy]\label{lem:strict}
+If $g\in H$, $\int g\,d\omega=0$, and $g\ne0$ in $H$, then
+\[
+   \langle g,Tg\rangle
+      =\iint k(x,y)g(x)g(y)\,d\omega(x)d\omega(y)<0.
+\]
+\end{lemma}
+\begin{proof}
+The row estimate makes the double integral absolutely
+convergent, even for unbounded $g\in L^2$.
+Let $d\tau=g\,d\omega$ be the corresponding finite real signed
+measure, of total mass zero. For $d>0$ the Frullani identity gives
+\[
+            \log d=\frac12\int_0^\infty
+                      \frac{e^{-t}-e^{-td^2}}t\,dt.
+\]
+For these functions the identity follows by integrating the
+derivative of $e^{-st}$ with respect to $s$ from $1$ to $d^2$
+and interchanging the integrals. On a finite interval $[1/L,L]$,
+$L>1$, the integrand has constant sign in $t$ and the absolute
+value of the truncated expression is bounded by $|\log d|$.
+Dominated convergence on $K\times K$ and Fubini on the finite
+$t$-interval give
+\begin{equation}\label{eq:frullani}
+ \langle g,Tg\rangle
+  =-\frac12\lim_{L\to\infty}\int_{1/L}^L\frac{G(t)}t\,dt,\qquad
+ G(t)=\iint e^{-t|x-y|^2}\,d\tau(x)d\tau(y).
+\end{equation}
+The constant term vanishes since $\tau(K)=0$.
+
+For $t>0$, identifying $\C$ with $\R^2$, expand the Gaussian:
+\[
+ G(t)=\sum_{\alpha\in\mathbb N_0^2}
+ \frac{(2t)^{|\alpha|}}{\alpha!}
+ \left(\int_K x^\alpha e^{-t|x|^2}\,d\tau(x)\right)^2.
+\]
+This follows from
+$e^{-t|x-y|^2}=e^{-t|x|^2}e^{-t|y|^2}e^{2t x\cdot y}$.
+The series converges absolutely and uniformly before integration
+on the compact product $K\times K$, and $\tau$ has finite
+variation. Hence $G(t)\ge0$.
+
+If $G(t)=0$ for one $t>0$, every weighted polynomial moment
+in the series vanishes. Real-coordinate polynomials contain
+constants and separate points, so Stone--Weierstrass makes
+them uniformly dense in $C(K,\R)$. The multiplier
+$e^{-t|x|^2}$ is continuous and bounded away from zero on $K$,
+and thus the weighted polynomials are also dense in $C(K,\R)$.
+Consequently $\tau$ annihilates all continuous functions,
+so $\tau=0$ and $g=0$ in $L^2(\omega)$, a contradiction.
+
+It follows that $G(t)>0$ for every $t>0$. It is continuous on
+compact subintervals of $(0,\infty)$ by dominated convergence.
+The integral of $G(t)/t$ over $[1,2]$ is strictly positive,
+and remains part of every sufficiently large truncation in
+\eqref{eq:frullani}. This proves the strict negativity.
+\end{proof}
+
+\section{Perturbing the potential above the critical level}
+
+Put $H_0=\{f\in H:\int f\,d\omega=0\}$.
+\begin{lemma}\label{lem:range}
+The closure in $L^2(\omega)$ of
+\[
+             \{Tf:f\in L^\infty(\omega),\ \int f\,d\omega=0\}
+\]
+is exactly $H_0$.
+\end{lemma}
+\begin{proof}
+Let $V$ be the indicated closed linear subspace.
+Since $T\one=0$ and $T$ is self-adjoint, $V\subset H_0$ and
+constants lie in $V^\perp$. If $g\in V^\perp$, then
+$\langle Tg,f\rangle=0$ for every bounded mean-zero $f$.
+Such functions are dense in $H_0$: truncate an $L^2$ function
+and subtract its mean. Therefore $Tg$ is constant almost
+everywhere. Also $\int Tg=\langle g,T\one\rangle=0$, so $Tg=0$.
+For $g_0=g-\int g\,d\omega$ we have $Tg_0=0$ and $g_0\in H_0$.
+Lemma~\ref{lem:strict} gives $g_0=0$. Thus $V^\perp$ consists
+exactly of the constants, and $V=(V^\perp)^\perp=H_0$.
+\end{proof}
+
+\begin{proposition}[Strict positive law]\label{prop:positive}
+For every $\varepsilon>0$, there are an atomless probability
+$\sigma\in\Pp(K)$ and a number $\gamma>0$ such that
+$\log|x-y|$ is integrable against $\sigma(y)$ for $\sigma$-a.e.
+anchor $x$, and
+\[
+                   \sigma\{x:U_\sigma(x)\ge\gamma\}>1-\varepsilon.
+\]
+The measure $\sigma$ can be chosen arbitrarily close to $\omega$
+in total variation with a bounded strictly positive density.
+\end{proposition}
+\begin{proof}
+Take $0<\varepsilon<1/2$. Atomlessness gives a Borel set $A$
+with $0<q=\omega(A)<\varepsilon/4$: for each $x\in K$ choose a
+ball about $x$ of mass less than $\varepsilon/4$, using continuity
+from above and $\omega\{x\}=0$. A finite subcover of $K$ contains
+a ball of positive mass.
+
+The bounded function
+\[
+          \psi=\one_{K\setminus A}-\frac{1-q}q\one_A
+\]
+has mean zero. By Lemma~\ref{lem:range} there is a bounded real
+mean-zero $f$ with $\|Tf-\psi\|_2^2<\varepsilon/16$.
+Chebyshev's inequality says the set where
+$|Tf-\psi|\ge1/2$ has $\omega$-mass less than $\varepsilon/4$.
+There is therefore a Borel set $G$ of mass greater than
+$1-\varepsilon/2$ on which $Tf\ge1/2$, $U_\omega=0$, and the
+absolute log row integral is finite. We take measurable
+representatives of functions and sets modulo null sets.
+
+Choose $s>0$ so small that $s\|f\|_\infty<\varepsilon/4$ and
+let $d\sigma=(1+sf)d\omega$. This is a probability with density
+bounded above and away from zero. It has no point masses and
+inherits row integrability. On $G$ its potential is
+$U_\sigma=U_\omega+sTf\ge s/2$. Taking $\gamma=s/2$ gives
+\[
+ \sigma(G)\ge(1-s\|f\|_\infty)\omega(G)
+         >(1-\varepsilon/4)(1-\varepsilon/2)>1-\varepsilon.
+\]
+We can reduce $s$ further to make
+$\|\sigma-\omega\|_{\rm TV}\le s\|f\|_1$ arbitrarily small.
+\end{proof}
+
+The crucial feature is strict positivity on most of the
+perturbed probability itself. This does not contradict maximality
+of the original zero-energy equilibrium: the small exceptional
+set compensates for the positive region.
+
+\section{Finite sampling and actual isolated components}
+
+\begin{lemma}\label{lem:sampling}
+Let $\sigma$ be an atomless probability on a compact
+$K\subset\C$, with integrable logarithmic rows at
+$\sigma$-almost every anchor. Suppose that
+$\sigma\{U_\sigma\ge\gamma\}>1-\varepsilon$ for some
+$\gamma>0$ and $0<\varepsilon<1/2$. Then every sufficiently
+large degree $n$ has a polynomial in $\mathcal P_n(K)$ whose
+open unit lemniscate has at least $(1-2\varepsilon)n$ components.
+\end{lemma}
+\begin{proof}
+For each $n$ separately draw $X_1,\ldots,X_n$ independently
+from $\sigma$. Fix $\rho=\gamma/16$, and let $G$ be the set of
+anchors with $U_\sigma\ge\gamma$ and integrable log row.
+Its mass exceeds $1-\varepsilon$.
+
+Condition on $X_i=x\in G$. The other $n-1$ coordinates have
+finite product law $\sigma^{\otimes(n-1)}$.
+The variable $Z=\log|x-X|$, $X\sim\sigma$, is integrable,
+has mean at least $\gamma$, and is finite almost surely
+(the collision point has zero mass).
+The weak law shows that with conditional probability tending to one,
+\begin{equation}\label{eq:sum}
+       \sum_{j\ne i}\log|x-X_j|\ge\frac{\gamma}{2}(n-1).
+\end{equation}
+This weak law requires only integrability: for a fixed bounded
+truncation $Z_M$, the variance of the sample mean is $O_M(1/n)$,
+and the expected absolute difference between original and
+truncated sample means is at most $\E|Z-Z_M|$.
+Chebyshev and Markov give the result by choosing $M$ large
+and then letting $n$ tend to infinity.
+
+The union bound shows that the conditional probability of
+some $j\ne i$ with $|x-X_j|\le e^{-\rho n}$ is at most
+\[
+ (n-1)\sigma\{y:|x-y|\le e^{-\rho n}\}
+ \le \frac1\rho\int_{\{|x-y|\le e^{-\rho n}\}}
+                       \log^-|x-y|\,d\sigma(y)\longrightarrow0,
+\]
+where $\log^-d=\max\{0,-\log d\}$.
+This vanishing integrable tail replaces a power-law small-ball
+estimate. Consequently, with conditional probability tending to one,
+\begin{equation}\label{eq:separation}
+                       |x-X_j|> e^{-\rho n}\quad(j\ne i).
+\end{equation}
+
+Call a label $i$ good if $X_i\in G$ and
+\eqref{eq:sum}--\eqref{eq:separation} hold.
+For each $x\in G$ the conditional success probability tends to
+one; outside $G$ it is zero. Fubini and dominated convergence
+give $\Prob(i\text{ good})\to\sigma(G)$. By exchangeability this
+probability is the same for all labels. Thus the expected number
+of good labels exceeds $(1-2\varepsilon)n$ for all sufficiently
+large $n$. For every such degree there exists a realization with
+at least that many good labels. This expectation argument chooses
+one actual tuple at each sufficiently large degree, rather than
+only a subsequence of degrees.
+
+Fix such a tuple $x_1,\ldots,x_n$, and put
+$p(z)=\prod_{j=1}^n(z-x_j)$ and $r_n=e^{-2\rho n}$.
+For a good label $i$ and $|z-x_i|=r_n$, the triangle inequality gives
+\[
+ |z-x_j|\ge |x_i-x_j|-r_n
+       \ge |x_i-x_j|(1-e^{-\rho n})\quad(j\ne i).
+\]
+Together with \eqref{eq:sum}, this gives
+\begin{align*}
+ \log|p(z)|
+ &\ge-2\rho n+\frac{\gamma}{2}(n-1)
+                     +(n-1)\log(1-e^{-\rho n})\\
+ &>0
+\end{align*}
+for all sufficiently large $n$, since $2\rho=\gamma/8$
+and the last term is $o(n)$.
+The whole circle $|z-x_i|=r_n$ therefore lies outside the open
+unit lemniscate. The root $x_i$ is inside the circle and belongs
+to $\Lambda_p$. Its connected component cannot contain a point
+outside the circle, since the continuous map $z\mapsto|z-x_i|$
+sends a connected set to an interval, which would have to
+contain $r_n$. Every other root lies outside the circle by
+\eqref{eq:separation}. In particular distinct good labels belong
+to distinct actual connected components. There are at least
+$(1-2\varepsilon)n$ of them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Given $\eta>0$, take $0<\varepsilon<\min\{\eta/2,1/2\}$ and
+apply Proposition~\ref{prop:positive}. Lemma~\ref{lem:sampling}
+gives $C_n(K)/n\ge1-2\varepsilon>1-\eta$ for every sufficiently
+large $n$. The elementary upper bound $C_n(K)\le n$ proves
+the limit.
+\end{proof}
+
+\section{The transfinite-diameter formulation}
+
+For comparison with the 1958 formulation, let, for $n\ge2$,
+\[
+ d_n(K)=\max_{x_1,\ldots,x_n\in K}
+       \left(\prod_{i\ne j}|x_i-x_j|\right)^{1/(n(n-1))}.
+\]
+The ordered-pair product is the square of the unordered-pair
+product, so this is the ordinary transfinite-diameter approximant.
+The maximum exists by continuity and compactness. We record the
+critical equivalence directly, also linking \eqref{eq:cap} with
+finite Fekete configurations.
+
+\begin{proposition}\label{prop:fekete}
+For nonempty compact $K\subset\C$,
+$c(K)=1$ if and only if $d_n(K)\to1$.
+\end{proposition}
+\begin{proof}
+Assume $c(K)=1$ and let $\omega$ be the maximizing probability
+from Lemma~\ref{lem:equilibrium}. In an independent sample of $n$
+coordinates from $\omega$ all coordinates are distinct almost surely,
+so $d_n(K)>0$. The normalized off-diagonal logarithmic sum has
+expectation $I(\omega)=0$ and is at most $\log d_n(K)$.
+Thus $d_n(K)\ge1$.
+
+For fixed $\delta>0$ there exists $R\in\mathbb N$ with
+$I_R(\mu)<\delta$ for every $\mu\in\Pp(K)$. Otherwise take
+$\nu_R$ with $I_R(\nu_R)\ge\delta$ and extract a weakly convergent
+subsequence. For fixed $S$ we have
+$I_S(\nu_R)\ge I_R(\nu_R)\ge\delta$ whenever $R\ge S$.
+Weak continuity of $I_S$ and then \eqref{eq:trunc} give a
+probability of energy at least $\delta$, contrary to $\sup I=0$.
+
+Let $\mu_n=n^{-1}\sum_i\delta_{x_i}$ be the empirical measure
+of a maximizing Fekete configuration. Its off-diagonal truncated
+terms dominate the ordinary logarithms, and its diagonal terms
+equal $-R$. Hence
+\begin{equation}\label{eq:fekete}
+             I_R(\mu_n)\ge\frac{n-1}{n}\log d_n(K)-\frac Rn.
+\end{equation}
+The uniform truncation bound gives
+$\limsup_n\log d_n(K)\le\delta$; let $\delta\downarrow0$.
+
+Conversely suppose $d_n(K)\to1$. Every finite-logarithmic-energy
+probability is atomless by the singular diagonal and satisfies
+$I(\mu)\le\log d_n(K)$ by the same sample expectation.
+All probability energies are therefore at most zero. On the
+other hand take a weak limit of empirical Fekete measures along
+degrees tending to infinity; for every fixed $R$,
+\eqref{eq:fekete} and weak continuity yield $I_R(\mu)\ge0$.
+It follows that $I(\mu)\ge0$ and $\sup I=0$.
+\end{proof}
+
+\section{Scope and verification status}\label{sec:scope}
+
+The result strengthens the precise conjecture in \cite[\S2.1.1]{GR}.
+That paper proves capacity-one cases including closed polynomial
+lemniscates and sufficiently regular Jordan domains, but explicitly
+leaves the arbitrary compact case as a conjecture in the preprint
+body. The abstract's less qualified summary should not be read as
+a general theorem. Ghosh's 2025 thesis \cite{Thesis} and the
+institutional award account \cite{TIFR} provide further context;
+we have not independently inspected the full thesis. The author's
+June 2026 seminar abstract \cite{HUJI} still describes the
+critical case through the regular-Jordan-domain result. These
+sources help delimit the prior known cases without claiming an
+exhaustive priority search.
+
+The exact-degree refutation \cite{LTS} concerns a different
+universal statement. A fractional deficit tending to zero need
+not vanish identically in any degree. Likewise the present
+maximization over deterministic polynomials with constrained
+roots differs from typical component counts for a fixed random law.
+
+A separate private mathematical supplement develops the stronger
+all-compact variational formula
+$\lim_n C_n(K)/n=\max_{\mu\in\Pp(K)}\mu\{U_\mu\ge0\}$,
+and simultaneous exponential levels and spatial recovery.
+None of these assertions is needed here; that supplement is
+math-only, not part of the critical-capacity source-verification claim.
+
+The Lean 4 source companion uses the original extended-energy
+capacity definition \eqref{eq:cap}, finite Fekete products, and
+actual monic complex polynomials with their topological connected
+components. Its structure is critical equilibrium, strict signed
+energy, $L^2$ perturbation, finite independent sampling, and
+literal circle isolation. An isolated clean Lean 4 replay checked all 16 project modules and 29 pinned Mathlib modules. The literal original-capacity endpoint \texttt{GHRAOne.original\_capacityOne\_component\_ratio} and two supporting terminal declarations depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Independent mathematical, semantic/source, and raw/archive audits passed within the project. The separate stronger all-compact supplement remains math-only.
+
+\begin{thebibliography}{9}
+\bibitem{EHP}
+P. Erd\H os, F. Herzog, and G. Piranian,
+Metric properties of polynomials,
+\emph{J. Analyse Math.} \textbf{6} (1958), 125--148,
+especially Problem 6, p.~139.
+\href{https://doi.org/10.1007/BF02790232}{DOI};
+\href{https://users.renyi.hu/~p_erdos/1958-05.pdf#page=15}{primary scan}.
+
+\bibitem{GR}
+S. Ghosh and K. Ramachandran,
+Number of components of polynomial lemniscates: a problem of
+Erd\H os, Herzog, and Piranian,
+\emph{J. Math. Anal. Appl.} \textbf{540} (2024), 128571.
+\href{https://doi.org/10.1016/j.jmaa.2024.128571}{DOI};
+\href{https://arxiv.org/abs/2312.13673}{arXiv:2312.13673}.
+Section and theorem numbering refers to the preprint.
+
+\bibitem{Thesis}
+S. Ghosh,
+\emph{On the number of connected components of polynomial lemniscates:
+Deterministic and Random}, Ph.D. thesis,
+TIFR Centre for Applicable Mathematics, 2025.
+\href{https://ghosubhajit.github.io/publications/}{Author's thesis listing};
+\href{https://shodhganga.inflibnet.ac.in/handle/10603/632493}{repository record}.
+Full text not independently inspected here.
+
+\bibitem{TIFR}
+TIFR Centre for Applicable Mathematics,
+\emph{Subhajit Ghosh receives Honourable Mention for his PhD thesis},
+22 December 2025.
+\href{https://www.math.tifrbng.res.in/en/about/awards/subhajit-ghosh-receives-honourable-mention-for-his-phd-thesis}{Institutional account}.
+
+\bibitem{HUJI}
+S. Ghosh, \emph{Number of connected components of polynomial
+lemniscates}, analysis seminar, Einstein Institute of Mathematics,
+Hebrew University of Jerusalem, 18 June 2026.
+\href{https://mathematics.huji.ac.il/event/analysis-seminar-subhajit-ghosh-bar-ilan?ref_tid=3352}{Seminar abstract}.
+
+\bibitem{LTS}
+\texttt{@tbarton16}, refutation of Erd\H os Problem 1042,
+universal exact-degree variant, publicly recorded as checked by
+the Lean 4 kernel, Left to Solve, 28 November 2026.
+\href{https://lefttosolve.com/p/Erdos1042.erdos_1042.variants.universal}{Result record};
+\href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/16365}{source pull request}.
+\end{thebibliography}
+\end{document}

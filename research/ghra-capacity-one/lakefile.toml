@@ -1,0 +1,17 @@
+name = "GHRAOne"
+version = "0.1.0"
+defaultTargets = ["GHRAOneFinal"]
+srcDir = "source"
+
+[leanOptions]
+maxHeartbeats = 12000000
+maxRecDepth = 16000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "GHRAOneFinal"
+roots = ["GHRAOneBase", "GHRAOneComponents", "GHRAOneFiniteIID", "GHRAOneFekete", "GHRAOneEquilibrium", "GHRAOneOriginalCapacity", "GHRAOneBumpKernel", "GHRAOneFrullani", "GHRAOneEnergy", "GHRAOneBumpRange", "GHRAOneBump", "GHRAOneWeakLaw", "GHRAOneFiniteEmpirical", "GHRAOneFiniteSampling", "GHRAOneIsolation", "GHRAOneFinal"]
