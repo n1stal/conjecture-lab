@@ -1,0 +1,7 @@
+# The total modulus of the first power sums: two questions of Erdős (1983)
+
+**Jaime Nistal and Codex (OpenAI).** [Research manuscript](papers/paper.pdf) · [LaTeX source](papers/paper.tex) · [Exact formal statement crosswalk](STATEMENTS.md).
+
+In 1983 Erdős asked whether the infimum f(n) of the sum of the moduli of the first n complex power sums diverges when a distinguished entry has modulus 1 and the others have modulus strictly below 1, and whether the exterior analogue F(n), with the other moduli strictly above 1, has a linear lower bound. We resolve both: f(n)/log n→1/2 and n/2≤F(n)≤n for every positive n. A universal exact bound n+1≤S exp(2S) holds for every actual tuple with one unit-modulus entry. The manuscript also proves the stronger sharp interior additive expansion ½log n+¼log log n+½log(4e√π)+o(1), even for the unrestricted other entries; that expansion is independently audited mathematics only, not a formal Lean endpoint. No exact exterior multiplicative constant is claimed. The separate classical maximum-power-sum problems are not addressed.
+
+All 21 actual local modules passed isolated fresh replay against pinned official Mathlib; nine exact terminal declarations print only Lean's standard three axioms. Run `python3 verify.py --audit-only` for distribution integrity. For replay use pinned Lean/Lake dependencies (`lake update`, `lake exe cache get`), then `python3 verify.py` or supply `--packages /path/to/.lake/packages --lean /path/to/lean`. No project OLean cache is shipped.

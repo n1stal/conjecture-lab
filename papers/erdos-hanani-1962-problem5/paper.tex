@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\SC}{\mathcal{SC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\IF}{\mathsf{IF}}
+\newcommand{\eps}{\varepsilon}
+\title{Analytic-complete attainable sets for signed Cesàro-summable series}
+\author{Jaime Nistal}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given nonnegative real terms, the $C_1$-attainable set consists of the finite Cesàro sums obtained by independently changing signs, without changing order. Erd\H{o}s and Hanani asked in 1962 (Problem~5) whether these sets must be Borel, and whether second category at every point of a specified interval forces the set to contain that interval. Both questions have negative answers. Every attainable set is analytic, but one is analytic-complete under continuous reductions from Baire space. A second example has attainable set exactly $\R\setminus(2\Z+1)$. The constructions use sparse nearly equal pairs, whose signed Cesàro means enforce a weighted sign condition while their small residuals encode countably many finite integer equations.
+\end{abstract}
+
+\section{The problem and results}
+For nonnegative terms $a_n$ and signs $\eps_n\in\{-1,1\}$ put
+\[
+s_n(\eps)=\sum_{i=1}^n\eps_i a_i,\qquad
+\sigma_n(\eps)=\frac1n\sum_{i=1}^n s_i(\eps).
+\]
+The $C_1$-attainable set is
+\[
+\SC(a)=\{t\in\R:\exists\eps\text{ with }\sigma_n(\eps)\to t\}.
+\]
+Erd\H{o}s and Hanani~\cite{EH}, Problem~5 on p.~12, asked whether $\SC(a)$ is always Borel and about its descriptive complexity. They additionally ask whether second category in every neighborhood of every point of an interval $(a,b)$ implies containment of that whole interval.
+
+\begin{theorem}\label{thm:main}
+Every $C_1$-attainable set is analytic. There is a nonnegative real sequence $a$ for which $\SC(a)$ is analytic-complete: every analytic subset of $\N^\N$ is a continuous preimage of $\SC(a)$. In particular $\SC(a)$ is not Borel.
+\end{theorem}
+\begin{theorem}\label{thm:category}
+There is a nonnegative real sequence $a$ with $\SC(a)=\R\setminus(2\Z+1)$. It is open and dense, is nonmeager in every neighborhood of every point of $(0,2)$, and does not contain $(0,2)$.
+\end{theorem}
+
+The first result gives the sharp universal descriptive upper class and an example beyond every Borel rank. We do not classify the individual ranks occurring among Borel attainable sets. The second result concerns the \emph{specified} interval, rather than the existence of some interval. Signs are changed in the given order; the distinct rearrangement question of~\cite{LZ} is not used.
+
+For the analytic upper bound, each $\sigma_n$ is continuous in the sign sequence, and the relation $\sigma_n(\eps)\to t$ on $\{-1,1\}^\N\times\R$ is Borel:
+\[
+\bigcap_{k\geq1}\bigcup_{M\geq1}\bigcap_{n\geq M}
+\{(\eps,t):|\sigma_n(\eps)-t|\leq1/k\}.
+\]
+Projection onto the second coordinate is analytic~\cite{Kechris}. We show that the bound is sharp.
+
+\section{Exact sparse-pair representation}
+Define integers $L_0=4$, $U_k=L_k^2$, $L_{k+1}=U_k^2$, and let
+\[
+A_k=[L_k,U_k)\cap\N,\qquad J=\bigcup_{k\geq0}(A_k\cup\{U_k\}).
+\]
+The labels $U_k$ are auxiliary; the endpoints of each main block are even and all labels are at least $4$.
+For any real sequence $(\delta_j)_{j\in J}$ with $\sum|\delta_j|<1$, put
+\[
+a_{j^2}=j,\qquad a_{j^2+1}=j+\delta_j\quad(j\in J),
+\]
+and zero elsewhere. Denote the two signs in each pair by $\eps_j,\eta_j$, using pair labels rather than time indices. Define
+\[
+W_n(\eta)=\frac1n\sum_{\substack{j\in J\\j^2\leq n}}j\eta_j,\qquad
+D(\eta)=\sum_{j\in J}\eta_j\delta_j.
+\]
+
+\begin{lemma}\label{lem:pair}
+For this sequence,
+\[
+\SC(a)=
+\left\{2\sum_{j\in F}j\eta_j+D(\eta):
+F\subset J\text{ finite},\quad
+\eta_j\in\{-1,1\},\quad W_n(\eta)\to0\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $\sigma_n\to t$ and write $T_n=\sum_{i=1}^n(s_i-t)=o(n)$, with $T_0=0$.
+For $j\in J$, the $j$ partial sums with indices $j^2-j,\ldots,j^2-1$ all equal $s_{j^2-1}$, since even the preceding possible pair ends at $(j-1)^2+1<j^2-j$. Likewise the $j$ partial sums $j^2+1,\ldots,j^2+j$ equal $s_{j^2+1}$. The deviation sum on either interval is a difference of two $T$ values at indices tending to infinity and of size $O(j^2)$, so it is $o(j^2)$. Consequently
+\[
+s_{j^2-1}-t=o(j),\qquad s_{j^2+1}-t=o(j)
+\quad(j\to\infty,\ j\in J).
+\]
+The net signed contribution of the pair is
+\[
+d_j=s_{j^2+1}-s_{j^2-1}=j(\eps_j+\eta_j)+\eta_j\delta_j=o(j).
+\]
+As $\eps_j+\eta_j\in\{-2,0,2\}$, all but finitely many pairs must have opposite signs. Let $F$ be the finite mismatch set, and define the completed-pair baseline
+\[
+B_n=\sum_{j\in J,\ j^2+1\leq n}d_j.
+\]
+It tends to $B_\infty=2\sum_{j\in F}j\eta_j+D(\eta)$. For each time $n$, $s_n=B_n$ except at $n=j^2$, when $s_n=B_n+j\eps_j$. Therefore
+\[
+\sigma_n=\frac1n\sum_{i=1}^nB_i+
+\frac1n\sum_{j\in J,\ j^2\leq n}j\eps_j
+=B_\infty-W_n(\eta)+o(1).
+\]
+This uses ordinary Cesàro regularity and the finitely many mismatches. At the times $n=L_{k+1}^2-1$ all included labels are at most $U_k$, and hence
+\[
+|W_n|\leq\frac{U_k(U_k+1)}{2(L_{k+1}^2-1)}\longrightarrow0 .
+\]
+Thus any finite limit requires $W_n\to0$ and equals $B_\infty$.
+Conversely choose any $\eta$ with $W_n\to0$ and finite $F$, and put $\eps_j=\eta_j$ on $F$, $\eps_j=-\eta_j$ otherwise. The same baseline formula proves convergence to the claimed value.
+\end{proof}
+
+\section{Encoding finite equations through one real target}
+Write $x_j=(1+\eta_j)/2\in\{0,1\}$. Let
+\begin{equation}\label{eq:sys}
+\sum_{j\in J} c_{ij}x_j=b_i(T)\qquad(i\geq1)
+\end{equation}
+be a fixed countable integer equation system, each row finitely supported. Each right side is either a fixed integer or a coordinate bit of a binary parameter $T$. Put
+\[
+M_i=\sum_j|c_{ij}|+\sup_T|b_i(T)|,\quad q_i=\max(1,M_i),\quad
+w_1=\frac1{16q_1},\quad w_{i+1}=\frac{w_i}{4q_{i+1}}.
+\]
+These weights satisfy $\sum_{l>i} M_lw_l\leq w_i/3<w_i$ and $\sum_i M_iw_i\leq1/12$: indeed $q_{i+1}w_{i+1}=w_i/4$ and $w_{i+1}\leq w_i/4$. Define
+\[
+\delta_j=\tfrac12\sum_iw_ic_{ij},\quad
+C_0=\tfrac12\sum_iw_i\sum_jc_{ij},\quad
+t(T)=\sum_iw_ib_i(T)-C_0.
+\]
+The total absolute sum of the $\delta_j$ is at most $1/24$, and $|t(T)|\leq1/12$. Uniform absolute convergence makes $t$ continuous. Interchanging absolutely convergent sums gives
+\[
+D(\eta)-t(T)=\sum_iw_i\left(\sum_jc_{ij}x_j-b_i(T)\right).
+\]
+The brackets are integers bounded in absolute value by $M_i$. If the first nonzero bracket occurs at $i$, its term has magnitude at least $w_i$ and the rest has magnitude smaller than $w_i$. Thus equality of the real values is equivalent to all the finite equations.
+
+By Lemma~\ref{lem:pair}, a finite mismatch causes an offset in $2\Z$. If the attainable value is $t(T)$, the bounds $1/12$ and $1/24$ on target and residual force this offset to be zero. Conversely no mismatches are needed when the equations hold. Therefore
+\begin{equation}\label{eq:coding}
+t(T)\in\SC(a)\quad\Longleftrightarrow\quad
+\exists x\text{ satisfying all~\eqref{eq:sys} with }W_n(2x-1)\to0.
+\end{equation}
+The actual sequence $a$ is fixed independently of $T$.
+
+\section{Detecting an infinite branch}
+Let $T\in\{0,1\}^{\N^{<\N}}$ be a finite-sequence code. It has a branch if some $f\in\N^\N$ satisfies $T_{f|r}=1$ for every $r\geq0$, including the empty prefix. Denote this branch-existence set by $\IF$; the ambient codes need not be prefix-closed.
+
+Reserve the main variables $x_j$, $j\in A_k$, for sign tests. Assign distinct auxiliary labels $U_k$ to the countably many Boolean variables
+\[
+X_s\ (s\in\N^{<\N}),\quad
+Y_{r,m}\ (r,m\in\N),\quad
+Z_{s,i}\ (s\in\N^{<\N},\ 0\leq i<|s|).
+\]
+Impose the input equations $X_s=T_s$ for all $s$ and $X_\varnothing=1$. For every nonempty $s=(m_0,\ldots,m_{r-1})$ impose
+\begin{equation}\label{eq:prefix}
+\sum_{i=0}^{r-1}Y_{i,m_i}-X_s+\sum_{i=0}^{r-1}Z_{s,i}=r-1.
+\end{equation}
+This is feasible in the slack bits exactly when all the indicated witness bits being one implies $X_s=1$. If $X_s=1$ choose complementary witness bits as slack. If $X_s=0$ a mismatch must exist, and use the complementary bits with one mismatch slack omitted. If all witness bits are one and $X_s=0$, the left side is at least $r$.
+
+To force every witness row to contain a one, group the main labels into adjacent pairs $2h,2h+1$ within each block (possible because both endpoints are even). For $h>0$ define
+\[
+\operatorname{slot}(r,h)\ \Longleftrightarrow\
+h\equiv 2^r\pmod{2^{r+1}}.
+\]
+At most one row is associated with $h$, its dyadic valuation. For every pair in $A_k$ impose
+\begin{equation}\label{eq:main}
+x_{2h}=1,\qquad
+x_{2h+1}+\sum_{\substack{r<k\\\operatorname{slot}(r,h)}}\sum_{m=0}^kY_{r,m}=1.
+\end{equation}
+The odd sign is therefore negative exactly when the tested row has supplied a witness among columns $0,\ldots,k$; otherwise both signs are positive. These are finite integer equations, so the fixed collection admits the coding in the preceding section.
+
+\begin{lemma}\label{lem:rows}
+For assignments satisfying~\eqref{eq:main}, $W_n(2x-1)\to0$ if and only if every witness row contains a one.
+\end{lemma}
+\begin{proof}
+Let $H=\lfloor\sqrt n\rfloor$. Each complete main pair contributes either $2h-(2h+1)=-1$ or $2h+(2h+1)=4h+1$ to the numerator of $W_n$. Negative contributions together have magnitude $O(H)$, at most one truncated main pair is incomplete, and the auxiliary contributions have magnitude $O(H)$, since $U_{k+1}=U_k^4$.
+
+If every row contains a one, fix $R$ and go to a stage so late that all rows $r<R$ have witnesses in the columns tested. Except for finitely many earlier blocks, any positive-contributing pair has $2^R\mid h$. There are at most $H/2^{R+1}$ such pair indices up to $H/2$, with contribution at most $2H$ each. Dividing by $n\geq H^2$, the total is $O(2^{-R})$, while early fixed terms and the $O(H)$ terms vanish. Let $R\to\infty$.
+
+Conversely if row $r$ is empty, consider $k>r$ at time $n=U_k^2$ and take those $h\in[U_k/4,U_k/2)$ satisfying $\operatorname{slot}(r,h)$. For large $k$, their adjacent labels are in $A_k$, and there are at least $U_k/(4\cdot2^{r+1})-1$ such $h$. Each gives positive contribution at least $U_k$. All other positive contributions are nonnegative, and negative and auxiliary terms have magnitude $O(U_k)$. Hence $\liminf_k W_{U_k^2}\geq2^{-r-3}>0$, a contradiction.
+\end{proof}
+
+If $t(T)$ is attainable,~\eqref{eq:coding} and Lemma~\ref{lem:rows} give nonempty witness rows. Choose any $m_r$ with $Y_{r,m_r}=1$. The prefix and input equations force every finite prefix $(m_0,\ldots,m_{r-1})$ to belong to $T$, so it has a branch. Conversely if $f$ is a branch, choose $Y_{r,m}=1$ exactly when $m=f(r)$ and $X_s=T_s$. The slack choices make the prefix equations true. For each main pair the sum of witness bits in~\eqref{eq:main} is at most one, because at most one row is tested and each row has one witness. The corresponding even and odd output bits therefore satisfy all equations. Lemma~\ref{lem:rows} and~\eqref{eq:coding} then give the attainable target. In conclusion, for a fixed nonnegative series $a$ and continuous $t$,
+\begin{equation}\label{eq:reduction}
+t^{-1}(\SC(a))=\IF .
+\end{equation}
+
+\section{Descriptive completeness}
+For completeness, the universality argument is short. Let $\mathcal B=\N^\N$. Every nonempty analytic subset $A$ of $\mathcal B$ is the range of a continuous $g:\mathcal B\to\mathcal B$. A parameter $p\in\mathcal B$ can record, using a fixed injective enumeration $\iota$ of pairs of finite sequences, whether there exists $y$ with prefixes $g(y)|n=u$ and $y|n=v$ for each pair $(u,v)$ of equal length $n$.
+For $p,x\in\mathcal B$, define the code $T(p,x)$ by
+\[
+T(p,x)_v=\mathbf1_{\{p(\iota(x|{|v|},v))>0\}} .
+\]
+This is continuous: every fixed coordinate depends on a finite prefix of $x$ and a single corresponding coordinate of $p$. If $x=g(y)$ then $y$ is a branch. Conversely if $y$ is a branch with the parameter coding $g$, then for every $n$ some $y_n$ has $y_n|n=y|n$ and $g(y_n)|n=x|n$. Thus $y_n\to y$ and $g(y_n)\to x$, so continuity gives $g(y)=x$. The zero parameter has empty section. Every analytic subset of Baire space is therefore a section of the same branch-existence relation.
+
+If $\IF$ were Borel, the relation $(p,x)\mapsto[T(p,x)\in\IF]$ would be Borel, and the diagonal complement $D_*=\{p:T(p,p)\notin\IF\}$ would be Borel, hence analytic. Choose a parameter $q$ whose section is $D_*$. Then $q\in D_*$ if and only if $T(q,q)\in\IF$, its negation. Thus $\IF$ is not Borel. These are the standard completeness and diagonal arguments; compare~\cite[Theorem~27.1]{Kechris}. Composing the continuous maps for arbitrary analytic sets with~\eqref{eq:reduction} and using the analytic upper bound proves Theorem~\ref{thm:main}.
+
+\section{An open dense attainable set missing odd integers}
+Use the same labels but the simpler perturbations
+\[
+\delta_j=\tfrac14\,2^{-j}\ (j\in J),\qquad R=\sum_{j\in J}\delta_j.
+\]
+Here $0<R<1/2$. Let $E$ consist of signs $\eta$ with $W_n\to0$. Every $\eta\in E$ satisfies $|D(\eta)|<R$: attaining either endpoint would require all signs equal (all perturbations positive), incompatible with the weighted sum along $n=U_k^2$, where the normalized unsigned main-block weight tends to $1/2$.
+
+For each $m\in\Z$, let $D_m$ consist of residuals $D(\eta)$ with $\eta\in E$ and some finite $F\subset J$ satisfying $\sum_{j\in F}j\eta_j=m$. Both endpoints $\pm R$ are limit points of $D_m$. Indeed, start with even main labels positive and odd main labels negative, and arbitrary auxiliary signs. Its weighted mean tends to zero: complete main pairs contribute $-1$, while incomplete and auxiliary contributions total $O(\sqrt n)$. Finite sign changes preserve this convergence. Prescribe all sufficiently early signs to be positive (or negative); for $m\neq0$ choose two arbitrarily late labels $j,j+|m|$ in one main block, with opposite signs in the required order, and take these as $F$. For $m=0$ take $F=\varnothing$. The resulting signs lie in $E$, and the residual approaches the prescribed endpoint because the perturbations are absolutely summable.
+
+Add an independent nonnegative summable sequence $c$, supported at times $4l+3$ ($l\geq0$), with $c_{4l+3}=(1-R)2^{-l-1}$. The support is disjoint from all pair times, since squares are $0$ or $1$ modulo $4$ and their successors are $1$ or $2$. The ordinary signed sum range of $c$ is $[-(1-R),1-R]$ by binary expansion. Every signing converges ordinarily and in Cesàro mean. Independence of supports yields
+\[
+\SC(a+c)=\SC(a)+[-(1-R),1-R].
+\]
+Lemma~\ref{lem:pair} and $|D(\eta)|<R$ give containment in $\bigcup_m(2m-1,2m+1)$. Conversely for $-1<y<1$, if $y\geq0$ then $|y-R|<1-R$ since $R<1/2$; if $y<0$ then $|y+R|<1-R$. The approach of $D_m$ to the respective endpoint provides $d\in D_m$ with $|y-d|<1-R$. Thus every $2m+y$ is attainable. We conclude
+\[
+\SC(a+c)=\bigcup_{m\in\Z}(2m-1,2m+1)=\R\setminus(2\Z+1).
+\]
+This is open dense, meeting every nonempty open interval in a nonempty open set, which is nonmeager by Baire's theorem. It nevertheless omits $1$. Theorem~\ref{thm:category} follows.
+
+\clearpage
+\section*{Scope and provenance}
+These results solve the two explicit universal yes-or-no questions of Erd\H{o}s--Hanani Problem~5, with sharp analytic complexity. A finer classification of the Borel ranks realized among Borel attainable sets is not asserted. The formalization uses the actual real signed-order problem, all finite sign mismatches, the same adjacent row tests and integer coding, and the direct descriptive diagonal.
+
+\section*{Formal verification}
+Both theorems, including the analytic upper bound for every real sequence and the continuous reductions from Baire space, are mechanically verified in Lean 4.36.0 with Mathlib at commit \href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\texttt{fc4f59e577fe}}. The proof closure consists of 19 project modules: 17 new modules and two unchanged modules inherited from the formalization of Problem~2. An isolated fresh replay of all 19 modules succeeded without fallback target objects; all 19 resulting object-file hashes agree with the preceding build. The 17 new modules emitted no warnings; the sole inherited module with diagnostics, \texttt{EH1962Cesaro}, emitted three cosmetic tactic-linter warnings. All seven checked theorem declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+The principal endpoints (namespace \texttt{ErdosHanani1962}) are
+\begin{quote}
+\small
+\texttt{erdos\_hanani\_1962\_problem5\_nonBorel}\\
+\texttt{erdos\_hanani\_1962\_problem5\_analytic\_complete}\\
+\texttt{erdos\_hanani\_1962\_problem5\_category\_negative}\\
+\texttt{erdos\_hanani\_1962\_problem5}.
+\end{quote}
+The exact fresh replay record and source/provenance archive are retained with the private research package. Their SHA-256 digests are, respectively,
+\begin{quote}
+\small\texttt{f0472395a0d4f2789ada959cbdda16807b425933dfee3af44ee40ef3c8fcb635}\\
+\texttt{2b26f1c2014f230cfd1089d8666e0e80378e8aed87d8bb935e87e2230bc52665}.
+\end{quote}
+The formal result does not assume descriptive-set completeness of the branch-existence relation: its continuous universality and non-Borelness are proved in the closure.
+
+\begin{thebibliography}{9}
+\bibitem{EH} P. Erd\H{o}s and H. Hanani, \emph{On $C_1$-summability of series}, Michigan Math. J. \textbf{9} (1962), 1--14, Problem~5 p.~12. \url{https://www.renyi.hu/~p_erdos/1962-11.pdf}.
+\bibitem{Kechris} A. S. Kechris, \emph{Classical Descriptive Set Theory}, GTM 156, Springer, 1995, Theorem~27.1.
+\bibitem{LZ} G. G. Lorentz and K. Zeller, \emph{Series rearrangements and analytic sets}, Acta Math. \textbf{100} (1958), 149--169.
+\end{thebibliography}
+\end{document}

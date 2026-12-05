@@ -1,0 +1,15 @@
+module
+public import CentroidComplex
+public import CentroidScalarEquality
+public import CentroidSharpWitness
+public import CentroidComplexSharp
+public import CentroidNormed
+@[expose] public section
+
+#print axioms Erdos1976Centroid.centered_interval_radius
+#print axioms Erdos1976Centroid.centered_interval_equality
+#print axioms Erdos1976Centroid.centered_interval_sharp_witness
+#print axioms Erdos1976Centroid.nonseparable_centroid_power_bound
+#print axioms Erdos1976Centroid.erdos_1976_nonseparable_centroid
+#print axioms Erdos1976Centroid.nonseparable_centroid_sharp_witness
+#print axioms Erdos1976Centroid.normed_nonseparable_centroid_power_bound

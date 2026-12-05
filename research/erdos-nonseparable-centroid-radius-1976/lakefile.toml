@@ -1,0 +1,17 @@
+name = "Erdos1976NonseparableCentroid"
+version = "0.1.0"
+defaultTargets = ["CentroidReleaseFinal"]
+srcDir = "source"
+
+[leanOptions]
+maxHeartbeats = 12000000
+maxRecDepth = 16000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "CentroidReleaseFinal"
+roots = ["CentroidBase", "CentroidCompactBounds", "CentroidCompact", "CentroidEndpoints", "CentroidRepeated", "CentroidPerturbBasis", "CentroidInterlace", "CentroidRootRecovery", "CentroidPerturb", "CentroidSaturatedFactor", "CentroidSaturatedODE", "CentroidSaturated", "CentroidScalarFinal", "CentroidComplex", "CentroidScalarEquality", "CentroidSharpWitness", "CentroidComplexSharp", "CentroidNormed", "CentroidReleaseFinal"]

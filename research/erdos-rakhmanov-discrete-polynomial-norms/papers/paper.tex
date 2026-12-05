@@ -1,0 +1,279 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A logarithmic lower bound for discrete polynomial norms at arbitrary sampling sites},pdfauthor={Jaime Nistal},pdfsubject={Erdos-Rakhmanov-Shekhtman discrete polynomial norms}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\defeq}{\coloneqq}
+\title[Discrete polynomial norms]{A logarithmic lower bound for discrete polynomial norms at arbitrary sampling sites}
+\author{Jaime Nistal}
+\date{5 December 2026 --- private manuscript}
+\begin{document}
+\begin{abstract}
+For arbitrary distinct sampling sites in the real interval or unit circle, we prove a lower bound of order
+$1+\log(N/(N-d))$ for the norming constant of polynomials of degree at most $d<N$. This gives the logarithmic estimate asked for in Rakhmanov's 2007 Problem~2, in both its interval and circle versions, and implies the near-critical oversampling assertion of Erd\H{o}s. More generally, an arbitrary $b$-dimensional complex-linear subspace of the degree-$D$ polynomial space has norming constant at least
+$c[1+\log(1+D/R)]$, where $R=1+\max(D+1-b,N-b)$ when sampling is injective. Taking $D=N-1$ gives the arbitrary-subspace assertion of Rakhmanov and Shekhtman's 2006 Conjecture~3. The proof uses finite Hahn--Banach recovery, translated Fej\'er packets at dyadic scales, and a trace estimate whose errors are controlled by dimension deficits. The exact extremal sampling configuration and the separate data-interpolation conjecture are not addressed.
+\end{abstract}
+\maketitle
+
+\section{Statements and historical scope}
+
+For $F\subset\Delta=[-1,1]$ or $F\subset\TT=\{z\in\CC:|z|=1\}$ with $|F|=N$, write
+\[
+ \|P\|_F=\max_{z\in F}|P(z)|,\qquad
+ K(X,F)=\sup_{0\ne P\in X}\frac{\|P\|_\Omega}{\|P\|_F},
+\]
+where $\Omega=\Delta$ or $\TT$ and $\|P\|_\Omega$ is the uniform norm. We interpret $K=+\infty$ if a nonzero polynomial of $X$ vanishes on $F$. Let $\PP_D(\mathbb F)$ denote polynomials over $\mathbb F$ of degree at most $D$.
+
+\begin{theorem}[Arbitrary subspaces]\label{th:main}
+Let $D\ge0$, $N\ge1$, and $X\subset\PP_D(\CC)$ be a complex-linear subspace of dimension $b\ge1$. For any $N$ distinct sites in $\Omega$, if evaluation on $F$ is injective on $X$, set
+\[
+ r_\ell=D+1-b,\qquad r_h=N-b,\qquad R=1+\max(r_\ell,r_h).
+\]
+Then
+\[
+ K(X,F)\ \ge\ \frac{1}{100}\left(1+\log\left(1+\frac{D}{R}\right)\right).                   \tag{1}
+\]
+If sampling is not injective, $K(X,F)=+\infty$. In the finite case the supremum is attained by an actual polynomial of $X$ normalized to $\|P\|_F=1$.
+\end{theorem}
+
+\begin{corollary}[Full polynomial spaces]\label{cor:full}
+For $0\le d<N$, the same absolute constant works for every distinct $N$-point $F$ in each of the following two cases:
+\[
+ \begin{aligned}
+ K(\PP_d(\RR),F)&\ge \tfrac{1}{100}\left(1+\log\frac{N}{N-d}\right),
+       &&F\subset[-1,1],\\
+ K(\PP_d(\CC),F)&\ge \tfrac{1}{100}\left(1+\log\frac{N}{N-d}\right),
+       &&F\subset\TT.
+ \end{aligned}                                                        \tag{2}
+\]
+Consequently some single degree-$\le d$ polynomial has magnitude at most $1$ on all sites and at least the indicated bound at a point of the full domain.
+\end{corollary}
+
+The 1967 theorem of Erd\H{o}s~\cite[p.~147, Theorem~6]{erdos67}, stated without proof, asserts the existence of a polynomial of exact degree $d$ with arbitrarily large full norm while bounded at all $\lfloor(1+\varepsilon)d\rfloor$ sites, for a sufficiently small fixed $\varepsilon>0$. His 1968 paper~\cite[p.~72, Theorem~4]{erdos68} repeats the assertion. The 1991 chapter~\cite[p.~259, (13)]{erdos91} asks for a divergent lower bound in the regime $N=(1+o(1))d$.
+
+Rakhmanov and Shekhtman~\cite[Section~4, Conjecture~1]{rs06} formulate the logarithmic estimate for arbitrary unit-circle sites and prove its regular-root-of-unity special case. Their polynomial-space notation $P_n$ uses degree at most $n-1$, so the substitution $d=n-1$ is needed in (2). Conjecture~3 asks for extension of their arbitrary monomial-subspace result (Proposition~1) to any $n$-dimensional complex-linear subspace of $P_N$. This is a different assertion from Conjecture~1. Rakhmanov~\cite[Section~1.3, pp.~61--62, (1.19)]{rak07} asks for the interval logarithmic lower bound and explicitly records the corresponding arbitrary-circle question as open. He cites Shekhtman~\cite{shek99} for operator-theoretic divergence when $N-d=o(\log^2 d)$.
+
+\section{Finite spectral packets}
+
+Set $r=R-1$. For $s\ge0$ put $L_s=R2^s$, and include precisely those scales for which $3L_s<D$. Write $J$ for their number. At a fixed scale $L$, use pairs $0\le a,b<L$ with offsets
+\[
+ j=2L+a-b,\qquad L<j<3L,
+\]
+each of weight $L^{-2}$. Repeated offsets, including coincidences between scales, are counted with their weights. Denote their combined weight by $w_j$. Since there are $L^2$ pairs, $\sum_jw_j=J$. Every used frequency satisfies
+\[
+ 1\le D-j\le D,\qquad D+j\le 2D.                                  \tag{3}
+\]
+Define
+\[
+ A_L(t)=\frac{1}{L^2}\left|\sum_{a=0}^{L-1} e^{iat}\right|^2,
+ \qquad W_L(t)=e^{2iLt}A_L(t).
+\]
+Expanding the square gives
+\[
+  W_L(t)=\frac{1}{L^2}\sum_{a,b=0}^{L-1}e^{i(2L+a-b)t}.
+\]
+In particular $0\le A_L(t)\le1$. If $\delta=|\sin(t/2)|>0$, the geometric-sum formula gives $A_L(t)\le(L\delta)^{-2}$. Also
+$|\sin(2Lt)|=|\sin(4L(t/2))|\le4L\delta$, by induction from the sine addition formula. Hence
+\[
+ |\operatorname{Im}W_L(t)|\le 4L\delta,\qquad
+ |\operatorname{Im}W_L(t)|\le(L\delta)^{-2}\quad(\delta>0).
+\]
+For the dyadic scales with $L\delta\le1$, the sum of the first bounds is at most $8$. For the remaining scales, starting at $L_*\delta>1$, the sum of the second bounds is at most $\sum_{k\ge0}4^{-k}<2$. When $\delta=0$ all imaginary parts vanish. Thus
+\[
+ \left|\operatorname{Im}\sum_{s<J}W_{L_s}(t)\right|\le10
+       \quad (t\in\RR).                                           \tag{4}
+\]
+
+For the circle write $u_k(t)=e^{ikt}$, and for the interval write $u_k(t)=\cos(kt)$. Both are evaluated polynomial modes: in the interval, $u_k(t)=T_k(\cos t)$ is the Chebyshev identity. Set
+\[
+ \psi_\ell(t)=\sum_j w_j u_{D-j}(t),\quad
+ \psi_h(t)=\sum_j w_j u_{D+j}(t),\quad
+ \phi(t)=\psi_\ell(t)-\psi_h(t).
+\]
+In the circle case, $\psi_h(t)=e^{iDt}\sum_{s<J} W_{L_s}(t)$ and
+$\psi_\ell(t)=e^{iDt}\overline{\sum_{s<J} W_{L_s}(t)}$. The real parts give the interval formulas. In either case (4) implies
+\[
+ |\phi(t)|\le20,\qquad |\psi_\ell(t)|,|\psi_h(t)|
+              \le \sum_{s<J} A_{L_s}(t).                          \tag{5}
+\]
+
+\begin{lemma}[Shifted discrete means]\label{lem:mean}
+Choose $M=8D+1$ and $t_a=2\pi a/M$, $0\le a<M$. For every real $\theta$,
+\[
+ \frac{1}{M}\sum_{a=0}^{M-1}|\psi_\ell(\theta\pm t_a)|,
+ \quad
+ \frac{1}{M}\sum_{a=0}^{M-1}|\psi_h(\theta\pm t_a)|
+     \ \le\ \frac{2}{R}.
+\]
+\end{lemma}
+\begin{proof}
+For each included scale $L<M$, expand $A_L$ into its $L^2$ pair terms. The shifted grid mean of every nonconstant frequency $a-b$ vanishes by the finite geometric sum, while the $L$ diagonal terms contribute $1/L$. Thus each absolute mean in the statement is at most
+$\sum_{s<J}1/L_s\le2/R$, by (5). If $J=0$ the kernels vanish.
+\end{proof}
+
+\section{Bounded finite recovery}
+
+Assume evaluation on $F$ is injective. All norms on the finite-dimensional space $X$ are equivalent, so $K=K(X,F)<\infty$. The unit ball in the sampled norm is compact, and $K\ge1$ because $F\subset\Omega$. Choose angles $\theta_i$ for the given sites, with $x_i=\cos\theta_i$ in the interval or $z_i=e^{i\theta_i}$ on the circle.
+
+Let $E:X\to\CC^N$ be evaluation on the original sites. For each auxiliary grid angle $t_a$ from Lemma~\ref{lem:mean}, evaluation at the corresponding domain point is a well-defined complex-linear functional on $E(X)$ of norm at most $K$ in the coordinate supremum norm. By Hahn--Banach it extends to a functional on $\CC^N$ of norm at most $K$. Express this extension as a row $A_{ai}$. The dual of the coordinate supremum norm is the absolute row sum; indeed choosing each input coordinate to have the phase conjugate to the corresponding nonzero row entry realizes the triangle bound. We have obtained an $M\times N$ matrix $A$ satisfying
+\[
+ \sum_i |A_{ai}|\le K,\qquad
+ \sum_i A_{ai}P(\theta_i)=P(t_a)\quad(P\in X),                     \tag{6}
+\]
+where $P(t)$ denotes polynomial evaluation at the indicated angular parametrization. Each row is chosen independently at finitely many points. No linear choice of extensions of arbitrary data, or simultaneous continuous Hahn--Banach selection, is needed.
+
+Use the coordinate space $Z=\CC^{I\sqcup G}$, where $I$ labels original sites and $G$ the $M$ auxiliary grid coordinates. These are disjoint index sets even if some geometric sites coincide. Let $B:Z\to\CC^N$ extract the original coordinates and let $C:\CC^N\to Z$ copy its input on $I$ and apply $A$ on $G$. Put $T=CB$. Taking the usual matrix norm induced by the coordinate supremum norm, (6) gives $\|B\|\le1$, $\|C\|\le K$ and $\|T\|\le K$.
+
+Let $U\subset Z$ be the evaluated full degree-$D$ space, and $V\subset U$ the evaluated image of $X$. We have $\dim U=D+1$ by independence on the auxiliary grid (shown below), $\dim V=b$ by injectivity of $E$ on $X$, and $T|_V=I_V$ by (6).
+
+\section{The trace estimate}
+
+For each frequency $0\le k\le2D$, denote its vector of values on $I\sqcup G$ by $v_k$. Define coefficient functionals on $Z$ using only grid coordinates:
+\[
+ \lambda_k(f)=\begin{cases}
+ M^{-1}\sum_{a\in G}e^{-ikt_a}f_a,&\Omega=\TT,\\
+ 2M^{-1}\sum_{a\in G}\cos(kt_a)f_a,&\Omega=\Delta,\ k>0,\\
+ M^{-1}\sum_{a\in G}f_a,&\Omega=\Delta,\ k=0 .
+ \end{cases}
+\]
+Then $\lambda_k(v_l)=\delta_{kl}$ for $0\le k,l\le2D$. For the circle this follows from the geometric sum. For the interval it follows from the cosine product-to-sum identity, since all nonzero frequencies of absolute value at most $4D$ have zero grid mean. In particular $v_0,\ldots,v_D$ are independent; they span the full evaluated polynomial space by their corresponding polynomial degrees and the dimension of $\PP_D(\CC)$.
+
+Define the square matrices on $Z$
+\[
+ H_\ell=\sum_j w_j v_{D-j}\lambda_{D-j},\qquad
+ H_h=\sum_j w_j v_{D+j}\lambda_{D+j}.
+\]
+The rank-one trace identity $\tr(v\lambda)=\lambda(v)$ and (3) give
+\[
+ \tr H_\ell=J,\qquad \operatorname{im}H_\ell\subset U,
+ \qquad H_h|_U=0.                                                 \tag{7}
+\]
+For any output coordinate $y$ with angle $\theta_y$, the circle kernel entry of $H_\ell$ at input grid $a$ is
+$\psi_\ell(\theta_y-t_a)/M$, and similarly for $H_h$. The cosine product-to-sum identity gives the interval kernel entries
+$[\psi_\ell(\theta_y-t_a)+\psi_\ell(\theta_y+t_a)]/M$.
+All input columns in $I$ vanish. Lemma~\ref{lem:mean} therefore yields, in both settings,
+\[
+ \|H_\ell\|,\|H_h\|\le4/R.                                       \tag{8}
+\]
+
+\begin{lemma}[Trace versus rank]\label{lem:trace}
+For any complex square matrix $S$, $|\tr S|\le\rank(S)\|S\|$, where the norm is induced by the coordinate supremum norm.
+\end{lemma}
+\begin{proof}
+The trace equals the sum of eigenvalues with algebraic multiplicities. The algebraic multiplicity of the zero eigenvalue is at least the dimension of the kernel, so at most $\rank(S)$ eigenvalues are nonzero, counting multiplicities. Every eigenvalue has modulus at most $\|S\|$ by applying the operator bound to a nonzero eigenvector. The triangle inequality proves the claim, without any diagonalizability requirement.
+\end{proof}
+
+For the low error, $(T-I)H_\ell$ factors through $U$, and $(T-I)|_U$ vanishes on $V$. Thus its rank is at most $r_\ell$. From (8) and Lemma~\ref{lem:trace},
+\[
+ |\tr(TH_\ell)-J|\le \frac{4r_\ell(K+1)}{R}\le8K.                 \tag{9}
+\]
+For the high trace use the rectangular cyclic identity
+$\tr(TH_h)=\tr(BH_hC)$. The right side is the trace of an $N\times N$ matrix. By (6), $C(E(X))=V\subset U$; by (7), $BH_hC$ kills the $b$-dimensional subspace $E(X)$. Its rank is at most $r_h$, and its norm at most $4K/R$. Consequently
+\[
+ |\tr(TH_h)|\le4r_h K/R\le4K.                                    \tag{10}
+\]
+It is essential here to use the smaller rectangular product, not to bound the full ambient rank of $TH_h$ by $N-b$.
+
+For the signed trace expand $\tr((H_\ell-H_h)T)$ entrywise. Because $H_\ell-H_h$ has only grid input columns and $T$ only original input columns, the surviving products are
+$(H_\ell-H_h)_{i,a}A_{ai}$ for $i\in I$, $a\in G$.
+By (5), their first factors have modulus at most $20/M$ in the circle case and $40/M$ in the interval case. By (6),
+\[
+ |\tr((H_\ell-H_h)T)|\le
+ \frac{40}{M}\sum_{a\in G}\sum_{i\in I}|A_{ai}|\le40K.             \tag{11}
+\]
+This estimate does not include a rank factor. Combining (9)--(11) and cyclicity of finite trace gives
+\[
+ J\le |\tr((H_\ell-H_h)T)|+|\tr(TH_h)|
+                       +|\tr(TH_\ell)-J|\le52K.                  \tag{12}
+\]
+
+\section{Logarithmic conversion and actual polynomials}
+
+By the definition of the first excluded dyadic scale, $D\le 3R2^J$. Hence $1+D/R\le4\cdot2^J$, so (12), $K\ge1$, $\log2<1$ and $\log4<3$ yield
+\[
+ 1+\log(1+D/R)\le 1+\log4+J\log2\le 100K.
+\]
+This completes the finite bound in Theorem~\ref{th:main}. In the noninjective case any nonzero kernel polynomial can be scaled arbitrarily, and in the injective case attainment follows by compactness in the sampled norm.
+
+For the full degree-$d$ space and $N>d$, root counting ensures injectivity and gives $b=d+1$, $R=N-d$. Thus (2) follows in the circle case. On the real interval the same complex bound has a real witness: if $P$ reaches modulus $M_0$ at a real point $x_0$, multiply $P$ by a unit phase so that its value at $x_0$ is $M_0$. Taking real parts of all coefficients produces a real polynomial $Q$ of no larger degree with $Q(x_0)=M_0$ and $|Q(x_i)|\le |P(x_i)|$ for every real site. This proves the interval case.
+
+If exact degree $d$ is required for a real polynomial bounded on $F$, there is no problem if it already has that degree. Otherwise replace it by $(P+\eta x^d)/(1+\eta)$ for a sufficiently small $\eta>0$. Its sampled norm remains at most one and any previously strict lower margin at a point is retained. When $N\le d$, the exact-degree monic product $x^{d-N}\prod_{i=1}^N(x-x_i)$ vanishes on all sites and may be scaled.
+
+\section{Consequences for the original questions}
+
+For degree $d=n-1$ in the 2006 notation, $R=N-n+1\le2(N-n)$ when $N>n$. Equation (2) thus implies a universal lower bound $c\log(N/(N-n))$ for every $N$-point subset of the circle. This is the assertion in Conjecture~1 of~\cite{rs06}. Taking instead $D=N-1$ and an arbitrary $n$-dimensional subspace $X$ of $\PP_D(\CC)$ gives $R=N-n+1$ in (1), and
+$1+D/R\ge N/R$. This again implies $c\log(N/(N-n))$ for every such $X$ and every set of $N$ distinct unit-circle sites; in particular the roots-of-unity assertion of Conjecture~3 follows. The monomial-span special case was already proved in Proposition~1 of~\cite{rs06}.
+
+The degree-$d$ statement (2) gives Problem~2, equation (1.19) of~\cite{rak07}, in both domains. For $N>d$, write, equivalently, $N/(N-d)=1+d/(N-d)$. As $N=(1+o(1))d$, this ratio tends to infinity whenever $N>d$. In the undersampled case the vanishing construction applies. Thus given any sequence of row sizes $m(d)$ with $m(d)/d\to1$, a rate $f(d)\to\infty$ may be selected depending only on that sequence, e.g.
+\[
+ f(d)=\begin{cases}
+ \tfrac{1}{200}(1+\log(m(d)/(m(d)-d))),&m(d)>d,\\
+ d,&m(d)\le d,
+ \end{cases}
+\]
+such that for every row of $m(d)$ distinct sites in $[-1,1]$ there is a polynomial of exact degree $d$, bounded by $1$ on the row, and strictly exceeding $f(d)$ in modulus somewhere on the interval. The factor $1/200$ leaves a strict margin for the exact-degree perturbation. This answers the variable-rate question recorded by Erd\H{o}s in 1991.
+
+For any prescribed $A>0$, choose $\varepsilon>0$ so small that
+$[1+\log((1+\varepsilon)/\varepsilon)]/100>A$. If
+$m=\lfloor(1+\varepsilon)d\rfloor>d$, then $m/(m-d)\ge(1+\varepsilon)/\varepsilon$; otherwise use the vanishing construction. Again the strict margin permits exact degree. This recovers the 1967/1968 oversampling assertion, uniformly over node positions.
+
+Together with the previously established Chebyshev and roots-of-unity upper estimates~\cite{rs06,rak07}, the lower bound gives the sharp order $1+\log(N/(N-d))$ of the optimal full-space norming constant, with absolute implicit constants. We do not claim the exact minimizing configuration (Conjecture~2 of~\cite{rs06} or Problem~3 of~\cite{rak07}), an optimal numerical constant, or the distinct nonlinear data-interpolation lower bound (1.19a) of~\cite{rak07}.
+
+\newpage
+\section*{Verification and attribution}
+The accompanying Lean development proves the finite norming-bound inequality with constant $1/100$ for native polynomial subspaces, using actual complex matrices, Hahn--Banach recovery, and finite Fourier and trace identities. The four quantitative polynomial-witness terminals take a strict margin with constant $1/200$ (and for the 2006 statements the original logarithmic ratio). The historical terminals include exact degree, the 1967 integer-floor oversampling, and the 1991 row-size-dependent divergence rate.
+
+All seventeen project modules and one pinned Mathlib source module were rebuilt in an isolated fresh replay with zero warnings or errors. Every fresh native object hash matched its successful warm-build counterpart. The six terminal declarations, in the namespace \texttt{ErdosDiscreteNorm}, are
+\begin{quote}\small
+\texttt{rakhmanov2007\_interval\_lower}\\
+\texttt{rakhmanov2007\_circle\_lower}\\
+\texttt{rakhmanov\_shekhtman2006\_conjecture1}\\
+\texttt{rakhmanov\_shekhtman2006\_conjecture3}\\
+\texttt{erdos1967\_theorem6}\\
+\texttt{erdos1991\_p259\_near\_critical}.
+\end{quote}
+Each reports only the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The mathematical argument and historical scope received independent internal reviews; two independent final audits also verified the sealed source transitions, fresh proof receipts, and exact terminal axiom reports. The cited original conjectures, known regular-grid estimates, and prior partial progress are credited to their authors. A bounded literature search through 5 December 2026 found no later matching arbitrary-node lower bound; this is not an exhaustive priority assertion. AI assistance was used in developing and formalizing the argument. The manuscript has not been externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{erdos67}
+P. Erd\H{o}s, On the boundedness and unboundedness of polynomials,
+\emph{J. Analyse Math.} \textbf{19} (1967), 135--148.
+\href{https://users.renyi.hu/~p_erdos/1967-16.pdf}{Original text}.
+
+\bibitem{erdos68}
+P. Erd\H{o}s, Problems and results on the convergence and divergence properties of the Lagrange interpolation polynomials and some extremal problems,
+\emph{Mathematica (Cluj)} \textbf{10} (1968), 65--73.
+\href{https://combinatorica.hu/~p_erdos/1967-20.pdf}{Original text}.
+
+\bibitem{erdos91}
+P. Erd\H{o}s, Problems and results on polynomials and interpolation,
+in \emph{Approximation Theory, Kecskem\'et 1990}, Colloq. Math. Soc. J\'anos Bolyai \textbf{58}, North-Holland, 1991, 253--261.
+
+\bibitem{rs06}
+E. A. Rakhmanov and B. Shekhtman, On discrete norms of polynomials,
+\emph{J. Approx. Theory} \textbf{139} (2006), 2--7.
+\href{https://doi.org/10.1016/j.jat.2004.06.006}{doi:10.1016/j.jat.2004.06.006}.
+
+\bibitem{rak07}
+E. A. Rakhmanov, Bounds for polynomials with a unit discrete norm,
+\emph{Ann. of Math.} (2) \textbf{165} (2007), 55--88.
+\href{https://doi.org/10.4007/annals.2007.165.55}{doi:10.4007/annals.2007.165.55}.
+\bibitem{shek99}
+B. Shekhtman, On the discrete norms of polynomials,
+in \emph{Approximation Theory IX, Vol.\ 1: Theoretical Aspects}
+(C. K. Chui and L. L. Schumaker, eds.), Vanderbilt University Press, Nashville, 1999, 303--307.
+
+\end{thebibliography}
+\end{document}

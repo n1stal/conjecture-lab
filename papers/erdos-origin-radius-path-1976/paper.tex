@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A counterexample to Erd\H{o}s's 1976 radial path conjecture for polynomial lemniscates}
+\author{Jaime Nistal \and Codex (OpenAI)}
+\date{December 2026\\\small Private manuscript; explicit counterexample verified in Lean}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s conjectured in 1976 that for every monic polynomial of degree $n$ whose zeros lie on the unit circle, its closed unit lemniscate contains a path from the origin to the circle of radius $2^{1/n}$. We disprove this statement by an explicit degree-seven polynomial with rational coefficients and all zeros exactly on the unit circle. A forbidden vertical line separates the origin from one part of the target circle; exact Chebyshev polynomial estimates exclude the remaining part. The argument gives a fully algebraic specification of the counterexample. A perturbative version produces counterexamples in every degree $n\equiv3\pmod4$, $n\geq7$, and hence in arbitrarily large degrees.
+\end{abstract}
+
+\section{The conjecture and the counterexample}
+
+In \cite[p.~349]{E76}, immediately before the start of Section~4, Erd\H{o}s asks whether, given complex numbers $z_1,\ldots,z_n$ with $|z_i|=1$, there always exists a path joining the origin to the circle $|z|=2^{1/n}$ on which
+\[
+ \prod_{i=1}^n|z-z_i|\leq1.
+\]
+The closed inequality is part of the question; at the origin the product is exactly one. The target radius is larger than one. For comparison, the existence of a path to the \emph{unit} circle was already known from Cohen's theorem, as discussed by Erd\H{o}s, Herzog and Piranian \cite[p.~347]{EHP55}, and their theorem for degree at most four gives a suitable straight ray. The conjecture considered here differs from bounds on the length of such a path and from questions about paths connecting two roots.
+
+Put
+\[
+ x_0=10^{-10},\quad \varepsilon=10^{-56}=10^4x_0^6,\quad
+ D(z)=z-z^6+12(z^2-z^5)+64(z^3-z^4).
+\]
+Our explicit monic polynomial is
+\begin{equation}\label{eq:poly}
+ f(z)=z^7-1-10^{-56}\bigl[z-z^6+12(z^2-z^5)+64(z^3-z^4)\bigr].
+\end{equation}
+It is convenient to write $p=-f$, so $p(z)=1-z^7+\varepsilon D(z)$. The sign does not affect the lemniscate.
+
+\begin{theorem}\label{thm:main}
+The polynomial \eqref{eq:poly} has all seven zeros exactly on the unit circle. Its closed unit lemniscate contains the origin, but no connected subset of that lemniscate containing the origin meets $|z|=2^{1/7}$. In particular the 1976 radial path conjecture is false.
+\end{theorem}
+
+We prove the root assertion first and then give two exact barriers.
+
+\section{The zeros lie on the unit circle}
+
+A direct factorization yields
+\[
+\begin{split}
+ p(z)=(1-z)\bigl[&1+(1+\varepsilon)z+(1+13\varepsilon)z^2
+ +(1+77\varepsilon)z^3\\
+ &+(1+13\varepsilon)z^4+(1+\varepsilon)z^5+z^6\bigr].
+\end{split}
+\]
+For $z\ne0$, the bracket equals $z^3Q(z+z^{-1})$, where
+\[
+ Q(y)=y^3+(1+\varepsilon)y^2+(-2+13\varepsilon)y-1+75\varepsilon.
+\]
+The signs
+\[
+ Q(-2)=-1+53\varepsilon<0,\quad
+ Q(-1)=1+63\varepsilon>0,\quad
+ Q(0)=-1+75\varepsilon<0,\quad
+ Q(2)=7+105\varepsilon>0
+\]
+give three distinct real roots of $Q$ in $(-2,-1)$, $(-1,0)$, and $(0,2)$ by the intermediate value theorem. These exhaust its complex roots.
+
+Since $p(0)=1$, every root is nonzero. It is either $z=1$ or satisfies $z+z^{-1}\in(-2,2)$. In the latter case, writing imaginary parts gives
+\[
+ \operatorname{Im}(z+z^{-1})=(\operatorname{Im}z)(1-|z|^{-2})=0.
+\]
+If $|z|\ne1$, then $z$ must be real, and a real nonzero $z$ satisfies $|z+z^{-1}|\geq2$, a contradiction. Thus all roots lie exactly on the circle. In fact the three distinct interior real roots of $Q$ each give two distinct circle roots, in addition to $z=1$.
+
+\section{A forbidden vertical line}
+
+\begin{lemma}\label{lem:line}
+For every real $y$,
+\[
+ |p(x_0+iy)|>1.
+\]
+\end{lemma}
+\begin{proof}
+Write $x=x_0$, $z=x+iy$. Exact expansion gives
+\[
+ \Re(-z^7)=7xy^6-35x^3y^4+21x^5y^2-x^7\geq xy^6-3000x^7.
+\]
+Indeed, if $y^2\geq9x^2$, then $35x^3y^4\leq4xy^6$. Otherwise $y^4\leq81x^4$, and the two negative terms are bounded below by $-2836x^7$.
+
+The absolute sum of the coefficients of $D(z)-z$ is $153$, so
+\[
+ |D(z)-z|\leq153(|z|^2+|z|^6)
+ \leq765(x^2+y^2+y^6),
+\]
+where the second inequality uses $(x^2+y^2)^3\leq4(x^6+y^6)$ and $0<x\leq1$. We have the uniform bound
+\begin{equation}\label{eq:rem}
+ 765\varepsilon(x^2+y^2+y^6)\leq
+ \frac1{100}(\varepsilon x+xy^6).
+\end{equation}
+To see this, the $x^2$ term is at most $(\varepsilon x)/1000$ because $765x\leq1/1000$. The $y^2$ term has the same bound if $y^2\leq x^2$. Otherwise
+$\varepsilon y^2=10^4x^6y^2\leq10^4x\,xy^6$, whose coefficient after multiplication by $765$ is at most $1/1000$. Finally $765\varepsilon y^6\leq xy^6/1000$ by $765\varepsilon/x\leq1/1000$. Adding proves \eqref{eq:rem}.
+
+Consequently
+\[
+ \begin{split}
+ \Re p(z)
+ &\geq1+\varepsilon x-3000x^7+xy^6
+      -765\varepsilon(x^2+y^2+y^6)\\
+ &\geq1+\varepsilon x-3000x^7+xy^6
+      -\tfrac1{100}(\varepsilon x+xy^6)>1,
+ \end{split}
+\]
+since $\varepsilon=10^4x^6$. The bound is uniform for all $y$, including unbounded $|y|$.
+\end{proof}
+
+\section{The left part of the target circle is forbidden}
+
+Let $r=2^{1/7}$. For $|z|=r$ write $w=\Re z/r$. Then $-1\leq w\leq1$. Denote by $T_k$ the Chebyshev polynomials, so $T_0=1$, $T_1=w$ and $T_{k+1}=2wT_k-T_{k-1}$. Then $\Re(z^k)=r^kT_k(w)$. This identity follows directly from $z+\overline z=2rw$ and $z\overline z=r^2$.
+
+Put
+\[
+ B(w)=8w^3+4w^2-4w-1.
+\]
+The identity $1-T_7(w)=(1-w)B(w)^2$ gives
+\[
+ |1-z^7|^2-1=4(1-T_7(w))=4(1-w)B(w)^2.
+\]
+Furthermore the mixed term in $|p|^2$ is
+\[
+ G(w)=2\Re\bigl(\overline{1-z^7}\,D(z)\bigr)
+   =2\sum_{j=1}^3 b_j\left[
+    (r^j+2r^{7-j})T_j(w)-(r^{7-j}+2r^j)T_{7-j}(w)
+   \right],
+\]
+where $(b_1,b_2,b_3)=(1,12,64)$. This follows from
+$\Re(\overline{z^7}z^j)=2r^jT_{7-j}(w)$, using $r^7=2$. Therefore
+\begin{equation}\label{eq:circle}
+ |p(z)|^2-1\geq 4(1-w)B(w)^2+\varepsilon G(w).
+\end{equation}
+
+\begin{lemma}\label{lem:circle}
+For $|z|=r$ and $\Re z\leq x_0$, one has $|p(z)|>1$.
+\end{lemma}
+\begin{proof}
+It suffices to prove strict positivity of the right-hand side of \eqref{eq:circle} for $-1\leq w\leq x_0$, since $r>1$.
+
+Set
+\[
+ c_1=-\frac{900968868}{10^9},\quad c_2=-\frac{222520934}{10^9},
+ \quad \eta=10^{-9},\quad\delta=10^{-7}.
+\]
+Exact rational substitution gives
+\[
+ B(c_1-\eta)<0<B(c_1+\eta),\quad
+ B(c_2-\eta)>0>B(c_2+\eta),\quad B(3/5)<0<B(7/10).
+\]
+Consequently $B$ has three distinct real roots $\alpha_1,\alpha_2,\alpha_3$ in the corresponding intervals, and
+$B(w)=8(w-\alpha_1)(w-\alpha_2)(w-\alpha_3)$.
+
+We next give explicit rational checks showing that $G(c_1)>1$ and $G(c_2)>1$. Define
+\[
+ R_-={11040895136}/{10^{10}},\qquad
+ R_+={11040895137}/{10^{10}}.
+\]
+Then $R_-^7<2<R_+^7$, hence $R_-<r<R_+$. For each rational center $c$, write
+\[
+ G(c)=\sum_{j=1}^3\bigl(U_j(c)r^j+V_j(c)r^{7-j}\bigr),
+\]
+where
+\[
+ U_j(c)=2b_j(T_j(c)-2T_{7-j}(c)),\qquad
+ V_j(c)=2b_j(2T_j(c)-T_{7-j}(c)).
+\]
+Replace $r^k$ in a positive term by $R_-^k$, and in a negative term by $R_+^k$. This gives an entirely rational lower bound $G_-(c)$. The signs and strict rational comparisons are
+\[
+\begin{array}{c|ccc|c}
+ c & \mathrm{sgn}(U_1,V_1)&\mathrm{sgn}(U_2,V_2)&\mathrm{sgn}(U_3,V_3)
+     & G_-(c)\\ \hline
+ c_1 & (+,-)&(-,+)&(+,-)&>104/100\\
+ c_2 & (+,-)&(+,-)&(-,+)&>174/100
+\end{array}
+\]
+All entries result by the displayed recurrence for $T_k$, the specified rational numbers and ordinary rational arithmetic; no rounded trigonometric evaluation is required.
+
+For $|w|\leq1$, we have $|T_k(w)|\leq1$. The explicit polynomials for $1\leq k\leq6$ have derivative bounded in absolute value by $420$ on this interval (the largest coefficient-sum bound is for $T_6'=192w^5-192w^3+36w$). Every $r^k\leq2$ for $0\leq k\leq7$. By the expression for $G$,
+\[
+ |G(w)|\leq1848,\qquad |G'(w)|\leq776160
+ \quad(-1\leq w\leq1).
+\]
+The first bound is $2(1+12+64)(6+6)=1848$; the second is this times $420$. Thus if $|w-c_i|\leq\delta$ for either $i=1,2$, the mean value theorem gives $G(w)>1-776160\delta>0$, making \eqref{eq:circle} strictly positive.
+
+Otherwise $|w-\alpha_i|\geq\delta-\eta>10^{-8}$ for $i=1,2$. Also $|w-\alpha_3|>1/2$ and $1-w>1/2$, since $w\leq10^{-10}$ and $\alpha_3>3/5$. Hence
+\[
+ |B(w)|\geq4\cdot10^{-16},\qquad
+ 4(1-w)B(w)^2>10^{-31},\qquad
+ \varepsilon|G(w)|\leq1848\cdot10^{-56}<10^{-31}.
+\]
+Again the right-hand side of \eqref{eq:circle} is strictly positive.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+The closed sublevel $L=\{|p|\leq1\}$ contains $0$. By Lemma~\ref{lem:line} it misses the entire line $\Re z=x_0$. Any connected subset of $L$ containing $0$ must lie strictly to the left of that line, by connectedness of the image under the real-part map. Lemma~\ref{lem:circle} says precisely that this left portion misses $|z|=r$. A continuous path would have connected image, so none exists.
+\end{proof}
+
+\section{A family of counterexamples in arbitrarily large degrees}
+
+The following perturbation argument is a mathematical strengthening of the explicit degree-seven result.
+
+\begin{theorem}\label{thm:family}
+For every $n\geq7$ with $n\equiv3\pmod4$, there exists a monic degree-$n$ polynomial with all roots on the unit circle whose origin component in the closed unit sublevel does not meet $|z|=2^{1/n}$. If a degree-$n$ counterexample exists, so does one in every degree $kn$, $k\geq1$.
+\end{theorem}
+\begin{proof}
+Let $r=2^{1/n}$ and $\theta_k=2\pi k/n$. Choose an even real sequence $H_k$, of mean zero on this $n$-point circle, as follows. Put $H_k=-1$ wherever $\cos\theta_k<0$, and let $h$ be the number of these indices. Set $H_0=-A$, $H_1=H_{n-1}=(A+h)/2$, with zero at other positive-cosine indices. Here $A>0$ will be large. Since $n\geq7$, the three specified indices are on the positive side. Define
+\[
+ A_j=\frac2n\sum_k H_k\cos(j\theta_k),\qquad
+ b_j=\frac{A_j}{r^j-r^{n-j}},\qquad
+ D(z)=\sum_{j=1}^{(n-1)/2} b_j(z^j-z^{n-j}).
+\]
+Discrete cosine orthogonality gives $\Re D(re^{i\theta_k})=H_k$. The first cosine coefficient $A_1$ is negative for sufficiently large $A$, because its $A$-dependent contribution is $-2A(1-\cos(2\pi/n))/n$. The denominator $r-r^{n-1}$ is negative, so $b_1>0$.
+
+For small $t>0$, write $p_t(z)=1-z^n+tD(z)$. Its coefficients are real and anti-reciprocal, so its roots are invariant under $z\mapsto1/\overline z$. The $n$ roots at $t=0$ are simple roots of unity. By continuity of simple polynomial roots each has a unique nearby root for small $t$; choose their disjoint neighborhoods invariant under this involution. Thus the nearby roots are fixed by the involution and all lie on the unit circle.
+
+Since $n\equiv3\pmod4$, the term of largest $y$ degree in $\Re(-(x+iy)^n)$ is $+nxy^{n-1}$. Dividing by $x^n$ and subtracting $(y/x)^{n-1}$ leaves a polynomial in $y/x$ of even degree and positive leading coefficient. Hence for a fixed $C>0$,
+\[
+ \Re(-(x+iy)^n)\geq x|y|^{n-1}-Cx^n\quad(x>0).
+\]
+Also, for $0<x\leq1$,
+\[
+ |D(x+iy)-b_1(x+iy)|\leq C'(x^2+y^2+|y|^{n-1}).
+\]
+Choose $\kappa>0$ with $C\kappa^{n-1}<b_1/4$ and set $x_t=\kappa t^{1/(n-1)}$. The error $t(x_t^2+y^2+|y|^{n-1})$ is $o(t x_t+x_t|y|^{n-1})$ uniformly in $y$: for the $y^2$ term split $|y|\leq t^{1/(n-1)}$ or its complement, giving a ratio at most $\kappa^{-1}t^{1/(n-1)}$ in both cases; the other terms are immediate. Therefore $\Re p_t(x_t+iy)>1$ on the entire line for all small $t$.
+
+On $|z|=r$, the unperturbed gap $|1-z^n|^2-1$ is nonnegative, vanishing only at the angles $\theta_k$. At those angles the first derivative of $|p_t|^2$ at zero is $-2H_k$. At all left-half-plane zero angles this is strictly positive; on fixed small neighborhoods it stays positive, while the unperturbed gap is nonnegative. All right-half-plane zero-angle neighborhoods have real part bounded positively away from zero and are eventually to the right of $x_t$. The remaining compact part of the circle has positive unperturbed gap, hence remains forbidden for all small $t$. Thus the same two-barrier proof excludes the desired path.
+
+Finally, compose a counterexample $f(z)$ of degree $n$ with $z^k$. Its degree is $kn$, all roots remain on the unit circle, and a path to the new radius $2^{1/(kn)}$ would map under $z\mapsto z^k$ to a path to $2^{1/n}$ in the original lemniscate. This is impossible.
+\end{proof}
+
+\paragraph{Verification and disclosure.}
+The explicit degree-seven proof and the general perturbation argument have undergone two independent mathematical audits, including the exact 1976 statement, all rational comparisons, the unit-circle root assertion and both barriers. The accompanying Lean source for the degree-seven counterexample uses an actual complex polynomial and the actual connected-set and continuous-path predicates; its seven-module build has passed Lean 4.36.0. The final theorems \texttt{erdos1976\_origin\_radius\_counterexample} and \texttt{erdos1976\_origin\_path\_conjecture\_false} depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The family theorem is a mathematical companion, not asserted to be Lean-verified. The research was developed with the assistance of OpenAI Codex agents. No claim of peer review or formal priority certification is made.
+
+\begin{thebibliography}{9}
+\bibitem{EHP55}
+P. Erd\H{o}s, F. Herzog and G. Piranian,
+\emph{Polynomials whose zeros lie on the unit circle},
+Duke Math. J. \textbf{22} (1955), 347--351.
+\href{https://www.renyi.hu/~p_erdos/1955-11.pdf}{Original paper}.
+
+\bibitem{E76}
+P. Erd\H{o}s,
+\emph{Extremal problems on polynomials},
+in Approximation Theory II, Academic Press, 1976, 346--354.
+\href{https://www.renyi.hu/~p_erdos/1976-12.pdf}{Original paper, p.~349}.
+\end{thebibliography}
+\end{document}

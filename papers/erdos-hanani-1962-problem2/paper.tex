@@ -1,0 +1,110 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\SC}{SC}
+\begin{document}
+\title[Failure of local dominance converses]{Failure of the local dominance converses in a summability problem of Erd\H{o}s and Hanani}
+\author{Jaime Nistal}
+\date{5 December 2026}
+\thanks{Private research manuscript.}
+\begin{abstract}
+In 1962 Erd\H{o}s and Hanani gave two sufficient local-dominance criteria for a real series to have no signed $(C,1)$-sum, and asked whether those criteria are necessary. We give a single positive real sequence, with $1\leq a_n\leq\sqrt n$ at every index, for which neither condition holds but no choice of signs is Ces\`aro summable to a finite number. The construction replaces an isolated large term by three adjacent equal large terms. Every individual term has an equally large neighbor, while the odd block forces a large net signed jump that contradicts Ces\`aro convergence on one of its two adjacent unit-term intervals.
+\end{abstract}
+\maketitle
+
+\section{The question}
+For a real sequence $(a_n)_{n\geq1}$ and a choice of signs $\varepsilon_n\in\{-1,1\}$, put
+\[
+ s_k=\sum_{n=1}^k\varepsilon_n a_n,\qquad
+ \sigma_N=\frac1N\sum_{k=1}^N s_k.
+\]
+Following Erd\H{o}s and Hanani~\cite{EH}, let $\SC\{a_n\}$ be the set of all real numbers $L$ for which some choice of signs makes $\sigma_N\to L$.
+Their Theorem~3 (p.~7, inequality~(25)) gives a sufficient condition for $\SC\{a_n\}=\varnothing$: there are $\eta>0$ and a real-valued function $f$ on the positive integers with $1\le f(n)\le n$ such that, for arbitrarily large integers $n$,
+\begin{equation}
+ \lvert a_n\rvert-\sum_{0<|i|<f(n)}\lvert a_{n+i}\rvert
+ >\frac{\eta n}{f(n)}. \tag{25}
+\end{equation}
+Here and below sums use valid positive indices. Their Corollary~4 (p.~9, inequality~(35)) gives a second sufficient condition: there are $\eta_1,\eta_2>0$ such that for infinitely many positive integers $n$,
+\begin{equation}
+ \lvert a_n\rvert>(1+\eta_1)
+ \sum_{0<|i|<\eta_2 n/|a_n|}\lvert a_{n+i}\rvert. \tag{35}
+\end{equation}
+They explicitly ask in Problem~2, p.~10, whether the conditions are necessary in the real case. The following counterexample rules out both converses, even taken disjunctively.
+
+\begin{theorem}
+There is a sequence of positive real numbers $(a_n)_{n\ge1}$ such that
+\[
+ 1\le a_n\le\sqrt n\quad(n\ge1),\qquad \SC\{a_n\}=\varnothing,
+\]
+while neither~(25) nor~(35) holds for infinitely many $n$ for any admissible choice of the corresponding auxiliary function and positive constants.
+\end{theorem}
+
+\begin{proof}
+For $j\ge1$ set $N_j=16^j$, $B_j=4^j$. Define
+\[
+ a_n=\begin{cases}
+ B_j,& n\in\{N_j,N_j+1,N_j+2\}\text{ for some }j\ge1,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\]
+The triples are disjoint, $B_j^2=N_j$, and the asserted bounds on $a_n$ are immediate. In particular $a_n/n\to0$.
+
+Suppose, contrary to the claim, that some signing has $\sigma_N\to L\in\mathbb R$. With
+\[
+ T_m=\sum_{k=1}^m(s_k-L),\qquad T_0=0,
+\]
+we have $T_m=o(m)$. Thus if $[u_j,v_j]$ is any interval of positive integer partial-sum indices whose endpoints tend to infinity and are $O(N_j)$, then
+\begin{equation}\label{eq:small}
+ \sum_{k=u_j}^{v_j}(s_k-L)=T_{v_j}-T_{u_j-1}=o(N_j).
+\end{equation}
+
+Across the $j$th triple the signed partial sum changes by
+\[
+ s_{N_j+2}-s_{N_j-1}=B_j(\varepsilon_{N_j}+
+ \varepsilon_{N_j+1}+\varepsilon_{N_j+2}).
+\]
+The parenthesized integer is odd, so the absolute change is at least $B_j$. At least one of the two partial sums $s_{N_j-1}$ and $s_{N_j+2}$ is consequently at distance at least $B_j/2$ from $L$.
+
+Put $m_j=B_j/4$, a positive integer. Consider the two intervals of partial-sum indices
+\[
+ I_j^-=\{N_j-m_j,\ldots,N_j-1\},\qquad
+ I_j^+=\{N_j+2,\ldots,N_j+m_j+1\}.
+\]
+Each has exactly $m_j$ entries. The successive increments between partial sums within either interval have absolute value $1$, because the other triples are far away. Select the interval incident to the partial sum whose distance from $L$ is at least $B_j/2$. Every partial sum on that interval differs from the selected endpoint by at most $m_j-1<B_j/4$. Hence all its deviations from $L$ have one sign and magnitude at least $B_j/4$. Therefore, for the selected interval $I_j$,
+\[
+ \left|\sum_{k\in I_j}(s_k-L)\right|
+ \ge m_j B_j/4=\frac{N_j}{16}.
+\]
+This contradicts~\eqref{eq:small}. The signing was arbitrary, so $\SC\{a_n\}$ is empty.
+
+Finally every index $n$ has a valid immediate neighbor $k$ with $a_k\ge a_n$: within a triple choose another member of it, and at a unit term choose the following index. Consequently, whenever $f(n)>1$, the left side of~(25) is at most zero. If $f(n)=1$, the inequality would require $a_n>\eta n$, impossible for sufficiently large $n$ because $a_n/n\to0$. Thus~(25) cannot hold arbitrarily late. Likewise $\eta_2 n/a_n>1$ eventually for any $\eta_2>0$, so the sum in~(35) includes an immediate neighbor of magnitude at least $a_n$. Its right side then exceeds $a_n$, and~(35) also fails eventually. This proves all the claims.
+\end{proof}
+
+\section{Formal verification and scope}
+The theorem is mechanically verified in Lean 4.36.0 with Mathlib at
+commit
+\href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\texttt{fc4f59e577fe}}. The six-module
+proof formalizes the actual signed partial sums, Ces\`aro means, and strict
+real-radius dominance conditions above. Its terminal declaration,
+\begin{center}
+\small\texttt{ErdosHanani1962.erdos\_hanani\_1962\_problem2},
+\end{center}
+asserts existence of a single positive sequence with all of the stated
+properties. The three separate universal converse negations are also
+verified. A fresh isolated replay of all six modules succeeded, and
+an independent check of the source and raw replay records confirmed
+that all four declarations depend only on the standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+No finite-sample or reordering surrogate is used.
+
+
+The counterexample lies at the square-root growth scale used in the earlier isolated-spike construction of Erd\H{o}s and Hanani's Corollary~5. The distinction is that each large term here has an equally large neighbor. Their original criteria cannot detect any of these individual terms as locally dominant, yet the odd block as a whole has an unavoidable net imbalance.
+This answers Problem~2 only. It does not classify all possible empty attainable sets, resolve the optimal forward-dominance constant of their Problem~1, or establish the nonempty-attainability conjectures of Problems~3 and~4. In particular the construction is consistent with their empty-or-whole-line dichotomy, since its attainable set is empty.
+
+\begin{thebibliography}{1}
+\bibitem{EH} P. Erd\H{o}s and H. Hanani, On $C_1$-summability of series, \emph{Michigan Math. J.} \textbf{9} (1962), 1--14. \url{https://www.renyi.hu/~p_erdos/1962-11.pdf}.
+\end{thebibliography}
+\end{document}

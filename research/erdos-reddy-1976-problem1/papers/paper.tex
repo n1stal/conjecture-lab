@@ -1,0 +1,184 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\lam}{\lambda}
+\title[Oscillating reciprocal approximation rates]{Oscillating reciprocal polynomial approximation rates at order one}
+\author{Jaime Nistal}
+\date{December 5, 2026}
+\begin{document}
+\begin{abstract}
+Erd\H{o}s and Reddy asked in 1976 whether an entire function of positive finite order and nonnegative Taylor coefficients must have a strictly positive lower geometric rate of reciprocal polynomial approximation whenever it has an upper geometric rate strictly below one. We give a negative answer, even with every Taylor coefficient strictly positive. An explicit sequence of dyadic gaps and dense bands gives error at most $2^{-\lfloor n/64\rfloor}$ in every positive degree and a subsequence whose $n$th-root error tends to zero. The example also has lower and upper order one, lower type zero, upper type $1/e$, and a strictly positive upper geometric rate.
+\end{abstract}
+\maketitle
+
+\section{Question and result}
+For a real entire function $f$ positive on $[0,\infty)$, define
+\[
+ \lam_n(f)=\inf_{\substack{P\in\R[x],\ \deg P\le n\\ P(x)\ne0\ (x\ge0)}}
+ \sup_{x\ge0}\left|\frac1{f(x)}-\frac1{P(x)}\right|.
+\]
+Polynomials with a pole in their reciprocals on the half-axis would give infinite uniform error. Write $M_f(r)=\max_{|z|=r}|f(z)|$.
+Problem~1 in Erd\H{o}s--Reddy \cite[p.~32]{ERPeriodica}, repeated in their survey \cite[p.~104]{ERAdv}, asks whether for every $f(z)=\sum_{k\ge0}a_k z^k$ with $a_0>0$, $a_k\ge0$, and finite positive order,
+\[
+ \limsup_{n\to\infty}\lam_n(f)^{1/n}<1
+ \quad\Longrightarrow\quad
+ \liminf_{n\to\infty}\lam_n(f)^{1/n}>0.
+\]
+We construct a single counterexample.
+
+\begin{theorem}\label{thm:main}
+There exists an entire $f$ with $a_0=1$ and $a_k>0$ for every $k$, of order
+\[
+ \limsup_{r\to\infty}\frac{\log\log M_f(r)}{\log r}=1,
+\]
+such that
+\[
+ \lam_n(f)\le 2^{-\lfloor n/64\rfloor}\quad(n\ge1),
+ \qquad
+ \liminf_{n\to\infty}\lam_n(f)^{1/n}=0.
+\]
+In particular the upper geometric rate is at most $2^{-1/128}<1$.
+\end{theorem}
+
+The crucial point is the bound in \emph{every} degree. An arbitrarily fast subsequence alone does not answer the question. The construction leaves no zero coefficients and uses partial sums of the same entire function as approximating polynomials.
+
+\section{A scale schedule}
+For integers $j\ge0$ put
+\[
+ H_j=(j+2)^2,\quad d_0=1,\quad m_j=H_jd_j,\quad
+ d_{j+1}=2^{4H_j+10}m_j .
+\]
+Set $B_j=2^{H_j+2}$ and $R_j=2^{H_j}m_j=B_jm_j/4$.
+The strictly increasing cofinal sequence $(d_j)$ partitions $k>1$ into stages $d_j<k\le d_{j+1}$. Define $b_0=b_1=1$, and in stage $j$ let
+\begin{equation}\label{eq:scale}
+ b_k=\begin{cases}
+ B_jm_j,&d_j<k<m_j,\\
+ \max\{k,B_j\sqrt{m_jk}\},&m_j\le k\le d_{j+1}.
+ \end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:scales}
+The sequence $(b_k)$ is nondecreasing, satisfies $b_k\ge k$ and $b_{d_j}=d_j$, and has $b_{m_j}=B_jm_j$. If $m_j\le k\le n\le d_{j+1}$ and $64k\le n$, then $b_n\ge8b_k$.
+\end{lemma}
+\begin{proof}
+Both terms in the maximum in \eqref{eq:scale} increase with $k$.
+At the start of the dense band the maximum is $B_jm_j$.
+Since $d_{j+1}\ge B_j^2m_j$, we have $b_{d_{j+1}}=d_{j+1}$, and the first scale of the next stage is at least $m_{j+1}>d_{j+1}$. The lower bound $b_k\ge k$ holds in both cases of \eqref{eq:scale}. Finally, $n\ge64k$ gives $n\ge8k$ and $\sqrt{m_jn}\ge8\sqrt{m_jk}$.
+\end{proof}
+
+Define $a_0=a_1=1$; for $k>1$ in stage $j$, put
+\begin{equation}\label{eq:coefficient}
+ a_k=\begin{cases}
+ \min\{b_k^{-k},\ 2^{-m_j-k}R_j^{-k}\},&d_j<k<m_j,\\
+ b_k^{-k},&m_j\le k\le d_{j+1}.
+ \end{cases}
+\end{equation}
+Set $f(z)=\sum_{k\ge0}a_kz^k$ and $S_n(x)=\sum_{k=0}^na_kx^k$.
+All coefficients are strictly positive. For $k\ge1$, $a_k\le k^{-k}\le1/k!$, proving absolute convergence on every bounded disk and entire analyticity.
+By positivity, for $r\ge0$,
+\[
+ M_f(r)=f(r)\le e^r,\qquad a_{d_j}=d_j^{-d_j}.
+\]
+At $r=2d_j$ the single endpoint term gives $f(2d_j)\ge2^{d_j}$; hence the maximum-modulus order is one.
+
+\section{Uniform approximation on the half-axis}
+\begin{lemma}\label{lem:reciprocal}
+For $d\le n$ and $R\ge0$,
+\begin{equation}\label{eq:reciprocal}
+ \lam_n(f)\le \max\left\{f(R)-S_d(R),\ \frac1{S_d(R)}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The polynomial $S_d$ has degree at most $n$ and is positive on the half-axis. If $x\le R$, then
+\[
+ 0\le S_d(x)^{-1}-f(x)^{-1}
+ =\frac{f(x)-S_d(x)}{S_d(x)f(x)}
+ \le f(R)-S_d(R),
+\]
+since $f,S_d\ge1$ and the tail is increasing. For $x\ge R$, the difference is at most $S_d(x)^{-1}\le S_d(R)^{-1}$.
+\end{proof}
+
+\subsection{Gaps}
+At the gap radius $R_j$ the old endpoint term yields
+\begin{equation}\label{eq:old}
+ S_{d_j}(R_j)\ge (R_j/d_j)^{d_j}
+       =(2^{H_j}H_j)^{d_j}\ge2^{m_j}.
+\end{equation}
+Every index $k>d_j$ satisfies
+\begin{equation}\label{eq:gap}
+ a_k R_j^k\le 2^{-m_j-k}.
+\end{equation}
+For $k<m_j$ this is the cap in \eqref{eq:coefficient}. For $k\ge m_j$, Lemma~\ref{lem:scales} gives $b_k\ge B_jm_j=4R_j$, so the contribution is at most $4^{-k}\le2^{-m_j-k}$. Summing the true infinite tail gives $f(R_j)-S_{d_j}(R_j)\le2^{-m_j}$. Lemma~\ref{lem:reciprocal} therefore shows
+\begin{equation}\label{eq:gapbound}
+ \lam_n(f)\le2^{-m_j}\qquad(n\ge d_j).
+\end{equation}
+In particular this holds throughout the gap $d_j\le n<m_j$.
+
+\subsection{Dense bands}
+For $m_j\le n\le d_{j+1}$ use radius $R=b_n/4$. Each $k>n$ has $a_kR^k\le4^{-k}\le2^{-k}$ by monotonicity, so the tail is at most $2^{-n}$.
+We claim that $S_n(R)\ge2^{\lfloor n/64\rfloor}$. If $n<64m_j$, then $R\ge b_{m_j}/4=R_j$, and \eqref{eq:old} gives $S_n(R)\ge S_{d_j}(R_j)\ge2^{m_j}$. Otherwise $k=\lfloor n/64\rfloor$ is in the same dense band and $b_n\ge8b_k$, so its term gives
+\[
+ a_kR^k=\left(\frac{b_n}{4b_k}\right)^k\ge2^k.
+\]
+Apply \eqref{eq:reciprocal} with $d=n$. Together with \eqref{eq:gapbound}, including $n=1$, this yields $\lam_n(f)\le2^{-\lfloor n/64\rfloor}$ for every $n\ge1$.
+For $n\ge128$, $\lfloor n/64\rfloor\ge n/128$, giving the required upper geometric rate. At the cofinal degrees $d_j$, \eqref{eq:gapbound} gives
+\[
+ 0\le\lam_{d_j}(f)^{1/d_j}\le2^{-m_j/d_j}
+       =2^{-H_j}\longrightarrow0.
+\]
+This proves Theorem~\ref{thm:main}.
+
+\section{Further properties of the same example}
+The additional assertions below are purely mathematical and are not included in the main formal verification target.
+
+\begin{theorem}\label{thm:further}
+The function defined by \eqref{eq:scale}--\eqref{eq:coefficient} has
+\[
+ \lim_{r\to\infty}\frac{\log\log M_f(r)}{\log r}=1,\quad
+ \liminf_{r\to\infty}\frac{\log M_f(r)}r=0,\quad
+ \limsup_{r\to\infty}\frac{\log M_f(r)}r=\frac1e .
+\]
+Moreover $\limsup_n\lam_n(f)^{1/n}\ge e^{-40}>0$.
+\end{theorem}
+\begin{proof}
+The recurrence gives $\log d_j=\Theta(j^3)$ and $\log(d_{j+1}/d_j)=O(j^2)$ by summing $\log H_i+(4H_i+10)\log2$. If $2d_j\le r<2d_{j+1}$, then for large $j$,
+\[
+ \frac{\log\log f(r)}{\log r}\ge
+ \frac{\log d_j+\log\log2}{\log(2d_{j+1})}\longrightarrow1.
+\]
+Combine with $f(r)\le e^r$. At $R_j$ the gap tail is at most one and $a_k\le1$ gives $f(R_j)\le(d_j+2)R_j^{d_j}$. Since $R_j=2^{H_j}H_jd_j$ and $\log R_j=O(j^3)$, the ratio $\log f(R_j)/R_j$ tends to zero.
+
+For $r\ge1$, each term $a_kr^k\le (r/k)^k\le e^{r/e}$ for $k\ge1$: the maximum over real $k>0$ of $k\log(r/k)$ equals $r/e$. For $k\ge2r$ the bound improves to $2^{-k}$. Thus $f(r)\le C(r+1)e^{r/e}$ for an absolute constant $C$. At $r=e d_j$ the endpoint contribution is $e^{d_j}$, proving the upper type.
+
+Let $d=d_j$, $N=\lfloor d/20\rfloor$, $R=ed$, and $r=R/2$.
+We have $f(R)\ge e^d$, $f(r)\le C'(d+1)e^{d/2}$, and $f(R)\le C'(d+1)e^d$.
+Suppose a denominator $P$ of degree at most $N$ had uniform reciprocal error less than $e^{-2d}$. For large $d$, this error times $f(R)$ is below $1/2$. Thus $P$ is positive on $[0,R]$, $P(R)\ge(2/3)f(R)$, and $|P(x)|\le2f(r)$ on $[0,r]$. The Chebyshev growth inequality gives
+\[
+ \tfrac23 e^d\le P(R)\le T_N(3)\max_{[0,r]}|P|
+             \le6^N\,2C'(d+1)e^{d/2},
+\]
+where $T_N(3)\le(3+\sqrt8)^N\le6^N$. The growth inequality follows by comparing the rescaled polynomial with the alternating extrema of $T_N$ on $[-1,1]$: violation of the exterior bound would produce too many zeros of their difference. The displayed estimate is impossible since $1/2+(\log6)/20<1$.
+Hence $\lam_N(f)\ge e^{-2d}$ for all large $d_j$, and taking $N$th roots proves the positive upper geometric rate.
+\end{proof}
+
+\section{Context and verification}
+Earlier work already gives supergeometric convergence along subsequences \cite{ERNote,ERAdv}. The distinction here is geometric convergence in \emph{every} degree together with a zero lower geometric rate for one function of positive finite order. Positive lower-type hypotheses in earlier two-sided estimates \cite{ERPLMS} do not hold here. The 1977 addendum \cite{ERAdd} concerns different logarithmic growth conditions. Borwein \cite{Borwein} answered Problems~5--6 from the 1976 paper, not Problem~1. Our historical priority search is bounded; no external expert endorsement is assumed.
+
+\medskip\noindent\textit{Formal verification.}
+The exact main theorem and its quantitative corollary were verified in Lean~4.36.0 with a pinned Mathlib revision (
+\texttt{fc4f59e577fe}). The formal statement uses native complex entire series, the actual maximum-modulus limsup order, real polynomials of bounded degree with pole-free evaluation on the whole half-axis, and extended nonnegative supremum and infimum for the true reciprocal error. All nine project modules passed a fresh isolated rebuild without warnings or fallback target objects; all compiled target objects agreed byte for byte with the warm build. Two independent final audits confirmed the exact source and raw verification chain. The five terminal declarations, including the existential counterexample, its geometric and subsequence bounds, order, and the root-error limsup and liminf, use only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The additional assertions of Theorem~\ref{thm:further} are mathematical-only.
+
+\begin{thebibliography}{9}
+\bibitem{ERNote} P. Erd\H{o}s and A. R. Reddy, A note on rational approximation, \emph{Period. Math. Hungar.} \textbf{6} (1975), 241--244.
+\bibitem{ERPLMS} P. Erd\H{o}s and A. R. Reddy, Rational approximation on the positive real axis, \emph{Proc. London Math. Soc.} (3) \textbf{31} (1975), 439--456.
+\bibitem{ERPeriodica} P. Erd\H{o}s and A. R. Reddy, Problems and results in rational approximation, \emph{Period. Math. Hungar.} \textbf{7} (1976), 27--35.
+\bibitem{ERAdv} P. Erd\H{o}s and A. R. Reddy, Rational approximation, \emph{Adv. Math.} \textbf{21} (1976), 78--109.
+\bibitem{ERAdd} P. Erd\H{o}s and A. R. Reddy, Addendum to Rational approximation, \emph{Adv. Math.} \textbf{25} (1977), 91--93.
+\bibitem{Borwein} P. B. Borwein, Arbitrarily slow rational approximations on the positive real line, \emph{J. Approx. Theory} \textbf{23} (1978), 332--334.
+\end{thebibliography}
+\end{document}

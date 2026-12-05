@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{The exact sum of root-to-lemniscate distances for polynomials with roots in the unit disk}
+\author{Jaime Nistal\qquad Codex (OpenAI)}
+\date{December 2026\\\small Private mathematical manuscript; independently audited; isolated fresh Lean verification complete}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 1976 Erd\H{o}s asked for a universal positive lower bound on the sum of the distances of the roots of a monic polynomial to its unit modulus level, when all roots lie in the closed unit disk. We determine the exact sharp bound in every degree and, more generally, at every positive subunit level. For degree $n$ and level $0<t\leq1$ the minimum is $n((1+t)^{1/n}-1)$; except in degree one, the minimizers are precisely the polynomials $z^n-\xi$, $|\xi|=1$. Hence the best degree-independent constant at level one is $\log 2$. The proof uses a variable-radius Cauchy-kernel determinant inequality with an exact two-point equality deficit, positive separately subharmonic matched products, and an adaptive supporting-line estimate. The recent uniform-radius matched-product technique of Geng and Qiu is a key antecedent. The connected-lemniscate conjecture without the unit-root restriction remains open.
+\end{abstract}
+
+\section{Statement and historical scope}
+
+For a monic complex polynomial
+\[
+ p(z)=\prod_{i=1}^{n}(z-a_i),
+\]
+list the roots with multiplicity. For $t>0$ put
+\[
+ E_p(t)=\{z\in\C:|p(z)|=t\},\qquad
+ \alpha_i(p,t)=\dist(a_i,E_p(t)).
+\]
+The level $E_p(t)$ is nonempty and compact, so each distance is attained and is positive. By the open mapping theorem this is exactly the boundary of the strict or filled $t$-lemniscate. We prove the following.
+
+\begin{theorem}\label{thm:main}
+Let $n\geq1$ and $0<t\leq1$. If $p$ is monic of degree $n$ and $|a_i|\leq1$ for every root, then
+\[
+ \boxed{\displaystyle\sum_{i=1}^n\alpha_i(p,t)
+      \geq n\bigl((1+t)^{1/n}-1\bigr).}
+\]
+For $n\geq2$ equality holds if and only if $p(z)=z^n-\xi$ for some $|\xi|=1$. For $n=1$ equality holds for every root.
+\end{theorem}
+
+\begin{corollary}\label{cor:abs}
+At $t=1$ the sum is always strictly greater than $\log 2$, and the optimal universal constant is $\log 2$.
+\end{corollary}
+
+Erd\H{o}s~\cite[Section~5, p.~350]{Erdos1976} proposed the bound in Theorem~\ref{thm:main} at level one under the hypothesis that the filled lemniscate is connected. He then explicitly asked for a positive absolute lower bound after replacing connectedness by the restriction that the roots lie in the closed unit disk. Theorem~\ref{thm:main} answers this latter question in the sharp finite-degree form. It neither assumes nor proves a connectedness property, and does not settle the former, stronger-in-scope conjecture for arbitrary roots.
+
+Geng and Qiu~\cite[Proposition 2.3 and Corollary 2.4]{GQ} recently obtained a uniform-radius matched-product bound and the sharp maximum of the individual root-centered distances. A sharp maximum does not in itself give the sharp sum. Our argument extends their paired-product mechanism through a variable-radius disk kernel, an asymmetric pair of hyperbolic regularizers, and a supporting tangent adapted to the normalized mean.
+
+\section{A variable-radius disk kernel}
+
+We first prove a determinant inequality that allows different contraction radii. A quantitative pair deficit also supplies the equality classification.
+
+\begin{lemma}\label{lem:kernel}
+For $z_1,\ldots,z_n\in\D$, one has
+\begin{equation}\label{eq:kernel}
+ \prod_{i,j=1}^n|1-z_i\overline{z_j}|
+ \leq\prod_{i=1}^n(1-|z_i|^{2n}).
+\end{equation}
+For $n\geq2$, equality at a common radius $0<|z_i|=\rho<1$ forces the $z_i$ to be pairwise distinct and their $n$th powers to be equal.
+\end{lemma}
+
+\begin{proof}
+First suppose all $z_i$ are distinct. Let
+\[
+ K_{ij}=\frac1{1-z_i\overline{z_j}},\quad
+ V_{ik}=z_i^{k-1}\ (1\leq k\leq n),\quad
+ D=\diag(z_1^n,\ldots,z_n^n).
+\]
+The geometric expansion of $K$ as a sum of rank-one Gram matrices shows that $K$ is positive definite, since the first $n$ columns constitute the invertible Vandermonde matrix $V$. Finite geometric telescoping gives
+\[
+ A:=K-DKD^*=VV^*>0.
+\]
+Choose a triangular factorization $K=LHL^*$, with $L$ unit lower triangular and $H=\diag(h_1,\ldots,h_n)$, $h_i>0$. Set $C=L^{-1}$, $M=CDL$ and $S=CAC^*=H-MHM^*$. The lower triangular matrix $M$ has diagonal $M_{ii}=z_i^n$. Thus
+\[
+ 0<S_{ii}=h_i-\sum_{j\leq i}|M_{ij}|^2h_j
+ \leq h_i(1-|z_i|^{2n}).
+\]
+Hadamard's inequality yields
+\[
+ \frac{\det A}{\det K}=\frac{\det S}{\det H}
+ \leq\prod_i(1-|z_i|^{2n}).
+\]
+The Cauchy and Vandermonde determinant identities give
+\[
+ \frac{\det A}{\det K}
+ =\frac{|\det V|^2}{\det K}
+ =\prod_{i,j}(1-z_i\overline{z_j})
+ =\prod_{i,j}|1-z_i\overline{z_j}|.
+\]
+The last equality follows by pairing conjugate factors and the positive diagonal. This proves~\eqref{eq:kernel} for distinct tuples; continuity proves it for all tuples in the open disk.
+
+For the equality claim, retain the summand $|M_{21}|^2h_1$ in the second diagonal entry. Write $x=z_1$, $y=z_2$, $d_i=z_i^n$. From the first two rows of $K=LHL^*$ and $CL=I$,
+\[
+ M_{21}=(d_2-d_1)L_{21},\qquad
+ L_{21}=K_{21}/K_{11},\qquad
+ h_2=K_{22}-|K_{21}|^2/K_{11}.
+\]
+The loss from the second diagonal factor is therefore
+\begin{align*}
+ |M_{21}|^2h_1/h_2
+ &=\frac{|y^n-x^n|^2|K_{21}|^2}{K_{11}K_{22}-|K_{21}|^2}\\
+ &=(1-|x|^2)(1-|y|^2)
+     \left|\sum_{k=0}^{n-1}x^k y^{n-1-k}\right|^2
+ =:\Delta_n(x,y).
+\end{align*}
+Here the denominator identity is
+\[
+ |1-y\bar x|^2-(1-|x|^2)(1-|y|^2)=|y-x|^2,
+\]
+and the ordinary polynomial identity for $y^n-x^n$ cancels the remaining difference. The expression $\Delta_n$ is continuous even when $x=y$. Repeating the determinant bound with this second summand gives
+\begin{equation}\label{eq:deficit}
+ \prod_{i,j}|1-z_i\overline{z_j}|
+ \leq(1-|z_2|^{2n}-\Delta_n(z_1,z_2))
+             \prod_{i\ne2}(1-|z_i|^{2n}).
+\end{equation}
+This again extends to repeated tuples by approximation within the open disk. By permuting indices, the same bound is valid with any pair in the first two positions.
+
+If equality holds in~\eqref{eq:kernel}, all the factors $1-|z_i|^{2n}$ are positive, so~\eqref{eq:deficit} forces $\Delta_n(z_i,z_j)=0$ for every distinct pair of indices. Thus the divided-power sum vanishes. When $z_i=z_j\ne0$ this sum would equal $nz_i^{n-1}\ne0$, which is impossible. Finally its vanishing implies $z_i^n=z_j^n$ by the same polynomial identity. This gives the asserted characterization at positive common radius.
+\end{proof}
+
+\begin{lemma}\label{lem:angular}
+If $|u_i|=1$ and $\lambda_i>0$, then
+\begin{equation}\label{eq:angular}
+ \prod_{i<j}\left(|u_i-u_j|^2+
+      4\sinh^2\frac{\lambda_i+\lambda_j}{2}\right)
+ \leq\prod_i\frac{\sinh(n\lambda_i)}{\sinh\lambda_i}.
+\end{equation}
+At a positive common $\lambda_i=\lambda$, equality for $n\geq2$ forces the $u_i$ to be the vertices of a rotated regular $n$-gon.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:kernel} to $z_i=e^{-\lambda_i}u_i$. The exact identity
+\[
+ |u_i-u_j|^2+4\sinh^2\frac{\lambda_i+\lambda_j}{2}
+ =e^{\lambda_i+\lambda_j}|1-z_i\overline{z_j}|^2
+\]
+separates the angular and radial parts. The diagonal factors of the kernel product are $1-e^{-2\lambda_i}$ and the exponential factors over pairs contribute $e^{(n-1)\lambda_i}$ for each index. Thus the right-hand factor for index $i$ is
+\[
+ e^{(n-1)\lambda_i}\frac{1-e^{-2n\lambda_i}}{1-e^{-2\lambda_i}}
+ =\frac{\sinh(n\lambda_i)}{\sinh\lambda_i}.
+\]
+All factors used in the conversion are positive and exact, so equality at common radius implies equality in~\eqref{eq:kernel}. The last assertion follows from Lemma~\ref{lem:kernel}.
+\end{proof}
+
+\section{Adaptive pair regularizers}
+
+We need two elementary inequalities.
+
+\begin{lemma}\label{lem:hyper}
+For $a,b\geq0$,
+\begin{equation}\label{eq:hyper}
+ \sinh^2(a-b)+\sinh a\sinh b
+ \leq\sinh^2\!\sqrt{a^2+b^2-ab}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $X=(a-b)^2$, $Y=(a+b)^2\geq X$. Double the claimed inequality and add one to both sides. Using the hyperbolic identities, it becomes
+\[
+ \cosh(2(a-b))+\cosh(a+b)-\cosh(a-b)
+ \leq\cosh\bigl(2\sqrt{a^2+b^2-ab}\bigr).
+\]
+In the even Taylor series this follows termwise from
+\[
+ (4^k-1)X^k+Y^k\leq(Y+3X)^k\qquad(k\geq0).
+\]
+Indeed $(Y+3X)^k-Y^k$ is nondecreasing for $Y\geq X\geq0$, and at $Y=X$ it equals $(4^k-1)X^k$.
+\end{proof}
+
+Set $h=(4+\sqrt7)/3$, so $11/5<h<9/4$, and define
+\begin{equation}\label{eq:adaptive}
+ u(x)=\begin{cases}
+ x+\tfrac32(x-1)^2,&0<x\leq h,\\
+ 2x,&x\geq h.
+ \end{cases}
+\end{equation}
+The two formulas agree at $h$, so $u$ is continuous, and $u(x)\geq x>0$.
+
+\begin{lemma}\label{lem:adaptive}
+For $x,y>0$,
+\[
+ u(x)+u(y)\geq2\sqrt{x^2+y^2-xy}.
+\]
+\end{lemma}
+\begin{proof}
+When both use the quadratic formula, the identity
+\[
+ u(x)+u(y)=x^2+y^2-xy+1+\tfrac12(x+y-2)^2
+\]
+and $v+1\geq2\sqrt v$ for $v\geq0$ prove the inequality. Otherwise the larger of the two arguments, say $x$, uses the linear formula. Then $x^2+y^2-xy\leq x^2$ and $u(x)=2x$.
+\end{proof}
+
+Choose actual points $b_i\in E_p(t)$ with $|b_i-a_i|=\alpha_i$. Set
+\[
+ r_i=1+\alpha_i=e^{2\beta_i},\quad
+ \beta_i=\tfrac12\log r_i>0,\quad T=\sum_i\beta_i,\quad m=T/n,
+ \quad x_i=\beta_i/m,\quad \mu_i=m u(x_i).
+\]
+The $x_i$ have mean one. For each pair introduce two different regularizers:
+\begin{align*}
+ U_{ij}&=4\sinh^2\frac{\beta_i+\beta_j}{2},\\
+ V_{ij}&=4r_i r_j\sinh^2\frac{\mu_i+\mu_j}{2}-(r_i-r_j)^2.
+\end{align*}
+By Lemma~\ref{lem:adaptive} and homogeneity,
+\[
+ (\mu_i+\mu_j)/2\geq\sqrt{\beta_i^2+\beta_j^2-\beta_i\beta_j}.
+\]
+The identity $(r_i-r_j)^2=4r_i r_j\sinh^2(\beta_i-\beta_j)$ and Lemma~\ref{lem:hyper} therefore give
+\begin{align*}
+ U_{ij}&\geq4\sinh\beta_i\sinh\beta_j
+      =\frac{\alpha_i\alpha_j}{\sqrt{r_i r_j}},\\
+ V_{ij}&\geq4r_i r_j\sinh\beta_i\sinh\beta_j
+      =\alpha_i\alpha_j\sqrt{r_i r_j}.
+\end{align*}
+In particular both regularizers are strictly positive, and
+$\sqrt{U_{ij}V_{ij}}\geq\alpha_i\alpha_j$.
+
+\section{The variable matched product}
+
+The complex identity underlying the matched-product estimate~\cite[Proposition 2.3]{GQ} is
+\[
+ (b_i-a_j)(b_j-a_i)
+ =(a_i-a_j)(b_j-b_i)+(b_i-a_i)(b_j-a_j).
+\]
+Taking absolute values and then using the two-dimensional Cauchy--Schwarz inequality, with $X=|a_i-a_j|$ and $Y=|b_i-b_j|$, gives
+\begin{align*}
+ |b_i-a_j||b_j-a_i|&\leq XY+\alpha_i\alpha_j\\
+ &\leq\sqrt{(X^2+U_{ij})(Y^2+V_{ij})}.
+\end{align*}
+Because $|p(b_i)|=t$, separation of all diagonal and off-diagonal factors yields
+\begin{equation}\label{eq:matched}
+ t^{2n}\leq
+ \prod_i\alpha_i^2
+ \prod_{i<j}(|a_i-a_j|^2+U_{ij})
+ \prod_{i<j}(|b_i-b_j|^2+V_{ij}).
+\end{equation}
+
+The last two products may be maximized independently on their respective products of closed disks. A product of factors $|z-w|^2+q$ with $q>0$ is logarithmically subharmonic in $z$, and its logarithm is strictly subharmonic when at least one factor occurs: indeed
+$\Delta\log(|z-w|^2+q)=4q/(|z-w|^2+q)^2>0$.
+Successive use of the maximum principle thus puts each coordinate on its boundary circle; for $n\geq2$ an interior coordinate cannot occur at a maximum. All the regularizers remain fixed during these maximizations.
+
+Since $|a_i|\leq1$ and $|b_i|\leq r_i$, write the auxiliary maximal tuples as $u_i$ and $r_i v_i$, respectively, with $|u_i|=|v_i|=1$. The two corresponding pair factors become
+\[
+ |u_i-u_j|^2+4\sinh^2\frac{\beta_i+\beta_j}{2},
+ \quad
+ r_i r_j\left(|v_i-v_j|^2+4\sinh^2\frac{\mu_i+\mu_j}{2}\right).
+\]
+In the second one the radial variance cancels exactly. Applying Lemma~\ref{lem:angular} twice to~\eqref{eq:matched} gives
+\begin{equation}\label{eq:factor}
+ t^n\leq\prod_i\left[
+ \alpha_i r_i^{(n-1)/2}
+ \sqrt{\frac{\sinh(n\beta_i)}{\sinh\beta_i}
+       \frac{\sinh(n\mu_i)}{\sinh\mu_i}}
+ \right].
+\end{equation}
+Define
+\begin{equation}\label{eq:F}
+ F(x)=\tfrac12\left[
+ \log\sinh(mx)+\log\sinh(Tx)
+ +\log\sinh(Tu(x))-\log\sinh(mu(x))\right].
+\end{equation}
+Using $\alpha_i=2e^{\beta_i}\sinh\beta_i$ and $T=nm$, each bracket in~\eqref{eq:factor} is $2e^{n\beta_i}e^{F(x_i)}$. Thus
+\begin{equation}\label{eq:mean}
+ t\leq2e^T\exp\left(\frac1n\sum_i F(x_i)\right).
+\end{equation}
+
+\section{The supporting tangent}
+
+\begin{lemma}\label{lem:tangent}
+Suppose $0<m\leq T<7/20$ and $T^2<1/8$. The function in~\eqref{eq:F} satisfies
+\begin{equation}\label{eq:tangent}
+ F(x)\leq\log\sinh T+T\coth T\,(x-1)
+ \qquad(x>0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $g(v)=\log\sinh v-\log v$ for $v>0$. We first record
+\begin{equation}\label{eq:g}
+ 0<g'(v)=\coth v-1/v\leq v/3,\qquad
+ 0\leq g''(v)=1/v^2-1/\sinh^2v\leq1/3.
+\end{equation}
+Here is a direct differential proof of the upper estimates. Put
+\begin{align*}
+ H_0(v)&=v\cosh v-\sinh v,\\
+ J_0(v)&=(1+v^2/3)\sinh v-v\cosh v,\\
+ L_0(v)&=v(3+2\sinh^2v)-3\sinh v\cosh v,\\
+ K_0(v)&=v^2-(1-v^2/3)\sinh^2v.
+\end{align*}
+All four vanish at zero, and direct differentiation gives
+\[
+ H_0'=v\sinh v,\quad J_0'=vH_0/3,\quad
+ L_0'=4\sinh v H_0,\quad K_0'=\tfrac23(L_0+v\sinh v H_0).
+\]
+Consequently $H_0>0$ and the other three functions are nonnegative on the positive line. The first two give exactly $0<g'\leq v/3$, while $K_0\geq0$ gives $g''\leq1/3$. The lower bound for $g''$ follows from $\sinh v\geq v$.
+
+Write $H(v)=g(Tv)-g(mv)$. From~\eqref{eq:g} and $T\geq m$,
+\[
+ 0\leq H'(v)\leq T^2v/3,\qquad H''(v)\leq T^2/3.
+\]
+Formula~\eqref{eq:F} simplifies to
+\[
+ F(x)=\log T+\log x+\tfrac12\bigl[g(mx)+g(Tx)+H(u(x))\bigr].
+\]
+On the quadratic branch $u'=3x-2$ and $u''=3$. For $0<x\leq3/2$ we have
+$u(x)\leq15/8$ and $|u'(x)|\leq5/2$. Therefore
+\[
+ \begin{split}
+ F''(x)&\leq -\frac1{x^2}+\frac{T^2}{3}
+       +\frac{T^2}{6}\bigl((u')^2+3u\bigr)\\
+ &<-\frac49+\frac1{24}
+       +\frac{25/4+45/8}{48}<0.
+ \end{split}
+\]
+This proves the supporting tangent on that interval. At $x=1$, direct differentiation gives
+$F(1)=\log\sinh T$ and $F'(1)=T\coth T>1$.
+
+On the remaining quadratic branch $3/2\leq x\leq h$, with $u'>0$,
+\[
+ F'(x)\leq\frac1x+\frac{T^2x}{3}+\frac{T^2u(x)u'(x)}6
+ \leq G(x):=\frac1x+\frac{x}{24}
+          +\frac{u_q(x)u_q'(x)}{48},
+\]
+where $u_q(x)=x+\tfrac32(x-1)^2$. On the entire interval $[3/2,9/4]$ the function $G$ is convex, since $(u_q u_q')''=9u_q'>0$. Its endpoint values are
+\[
+ G(3/2)=\frac{635}{768}<1,\qquad
+ G(9/4)=\frac{18299}{18432}<1.
+\]
+Thus $F'(x)<1$ on the intermediate branch.
+
+On the linear branch, $u(x)=2x$ and the identity
+$2\coth(2v)=\coth v+\tanh v$ gives
+\[
+ F'(x)=\tfrac12\bigl[
+ T\coth(Tx)+2T\coth(2Tx)-m\tanh(mx)\bigr].
+\]
+The estimate $\coth v\leq1+1/v$, a consequence of $e^{2v}-1\geq2v$, implies
+\[
+ F'(x)\leq1/x+3T/2<5/11+21/40<1.
+\]
+Since the two branches join continuously at $h$ and their right-hand slopes are below $1<F'(1)$, the tangent bound on $(0,3/2]$ extends to all $x>0$.
+\end{proof}
+
+\section{Minimum and equality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $S=\sum_i\alpha_i$. Suppose initially
+$S\leq n((1+t)^{1/n}-1)$. By concavity of the logarithm,
+\begin{equation}\label{eq:jensen}
+ 2T=\sum_i\log(1+\alpha_i)
+ \leq n\log(1+S/n)\leq\log(1+t)\leq\log2.
+\end{equation}
+Here $T>0$, $T\geq m$, $T<7/20$ and $T^2<1/8$ because $\log 2<7/10$. Hence Lemma~\ref{lem:tangent} applies to every $x_i$. Their mean is one, so
+\[
+ \frac1n\sum_i F(x_i)\leq\log\sinh T.
+\]
+Substitution in~\eqref{eq:mean} yields
+\[
+ t\leq2e^T\sinh T=e^{2T}-1\leq t.
+\]
+Thus every inequality in~\eqref{eq:jensen} is an equality; in particular strict inequality for the claimed minimum is impossible. This proves the lower bound.
+
+If equality holds and $n\geq2$, strict concavity in~\eqref{eq:jensen} forces the $\alpha_i$ to share a positive common value, and consequently $\beta_i=\beta>0$, $x_i=1$ and $\mu_i=\beta$. Strict separate subharmonicity in~\eqref{eq:matched} now forces the actual roots $a_i$ to have modulus one. Otherwise the first independent pair product could be increased strictly, while all the subsequent positive bounds would still hold, contradicting equality. Moreover that actual first pair product must attain~\eqref{eq:angular} with the common parameter $\beta$: if it were strictly smaller, the same positive-factor chain would give a strict final inequality. The equality case of Lemma~\ref{lem:angular} therefore makes the roots a rotated regular $n$-gon. It follows that $p(z)=z^n-\xi$ with $|\xi|=1$.
+
+Conversely, let $p(z)=z^n-\xi$, $|\xi|=1$, and let $a$ be any root. For $d\in\C$, the binomial theorem gives
+\[
+ |p(a+d)|=|(1+d/a)^n-1|\leq(1+|d|)^n-1.
+\]
+Equality is attained when $d/a$ is nonnegative real. Thus the actual distance from $a$ to $E_p(t)$ equals $(1+t)^{1/n}-1$. The same formula is plainly valid in degree one for every polynomial $z-a$. This proves sharpness and the entire equality classification.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:abs}]
+For every $n\geq1$,
+$n(2^{1/n}-1)>\log2$ by strict convexity of the exponential at zero. The exact polynomial $z^n-1$ attains this finite-degree value, which tends to $\log2$ as $n\to\infty$.
+\end{proof}
+
+\section*{Verification and scope}
+The proof is self-contained apart from standard Cauchy and Vandermonde determinant identities, positive definite matrix factorization, Hadamard's inequality and the classical maximum principle. The equality argument uses a continuous two-point determinant deficit to handle repeated roots explicitly. The mathematical proof has been independently checked. The accompanying Lean development uses actual complex polynomials and metric infimum distances, not finite discretizations of the level set. All 32 supplied local modules passed the isolated fresh replay against pinned official Mathlib. Ten exact terminal declarations, including the finite-degree lower bound, sharp attainment, equality classification, degree-one case, strict and sharp absolute bound, and the literal open and closed topological frontier identities, print only Lean's three standard axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The companion archive records source and object hashes and raw receipts. These internal mathematical and formal checks are not external human peer review. AI assistance through OpenAI Codex was used in developing, checking and formalizing the argument.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos1976}
+P.~Erd\H{o}s, \emph{Extremal problems on polynomials}, in \emph{Approximation Theory II}, 1976, pp.~347--355.
+\href{https://www.renyi.hu/~p_erdos/1976-12.pdf}{Original proceedings scan}.
+
+\bibitem{GQ}
+Y.~Geng and D.~Qiu, \emph{From $\log 2$ to $\pi/2$: the sharp asymptotic inradius of polynomial lemniscates}, 2026.
+\href{https://arxiv.org/abs/2609.06461}{arXiv:2609.06461v1}, especially Section 2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,423 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SC}{\operatorname{SC}}
+\title{The sharp forward-mass coefficient in\\ Erd\H{o}s--Hanani's 1962 Problem~1}
+\author{Jaime Nistal}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s and Hanani asked for the smallest constant \(C\) for which a
+nonnegative divergent series has every real number as a
+\(C_1\)-attainable point whenever, at each fixed positive tolerance
+\(\eta\) and every sufficiently large index \(n\), the next
+\(\lfloor\eta n/a_n\rfloor\) terms have sum greater than \(Ca_n+\eta\).
+Their Theorem~2 establishes sufficiency at \(C=2\) and they suggested
+that coefficient \(1\), or a small improvement over \(1\), might suffice.
+We show that \(2\) is sharp: for every \(C<2\) there exists a series with
+\(a_n\geq1\) satisfying the literal forward condition but having
+\emph{no} finite \(C_1\)-attainable point. The construction uses
+geometrically descending odd groups whose signed residual is locked
+by the remaining unsigned mass. The residual's area across the
+intervening gaps prevents Ces\`aro convergence. For completeness,
+we also give a direct proof of the credited sufficiency at \(2\).
+\end{abstract}
+
+\section{Statement and attribution}
+For an unsigned sequence \(a_1,a_2,\ldots\geq0\) and signs
+\(\epsilon_n\in\{-1,1\}\), put
+\[
+ S_n=\sum_{k=1}^{n}\epsilon_k a_k,\qquad
+ \sigma_n=\frac1n\sum_{k=1}^{n}S_k.
+\]
+Its \(C_1\)-attainable set \(\SC(a)\) consists of the finite real
+limits of \(\sigma_n\) over all choices of signs. We write
+\[
+ {\cal F}_C(a): \quad
+ \forall\eta>0\ \exists n_0\ \forall n\geq n_0,\qquad
+ \sum_{k=n+1}^{n+\lfloor \eta n/a_n\rfloor}a_k>Ca_n+\eta ,
+ \tag{1}
+\]
+where the condition at a zero unsigned term is vacuous. The negative
+witnesses below have no zero terms, so they do not depend on this
+convention.
+
+Problem~1, equation (37), on p.~10 of Erd\H{o}s--Hanani~\cite{EH62}
+asks for the least coefficient guaranteeing \(\SC(a)=\R\) for all
+nonnegative series with divergent unsigned sum. The positive
+direction at \(C=2\) is already their Theorem~2 (pp.~4--6);
+indeed it suffices to assume the condition only for sufficiently
+small fixed positive \(\eta\). Their discussion gives the bounds
+\(1\leq C\leq2\) and proposes that smaller coefficients may suffice.
+
+\begin{theorem}\label{thm:sharp}
+For every real \(C<2\) there is a sequence \(a_n\geq1\) satisfying
+\({\cal F}_C(a)\) such that \(\SC(a)=\varnothing\).
+Consequently the set of sufficient constant coefficients is
+precisely \([2,\infty)\), both for nonnegative divergent sequences
+and for the subclass of strictly positive divergent sequences.
+\end{theorem}
+
+\section{An integer schedule}
+Fix \(C<2\). Choose an integer \(M\geq6\) such that
+\[
+ D=M+1,\qquad m=2M-3,\qquad
+ \lambda=M^{-1},\qquad c_0=\frac{m}{M}=2-3\lambda>C .
+\]
+Thus \(m\) is odd, \(D\lambda=1+\lambda\), and
+\[
+ 2-\lambda-c_0=2\lambda>0,\qquad
+ C(1+\lambda)<1+c_0. \tag{2}
+\]
+The second inequality follows from \(C<c_0\) and
+\(c_0\lambda<1\).
+
+For each integer \(j\geq1\) define
+\[
+ N_j=jD^{12j},\quad J_j=6j,\quad
+ B_{j,i}=D^{9j-i}\quad(0\leq i\leq J_j),\quad
+ P_j=D^{7j}.
+\]
+Place a cluster beginning at the index \(N_j\), as follows:
+\begin{enumerate}
+ \item Two startup terms of magnitudes \((1+\lambda)B_{j,0}\)
+ and \(B_{j,0}\).
+ \item For \(i=1,\ldots,J_j\), a group of \(m\) consecutive terms,
+ each with magnitude \(B_{j,i}\).
+ \item Immediately after group \(i\), insert \(G_{j,i}=D^{3j+i}\)
+ terms of magnitude \(1\) if \(1\leq i\leq j\); insert no such terms
+ if \(j<i\leq J_j\).
+\end{enumerate}
+All other indices of the sequence carry the value \(1\). Denote
+by \(E_j\) the last index in the \(j\)-th cluster, and put
+\(F_j=\sum_{i=1}^{j}G_{j,i}\). Then
+\[
+ F_j\leq jD^{4j},\qquad
+ E_j-N_j+1=2+6jm+F_j\leq2jD^{4j}.
+ \tag{3}
+\]
+For the last inequality, \(2+6m\leq D^{4j}\) when \(D\geq7\)
+and \(j\geq1\). Also \(2jD^{4j}\leq N_j/2\),
+\(P_j\leq N_j/2\), and
+\(N_{j+1}/N_j>D^{12}>4\). In particular the intervals
+\[
+ [N_j-P_j,E_j+P_j]\subseteq [N_j/2,2N_j]
+\]
+are disjoint. The schedule is well-defined, with a plateau of
+\(P_j\) unit terms immediately before and after each cluster.
+Every unsigned term is at least one, so its ordinary sum diverges.
+
+When working within one cluster, abbreviate \(N=N_j\),
+\(B_i=B_{j,i}\), \(G_i=G_{j,i}\), \(P=P_j\), \(F=F_j\),
+and \(J=6j\). The identities
+\[
+ B_{i-1}=DB_i,\qquad
+ m\sum_{r=i+1}^{i+\ell} B_r
+      =c_0(1-D^{-\ell})B_i\quad(i+\ell\leq J),\qquad
+ m\sum_{r=i+1}^{J} B_r\leq c_0B_i
+ \tag{4}
+\]
+follow by telescoping \((D-1)B_r=B_{r-1}-B_r\).
+In addition,
+\[
+ G_i B_i=D^{12j}\quad(1\leq i\leq j),
+ \qquad
+ \sum_{i=1}^{j}G_i B_i=N_j .
+ \tag{5}
+\]
+The focused scales \(B_0,\ldots,B_j\) are all at least \(D^{8j}\),
+and \(4P+2F=o(D^{8j})\) as \(j\to\infty\).
+
+\section{Every fixed forward condition below two holds}
+Choose a fixed positive integer \(\ell\) large enough that
+\(A=c_0(1-D^{-\ell})\) satisfies
+\[
+ A>C,\qquad 1+A>C(1+\lambda). \tag{6}
+\]
+This is possible by (2). Fix \(\eta>0\). Suppose \(n\) is in group
+\(i\) of the \(j\)-th cluster and \(i+\ell\leq6j\).
+The next \(\ell\) complete groups occupy indices strictly larger
+than \(n\) and no larger than \(n+H\), where
+\[
+ H=2+m(\ell+1)+\ell D^{3j+i+\ell}.
+\]
+The same bound with \(i=0\) applies to the first \(\ell\) groups
+following either startup index. It follows from the explicit
+schedule, bounding each intervening unit gap by \(D^{3j+i+\ell}\).
+Since \(n\geq N\), \(a_n\leq2B_i\), and
+\[
+ HB_i\leq
+ \bigl(2+m(\ell+1)+\ell D^\ell\bigr)D^{12j},
+\]
+the span is eventually at most \(\eta n/a_n\), uniformly in these
+groups and the startup positions. Because \(H\) is an integer,
+all the specified terms lie within the literal floor window in (1).
+
+For a group term or the second startup term, (4) bounds the
+mass in the window below by \(AB_i\) (take \(i=0\) at startup).
+For the first startup term it also includes the second startup
+term, so the lower bound is \((1+A)B_0\).
+The strict margins in (6) imply (1) in all these cases for all
+sufficiently large \(j\), since \(B_i\geq D^{3j}\to\infty\).
+
+For a group \(i\) with \(i+\ell>6j\), we have
+\(a_n=B_i\leq D^{3j+\ell}\). For \(j\geq\ell\),
+\[
+ \frac{a_n^2}{n}\leq\frac{D^{6j+2\ell}}{jD^{12j}}\leq\frac1j .
+\]
+At every filler index \(a_n=1\), likewise \(a_n^2/n\to0\).
+In either case, eventually
+\((|C|+\eta+2)a_n^2\leq\eta n\).
+Because every term of the full sequence is at least one,
+\begin{align*}
+ \sum_{k=n+1}^{n+\lfloor\eta n/a_n\rfloor}a_k
+ &\geq \lfloor\eta n/a_n\rfloor\\
+ &> \eta n/a_n-1\\
+ &\geq (|C|+\eta+2)a_n-1 >Ca_n+\eta .
+\end{align*}
+The last strict inequality uses \(a_n\geq1\).
+Only finitely many early clusters are omitted by these uniform
+bounds. This proves \({\cal F}_C(a)\) for every fixed positive
+\(\eta\), with all sufficiently large indices \(n\), not merely
+a favorable subsequence.
+
+\section{No signing can have a finite Ces\`aro limit}
+Assume for a contradiction that some signing and some \(L\in\R\)
+satisfy \(\sigma_n\to L\). Write \(d_n=S_n-L\) and
+\(T_n=\sum_{k=1}^{n}d_k\). Thus \(T_n=o(n)\).
+In particular, along our clusters, for any intervals
+\([u_j,v_j]\) with \(u_j-1\to\infty\) and \(v_j\leq2N_j\),
+\[
+ \left|\sum_{n=u_j}^{v_j}d_n\right|=o(N_j).
+ \tag{7}
+\]
+This is immediate from \(T_{v_j}-T_{u_j-1}\);
+the estimate is uniform over intervals with both endpoints
+in the indicated late range.
+
+\subsection{Endpoint control}
+Eventually
+\[
+       |d_{N-1}|<2P,\qquad |d_E|<2P ,
+       \tag{8}
+\]
+where \(E=E_j\). Indeed, in the preceding interval
+\([N-P,N-1]\), every partial sum differs from \(S_{N-1}\) by
+at most \(P\), because the intervening terms have magnitude one.
+If \(|d_{N-1}|\geq2P\), all the interval deviations have the
+same sign and magnitude at least \(P\), implying absolute
+sum at least \(P^2\). But \(P^2/N=D^{2j}/j\to\infty\),
+contradicting (7). The same argument in \([E+1,E+P]\)
+proves the other inequality. By (3) the interval endpoints
+are at most \(2N\) and their lower endpoints tend to infinity.
+
+\subsection{Parity-locked residuals}
+Let \(t_0=N+1\), the last startup index, and \(t_i\) be the last
+index of group \(i\) for \(i\geq1\).
+The two startup signs must be opposite for sufficiently large
+\(j\). Otherwise their jump has magnitude \((2+\lambda)B_0\).
+By (4) the entire remaining unsigned mass is at most
+\(c_0B_0+F\). By (8), a jump of this magnitude cannot link the
+two small endpoint deviations: \(2+\lambda-c_0=4\lambda\)
+and \(4P+F=o(B_0)\).
+Write \(\sigma=\epsilon_N\in\{-1,1\}\).
+The startup residual is therefore
+\[
+ d_{t_0}=\sigma\lambda B_0+e_0,\qquad |e_0|<2P .
+\]
+We claim, by induction, for all \(i=0,1,\ldots,j\),
+\[
+ d_{t_i}=\sigma\lambda B_i+e_i,\qquad
+ |e_i|\leq 2P+\sum_{r<i}G_r ,
+ \tag{9}
+\]
+using \(G_0=0\). Suppose the claim holds at \(i-1\).
+The intervening unit gap changes the error by at most \(G_{i-1}\).
+The net signed digit \(q_i\) of group \(i\) is an odd integer,
+since \(m\) is odd. At the group endpoint, using
+\(D\lambda=1+\lambda\), the ideal part of the deviation is
+\[
+       [\sigma(1+\lambda)+q_i]B_i .
+\]
+If \(q_i\ne-\sigma\), its magnitude is at least
+\((2-\lambda)B_i\). Its error is at most \(2P+F\);
+the remaining unsigned mass, by (4), is at most \(c_0B_i+F\).
+With the last endpoint bound in (8), the ideal magnitude
+would therefore be at most \(c_0B_i+4P+2F\).
+This is impossible eventually, uniformly for \(i\leq j\),
+by \(2-\lambda-c_0=2\lambda>0\) and \(4P+2F=o(B_j)\).
+Hence \(q_i=-\sigma\), leaving ideal residual
+\(\sigma\lambda B_i\). This establishes (9).
+
+\subsection{The area obstruction}
+At each of the \(G_i\) indices of the unit gap following a focused
+group \(i\leq j\), (9) gives
+\[
+       \sigma d_n\geq \lambda B_i/2
+\]
+for all sufficiently large \(j\), because the total error, including
+the current gap, is at most \(2P+F=o(B_j)\). Thus (5) gives
+a total signed area from these gaps at least \(\lambda N/2\).
+
+Consider the interval from \(N\) to the end of the gap after
+group \(j\), including both endpoints. Besides the gaps, it
+contains only the startup terms and the \(jm\) focused group
+terms. Their deviations have absolute magnitude at most
+\((m+6)D^{9j}\): this follows from (8), (9), the unit-gap error
+bound, the crude \(P,F\leq D^{9j}\), and the unsigned mass of
+one group at most \(mD^{9j}\).
+Consequently these \(2+jm\) indices cost at worst
+\[
+       (2+jm)(m+6)D^{9j}=o(N).
+\]
+The absolute centered sum over the entire indicated interval
+is therefore at least \(\lambda N/4\) eventually. Its endpoints
+are within \([N,E]\subseteq[N,2N]\), contradicting (7).
+This completes the negative direction of Theorem~\ref{thm:sharp}.
+
+\section{The credited positive direction}
+For completeness we prove a streamlined version of
+Erd\H{o}s--Hanani's Theorem~2. Let the nonnegative sequence
+have divergent unsigned sum and satisfy \({\cal F}_2(a)\).
+Choose positive tolerances \(\delta_n\to0\) such that, eventually
+at every positive \(a_n\),
+\[
+ \sum_{k=n+1}^{n+\lfloor\delta_n n/a_n\rfloor}a_k
+          >2a_n+\delta_n . \tag{10}
+\]
+A diagonal choice suffices: among the candidates
+\(1,1/2,\ldots,1/(n+1)\), select the smallest eligible one at
+\(n\), defaulting to \(1\) if necessary. The forward property
+ensures eventual eligibility and \(\delta_n\to0\).
+
+Fix an arbitrary finite target \(L\), and initialize \(d_0=-L\),
+\(T_0=0\). At each step, choose the sign of \(a_n\) by
+\[
+ \epsilon_n=
+ \begin{cases}
+  -1,& T_{n-1}\leq0,\quad d_{n-1}-a_n\geq\delta_n,\\
+  +1,& T_{n-1}\leq0,\quad d_{n-1}-a_n<\delta_n,\\
+  +1,& T_{n-1}>0,\quad d_{n-1}+a_n\leq-\delta_n,\\
+  -1,& T_{n-1}>0,\quad d_{n-1}+a_n>-\delta_n .
+ \end{cases}
+\]
+Set \(d_n=d_{n-1}+\epsilon_n a_n\) and \(T_n=T_{n-1}+d_n\).
+By induction, \(d_n=S_n-L\) and \(T_n=n(\sigma_n-L)\).
+A strict upward step ending at \(d_n\geq0\) necessarily has
+\(a_n>0\), \(T_{n-1}\leq0\), and \(d_n<2a_n+\delta_n\).
+The reflected statement holds for a strict downward step
+ending at \(d_n\leq0\).
+
+Fix \(\varepsilon>0\) and choose \(M_0\) so large that
+(10) is valid and \(3\delta_n\leq\varepsilon\) for \(n>M_0\).
+For every sufficiently large \(k\) with \(d_k\geq0\), there
+must be a strict upward step after \(M_0\) (otherwise unsigned
+divergence makes \(d_k<0\)). Let \(m_0\) be the last such step
+up to \(k\). Then \(d_{m_0}\geq d_k\geq0\),
+\(T_{m_0-1}\leq0\), and all increments thereafter through \(k\)
+equal \(-a_n\), including the harmless zero steps. Hence
+\[
+ T_k\leq(k-m_0+1)d_{m_0}
+      \leq(k-m_0+1)(2a_{m_0}+\delta_{m_0}).
+\]
+If \(a_{m_0}\leq\delta_{m_0}\), this is at most
+\(3\delta_{m_0}k\leq\varepsilon k\). Otherwise put
+\(h=\lfloor \delta_{m_0}m_0/a_{m_0}\rfloor\).
+If \(k\geq m_0+h\), (10) would force \(d_{m_0+h}<0\),
+contradicting nonincrease followed by \(d_k\geq0\).
+Thus \(k-m_0+1\leq h\), and
+\[
+ T_k \leq 3a_{m_0}h\leq3\delta_{m_0}m_0
+       \leq\varepsilon k.
+\]
+Reflecting this argument gives \(T_k\geq-\varepsilon k\)
+for every sufficiently large \(k\) with \(d_k\leq0\).
+
+For arbitrary sufficiently large \(k\), if the current
+deviation is negative, \(T_k\leq T_{k-1}\); otherwise the
+above upper bound applies. Induction therefore gives
+\(T_k\leq\max(T_K,\varepsilon k)\) beyond a fixed sufficiently
+large \(K\). Similarly \(T_k\geq\min(T_K,-\varepsilon k)\).
+It follows that \(T_k/k\to0\) and \(\sigma_k\to L\).
+Since \(L\) was arbitrary, \(\SC(a)=\R\).
+Monotonicity in the fixed coefficient now completes
+Theorem~\ref{thm:sharp}.
+
+\begin{corollary}
+There exists one sequence \(a_n\geq1\) with
+\(\SC(a)=\varnothing\) such that, for every \(0<\eta\leq1/2\)
+and all sufficiently large \(n\),
+\[
+ \sum_{k=n+1}^{n+\lfloor\eta n/a_n\rfloor}a_k
+           >(1+\eta)a_n+\eta.
+\]
+\end{corollary}
+\begin{proof}
+Use the fixed-coefficient counterexample at \(C=3/2\).
+\end{proof}
+\begin{remark}
+The corollary addresses a variable coefficient \(1+\eta\) on a
+small-tolerance range, consistent with the authors' sufficient
+condition in Theorem~2. It does not assert this variable-coefficient
+example for all arbitrarily large \(\eta\); the exact fixed-coefficient
+question (37) is resolved by Theorem~\ref{thm:sharp}.
+\end{remark}
+
+\section*{Formal verification and scope}
+The exact one-based partial sums, signs, natural floor windows,
+and eventual quantifiers, rather than a finite surrogate, are
+represented in the accompanying Lean source. Both directions,
+including the credited sufficiency at \(2\), the counterexample
+for every \(C<2\), and the separate small-tolerance corollary
+are mechanically verified in Lean 4.36.0 with Mathlib at commit
+\href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\texttt{fc4f59e577fe}}.
+
+An isolated fresh replay of all 19 project modules (17 new and two
+unchanged modules inherited from the formalization of Problem~2)
+succeeded without fallback target objects. All 19 resulting object
+hashes agree with those of the preceding build. The 17 new modules
+emitted no warnings; \texttt{EH1962Cesaro}, an inherited module,
+emitted three cosmetic tactic-linter warnings. All six checked
+terminal declarations use only the standard axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+The principal declarations in the namespace \texttt{ErdosHanani1962} are
+\begin{quote}
+\small
+\texttt{erdos\_hanani\_1962\_problem1\_counterexample}\\
+\texttt{erdos\_hanani\_1962\_problem1\_sharp}\\
+\texttt{erdos\_hanani\_1962\_problem1\_sharp\_positive}.
+\end{quote}
+The SHA-256 digests of the checked fresh-replay ledger and the retained
+source/provenance archive are, respectively,
+\begin{quote}
+\small
+\texttt{9201c7dfcdf17771dab6ef2b00822206359fcbe4d8ec9ea18fe9223824820e6d}\\
+\texttt{153b266ab8ff07243c172aa41f7bf51824b265e45af366f54bbc5216f55f39d1}.
+\end{quote}
+The credited positive direction is proved by the actual steering
+construction, not assumed as an axiom. We make no claim of exhaustive
+priority search and do not claim the previously published positive
+direction as a new theorem.
+
+\begin{thebibliography}{9}
+\bibitem{EH62}
+P.~Erd\H{o}s and H.~Hanani,
+On \(C_1\)-summability of series,
+\emph{Michigan Mathematical Journal} \textbf{9} (1962), 1--14.
+Theorem~2, pp.~4--6; Problem~1, equation (37), p.~10.
+\url{https://www.renyi.hu/~p_erdos/1962-11.pdf}.
+\end{thebibliography}
+\end{document}
+

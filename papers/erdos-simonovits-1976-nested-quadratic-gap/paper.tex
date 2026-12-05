@@ -1,0 +1,244 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdftitle={Quadratic edge gaps between nested Turan-equivalent bipartite graphs},pdfauthor={Jaime Nistal},pdfsubject={Erdos-Simonovits Problem 19, 1976: second question}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\dsum}{\sqcup}
+\title[Quadratic edge gaps]{Quadratic edge gaps between nested Tur\'an-equivalent bipartite graphs}
+\author{Jaime Nistal}
+\date{5 December 2026 --- private manuscript}
+\begin{document}
+\begin{abstract}
+Erd\H{o}s and Simonovits asked in 1976 how many edges one can add to a bipartite graph without changing its eventual Tur\'an number, suggesting a linear bound in the order of the graph. We show that the correct order is quadratic. For every integer $k\ge12$ there are bipartite graphs $F_1\subseteq F_2$ on the same $k$ vertices, neither having isolated vertices, such that $\ex(n,F_1)=\ex(n,F_2)$ for all sufficiently large $n$, but
+$e(F_2)-e(F_1)\ge k^2/288$. The upper bound $k^2/4$ is immediate from bipartiteness. The construction uses disjoint unions with a dominant complete bipartite component whose extremal number has a strictly larger exponent than that of the component to which edges are added. An elementary deletion argument gives exact eventual equality, not merely asymptotic equivalence. Both exponent estimates are proved here by classical counting and the probabilistic alteration method.
+\end{abstract}
+\maketitle
+
+\section{The question and the theorem}
+
+All graphs are finite and simple, and containment means ordinary, not necessarily induced, subgraph containment. For a fixed forbidden graph $F$, let
+\[
+ \ex(n,F)=\max\{e(G): |V(G)|=n,\ G \text{ contains no copy of } F\}.
+\]
+For sufficiently large $n$, this is one less than the smallest number of edges that forces a copy of $F$ in every $n$-vertex graph. Following the terminology in Erd\H{o}s~\cite[p.~183, Problem~19]{Erdos1976}, call two graphs \emph{equivalent} if their forcing thresholds, or equivalently their extremal numbers, are equal for all sufficiently large host orders $n$.
+
+The second question in Problem~19, attributed there to Erd\H{o}s and Simonovits, asks for the possible difference in edge counts when two equivalent bipartite graphs have the same order and the second is obtained from the first by adding edges. It suggests that the difference might be bounded by an absolute constant times the common order. We consider precisely this eventual, exact equivalence relation. In particular, the host graph in the definition of $\ex$ is arbitrary, not assumed bipartite. The forbidden graphs may be disconnected, as the printed question does not require connectivity.
+
+\begin{theorem}\label{th:main}
+For every integer $k\ge12$ there are bipartite graphs $F_1,F_2$ on a common vertex set of size $k$ with no isolated vertices, such that $F_1\subseteq F_2$,
+\[
+ \ex(n,F_1)=\ex(n,F_2)\quad\text{for all sufficiently large }n,
+ \qquad
+ e(F_2)-e(F_1)\ge\frac{k^2}{288}.
+\]
+For every pair of nested bipartite graphs on $k$ vertices, the difference is at most $k^2/4$. Thus the maximum possible nested edge gap under eventual equivalence has order $\Theta(k^2)$, not $O(k)$.
+\end{theorem}
+
+The construction is explicit for every $k\ge12$. The threshold in $n$ is allowed to depend on the fixed forbidden graphs, exactly as in the definition of equivalence. Neither an asymptotic comparison alone nor a sequence of special host sizes would suffice.
+
+\section{An exact dominance principle}
+
+Write $C\dsum H$ for the disjoint union of graphs on disjoint vertex sets.
+
+\begin{lemma}[Dominant component]\label{lem:dominance}
+Let $C,H$ be finite graphs, and suppose that $H$ has no isolated vertices. If
+\[
+ \ex(n,H)+|V(C)|n<\ex(n,C),
+ \tag{1}\label{eq:gap}
+\]
+then
+\[
+ \ex(n,C\dsum H)=\ex(n,C).
+\]
+Consequently, if $\ex(n,C)/n\to\infty$ and $\ex(n,H)=o(\ex(n,C))$, this equality holds for every sufficiently large $n$.
+\end{lemma}
+
+\begin{proof}
+Since $C$ is a subgraph of $C\dsum H$, monotonicity gives the lower inequality immediately.
+
+For the other direction, let $G$ have $n$ vertices and more than $\ex(n,C)$ edges. There is a copy of $C$ in $G$; fix its vertex image $S$, where $|S|=|V(C)|$. Delete all edges of $G$ incident with $S$, retaining all vertices, to form an $n$-vertex graph $G'$. At most $|S|n$ edges have been deleted, so by \eqref{eq:gap},
+\[
+ e(G')\ge e(G)-|S|n
+ >\ex(n,C)-|V(C)|n>\ex(n,H).
+\]
+There is a copy of $H$ in $G'$. Every vertex of $S$ is isolated in $G'$, and no vertex of $H$ is isolated. Thus this copy uses no vertex of $S$. Together with the previously chosen copy of $C$ it gives a copy of $C\dsum H$ in $G$. Extra host edges between the two copies do not affect ordinary subgraph containment.
+
+This proves the upper inequality. The final assertion follows by dividing \eqref{eq:gap} by $\ex(n,C)$.
+\end{proof}
+
+In this argument no information about the extremal graphs for $C$ is needed. The strict comparison of extremal exponents that follows will provide the necessary gap.
+
+\section{Two classical exponent estimates}
+
+We include proofs of both estimates to make the argument self-contained. The upper estimate is the usual K\H{o}v\'ari--S\'os--Tur\'an counting method~\cite{KST}; the lower estimate is a standard finite random experiment followed by deletion.
+
+\begin{lemma}[Alteration lower bound]\label{lem:lower}
+For every integer $s\ge2$ and every $n\ge2$,
+\[
+ \ex(n,K_{s,s})\ge \frac1{100}\,n^{2-2/(s+1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $m=\lfloor n/2\rfloor$, $q=n-m$, $\beta=2/(s+1)$ and
+$R=\lceil8n^\beta\rceil$. Independently assign to each of the $mq$ possible edges between two vertex classes of sizes $m$ and $q$ a label chosen uniformly from $\{0,\ldots,R-1\}$. Retain exactly the edges labelled zero, obtaining a bipartite graph. Let $X$ denote its number of edges and $Y$ the number of complete $s$-by-$s$ rectangles in the two classes. By independence and linearity of expectation,
+\[
+ \mathbb E X=\frac{mq}{R},\qquad
+ \mathbb E Y=\binom ms\binom qs R^{-s^2}
+ \le \frac{m^sq^s}{R^{s^2}}.
+\]
+Set $A=n^{2-\beta}$. Since $m\ge n/3$, $q\ge n/2$ and
+$8n^\beta\le R\le9n^\beta$, we have
+\[
+ \mathbb E X\ge\frac{A}{54},\qquad
+ \mathbb E Y\le\frac{n^{2s}}{8^{s^2}n^{\beta s^2}}
+ =\frac{A}{8^{s^2}}\le\frac A{4096}.
+\]
+Here $2s-\beta s^2=2-\beta$. Hence some outcome satisfies
+\[
+ X-Y\ge\left(\frac1{54}-\frac1{4096}\right)A>\frac A{100}.
+\]
+While a complete $s$-by-$s$ rectangle remains, delete one of its edges. Each deletion destroys at least one original rectangle and creates none, so after at most $Y$ deletions no rectangle remains.
+
+Any copy of $K_{s,s}$ in a bipartite graph with edges only between the two specified classes must map one whole part into each class, in one of the two orientations. Indeed, a vertex of one part is adjacent to every vertex of the other part, which in turn is adjacent to every vertex of the first part. Thus the remaining graph is genuinely $K_{s,s}$-free, and it has at least $A/100$ edges. It is an admissible $n$-vertex graph for the ordinary extremal number.
+\end{proof}
+
+\begin{lemma}[Counting upper bound]\label{lem:upper}
+For integers $t\ge2$ and $q\ge t$, there is a constant $D_{t,q}>0$ such that, for every $n\ge1$,
+\[
+ \ex(n,K_{t,q})\le D_{t,q}\,n^{2-1/t}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $G$ be any $n$-vertex $K_{t,q}$-free graph, with degrees $d_v$. Every set of $t$ distinct vertices has at most $q-1$ common neighbors. None of its common neighbors belongs to the set (because there are no loops). If there were $q$ common neighbors, they would form the other part of a copy of $K_{t,q}$. Double-counting pairs consisting of a vertex and a $t$-subset of its neighborhood gives
+\[
+ \sum_{v\in V(G)}\binom{d_v}{t}
+ \le(q-1)\binom nt\le q n^t.
+ \tag{2}\label{eq:count}
+\]
+For every nonnegative integer $d$, we have the elementary bound
+\[
+ d^t\le (2t)^t+2^t t!\binom dt.
+ \tag{3}\label{eq:degree}
+\]
+For $d\le2t$ this follows from the first term; for $d>2t$, each of the $t$ factors in the descending factorial $t!\binom dt$ is at least $d/2$, which gives the second term.
+
+Summing \eqref{eq:degree} and applying \eqref{eq:count}, using $n\le n^t$, gives
+\[
+ \sum_v d_v^t\le \big((2t)^t+2^t t!q\big)n^t.
+\]
+By convexity of $x^t$ on $[0,\infty)$ and the degree-sum identity,
+\begin{align*}
+ e(G)^t &\le \left(\sum_v d_v\right)^t
+ \le n^{t-1}\sum_v d_v^t\\
+ &\le \big((2t)^t+2^t t!q\big)n^{2t-1}.
+\end{align*}
+Taking the $t$th root proves the result with
+$D_{t,q}=\big((2t)^t+2^t t!q\big)^{1/t}$. The host graph in this counting argument need not be bipartite.
+\end{proof}
+
+\newpage
+\section{Construction for every order}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix $k\ge12$, and write
+\[
+ t=\lfloor k/6\rfloor\ge2,\qquad r=k-6t\in\{0,1,\ldots,5\},
+ \qquad q=t+r.
+\]
+Let $C=K_{2t,2t}$ and $H=K_{t,q}$. On the same bipartite vertex set as $H$, form a graph $L$ by indexing the left vertices by $0\le i<t$ and the right vertices by $0\le j<q$, with precisely the edges
+\[
+ i\sim j\quad\Longleftrightarrow\quad i\equiv j\pmod t.
+\]
+Each right vertex has exactly one neighbor and each left vertex has at least the neighbor indexed by $j=i$. Thus $L$ is a spanning star forest of $H$ and has no isolated vertices.
+
+Define
+\[
+ F_1=C\dsum L,\qquad F_2=C\dsum H.
+\]
+Their common order is $4t+t+q=6t+r=k$. They are bipartite and have no isolated vertices, and $F_1\subseteq F_2$.
+
+From Lemmas~\ref{lem:lower} and~\ref{lem:upper}, for $n\ge2$,
+\[
+ \ex(n,C)\ge \tfrac1{100} n^{\alpha},\qquad
+ \ex(n,H)\le D_{t,q}n^{\gamma},
+ \qquad
+ \alpha=2-\frac2{2t+1},\quad \gamma=2-\frac1t.
+\]
+The exponents satisfy
+\[
+ \alpha-\gamma=\frac1{t(2t+1)}>0,\qquad \gamma>1.
+\]
+Since $t,q$ are fixed as $n\to\infty$, for every sufficiently large $n$ we therefore have
+\[
+ \ex(n,H)+4tn<\ex(n,C).
+\]
+Lemma~\ref{lem:dominance} gives $\ex(n,F_2)=\ex(n,C)$ at every such $n$. By graph containment,
+\[
+ \ex(n,C)\le\ex(n,F_1)\le\ex(n,F_2)=\ex(n,C).
+\]
+The claimed eventual exact equality follows.
+
+Finally, $e(H)=tq$ and $e(L)=q$, so the edge gap is
+\[
+ e(F_2)-e(F_1)=e(H)-e(L)=(t-1)q\ge t(t-1).
+\]
+Because $t\ge2$ and $k=6t+r\le12t$, we obtain
+\[
+ (t-1)q\ge\frac{t^2}{2}\ge\frac{k^2}{288}.
+\]
+For any bipartite $k$-vertex graph with parts of sizes $a$ and $k-a$,
+its edge count is at most $a(k-a)\le k^2/4$. This proves the upper bound and hence the sharp quadratic order.
+\end{proof}
+
+\begin{corollary}
+For every real constant $B>0$, there exist equivalent nested bipartite graphs $F_1\subseteq F_2$ of common order $k$, having no isolated vertices, with $e(F_2)-e(F_1)>Bk$.
+\end{corollary}
+\begin{proof}
+Choose an integer $k>\max(12,288B)$ and apply Theorem~\ref{th:main}.
+\end{proof}
+
+\newpage
+\section{Discussion and verification}
+
+The exponent disparity is what makes the construction work. It permits the dominant component to be removed at a cost of only $O(n)$ edges before finding the other component. The resulting argument is insensitive to which copy of the dominant component is chosen, giving exact equality of the extremal numbers for every sufficiently large host order.
+
+The constant $1/288$ is convenient and uniform across all integer orders; it is not intended to be optimal. Determining the leading coefficient of the maximum edge-gap function is a separate question. The present result settles its order and refutes the suggested linear bound. No conclusion is asserted for a modified question requiring both forbidden graphs to be connected. Nor do we claim a resolution here of other questions collected in Problem~19.
+
+Both exponent estimates and the deletion principle use classical ideas. A bounded search for the particular nested-equivalence question has not located a prior explicit quadratic-order answer, but this is not a comprehensive literature or priority certification.
+
+\paragraph{Formal verification.}
+The accompanying private Lean formalization uses the native \texttt{SimpleGraph} type, ordinary graph copies, and Mathlib's actual \texttt{extremalNumber}. It proves the complete all-$k$ lower estimate, the universal quadratic upper estimate, and the failure of every integral linear bound. These are literal graph statements rather than numerical checks or hypotheses asserting the two exponent bounds: the finite-label expectation, edge deletion, counting estimates, and exact dominance lemma are proved in the formal development.
+
+Seven project modules and nine pinned Mathlib source modules were checked in an isolated fresh replay with zero warnings or errors. All sixteen fresh native object hashes matched the corresponding successful warm-build objects byte for byte. The three terminal declarations are
+\begin{quote}\small
+\texttt{erdos\_simonovits1976\_nested\_quadratic\_gap}\\
+\texttt{bipartite\_nested\_gap\_upper}\\
+\texttt{erdos\_simonovits1976\_no\_linear\_gap}
+\end{quote}
+in the namespace \texttt{ErdosSimonovits1976}. The only axioms reported for each are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The proof and reproducibility package received two independent final source and raw-receipt audits. This is a machine-checking result, not a claim of peer review. AI assistance was used to develop and formalize the argument.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos1976}
+P. Erd\H{o}s,
+\emph{Problems and results in graph theory and combinatorial analysis},
+Congressus Numerantium XV (1976), 169--192.
+Problem~19, p.~183.
+\href{https://www.renyi.hu/~p_erdos/1976-36.pdf\#page=15}{Primary scan}.
+
+\bibitem{KST}
+T. K\H{o}v\'ari, V. T. S\'os, and P. Tur\'an,
+On a problem of K. Zarankiewicz,
+\emph{Colloquium Mathematicum} \textbf{3} (1954), 50--57.
+\end{thebibliography}
+\end{document}

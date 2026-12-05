@@ -1,0 +1,606 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Wrong almost-everywhere limits of Lagrange interpolation at dense, equidistributed nodes},pdfauthor={Jaime Nistal}}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\I}{[-1,1]}
+\newcommand{\Leb}{\lambda}
+\newcommand{\mesh}{\operatorname{mesh}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\title[Wrong limits of Lagrange interpolation]{Wrong almost-everywhere limits of Lagrange interpolation at dense, equidistributed nodes}
+\author{Jaime Nistal}
+\date{5 December 2026}
+\thanks{Private research manuscript prepared with AI assistance. The core results have a machine-checked Lean proof; this manuscript has not been externally peer reviewed.}
+\begin{abstract}
+For arbitrary triangular arrays of interpolation nodes, Tur\'an asked
+how large the set of points could be at which the full sequence of
+Lagrange interpolants of a continuous function converges to a value
+different from that function. Erd\H{o}s recorded the question in
+1980, suggesting that this set has measure zero. We give the
+opposite extreme: a continuous function $f$ with $1<f<3$ on
+$[-1,1]$ and an array of distinct interior nodes whose mesh tends
+to zero and whose normalized empirical measures converge weakly
+to uniform probability, such that the actual Lagrange interpolants
+are uniformly bounded on $[-1,1]$ and converge to zero almost
+everywhere. The node values can even be pairwise distinct across
+all rows. In contrast, for every array with vanishing mesh, the
+set of wrong finite limits is meagre, as is the larger set on which
+the approximation error stays bounded away from zero. Thus the
+largest possible measure of the wrong-limit set is compatible with
+a universal category restriction. The construction uses a Baire
+category argument, localized polynomial peaks at finite midpoint
+grids, and a degree-compatible selection of genuine interpolation
+nodes. The principal theorem and category result are formally
+verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{The question and main result}
+
+Let $I=[-1,1]$. A triangular interpolation array is a sequence
+$X=(X_n)_{n\geq1}$ of finite sets $X_n\subset(-1,1)$ with
+$|X_n|=n$. Their order within each row is unimportant. For
+$f\in C(I)$, let
+\[
+ P_n=L_{X_n}f
+\]
+be the unique real polynomial of degree less than $n$ which
+agrees with $f$ at every point of $X_n$. Define the wrong-limit set
+\[
+ W(X,f)=\{x\in I:\ P_n(x)\hbox{ converges to a finite real
+ value different from }f(x)\}.
+\]
+
+In \emph{Problems and results on polynomials and interpolation},
+Erd\H{o}s \cite[p.~390]{Erdos1980} records a question of P. Tur\'an
+about whether, for an arbitrary point group and a continuous
+function, this wrong-limit set must be small, in particular of
+Lebesgue measure zero. He expresses hope for the latter assertion.
+The point groups described on pp.~387--388 are triangular rows of
+distinct nodes, with no nesting condition. In the printed question
+there is no condition of density, spacing or empirical distribution.
+In the absence of any such restriction, the measure-zero assertion
+has a degenerate counterexample: all nodes may lie where $f$
+vanishes, while $f$ is positive on another interval. The question
+becomes substantially more meaningful if the rows are dense in the
+limit. We show that even adding density, macroscopic equidistribution
+and boundedness of the interpolants does not force the correct
+almost-everywhere limit.
+
+For any nonempty finite set $Y\subset I$, put
+\[
+ \mesh(Y)=\max_{x\in I}\min_{y\in Y}|x-y|.
+\]
+The normalized empirical measure of $X_n$ is
+$\mu_n=n^{-1}\sum_{x\in X_n}\delta_x$. Let $\Leb$ denote Lebesgue
+measure on the real line.
+
+\newpage
+\begin{theorem}\label{thm:main}
+There exist $f\in C(I)$, a triangular interpolation array $X$, and
+a finite constant $M$ such that
+\begin{enumerate}
+\item $1<f(x)<3$ for every $x\in I$;
+\item every node lies strictly in $(-1,1)$, and all nodes are
+distinct even between different rows;
+\item $\mesh(X_n)\to0$ and $\mu_n\Rightarrow\frac12\Leb|_I$;
+\item $\lvert L_{X_n}f(x)\rvert\leq M$ for all $n\geq1$ and $x\in I$;
+\item $L_{X_n}f(x)\to0$ for Lebesgue-almost every $x\in I$.
+\end{enumerate}
+In particular $\Leb(W(X,f))=2$, the maximal possible value.
+\end{theorem}
+
+The empirical convergence here is genuinely to uniform probability:
+it is not merely a consequence of vanishing mesh. The sequence
+converges along \emph{all} positive row sizes, not a selected
+subsequence. The polynomials are the actual Lagrange interpolants,
+not approximating polynomials of larger degree or polynomials which
+agree at only some of the nodes.
+
+The opposite category statement is also sharp.
+
+\begin{theorem}\label{thm:category}
+For every triangular interpolation array $X$ on $I$ with
+$\mesh(X_n)\to0$, and every $f\in C(I)$, the set
+\[
+ V(X,f)=\{x\in I:\ \liminf_{n\to\infty}
+           |L_{X_n}f(x)-f(x)|>0\}
+\]
+is meagre in $I$. In particular $W(X,f)$ is meagre.
+\end{theorem}
+
+Theorems~\ref{thm:main} and~\ref{thm:category} yield a full-measure,
+meagre wrong-limit set for a single bounded interpolation sequence.
+Thus measure and category give distinct answers to the question of
+smallness. No microscopic separation or $O(1/n)$ mesh bound is
+asserted: the arrays in the construction have clusters of nodes
+near a slowly changing finite grid.
+
+This is distinct from the theorem of Erd\H{o}s and V\'ertesi
+\cite{EV,EVcorr} that every triangular array admits a continuous
+function whose interpolation diverges almost everywhere. Here the
+quantifiers are existential in both the function and the array,
+and there is actual finite convergence to the wrong value. The
+classical mean-convergence results at orthogonal-polynomial nodes
+\cite{ET} do not apply to the clustered arrays constructed below.
+
+\section{A continuous function with abundant crossings}
+
+The key is to find a single $f$ which has arbitrarily many
+intersections with any polynomial near any of the rational
+midpoints at which the polynomial matches $f$. The construction
+requires no exceptional algebraic properties of the polynomials.
+
+\begin{lemma}\label{lem:crossing}
+There is a continuous $f:I\to(1,3)$ such that for every rational
+$q\in(-1,1)$, every real polynomial $P$ with $P(q)=f(q)$, and
+every $r>0$, the set
+\[
+ \{x:\ q<x<\min(1,q+r),\ P(x)=f(x)\}
+\]
+is infinite.
+\end{lemma}
+
+\begin{proof}
+Give $C(I)$ its supremum norm, under which it is a complete metric
+space. For $q\in\mathbb Q\cap(-1,1)$, positive integers $m,k$,
+and $s\in\{-1,1\}$, set
+\[
+ \mathcal O(q,m,k,s)=\bigl\{h\in C(I):
+     \text{ some }t\in(q,\min(1,q+1/k))
+     \text{ satisfies }s(h(t)-h(q))>m(t-q)\bigr\}.
+\]
+These sets are open, since the strict inequality for a fixed
+witness $t$ persists under sufficiently small uniform perturbation.
+
+They are dense. Indeed, given $h\in C(I)$ and $\varepsilon>0$,
+choose $t>q$ sufficiently close to $q$ that $t<\min(1,q+1/k)$,
+$|h(t)-h(q)|<\varepsilon/4$, and
+$m(t-q)<\varepsilon/4$. Add a continuous piecewise-linear
+perturbation of sign $s$, zero at $q$, of height $s\varepsilon/2$
+at $t$, and of supremum norm at most $\varepsilon/2$.
+The new function is within $\varepsilon$ of $h$ and satisfies
+the required strict inequality at $t$.
+
+The Baire category theorem now gives a dense intersection of all
+these countably many open dense sets. Choose $f$ in the intersection
+with $\|f-2\|_\infty<1/2$. In particular $1<f<3$.
+
+Fix $q,P,r$ as in the statement. The polynomial difference factors as
+$P(x)-P(q)=(x-q)Q(x)$ for a polynomial $Q$ (also when $P$ is
+constant). The continuous $Q$ is bounded on $I$. Choose an integer
+$m>\|Q\|_\infty$. The steep positive and negative secants of
+$f$ at $q$, supplied by the sets $\mathcal O$ for this $m$ and
+arbitrarily large $k$, give both strictly positive and strictly
+negative values of $f-P$ in every right neighborhood of $q$.
+The intermediate value theorem yields a zero strictly between the
+two witnesses, hence strictly to the right of $q$. There are
+infinitely many such zeros in every right neighborhood: otherwise
+the finite nonempty set of them would have a smallest positive
+distance from $q$, contradicting the existence of a zero at
+arbitrarily small positive distance.
+\end{proof}
+
+Only the rational midpoint centers used later are needed in
+Lemma~\ref{lem:crossing}. It is convenient to state the stronger
+countable version in the mathematical argument.
+
+\section{Bounded polynomial peaks on a finite grid}
+
+Fix $f$ from Lemma~\ref{lem:crossing}. We next construct actual
+polynomials which match $f$ at a finite grid but are small except
+on a set of arbitrarily small measure. Their degree can be large;
+the interpolation row size will be chosen only afterwards.
+
+\begin{lemma}\label{lem:peaks}
+Let $Q=\{q_1,\ldots,q_k\}\subset(-1,1)$ be a finite set of
+distinct points, and let $0<\varepsilon\leq1$. There are a real
+polynomial $P$ and an open set $U\subset\R$ such that
+\[
+ \begin{gathered}
+ P(q_i)=f(q_i)\quad(1\leq i\leq k),\
+ \Leb(U)\leq\varepsilon,\qquad
+ 0\leq P(x)\leq\varepsilon\quad(x\in I\setminus U),\
+ 0\leq P(x)\leq 7\quad(x\in I).
+ \end{gathered}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\ell_i$ be the Lagrange cardinal polynomial at $q_i$ for
+the grid $Q$, so that $\ell_i(q_h)=\one_{\{i=h\}}$.
+Choose radii $0<r_i\leq1$ with pairwise disjoint open intervals
+$U_i=(q_i-r_i,q_i+r_i)$, $\sum_i2r_i\leq\varepsilon$, and
+$\ell_i(x)^2\leq2$ for $|x-q_i|<r_i$. Such radii exist by
+continuity at $q_i$ and the finiteness and distinctness of the grid.
+Put $U=\bigcup_i U_i$.
+
+For $x\in I$ the kernel
+\[
+ K_i(x)=1-\frac{(x-q_i)^2}{4}
+\]
+belongs to $[0,1]$ and equals $1$ at $q_i$. On $I\setminus U_i$,
+\[
+ 0\leq K_i(x)\leq1-\frac{r_i^2}{4}<1.
+\]
+The square $\ell_i^2$ is bounded on $I$. Consequently, for a
+sufficiently large integer $m_i$ the polynomial
+\[
+ Q_i(x)=f(q_i)\ell_i(x)^2 K_i(x)^{m_i}
+\]
+satisfies $0\leq Q_i(x)\leq\varepsilon/k$ on $I\setminus U_i$.
+On $U_i\cap I$, we have $0\leq Q_i(x)\leq6$ by the choice
+of $r_i$, $f(q_i)<3$, and $K_i\leq1$.
+Set $P=\sum_i Q_i$. The cardinal identity and $K_i(q_i)=1$
+give the exact interpolation conditions $P(q_i)=f(q_i)$.
+Outside $U$ all summands are at most $\varepsilon/k$.
+Inside $U$, at most one of the summands can exceed that bound,
+and that summand is at most $6$. Hence $0\leq P\leq6+\varepsilon
+\leq7$ throughout $I$, as required.
+\end{proof}
+
+The use of squared cardinal polynomials gives nonnegative peaks;
+no approximation theorem or asymptotic estimate of Lebesgue
+constants is needed. In particular, the degree of $P$ is just
+a finite integer, which can be included in the later row-size
+constraint.
+
+\section{All row sizes and equidistribution}
+
+We now prove Theorem~\ref{thm:main}. For integer $k\geq1$ let
+\[
+ q_{k,i}=-1+\frac{2i+1}{k},
+ \qquad 0\leq i<k,
+ \qquad Q_k=\{q_{k,0},\ldots,q_{k,k-1}\}.
+\]
+These rational midpoints satisfy $\mesh(Q_k)\leq1/k$.
+Apply Lemma~\ref{lem:peaks} with $Q=Q_k$ and
+$\varepsilon=2^{-k}$, obtaining $P^{(k)}$ and $U_k$. In particular
+\[
+ \Leb(U_k)\leq2^{-k},\qquad
+ 0\leq P^{(k)}(x)\leq7\ (x\in I),\qquad
+ |P^{(k)}(x)|\leq2^{-k}\ (x\in I\setminus U_k).
+ \tag{1}\label{eq:peaks}
+\]
+
+For every sufficiently large $n$, choose the largest integer
+$k=k(n)\geq1$ for which both
+\[
+ k^2\leq n,\qquad \deg P^{(k)}<n
+ \tag{2}\label{eq:degree}
+\]
+hold. This maximum exists once $n$ is large enough to accommodate
+stage $1$. For each fixed stage $k_0$, its two conditions hold
+for all sufficiently large $n$, so $k(n)\to\infty$.
+This is a direct all-row-size schedule, even if the degrees
+of the peak polynomials grow very quickly.
+
+Allocate $n$ nodes cyclically among the $k$ centers. For index
+$0\leq h<n$ assign the center $q_{k,h\bmod k}$, so each
+center receives either $\lfloor n/k\rfloor$ or
+$\lceil n/k\rceil$ nodes. By Lemma~\ref{lem:crossing}, for each
+assigned center there are infinitely many points
+$x\in(-1,1)$ satisfying
+\[
+ |x-q_{k,h\bmod k}|<1/k,
+ \qquad P^{(k)}(x)=f(x).
+ \tag{3}\label{eq:rootselect}
+\]
+Choose one for each index $h$ in order, excluding all points
+selected previously in the current and earlier rows. Only
+finitely many points have been excluded at each step, so
+this is possible. For the finitely many small row sizes for
+which~\eqref{eq:degree} is infeasible, select arbitrary distinct
+interior points, also avoiding all earlier finite selections.
+We thus obtain genuine $n$-point sets $X_n$ whose nodes are
+distinct across the entire array.
+
+Every selected point in a sufficiently large row is a point
+of exact agreement of $f$ and $P^{(k)}$. By the degree
+constraint~\eqref{eq:degree} and uniqueness of interpolation at
+$n$ distinct nodes, necessarily
+\[
+       L_{X_n}f=P^{(k(n))}.
+       \tag{4}\label{eq:actualinterp}
+\]
+This simple observation is essential: selecting arbitrarily many
+zeros of $f-P^{(k)}$ is legitimate because $f$ need not be a
+polynomial, and the polynomial being selected has degree less
+than the row size.
+
+\subsection*{Mesh and distribution}
+Every midpoint receives at least one node, since $k^2\leq n$.
+The bound~\eqref{eq:rootselect} implies
+$\mesh(X_n)\leq2/k(n)\to0$.
+
+For completeness, let
+\[
+ F_n(a)=\frac1n\#\{x\in X_n:x\leq a\},\qquad
+ F(a)=\begin{cases}0,&a<-1,\\(a+1)/2,&-1\leq a\leq1,\\1,&a>1.
+ \end{cases}
+\]
+The equally weighted midpoint CDF $G_k$ differs from $F$ by
+at most $1/k$ uniformly on the real line. Indeed, partitioning
+$I$ into the equal cells of length $2/k$, the midpoint count
+and the uniform mass can differ only by mass from the cell
+containing the threshold. Replacing equal weights $1/k$ by
+the cyclic allocation weights changes each individual weight by
+at most $1/n$, so the weighted center CDF $H_n$ differs from
+$G_k$ by at most $k/n$. The nodal proximity yields
+\[
+ H_n(a-1/k)\leq F_n(a)\leq H_n(a+1/k).
+\]
+Since $F$ is $1/2$-Lipschitz, it follows, in particular, that
+\[
+ \sup_{a\in\R}|F_n(a)-F(a)|
+       \leq\frac{5}{k(n)}\longrightarrow0.
+\]
+We used a deliberately nonsharp constant; $k/n\leq1/k$
+by~\eqref{eq:degree}. Thus the empirical CDFs converge to
+the continuous uniform CDF, equivalently the actual normalized
+empirical probability measures converge weakly to $\frac12\Leb|_I$.
+
+\subsection*{The wrong limit}
+By~\eqref{eq:peaks}, $\sum_k\Leb(U_k)<\infty$.
+The first Borel--Cantelli lemma implies that almost every
+$x\in I$ belongs to only finitely many of the $U_k$.
+For each such $x$, $P^{(k)}(x)\to0$. As $k(n)\to\infty$,
+\eqref{eq:actualinterp} gives $L_{X_n}f(x)\to0$ along all
+$n$. Moreover, those same interpolants are bounded by $7$ on
+$I$, except for the finitely many initial polynomials. Each
+initial polynomial is bounded on the compact interval, so there
+is one finite uniform bound $M$ for all rows.
+
+Finally $f(x)>1$ everywhere, and therefore every point of the
+full-measure convergence set to zero lies in $W(X,f)$. This
+proves $\Leb(W(X,f))=2$ and completes the proof of
+Theorem~\ref{thm:main}. The set of finite pointwise convergence
+is Borel by the Cauchy criterion, and the wrong-limit condition
+can be expressed by a countable union of eventual positive
+lower bounds on the error, so $W(X,f)$ is also Borel.
+
+\section{The universal category obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:category}]
+For $m,N\geq1$ define the relatively closed set
+\[
+ E_{m,N}=\bigcap_{n\geq N}
+    \{x\in I: |L_{X_n}f(x)-f(x)|\geq1/m\}.
+\]
+Each $E_{m,N}$ has empty interior. Otherwise a nonempty relatively
+open neighborhood $O$ of some $x\in I$ would lie in $E_{m,N}$.
+Vanishing mesh guarantees, for all sufficiently large $n\geq N$,
+a node $y\in X_n\cap O$. But $L_{X_n}f(y)=f(y)$ by exact
+interpolation, contradicting $y\in E_{m,N}$.
+
+Thus every $E_{m,N}$ is nowhere dense. The set $V(X,f)$ is
+their countable union, and hence meagre. Whenever a finite wrong
+limit exists, the absolute error tends to a positive number;
+thus $W(X,f)\subset V(X,f)$.
+\end{proof}
+
+This obstruction is consistent with the construction: the
+exceptional points where infinitely many tiny peak neighborhoods
+occur may constitute a dense $G_\delta$ set of measure zero.
+The wrong-limit set itself is meagre, and nevertheless has full
+Lebesgue measure.
+
+\section{Further mathematical consequences}
+
+This section concerns consequences and extensions of the
+mathematical proof, not separately stated machine-verified
+endpoints.
+
+\begin{corollary}
+In Theorem~\ref{thm:main}, $L_{X_n}f\to0$ also in $L^p(I,\Leb)$
+for every finite $1\leq p<\infty$.
+\end{corollary}
+\begin{proof}
+Use almost-everywhere convergence, the common supremum bound,
+and the finiteness of $\Leb(I)$ in the dominated convergence theorem.
+\end{proof}
+
+The same crossing function is more flexible than the zero-target,
+uniform-distribution example. The following is another mathematical
+consequence of the construction.
+
+\begin{proposition}\label{prop:general}
+There is a single $f\in C(I)$ with $1<f<3$ such that for every
+$g\in C(I)$ and every Borel probability measure $\nu$ on $I$
+having full support, there is a triangular array with globally
+distinct interior nodes, vanishing mesh, normalized empirical
+measures converging weakly to $\nu$, and uniformly bounded
+Lagrange interpolants converging to $g$ Lebesgue-almost everywhere
+and in every finite $L^p(I,\Leb)$. If $\nu$ is nonatomic, the same
+convergence holds $\nu$-almost everywhere and in every finite
+$L^p(I,\nu)$.
+\end{proposition}
+
+\begin{proof}
+Retain the single $f$ of Lemma~\ref{lem:crossing}. Choose finite
+grids $Q_j$ of distinct rational points in $(-1,1)$, whose
+equal-weight empirical measures converge weakly to $\nu$.
+For instance, divide $I$ into $j$ equal cells and distribute
+$k_j\geq j^2$ rational grid points among these cells by rounding
+$k_j$ times their respective $\nu$-masses to integers with sum
+$k_j$. The total normalized rounding error is at most $j/k_j$,
+and uniform continuity of any continuous test function gives
+the asserted weak convergence. Full support and compactness of
+$I$ imply $\mesh(Q_j)\to0$.
+
+Choose pairwise disjoint open neighborhoods of the grid points
+with union $U_j$ and $\Leb(U_j)\leq2^{-j}$. If $\nu$ is
+nonatomic, also arrange $\nu(U_j)\leq2^{-j}$, using continuity
+of measure at each singleton. There is a continuous
+$b_j:I\to[0,1]$, equal to $1$ at each point of $Q_j$ and zero
+outside $U_j$. The function
+\[
+ h_j=(1-b_j)g+b_j f
+\]
+agrees with $f$ on the grid, with $g$ outside $U_j$, and
+$\|h_j\|_\infty\leq \max(\|f\|_\infty,\|g\|_\infty)$.
+Approximate $h_j$ by a polynomial uniformly while keeping its
+finite grid values exactly. To see this, let $\ell_{j,i}$ be
+the grid cardinal polynomials, take a polynomial $R_j$ with
+\[
+ \|R_j-h_j\|_\infty<
+       \frac{2^{-j}}{1+\sum_i\|\ell_{j,i}\|_\infty}
+\]
+by the Weierstrass approximation theorem, and put
+\[
+ P^{(j)}=R_j+
+    \sum_i\bigl(h_j(q_{j,i})-R_j(q_{j,i})\bigr)\ell_{j,i}.
+\]
+Then $P^{(j)}(q_{j,i})=f(q_{j,i})$ and
+$\|P^{(j)}-h_j\|_\infty<2^{-j}$.
+
+Choose increasing row thresholds $N_j$ with
+$N_j>\deg P^{(j)}$, $N_j\geq j k_j$ and $N_j\geq k_j$.
+For $N_j\leq n<N_{j+1}$ allocate the $n$ nodes nearly equally
+among the grid centers, and choose exactly that many distinct
+crossings of $f-P^{(j)}$ within $1/j$ of each appropriate center,
+as permitted by Lemma~\ref{lem:crossing}; all earlier finite
+selections can again be excluded. The polynomial degree bound
+shows that the actual $n$-point interpolant is $P^{(j)}$.
+The mesh tends to zero. For every continuous test $\varphi$,
+the difference between its integral against the nodal empirical
+measure and the stage grid empirical measure is at most
+$\omega_\varphi(1/j)+\|\varphi\|_\infty k_j/n$, where
+$\omega_\varphi$ is the modulus of continuity. This tends to
+zero, proving the prescribed empirical law.
+
+Borel--Cantelli for the $U_j$, first with Lebesgue measure and
+also with $\nu$ in the nonatomic case, shows that the full
+sequence converges almost everywhere to $g$. The approximants
+are uniformly bounded on $I$, so dominated convergence gives
+all the stated finite $L^p$ conclusions.
+\end{proof}
+
+The nonatomic proviso concerns convergence almost everywhere
+\emph{with respect to the prescribed nodal limit measure}. No
+such assumption is needed for the Lebesgue-almost-everywhere
+conclusion. Proposition~\ref{prop:general} does not assert
+uniform convergence, which would be incompatible with exact
+interpolation of two different continuous functions on a
+vanishing-mesh array.
+
+\section{Historical and verification scope}
+
+Our primary historical anchor is Erd\H{o}s's printed account
+of Tur\'an's question, p.~390 of \cite{Erdos1980}. Tur\'an's
+independent 1974 survey of open approximation problems
+\cite{Turan1974}, translated in 1980 \cite{Turan1980}, and
+the contemporary bibliography of solutions were not available
+for complete source comparison in the preparation of this
+manuscript. We therefore do not assign a problem number from
+that survey or claim an exhaustive priority search. Erd\H{o}s's
+1983 discussion \cite{Erdos1983} revisits several interpolation
+questions; its omission of the present question does not establish
+its resolution. The literal nondense negative example is
+elementary. The substantive assertion proved here is the
+nondegenerate dense, equidistributed and uniformly bounded
+construction, giving the maximal Lebesgue measure and the
+sharp category contrast.
+
+The principal zero-target, uniform-distribution construction
+and universal category statements were independently checked
+mathematically and proved in Lean 4.36.0 against Mathlib commit
+\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. The proof
+uses the native real polynomial Lagrange interpolation,
+actual continuous functions on the interval, Lebesgue measure,
+native normalized Dirac empirical measures, the ordinary
+all-index limit, and the actual topological meagre-set predicate.
+The empirical convergence is expressed in the equivalent
+continuous-uniform-CDF formulation. The row cardinality in
+Lean is indexed by $n+1$ for $n\in\N$, covering all positive
+cardinalities.
+
+The four terminal names in namespace \texttt{TuranErdos1980}
+are:
+\begin{itemize}
+\item \texttt{awaySet\_meagre},
+      \texttt{wrongLimitSet\_meagre};
+\item \texttt{turan\_erdos1980\_wrong\_limit\_dense\_uniform};
+\item \texttt{turan\_erdos1980\_wrong\_limit\_negative}.
+\end{itemize}
+A clean isolated replay of the ten-module project closure
+completed without errors or warnings; each terminal depends only
+on \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. The warm and fresh sources and all ten
+object hashes agree. The SHA256 of the fresh build-record ledger is
+\[
+\hbox{\small\ttfamily 4b08883815351711dd4b420432a44615d3b60cd5d564ea1bcc615ffb9ff13b73}.
+\]
+The terminal source is authenticated by SHA256
+\[
+\hbox{\small\ttfamily b2dc6611d067c0fb2ab72520f335dbe3a386788f5488f2a54029d8adb92483a3}.
+\]
+The exact private source-and-verification-receipt archive has
+SHA256
+\[
+\hbox{\small\ttfamily 3ee0a1ca0618f015f20a5882300f84a18311840de6c383d41efbbc0d9a6ad5b1}.
+\]
+These are reproducibility receipts, not external peer review.
+Neither Proposition~\ref{prop:general} nor the explicit
+$L^p$ consequences are claimed as separately formalized terminal
+statements. The present manuscript is a private research
+document.
+
+\begin{thebibliography}{9}
+\bibitem{ET}
+P. Erd\H{o}s and P. Tur\'an,
+On interpolation. I. Quadrature- and mean-convergence in the
+Lagrange-interpolation,
+\emph{Ann. of Math.} (2) \textbf{38} (1937), 142--155.
+
+\bibitem{Erdos1980}
+P. Erd\H{o}s,
+Problems and results on polynomials and interpolation,
+in \emph{Aspects of Contemporary Complex Analysis}
+(Durham, 1979), Academic Press, London--New York, 1980,
+pp.~383--391, especially p.~390.
+\href{https://www.renyi.hu/~p_erdos/1980-31.pdf}{Original scan}.
+
+\bibitem{EV}
+P. Erd\H{o}s and P. V\'ertesi,
+On the almost everywhere divergence of Lagrange interpolatory
+polynomials for arbitrary system of nodes,
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{36} (1980), 71--89.
+
+\bibitem{EVcorr}
+P. Erd\H{o}s and P. V\'ertesi,
+Correction to our paper on the almost everywhere divergence of
+Lagrange interpolatory polynomials,
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{38} (1981), 263.
+
+\bibitem{Erdos1983}
+P. Erd\H{o}s,
+Problems and results on polynomials and interpolation,
+in \emph{Functions, Series, Operators} (Budapest, 1980),
+Colloq. Math. Soc. J\'anos Bolyai, Vol.~35,
+North-Holland, Amsterdam--New York, 1983, pp.~485--495.
+\href{https://www.renyi.hu/~p_erdos/1983-24.pdf}{Original scan}.
+
+\bibitem{Turan1974}
+P. Tur\'an,
+Az approxim\'aci\'oelm\'elet egyes nyitott probl\'em\'air\'ol,
+\emph{Mat. Lapok} \textbf{25} (1974), 21--75.
+
+\bibitem{Turan1980}
+P. Tur\'an,
+On some open problems of approximation theory,
+\emph{J. Approx. Theory} \textbf{29} (1980), 23--85.
+\href{https://doi.org/10.1016/0021-9045(80)90138-0}{doi:10.1016/0021-9045(80)90138-0}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,17 @@
+name = "ErdosGraham1979"
+version = "0.1.0"
+defaultTargets = ["EG1979Final"]
+srcDir = "source"
+
+[leanOptions]
+maxHeartbeats = 12000000
+maxRecDepth = 16000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "EG1979Final"
+roots = ["EG1979Base", "EG1979Witness", "EG1979UpperWitness", "EG1979HarmonicBase", "EG1979HarmonicTransfer", "EG1979MassDual", "EG1979Final"]

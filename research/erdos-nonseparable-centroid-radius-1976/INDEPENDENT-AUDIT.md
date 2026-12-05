@@ -1,0 +1,13 @@
+# Independent private receipt — centroid1976 reconstructed fresh-v1
+
+December 5 2026. PASS; no separate compiler invoked. This is the completed new isolated replay of the reconstructed exact 19-module source, not the previous interrupted cloud tree.
+
+- Archive SHA256 `e8e201c90d733cb802284009d1c28f56389f32ed3755feb5956537ed94fc83f2`, bytes 278997.
+- BUILD-RECORDS.tsv SHA256 `85e704cd4dc445225fe55810ed12bab418382c01ec0ac29e8776a0a2afec93cd`.
+- CentroidReleaseFinal source SHA `15b98f65a72b51cca64c07236e1900b5f605debea68f095309c8ae9d40130352`, fresh OLean SHA `f1f63b99008c6c308e7878a006528fd3880dceb0d7ac355ee5acb168a6e02ac9`.
+- Recomputed all 19 source +19 fresh object SHAs, every raw JSON row exactly matches TSV with rc0 and each actual log in consolidated FRESH-RUN.log; current source equals frozen source. All below RSS/time ceilings 2621440 KiB and 420s; no error, placeholder, sorryAx or nonstandard printed axiom.
+- Seven actual terminal prints independently confirmed only [propext, Classical.choice, Quot.sound]: centered_interval_radius; centered_interval_equality; centered_interval_sharp_witness; nonseparable_centroid_power_bound; erdos_1976_nonseparable_centroid; nonseparable_centroid_sharp_witness; normed_nonseparable_centroid_power_bound.
+- Literal scope: actual real polynomial product and center of root occurrences, Feasible tests all real interval values. Scalar n>0 sharp radius power, n≥2 equality actual scaled Chebyshev, explicit genuine roots for n>0. Complex distance product set with no line separation gives sharp radius and original Erdős radius-2, actual connected sharp witness. General normed-space upper uses all continuous real linear images order-connected. Full physical strict-convex equality and every normed-space sharp witness are human proof only.
+- Archive 62 members, 61 exact manifest entries plus manifest. All frozen raw/source/metadata/paper matched byte-for-byte; sole intentional general portable serial-lock pathname in guard.py differs from local replay, unchanged other limits. No project object cache shipped.
+- Paper TeX SHA `24626b340db14b1aa7078f94dd5c9a49145dcc0dba6eb6cf88b2f2761e361ba4`; PDF SHA `5fbd0f06493307c9c58fd0460e0304dcb7dabbbfd62a9f7b32309a1e8259313f`. Prior independent mathematical review of inward critical-value perturbation, repeated roots, Chebyshev equality, normed projection, strict convex physical equality retained. The release accurately states exact formal scope separately from human extensions. Original 1976 p351 nonseparability question and Ferudun Oct2026 Question 1.4 exact finite-degree radius distinguished, previous connected planar and projection/lower-bound prior credited. No priority guarantee.
+- No external publication performed.

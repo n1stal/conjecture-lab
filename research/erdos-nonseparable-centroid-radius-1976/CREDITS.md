@@ -1,0 +1,7 @@
+# Attribution and prior work
+
+Paul Erdős posed the original 1976 centroid/nonseparability question. Pommerenke's connected planar radius bound is prior. Ferudun (2026) supplied the dimension-independent Euclidean projection reduction and lower examples and explicitly left the exact finite-degree radius open beyond the first cases (Question 1.4, DOI 10.5281/zenodo.23422190). We credit those results as prior; the new all-degree scalar endpoint proof with Chebyshev equality and the general nonseparable normed-space theorem are the contribution here. Standard elementary Rolle, compactness, polynomial perturbation, Chebyshev theory and Hahn–Banach are used. Goel's separate 2026 volume theorem is not claimed as new.
+
+Jaime Nistal directed the research with OpenAI Codex assistance in discovery, proof construction, Lean implementation, and independent internal review. This is not human peer review, and bounded prior search does not certify priority. Historical papers are cited, not redistributed. The supplied code and manuscript use Apache-2.0; Lean and Mathlib retain their own licenses.
+
+The previous cloud rollback affected the working filesystem; the supplied source was recovered and all nineteen actual modules then passed the new warm and independent isolated fresh replay. Exact source/object/receipt hashes and the seven terminal axiom lists are included. The portable guard changes only its lock name, with unchanged resource parameters.

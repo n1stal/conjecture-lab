@@ -1,0 +1,9 @@
+# A logarithmic lower bound for discrete polynomial norms at arbitrary sampling sites
+
+**Jaime Nistal and OpenAI Codex.** [Paper (PDF)](papers/paper.pdf) · [LaTeX](papers/paper.tex) · [Exact formal statements](STATEMENTS.md) · [Verification](VERIFICATION.md).
+
+For every 0≤d<N and arbitrary distinct N sites on the interval or unit circle, the norming constant of actual degree-≤d polynomials is at least (1/100)(1+log(N/(N−d))). A stronger arbitrary b-dimensional complex polynomial-subspace bound is (1/100)(1+log(1+D/R)), R=1+max(D+1−b,N−b), when sampling a degree-≤D space is injective; otherwise the constant is infinite. Quantitative native polynomial witnesses use strict margin 1/200. Answers the interval and circle versions of Rakhmanov 2007 Problem 2, Rakhmanov–Shekhtman 2006 Conjectures 1 and 3, and the 1991 Erdős near-critical claim, recovering the credited 1967 theorem. The minimizing sampling configuration, separate data-interpolation conjecture and optimal numerical constant are not addressed.
+
+An isolated fresh replay checked 17 project modules and 1 pinned official Mathlib source module (18 targets). All targets replayed without warnings or errors. Every successful warm/fresh native object hash matched, and all 6 declared terminal results report only Lean's standard axioms `propext`, `Classical.choice`, and `Quot.sound`. Independent mathematical, semantic/source and two final raw-audit reviews passed; this is not external peer review.
+
+For package integrity run `python3 verify.py --audit-only`. For clean replay install pinned Lean/Lake dependencies (`lake update`, `lake exe cache get`) then run `python3 verify.py`, or provide `--packages /path/to/.lake/packages --lean /path/to/lean`. No project OLean cache is shipped. The serial guard checks a Linux host with available memory (5.5 GiB threshold) and disk reserve.

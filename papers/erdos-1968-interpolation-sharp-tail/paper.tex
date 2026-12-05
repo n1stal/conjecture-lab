@@ -1,0 +1,594 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.13in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+
+\title[Sharp tails of interpolation polynomials]
+{The sharp large-level tail of bounded-data Lagrange interpolation: an Erd\H{o}s problem from 1968}
+\author{Jaime Nistal}
+\date{5 December 2026}
+\thanks{AI-assisted mathematical research and Lean formalization with OpenAI Codex. The exact quantitative scope is stated in Theorem~\ref{thm:main}. Not externally peer reviewed.}
+
+\begin{document}
+\begin{abstract}
+For any row of $n$ distinct nodes in $[-1,1]$, Erd\H{o}s asked in 1968 how large a set can be guaranteed on which a single real polynomial of degree less than $n$, bounded by $1$ at the nodes, exceeds a prescribed level $A$ in modulus. He allowed a threshold in $n$ depending on $A$. We prove that the optimal eventual universal measure has the sharp asymptotic order
+\[
+ A^{-1/2}\exp(-\pi A/2).
+\]
+For the lower bound, we combine a Cauchy-transform representation with an integrated coupling inequality and a weighted family of actual ramp interpolants. The weight controls the cost of converting a pointwise estimate into one fixed interpolating polynomial. For the upper bound, we use the first-kind Chebyshev row, a bounded-real-part analytic function and the quadratic peaks of the oscillating numerator. The result determines both the exponential coefficient and the polynomial factor, but not the limiting multiplicative constant or the extremal measure at each finite level.
+\end{abstract}
+
+\maketitle
+
+\section{The question and the result}
+
+In his 1968 paper on the convergence and divergence of Lagrange interpolation polynomials, Erd\H{o}s \cite[pp.~67--68]{Erdos1968} considered arbitrary distinct nodes
+\[
+ -1\le x_1<\cdots<x_n\le 1.
+\]
+He proposed that, for every level $A$, there is a positive measure threshold such that, once $n$ is sufficiently large, a polynomial of degree at most $n-1$ with values of modulus at most $1$ at all the nodes has modulus strictly greater than $A$ on a set of measure exceeding that threshold. He asked for the largest universal threshold as a function of $A$. In particular, he observed that the threshold must tend to zero as $A$ tends to infinity, using the roots of the Legendre polynomial as an obstruction to a constant lower bound.
+
+For a row $X=(x_1,\ldots,x_n)$ and $A>0$ define
+\begin{equation}\label{eq:row-tail}
+ e_X(A)=\sup_{\substack{Q\in\R[x],\ \deg Q<n\\
+                       |Q(x_j)|\le 1\ (1\le j\le n)}}
+ \Leb\{x\in[-1,1]:|Q(x)|>A\}.
+\end{equation}
+The zero polynomial is included. Endpoints of the interval do not affect the measured sets. Define
+\begin{equation}\label{eq:extremal}
+ E_n(A)=\inf_{-1\le x_1<\cdots<x_n\le 1}e_X(A),\qquad
+ E(A)=\liminf_{n\to\infty}E_n(A).
+\end{equation}
+This is precisely the supremum of $\{0\}$ together with the nonnegative thresholds $\varepsilon$ for which the following eventual statement holds:
+there is $N=N(A,\varepsilon)$ such that for every $n\ge N$ and every row $X$ of size $n$, some admissible polynomial $Q$ has
+\[
+ \Leb\{x\in[-1,1]:|Q(x)|>A\}>\varepsilon.
+\]
+Indeed, every $\varepsilon<E(A)$ has this property, by the definition of the limit inferior and the row supremum. Conversely, each threshold with the property is at most $E(A)$. Whether equality at the supremum is itself attained is immaterial to the asymptotic problem.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $c,C,A_0>0$ such that
+\[
+ c A^{-1/2}e^{-\pi A/2}
+ \ \le\ E(A)\ \le\
+ C A^{-1/2}e^{-\pi A/2}
+ \qquad(A\ge A_0).
+\]
+Equivalently,
+\[
+ \log E(A)=-\frac{\pi}{2}A-\frac12\log A+O(1).
+\]
+After reducing $c$ if necessary, the lower bound is attained as a strict measure inequality by one actual polynomial of degree less than $n$, for every row of size $n\ge N(A)$. The upper bound already holds for every admissible polynomial on the first-kind Chebyshev row, uniformly over all $n\ge 7$.
+\end{theorem}
+
+The quantifier over a \emph{single} polynomial in \eqref{eq:row-tail} is essential. In the related Lebesgue-function problem, the maximizing node signs can depend on the point $x$ at which the polynomial is evaluated. The supremum of measures in \eqref{eq:row-tail} need not equal the measure of the superlevel of that pointwise maximum. The 1980 theorem of Erd\H{o}s and V\'ertesi \cite{ErdosVertesi1980,ErdosVertesi1981}, concerning almost-everywhere divergence for arbitrary triangular node arrays, is the fundamental qualitative context; it does not specify the sharp quantitative dependence in \eqref{eq:extremal}. Our Cauchy-transform and harmonic-measure representation is motivated by Gu's recent work \cite{Gu2026} on the pointwise Lebesgue-function problem. We establish the Cauchy identities used below directly. The weighted ramp selection and integrated coupling estimate are the additional ingredients needed for the present single-polynomial problem. The allowed-omission and extra-degree problem in \cite{Yang2026} concerns a different optimization.
+
+We use $C,c$ for positive absolute constants whose values may change from line to line. All measures on the real axis are ordinary (unnormalized) Lebesgue measure.
+
+\section{Cauchy transforms of a row}
+
+Fix a row $X$ of $n\ge2$ nodes and put
+\[
+ p(z)=\prod_{j=1}^n(z-x_j),\qquad
+ S=\sum_{j=1}^n\frac1{|p'(x_j)|},\qquad
+ \nu_j=\frac1{S|p'(x_j)|},\quad
+ \sigma_j=\operatorname{sgn}p'(x_j).
+\]
+Thus $\nu_j>0$ and $\sum_j\nu_j=1$. Write
+\begin{equation}\label{eq:mg}
+ m(z)=\sum_j\frac{\nu_j}{z-x_j},\qquad
+ g(z)=\sum_j\frac{\sigma_j\nu_j}{z-x_j}
+     =\frac1{S p(z)}.
+\end{equation}
+The last identity follows by the partial fraction expansion of $1/p$. The signed weights also satisfy
+\begin{equation}\label{eq:moments}
+ \sum_j \sigma_j\nu_j x_j^k=0\qquad(0\le k\le n-2).
+\end{equation}
+For example, compare the coefficient of $z^{n-1}$ in the Lagrange interpolation formula for $z^k$. Consequently $m+g$ and $m-g$ are Cauchy transforms of nonnegative atomic probability measures: the weights are $(1\pm\sigma_j)\nu_j$, which sum to $1$.
+
+For $s>0$ let
+\[
+ P_s(u)=\frac{s}{\pi(s^2+u^2)},\qquad
+ \gamma_s(x)=-\Ima m(x+is)=\sum_j\frac{\nu_j s}{s^2+(x-x_j)^2}.
+\]
+The integral of $P_s$ over $\R$ is $1$, as follows immediately by the arctangent primitive. In particular, $\gamma_s$ is positive and continuous.
+
+\begin{lemma}\label{lem:small-g}
+For every fixed $h>0$,
+\[
+ \sup_{X:\,|X|=n}\ \sup_{x\in[-1,1]}
+ \frac{|g(x+ih)|}{\gamma_h(x)}\longrightarrow0
+ \qquad(n\to\infty).
+\]
+\end{lemma}
+\begin{proof}
+Let $D=(x-y)^2+h^2$ and $B=4+h^2$. Uniformly for $x,y\in[-1,1]$,
+\[
+ \frac{1}{x+ih-y}
+ =\frac{x-y-ih}{B}\sum_{k=0}^{M-1}\left(1-\frac{D}{B}\right)^k
+   +O\left(h^{-1}(1-h^2/B)^M\right).
+\]
+The finite sum multiplied by the numerator is a polynomial in $y$ of degree at most $2M-1$. For $n\ge 2M+1$, its signed integral against the weights in \eqref{eq:moments} vanishes. The total variation of the signed weights is $1$, and therefore $|g(x+ih)|\le h^{-1}(1-h^2/B)^M$ for all such rows. Since $\gamma_h(x)\ge h/B$, the result follows by first choosing $M$ and then $n$.
+\end{proof}
+
+Here is the precise harmonic-measure identity that we need.
+
+\begin{lemma}\label{lem:poisson}
+Let $F(z)=\sum_j a_j/(z-x_j)$, where $a_j\ge0$ and $\sum_j a_j=1$. For $h>0$, $x\in\R$ and a finite interval $J\subset\R$,
+\begin{equation}\label{eq:law}
+ \int_\R P_h(x-y)\one_{\{F(y)\in J\}}\dd y
+ =\frac1\pi\int_J\frac{-\Ima F(x+ih)}{|t-F(x+ih)|^2}\dd t.
+\end{equation}
+Values at the finitely many real poles may be assigned arbitrarily. Moreover,
+\begin{equation}\label{eq:semigroup}
+ P_h*P_s=P_{h+s}\qquad (h,s>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $w$ in the lower half-plane and $J=[a,b]$, $a<b$, the function
+\[
+ H_J(w)=\frac1\pi\big(\arg(w-a)-\arg(w-b)\big)
+       =\frac1\pi\int_a^b\frac{-\Ima w}{|t-w|^2}\dd t
+\]
+is harmonic and takes values in $[0,1]$, using the branch of the argument in $(-\pi,0)$. The equality follows by differentiating the argument with respect to the real shift. Its boundary value on the real axis is the indicator of $J$, except at the endpoints. The transform $F$ maps the upper half-plane strictly into the lower half-plane; hence $H_J\circ F$ is bounded harmonic in the upper half-plane. Its real boundary values agree with the indicated indicator except at finitely many poles and preimages of $a,b$. The latter sets are finite because $F$ is a nonconstant rational function.
+
+For completeness, at $x+ih$ use the conformal map
+\[
+ \Phi(\zeta)=x+ih\frac{1+\zeta}{1-\zeta}
+\]
+of the unit disk onto the upper half-plane. The bounded harmonic function $H_J(F(\Phi(\zeta)))$ has its value at $0$ equal to its circle averages on $|\zeta|=r<1$. Letting $r\uparrow1$ by bounded convergence gives the average of the boundary values, since only a null set of boundary angles is exceptional. For $0<\theta<2\pi$, $\Phi(e^{i\theta})=x-h\cot(\theta/2)$; the substitution $y=x-h\cot(\theta/2)$ sends $\dd\theta/(2\pi)$ to $P_h(x-y)\dd y$. This proves \eqref{eq:law}. For a singleton interval both sides vanish, and the choice of interval endpoints is immaterial.
+
+The same argument applies to the bounded harmonic function $z=u+iv\mapsto P_{s+v}(u)$, $v>0$, whose continuous boundary values are $P_s(u)$. Its harmonicity also follows from the imaginary part of the reciprocal $1/(z+is)$. The resulting identity at $x+ih$ is \eqref{eq:semigroup}.
+\end{proof}
+
+Applied to $F=m+g$ or $m-g$, Lemmas~\ref{lem:small-g} and \ref{lem:poisson} give a useful uniform statement. For fixed $x\in[-1,1]$ and $h>0$, put on the real $y$-axis the probability law
+\[
+ \dd\mathbb P_x(y)=P_h(x-y)\dd y .
+\]
+Off the null set of nodes define
+\begin{equation}\label{eq:UV}
+\begin{aligned}
+ U_x(y)&=\frac{(m+g)(y)-\Rea m(x+ih)}{\gamma_h(x)},\\
+ V_x(y)&=\frac{(m-g)(y)-\Rea m(x+ih)}{\gamma_h(x)},\\
+ Z_x(y)&=\frac{|U_x(y)-V_x(y)|}{2}=\frac{|g(y)|}{\gamma_h(x)} .
+\end{aligned}
+\end{equation}
+The marginal interval probabilities of $U_x,V_x$ are those of Cauchy laws with location tending uniformly to $0$ and scale tending uniformly to $1$, as $n\to\infty$ at fixed $h$. More explicitly, \eqref{eq:law} gives their interval probabilities by integrating the Cauchy density, with locations $\pm\Rea g(x+ih)/\gamma_h(x)$ and scales $1\mp\Ima g(x+ih)/\gamma_h(x)$. Both convergences are uniform over all rows and $x\in[-1,1]$. The arctangent expression for the interval probabilities is uniformly continuous for location and scale near $0,1$ and interval endpoints in a fixed compact set. In particular, for any $\xi>0$, all sufficiently large $n$ (depending on $h,\xi$, not on the row) ensure that, for each of the two marginals,
+\begin{equation}\label{eq:marginal}
+ \left|\mathbb P_x(U_x\in[a-W,a+W])-
+ \frac{\arctan(a+W)-\arctan(a-W)}\pi\right|\le\xi
+ \qquad(|a|\le1,\ 1\le W\le2),
+\end{equation}
+and the same for $V_x$.
+
+\section{Weighted harmonic sums and actual ramp polynomials}
+
+The proof of the lower bound uses a finite collection of closely separated smoothing scales. Set
+\[
+ t=\frac{\pi A}{2},\qquad \Delta=t^{-2},\qquad r=e^\Delta.
+\]
+We consider only sufficiently large $t$, so $0<\Delta\le1$ and $1<r\le e$. For $j\ge1$ let
+\[
+ L_j=j\Delta,\quad \eta_j=e^{-L_j},\quad
+ J_j(x)=\frac\Delta r\sum_{k=1}^j\gamma_{\eta_k}(x),\quad
+ w_j(x)=\frac{\gamma_{\eta_j}(x)}{J_j(x)}.
+\]
+We use $J_0=0$ and set
+\[
+ B_j=\{x\in[-1,1]\setminus X:J_j(x)>t|g(x)|\}.
+\]
+All the $J_j$ with $j\ge1$ and the weights $w_j$ are continuous and strictly positive on the real axis.
+
+Two elementary estimates will be used repeatedly. If $s\ge\eta>0$, the triangle inequality for the vectors $(s,x-x_i)$ and $(s,y-x_i)$ gives
+\begin{equation}\label{eq:local}
+ \gamma_s(x)\le (1+|x-y|/\eta)^2\gamma_s(y).
+\end{equation}
+The same is true for $J_j$ when $\eta=\eta_j$. It follows that
+\begin{equation}\label{eq:weight-local}
+ w_j(x)\le16 w_j(y)\qquad(|x-y|\le\eta_j).
+\end{equation}
+Also, on $[\eta_k,r\eta_k]$ one has $\gamma_s\ge\gamma_{\eta_k}/r$, by direct comparison of the positive summands. Thus
+\begin{equation}\label{eq:Jrecip}
+ \frac2\pi J_j(x)
+ \le \frac2\pi\int_{\eta_j}^1\gamma_s(x)\frac{\dd s}{s}
+ \le \sum_i\frac{\nu_i}{\max(\eta_j,|x-x_i|)}.
+\end{equation}
+For the last inequality integrate termwise, using both
+$\int_{\eta_j}^\infty s^{-2}\dd s=\eta_j^{-1}$ and
+$\int_0^\infty(s^2+d^2)^{-1}\dd s=\pi/(2|d|)$ if $d\ne0$.
+
+\subsection{A reciprocal-weight integral estimate}
+
+We record the relevant convolution property. If $k$ is an even probability kernel that is a finite average of $P_s$ with $s>0$, and $Kf=k*f$, then the quadratic form
+\[
+ \ip{Kf}{f}=\int_\R (Kf)(x)f(x)\dd x
+\]
+is positive semidefinite for bounded compactly supported real $f$. Indeed $P_s=P_{s/2}*P_{s/2}$ by \eqref{eq:semigroup}, so its contribution is $\int(P_{s/2}*f)^2$. Fubini gives both this identity and symmetry. In particular the quadratic form satisfies Cauchy--Schwarz:
+\begin{equation}\label{eq:psd}
+ |\ip{Kf}{u}|^2\le\ip{Kf}{f}\ip{Ku}{u}.
+\end{equation}
+For a positive continuous bounded function $b$ and a nonnegative bounded compactly supported $f$, symmetry and the arithmetic--geometric mean inequality also give
+\begin{equation}\label{eq:amgm}
+ \ip{Kf}{f}\le\int_\R f(x)^2\frac{Kb(x)}{b(x)}\dd x.
+\end{equation}
+To see this, integrate
+\[
+ 2f(x)f(y)\le f(x)^2\frac{b(y)}{b(x)}
+                 +f(y)^2\frac{b(x)}{b(y)}
+\]
+against $k(x-y)\dd x\dd y$. All uses below have finite right-hand sides, so Tonelli and symmetry justify the computation.
+
+\begin{lemma}\label{lem:weight}
+Uniformly over the row and all $j\ge1$,
+\[
+ \int_{-1}^1 w_j(x)\dd x\le\frac{C}{L_j}.
+\]
+\end{lemma}
+\begin{proof}
+Write $b=\gamma_{\eta_j}$ and let $K$ be convolution with $k=j^{-1}\sum_{k'=1}^j P_{\eta_{k'}}$. By the semigroup law,
+\[
+ Kb=\frac1j\sum_{k'=1}^j\gamma_{\eta_{k'}+\eta_j}
+ \le\frac2j\sum_{k'=1}^j\gamma_{\eta_{k'}}=\frac{2r}{L_j}J_j .
+\]
+Here $\gamma_{s+\eta}\le2\gamma_s$ for $s\ge\eta>0$. Therefore $w_j\le (2r/L_j)b/(Kb)$.
+
+Put $I_0=[-1,1]$, $f=\one_{I_0}b/(Kb)$, and $M=\int f$. The function $f$ is bounded, because the numerator and positive denominator are continuous on $I_0$. From \eqref{eq:amgm}, $\ip{Kf}{f}\le M$. For every $x\in I_0$, $K\one_{I_0}(x)\ge1/4$: the shifted interval $x-I_0$ contains one of $[0,1],[-1,0]$, and $P_s$ gives this half-interval mass at least $1/4$ for $s\le1$. Also $\ip{K\one_{I_0}}{\one_{I_0}}\le2$. Thus by symmetry and \eqref{eq:psd},
+\[
+ M\ge \ip{Kf}{f}\ge\frac{\ip{Kf}{\one_{I_0}}^2}{2}
+ \ge\frac{M^2}{32}.
+\]
+So $M\le32$, proving the estimate since $r\le e$.
+\end{proof}
+
+\subsection{A weighted selection bound}
+
+\begin{lemma}\label{lem:ramp}
+Let $e=e_X(A)$. For every $j\ge1$,
+\begin{equation}\label{eq:bad-weight}
+ \int_{B_j}w_j(x)\dd x\le C e\frac{e^{L_j}}{L_j}.
+\end{equation}
+If $j_*=\lceil 1/\Delta\rceil$, then also $\Leb(B_{j_*})\le C e$.
+\end{lemma}
+\begin{proof}
+Fix $\eta=\eta_j$ and partition $[-1,1]$ into $M=\lceil16/\eta\rceil$ equal intervals of length $\ell=2/M$, so $\eta/9\le\ell\le\eta/8$. Let $c$ range over all grid endpoints and let $u=\eta/4$. Define
+\[
+ a_c(y)=\max(-1,\min(1,(c-y)/u)).
+\]
+Let $Q_c$ be the genuine Lagrange interpolation polynomial of degree less than $n$ with node data $\sigma_i a_c(x_i)$. In particular, $|Q_c(x_i)|\le1$ for every node.
+
+If $x$ belongs to a grid cell with endpoints $c_-\le x\le c_+$, choose $0\le\lambda\le1$ with $\lambda c_-+(1-\lambda)c_+=x$, and put $a(y)=\lambda a_{c_-}(y)+(1-\lambda)a_{c_+}(y)$. Since $c_+-c_-\le u/2$, both ramps are linear for $|y-x|\le u/2$, and then $a(y)=(x-y)/u$. For $u/2<|y-x|<2u$ the monotonicity of both ramps gives $|a(y)|\ge1/2$, with sign that of $x-y$. For $|y-x|\ge2u$ both ramps are fully saturated with that sign. It follows in all cases that
+\[
+ \frac{a(y)}{x-y}\ge\frac1{\max(\eta,|x-y|)}
+ \qquad(y\ne x).
+\]
+For $x\notin X$, the Lagrange formula, \eqref{eq:mg}, and \eqref{eq:Jrecip} give
+\begin{align*}
+ \big|\lambda Q_{c_-}(x)+(1-\lambda)Q_{c_+}(x)\big|
+ &=\frac{1}{|g(x)|}\sum_i\nu_i\frac{a(x_i)}{x-x_i}\\
+ &\ge\frac{2J_j(x)}{\pi|g(x)|}.
+\end{align*}
+If $x\in B_j$, the right side is greater than $A$. Therefore one of the two \emph{fixed} polynomials $Q_{c_-},Q_{c_+}$ has modulus greater than $A$ at $x$. Each has superlevel measure at most $e$ by definition.
+
+Within a given cell $I'$ the weighted bad-set measure is consequently at most $2e\sup_{I'}w_j$. By \eqref{eq:weight-local},
+$\sup_{I'}w_j\le16\ell^{-1}\int_{I'}w_j$.
+Summing over the cells and applying Lemma~\ref{lem:weight} gives \eqref{eq:bad-weight}. The grid has an absolute bounded number of cells at $j_*$, because $1\le L_{j_*}\le 1+\Delta\le2$. The unweighted bound there follows from the same two-polynomial covering.
+\end{proof}
+
+The estimate is weighted rather than an ordinary unweighted pigeonhole. This will be important when the large-level threshold is approached over many smoothing scales.
+
+\section{An integrated Cauchy coupling inequality}
+
+\begin{lemma}\label{lem:coupling}
+Suppose $U,V$ are any two jointly distributed real random variables, and both of their marginal interval probabilities satisfy \eqref{eq:marginal} with discrepancy $\xi$ from the standard Cauchy law. Write $Z=|U-V|/2$. Then for $0\le W\le2$,
+\begin{equation}\label{eq:transport}
+ \mathbb E\pos{W-Z}\ge c\pos{W-1}^{3/2}-C\xi.
+\end{equation}
+No independence is required.
+\end{lemma}
+\begin{proof}
+The case $W\le1$ follows from nonnegativity. For $1\le W\le2$, put $d=W-1$. The standard Cauchy mass of $[a-W,a+W]$ is
+\[
+ q(a,W)=\frac{\arctan(a+W)-\arctan(a-W)}\pi.
+\]
+At $a=0$, the derivative of $q(0,W)$ in $W$ is at least $2/(5\pi)$ on $[1,2]$, and $q(0,1)=1/2$. The first derivative of $q$ in $a$ vanishes at $a=0$, and its second derivative in $a$ is bounded in modulus on $|a|\le1$, $1\le W\le2$. Therefore there are absolute $\kappa,c_1>0$, with $\kappa\le1$, such that
+\[
+ q(a,W)\ge\frac12+c_1 d\qquad(|a|\le\kappa\sqrt d).
+\]
+By the union bound the probability of $U,V$ both lying in $[a-W,a+W]$ is at least $2c_1d-2\xi$ for those centers $a$.
+
+For any fixed pair of real values $U,V$, the entire length of centers $a$ for which both values lie in this interval is exactly
+$(2W-|U-V|)_+=2(W-Z)_+$. Integrating the preceding probability over $|a|\le\kappa\sqrt d$ and applying Tonelli gives \eqref{eq:transport}. The error is at most $C\xi\sqrt d\le C\xi$.
+\end{proof}
+
+\section{The sharp all-row lower bound}
+
+Fix sufficiently large $t=\pi A/2$ and use the finite mesh of Section~3. Choose a large absolute constant $D>0$, to be fixed below, and set
+\[
+ J=\left\lceil\frac{t+D}{\Delta}\right\rceil,qquad
+ L=L_J\in[t+D,t+D+\Delta],\qquad
+ \beta=1+t^{-2}.
+\]
+The use of $J$ as an integer index is distinguished from the harmonic sums $J_j(x)$. Let $I=[-1/2,1/2]$. We will choose a small error $\tau>0$ depending only on $t$, and choose $R>0$ such that $\int_{|u|>R}P_1(u)\dd u<\tau$. Choose $h>0$ small enough that
+\begin{equation}\label{eq:hchoice}
+ h<\eta_J/2,\qquad Rh<1/2,\qquad(1+Rh/\eta_J)^2\le\beta .
+\end{equation}
+These choices have no dependence on the row. At this fixed $h$, we may then choose $n\ge N(t,h,\xi)$ to ensure \eqref{eq:marginal}, for any prescribed discrepancy $\xi>0$.
+
+For $0\le j\le J$ define
+\[
+ W_j(x)=\frac{J_j(x)}{t\beta\gamma_h(x)},\qquad W^*(x)=\min(2,W_J(x)).
+\]
+The $W_j$ are increasing in $j$, starting at $W_0=0$. Our key quantitative lower bound concerns the integrated slack
+\[
+ \mathcal S=\int_I\mathbb E_x\pos{W^*(x)-Z_x}\dd x ,
+\]
+where $Z_x$ is as in \eqref{eq:UV}.
+
+\subsection{A lower bound for the variable window}
+
+\begin{lemma}\label{lem:window}
+For a sufficiently large fixed choice of $D$ and all sufficiently large $t$,
+\[
+ \int_I\pos{W^*(x)-1}\dd x\ge\frac{c}{t}.
+\]
+\end{lemma}
+\begin{proof}
+Let $K$ be convolution with the even probability kernel
+$J^{-1}\sum_{k=1}^J P_{\eta_k-h}$. All its scales are positive by \eqref{eq:hchoice}, so \eqref{eq:psd} and \eqref{eq:amgm} apply. By the semigroup,
+\[
+ K\gamma_h=\frac1J\sum_{k=1}^J\gamma_{\eta_k}
+            =\frac rL J_J.
+\]
+Set $\rho(x)=K\gamma_h(x)/\gamma_h(x)$ and $a=L/(rt\beta)$, so $W_J=a\rho$. Define $f=\one_I\min(2,1/\rho)$ and $M=\int f$. Since $f\rho\le1$, \eqref{eq:amgm} gives $\ip{Kf}{f}\le M$.
+
+Consider the interval-overlap error $\epsilon_0=\int_I(1-K\one_I)$. For an even probability convolution kernel $k$, this integral equals $\int_\R\min(1,|u|)k(u)\dd u$, as follows by computing the overlap of two unit intervals. For $0<s\le1$, its value for $P_s$ is at most $C\sqrt s$: split the integral at $|u|=\sqrt s$ and use the bound
+$\int_{|u|>\sqrt s}P_s(u)\dd u\le(2/\pi)\sqrt s$.
+Consequently
+\[
+ \epsilon_0\le\frac{C}{J}\sum_{k=1}^J\sqrt{\eta_k}
+ \le\frac{C}{J(1-e^{-\Delta/2})}\le\frac{C_0}{L}.
+\]
+Here we used $0<\Delta\le1$. By symmetry, $\ip{Kf}{\one_I}\ge M-2\epsilon_0$, and $\ip{K\one_I}{\one_I}\le1$. If $M\ge2\epsilon_0$, Cauchy--Schwarz and $\ip{Kf}{f}\le M$ give $(M-2\epsilon_0)^2\le M$, hence $M\le1+4\epsilon_0$. The same bound is automatic when $M<2\epsilon_0$.
+
+For large $t$ we have $1<a\le2$. Pointwise in $I$, writing $W=a\rho>0$, we have
+\[
+ f=\min(2,a/W)\ge a\big(1-\pos{\min(2,W)-1}\big).
+\]
+For $W\le1$ this holds because $a\le2$; for $1\le W\le2$ it is the inequality $1/W\ge2-W$; and for $W\ge2$ the right-hand side vanishes. Integrating over the unit interval gives
+\[
+ \int_I\pos{W^*-1}\dd x\ge1-\frac{M}{a}
+ \ge\frac{a-1-4C_0/L}{a}.
+\]
+Since $r\beta=1+O(t^{-2})$ and $L=t+D+O(t^{-2})$, we have $a=1+D/t+O(t^{-2})$ for fixed $D$. Choosing $D>4C_0+2$ and then taking $t$ sufficiently large proves the claim.
+\end{proof}
+
+By Lemma~\ref{lem:coupling} with $W=W^*(x)$, followed by Jensen's inequality on the unit interval $I$ for the convex power $3/2$, Lemma~\ref{lem:window} implies
+\begin{equation}\label{eq:slack-lower}
+ \mathcal S\ge c_2\int_I\pos{W^*(x)-1}^{3/2}\dd x-C_2\xi
+             \ge c_3 t^{-3/2}-C_2\xi.
+\end{equation}
+Notice that the window varies with $x$, and the two Cauchy variables in \eqref{eq:UV} are not independent. This is exactly the reason for the marginal-only coupling estimate.
+
+\subsection{Converting the slack into a polynomial superlevel}
+
+For fixed $x$, write $F_x(v)=\mathbb P_x(Z_x<v)$. For each $j\ge1$, if $|y-x|\le Rh$ and $Z_x(y)<W_j(x)$, then $y\in[-1,1]$ by \eqref{eq:hchoice}, and by \eqref{eq:local} we have $J_j(x)\le\beta J_j(y)$. Thus
+\[
+ t|g(y)|<J_j(x)/\beta\le J_j(y),
+\]
+so $y\in B_j$ up to the null set of nodes. The height-scaled Cauchy tail outside $Rh$ is less than $\tau$ by construction. We obtain for every $x\in I$,
+\begin{equation}\label{eq:cdf-bad}
+ F_x(W_j(x))\le \int_{|y-x|\le Rh}P_h(x-y)\one_{B_j}(y)\dd y+\tau .
+\end{equation}
+Using \eqref{eq:weight-local}, Tonelli, and the normalization of $P_h$, we consequently have
+\begin{align}
+ \int_I w_j(x)F_x(W_j(x))\dd x
+ &\le16\int_{B_j}w_j(y)\dd y+\tau\int_I w_j(x)\dd x\notag\\
+ &\le C_4\frac{e e^{L_j}+\tau}{L_j},\label{eq:cdf-weight}
+\end{align}
+where $e=e_X(A)$ and we used Lemmas~\ref{lem:weight} and \ref{lem:ramp}. Here $Rh\le\eta_J\le\eta_j$ by \eqref{eq:hchoice}, so the weight comparison applies on the near part.
+
+We now use the finite-scale version of layer cake. Write $U_j(x)=\min(2,W_j(x))$. For each $x$ and each $Z\ge0$,
+\[
+ (U_J(x)-Z)_+\le\sum_{j=1}^J
+    (U_j(x)-U_{j-1}(x))\one_{\{Z<W_j(x)\}}.
+\]
+This follows by splitting the interval $[0,U_J]$ at the increasing values $U_j$. From the definition of $J_j$,
+\[
+ W_j-W_{j-1}=(\Delta/r)W_j w_j\qquad(j\ge1).
+\]
+For $0\le v\le w$, $w>0$, one has
+$\min(2,w)-\min(2,v)\le2(w-v)/w$; the three cases $w\le2$, $v\ge2$, and $v<2<w$ prove this directly. Consequently $U_j-U_{j-1}\le(2\Delta/r)w_j$.
+
+For $j\le j_*:=\lceil1/\Delta\rceil$, use instead monotonicity of $W_j$, together with $\sum_{j\le j_*}(U_j-U_{j-1})\le2$. Taking expectations and integrating shows that the contribution of these scales is at most $2\int_I F_x(W_{j_*}(x))\dd x$. Applying \eqref{eq:cdf-bad} and the unweighted part of Lemma~\ref{lem:ramp} bounds this by $C(e+\tau)$. The remaining scales are bounded using \eqref{eq:cdf-weight}. Therefore
+\[
+ \mathcal S\le C\left(e+\tau+
+   \Delta\sum_{j_*<j\le J}\frac{e e^{L_j}+\tau}{L_j}\right)
+ \le C_5\left(e\frac{e^L}{L}+\tau(1+\log L)\right).
+\]
+In the last step, $\Delta\sum_{L_j\ge1}1/L_j\le C(1+\log L)$ by comparison with an integral. For the exponential sum, split at $L_j=L/2$; the early part is bounded by $L e^{L/2}$, while the later part is bounded by $(2e^L/L)\Delta/(1-e^{-\Delta})$. Both bounds are $O(e^L/L)$ for large $L$, uniformly $0<\Delta\le1$.
+
+Choose $\tau$ sufficiently small that $C_5\tau(1+\log L)\le c_3t^{-3/2}/4$, and choose $\xi$ so that $C_2\xi\le c_3t^{-3/2}/4$. Having made those choices, choose $R$ and $h$ as in \eqref{eq:hchoice}, and finally choose $n\ge N(t,h,\xi)$ by Lemma~\ref{lem:small-g}. Combining the last upper bound with \eqref{eq:slack-lower} gives
+\[
+ e_X(A)\ge c_6 t^{-3/2}L e^{-L}
+          \ge c_7 A^{-1/2}e^{-\pi A/2}.
+\]
+Every constant and the threshold in $n$ is independent of the row. Taking the row infimum and then the limit inferior gives the desired lower bound. By the definition of $e_X(A)$ as a supremum over actual polynomials, reducing the constant by a factor of $2$ ensures a single admissible polynomial whose strict superlevel set has measure exceeding the resulting bound, for every such row. There is no increase in polynomial degree and no point-dependent choice in the final witness.
+
+\section{The sharp upper bound on a Chebyshev row}
+
+Take the roots of the first-kind Chebyshev polynomial $T_n$:
+\[
+ x_j=\cos\phi_j,\qquad
+ \phi_j=(j+1/2)h,\quad h=\pi/n,\quad 0\le j<n.
+\]
+We may reverse their order to meet the increasing-row convention. Fix an arbitrary real polynomial $Q$ of degree less than $n$ with $|Q(x_j)|\le1$. Set $q_j=\sin(n\phi_j)Q(x_j)$, so $|q_j|\le1$. Extend these data to the full set of $2n$ equally spaced angles $\phi_j=(j+1/2)h$ on the circle by the odd reflection
+$q(2\pi-\phi_j)=-q(\phi_j)$. Let $q(\theta)$ be the step function taking each value $q_j$ on the angular cell of length $h$ centered at $\phi_j$.
+
+The Lagrange formula and $T_n'(\cos\phi)=n\sin(n\phi)/\sin\phi$ give the exact identity, away from node angles,
+\begin{equation}\label{eq:cot-formula}
+ Q(\cos\theta)=\cos(n\theta)\frac{h}{2\pi}
+    \sum_{j=0}^{2n-1}q_j\cot\frac{\phi_j-\theta}{2}.
+\end{equation}
+Indeed, for the positive angles, the identity
+\[
+ \frac{\sin\phi}{\cos\theta-\cos\phi}
+ =\frac12\left(\cot\frac{\phi-\theta}{2}
+                +\cot\frac{\phi+\theta}{2}\right)
+\]
+splits the signed cardinal function into two terms; the second one is exactly obtained by odd reflection. This is the signed polynomial representation, not the Lebesgue function.
+
+Let
+\[
+ F(z)=\frac1{2\pi}\int_0^{2\pi}\frac{e^{iu}+z}{e^{iu}-z}q(u)\dd u
+ \qquad(|z|<1).
+\]
+It is analytic in the disk, for instance by uniform convergence of the geometric power series on compact subdisks. The real part of its kernel is the positive Poisson kernel on the circle, whose mean is $1$. Thus $|\Rea F|\le1$, and $F(0)$ is real.
+
+\subsection{Uniform comparison and local variation}
+
+For $n\ge7$ we have $0<h\le1/2$. Put $r_0=1-h$ and
+\[
+ D_h(s)=1+r_0^2-2r_0\cos s=h^2+2r_0(1-\cos s),\qquad
+ C_h(s)=\frac{2r_0\sin s}{D_h(s)} .
+\]
+Writing $v(\theta)=\Ima F(r_0e^{i\theta})$, we have
+\begin{equation}\label{eq:v}
+ v(\theta)=-\frac1{2\pi}\int_0^{2\pi}q(u)C_h(u-\theta)\dd u.
+\end{equation}
+The following estimates hold uniformly in the row data:
+\begin{equation}\label{eq:comparison}
+ |Q(\cos\theta)+\cos(n\theta)v(\theta)|\le C_6,
+ \qquad
+ |v(\theta)-v(\varphi)|\le C_7 \quad (|\theta-\varphi|\le h).
+\end{equation}
+Here and below angles can be considered on the real line using the periodic functions.
+
+For details, $D_h(s)=|e^{is}-r_0|^2\ge h^2$. If $|s-u|\le h$, the triangle inequality and $|e^{is}-e^{iu}|\le|s-u|$ give $D_h(s)\le4D_h(u)$. The circle Poisson normalization gives
+\begin{equation}\label{eq:Dmass}
+ \int_0^{2\pi}\frac{\dd u}{D_h(u-\theta)}
+ =\frac{2\pi}{1-r_0^2}\le\frac{2\pi}{h}.
+\end{equation}
+This normalization also follows by integrating the absolutely convergent power series of the Herglotz kernel. Direct differentiation shows
+\[
+ C_h'(s)=\frac{2r_0((1+r_0^2)\cos s-2r_0)}{D_h(s)^2},
+ \qquad |C_h'(s)|\le\frac2{D_h(s)}.
+\]
+For the inequality note $|(1+r_0^2)\cos s-2r_0|\le D_h(s)$, since the difference and the sum with $D_h(s)$ are $(1+r_0)^2(1-\cos s)$ and $(1-r_0)^2(1+\cos s)$, respectively. The mean-value theorem and local comparability of $D_h$ therefore imply
+\[
+ |C_h(s)-C_h(u)|\le C |s-u|/D_h(u)\qquad(|s-u|\le h).
+\]
+By \eqref{eq:v} and \eqref{eq:Dmass}, this proves the local variation statement in \eqref{eq:comparison}. It also proves that replacing the integral in \eqref{eq:v} by $h$ times the centered sample sum of $q_j C_h(\phi_j-\theta)$ makes an absolute error bounded by a constant: sum the cell errors, each bounded by $Ch\int_{\mathrm{cell}} D_h(u-\theta)^{-1}\dd u$, and use \eqref{eq:Dmass}.
+
+It remains to compare the sample sum with \eqref{eq:cot-formula}. For $s$ away from the cotangent poles,
+\[
+ \cot(s/2)-C_h(s)=\cot(s/2)\frac{h^2}{D_h(s)}.
+\]
+Every center satisfies $\cos(n\phi_j)=0$, $|\sin(n\phi_j)|=1$. Thus $|\cos(n\theta)|=|\sin(n(\phi_j-\theta))|\le n|\sin(\phi_j-\theta)|$, where the last estimate follows inductively from the sine addition formula. It follows that
+\[
+ \left|\cos(n\theta)\cot\frac{\phi_j-\theta}{2}\right|\le2n
+\]
+using $\sin^2(s)/(1-\cos s)=1+\cos s$. Moreover, the local comparison of $D_h$ on each cell gives
+$\sum_j h/D_h(\phi_j-\theta)\le4\int_0^{2\pi} D_h(u-\theta)^{-1}\dd u$.
+The resulting cotangent-to-smoothed-sample error in \eqref{eq:cot-formula} is bounded by $Cnh$, hence by an absolute constant. Together with the quadrature estimate this proves the first assertion in \eqref{eq:comparison} off node angles. At node angles it follows from $|Q(x_j)|\le1$ and $\cos(n\phi_j)=0$, after increasing $C_6$ if needed.
+
+\subsection{The endpoint analytic-strip tail}
+
+\begin{lemma}\label{lem:strip}
+For any analytic $F$ on the unit disk with $|\Rea F|\le1$ and $F(0)$ real, every interior circle $|z|=r_0$ satisfies
+\[
+ \Leb\{\theta\in[0,2\pi]:|\Ima F(r_0e^{i\theta})|>B\}
+ \le C e^{-\pi B/2}\qquad(B\in\R).
+\]
+\end{lemma}
+\begin{proof}
+Set $w(z)=\exp(i\pi F(z)/2)$, so $\Rea w\ge0$, $w$ never vanishes, and $|w(0)|=1$. For $0<s\le1/2$, the analytic function $H_s(z)=s/(s+w(z))$ has nonnegative real part. On $|w(z)|\le s$,
+\[
+ \Rea H_s(z)=\frac{s(s+\Rea w(z))}{|s+w(z)|^2}\ge\frac14.
+\]
+At the center $|H_s(0)|\le s/(1-s)\le2s$. Its harmonic mean-value identity therefore bounds the normalized measure of $\{|w(r_0e^{i\theta})|\le s\}$ by $8s$. Apply the same argument to $1/w$, which also has nonnegative real part and modulus $1$ at zero, to bound $\{|w|\ge1/s\}$. Since $|w|=\exp(-\pi\Ima F/2)$, taking $s=e^{-\pi B/2}$ gives the result for sufficiently large $B$; increase the constant for the remaining values of $B$, using the total angle length $2\pi$.
+\end{proof}
+
+\subsection{The quadratic phase peaks}
+
+By Lemma~\ref{lem:strip} the function $v$ in \eqref{eq:v} has the foregoing exponential tail. On each angular cell $I_j=[jh,(j+1)h]$ define a constant $V_j=|v(\phi_j)|+C_7$, and let $V(\theta)=V_j$ in that cell (boundaries are immaterial). The local variation in \eqref{eq:comparison} gives
+$|v(\theta)|\le V(\theta)\le|v(\theta)|+2C_7$.
+Thus
+\[
+ \Leb\{\theta\in[0,2\pi]:V(\theta)>b\}\le C e^{-\pi b/2}.
+\]
+Set $B=A-C_6>0$. If $|Q(\cos\theta)|>A$, \eqref{eq:comparison} implies $V(\theta)|\cos(n\theta)|>B$. In each cell with $V_j>B$, the fraction of the cell satisfying this latter inequality is
+\[
+ \frac2\pi\arccos(B/V_j)\le C\sqrt{(V_j-B)/B}.
+\]
+For the inequality, use $1-\cos u=2\sin^2(u/2)\ge2u^2/\pi^2$ on $0\le u\le\pi/2$, which follows from the concavity of sine on $[0,\pi/2]$, and then $1-B/V_j\le(V_j-B)/B$. If $V_j\le B$, there is no such superlevel. Summing over the cells, we find
+\begin{align*}
+ \Leb\{\theta\in[0,2\pi]:|Q(\cos\theta)|>A\}
+ &\le \frac{C}{\sqrt B}\int_0^{2\pi}\pos{V(\theta)-B}^{1/2}\dd\theta\\
+ &=\frac{C}{\sqrt B}\int_0^\infty
+       \frac{\Leb\{V>B+s\}}{2\sqrt s}\dd s\\
+ &\le C' B^{-1/2}e^{-\pi B/2}.
+\end{align*}
+The layer-cake equality follows by Tonelli from
+$u^{1/2}=\int_0^u(2\sqrt s)^{-1}\dd s$ for $u\ge0$; the integral of $s^{-1/2}e^{-\pi s/2}$ is finite, by splitting at $1$. This quadratic phase estimate accounts for the square-root prefactor.
+
+Finally, on $[0,\pi]$ the substitution $x=\cos\theta$ has absolute Jacobian $\sin\theta\le1$. It turns the angular set into the actual $x$-superlevel set, so
+\[
+ \Leb\{x\in[-1,1]:|Q(x)|>A\}\le C A^{-1/2}e^{-\pi A/2}
+qquad(A\ge A_0),
+\]
+with absolute constants and for all $n\ge7$. Since this holds for every admissible polynomial on this row, it bounds the row supremum and hence $E(A)$ from above. Theorem~\ref{thm:main} follows.
+
+\section*{Scope}
+
+The theorem determines the asymptotic order of the largest eventual universal measure in the original interpolation question. In particular, it determines the coefficient $\pi/2$ in the exponential decay and the exponent $-1/2$ of the polynomial factor, against every distinct row and using real polynomials of the original degree. It does not determine $E(A)$ for each finite $A$, the existence or value of a limit of $\sqrt A e^{\pi A/2}E(A)$, or the unique optimal row at a fixed level. The Chebyshev construction is an upper obstruction of the same asymptotic order, not a proof of finite-level uniqueness or exact minimization.
+
+\section*{Formal verification}
+An isolated clean Lean 4 replay checked all 60 project modules (40 new and 20 previously verified) and 59 pinned Mathlib dependencies. All four exact terminal declarations, including the literal sharp-order theorem in the namespace \texttt{Erdos1968Tail}, the original eventual-polynomial functional equality, eventual positivity and the actual universal polynomial witness, use only propext, Classical.choice, and Quot.sound. Independent mathematical, source/semantic and raw/archive audits passed within the project. The verified endpoint is the matched asymptotic order, not an exact finite-level numerical value or a leading multiplicative constant.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos1968}
+P.~Erd\H{o}s,
+\emph{Problems and results on the convergence and divergence properties of the Lagrange interpolation polynomials and some extremal problems},
+Mathematica (Cluj) \textbf{10 (33)} (1968), 65--73.
+\href{https://www.renyi.hu/~p_erdos/1967-20.pdf}{Primary scan}; large-level question on pp.~67--68.
+
+\bibitem{ErdosVertesi1980}
+P.~Erd\H{o}s and P.~V\'ertesi,
+\emph{On the almost everywhere divergence of Lagrange interpolatory polynomials for arbitrary system of nodes},
+Acta Math. Acad. Sci. Hungar. \textbf{36} (1980), 71--89.
+
+\bibitem{ErdosVertesi1981}
+P.~Erd\H{o}s and P.~V\'ertesi,
+\emph{Correction of some misprints in our paper: On almost everywhere divergence of Lagrange interpolatory polynomials for arbitrary system of nodes},
+Acta Math. Acad. Sci. Hungar. \textbf{38} (1981), 263.
+\href{https://users.renyi.hu/~p_erdos/1981-03.pdf}{Primary scan}.
+
+\bibitem{Gu2026}
+Q.~Gu,
+\emph{Sharp pointwise bounds for Lebesgue functions and Erd\H{o}s Problem 1132},
+preprint, 2026, \href{https://hexagonmath.org/2612.00152v1}{Hexagon 2612.00152v1}.
+Credit for the Cauchy-transform and harmonic-measure approach to the pointwise interpolation problem.
+
+\bibitem{Yang2026}
+J.-Q.~Yang,
+\emph{Erd\H{o}s's Robust Polynomial Interpolation Problem: the Optimal Exponential Scale},
+preprint, 2026, \href{https://arxiv.org/abs/2609.14769}{arXiv:2609.14769}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,372 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Rea}{\operatorname{Re}}
+\title{The total modulus of the first power sums:\\
+two questions of Erdős (1983)}
+\author{Jaime Nistal and Codex (OpenAI)}
+\date{5 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a complex $n$-tuple write $s_k=\sum_{i=1}^n z_i^k$ and
+$S=\sum_{k=1}^n|s_k|$. Erdős asked in 1983 whether the infimum
+$f(n)$ of $S$ under $|z_1|=1$, $|z_i|<1$ for $i>1$ diverges, and
+whether the corresponding infimum $F(n)$ with $|z_i|>1$ is of
+at least linear order. We show that
+\[
+ f(n)=\tfrac12\log n+\tfrac14\log\log n+
+              \tfrac12\log(4e\sqrt\pi)+o(1),
+ \qquad \tfrac n2\le F(n)\le n.
+\]
+The lower estimate for $f(n)$ in fact holds uniformly over all
+complex tuples with a unit-modulus entry, without restriction
+on the remaining moduli. A truncated binomial construction
+attains the full expansion with the strict interior condition.
+The exterior bound follows from positivity of a triangular
+Toeplitz form. Thus both original questions have affirmative
+answers.
+\end{abstract}
+
+\section{Introduction and statements}
+
+In \cite[p.~489, Section~3]{Erdos83}, Erdős introduces the quantities
+\[
+\begin{split}
+ f(n)&=\inf\left\{\sum_{k=1}^n\left|\sum_{i=1}^n z_i^k\right|:
+        |z_1|=1,\ |z_i|<1\ (i>1)\right\},\\
+ F(n)&=\inf\left\{\sum_{k=1}^n\left|\sum_{i=1}^n z_i^k\right|:
+        |z_1|=1,\ |z_i|>1\ (i>1)\right\}.
+\end{split}
+\]
+He asks whether $f(n)\to\infty$ and whether the exterior quantity
+admits even a linear lower bound. We write infima rather than
+minima because the other moduli are constrained by strict
+inequalities. These are questions about the \emph{sum} of the
+first $n$ moduli, as distinct from the maximum studied in
+Turán's power-sum problem. All logarithms below are natural.
+A common unit-modulus rotation preserves $S$, so we may
+normalize the distinguished entry to $1$.
+
+\begin{theorem}\label{thm:main}
+For any complex $n$-tuple having a unit-modulus entry,
+\[
+ n+1\le S e^{2S}.
+\]
+Moreover, uniformly over all such tuples as $n\to\infty$,
+\[
+ S\ge \frac12\log n+\frac14\log\log n+
+       \frac12\log(4e\sqrt\pi)-o(1).
+\]
+This latter estimate is attained to $o(1)$ in the strict
+interior domain defining $f(n)$.
+For every positive integer $n$,
+\[
+ \frac n2\le F(n)\le n.
+\]
+In fact the exterior lower bound holds whenever all moduli
+are at least $1$, and is strict if any exceeds $1$.
+\end{theorem}
+
+\section{Newton recurrence and a cancellation estimate}
+
+After rotation put
+\[
+ P(t)=\prod_{i=1}^n(1-z_i t),\qquad
+ Q(t)=\sum_{k=1}^n s_k t^k/k.
+\]
+The finite Newton--Girard recurrence, or the logarithmic
+derivative of $P$ at zero, says that $P$ is the degree-$n$
+Taylor truncation of $e^{-Q}$. Indeed their constant terms
+are both $1$, and through degree $n$ both coefficient sequences
+satisfy $j a_j=-\sum_{k=1}^j s_k a_{j-k}$. Also $P(1)=0$.
+Write
+\[
+ W=\sum_{k=1}^n |s_k|/k,\quad a=s_1,\quad M=|a|,
+ \quad D=S-M,\quad W_2=W-M\le D/2.
+\]
+The absolute coefficients of $e^{-Q}$ are bounded by the
+coefficients of the entire function
+$\exp(\sum |s_k|t^k/k)$, which are nonnegative. Their sum at
+$1$ is at most $e^W$ and their first degree moment at most
+$Se^W$. Since the tail beyond degree $n$ of $e^{-Q}$ sums
+to $e^{-Q(1)}$, we obtain
+\begin{equation}\label{eq:basic}
+ n+1\le S\exp(W+\Rea Q(1))\le Se^{2S}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:budget}
+ D+(M-\Rea a)\le 2S+\log S-\log(n+1),
+\end{equation}
+using $W+\Rea Q(1)\le2S-D-(M-\Rea a)$.
+
+For a later sharp lower estimate we need the cancellation
+of exponential coefficients near their mode, rather than
+just their absolute sum.
+
+\begin{lemma}\label{lem:abel}
+For $M>0$, let $b_j=M^j/j!$ for $j\ge0$, and $b_j=0$
+otherwise. If $|w|=1$ and $w\ne1$, then uniformly in integer
+$m\ge0$,
+\[
+ \sum_{j>m} b_jw^j=\frac{b_{m+1}w^{m+1}}{1-w}
+          +O\left(\frac{e^M}{M|1-w|^2}\right).
+\]
+The implicit constant is absolute.
+\end{lemma}
+
+\begin{proof}
+Set $d_j=b_j-b_{j-1}$. The elementary identity
+\[
+ d_j-d_{j-1}=b_j\big((1-j/M)^2-j/M^2\big)
+\]
+holds for all $j\ge0$. The first two moments of the exponential
+coefficients give
+\[
+ \sum_{j\ge0}|d_j-d_{j-1}|
+ \le\sum_{j\ge0}b_j\big((1-j/M)^2+j/M^2\big)=2e^M/M.
+\]
+Also $\sup_j|d_j|\le2e^M/M$ by telescoping from $d_{-1}=0$.
+Multiplying the tail series by $1-w$ gives its first term
+$b_{m+1}w^{m+1}$ plus $\sum_{j\ge m+2}d_jw^j$.
+A second multiplication by $1-w$ bounds the latter by
+$4e^M/M$ and proves the claim.
+\end{proof}
+
+By Stirling's formula and unimodality,
+\[
+ B_M:=\max_j b_j=(1+o(1))\frac{e^M}{\sqrt{2\pi M}},
+ \qquad b_{m+1}/B_M\to1\quad\text{if }m=M+O(1).
+\]
+For $M=|a|\ge1$, $\Rea a\ge0$ and $w=-a/M$ we have
+$|1-w|\ge\sqrt2$. Thus, writing
+$T_m(a)=\sum_{j>m}(-a)^j/j!$ (the entire exponential
+series for $m<0$), Lemma~\ref{lem:abel} yields
+\begin{align}
+ \sup_{m\in\mathbb Z}|T_m(a)|&\le C e^M/\sqrt M,
+ \label{eq:rough-tail}\\
+ \sup_{m\in\mathbb Z}|T_m(a)|&\le(1/2+o(1))e^M/\sqrt{2\pi M}
+ \quad\text{if }a/M\to1,\ M\to\infty.\label{eq:sharp-tail}
+\end{align}
+For negative $m$ the full sum is $e^{-a}$ of modulus
+at most $1$.
+
+\section{The sharp uniform lower estimate}
+
+It suffices to consider tuples with
+$S\le A_n+C_*$, where
+$A_n=\tfrac12\log n+\tfrac14\log\log n$ and
+$C_*>\tfrac12\log(4e\sqrt\pi)$ is any fixed constant.
+For large $n$, $S\le\log n$; \eqref{eq:basic} gives
+$S\ge\tfrac12\log n-\tfrac12\log\log n$, and
+\eqref{eq:budget} then implies
+$D+(M-\Rea a)=O(\log\log n)$. In particular
+$M\sim\tfrac12\log n$, $a/M\to1$ and $\Rea a\ge0$,
+uniformly in these tuples.
+
+Put
+\[
+ G(t)=\exp(-\sum_{k=2}^n s_k t^k/k)=\sum_{j\ge0}g_j t^j.
+\]
+The exponential coefficient majorant gives
+$\sum |g_j|\le e^{W_2}$ and
+$\sum j|g_j|\le D e^{W_2}$. As $P(1)=0$,
+absolute convergence and convolution give
+\begin{equation}\label{eq:conv}
+ e^{-Q(1)}=\sum_{j\ge0}g_j T_{n-j}(a).
+\end{equation}
+For $j<n/2$ the absolute exponential tail beyond degree $n/2$
+is smaller than any inverse power of $n$, uniformly for
+$M\le\log n$ (use $l!\ge(l/e)^l$ and a geometric bound).
+For $j\ge n/2$ we have $\sum|g_j|\le2De^{W_2}/n$.
+Applying \eqref{eq:rough-tail} in \eqref{eq:conv} and
+multiplying by $e^{\Rea Q(1)}$ yields
+\[
+ n\sqrt M\le C D\exp(M+\Rea Q(1)+W_2)
+          \le C D e^{2S-D}
+\]
+with an absolute $C$ and all sufficiently large $n$.
+The negligible tail stays negligible because
+$e^{\Rea Q(1)+W_2}\le n^{3/2}$. The assumed upper bound
+on $S$ and $M\sim\tfrac12\log n$ now give
+$De^{-D}\ge c(C_*)>0$, so $D=O_{C_*}(1)$.
+
+To extract the constant, split at $K=\lfloor\sqrt n\rfloor$:
+\[
+ D_L=\sum_{2\le k\le K}|s_k|,\qquad
+ D_H=\sum_{K<k\le n}|s_k|.
+\]
+Split $W_2=W_L+W_H$ in the same way, and similarly factor
+$G=G_LG_H$. Then $W_L\le D_L/2$ and
+$W_H\le D_H/K=o(1)$. Let $R=\lfloor n^{3/4}\rfloor$.
+The absolute coefficient tail of $G_L$ beyond degree $R$
+is smaller than any inverse power of $n$: its nonnegative
+majorant is the exponential of a degree-$K$ polynomial
+with coefficient sum $W_L=O(1)$, so this tail is bounded by
+$\sum_{r\ge\lceil R/K\rceil} W_L^r/r!$.
+The first degree moment of the absolute coefficients of
+$G_H$ is at most $D_H e^{W_H}$. A convolution term of
+degree at least $n-R$ must have lower-part degree at least
+$R$ or higher-part degree at least $n-2R$. Consequently,
+uniformly,
+\begin{equation}\label{eq:high}
+ \sum_{j\ge n-R}|g_j|\le
+ \frac{e^{W_2}}{n}(D_H+o(1)).
+\end{equation}
+
+In \eqref{eq:conv}, terms with $j<n-R$ have exponential
+tails beyond $R$ and hence negligible total. For all other
+terms use \eqref{eq:sharp-tail} and \eqref{eq:high}
+and multiply by $e^{\Rea Q(1)}$. We obtain
+\begin{align*}
+ (1-o(1))n\sqrt{2\pi M}
+ &\le(1/2+o(1))(D_H+o(1))e^{M+\Rea Q(1)+W_2}\\
+ &\le(1/2+o(1))(D_H+o(1))e^{2M+D_L+o(1)}\\
+ &=(1/2+o(1))(D_H+o(1))e^{2S-2D_H-D_L+o(1)}\\
+ &\le(1/(4e)+o(1))e^{2S},
+\end{align*}
+since $\Rea Q(1)\le M+W_2$, $2W_2\le D_L+o(1)$ and
+$\max_{x\ge0}x e^{-2x}=1/(2e)$. All errors are uniform
+because $D_H,D_L$ are bounded. Taking logarithms and using
+$M\sim\tfrac12\log n$ proves the desired sharp lower bound.
+
+\section{A strict interior construction}
+
+For large $n$ choose
+\[
+ M=\tfrac12\log n+\tfrac14\log\log n+c,
+ \quad c=\tfrac12\log(4\sqrt\pi),\quad q=M/n,
+\]
+and an even integer $m=M+O(1)$. Set $k=n-m>n/2$ and
+\[
+ Q_0(t)=(1-qt)^n,\qquad
+ Q_m(t)=\sum_{j=0}^m\binom n j(-qt)^j,\qquad H(t)=Q_m(t)/Q_0(t).
+\]
+Pascal's identity gives the finite rational identity
+\begin{equation}\label{eq:pascal}
+ H(t)=1+\sum_{r=m}^{n-1}\binom r m\frac{(qt)^{m+1}}{(1-qt)^{r+1}}.
+\end{equation}
+For example, the truncated binomial for exponent $r+1$ is
+$(1-qt)$ times that for $r$ plus $\binom r m(qt)^{m+1}$
+when $m$ is even; divide and telescope starting at $r=m$.
+Thus $H(1)>0$ and $H'(1)>0$. For $|t|\le1$, $t\ne1$,
+$|1-qt|>1-q$, and the triangle inequality in
+\eqref{eq:pascal} gives $|H(t)|<H(1)$.
+
+Consider the actual polynomial
+\[
+ P_*(t)=Q_0(t)-H(1)^{-1}t^k Q_m(t)
+       =Q_0(t)(1-H(1)^{-1}t^k H(t)).
+\]
+It has degree at most $n$, constant term $1$, and precisely
+one zero in the closed unit disk, the simple zero $1$.
+Simplicity follows because the derivative of the last factor
+at $1$ is $-k-H'(1)/H(1)<0$. Taking reciprocal roots and
+padding with zeros if necessary gives a tuple satisfying
+the literal strict interior condition. As $H(t)=1+O(t^{m+1})$
+at zero, $k+m=n$ and $2k>n$,
+\[
+ \log P_*(t)=n\log(1-qt)-H(1)^{-1}t^k+O(t^{n+1}).
+\]
+Its first $n$ power sums are therefore positive real:
+$s_j=nq^j$ except for $s_k=nq^k+k/H(1)$. In particular
+\begin{equation}\label{eq:construct}
+ S=n\sum_{j=1}^n q^j+k/H(1).
+\end{equation}
+
+For $0\le j\le m=O(\log n)$, the binomial coefficients
+satisfy
+\[
+ \binom n j q^j=b_j\prod_{r=0}^{j-1}(1-r/n),\qquad
+ 0\le b_j-\binom n j q^j\le O(m^2/n)b_j .
+\]
+Thus the difference between the truncated alternating
+binomial sum at $1$ and $\sum_{j\le m}(-1)^j b_j$ is
+$O(m^2 e^M/n)=o(e^M/\sqrt M)$. By Lemma~\ref{lem:abel}
+at $w=-1$ and even $m$, the latter partial exponential
+sum is
+\[
+ e^{-M}+\tfrac12 b_{m+1}+O(e^M/M)
+     =(1+o(1))\frac{e^M}{2\sqrt{2\pi M}}.
+\]
+Since $(1-M/n)^n=(1+o(1))e^{-M}$, it follows that
+\[
+ H(1)=(1+o(1))\frac{e^{2M}}{2\sqrt{2\pi M}}.
+\]
+The geometric sum in \eqref{eq:construct} is $M+o(1)$
+and $k/H(1)=(1+o(1))2n\sqrt{2\pi M}e^{-2M}
+=2\sqrt\pi e^{-2c}+o(1)=\tfrac12+o(1)$.
+This matches the lower bound and proves the expansion of
+$f(n)$ along all sufficiently large integers.
+
+\section{Exterior lower and upper bounds}
+
+Suppose all $|z_i|\ge1$. Negative power sums now make sense,
+and $s_0=n$. On $\C^{n+1}$ let $J$ be the forward nilpotent
+shift $Je_i=e_{i+1}$ for $i<n$, $Je_n=0$. Its operator
+norm is at most $1$. The Toeplitz matrix $T=(s_{i-j})_{0\le i,j\le n}$
+is singular, since $T_{ij}=\sum_l z_l^i z_l^{-j}$.
+More explicitly, if $x$ is the coefficient vector of
+$\prod_l(1-z_l t)$, then $(Tx)_i=\sum_l z_l^i P(1/z_l)=0$,
+and $x_0=1$.
+
+Split
+\[
+ T=B+L,\qquad B=nI+\sum_{k=1}^n s_{-k}(J^*)^k,qquad
+ L=\sum_{k=1}^n s_k J^k.
+\]
+For each $l$, $A_l=z_l^{-1}J^*$ is a nilpotent contraction,
+and $B=\sum_l(I-A_l)^{-1}$. For a contraction $A$ with
+$I-A$ invertible, one has the elementary identity
+\[
+ (I-A)^{-1}+(I-A^*)^{-1}-I
+  =(I-A^*)^{-1}(I-A^*A)(I-A)^{-1}\succeq0.
+\]
+Thus $\Rea\langle Bx,x\rangle\ge n\|x\|^2/2$;
+the inequality is strict if any $|z_l|>1$. As $Tx=0$,
+\[
+ \frac n2\|x\|^2\le\Rea\langle Bx,x\rangle
+     =-\Rea\langle Lx,x\rangle\le\|L\|\|x\|^2
+     \le S\|x\|^2.
+\]
+Division by $\|x\|^2>0$ proves the lower bound.
+
+For the upper estimate take the $n$th roots of unity,
+so that $s_1=\cdots=s_{n-1}=0$ and $s_n=n$.
+Keep the root $1$ fixed and multiply every other root
+by a real number $r>1$. This lies in the literal strict
+exterior domain, and $S\to n$ as $r\downarrow1$ by
+continuity of the finite power sums. Hence $F(n)\le n$.
+The exact exterior leading constant is not determined here.
+
+\section*{Proof checking and attribution}
+
+The mathematical proof above establishes the complete additive
+expansion and the two original qualitative assertions.
+The separate Lean development uses actual complex tuples and infima, finite Newton coefficients and an integrating factor, the finite Pascal identity with a coarse binomial mode estimate, and a scalar triangular energy identity for the exterior problem. All 21 supplied local modules passed an isolated fresh replay against pinned official Mathlib. Nine exact terminal declarations include the sharp leading ratio $f(n)/\log n\to1/2$, its divergence, the universal finite bound $n+1\le Se^{2S}$, and the all-degree exterior bounds $n/2\le F(n)\le n$. They print only the three standard Lean axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The companion archive records exact source and object hashes and raw receipts. The finer additive expansion, even with the other tuple moduli unrestricted, is an independently mathematically audited theorem in this paper, not a formal endpoint. These internal checks do not constitute external human peer review.
+
+The authors derived and checked these arguments using AI-assisted
+mathematical research by Codex (OpenAI), including independent
+adversarial mathematical reviews of the original source,
+proof and scope. Classical Newton--Girard identities, Stirling's
+formula, Abel summation, and elementary contraction positivity
+are used as standard tools. We located the original question
+and adjacent literature on Turán's maximum-modulus problem
+but no identical prior resolution of these total-modulus
+questions in our bounded search. This does not establish
+exhaustive bibliographic priority.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos83}
+P. Erdős, \emph{Problems and results on polynomials and interpolation},
+in Functions, Series, Operators (Budapest, 1980),
+Colloq. Math. Soc. János Bolyai \textbf{35},
+North-Holland, Amsterdam, 1983, pp. 485--495.
+\url{https://www.renyi.hu/~p_erdos/1983-24.pdf}.
+\end{thebibliography}
+\end{document}

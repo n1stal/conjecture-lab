@@ -1,0 +1,20 @@
+module
+public import ESWeakReleaseFinal
+public import ESWeakWheelCritical
+public import ESWeakCriticalMinimum
+public import ESWeakP6Final
+public import ESWeakP6Comparator
+
+@[expose] public section
+
+#print axioms ErdosSos1986.weak_intersection_minimum_edges_six
+#print axioms ErdosSos1986.weak_intersections_requires_six
+#print axioms ErdosSos1986.weak_intersections_singletons
+#print axioms ErdosSos1986.problem1_wheel_six
+#print axioms ErdosSos1986.problem1_pentagonal_wheel_exact
+#print axioms ErdosSos1986.problem1_minimum_edges_ten
+#print axioms ErdosSos1986.problem4_bicritical_pentagonal_wheel
+#print axioms ErdosSos1986.problem4_small_critical_shapes
+#print axioms ErdosSos1986.baseline_global_link_bound
+#print axioms ErdosSos1986.problem6_clique_guess_false
+#print axioms ErdosSos1986.problem6_proposed_identification_false

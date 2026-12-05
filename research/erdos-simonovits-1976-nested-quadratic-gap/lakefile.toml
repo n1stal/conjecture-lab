@@ -1,0 +1,17 @@
+name = "ErdosSimonovits1976"
+version = "0.1.0"
+defaultTargets = ["ES1976GapFinal"]
+srcDir = "source"
+
+[leanOptions]
+maxHeartbeats = 12000000
+maxRecDepth = 16000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "ES1976GapFinal"
+roots = ["ES1976GapBase", "ES1976GapKST", "ES1976GapRandomCount", "ES1976GapAlteration", "ES1976GapRandomLower", "ES1976GapDominance", "ES1976GapFinal"]

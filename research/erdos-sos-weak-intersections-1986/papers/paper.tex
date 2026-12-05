@@ -1,0 +1,510 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\w}{\mu}
+\newcommand{\bbF}{\mathbb F}
+\title{Weak-intersection questions of Erd\H{o}s and S\'os}
+\author{Jaime Nistal \and Codex}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a nonempty uniform hypergraph $H$ on $n$ vertices,
+let $v(H)$ be the largest cardinality of a family of subsets of its ground set such
+that every two distinct members share a whole edge of $H$.
+We answer the first and the minimum-size parts of Problem~1 and
+all of Problem~5 in Erd\H{o}s and S\'os's 1986 paper on
+structural intersections. The pentagonal wheel has exact value
+$v(W_5)=17$, not $16$ as stated there. Ten edges and chromatic
+number four are the respective minima for a $K_4$-free graph with
+$v(H)>2^{n-2}$. For every uniformity $r\ge2$, the minimum
+number of allowed $r$-edges for which $v(H)>2^{n-r}$ is six.
+We also show that the supremum of the normalized value among
+$K_4$-free four-chromatic graphs is $5/16$, never attained. The same wheel
+is critical both from above and below, and minimizes both
+order and size among nonstandard examples (Problem~4).
+For every $r\ge3$ and $n\ge r+8$, the proposed identification in
+Problem~6 of the densest kernel-extremal hypergraphs with the densest
+$K_{r+2}^{(r)}$-free hypergraphs fails.
+\end{abstract}
+
+\section{Definitions and questions}
+We use precisely the weak intersection condition of Erd\H{o}s and
+S\'os~\cite{ES}, pp.~61, 64. For a finite ground set $V$ and a nonempty
+collection $\B\subseteq\binom Vr$, let
+\[
+ v(\B)=\max\{|\F|:\F\subseteq 2^V,
+ \quad \forall A\ne A'\in\F\enspace\exists E\in\B:\ E\subseteq A\cap A'\}.
+\]
+Write $\mu(\B)=2^{-|V|}v(\B)$. Distinctness of the rows is
+part of this definition; at every nontrivial optimum each row contains
+an allowed edge. Adding isolated ground points leaves $\mu$ unchanged,
+by independently slicing over those points for the upper bound and
+taking all extensions for the lower bound. A single prescribed edge
+always gives the kernel-system lower bound $2^{-r}$.
+
+Problem~1 of~\cite{ES}, pp.~67--68, asks whether every four-chromatic
+$K_4$-free graph has $\mu=1/4$, asks about density of possible normalized
+values, and asks for a smallest $K_4$-free example exceeding $1/4$.
+Problem~5, p.~68, asks for the minimum number of edges of an
+$r$-uniform hypergraph exceeding the kernel-system bound. We fully
+resolve Problem~5 and the first and minimum-size portions of Problem~1.
+We also give the smallest nonstandard critical graph sought in
+Problem~4 and disprove the proposed identification of extremizers in
+Problem~6. The intermediate-value density question in Problem~1, the
+triangle-free question in Problem~2, and the general structural
+classifications in Problems~4 and~6 are not resolved here.
+
+\section{The exact minimum number of edges in Problem 5}
+A family $\B\subseteq\binom Vr$ is called \emph{binary representable}
+if one can assign a vector $m_x\in\bbF_2^r$ to each $x\in V$, in such
+a way that the $r$ vectors on every $E\in\B$ are a basis.
+The following anticluster construction is due to Griggs and Walker
+\cite{GW}.
+
+\begin{lemma}\label{lem:coset}
+A nonempty binary representable $r$-uniform family has
+$\mu=2^{-r}$.
+\end{lemma}
+\begin{proof}
+Let $M$ be the matrix whose columns are the vectors $m_x$.
+Its row space $L\subseteq\bbF_2^V$ has dimension $r$.
+For any edge $E\in\B$ the restriction $L\to\bbF_2^E$ is
+bijective. Thus distinct vectors in a single coset of $L$ cannot
+agree on every coordinate of $E$, and in particular cannot have
+simultaneously a $1$ in all of $E$. Identifying subsets with their
+characteristic vectors, every admissible family occupies at most
+one point per coset. There are $2^{|V|-r}$ cosets. The kernel
+lower bound gives equality.
+\end{proof}
+
+\begin{lemma}\label{lem:dual}
+Every family of at most five subsets of a ground set $V$, each
+of size at most $r\le |V|$, has an assignment in $\bbF_2^r$
+that is linearly independent on every prescribed subset.
+\end{lemma}
+\begin{proof}
+Induct simultaneously on $n=|V|$ for all ranks $r\le n$.
+The cases of an empty constraint family, $r=0$, and $r=n$ are immediate.
+Enlarge each prescribed subset to size $r$, merging duplicates
+if necessary. We thus have at most five $r$-element sets.
+
+If a point $x$ belongs to at most two of these sets, delete $x$
+from the ground and from all prescribed sets. Since $r<n$, the
+inductive hypothesis gives vectors on the $n-1$ points,
+independent on every shrunken constraint. For each prescribed
+set originally containing $x$, its other vectors span a proper
+subspace of $\bbF_2^r$. At most two proper subspaces cannot cover
+a vector space: if neither contains the other, the sum of one
+vector from each outside the other lies in neither; the nested
+case is immediate. Assign the new vector outside their union.
+
+Otherwise every point belongs to at least three prescribed sets.
+Taking complements, we obtain at most five sets of size $n-r$ and
+every point belongs to at most two complements. The preceding
+low-incidence argument, with the same induction on smaller grounds,
+therefore gives a suitable $(n-r)\times n$ binary matrix $N$ for
+the complement family. Its rank is $n-r$ because it has an
+invertible prescribed minor (the original family is nonempty).
+Let the rows of an $r\times n$ matrix $M$ form a basis of
+$\ker N$. For any original prescribed set $E$, the restriction
+$\ker N\to\bbF_2^E$ is injective: a vector in its kernel is
+supported on $V\setminus E$, where the corresponding $N$-minor
+is invertible. Since both spaces have dimension $r$, the
+restriction is an isomorphism. Equivalently the columns of $M$
+on $E$ form a basis, completing the induction.
+\end{proof}
+
+\begin{theorem}\label{thm:six}
+For every integer $r\ge2$ and ground size $n\ge r+2$, exactly six
+allowed $r$-edges are necessary and sufficient for
+$v(\B)>2^{n-r}$. In particular the minimum in Problem~5
+of~\cite{ES} is six for all $r\ge2$.
+\end{theorem}
+\begin{proof}
+Necessity follows from Lemmas~\ref{lem:coset} and~\ref{lem:dual}.
+For sufficiency choose a fixed core $C$ of $r-2$ vertices and
+a disjoint set $Q$ of four vertices. Take the six edges
+$C\cup P$ with $P\in\binom Q2$.
+Let $\F$ consist of every set containing $C$ and at least three
+vertices of $Q$, with all remaining coordinates free. Any pair
+shares $C$ and at least two vertices of $Q$, and hence one
+of the allowed edges. Its size is $5\cdot2^{n-r-2}>2^{n-r}$.
+\end{proof}
+For uniformity one, every admissible family is an ordinary
+intersecting family, so the complement-pair bound forbids any
+improvement over $1/2$. The 1990 result of F\H{u}redi, Griggs,
+Holzman and Kleitman~\cite{FGHK} gives binary representations
+for triple systems of maximum degree three; it treats a
+different generalization of the anticluster method.
+The printed nine-triple assertion accompanying Problem~5
+is also incorrect: $K_5^{(3)}$ with one edge deleted contains a
+six-edge configuration from Theorem~\ref{thm:six}, since one can
+choose the fixed core vertex outside the missing triple.
+
+\section{The pentagonal wheel and Problem 1}
+Let $W_5$ denote the graph on the five-vertex rim cycle and
+one hub adjacent to every rim vertex. Erd\H{o}s and S\'os
+state in Remark~4 of~\cite{ES}, p.~66, that its normalized value
+is $1/4$. This is false.
+
+\begin{theorem}\label{thm:wheel}
+For the pentagonal wheel, $v(W_5)=17$ on its six vertices,
+so $\mu(W_5)=17/64>1/4$.
+\end{theorem}
+\begin{proof}
+For the lower bound take the sixteen subsets containing the hub
+and at least three rim vertices, together with the whole rim
+without the hub. Any two hub-containing rows share a rim vertex,
+hence a spoke. Any hub-containing row intersects the whole rim
+in at least three vertices, which contain a rim edge because
+the independence number of $C_5$ is two.
+
+For the upper bound split the family into hub-containing rows
+(projected to the rim, called $X$) and hub-absent rows $Y$.
+The family $X$ is ordinarily intersecting, so it chooses at most
+one side of each of the $16$ complementary pairs of rim subsets.
+If $Y$ contains a row of size at most two, either no other row is
+possible or every row contains the same rim edge; the bound is
+then at most $16$. In the remaining case all $Y$ rows have size
+at least three.
+
+Label rim vertices by $\mathbb Z/5\mathbb Z$ and its edges by
+$e_i=\{i,i+1\}$. Every odd set $D$ of rim edges determines a
+unique unordered complementary cut whose monochromatic rim
+edges are exactly $D$. Indeed, one chooses one starting colour
+and propagates equal colours along edges in $D$, opposite
+colours along the other edges; the number of colour changes is
+even, and the only ambiguity is global colour exchange.
+
+For every proper row $A\in Y$, write $O=C_5\setminus A$ for the
+one or two omitted vertices. Associate the following odd
+defect sets:
+\[
+\begin{array}{c|c}
+ O&D\\ \hline
+ \{i\}&\{e_i\}\\
+ \{i,i+1\}&\{e_{i-1},e_i,e_{i+1}\}\\
+ \{i,i+2\}&\{e_{i-1},e_i,e_{i+2}\}.
+\end{array}
+\]
+Every edge of $D$ meets $O$, and no edge of the rim induced on $A$
+is monochromatic. Therefore neither side of this complementary
+cut contains a rim edge in its intersection with $A$. Neither
+side can occur in $X$ because $A$ lacks the hub.
+The three kinds of defect sets are respectively the five singleton
+edges, the five consecutive triples, and the five nonconsecutive
+triples of edges. The association is injective, since a nontrivial
+subset of $\mathbb Z/5\mathbb Z$ has five different translates.
+Hence at least $|Y|-1$ distinct complementary pairs are forbidden
+in $X$ (the whole rim is the only possible exception). This gives
+$|X|+|Y|\le16-(|Y|-1)+|Y|=17$.
+\end{proof}
+
+\begin{theorem}\label{thm:ten}
+A $K_4$-free graph exceeding $\mu=1/4$ must have chromatic
+number at least four and at least ten edges. Both bounds and the
+minimum vertex count six are attained by $W_5$.
+\end{theorem}
+\begin{proof}
+A three-colouring is a binary representation in rank two:
+assign the three distinct nonzero vectors of $\bbF_2^2$ to the
+three colours and apply Lemma~\ref{lem:coset}.
+(This also recovers the relevant part of Proposition~1 in
+\cite{ES}.)
+
+Suppose now that a $K_4$-free graph of at most nine edges is not
+three-colourable. A vertex-minimal non-three-colourable subgraph
+has minimum degree at least three, whence it has at most six
+vertices by double-counting incidences. On at most four vertices,
+minimum degree three would force a $K_4$.
+On five vertices the complement of such a graph has maximum
+degree one, hence is a matching plus isolates. Either that matching
+has at least two edges, giving a three-colouring, or the original
+graph contains a $K_4$.
+On six vertices the subgraph must be cubic. Its complement is a
+two-regular simple graph on six vertices, so is either a six-cycle
+or a disjoint union of two triangles. In the first case the
+complement has a perfect matching, giving three colour classes
+of size two in the original graph. In the second case the original
+graph is bipartite. This is a contradiction in every case.
+The wheel is $K_4$-free, has ten edges, and is four-chromatic
+because the odd rim needs at least three colours distinct from
+the hub's. Theorem~\ref{thm:wheel} gives strict improvement. A graph on at most five vertices has at most ten edges, and equality would contain a $K_4$, so six is also the minimum number of vertices.
+\end{proof}
+
+\paragraph{Accumulation at the lower endpoint.}
+For any odd rim length $m\ge5$, the same majority-plus-rim construction gives
+$\mu(W_m)\ge1/4+2^{-(m+1)}$. Every vertex deletion from this wheel is
+three-colourable (delete the hub, or take a cone over a path).
+Take an upward-closed optimal family, with Boolean indicator $f$ on
+the $(m+1)$-cube. Let $I_v=\Pr(f(x)\ne f(x\oplus\{v\}))$ be
+its uniform coordinate influence. Monotonicity gives
+$\Pr(f=1\mid v=0)=\mu(W_m)-I_v/2$, a weak family on the deleted
+graph. Thus $\mu(W_m)-1/4\le I_v/2$ for every vertex $v$.
+Parseval at level one gives $\sum_v I_v^2\le4\operatorname{Var}(f)\le1$,
+so $\mu(W_m)\le1/4+1/(2\sqrt{m+1})$. Hence infinitely many distinct
+normalized values accumulate at $1/4$ from above. This does not prove
+density of the whole interval.
+
+\section{Approaching the upper endpoint of Problem 1}
+The sharp upper bound $\mu(G)\le5/16$ when $\chi(G)\le4$
+was already proved in Proposition~1 of~\cite{ES}.
+The following shows that restricting to $K_4$-free graphs does
+not improve the supremum.
+
+\begin{theorem}
+The supremum of $\mu(G)$ over all finite four-chromatic
+$K_4$-free graphs is $5/16$.
+\end{theorem}
+\begin{proof}
+Let four independent classes each have size $m$. On cross pairs
+place edges independently with probability $p=m^{-9/20}$.
+Set $t=\lceil m^{49/100}\rceil$.
+We show by the asymmetric Lov\'asz local lemma that for all
+large $m$, the resulting four-partite graph can be chosen with
+no $K_4$ and with an edge between every two $t$-subsets of
+different parts.
+
+The bad events are of two kinds: a specified transversal $K_4$,
+with probability $p^6$, and a specified empty $t\times t$
+rectangle, with probability at most $e^{-pt^2}$.
+Events depend only on their corresponding edge variables.
+A clique event has at most $6m^2$ clique neighbours, and a
+rectangle event at most $t^2m^2$ clique neighbours. The total
+number $R$ of rectangle events is at most $6m^{2t}$.
+Give clique events weight $x=2p^6$ and rectangle events weight
+$y=e^{-pt^2/2}$. Since $p t^2\asymp m^{53/100}$ whereas
+$\log R=O(m^{49/100}\log m)$, we have $Ry=o(1)$.
+Also $m^2x=o(1)$ and $t^2m^2 x=o(pt^2)$.
+Thus for clique events the product of the factors $1-x$, $1-y$
+over the dependent events is $1-o(1)$, while for rectangle
+events it is at least $e^{-o(pt^2)}$.
+For large $m$ these give precisely the local lemma inequalities
+$p^6\le x\prod(1-x_j)$ and
+$e^{-pt^2}\le y\prod(1-x_j)$, proving simultaneous avoidance.
+
+Call a subset of a part qualifying when its size is at least
+$\lceil(m+t)/2\rceil$. A uniform random subset qualifies with
+probability $q_m\to1/2$, since $t=o(\sqrt m)$; this follows
+from symmetry and the $O(m^{-1/2})$ bound on each binomial
+point probability. Consider all vertex subsets qualifying in at
+least three parts. Two such subsets qualify jointly in at
+least two different parts, and in each their intersection has
+at least $t$ points. By the rectangle property that common
+intersection contains an actual cross edge. The family therefore
+has normalized size $4q_m^3-3q_m^4\to5/16$.
+
+The graph is four-colourable by construction and cannot be
+three-colourable: in each part some colour has at least $m/3$
+vertices, so two parts have $t$ vertices of the same colour,
+contrary to the rectangle property. The prior upper bound from
+\cite{ES} completes the proof.
+\end{proof}
+This addresses the supremum, not density of all intermediate
+normalized values in Problem~1.
+
+\begin{theorem}
+A nonempty four-colourable graph has normalized value $5/16$ if and
+only if it contains a $K_4$. In particular the preceding supremum is
+never attained within the four-chromatic $K_4$-free class.
+\end{theorem}
+\begin{proof}
+Only necessity needs proof. A nonempty graph with at most three
+colours has normalized value $1/4$, so assume a proper colouring
+with four nonempty classes $C_1,\ldots,C_4$. Fix an optimal weak
+family $\F$ of normalized size $5/16$. For each base subset $X$,
+look at the labels $c\in\{0,1\}^4$ for which
+$X\mathbin{\triangle}\bigcup_{i:c_i=1}C_i$ belongs to $\F$.
+Any two such labels differ in at most two coordinates: in each
+class of differing labels their actual rows are disjoint, so their
+common edge requires at least two agreeing classes.
+
+A subset of the four-dimensional cube of diameter two has at most
+five members, and at equality is a Hamming ball of radius one.
+For the elementary equality proof, translate one label to zero.
+All other labels then have weight one or two. The weight-two
+supports are pairwise-intersecting pairs, hence form a substar or
+a triangle. Every weight-one support belongs to all of these pairs.
+Five members can therefore occur only with all four weight-one
+labels and no pairs, or with three pairs forming a star and its
+common weight-one label; these are exactly the balls. The class
+flips partition the cube on $V$ into 16-element orbits, so every
+orbit must attain equality. Thus for each $X$ its label set is the
+ball with a unique centre $z(X)\in\{0,1\}^4$. Flipping a whole
+class $C_i$ changes the centre by the corresponding unit vector.
+
+Let $I$ be any independent vertex subset. For any base $X$, the
+label balls at $X$ and at $X\triangle(V\setminus I)$ are disjoint:
+at a common label the two actual distinct rows would have
+intersection contained in $I$. Two radius-one balls in the
+four-cube are disjoint only when their centres have distance
+at least three. Complementing the whole ground flips all four
+centre bits. Consequently
+\[
+ d_{\rm H}\bigl(z(X),z(X\triangle I)\bigr)\le1.
+\]
+For a fixed colour class $C_i$, all its subsets are independent.
+The centre images obtained by varying that class are thus of
+diameter at most one and include $z(X)$ and $z(X)+e_i$, where
+$e_i$ is the $i$th unit bit. They can contain only these two
+centres; every other centre coordinate remains unchanged.
+It follows that $z_i$ depends only on the vertex bits in class
+$C_i$. It is nonconstant because flipping all of $C_i$ changes
+that bit.
+
+Choose in each class a vertex $v_i$ pivotal for its centre bit
+at some local input (such a coordinate exists by nonconstancy).
+The four local inputs may be combined into one base subset $X$,
+as the centre coordinates depend on separate classes. If some
+$v_i,v_j$ are nonadjacent, their pair is independent and flipping
+it at this input changes both centre bits, contradicting the
+distance bound just proved. Thus the four pivotal vertices form
+a $K_4$, proving necessity.
+\end{proof}
+
+
+
+\section{Critical graphs: the minimum nonstandard example in Problem 4}
+Throughout this section the graph is nonempty and the ground is fixed.
+Erd\H{o}s and S\'os~\cite{ES}, p.~68, call a graph critical from above
+(resp. from below) if adding any missing ordinary edge (resp. deleting any
+present edge) strictly increases (resp. decreases) $v(G)$.
+Their Problem~4 asks for general characterizations, and for the smallest
+nonstandard example. We settle the latter question.
+
+\begin{theorem}
+The pentagonal wheel on its six vertices is critical in both senses:
+its maximum is 17, every single-edge deletion has maximum 16,
+and every single-edge addition has maximum 20. Among nonempty graphs
+with fewer than ten edges there is no nonstandard example of either
+notion: an above-critical graph must be complete multipartite on its
+ground, and a below-critical graph must be a clique on its support.
+In particular six vertices and ten edges are the respective minima for
+a nonstandard example, even one critical in both senses.
+\end{theorem}
+\begin{proof}
+The value 17 was proved above. Deleting a rim edge leaves a cone over a
+path, hence a three-colourable graph. Deleting a spoke permits its rim
+endpoint to receive the hub's colour and the four other consecutive rim
+vertices to receive two alternating colours. In either case there is
+still an edge, and by the binary three-colour representation the maximum
+is exactly 16. Any missing edge is a rim chord; its two endpoints, their
+common rim neighbour and the hub form a $K_4$ after addition, giving
+20 members by the three-out-of-four construction. The chorded rim is
+three-colourable because it is 2-degenerate, so the resulting graph is
+four-colourable. The four-colour bound $5/16$ gives equality. The wheel
+is neither a complete multipartite graph nor a clique on its support.
+
+For the universal minimality, every graph with at most nine edges is
+four-colourable: otherwise a vertex-critical non-four-colourable
+subgraph would have at least five vertices of degree at least four,
+requiring at least ten edges. By the ten-edge minimum above, a
+$K_4$-free such graph is three-colourable, hence has normalized value
+$1/4$. If it contains a $K_4$, its normalized value is $5/16$ by the
+four-colour bound and the four-clique witness. Fix a proper colouring
+with respectively at most three or at most four colours. Adding a
+missing cross-class edge maintains this same upper bound, which was
+already attained. An above-critical graph must therefore have all
+cross-class edges, and so is complete multipartite. A $K_4$-free graph
+with at least two edges retains normalized value $1/4$ when an edge is
+deleted; a graph containing $K_4$ and any additional edge retains
+normalized value $5/16$ when an edge outside that clique is deleted.
+This leaves only the cliques $K_2$ and $K_4$ on their support as possible
+below-critical examples of size at most nine. On at most five vertices
+the only graph of more than nine edges is the standard $K_5$. This proves
+both minima. Isolated padding is not used in the upper-criticality
+claim for the wheel, since the ground is fixed in that definition.
+\end{proof}
+
+\section{The proposed identification in Problem 6}
+Problem~6 in~\cite{ES}, p.~68, asks to characterize the largest
+$r$-uniform hypergraphs on $n$ vertices with $\mu=2^{-r}$, and proposes
+that these should be the extremal hypergraphs avoiding $K_{r+2}^{(r)}$.
+We disprove this proposed identification uniformly in all ranks
+$r\ge3$ and all sufficiently large grounds; we do not determine the
+actual largest hypergraphs with $\mu=2^{-r}$.
+
+\begin{theorem}\label{thm:P6}
+Let $r\ge3$ and $n\ge r+8$. There exists a $K_{r+2}^{(r)}$-free
+$r$-uniform hypergraph $H$ on $n$ vertices with strictly more edges
+than every $r$-uniform hypergraph $G$ on the same ground with
+$\mu(G)=2^{-r}$. In fact, writing $m=n-r+2$, every such $G$ satisfies
+\[
+ |G|\le\frac{2m}{3(m-1)}\binom nr,
+ \qquad |H|\ge\frac34\binom nr.
+\]
+\end{theorem}
+\begin{proof}
+For every $(r-2)$-set $R$, form the ordinary graph link
+$G_R=\{Q\in\binom{[n]\setminus R}2:R\cup Q\in G\}$.
+Each such link is $K_4$-free; otherwise the six allowed edges over its
+four-clique with common core $R$ give precisely the six-edge witness of
+Problem~5. The weak family consisting of all subsets containing $R$ and
+at least three of those four vertices has $5\cdot2^{n-r-2}$ members,
+contrary to $\mu(G)=2^{-r}$. By Tur\'an's theorem,
+$|G_R|\le m^2/3$. Double-counting pairs $(R,E)$ with $R\subset E\in G$
+and $|R|=r-2$ gives
+\[
+ \binom r2 |G|\le \binom n{r-2}\frac{m^2}{3},
+\]
+which is the stated bound by the standard binomial identity.
+
+For the comparison graph, order the ground and independently colour
+all vertices red or blue with equal probabilities. Keep an $r$-set as
+an edge if its three least vertices are not monochromatic. Each edge
+candidate is kept with probability $3/4$, so some colouring yields
+at least $(3/4)\binom nr$ edges. Every $r+2$-set contains a monochromatic
+triple among its first five vertices. Extend this triple by the remaining
+$r-3$ vertices after those first five, obtaining a missing $r$-edge.
+Thus the constructed $H$ is $K_{r+2}^{(r)}$-free in every colouring.
+Since $m\ge10$, we have $2m/(3(m-1))<3/4$, giving the strict
+comparison and disproving the proposed identification.
+\end{proof}
+For $r=3$ the comparison construction is simply the nonmonochromatic
+triple system. There is even a small instance: the balanced
+three-plus-three colouring on six vertices gives 18 edges and no
+$K_5^{(3)}$, while the link bound yields at most 16 edges for any
+kernel-extremal three-graph on that ground. We make no claim of the
+exact maximum in the first question of Problem~6.
+
+\section*{Scope and verification}
+The mathematical proofs above are self-contained except the
+explicitly credited prior upper bound and standard facts
+(local lemma, binomial anti-concentration, Tur\'an's theorem). A separate private
+Lean development certifies the literal weak intersection
+predicate, binary anticluster construction, universal five-edge
+bound and sharp six-edge witness, the actual pentagonal wheel
+(with a separate finite anticluster certificate of its exact value),
+and the general ten-edge minimality statement. The extended source
+additionally targets literal wheel criticality and the strict
+clique-free comparison in Problem~6. We do not describe these
+extended declarations as checked until their independent replay is
+complete. The limiting $5/16$ construction and the other-than-standard
+critical-graph minimum are mathematical arguments unless separately
+listed in the verification receipt. The general four-colour equality characterization is mathematical unless separately listed there. No result on the remaining
+questions in Problems~2--3 or~7--8 is claimed, nor a classification
+of all extremizers or critical graphs. This manuscript was developed with substantial AI assistance; our bounded literature check is not a guarantee of priority.
+
+\begin{thebibliography}{9}
+\bibitem{ES} P. Erd\H{o}s and V. T. S\'os,
+Problems and results on intersections of set systems of structural
+type, \emph{Utilitas Mathematica} \textbf{29} (1986), 61--70.
+\url{https://www.renyi.hu/~p_erdos/1986-14.pdf}.
+\bibitem{GW} J. R. Griggs and R. W. Walker,
+Anticlusters and intersecting families of subsets,
+\emph{J. Combin. Theory Ser. A} \textbf{51} (1989), 90--103.
+\url{https://doi.org/10.1016/0097-3165(89)90079-4}.
+\bibitem{FGHK} Z. F\H{u}redi, J. R. Griggs, R. Holzman,
+and D. J. Kleitman,
+Representations of families of triples over GF(2),
+\emph{J. Combin. Theory Ser. A} \textbf{53} (1990), 306--315.
+\url{https://doi.org/10.1016/0097-3165(90)90062-2}.
+\end{thebibliography}
+\end{document}

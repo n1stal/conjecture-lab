@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\title{Improved degree thresholds for disjoint maximal independent sets}
+\author{Jaime Nistal \and Codex (OpenAI)}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s, Hobbs and Payan (1982) obtained a minimum-degree threshold of the form $n-O(\sqrt n)$ guaranteeing two disjoint inclusion-maximal independent sets, and explicitly questioned whether the power $1/2$ was best possible. We show it is not: every nonempty graph with minimum degree greater than $n-n^{4/7}$ has two such sets. Conversely, for every sufficiently large order $n$ we construct a graph of minimum degree at least $n-O(n^{8/13})$ with no two disjoint maximal independent sets, improving their obstruction with exponent $2/3$. The upper bound uses the intersection points of three independently sampled maximal cliques in the complement; the lower construction uses a line-graph core and two scales of auxiliary modes. We also show that the optimal degree exponent exists. Its exact value is not determined.
+\end{abstract}
+
+\section{The historical question and equivalent formulation}
+All graphs are finite and simple. Here a \emph{maximal} clique or independent set is maximal by inclusion, not necessarily of maximum cardinality. Erd\H{o}s, Hobbs and Payan~\cite[p.~60]{EHP} showed that minimum degree greater than $n-\sqrt{6n}+2$ guarantees two disjoint maximal independent sets. Immediately after the corollary they suggested that the power $1/2$ was not the correct one. They gave an obstruction with degree deficit of order $n^{2/3}$. Our result confirms that their sufficient power can be increased and their example improved; we do not claim to determine the optimal power. The earlier conjecture about all regular graphs, also discussed in their paper, had already been disproved.
+
+It is convenient to take complements. For a graph $H$ on $N\ge1$ vertices let $D=\Delta(H)+1$ be its largest closed-neighborhood size. Say that $H$ has the \emph{intersection property} if every two inclusion-maximal cliques have nonempty intersection. In $G=H^c$ this is exactly the nonexistence of two disjoint inclusion-maximal independent sets, and $D=N-\delta(G)$.
+\begin{theorem}\label{thm:main}
+If $H$ has the intersection property, then $N^4\le D^7$. Conversely, for all sufficiently large $N$ there is such a graph on $N$ vertices with $D\le C N^{8/13}$, where $C$ is an absolute constant.
+\end{theorem}
+The first part yields the stated sufficient minimum degree $\delta(G)>N-N^{4/7}$ without an unspecified lower-order term. The second part provides obstructions with $\delta(G)\ge N-CN^{8/13}$. Thus the two powers bracket but need not equal the threshold exponent.
+
+\section{Triangle closure of maximal cliques}
+Let $\mathcal C$ be the finite set of maximal cliques of an intersection-property graph $H$. For any probability law $P$ on $\mathcal C$, set
+\[
+ p=\max_{v\in V(H)}\Prob_{A\sim P}(v\in A).
+\]
+Fix a symmetric choice $x(A,B)\in A\cap B$ for every pair of maximal cliques; this includes $A=B$. Independently sample $A,B,C$ from $P$. The set of their three pair-intersection witnesses
+\[
+ \{x(A,B),x(B,C),x(C,A)\}
+\]
+is a clique, since each pair of points belongs to one of the sampled cliques. Extend it deterministically to a maximal clique, and let $P'$ be the induced law. Write $p'$ for its largest vertex marginal.
+
+For each vertex $v$, let $R_v(A,B)$ be the symmetric relation $x(A,B)\in N_H[v]$ on sampled cliques. Its probability on an independent pair is
+\[
+ q_v=\Prob(R_v(A,B))\le\sum_{x\in N_H[v]}\Prob(x\in A\cap B)\le Dp^2.
+\]
+If the new maximal clique contains $v$, all three pair-witnesses belong to its closed neighborhood. Thus its marginal at $v$ is at most the triangle probability of the relation $R_v$.
+
+\begin{lemma}\label{lem:triangle}
+For a symmetric relation $R$ (loops permitted) on a finite probability space, if $A,B,C$ are independent samples and $q=\Prob(R(A,B))$, then
+\[
+ \Prob(R(A,B),R(B,C),R(C,A))\le q^{3/2}.
+\]
+\end{lemma}
+\begin{proof}
+Index the sample values by $i$ with probabilities $p_i$. Put $M_{ij}=\sqrt{p_i p_j}\,\mathbf1_{R(i,j)}$. Then $\|M\|_F^2=q$, and symmetry gives the triangle probability as $\sum_{i,j}(M^2)_{ij}M_{ij}$. By Cauchy--Schwarz this is at most $\|M^2\|_F\|M\|_F$. Entrywise Cauchy--Schwarz gives
+\[
+ (M^2)_{ij}^2\le(\sum_k M_{ik}^2)(\sum_k M_{kj}^2),
+\]
+and summing yields $\|M^2\|_F\le\|M\|_F^2$. This proves the assertion, including repeated sample values and zero probabilities.
+\end{proof}
+Combining the lemma with the preceding construction gives the iterative inequality
+\begin{equation}\label{eq:closure}
+ p'\le D^{3/2}p^3,\qquad (p')^2\le D^3p^6.
+\end{equation}
+In particular no law on the maximal cliques can have $p<D^{-3/4}$. Otherwise iterating~\eqref{eq:closure} gives a sequence of marginals tending to zero, since with $\theta=D^3p^4<1$ the squared marginals decrease geometrically by at least a factor $\theta$. But every sampled maximal clique is nonempty, so the sum of the $N$ vertex marginals is at least one and the maximum is always at least $1/N$.
+
+Choose initially a uniformly random vertex of $H$ and deterministically a maximal clique containing it. If that clique contains $v$, the starting vertex belongs to $N_H[v]$, so its law has $p\le D/N$. Consequently
+\[
+ D^{-3/4}\le D/N,
+\]
+which is precisely $N^4\le D^7$. This proves the upper part of Theorem~\ref{thm:main}. The intermediate fractional-marginal observation is a slightly stronger formulation of the same argument.
+
+\section{A two-scale construction}
+Fix integer $t\ge3$ and put $m=t^5$, $h=t^8$. We use the following disjoint vertex banks. Their ordered indexing, including repeated labels, simplifies the exact description and yields the same exponents as unordered indexing.
+\begin{itemize}
+\item A label set $L$ of size $m$ and, for each $i\in L$, a private group $P_i$ of $h$ vertices.
+\item A pair vertex $x_{ij}$ for every ordered pair $(i,j)\in L^2$, including $i=j$. Write $\{i,j\}$ for its endpoint label set.
+\item Two types of modes: partition $L$ into $t^2$ small chunks of size $t^3$, and also into $t$ large chunks of size $t^4$. For each small chunk use a mode of all pair vertices having at least one endpoint in that chunk. For every ordered triple of large chunks (repetitions allowed) use a mode of all pairs whose two endpoint labels are in their union. Let $\mathcal Q$ be the indexed list of these $b=t^2+t^3\le2t^3$ modes.
+\item An auxiliary bank $Y$ with a vertex $y_{Q,i}$ for each $(Q,i)\in\mathcal Q\times L$, and $z_{Q,R}$ for each ordered $(Q,R)\in\mathcal Q^2$.
+\end{itemize}
+For a pair vertex $x$, let $x\in Q$ mean that the mode contains it. The modes themselves need not be cliques. Define adjacency in the actual simple graph as follows, always between distinct vertices.
+\begin{enumerate}
+\item Each $P_i$ is a clique, and different private groups are anticomplete. A vertex of $P_i$ is adjacent to every pair vertex with endpoint $i$ and every $y_{Q,i}$, and to no other vertices outside $P_i$.
+\item Pair vertices are adjacent exactly when their endpoint label sets intersect.
+\item The entire bank $Y$ is a clique.
+\item A pair vertex $x$ is adjacent to $y_{Q,i}$ exactly when $x\in Q$ or $i$ is an endpoint of $x$. It is adjacent to $z_{Q,R}$ exactly when $x\in Q$ or $x\in R$.
+\end{enumerate}
+There are no other edges.
+
+\subsection*{All maximal cliques intersect}
+Every private vertex in $P_i$ has closed neighborhood
+\[
+ C_i=P_i\cup\{x_{ab}:i\in\{a,b\}\}\cup\{y_{Q,i}:Q\in\mathcal Q\}.
+\]
+It is a clique, so every maximal clique containing any private vertex is exactly $C_i$. Any two such cliques intersect at a pair vertex connecting their labels (including a repeated label for equal cliques).
+
+Every clique of pair vertices is contained in some mode. Indeed a pairwise intersecting family of one- or two-element label sets either has a common label or consists of pairs from three labels. To see the latter, if there is no common label, take an intersecting pair $\{a,b\},\{b,c\}$ with $a,b,c$ distinct and a third pair avoiding $b$. This third pair must be $\{a,c\}$. Any label set of size at most two meeting these three is one of the three pairs. Thus in the common-label case a small-chunk mode suffices; in the triangle case take the large chunks of its three labels. The empty clique is contained in any mode.
+
+Now let $K$ be any maximal clique without private vertices. Choose a mode $Q$ containing its pair-vertex portion. All $y_{Q,i}$ and all $z_{Q,R},z_{R,Q}$ are adjacent to each pair vertex of $K$ and to its auxiliary portion. Maximality therefore forces every such auxiliary vertex into $K$. In particular $K$ intersects every $C_i$ at $y_{Q,i}$; two private-free maximal cliques using modes $Q,R$ share $z_{Q,R}$. This reasoning includes cliques having empty pair portion. Hence all actual maximal cliques intersect, not only the designated ones.
+
+\subsection*{Order and closed degrees}
+A small-chunk mode contains at most $2t^3m=2t^8$ ordered pair vertices. A large-chunk triple mode contains at most $(3t^4)^2=9t^8$. All auxiliary vertices together number
+\[
+ |Y|=bm+b^2\le2t^8+4t^6\le6t^8.
+\]
+Each closed neighborhood has size at most $30t^8$: a private vertex uses its private group, an endpoint star of size at most $2m$, and one column of $b$ auxiliary vertices; a pair vertex uses at most two private groups, two endpoint stars, and $Y$; a $y_{Q,i}$ uses $Y$, its private group, a mode and an endpoint star; a $z_{Q,R}$ uses $Y$ and at most two modes. These estimates give the bound for every vertex type, even when indexing labels or modes repeat. The graph's order is
+\[
+ N_t=t^{13}+t^{10}+bm+b^2=t^{13}+O(t^{10}).
+\]
+In particular $D\le30t^8=O(N_t^{8/13})$ along the full integer parameter sequence.
+
+For every sufficiently large $N$, take the unique $t$ with $N_t\le N<N_{t+1}$. The order $N_t$ is a strictly increasing polynomial in $t$ with $N_{t+1}-N_t=O(t^{12})$. Add $N-N_t$ vertices to the private groups, as equally as possible, with exactly the same group adjacencies. Each group grows by $O(t^7)$; every neighborhood uses at most two private groups, so the maximum closed degree remains $O(t^8)$. The maximal-clique argument is unchanged. Since $N\ge t^{13}$ this establishes the all-order lower direction of Theorem~\ref{thm:main}.
+
+\section{The exponent exists, but its value remains open}
+Let $a(D)$ be the largest possible order of a nonempty graph with the intersection property and maximum closed-neighborhood size at most $D$. The upper theorem makes it finite, and it is nondecreasing. For two such graphs take their strong graph product, equivalently the simple graph whose reflexive adjacency is coordinatewise reflexive adjacency. Any maximal clique of the product is the product of maximal cliques: its coordinate projections are cliques, their product extends it, and maximality forces equality and maximal projections. The product therefore retains pairwise intersection. The orders multiply, and so do the maximum closed-neighborhood sizes. Thus
+\[
+ a(D_1D_2)\ge a(D_1)a(D_2).
+\]
+It follows that $\lim_{D\to\infty}\log a(D)/\log D$ exists and equals the supremum of the ratio for integers $D\ge2$: for fixed $d\ge2$ and $j=\lfloor\log D/\log d\rfloor$, monotonicity and the product rule give $a(D)\ge a(d)^j$, establishing the lower limit; the upper limit is immediate. The two constructions above show
+\[
+ \frac{13}{8}\le\lim_{D\to\infty}\frac{\log a(D)}{\log D}\le\frac74.
+\]
+The exact exponent remains unresolved. In particular no fixed leading constant for $a(D)$ is asserted.
+
+\section*{Scope, provenance and verification}
+We credit the original question and earlier threshold and examples to Erd\H{o}s, Hobbs and Payan~\cite{EHP}. Other prior work on independent domination and fractional idomatic numbers concerns related parameters; a bounded priority search has not located these precise improved power bounds, but cannot certify their novelty. The research was conducted with AI assistance. The companion Lean proof verifies the actual finite simple-graph upper theorem, its complement formulation, and the explicit ordered-index obstruction family in both graph forms. All four terminal declarations depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; exact replay receipts accompany the source. The all-order interpolation, fractional-marginal strengthening and exponent-existence statements above are mathematical supplements, not distinct machine-checked endpoints. This answers the printed qualitative nonsharpness question, not the exact threshold exponent or the already-refuted old regular-graph conjecture. Independent internal review does not replace external mathematical peer review.
+
+\begin{thebibliography}{9}
+\bibitem{EHP} P. Erd\H{o}s, A. M. Hobbs, C. Payan, \emph{Disjoint cliques and disjoint maximal independent sets of vertices in graphs}, Discrete Math. \textbf{42} (1982), 57--61, especially pp.~60--61. \href{https://doi.org/10.1016/0012-365X(82)90053-X}{DOI}.
+\end{thebibliography}
+\end{document}

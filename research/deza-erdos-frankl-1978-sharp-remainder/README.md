@@ -1,0 +1,7 @@
+# The remainder in the Deza–Erdős–Frankl local intersection bound is necessary
+
+**Jaime Nistal, December 2026.** [Research manuscript](papers/paper.pdf) · [LaTeX source](papers/paper.tex) · [Formal statement and scope](STATEMENTS.md) · [Credit and disclosure](CREDITS.md).
+
+Deza, Erdős and Frankl (1978) conjectured in Remark 4 that the remainder in their local pair-intersection product theorem could be omitted. Explicit actual set families disprove this for every number of allowed cardinalities r≥1, already at q=2 and k=2r+2 on all sufficiently large even ground orders. The excess has sharp order n^(r−1). For k=4, L={2}, the exact maximum is n−1 for every n≥193. The published theorem with remainder remains valid; the formal package does not claim its upper bound as a new theorem.
+
+Run `python3 verify.py --audit-only` for distribution integrity without Lean. For an independent replay start from a clean extraction, install the pinned elan toolchain and Lake dependencies (`lake update`, `lake exe cache get`), then run `python3 verify.py`. Alternatively specify `--packages /path/to/.lake/packages --lean /path/to/lean`. No local project OLean cache is needed. All fourteen fresh module receipts and eight exact standard-axiom endpoint lists are included. This is a research manuscript and proof-assistant artifact, not journal publication, human peer review, or certification of priority.

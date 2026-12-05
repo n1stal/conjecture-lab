@@ -1,0 +1,17 @@
+name = "ErdosHanani1962"
+version = "0.1.0"
+defaultTargets = ["EH1962Final"]
+srcDir = "source"
+
+[leanOptions]
+maxHeartbeats = 12000000
+maxRecDepth = 16000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "EH1962Final"
+roots = ["EH1962Base", "EH1962Sequence", "EH1962Cesaro", "EH1962OddCluster", "EH1962Dominance", "EH1962Final"]

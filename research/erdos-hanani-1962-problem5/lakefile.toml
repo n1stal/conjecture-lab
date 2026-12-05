@@ -1,0 +1,17 @@
+name = "ErdosHanani1962"
+version = "0.1.0"
+defaultTargets = ["EH1962P5Final"]
+srcDir = "source"
+
+[leanOptions]
+maxHeartbeats = 12000000
+maxRecDepth = 16000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "EH1962P5Final"
+roots = ["EH1962Base", "EH1962P5Schedule", "EH1962P5Descriptive", "EH1962P5RowsArithmetic", "EH1962P5RowsMass", "EH1962P5Rows", "EH1962P5Code", "EH1962P5SystemBase", "EH1962P5System", "EH1962P5PairCore", "EH1962Cesaro", "EH1962P5PairBalance", "EH1962P5PairLimits", "EH1962P5Pairs", "EH1962P5CategoryBalance", "EH1962P5CategoryWeights", "EH1962P5CategoryPadding", "EH1962P5Category", "EH1962P5Final"]

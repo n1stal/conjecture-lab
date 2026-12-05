@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{The sharp centroid radius of nonseparable distance-product lemniscates}
+\author{Jaime Nistal\qquad Codex (OpenAI)}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s asked whether a planar filled polynomial lemniscate is contained in the disk of radius 2 about the mean of its roots when no line separates its components. The connected case was known. A recent dimension-independent projection reduction of Ferudun leaves open the best radius at every fixed degree $n\ge3$. We prove that this radius is exactly $2^{1-1/n}$, in every real normed space and under the weaker hypothesis of nonseparability by continuous linear hyperplanes. The sharp examples in every degree are collinear monic Chebyshev configurations. In strictly convex norms these are the only equality cases. The main step is a finite-dimensional scalar optimization: a repeated root can be split, and an unsaturated critical value can be varied by an inward polynomial perturbation. Both operations strictly improve the outer endpoint, so a maximizer is forced to be Chebyshev.
+\end{abstract}
+
+\section{Historical question and statement}
+For a monic complex polynomial $p(z)=\prod_{i=1}^n(z-z_i)$, Erd\H{o}s asked in 1976~\cite[p.~351, Section~5]{Erdos} whether the filled unit lemniscate lies in the radius-2 disk about the mean $n^{-1}\sum_i z_i$ if no line separates its components. Pommerenke had previously established the connected case~\cite{Pom1,Pom2}. We use the usual nonseparability convention of Goodman and Goodman~\cite{Goodman}: a separating line must avoid the entire set and place points on both sides, hence separate it into two nonempty groups of components. Our theorem addresses the literal closed unit sublevel convention of Erd\H{o}s's survey.
+
+The same geometric question has a higher-dimensional formulation: for $x_i\in\R^m$, consider the set where the product of the Euclidean distances to the $x_i$ is at most one. It is Problem 4.23 in Hayman's collection (see Hayman and Lingham~\cite{Hayman}). Ferudun~\cite{Ferudun} recently gave an orthogonal-projection reduction from connected sets in every Euclidean dimension to the real-rooted planar case. His Question 1.4 explicitly asks whether the best radius around the centroid equals $2^{1-1/n}$ for every $n$, reporting the cases $n\le2$ and numerical evidence for $n\le12$. We credit his projection reduction and collinear lower examples. Our contribution is the sharp scalar endpoint theorem for all degrees, addressing that question in full, together with the nonseparability extension in every real normed space.
+
+For a real normed space $X$ of positive dimension, define
+\[
+E=\left\{x\in X:\prod_{i=1}^n\|x-x_i\|\le1\right\},\qquad
+b=\frac1n\sum_{i=1}^n x_i,\qquad R_n=2^{1-1/n}.
+\]
+Say that $E$ is \emph{nonseparable} if no affine hyperplane of the form $\{x:\ell(x)=t\}$, for a nonzero continuous real linear functional $\ell$, avoids $E$ while leaving points on both sides. Equivalently, each continuous real linear image $\ell(E)$ is an interval (not necessarily closed). In particular every connected $E$ is nonseparable.
+
+\begin{theorem}
+Let $n\ge1$ and $x_1,\dots,x_n\in X$, with repetitions allowed. If $E$ is nonseparable, then
+\[
+ E\subseteq\{x:\|x-b\|\le R_n\}.
+\]
+The bound is attained in every degree and every real normed space of positive dimension by a connected example. If the norm is strictly convex, equality at a point is possible precisely for configurations
+\[
+x_i=b+R_n\cos\left(\frac{(2i-1)\pi}{2n}\right)e,\qquad i=1,\dots,n,
+\]
+up to permutation, for a unit vector $e$.
+\end{theorem}
+
+The scalar step below uses elementary real polynomial theory, compactness, and the standard Chebyshev alternation theorem. The inward perturbation avoids any global continuation of critical values.
+
+\section{The sharp scalar endpoint}
+
+\begin{lemma}
+Let $q(t)=\prod_{i=1}^n(t-r_i)$ be a monic real-rooted polynomial, let $m=n^{-1}\sum_i r_i$, and suppose $|q(t)|\le1$ throughout the interval from its smallest to its largest root. Then
+\[
+\{t\in\R:|q(t)|\le1\}\subseteq [m-R_n,m+R_n].
+\]
+Equality at either endpoint holds if and only if $q(t)=T_n((t-m)/R_n)$, where $T_n$ is the Chebyshev polynomial of the first kind.
+\end{lemma}
+\begin{proof}
+Translate so that $m=0$. The case $n=1$ is immediate; assume $n\ge2$. Write the roots in nondecreasing order. The whole real unit sublevel is an interval $[A,B]$: it contains the root hull by hypothesis, and on each of the two exterior rays the modulus increases strictly with distance from the hull (all factors have the same sign). The endpoints satisfy
+\[
+A<r_1,\qquad B>r_n,\qquad q(A)=(-1)^n,\qquad q(B)=1.
+\]
+
+\paragraph{A maximum exists.}
+The classical monic Chebyshev minimax estimate on $[A,B]$ is
+\[
+1\ge\|q\|_{[A,B]}\ge \frac{(B-A)^n}{2^{2n-1}},
+\]
+so $B-A\le2R_n$. Since the mean zero belongs to the root hull, every root and both endpoints lie in $[-2R_n,2R_n]$. The set of feasible ordered centered root vectors is closed in this compact box: the sum and all root-order inequalities are closed, and the condition $|q|\le1$ on the root hull passes to a limit by continuity (for each point in the limiting hull, choose points of the converging hulls tending to it). The right endpoint $B$ is continuous in the root vector. Indeed the root of $q(B)=1$ exterior to the hull is unique and strictly monotonic there; for sufficiently small perturbations any two nearby exterior points bracketing that root continue to bracket it. Thus $B$ attains a maximum on the nonempty feasible compact set.
+
+\paragraph{A maximizing polynomial has no repeated root.}
+Suppose $r$ is repeated, so $q(t)=(t-r)^2h(t)$. Replace two of the copies of $r$ by $r-\epsilon$ and $r+\epsilon$, preserving monicity, real-rootedness, and the mean, to obtain
+\[
+q_\epsilon(t)=\big((t-r)^2-\epsilon^2\big)h(t).
+\]
+Choose $\epsilon>0$ so small that both new roots lie in $(A,B)$ and $\epsilon^2\max_{[A,B]}|h|<1$. If $(t-r)^2\ge\epsilon^2/2$, then $|(t-r)^2-\epsilon^2|\le(t-r)^2$, hence $|q_\epsilon(t)|\le|q(t)|\le1$. Otherwise $|q_\epsilon(t)|\le\epsilon^2|h(t)|<1$.
+Thus the perturbed polynomial is feasible on the whole old interval. But $h(B)>0$ and, taking $\epsilon<B-r$, we have $0<q_\epsilon(B)=1-\epsilon^2h(B)<1$. Its right endpoint is strictly greater than $B$, a contradiction.
+
+\paragraph{Every critical value of a maximizing polynomial has modulus one.}
+For simple real roots $r_1<\cdots<r_n$, the critical points are distinct real numbers $c_1<\cdots<c_{n-1}$, one in each consecutive root gap, by Rolle's theorem and the degree of $q'$. Write $v_i=q(c_i)$ and $s_i=(-1)^{n-i}$. Then $0<s_iv_i\le1$.
+
+Suppose for contradiction that $|v_i|<1$ for some $i$. Let
+\[
+L_j(t)=\prod_{k\ne j}\frac{t-c_k}{c_j-c_k}
+\qquad (1\le j\le n-1)
+\]
+be the Lagrange basis at the critical points. At $B$ every numerator is positive, while exactly $n-1-i$ denominator factors of $L_i(B)$ are negative. Consequently $s_iL_i(B)<0$. For sufficiently small fixed $\eta>0$, the polynomial
+\[
+g=s_iL_i-\eta\sum_{j\ne i}s_jL_j
+\]
+has degree at most $n-2$ and $g(B)<0$. Moreover $q(c_j)g(c_j)<0$ for every $j\ne i$.
+
+Choose a closed interior interval $[l,u]\subset(A,B)$ containing all the roots strictly inside it. Every $t\in[l,u]$ with $|q(t)|=1$ is an interior local extremum of $q$, hence is one of the $c_j$; it cannot be $c_i$. Therefore $q(t)g(t)<0$ at every such point. On the compact set
+\[
+K=\{t\in[l,u]:q(t)g(t)\ge0\},
+\]
+we have $\max_K|q|<1$, if $K$ is nonempty; use the bound zero if it is empty. Choose $\epsilon>0$ small enough that $\epsilon\max_{[l,u]}|g|$ is less than both one and the resulting positive slack. At points of $K$ the triangle inequality gives $|q+\epsilon g|\le1$. At points outside $K$ the two summands have opposite signs and each has modulus at most one, so again their sum has modulus at most one.
+
+Now $q_\epsilon=q+\epsilon g$ is monic with unchanged coefficient of degree $n-1$, hence unchanged root mean. For small enough $\epsilon$ its $n$ simple real roots persist inside $(l,u)$: choose disjoint small intervals around the old simple roots and preserve the opposite endpoint signs on each. This supplies $n$ distinct real roots by the intermediate value theorem, which are all the roots by degree. Thus $q_\epsilon$ is feasible on its root hull. Since $g(B)<0$, for small $\epsilon$ we have $0<q_\epsilon(B)=1+\epsilon g(B)<1$; its new right endpoint must strictly exceed $B$. This contradicts maximality. Hence every critical magnitude equals one.
+
+\paragraph{Identify the maximizer.}
+At $A,c_1,\dots,c_{n-1},B$ there are $n+1$ alternating values $\pm1$. By classical monic Chebyshev alternation and uniqueness, $q$ is the appropriately monic scaled and translated Chebyshev polynomial for $[A,B]$. Its norm is one, so the half-length of $[A,B]$ is exactly $R_n$; by symmetry its root mean is the midpoint. Since that mean is zero, $B=R_n$ and $q(t)=T_n(t/R_n)$. Conversely this polynomial is feasible and attains that endpoint. As the argument applies to every maximizer, any feasible polynomial attaining $B=R_n$ is this Chebyshev polynomial. Reflecting $t\mapsto-t$, with multiplication by $(-1)^n$ to preserve monicity, gives the same bound and equality description at $A$.
+\end{proof}
+
+\section{Projection by a norming functional}
+\begin{proof}[Proof of Theorem 1]
+Fix $x\in E$, $x\ne b$. Hahn--Banach supplies a continuous real linear functional $\ell$ of norm one with $\ell(x-b)=\|x-b\|$. Its contraction property gives, for $y\in E$,
+\[
+\prod_{i=1}^n|\ell(y)-\ell(x_i)|\le\prod_{i=1}^n\|y-x_i\|\le1.
+\]
+Since $\ell(E)$ is an interval containing all the projected roots $\ell(x_i)$, the real monic polynomial $q(t)=\prod_i(t-\ell(x_i))$ satisfies the hypothesis of Lemma 2. Its root mean is $\ell(b)$; since $\ell(x)\in\ell(E)$, the lemma gives $\|x-b\|=\ell(x)-\ell(b)\le R_n$. The case $x=b$ is trivial. This also shows that an interval image for a single norming functional of $x-b$ suffices for the bound on that point.
+
+For sharpness, fix any unit vector $e$ and a norm-one functional $\ell$ with $\ell(e)=1$. Take the roots on the line $\R e$ with coordinates $r_i=R_n\cos((2i-1)\pi/(2n))$. Their mean is zero, and $\prod_i(t-r_i)=T_n(t/R_n)$ by monicity. The entire interval $[-R_n,R_n]e$ is in $E$; both its endpoints are at product level one. Moreover the norm-one line projection $P(y)=\ell(y)e$ sends every $y\in E$ into that interval. The path $(1-s)y+sP(y)$ from $y$ to its line projection stays in $E$ because, for every root $r_i e$ and $0\le s\le1$,
+\[
+\|(1-s)(y-r_i e)+sP(y-r_i e)\|\le\|y-r_i e\|.
+\]
+Thus this example is path-connected and achieves the bound. Indeed the two opposite endpoints show that no ball with any center and radius less than $R_n$ can cover it.
+
+For equality at $x$, Lemma 2 forces $q(t)=T_n((t-\ell(b))/R_n)$ and $\ell(x)=\ell(b)+R_n$. All projected factors $\ell(x)-\ell(x_i)$ are positive, and their product is one. Contracting each factor gives a product bounded above by one and below by one, so every factor is equal: $\ell(x-x_i)=\|x-x_i\|$. This is the complete equality condition in terms of the norm-one functional and projected Chebyshev pattern. In a strictly convex norm a norm-one functional is one on at most one unit vector: otherwise the midpoint of two distinct such vectors would have norm both at least one and strictly less than one. Since $\ell((x-b)/R_n)=1$, all normalized vectors $(x-x_i)/\|x-x_i\|$ equal $(x-b)/R_n$. Thus the $x_i$ are collinear on the line through $b$ and $x$, and the projected Chebyshev pattern is exactly the claimed physical configuration. Conversely the collinear examples attain equality.
+\end{proof}
+\begin{corollary}
+For monic degree-$n$ complex polynomials whose closed unit lemniscates cannot be separated by a line, the optimal centroid-containing disk radius is exactly $2^{1-1/n}$. Equality occurs exactly for translations and rotations, normalized to monic, of $T_n(z/2^{1-1/n})$. In particular the 1976 radius-2 question has an affirmative answer. For every Euclidean dimension, the exact radius in Ferudun's Question 1.4 equals the same value.
+\end{corollary}
+The higher-dimensional volume question in Hayman--Lingham Problem 4.23 is distinct; it was recently addressed by Goel~\cite{Goel}. The arbitrary disconnected covering-by-disks problem with a total radius budget is also distinct and not addressed here. The nonseparability assumption is essential for the present statement: two distant roots already violate a bounded centroid radius when their two pieces can be separated by a hyperplane.
+
+\paragraph{Verification and disclosure.}
+This private proof was developed with the assistance of OpenAI's Codex research agents. The scalar critical-value argument, repeated-root perturbation, projection, equality conditions, and exact scope of the original and modern questions have undergone independent mathematical checks. All nineteen reconstructed local Lean modules passed strict guarded checks. Seven actual terminal statements use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}: the scalar radius bound, scalar Chebyshev equality, all-degree scalar sharp witness, complex nonseparable radius bound and original radius-two consequence, connected complex sharp witness, and arbitrary real normed-space radius bound. The final archive records a separate isolated fresh replay of the exact source. The physical equality classification in strictly convex spaces and attainment in every nontrivial normed space are established by the mathematical argument here, not asserted as additional Lean endpoints. This is not human peer review. The projection method and collinear lower construction are credited to Ferudun (2026), with the earlier connected planar theorem credited to Pommerenke; the new ingredient is the all-degree sharp scalar endpoint theorem with equality and its nonseparable normed-space extension. Priority beyond the sources identified here is not guaranteed.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos} P.~Erd\H{o}s, Extremal problems on polynomials, in \emph{Approximation Theory II}, Academic Press, 1976, 347--355. \url{https://www.renyi.hu/~p_erdos/1976-12.pdf}
+\bibitem{Pom1} Ch.~Pommerenke, Some problems of Erd\H{o}s, Herzog, and Piranian, \emph{Michigan Math.~J.} 6 (1959), 221--225.
+\bibitem{Pom2} Ch.~Pommerenke, On some metric properties of complex polynomials, \emph{Michigan Math.~J.} 8 (1961), 97--115.
+\bibitem{Goodman} A.~W.~Goodman and R.~E.~Goodman, A circle covering theorem, \emph{Amer.~Math.~Monthly} 52 (1945), 494--498.
+\bibitem{Hayman} W.~K.~Hayman and E.~F.~Lingham, \emph{Research Problems in Function Theory}, Problem 4.23, 2018, arXiv:1809.07200. \url{https://arxiv.org/abs/1809.07200}
+\bibitem{Ferudun} A.~Ferudun, On a question of Erd\H{o}s on lemniscates in $\R^m$: connected lemniscates lie in a ball of radius 2, \emph{EulerSolve Research Papers}, AMR-022-4023, unrefereed preprint (16 October 2026), Question 1.4. DOI: \href{https://doi.org/10.5281/zenodo.23422190}{10.5281/zenodo.23422190}.
+\bibitem{Goel} D.~Goel, Erd\H{o}s's 1974 distance-product volume problem resolved: the ball is always the unique maximizer in $d\ge2$, arXiv:2612.02528 (1 December 2026). \url{https://arxiv.org/abs/2612.02528}
+\end{thebibliography}
+\end{document}

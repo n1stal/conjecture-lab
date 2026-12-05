@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{U_{\mathrm{sf}}}
+\title{Divergence of the reciprocal series of primitive divisor subset-sum collisions}
+\author{Jaime Nistal \and Codex (OpenAI)}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Benkoski and Erd\H{o}s (1974) conjectured that the reciprocals of the primitive integers whose positive divisors have two distinct subsets with equal sums form a convergent series. We prove the opposite, even on the squarefree subfamily with all prime factors exceeding any fixed cutoff. In fact, the reciprocal partial sums are $\Omega(\log\log\log x)$, and the counting function $A(x)$ satisfies $\limsup_{x\to\infty}A(x)\log x\log\log x/x>0$. The main idea is to sample fixed numbers of independent prime draws from two widely separated ranges. Falling factorials give an ordinary, unweighted inclusion bound for large primitive witnesses, whereas small late witnesses are suppressed by a signed-sum root count. This also disproves the stronger counting conjecture for the same sequence. The separate primitive sequence for their property $P'$ and the primitive pseudoperfect-number problem are not addressed.
+\end{abstract}
+
+\section{The question}
+Let $D(n)$ denote the set of positive divisors of $n\ge1$, and write $P(n)$ if the sums of distinct subsets of $D(n)$ are distinct. Define
+\[
+ \begin{aligned}
+ U&=\{u\ge1:\neg P(u),\ P(d)\text{ for every proper positive divisor }d\mid u\},\\
+ \U&=\{u\in U:u\text{ squarefree}\}.
+ \end{aligned}
+\]
+These are the actual primitive bad integers $u_i$ introduced by Benkoski and Erd\H{o}s~\cite[p.~620]{BE}, who conjectured convergence of $\sum_i 1/u_i$ and proposed the stronger counting estimate $|U\cap[1,x]|=O(x/(\log x)^k)$ for every $k$. The analogous $v_i$ in the same passage concern their different property $P'$ (no divisor is the sum of distinct other divisors). We resolve only the ordinary $u_i$ conjecture and its stronger counting form. The property $P$ itself has positive natural density by Erd\H{o}s~\cite{E70}; this does not imply the conjectured summability of its primitive obstructions.
+
+\begin{theorem}\label{thm:main}
+For every fixed $T$, the sum $\sum_{u\in\U,\ p\mid u\Rightarrow p>T}1/u$ (where $p$ ranges over primes) diverges. More quantitatively, there exist absolute constants $C>1$, $c>0$ and $T_0$ such that every integer $T\ge T_0$ admits an integer $X_T>T$ with
+\begin{equation}\label{eq:band}
+ \log\log X_T\le C\log\log T,\qquad
+ \sum_{\substack{T<u\le X_T,\ u\in\U\\ p\mid u,\ p\text{ prime}\Rightarrow p>T}}\frac1u\ge c.
+\end{equation}
+In particular, as $x\to\infty$,
+\[
+ \sum_{\substack{u\in\U\\ u\le x}}\frac1u=\Omega(\log\log\log x),\qquad
+ \limsup_{x\to\infty}\frac{|\U\cap[1,x]|\log x\log\log x}{x}>0.
+\]
+\end{theorem}
+Our proof is elementary. All probability spaces used below are finite product spaces; in particular there is no infinite-product conditioning argument.
+
+\section{Two elementary estimates}
+\begin{lemma}\label{lem:mertens}
+For real $x\ge2$, $\sum_{p\le x}1/p=\log\log x+O(1)$, with an absolute constant.
+\end{lemma}
+\begin{proof}
+For integer $X\ge2$, let $Q_X=\prod_{p\le X}(1+1/p)$. Every positive integer $j\le X$ is uniquely $b^2a$ with $a$ squarefree. Expanding the product over squarefree prime sets and using $\sum_{b\ge1}1/b^2\le2$ gives
+\[
+ \log(X+1)\le\sum_{j\le X}\frac1j\le2Q_X.
+\]
+Since $\log Q_X\le\sum_{p\le X}1/p$, this proves the lower estimate. For the upper estimate, for each $m\le X$ we have $\sum_{p\mid m}\log p\le\log m$. Thus, using $\lfloor X/p\rfloor\ge X/(2p)$,
+\[
+ \frac X2\sum_{p\le X}\frac{\log p}{p}
+ \le \sum_{p\le X}\left\lfloor\frac Xp\right\rfloor\log p
+ \le X\log X .
+\]
+Select each prime $p\le X$ independently with probability $1/(p+1)$, and let $B$ be their squarefree product. The probability of any particular possible product $b$ is $1/(bQ_X)$. Its expected logarithm is at most $2\log X$ by the preceding inequality, so Markov's inequality gives $\Prob(B\le X^4)\ge1/2$. Therefore
+\[
+ Q_X/2\le\sum_{j\le X^4}\frac1j\le 1+4\log X.
+\]
+The elementary inequality $\log(1+t)\ge t/(1+t)$ for $t\ge0$ shows that $1/p\le\log(1+1/p)+1/p^2$. Consequently
+\[
+ \sum_{p\le X}1/p\le\log Q_X+2\le\log(2+8\log X)+2,
+\]
+which gives the desired upper bound. Real $x$ follows by taking the integer floor.
+\end{proof}
+
+\begin{lemma}\label{lem:root}
+Fix a squarefree $m$ satisfying $P(m)$ with $\omega(m)=j-1$. There are at most $3^{2^j}$ primes $p\nmid m$ such that $P(mp)$ fails.
+\end{lemma}
+\begin{proof}
+The divisors of $mp$ are the disjoint union of $D(m)$ and $pD(m)$. Subtract two distinct equal subset sums to obtain a nonzero signed relation $pA+B=0$, where each of $A,B$ is a signed sum of the divisors of $m$ with coefficients in $\{-1,0,1\}$. We must have $A\ne0$: otherwise $P(m)$ forces all its coefficients to be zero, and then the same applies to $B$. Thus $p=-B/A$, determined by a choice of two coefficient vectors on the $2^{j-1}$ divisors. There are at most $(3^{2^{j-1}})^2=3^{2^j}$ choices.
+\end{proof}
+
+\section{A finite two-pool experiment}
+Fix a sufficiently large integer $T$, and set $t=\lceil10\log\log T\rceil$. Define the integer horizons
+\[
+ z=2^{2^{900t}},\qquad y=2^{2^{1000t}}.
+\]
+Use primes in the disjoint pools $\mathcal P_1=(T,z]$ and $\mathcal P_2=(z,y]$, with harmonic masses $h_i=\sum_{p\in\mathcal P_i}1/p$. By Lemma~\ref{lem:mertens},
+\begin{align*}
+ h_1&=900t\log2-\log\log T+O(1),\\
+ h_2&=100t\log2+O(1),\\
+ h_1+h_2&\le1000t\log2+O(1).
+\end{align*}
+Using $0.693<\log2<0.694$, for all sufficiently large $T$ we obtain
+\begin{equation}\label{eq:masses}
+ h_1\ge622t,\qquad h_2\ge69t,\qquad h_1+h_2\le695t.
+\end{equation}
+Draw exactly $k_1=622t$ independent primes from the first pool and $k_2=383t$ from the second, assigning probability $1/(h_i p)$ to each prime $p\in\mathcal P_i$ in a draw from pool $i$. Draws are \emph{with replacement}; all $k=k_1+k_2=1005t$ labeled draws are independent. Write $E$ for the event that all draws are distinct. The pair union bound gives
+\[
+ 1-\Prob(E)\le \binom{k_1}2h_1^{-2}\sum_{p>T}p^{-2}
+ +\binom{k_2}2h_2^{-2}\sum_{p>z}p^{-2}=O(1/T).
+\]
+Here we used~\eqref{eq:masses} and $\sum_{n>L}n^{-2}\le1/L$ for positive integers $L$. The estimates are uniform in $T$.
+
+On $E$, the product $M$ of the draws is squarefree with $2^k$ positive divisors. Were $P(M)$ true, the $2^{2^k}$ subset sums would inject into the integers from $0$ to $\sigma(M)$, where $\sigma(M)$ is the sum of its positive divisors. But $\sigma(M)\le(y+1)^k$. Hence
+\[
+ (\log2)2^k\le\log((y+1)^k+1)
+ \le k\log(y+1)+\log2.
+\]
+The left side grows as $2^{1005t}$, whereas the right is $O(t2^{1000t})$, a contradiction for all large $t$. Thus every outcome in $E$ fails $P$.
+
+Property $P$ is hereditary under taking divisors. A minimal positive divisor of $M$ failing $P$ is therefore in $\U$. In every outcome in $E$ at least one such primitive witness $u$ occurs; all its prime factors are among the draws, every prime exceeds $T$, and $T<u\le y^k$.
+
+\section{An unweighted inclusion bound}
+For a fixed squarefree $u$ supported on the two prime pools, let $j_i$ count its prime factors in pool $i$. If some $j_i>k_i$, the probability that all its factors appear is zero. Otherwise, union over injective assignments of its distinct primes to draw slots gives
+\begin{equation}\label{eq:inclusion}
+ \Prob(u\text{ is supported on the draws})\le\frac{1}{u}
+ \prod_{i=1}^2\frac{(k_i)_{j_i}}{h_i^{j_i}},
+\end{equation}
+where $(k)_j=k!/(k-j)!$. This bound is unconditional: the unused slots are not required to be distinct.
+
+There are three types of primitive witnesses.
+
+\paragraph{Type A: wholly in the early pool.}
+Then $j_2=0$ and the multiplier in~\eqref{eq:inclusion} is at most one by $k_1\le h_1$.
+
+\paragraph{Type B: large support.}
+Let $j=j_1+j_2\ge888t$ and $r_i=k_i-j_i$, $r=r_1+r_2\le117t$. The binomial theorem gives
+\begin{align*}
+ \prod_i\frac{(k_i)_{j_i}}{h_i^{j_i}}
+ &=\frac{k_1!k_2!}{h_1^{k_1}h_2^{k_2}}
+    \frac{h_1^{r_1}h_2^{r_2}}{r_1!r_2!}\\
+ &\le\frac{k_1!k_2!}{h_1^{k_1}h_2^{k_2}}\frac{(h_1+h_2)^r}{r!}\\
+ &\le\frac{(622t)!(383t)!}{(622t)^{622t}(69t)^{383t}}
+    \frac{(695t)^{117t}}{(117t)!}.
+\end{align*}
+For the last step we used~\eqref{eq:masses} and the fact that $(695t)^r/r!$ increases on $0\le r\le117t$. Integral comparison of the sum of logarithms with $\int \log x\,dx$ gives $\log(n!)=n\log n-n+O(\log(n+1))$. The logarithm of the last bound divided by $t$ is therefore
+\[
+ 383\log(383/69)-1005+117(1+\log(695/117))+o(1).
+\]
+It is negative for large $t$: the rational upper bounds $\log(383/69)<1.72$ and $\log(695/117)<1.8$ (for example by the exponential Taylor sums through degree seven) make the main coefficient at most $-18.64$. Thus the multiplier in~\eqref{eq:inclusion} is at most one for all large $t$, uniformly in the witness.
+
+\paragraph{Type C: small support touching the late pool.}
+Consider the event $E$ and a primitive witness $u$ with $j<888t$ distinct factors, of which at least one is late. Identify its subset $I$ of the $k$ labeled draw slots and distinguish a late slot $\ell\in I$. There are at most $k_2 2^k$ choices of $(I,\ell)$ across all witness sizes. For fixed $(I,\ell)$, condition on all draws except $\ell$. Let $m$ be the product of the factors in $I\setminus\{\ell\}$. If any repetition occurred or $P(m)$ fails, this cannot be a primitive witness on $E$. Otherwise, on $E$ the unknown prime $p_\ell$ is distinct from all conditioned primes, and Lemma~\ref{lem:root} leaves at most $3^{2^j}$ possibilities. Each late prime has probability less than $1/(h_2 z)$. Since the conditioned draws and the designated draw are independent, the probability of this fixed witness event is at most $3^{2^j}/(h_2z)$. Union over all $(I,\ell)$ gives an upper bound
+\[
+ \Prob(E\text{ and a type-C witness})\le
+ \frac{(383t)2^{1005t}3^{2^{888t}}}{69t\,2^{2^{900t}}}=o(1).
+\]
+The convergence follows since $2^{900t}$ dominates $2^{888t}$ exponentially in $t$. This argument does not condition the full product distribution on distinctness.
+
+\section{Divergence and quantitative lower bounds}
+Every outcome in $E$ has a witness in one of the three types. Types A and B each satisfy the unweighted bound $1/u$ for inclusion, and type C on $E$ has probability $o(1)$. By the finite union bound,
+\[
+ \sum_{\substack{T<u\le y^k,\ u\in\U\\ p\mid u,\ p\text{ prime}\Rightarrow p>T}}\frac1u\ge\Prob(E)-o(1)\ge\frac12
+\]
+for all sufficiently large $T$. Set $X_T=y^k$. Then
+\[
+ \log\log X_T=1000t\log2+\log\log2+\log(1005t)
+ \le C\log\log T
+\]
+for an absolute $C>1$. This proves~\eqref{eq:band}. No reciprocal convergence assumption was needed.
+
+Iterating $T_{i+1}=X_{T_i}$ from a fixed sufficiently large integer $T_0$ gives disjoint intervals each contributing mass at least $1/2$. The integer thresholds strictly increase and tend to infinity. Every witness in these intervals has all its prime factors larger than the original threshold, so the reciprocal series diverges even after arbitrary fixed prime exclusions. Moreover if $T_j\le x<T_{j+1}$, then the partial sum is at least $j/2$ and
+\[
+ \log\log\log x\le\log\log\log T_0+(j+1)\log C.
+\]
+This yields the claimed $\Omega(\log\log\log x)$ lower bound for all sufficiently large $x$.
+
+Finally write $A(x)=|\U\cap[1,x]|$. If $A(x)=o(x/(\log x\log\log x))$, then for every $\varepsilon>0$ and large enough $T$, summation by parts gives
+\begin{align*}
+ \sum_{\substack{T<u\le X_T\\u\in\U}}\frac1u
+ &=\frac{A(X_T)}{X_T}-\frac{A(T)}{T}+\int_T^{X_T}\frac{A(s)}{s^2}\,ds\\
+ &\le\frac{\varepsilon}{\log X_T\log\log X_T}
+ +\varepsilon(\log\log\log X_T-\log\log\log T)\\
+ &\le\varepsilon(1+\log C).
+\end{align*}
+Taking $\varepsilon$ small contradicts~\eqref{eq:band}. This proves the limiting counting assertion and completes the proof of Theorem~\ref{thm:main}. In particular, the original stronger estimate $A(x)=O(x/(\log x)^k)$ cannot hold for any fixed $k>1$; nor can $A(x)=O(x/[(\log x)(\log\log x)^{1+\varepsilon}])$ for $\varepsilon>0$.
+
+\section*{Scope, provenance and verification}
+The original 1974 question is credited to Benkoski and Erd\H{o}s and the reciprocal prime estimate is classical (an elementary proof is included). An earlier companion result from this project used independently tilted prime selection to disprove the strong counting estimate at $k=2$. The two-pool sampling argument here supersedes that bound and removes the tilt entirely. We are not resolving their distinct $v_i$ series for $P'$ or the primitive pseudoperfect-number series. The logarithmic lower bounds are not asserted optimal.
+
+The companion Lean proof verifies the literal property $P$ on finite subsets of positive divisors, finite reciprocal mass above arbitrary prime cutoffs, its unboundedness, and nonsummability of the squarefree and full primitive series. All four declared conclusions depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The exact source and replay receipts accompany the manuscript. The quantitative summatory and pointwise lower bounds above are mathematical supplements, not separate machine-checked endpoints. A bounded priority search has not located an earlier matching proof; it is not a certification of novelty. The research was conducted with AI assistance. Independent internal audits do not replace external mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{BE} S. J. Benkoski and P. Erd\H{o}s, \emph{On Weird and Pseudoperfect Numbers}, Math. Comp. \textbf{28} (1974), 617--623, especially p.~620. \href{https://doi.org/10.1090/S0025-5718-1974-0347726-9}{DOI}.
+\bibitem{E70} P. Erd\H{o}s, \emph{Some Extremal Problems in Combinatorial Number Theory}, Mathematical Essays Dedicated to A. J. Macintyre (1970), pp.~130--132 for the property $P$. \href{https://www.renyi.hu/~p_erdos/1970-21.pdf}{Author copy}.
+\end{thebibliography}
+\end{document}
