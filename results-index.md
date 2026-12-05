@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-160 problem records; 169 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+161 problem records; 170 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -79,6 +79,7 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Exact answers and counterexamples for four weak-intersection questions of Erdős and Sós](catalogue/erdos-sos-weak-intersections-1986.md) | Historical exact questions and counterexamples | Lean checked; not registered | [PDF](papers/erdos-sos-weak-intersections-1986/paper.pdf) · [LaTeX](papers/erdos-sos-weak-intersections-1986/paper.tex) |
 | [A uniform gap from one half for high-girth weak-intersection families](catalogue/erdos-sos-weak-intersections-high-girth-1986.md) | Historical open question clause answered negatively | Lean checked; not registered | [PDF](papers/erdos-sos-weak-intersections-high-girth-1986/paper.pdf) · [LaTeX](papers/erdos-sos-weak-intersections-high-girth-1986/paper.tex) |
 | [A multiscale counterexample to a weak-intersection conjecture of Erdős and Sós](catalogue/erdos-sos-weak-intersections-problem7-1986.md) | Historical open question answered negatively | Lean checked; not registered | [PDF](papers/erdos-sos-weak-intersections-problem7-1986/paper.pdf) · [LaTeX](papers/erdos-sos-weak-intersections-problem7-1986/paper.tex) |
+| [The exact eventual maximum and nonstarred bound for arithmetic-intersection families](catalogue/erdos272-eventual.md) | Research progress: sharp eventual theorem and structural refinement | Lean checked; not registered | [PDF](papers/erdos272-eventual/paper.pdf) · [LaTeX](papers/erdos272-eventual/paper.tex) |
 | [The logarithmic correction scale in Erdős’s cofactor-set problem](catalogue/erdos539-logarithmic-scale.md) | Research progress: matching logarithmic correction scale | Lean checked; not registered | [PDF](papers/erdos539-logarithmic-scale/paper.pdf) · [LaTeX](papers/erdos539-logarithmic-scale/paper.tex) |
 | [Equality cases in two block-agreement theorems of Faudree, Schelp and Sós](catalogue/faudree-schelp-sos-equality-classifications-1986.md) | Two historical equality-classification questions resolved | Lean checked; not registered | [PDF](papers/faudree-schelp-sos-equality-classifications-1986/paper.pdf) · [LaTeX](papers/faudree-schelp-sos-equality-classifications-1986/paper.tex) |
 | [Counterexamples to Knill's weak matching and poset-density questions](catalogue/knill-1991-weak-matching-density.md) | Two historical universal questions answered negatively | Lean checked; not registered | [PDF](papers/knill-1991-weak-matching-density/paper.pdf) · [LaTeX](papers/knill-1991-weak-matching-density/paper.tex) |
