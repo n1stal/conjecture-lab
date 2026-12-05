@@ -1,0 +1,14 @@
+# Exact source and theorem scope
+
+Original [Erdős, Sárközy and Szemerédi, *On a theorem of Behrend*, J. Austral. Math. Soc. 7 (1967), 9–16, p.15, Theorem 2](https://doi.org/10.1017/S1446788700005036). The printed assertion uses the first power (not square) of the normalized reciprocal sum and strict geometric log-log separation. Theorem 1's pointwise little-o bound remains true.
+
+Actual arithmetic model: [ESSBase.lean](source/ESSBase.lean) defines `PrimitiveSquarefree A` as all a∈A being >1 and squarefree, and any two members with a|b satisfying a=b. [ESSPrescribedCutoff.lean](source/ESSPrescribedCutoff.lean) defines `reciprocalBelowReal A x` by the sum of reciprocals of actual natural members in `Finset.range ⌈x⌉₊`, exactly equivalent to a<x. It defines `normalizedBelowReal A x = sqrt(log(log x))/log x * reciprocalBelowReal A x`. [ESSUniversalStageBase.lean](source/ESSUniversalStageBase.lean) defines unboundedness of a real sequence as every real B being at most some actual x_i, with no monotonicity premise.
+
+Four literal endpoints in [ESSCorrectionReleaseFinal.lean](source/ESSCorrectionReleaseFinal.lean):
+- `ESS1967.ess1967_every_unbounded_prescribed_false`: for every actual prescribed real sequence x:ℕ→ℝ with all x_i>100 and unbounded range, there is A:Set ℕ, A.Infinite, PrimitiveSquarefree A, and the actual normalized reciprocal real series is not Summable.
+- `ESS1967.erdos_sarkozy_szemeredi_1967_theorem2_false`: for every real c≥0, one infinite primitive squarefree A and actual strictly increasing real sequence x with x_i>100 and strict (1+c) geometric log-log separation has a divergent literal normalized reciprocal series, with finite reciprocal sums over actual natural members.
+
+- `ESS1967.ess1967_corrected_orlicz_finite`: for every real c>0 there is C>0 depending on c alone such that, for every sequence of actual real cutoffs x_i>100 with loglog x_(i+1)≥(1+c) loglog x_i, every primitive set of positive natural numbers (not just squarefree), and every finite index set I, the actual sum of corrected terms is at most C. The corrected gauge is φ(s)=s/sqrt(log(e+1/s)) for s>0, zero otherwise.
+- `ESS1967.ess1967_corrected_orlicz_summable`: the same hypotheses give actual Summable and total infinite real sum at most C, uniformly in A and x. Definitions in [ESSOrliczEnvelope.lean](source/ESSOrliczEnvelope.lean), [ESSOrliczSquarePart.lean](source/ESSOrliczSquarePart.lean), and [ESSOrliczScalar.lean](source/ESSOrliczScalar.lean); proofs in [ESSOrliczFinal.lean](source/ESSOrliczFinal.lean).
+
+The two negative formal theorems refute the printed first-power positive Theorem 2, not the authors' earlier Theorem 1 or the primitive majorization question. The two corrected positive formal theorems establish the sharp gauge's uniform summability. Its optimality among arbitrary monotone gauges, the general-sequence shell criterion, and weighted variants remain mathematical companions only.

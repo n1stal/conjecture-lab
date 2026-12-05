@@ -1,0 +1,11 @@
+# Primitive reciprocal sums: a counterexample to the 1967 summability theorem and a sharp correction
+
+**Jaime Nistal and Codex (OpenAI).** [Research manuscript](papers/paper.pdf) · [LaTeX source](papers/paper.tex) · [Exact formal statement crosswalk](STATEMENTS.md).
+
+Erdős, Sárközy and Szemerédi (1967), Theorem 2 on p.15, asserted the bounded first-power sum of normalized primitive reciprocal sums along geometrically separated log-log cutoffs, without giving a proof. We disprove the printed statement itself: for every prescribed unbounded real sequence of cutoffs over 100, some infinite primitive squarefree set has a divergent first-power normalized reciprocal series. In particular, every proposed geometric (and square-root) spacing constant fails. This does not contradict their Theorem 1 that these normalized terms tend to zero.
+
+The mathematical manuscript also proves the corrected uniform summability after division by the square root of the logarithm of the reciprocal term, the exact optimality among all finite nondecreasing gauges, and the corrected bounded-dyadic-shell-multiplicity criterion. The uniform corrected logarithmic summability theorem is now mechanically verified for every positive primitive set, including non-squarefree integers. The sharpness among arbitrary gauges, and the bounded-shell characterization, remain independently mathematically audited only.
+
+The earlier separately archived direct sublinear-spacing counterexample remains true. This stronger manuscript supersedes its prior positive-theorem framing: we explicitly withdraw the assertion that the printed geometric first-power theorem is valid.
+
+All 53 supplied local modules passed an isolated fresh replay against pinned official Mathlib, with all four actual terminal declarations printing only Lean's three standard axioms. All 34 prior local modules are byte-identical to the earlier fresh negative proof. Eighteen new modules prove the positive corrected theorem and the final module prints all four literal endpoints. Run `python3 verify.py --audit-only` for distribution integrity; for strict replay use pinned Lean/Lake dependencies (`lake update`, `lake exe cache get`), then `python3 verify.py` or supply `--packages /path/to/.lake/packages --lean /path/to/lean`. No project OLean cache is shipped.

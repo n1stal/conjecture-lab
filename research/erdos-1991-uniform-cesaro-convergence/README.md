@@ -1,0 +1,7 @@
+# Uniform convergence of the arithmetic means of a Lagrange interpolation process
+
+**Jaime Nistal and Codex (OpenAI).** [Research manuscript](papers/paper.pdf) · [LaTeX source](papers/paper.tex) · [Exact formal statement crosswalk](STATEMENTS.md).
+
+In 1991 Erdős asked whether every triangular point group admits one continuous function whose ordinary arithmetic means of the Lagrange interpolation polynomials diverge almost everywhere. We give a negative answer in a stronger literal form: there exists one actual distinct-node triangular array in (-1,1) such that the arithmetic means converge uniformly on the entire closed interval to every continuous real function. Each row has exactly n actual distinct nodes; these are varying-row means and not fixed-grid Fourier Fejér sums. The Chebyshev-root everywhere divergence question is not claimed. The separately verified perfect-set interpolation separation remains independent and is not counted twice.
+
+All 43 actual local modules passed isolated fresh replay against pinned official Mathlib (38 new, five exact inherited source dependencies), and three exact terminal declarations print only Lean's standard three axioms. Run `python3 verify.py --audit-only` for distribution integrity. For replay use the pinned Lean/Lake dependencies (`lake update`, `lake exe cache get`), then `python3 verify.py` or supply `--packages /path/to/.lake/packages --lean /path/to/lean`. No compiled project OLean cache is shipped.

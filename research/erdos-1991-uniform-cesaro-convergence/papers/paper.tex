@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{Uniform convergence of the arithmetic means of a Lagrange interpolation process}
+\author{Jaime Nistal and Codex (OpenAI)}
+\date{Private research manuscript, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s asked in 1991 whether, for every triangular interpolation matrix, there is a continuous function whose arithmetic means of Lagrange interpolation polynomials diverge almost everywhere. We prove a negative answer: there exists a single triangular matrix for which those arithmetic means converge uniformly on $[-1,1]$ for every continuous function. The construction uses determinant-weighted perturbations of Chebyshev nodes in a common grid for each dyadic block, an exact formula for the expected interpolation operator, a Fourier alias estimate, and a finite moment argument selecting actual rows.
+\end{abstract}
+
+\section{Introduction}
+For a triangular array $X=(x_{n,j})_{n\geq1,\ 0\leq j<n}$ of distinct nodes in $[-1,1]$, write $L_n^Xf$ for the unique polynomial of degree at most $n-1$ interpolating $f$ on row $n$. Faber's theorem precludes uniform convergence of $L_n^X f$ for all continuous $f$. Erd\H{o}s and V\'ertesi proved the stronger universal assertion that some continuous function has almost everywhere divergent interpolants \cite{EV}.
+In a 1991 survey \cite[p.~254]{E91}, Erd\H{o}s explicitly asks whether the analogous assertion holds for the arithmetic means
+\[
+ C_T^X f=\frac{1}{T}\sum_{n=1}^T L_n^X f.
+\]
+The adjacent article with Hal\'asz \cite[p.~264]{EH91} proves almost everywhere divergence for some continuous function when the rows are the zeros of Chebyshev polynomials, identifying extension to arbitrary nodes as a harder problem. Szili and V\'ertesi still list extension to other arrays among their problems in the 2011 survey \cite[Section 4.6.D, p.~258]{SV}.
+\begin{theorem}\label{thm:main}
+There exists a triangular array $X$ with all nodes in $(-1,1)$ and distinct in each row such that, for every $f\in C([-1,1],\R)$,
+\[
+       \lim_{T\to\infty}\norm{C_T^Xf-f}_{\infty}=0.
+\]
+\end{theorem}
+
+The result concerns actual varying-row interpolation, not discrete Fej\'er means formed from the Fourier coefficients of a single final grid (for example the operators $L_{m,M}$ of \cite[Section 3.1]{Nemeth}). Szili makes precisely this distinction in \cite[pp.~291--293, Remark~1]{SziliLag}: his method (2.8) averages truncated orthogonal expansions whose coefficients are all calculated from the same $n$-node row, whereas method (2.11) averages full interpolants calculated from separate rows. His weighted Laguerre convergence theorem concerns (2.8); Remark~2 leaves (2.11) for later investigation in that setting. Remark~1 also cites the uniform convergence of the analogous same-row Chebyshev means and the contrasting Erd\H{o}s--Hal\'asz divergence theorem for the varying-row Chebyshev means. Theorem~\ref{thm:main} does not answer the question of everywhere divergence for the particular Chebyshev array. Our proof shows that cancellation between shared nodes in different rows can fundamentally change the convergence of the arithmetic means.
+
+\section{Perturbed Chebyshev interpolation}
+Let $t_{n,j}=(j+1/2)\pi/n$, $0\leq j<n$, and require the perturbed angles $\xi_j$ to satisfy $|\xi_j-t_{n,j}|\leq a\pi/n$ for a sufficiently small absolute constant $a>0$. Write $\widetilde\ell_j$ for the fundamental polynomial at $\cos\xi_j$.
+\begin{lemma}\label{lem:card}
+There exist absolute constants $C_0,C,a_0>0$ such that for $0<a<a_0$ and every $n\geq2$,
+\[
+ |\widetilde\ell_j(\cos\theta)|\leq
+ \frac{C_0 n^{Ca}}{1+n|\theta-\xi_j|}
+ \quad(0\leq\theta\leq\pi).
+\]
+\end{lemma}
+\begin{proof}
+Use
+\[
+ |\cos v-\cos w|=2\sin((v+w)/2)|\sin((v-w)/2)|
+ \qquad(0\leq v,w\leq\pi).
+\]
+In the denominator product $\prod_{k\ne j}|\cos\xi_j-\cos\xi_k|$, the ratios of the difference-sine factors to their unperturbed factors differ from one by at most $C'a/|j-k|$, and those of the sum-sine factors by at most $C'a/\min(j+k+1,2n-j-k-1)$. These follow from the Lipschitz bound for sine and its linear lower bound near zero and $\pi$. For small $a$ each relative error is at most $1/2$, and their sum is $O(a(1+\log n))$ uniformly in $j$. As $1-h\geq e^{-2h}$ for $0\leq h\leq1/2$, the denominator is bounded below by
+\[
+ c n^{-C'a}\frac{n2^{1-n}}{\sin t_{n,j}},
+\]
+using the derivative of the monic Chebyshev nodal polynomial.
+
+In the numerator choose a nearest midpoint $t_{n,i}$ to $\theta$. For the factors $k\ne i,j$, the ratios of perturbed to unperturbed difference-sines are at most $1+C'a/(|k-i|-1/2)$; for the sum-sines the ratios are at most $1+C'a/\min(k+1/2,n-k-1/2)$, since their unperturbed values are at least a constant times $\min(t_{n,k},\pi-t_{n,k})$. Multiplying gives at most $C_0'n^{C'a}$, with absolute exponent constant.
+
+For all $v\in(0,\pi)$ and $\theta\in[0,\pi]$ we have
+\[
+  |\cos\theta-\cos v|\geq c\sin v|\theta-v|,
+\]
+because $\sin((\theta+v)/2)\geq\sin v/2$.
+The unperturbed numerator with the $i$-factor removed equals
+\[
+ \frac{2^{1-n}|\cos n\theta|}{|\cos\theta-\cos t_{n,i}|}
+ \leq C_0'\frac{n2^{1-n}}{\sin t_{n,i}},
+\]
+by $|\cos n\theta|\leq n|\theta-t_{n,i}|$, with continuity at equality. This directly gives the desired bound for $j=i$. If $j\ne i$, remove the unperturbed $j$-factor from this product and restore the perturbed $i$-factor, which is at most $C_0'\sin t_{n,i}/n$ by the mean-value theorem (both angles are within $O(1/n)$ of $t_{n,i}$ and $\sin t_{n,i}\geq1/n$). Division by the denominator then gives
+\[
+ \frac{C_0'n^{Ca}\sin t_{n,j}}
+ {n|\cos\theta-\cos t_{n,j}|}
+ \leq \frac{C_0'' n^{Ca}}{n|\theta-t_{n,j}|}.
+\]
+For $j\ne i$ the last denominator is comparable to $1+n|\theta-\xi_j|$, proving the lemma.
+\end{proof}
+
+Choose $a$ so that $\kappa=Ca<1/8$ in Lemma~\ref{lem:card} and fix $\varepsilon=1/8$. For each dyadic block $N\leq n<2N$, $N=2^r$, use a common fine angular grid
+\[
+ M=\lceil N^{1+\varepsilon}\rceil,\qquad
+ \phi_b=(b+\tfrac12)\pi/M,\quad 0\leq b<M.
+\]
+For large $N$ every narrow cell contains many pool points.
+
+\section{Determinant-linear sampling and its expectation}
+Choose an even nonnegative smooth bump $w$ supported in $(-a,a)$, positive on $(-a/2,a/2)$, with integral one. Denote its transform by
+\[
+ \widehat w(v)=\int_{\R}w(t)e^{-i\pi vt}\,dt.
+\]
+This real even function is at least $\cos(\pi a)>0$ on $[-1,1]$, and it and every fixed-order derivative decay faster than any inverse power.
+
+For each row $n$ in a sufficiently large block choose a tuple $(b_j)_{0\leq j<n}$ from the pool with probability proportional to
+\begin{equation}\label{eq:law}
+ |\det[\cos(k\phi_{b_j})]_{0\leq j,k<n}|
+   \prod_{j=0}^{n-1}q_{j,b_j},
+ \qquad q_{j,b}=\frac{n}{M}w\left(\frac{n(\phi_b-t_{n,j})}{\pi}\right).
+\end{equation}
+Positive-weight tuples have one angle in every separated cell, hence distinct cosine nodes. Their determinants are nonzero and have a fixed sign: the Chebyshev polynomials have strictly increasing degrees and positive leading coefficients, and the corresponding Vandermonde uses decreasing nodes. The normalization is positive. Choose rows independently within the block.
+
+Write $A_nf$ for the expected actual interpolant. Set
+\[
+ B_{jk}=\sum_bq_{j,b}\cos(k\phi_b),\qquad
+ b_j(f)=\sum_bq_{j,b}f(\cos\phi_b).
+\]
+By Cramer's rule the product of a tuple's evaluation determinant with its $k$th interpolation coefficient equals the determinant with column $k$ replaced by its sampled values. Summing with product weights gives the corresponding determinants of averaged rows, by multilinearity. The fixed sign makes the absolute values in \eqref{eq:law} cancel in the ratio. Thus $\det B\ne0$, and the Chebyshev coefficient vector of $A_nf$ is exactly $B^{-1}b(f)$.
+
+The ideal continuous moment matrix is
+\[
+ B^*_{jk}=\cos(kt_{n,j})\widehat w(k/n).
+\]
+For every integer $D>1$ we have uniformly
+\begin{equation}\label{eq:quadrature}
+ |B_{jk}-B^*_{jk}|\leq C_D(n/M)^D .
+\end{equation}
+Indeed after rescaling each cell to $t=n(\phi-t_{n,j})/\pi$, the quadrature is a translated lattice sum of spacing $n/M$ for $w(t)\cos(kt_{n,j}+\pi(k/n)t)$. The family has compact support and bounded derivatives of every fixed order uniformly. Poisson summation and integration by parts give the error by summing $O_D((n/M)^D|m|^{-D})$ over nonzero dual frequencies. The finite grid covers the full support.
+
+By midpoint cosine orthogonality, the inverse of $B^*$ from the right hand side in supremum norm to coefficients in supremum norm is bounded absolutely. The zero coefficient is $n^{-1}\sum_j b_j$, and the coefficient with $k>0$ is $2(n\widehat w(k/n))^{-1}\sum_j b_j\cos(kt_{n,j})$. Thus \eqref{eq:quadrature} gives inverse operator perturbation $O_D(n(n/M)^D)$ for fixed sufficiently large $D$ by the geometric-series inversion bound. Also $\norm{b(f)}_\infty\leq C\norm f_\infty$ by positivity and \eqref{eq:quadrature} at $k=0$. Evaluating a Chebyshev coefficient vector costs at most $n$ times its sup norm. Denoting by $A_n^*$ the ideal discrete operator using $(B^*)^{-1}$ with the actual discrete vector $b(f)$, it follows that
+\begin{equation}\label{eq:perturb-op}
+ \norm{A_n-A_n^*}_{\infty\to\infty}\leq
+ C_Dn^2(n/M)^D=o(1)
+\end{equation}
+uniformly within blocks.
+
+\section{The expected block kernel}
+Extend $g(\theta)=f(\cos\theta)$ evenly to the angle circle, the pool to $2M$ midpoints, and the cells to $2n$ midpoints. Let $w_n(v)$ be the periodic extension of $w(nv/\pi)$ in $[-\pi,\pi]$. The same cosine inversion formula, written as a complex DFT, gives
+\[
+ A_n^*f(\cos\theta)=\frac\pi M\sum_{b=0}^{2M-1}K_n(\theta,\phi_b)g(\phi_b),
+\quad
+ K_n(\theta,\phi)=\frac1{2\pi}\sum_{j=0}^{2n-1}w_n(\phi-t_{n,j})
+ \sum_{|k|<n}\frac{e^{ik(\theta-t_{n,j})}}{\widehat w(k/n)}.
+\]
+The missing Nyquist mode vanishes for even data on half-grid midpoints. Fourier expansion of $w_n$, with coefficients $\widehat w(m/n)/(2n)$, and summation over midpoints retain only modes $m+k\equiv0\pmod{2n}$ with the midpoint sign $(-1)^\ell$ at $m+k=2n\ell$. Therefore
+\begin{equation}\label{eq:alias}
+ K_n(\theta,\phi)=\frac1{2\pi}\sum_{\ell\in\Z}e^{-2i\ell n\phi}
+ \sum_{|k|<n}R_\ell(k/n)e^{ik(\theta-\phi)},\qquad
+ R_\ell(v)=(-1)^\ell\frac{\widehat w(v+2\ell)}{\widehat w(v)}.
+\end{equation}
+This can equally be obtained by Poisson summation of the translated modulated bump. The sums converge absolutely, $R_0=1$, and
+\[
+ L_\ell=\max_{0\leq h\leq2}\max_{|v|\leq1}|R_\ell^{(h)}(v)|
+\]
+decays faster than every inverse power in $|\ell|$.
+
+\begin{lemma}\label{lem:phase}
+For a shifted uniform $2M$-point circular grid $G$ in $[-\pi,\pi)$, $M\geq N\geq2$, any real $A$, and nonzero integer $b$,
+\[
+ \frac{\pi}{M}\sum_{\substack{u\in G\\|u|>1/N}}
+ \frac1{|u|}\min\left(1,\frac{C}{N\operatorname{dist}(A+bu,2\pi\Z)}\right)
+ \leq C'(1+|b|+\log(1+|b|)),
+\]
+with $C'$ depending only on the fixed constant $C$.
+\end{lemma}
+\begin{proof}
+On each sign divide into annuli $r\leq|u|<2r$, $r=2^j/N$, truncating at $\pi$. Each annulus is split into $O(1+|b|r)$ intervals with fixed nearest root $u_0$ of $A+bu_0\in2\pi\Z$. There distance is $|b||u-u_0|$. There are at most $K=O(Mr)$ grid points in an annulus. Ordering their distances from $u_0$ within an interval, all but two have the $j$th subsequent distance at least $cj/M$. The sum of the minimum factor in that interval is at most
+\[
+ C'\left[1+\frac M{N|b|}(1+\log(1+C'N|b|r))\right],
+\]
+because $\sum_{j\leq K}\min(1,H/j)\leq H(1+\log(1+K/H))$ by integrating the decreasing function, with $H=C'M/(N|b|)$. Consequently annular contribution is at most
+\[
+ C'(1+|b|r)\left[\frac1{Mr}+
+ \frac{1+\log(1+C'N|b|r)}{N|b|r}\right].
+\]
+Sum over $j$. The first terms give $O(1+|b|\log(2N)/M)=O(1+|b|)$; the rest are bounded by
+\[
+ \sum_{j\geq0}\frac{1+\log(1+C'|b|2^j)}{|b|2^j}
+ +\frac1N\sum_{j\leq\log_2(\pi N)}(1+\log(1+C'|b|2^j)).
+\]
+These are $O(1+\log(1+|b|))$, proving the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:kernel}
+Uniformly in $\theta\in[0,\pi]$ and every partial endpoint $N\leq T<2N$,
+\[
+ \frac\pi M\sum_{b=0}^{2M-1}
+ \left|\frac1N\sum_{n=N}^T K_n(\theta,\phi_b)\right|\leq C_w.
+\]
+\end{lemma}
+\begin{proof}
+Write $u=\theta-\phi$ modulo $2\pi$ in $[-\pi,\pi)$. For $\ell=0$ in \eqref{eq:alias}, the inner sum is the Dirichlet kernel $\sin((n-1/2)u)/\sin(u/2)$. Its block average is bounded by $CN$ on $|u|\leq1/N$ and $C/(Nu^2)$ elsewhere by the geometric sum in $n$. Both have bounded sampled $L^1$ norm, since at most $O(1+M/N)$ grid points occur in every annulus $j/N\leq|u|<(j+1)/N$ and $\sum_{j\geq1}j^{-2}<\infty$.
+
+For an alias $\ell\ne0$, the same near-diagonal trivial bound is $CNL_\ell$. Outside the near-diagonal, twice finite summation by parts with $h=R_\ell$ gives
+\[
+ \sum_{|k|<n}h(k/n)e^{iku}=
+ \frac{h(-1)e^{-i(n-1)u}-h(1)e^{inu}}{1-e^{iu}}
+ + O\left(\frac{L_\ell}{n|1-e^{iu}|^2}\right).
+\]
+To verify, multiply by $1-e^{iu}$, obtaining endpoint values at $\pm(1-1/n)$ and first differences. Replace endpoints by $h(\pm1)$ at cost $O(L_\ell/n)$. Multiply the first-difference sum once more by $1-e^{iu}$; its endpoint differences are $O(L_\ell/n)$ and at most $2n$ second differences are $O(L_\ell/n^2)$. This gives the stated remainder. Its averaged sampled norm is $O(L_\ell)$ by the same annuli. The main endpoint terms after inserting the phase in \eqref{eq:alias} give a geometric sum in $n$ with phase $-2\ell\phi\pm u=-2\ell\theta+(2\ell\pm1)u$ modulo $2\pi$. Both slopes are nonzero. Lemma~\ref{lem:phase} bounds the sampled norm of these terms after averaging and dividing by $|1-e^{iu}|$ by $C L_\ell(1+|\ell|+\log(2+|\ell|))$. Rapid decay permits summing all aliases.
+\end{proof}
+Restriction to even data cannot increase the norm. Lemma~\ref{lem:kernel} and \eqref{eq:perturb-op} show that the expected partial block operators satisfy
+\begin{equation}\label{eq:expect}
+ \sup_{N\leq T<2N}\left\|N^{-1}\sum_{n=N}^T A_n\right\|_{\infty\to\infty}
+ \leq C'_w .
+\end{equation}
+
+\section{Selecting actual rows}
+Let $c_{n,b}(\theta)$ be the actual coefficient at pool point $b$ if selected, zero otherwise. By Lemma~\ref{lem:card},
+\[
+ |c_{n,b}(\theta)|\leq CN^\kappa/(1+N|\theta-\phi_b|).
+\]
+Fix $b,\theta,T$. The centered independent variables $Y_n=c_{n,b}(\theta)-\mathbb E c_{n,b}(\theta)$ are bounded by $B=2CN^\kappa/(1+N|\theta-\phi_b|)$. For each integer $p\geq1$,
+\[
+ \mathbb E\left|\sum_{n=N}^T Y_n\right|^{2p}\leq C_pN^pB^{2p}.
+\]
+Indeed expansion of the even power has zero expectation whenever some row index occurs only once, and the remaining at most $\sum_{j\leq p}\binom Nj j^{2p}\leq C_pN^p$ terms are each bounded by $B^{2p}$.
+
+Take $\delta=1/16$, $p=100$. Markov gives failure probability $C_pN^{-2p\delta}$ for the bound $|\sum Y_n|\leq N^{1/2+\delta}B$. On a net of $O(N^6)$ angles in $[0,\pi]$ of mesh at most $N^{-6}$, for all $M$ pool points and $N$ partial endpoints, the union bound is $O_p(N^{8+\varepsilon-2p\delta})=o(1)$. Hence there exists a deterministic choice of actual rows in every sufficiently large block for which these bounds all hold.
+
+On the net the normalized partial-block coefficient error in $\ell^1$ is at most
+\[
+ C N^{\kappa+\delta-1/2}\sum_b(1+N|\theta-\phi_b|)^{-1}
+ \leq C' N^{\kappa+\delta+\varepsilon-1/2}(1+\log N)=o(1)
+\]
+by the uniform grid annuli. To extend beyond the net, each unnormalized centered coefficient sum is a polynomial of degree at most $2N-2$ in $\cos\theta$, hence a trigonometric polynomial of degree at most $2N$ and sup norm $O(N^{1+\kappa})$. Each Fourier coefficient is bounded by this norm; summing its derivative coefficients gives derivative norm $O(N^{3+\kappa})$. Extending to the nearest net angle thus costs $O((M/N)N^{3+\kappa}N^{-6})=o(1)$ in normalized coefficient $\ell^1$ error. The actual partial block operators therefore differ from their expected counterparts by $o(1)$ in supremum operator norm, uniformly in all endpoints.
+
+Choose one such actual tuple in each sufficiently large dyadic block, arbitrary rows for the finitely many earlier ones. Equation \eqref{eq:expect} gives one common uniform bound for their normalized partial block operators. Each prefix $1,\ldots,T$ decomposes into completed dyadic blocks and a last partial block, and the sum of their normalizing sizes is at most $2T$. Thus $\sup_T\|C_T^X\|_{\infty\to\infty}<\infty$. For each polynomial $p$, $L_n^Xp=p$ for $n>\deg p$, so $C_T^Xp\to p$ uniformly. Polynomial density proves Theorem~\ref{thm:main}.
+
+\section*{Remarks}
+By the theorem of Erd\H{o}s and V\'ertesi \cite{EV}, some continuous function on this same array has ordinary interpolation divergence almost everywhere, although its arithmetic means converge uniformly. This also answers the separate strange-behaviour question of \cite[p.~254]{E91}. A different constructive proof of that question yields a single positive-divergence subsequence uniformly on a nonempty compact perfect nowhere dense set, which can be placed in any prescribed interior open interval, with uniform off-subsequence convergence on that set for all continuous functions.
+
+This human-readable proof was developed using Codex (OpenAI) and has received independent adversarial mathematical reviews. The corresponding Lean 4.36.0 development has passed isolated fresh replay of all 43 required modules (38 new and five exact inherited interpolation modules). The three terminal declarations prove the actual uniformly bounded distinct-node array, the actual universal uniform convergence theorem, and pointwise convergence for every continuous function. Each prints only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The formal proof uses explicit finite determinant laws, smooth Fourier and Poisson summation, finite Abel bounds, a 200th-moment event bound, and an elementary finite cosine-expansion Lipschitz estimate in place of the Fourier derivative estimate in the last section. Exact sources and fresh compiler receipts accompany the manuscript. The source scope is the literal varying-row question in the rendered primary text. The separate assertion about ordinary interpolation divergence almost everywhere uses the credited Erd\H{o}s--V\'ertesi theorem, and is not an additional formal endpoint. A bounded literature search has not identified an identical prior theorem, which is not a guarantee of priority; this is not external human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{E91} P. Erd\H{o}s, Problems and results on polynomials and interpolation, \emph{Approximation Theory, Kecskem\'et 1990}, Colloquia Mathematica Societatis J\'anos Bolyai \textbf{58} (1991), 253--261.
+\bibitem{EH91} P. Erd\H{o}s and G. Hal\'asz, On the arithmetic means of Lagrange interpolation, in the same volume, 263--274.
+\bibitem{EV} P. Erd\H{o}s and P. V\'ertesi, On the almost everywhere divergence of Lagrange interpolatory polynomials for arbitrary system of nodes, \emph{Acta Math. Acad. Sci. Hungar.} \textbf{36} (1980), 71--89; correction \textbf{38} (1981), 263.
+\bibitem{SV} L. Szili and P. V\'ertesi, On the theorem of G\'eza Gr\"unwald and J\'ozef Marcinkiewicz, \emph{Banach Center Publications} \textbf{95} (2011), 251--259, \href{https://doi.org/10.4064/bc95-0-12}{doi:10.4064/bc95-0-12}.
+\bibitem{SziliLag} L. Szili, On Fej\'er type summability of weighted Lagrange interpolation on the Laguerre roots, \emph{Annales Univ. Sci. Budapest., Sect. Comp.} \textbf{35} (2011), 285--304, \href{https://doi.org/10.71352/ac.35.285}{doi:10.71352/ac.35.285}.
+\bibitem{Nemeth} Zs. N\'emeth, Discrete uniformly convergent processes on the roots of four kinds of Chebyshev polynomials, \emph{Annales Univ. Sci. Budapest., Sect. Comp.} \textbf{43} (2014), 193--215, \href{https://doi.org/10.71352/ac.43.193}{doi:10.71352/ac.43.193}.
+\end{thebibliography}
+\end{document}

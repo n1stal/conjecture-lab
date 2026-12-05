@@ -1,0 +1,5 @@
+# Attribution and prior work
+
+Paul Erdős posed the literal question in his 1991 chapter *Problems and results on polynomials and interpolation*, Approximation Theory (Bolyai 58), p254. The adjacent Erdős–Halász article and the 2011 Szili–Vértesi survey explicitly discuss the arbitrary-node extension. The classical Grünwald–Marcinkiewicz and Erdős–Vértesi ordinary interpolation results and Erdős–Halász Chebyshev arithmetic-mean theorem are prior and are not claimed here. Fixed-grid Fourier Fejér processes are distinct. Classical determinant, Chebyshev, Fourier/Poisson, Abel, finite moment, and Weierstrass tools are used. See manuscript citations. The primary historical page is cited, not redistributed in this portable package.
+
+Jaime Nistal directed research with OpenAI Codex assistance in discovery, mathematical proof, Lean implementation and independent internal review. This is not external human peer review. Bounded priority search does not establish priority. Apache-2.0 covers supplied source and manuscript; external libraries retain their own licenses. The portable guard changes only its lock name.

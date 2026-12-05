@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\title{Primitive reciprocal sums: a counterexample to the 1967 summability theorem and a sharp correction}
+\author{Jaime Nistal\qquad Codex (OpenAI)}
+\date{December 2026\\\small Private research manuscript with a checked Lean proof companion}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s, S\'ark\H{o}zy and Szemer\'edi asserted in 1967 that the normalized reciprocal sums of a primitive sequence form a summable sequence on geometrically separated log--log cutoffs. We show that this assertion, as printed, is false: for every prescribed unbounded sequence of real cutoffs exceeding $100$, one infinite primitive squarefree set gives divergence of the original first-power sum. Thus the proposed weakening of their spacing hypothesis is false as well. Our construction uses elementary finite symmetric-coefficient recurrences, point-to-tail comparison, and exact conditional domination of the entire earlier prime prefix. We also prove a sharp corrected theorem: on geometrically separated cutoffs the normalized sums become summable after division by the square root of the logarithm of their reciprocal, and no smaller logarithmic power or unbounded multiplicative improvement of the corrected gauge suffices. For arbitrary increasing cutoffs this corrected summability holds universally if and only if their log--log values have bounded multiplicity in dyadic shells.
+\end{abstract}
+
+\section{The printed theorem and its correction}
+A set $A$ of positive integers is primitive if distinct members do not divide one another. For $x>100$, put
+\[
+L(x)=\log\log x,\qquad f_A(x)=\sum_{a\in A,\,a<x}\frac1a,\qquad
+b_A(x)=\frac{\sqrt{L(x)}}{\log x}f_A(x).
+\]
+Theorem 1 of Erd\H{o}s, S\'ark\H{o}zy and Szemer\'edi~\cite{ESS} states that $b_A(x)\to0$ for each infinite primitive set. Their Theorem 2, printed p.~15, asserts that for any constant $c>0$ and any sequence satisfying
+\[
+L(x_{i+1})>(1+c)L(x_i)
+\]
+the first-power sum $\sum_i b_A(x_i)$ is bounded by a constant depending only on $c$. The proof is omitted in the original article; immediately afterwards the authors ask if geometric separation can be replaced by square-root spacing. The official publisher and the authors' archival scan both give the first-power sum, not a sum of squares. Our first result contradicts this printed Theorem 2 itself, but does not contradict Theorem 1.
+\begin{theorem}\label{thm:main}
+For every prescribed unbounded sequence $(x_i)_{i\ge1}$ of real numbers $x_i>100$, there exists an infinite primitive squarefree set $A\subseteq\{2,3,\ldots\}$ such that
+\[
+\sum_{i\ge1} b_A(x_i)=\infty.
+\]
+In particular, even arbitrarily large multiplicative separation of the log--log cutoffs cannot ensure the printed first-power summability.
+\end{theorem}
+For $q\in\RR$ set
+\[
+\Phi_q(s)=\frac{s}{\log(e+1/s)^q}\quad(s>0),\qquad \Phi_q(0)=0.
+\]
+\begin{theorem}\label{thm:orlicz}
+For every $c>0$ there is $C_c<\infty$ such that for every primitive set $A$ and cutoffs $x_i>100$ satisfying $L(x_{i+1})\ge(1+c)L(x_i)$,
+\[
+\sum_i\Phi_{1/2}(b_A(x_i))\le C_c.
+\]
+For every $q<1/2$ and every prescribed unbounded sequence $x_i>100$, some infinite primitive squarefree set gives $\sum_i\Phi_q(b_A(x_i))=\infty$. Consequently the logarithmic exponent $1/2$ is sharp.
+\end{theorem}
+In particular, for every $p>1$ the sums of $b_A(x_i)^p$ are uniformly bounded under geometric separation. This includes squared summability, but the correction is much stronger than that.
+\begin{theorem}[Optimal monotone gauges]\label{thm:gauges}
+Let $\Psi:[0,\infty)\to[0,\infty)$ be finite-valued and nondecreasing with $\Psi(0)=0$. The following are equivalent:
+\begin{enumerate}
+\item $\Psi(s)=O(\Phi_{1/2}(s))$ as $s\downarrow0$;
+\item for every $c>0$ the sum $\sum_i\Psi(b_A(x_i))$ is uniformly bounded over all primitive $A$ and cutoffs with $x_i>100$, $L(x_{i+1})\ge(1+c)L(x_i)$;
+\item there is even one unbounded prescribed sequence $x_i>100$ along which $\sum_i\Psi(b_A(x_i))<\infty$ for every primitive $A$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}\label{thm:iff}
+For an arbitrary prescribed strictly increasing real sequence $100<x_1<x_2<\cdots$ tending to infinity, the following are equivalent:
+\begin{enumerate}
+\item $\displaystyle\sup_{k\ge0}\#\{i:2^k\le L(x_i)<2^{k+1}\}<\infty$;
+\item $\sum_i\Phi_{1/2}(b_A(x_i))<\infty$ for every primitive set $A$;
+\item for each fixed $p>1$, $\sum_i b_A(x_i)^p<\infty$ for every primitive set $A$.
+\end{enumerate}
+If the shell multiplicities are unbounded, then for every increasing function $\Psi:[0,\infty)\to[0,\infty)$ with $\Psi(s)>0$ for $s>0$, one infinite primitive squarefree set gives divergence of $\sum_i\Psi(b_A(x_i))$.
+\end{theorem}
+Theorem~\ref{thm:main} is proved without a local limit theorem, asymptotic probability comparison or Stirling's formula. The corrected sharp theorem uses the weighted subset-chain inequality and ordinary elementary Stirling estimates. The final shell statement uses the same finite count estimates as the universal counterexample.
+
+\section{Finite prime-selection tools}
+Let $T\ge100$ be an integer. For a finite set $P$ of primes above $T$ write
+\[
+ w_p=p^{-1},\quad h(P)=\sum_{p\in P}w_p,\quad Z(P)=\prod_{p\in P}(1+w_p),\quad
+ e_s(P)=\sum_{\substack{S\subseteq P\\|S|=s}}\prod_{p\in S}w_p.
+\]
+Select independently each prime $p$ with probability $1/(p+1)$. A particular subset $S$ of product $a(S)=\prod_{p\in S}p$ has probability $1/(Z(P)a(S))$. Distinct subsets have distinct squarefree products. If $U=|S|$ then $p_s=\Pp(U=s)=e_s(P)/Z(P)$.
+We use the following elementary prime estimates, for $y\ge2$:
+\begin{align*}
+ \log(y+1)&\le2Q(y),& Q(y)&\le2+8\log y,\\
+ \log\log y-\log2&\le H(y),& H(y)&\le\log\log y+5,\\
+ \sum_{p\le y}\frac{\log p}{p}&\le2\log y,&
+ \sum_{p>T}p^{-2}&\le1/T,
+\end{align*}
+where $Q(y)=\prod_{p\le y}(1+p^{-1})$ and $H(y)=\sum_{p\le y}p^{-1}$. The first inequality follows by summing $1/n$ over $n\le y$ and bounding the Euler product by $2Q(y)$ since $\prod_p(1-p^{-2})^{-1}<2$. To see the upper bound, on the squarefree selections of all primes at most $y$, the expected logarithm of the product is at most $2\log y$. Therefore at least half of $Q(y)$ is reciprocal mass of squarefree products at most $y^4$, bounded above by $1+4\log y$. The logarithmic prime sum bound follows from the $p$-adic exponents in $\lfloor y\rfloor!$: for integer $Y=\lfloor y\rfloor$, $\sum_{p\le Y}\lfloor Y/p\rfloor\log p\le\log(Y!)\le Y\log Y$, and $\lfloor Y/p\rfloor\ge Y/(2p)$. Taking logs of the Euler bounds and using $0\le w-\log(1+w)\le w^2/2$ gives the displayed harmonic envelope (the constant 5 is ample). The square tail follows by integral comparison. In particular the prime harmonic sum diverges.
+
+For an actual sufficiently large prescribed cutoff $x$, put
+\[
+ c_T=\log\log T+\log21,\qquad
+ t=\lfloor L(x)-c_T-8\rfloor>0
+\]
+and let $Y$ be the least positive integer with $h=\sum_{T<p\le Y}p^{-1}\ge t$. This exists by divergence, and $t\le h\le t+1/T$ by minimality. Subtracting the two harmonic envelopes gives
+\begin{equation}\label{eq:envelope}
+ |L(Y^{21})-t-c_T|\le7,\qquad L(x)-16\le L(Y^{21})\le L(x)-1.
+\end{equation}
+In particular $Y^{21}<x$, $h\le L(x)$, and for $P=(T,Y]\cap\mathbb P$,
+\begin{equation}\label{eq:norm}
+ \log x\le21e^{16}\log Y
+ \le21e^{16}(4+16\log T) Z(P).
+\end{equation}
+The second inequality follows from $Q(Y)\ge\frac12\log(Y+1)$ and $Q(T)\le2+8\log T$. Along any unbounded prescribed real sequence, every tail contains cutoffs for which $h$ is arbitrarily large. No selected cutoff is substituted for the actual prescribed one.
+
+\begin{lemma}[Recurrence, inclusion and seed]\label{lem:rec}
+Let $h=h(P)\ge1024$. For integers $0\le s\le2h$,
+\begin{equation}\label{eq:sym}
+ (h-3/T)e_s\le(s+1)e_{s+1}\le h e_s.
+\end{equation}
+The upper inequality holds at all nonnegative indices. At any total $s\le2h$ of positive probability, conditional inclusion of prime $p$ has probability at most $3/p$. There exists an integer $a\in[h-3\sqrt h,h+3\sqrt h]$ with $p_a\ge1/(10\sqrt h)$.
+\end{lemma}
+\begin{proof}
+Double-count pairs of an $s$-element subset and a missing prime:
+\[
+(s+1)e_{s+1}=\sum_{|S|=s}w(S)\bigl(h-\sum_{p\in S}w_p\bigr).
+\]
+This gives the upper bound and a lower bound $(h-s/T)e_s$. For $s\ge1$, the conditional inclusion probability is
+\[
+\frac{w_p e_{s-1}(P\setminus\{p\})}{e_s(P)}
+\le \frac{s w_p}{h-(s-1)/T}\le3/p;
+\]
+the count zero is immediate. Hence the conditional expected selected harmonic mass is at most $3\sum_{p>T}p^{-2}\le3/T$. Insert this in the double-count identity to get~\eqref{eq:sym}, also valid when $e_s=0$. In particular all coefficients through integer index $2h$ are positive. The mean of $U$ lies between $h-1/T$ and $h$ and its variance is at most $h$. Chebyshev puts at least $3/4$ of the mass in the stated interval, which contains at most $7\sqrt h$ integers; the seed follows.
+\end{proof}
+
+\section{High quotas and the universal counterexample}
+\begin{lemma}[Point-to-tail advantage]\label{lem:high}
+For each fixed integer $r\ge4$, for all sufficiently large $h$ depending only on $r$, let $k=\lceil h+r\sqrt h\rceil$ and $q=\sqrt h\,p_k$. There is $c_r>0$ such that
+\[
+ c_r\le q\le2,\qquad \Pp(U\ge k)\le3q/r.
+\]
+\end{lemma}
+\begin{proof}
+Take $h$ sufficiently large so that $k\le2h$ and $\sqrt h\ge16(r+3)$. Starting at the seed $a$ in Lemma~\ref{lem:rec}, each forward ratio to $k$ is at least $1-(r+3)/\sqrt h$ by~\eqref{eq:sym}; there are at most $(r+4)\sqrt h$ steps. Group these in blocks of length at most $\lfloor\sqrt h/(2(r+3))\rfloor\ge\sqrt h/(4(r+3))$. Bernoulli's inequality gives a factor at least $1/2$ in each block, and there are at most $4(r+3)(r+4)+1$ blocks. Thus $c_r=[10\cdot2^{4(r+3)(r+4)+1}]^{-1}$ works. Also $k-\lfloor\sqrt h\rfloor\ge h$; the unconditional upper recurrence shows that all $\lfloor\sqrt h\rfloor+1$ preceding (including current) point masses are at least $p_k$. Their sum is at most one, giving $q\le1$. Finally for $s\ge k$ the successive ratio is at most $h/(k+1)<1$. The geometric sum gives
+\[
+ \Pp(U\ge k)\le\frac{k+1}{k+1-h}p_k\le\frac{3\sqrt h}{r}p_k.
+\]
+\end{proof}
+
+\begin{lemma}[Earlier-prefix domination]\label{lem:prefix}
+Fix any finite old prefix $Q\subseteq P$ of size $M$ and let $C=P\setminus Q$ with harmonic mass $h_C$. If $r\ge4$ is fixed and $h$ sufficiently large with $Q$ fixed, then with $k=\lceil h+r\sqrt h\rceil$ the conditional law of $S\cap Q$ given $|S|=k$ is bounded by twice its unconditional law, for every event depending only on $S\cap Q$.
+\end{lemma}
+\begin{proof}
+Put $\eta=1/[2(M+1)]$. As $h$ grows, $k/h\to1$, and $k-h_C\to\infty$. We can ensure simultaneously
+\[
+ h_C\ge1024,\quad k-M\ge h_C,\quad k\le(1+\eta)(h_C-3/T)\le2h_C.
+\]
+For $0\le j\le M$ the recurrence gives
+\[
+ e_k(C)\le e_{k-j}(C)\le(1+\eta)^M e_k(C)\le2e_k(C),
+\]
+using $(1+\eta)^{-M}\ge(1-\eta)^M\ge1-M\eta\ge1/2$. All coefficients are positive. For a fixed pattern $R\subseteq Q$ the joint probability of $S\cap Q=R$ and total $k$ is
+\[
+ \Pp_Q(R)\frac{e_{k-|R|}(C)}{Z(C)}.
+\]
+The unconditional probability of total $k$ is at least $e_k(C)/Z(C)$ after summing over all patterns $R$. Dividing and summing over any event proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $T=100$ throughout. Use blocks indexed by $b=0,1,\ldots$ with offset $r_b=2^{b+12}$. Within a block, select strictly later actual prescribed indices using~\eqref{eq:envelope} with harmonic mass large enough for Lemmas~\ref{lem:high}--\ref{lem:prefix}, taking $Q$ to be the largest previous prime prefix. Require each new prefix and quota to be strictly larger than all previous ones. These finitely many demands are possible at every stage, since every tail of an unbounded sequence is unbounded and $r_b,Q$ are then fixed. Continue until the sum of the block's actual numbers $q=\sqrt h\,p_k$ first reaches one. The positive lower bound $c_{r_b}$ makes this stopping index finite; each complete block has sum between one and three. In particular the sum of all prior tail probabilities for every finite stage is at most
+\[
+ \sum_b\frac{9}{r_b}=\frac{9}{2048}.
+\]
+Lemma~\ref{lem:prefix}, consistency of product marginals, and the union bound then show that, conditional on the current exact quota $k$, the probability of meeting any earlier quota in its own prefix is at most $18/2048<1/16$.
+
+By Lemma~\ref{lem:rec} and the prime-log bound, conditional on total $k\le2h$ the expected logarithm of the product is at most $6\log Y$. Markov retains at least half the conditional mass with actual product at most $Y^{20}$. Subtract the prior-quota failure probability. At each stage the good event (exact quota, all earlier quotas unmet, product $\le Y^{20}$) has probability at least $p_k/4$.
+
+Let $A$ be the union of the actual squarefree products in all good events. Each event has positive mass and positive quota. Same-stage divisibility forces equality; later products have greater prime-factor cardinality and cannot divide earlier products. An earlier divisor of a later product would force the earlier prefix count to meet its quota, forbidden. Hence $A$ is infinite primitive squarefree. At each selected actual cutoff $x$, the products are below $x$ by~\eqref{eq:envelope}, and their reciprocal mass is at least $Z(P)p_k/4$. From~\eqref{eq:norm},
+\[
+ b_A(x)\ge \frac{q}{84e^{16}(4+16\log T)}.
+\]
+Every block contributes at least the same positive constant. The original nonnegative series diverges. In particular one may prescribe $x_i=\exp(\exp(100(c+2)^i))$ for any $c\ge0$, directly contradicting the printed geometric-spacing assertion. If integer cutoffs are preferred, choose a strictly increasing integer sequence recursively with the same strict geometric log--log separation; Theorem~\ref{thm:main} applies to that very sequence.
+\end{proof}
+
+\section{The sharp corrected positive theorem}
+We first establish a weighted-chain inequality on a finite coordinate set with arbitrary positive weights $w_j$. The elementary symmetric coefficient sequence $(e_k)$ is log-concave with no internal zero. Indeed, adjoining a weight $w$ replaces it by $b_k=e_k+w e_{k-1}$ and
+\[
+ b_k^2-b_{k-1}b_{k+1}=(e_k^2-e_{k-1}e_{k+1})+
+ w(e_ke_{k-1}-e_{k-2}e_{k+1})+
+ w^2(e_{k-1}^2-e_{k-2}e_k).
+\]
+All terms are nonnegative by the old log-concavity (for the middle term use monotone successive ratios; zeros at support endpoints are immediate). Induct from one empty set.
+
+Let $\mu_k$ be the weighted probability on $k$-subsets. For neighboring ranks there is a coupling $S_k\subseteq S_{k+1}$ with the given marginals. Induct on coordinate count: inclusion of the last coordinate of weight $w$ at rank $k$ has probability $we_{k-1}/(e_k+we_{k-1})$ using the other coordinates' coefficients. This increases in $k$. Couple the two inclusion indicators monotonically. If both absent, apply induction to ranks $k,k+1$ of the remainder; if both present, use $k-1,k$; if absent then present, use the identical rank-$k$ sample. Each conditional marginal is correct; impossible cases have probability zero. Concatenating the finite transition kernels gives a random nested chain with all marginals $\mu_k$.
+
+If $F$ is an antichain, put $a_k=\mu_k(F)$, and let $U(F)$ be the upward shadow. Along a chain at most one rank lies in $F$, and a later set must lie in its upward shadow. Therefore $\sum_k a_k\le1$ and $\mu_l(U(F))\ge\sum_{k\le l}a_k$. For product Bernoulli selection with weights $w_j$, write $p(k)=\Pp(|S|=k)$ and $P(k)=\Pp(|S|\ge k)$. The conditional law given rank is $\mu_k$, so
+\begin{equation}\label{eq:shadow}
+ \Pp(F)=\sum_k a_k p(k),\qquad \Pp(U(F))\ge\sum_k a_k P(k).
+\end{equation}
+
+Return to prime weights above $T\ge100$ with harmonic mass $h\ge1024$. The exact formula for $k$ independent draws with probabilities $w_p/h$ is
+\[
+ e_k=\frac{h^k}{k!}\Pp(\text{draws distinct}).
+\]
+By the union bound the distinctness probability is at least $1-2/T$ when $k\le2h$, and $e^{h-1/(2T)}\le Z\le e^h$. Thus $p(k)$ is uniformly comparable to $e^{-h}h^k/k!$ on $k\le2h$, and always upper bounded by an absolute multiple of it. For $1\le z\le\sqrt h$ and integer $k\le h+z\sqrt h$, we have
+\[
+ P(k)\ge c_0\frac{\sqrt h}{1+z}p(k).
+\]
+If $z\le\sqrt h/4$, compare the next $J=\lfloor\sqrt h/(1+z)\rfloor$ point masses, all within $2h$: their ratios to $p(k)$ are at least $(1-2/T)(1+(z+1)/\sqrt h)^{-J}\ge.98/e$. If $z>\sqrt h/4$, simply use $P(k)\ge p(k)$. For $k>h+z\sqrt h$, Stirling and decreasing Poisson point masses on the upper side give $\sqrt h\,p(k)\le C_0e^{-z^2/6}$: at $k_0=\lfloor h+z\sqrt h\rfloor+1$, the exponent $k_0\log(k_0/h)-k_0+h\ge(k_0-h)^2/(2k_0)\ge z^2/6$, and larger ranks have smaller Poisson mass. This argument uses only finite factorial bounds. Together with~\eqref{eq:shadow},
+\[
+ \sqrt h\,\Pp(F)\le C[(1+z)\Pp(U(F))+e^{-z^2/6}].
+\]
+For $u=\Pp(U(F))>0$, select $z=\sqrt{6\log(e/u)}$; if it exceeds $\sqrt h$ use $\Pp(F)\le u$ instead. Thus
+\begin{equation}\label{eq:pointshadow}
+ \sqrt h\,\Pp(F)\le C u\sqrt{\log(e/u)}
+\end{equation}
+(the zero case is immediate).
+
+Now let $A$ be primitive squarefree, and first assume $1\notin A$. For $i\ge2$ put $P_i=\{p\le x_i\}$ and $Q_i=P_i\setminus P_{i-1}$. Let $E_i$ be exact equality of the selected prime set in $P_i$ to the prime factors of some $a\in A$ with all factors in $P_i$ and at least one in $Q_i$ (whether or not $a<x_i$). Let $U_i$ be the event that some such $a$ has exactly the selected earlier prefix in $P_{i-1}$ and its band part is contained in the selected $Q_i$.
+The $U_i$ are pairwise disjoint under consistent product marginals: if $i<j$ and both occur, the earlier witness divides the later witness, since the later's exact earlier prefix contains the former's factors. The distinct largest bands make the witnesses distinct. Thus $\sum_i u_i\le1$ for $u_i=\Pp(U_i)$. For each fixed earlier-prefix pattern the fibers of $E_i$ in $Q_i$ are antichains and the fibers of $U_i$ their upward shadows. Apply the pre-optimized bound with the same $z$ to every fiber, average, and optimize with $u=u_i$. This gives~\eqref{eq:pointshadow} for $E_i,U_i$.
+
+With geometric separation, the band harmonic mass $h_i=H(x_i)-H(x_{i-1})=L(x_i)-L(x_{i-1})+O(1)\ge c' L(x_i)$ and $h_i\ge1024$ outside a bounded number of initial indices depending only on $c$. The elementary Euler estimates imply
+\[
+ b_A(x_i)\le \frac{\sqrt{L(x_i)}}{\log x_i}
+ [Q(x_i)\Pp(E_i)+Q(x_{i-1})]
+ \le C_c u_i\sqrt{\log(e/u_i)}+C\sqrt{L(x_i)}e^{-\delta L(x_i)}
+\]
+where $\delta=c/(1+c)>0$. The latter errors sum uniformly by geometric growth; the bounded initial indices are controlled by the classical finite Behrend estimate $b_A(x)\le C_B$.
+
+Put $\Phi=\Phi_{1/2}$. It is increasing, continuous and convex: writing $L=\log(e+1/s)$ and $D=1+es$, one finds
+\[
+ \Phi'=L^{-1/2}+\frac1{2DL^{3/2}},\qquad
+ \Phi''=\frac1{2sD^2L^{3/2}}+\frac3{4sD^2L^{5/2}}>0.
+\]
+For each fixed $K\ge1$, $\Phi(Ks)\le K\sqrt{1+\log K}\Phi(s)$, and $\Phi(Ku\sqrt{\log(e/u)})\le C_Ku$ for $0<u\le1$ (the logarithm in its denominator is at least half of $\log(e/u)$ once that latter quantity is large; bounded values are immediate). Convexity and fixed scaling also give $\Phi(s+t)\le C[\Phi(s)+\Phi(t)]$. Since $\sum_i u_i\le1$, this proves the uniform claimed sum for primitive squarefree sets; $A=\{1\}$ is immediate by geometric growth.
+
+For arbitrary primitive $A$ write each $a$ uniquely as $k^2b$ with $b$ squarefree. The sets $A_k=\{b:k^2b\in A\}$ are all primitive squarefree. Dropping the stronger cutoff $b<x_i/k^2$ gives $b_A(x_i)\le\sum_k k^{-2}b_{A_k}(x_i)$. Jensen with normalized weights $k^{-2}/W$ for $W=\sum_k k^{-2}\le2$, and fixed scaling, transfer the bound:
+\[
+ \sum_i\Phi(b_A(x_i))\le C W^{-1}\sum_k k^{-2}\sum_i\Phi(b_{A_k}(x_i))\le C'_c.
+\]
+Finite truncation with a zero remainder and monotone limits justify infinite sums. Since $s^p/\Phi(s)$ is bounded on $0<s\le C_B$ for $p>1$, the asserted power summability follows.
+
+\section{Optimality among all nondecreasing gauges}
+Under Item 1 of Theorem~\ref{thm:gauges}, the bound just proved controls the terms with sufficiently small $b_A(x_i)$. The finite Behrend estimate bounds all $b_A(x_i)$ absolutely, and $\sum_i\Phi_{1/2}(b_A(x_i))\le C_c$ bounds the number of terms exceeding any fixed positive threshold. Monotonicity and finite values of $\Psi$ control the remaining terms. Hence Item 1 implies Item 2; geometric sequences give Item 3.
+
+For the converse we sharpen Lemma~\ref{lem:high}'s lower and upper point bounds for each fixed real offset $r\ge4$. For all sufficiently large $h$ (with threshold allowed to depend on $r$), the exact total $k=\lceil h+r\sqrt h\rceil$ has
+\begin{equation}\label{eq:gauss}
+ c_-e^{-r^2/2}\le q=\sqrt h\,p_k\le c_+e^{-r^2/2}
+\end{equation}
+with absolute $c_-,c_+>0$. This follows from the distinct-draw comparison proved in Section~4, since $k\le2h$ for large $h$, and elementary Stirling: for fixed $r$, $\sqrt h e^{-h}h^k/k!\to e^{-r^2/2}/\sqrt{2\pi}$. The distinct-draw probability need not converge, since the fixed factor $1-2/T$ already suffices. The geometric recurrence argument still gives $\Pp(U\ge k)\le3q/r$.
+
+Suppose Item 1 fails. Fix $T=100$ and any actual prescribed unbounded sequence. As in Theorem~\ref{thm:main}, a stage at any fixed real offset $r\ge4$ can be chosen sufficiently large that~\eqref{eq:gauss}, strict growth of quotas and prime prefixes, and conditional domination by two all hold. If the total prior-tail cost stays below $1/32$, the earlier-quota conditional failure costs at most $1/16$, and the actual product retention leaves at least $p_k/4$. By~\eqref{eq:norm}, the normalized mass of the retained products is at least $c_0q$ for a fixed $c_0>0$. Put $C_0=c_0c_-$ and $C_1=3c_+/C_0$.
+
+Choose successively tiny $s_b>0$ ($b\ge1$) with $r_b=\sqrt{2\log(C_0/s_b)}\ge4$ and
+\[
+ \frac{\Psi(s_b)r_b}{s_b}\ge C_1 2^{b+12},
+ \qquad \frac{C_1s_b}{r_b}\le 2^{-b-12}.
+\]
+Such values exist because failure of Item 1 makes $\Psi(s)\sqrt{\log(1/s)}/s$ unbounded arbitrarily close to zero. In block $b$, take
+\[
+ N_b=\left\lfloor\frac{2^{-b-8}r_b}{C_1s_b}\right\rfloor
+\]
+stages of this fixed offset, at successively later actual prescribed indices with all the preceding finite constraints enforced. Each stage contributes normalized mass at least $C_0e^{-r_b^2/2}=s_b$ and has tail cost at most $C_1s_b/r_b$. The block has cost at most $2^{-b-8}$, so all prior-tail sums are below $1/32$, validating the conditional retention inductively. Also the floor argument is at least 16, and monotonicity gives a contribution to the $\Psi$-series of at least
+\[
+ N_b\Psi(s_b)\ge \frac{2^{-b-8}r_b}{2C_1s_b}\Psi(s_b)\ge8.
+\]
+There are infinitely many finite nonempty blocks. Same-stage and cross-stage divisibility are excluded exactly as in Theorem~\ref{thm:main}. Thus their retained products form one infinite primitive squarefree set, and the original prescribed $\Psi$-series diverges. This proves the converse of Theorem~\ref{thm:gauges}. In particular for every $q<1/2$, $\Phi_q(s)/\Phi_{1/2}(s)=\log(e+1/s)^{1/2-q}$ is unbounded at zero, proving the sharpness in Theorem~\ref{thm:orlicz}. This optimality uses only monotonicity of $\Psi$, without continuity or a doubling condition.
+
+\section{Local probability and conditional moments for the shell criterion}
+Continue the finite prime-selection notation of Section~2 with $T\ge100$. For any finite prime window $P$ above $T$, now let its harmonic mass $h$ be arbitrary. Whenever a count $\ell\le2h$ has positive probability, Equation~\eqref{eq:sym} shows the conditional inclusion probability of a given prime $p$ is at most
+\[
+ \frac{\ell}{p(h-\ell/T)}\le\frac{2}{p(1-2/T)}<\frac3p.
+\]
+In particular, conditional on the total count in the entire prefix being $k\le2h$, the expected log of the product is at most $6\log Y$. Markov therefore retains at least half the probability of the exact-total event under the restriction $a\le Y^{20}$. This will let us impose earlier quota restrictions by subtraction, without conditioning on an entire band-cap vector.
+
+\begin{lemma}[Local point mass]\label{lem:local}
+There is an absolute $c_0>0$ such that if $h\ge1024$ and an integer $k$ satisfies $|k-h|\le4\sqrt h$, then
+\[
+ \Pp(U=k)\ge\frac{c_0}{\sqrt h}.
+\]
+\end{lemma}
+\begin{proof}
+The mean differs from $h$ by at most $1/T$ and the variance is at most $h$. Chebyshev puts probability at least $3/4$ in $[h-3\sqrt h,h+3\sqrt h]$. There are at most $7\sqrt h$ integers there, so some $r$ has probability at least $1/(10\sqrt h)$.
+
+For $s\le2h$, the conditional inclusion bound $3/p$ implies expected selected harmonic mass at most $3\sum_{p>T}p^{-2}\le3/T$, conditional on count $s$. In Equation~\eqref{eq:sym}, subtract the contribution of already selected primes from $he_s$:
+\[
+ (h-3/T)e_s\le(s+1)e_{s+1}\le he_s.
+\]
+This remains valid at zero $e_s$. Hence for two adjacent indices in $[h-4\sqrt h,h+4\sqrt h]$, the ratio of the next probability to the preceding one in either direction is bounded below in inequality form by $1-8/\sqrt h$: in the forward direction use $(h-1)/(h+4\sqrt h+1)$ and in the backward direction $(h-4\sqrt h)/h$. Propagate from $r$ to $k$ in at most $7\sqrt h$ steps. Split the steps into blocks of length at most $\lfloor\sqrt h/16\rfloor\ge\sqrt h/32$. Bernoulli's inequality gives a factor at least $1/2$ per block, and there are at most 224 blocks. We may take $c_0=2^{-224}/10$.
+\end{proof}
+
+\begin{lemma}[Conditional moments]\label{lem:cond}
+Suppose $h\ge1024$ and $h\le k\le5h/4$, where $k$ is an integer of positive count probability. For any subset $B\subseteq P$ of harmonic mass $d\ge1$, let $V_B$ denote the selected count from $B$, conditional on total $U=k$. Then, writing $M=kd/h$,
+\[
+ |\E[V_B\mid U=k]-M|\le1/4,\qquad
+ \Var(V_B\mid U=k)\le3d.
+\]
+\end{lemma}
+\begin{proof}
+Write $\epsilon=3/T$. Conditional on total $k$, the law of a size-$k$ subset $S$ is $\prod_{p\in S}w_p/e_k$. Because $e_k>0$, every $e_s$ for $s\le k$ is positive. The refined recurrence in Lemma~\ref{lem:local} bounds
+\[
+ k/h\le e_{k-1}/e_k\le k/(h-\epsilon).
+\]
+The inclusion estimate at count $k-1$ gives $e_{k-1}(P\setminus\{p\})\ge(1-3/p)e_{k-1}$. Summing the exact inclusion probabilities for $p\in B$ therefore bounds the conditional mean $\mu$ by
+\[
+ M-(3k/h)\sum_{p\in B}p^{-2}\le\mu\le\frac{kd}{h-\epsilon}.
+\]
+Each endpoint is within $1/4$ of $M$, using $k/h\le5/4$, $d\le h$, $h\ge1024$, and $T\ge100$. For distinct $p,q\in B$ the joint inclusion probability is $w_pw_q e_{k-2}(P\setminus\{p,q\})/e_k$. Applying the recurrence twice gives
+\[
+ \E[V_B(V_B-1)\mid U=k]\le\frac{k(k-1)d^2}{(h-\epsilon)^2}
+ \le(M+1/4)^2.
+\]
+As $M\ge d\ge1$, $\mu^2\ge(M-1/4)^2$. It follows that the variance is at most
+\[
+ (M+1/4)^2+(M+1/4)-(M-1/4)^2
+ =2M+1/4\le3d.
+\]
+\end{proof}
+
+\section{Constructing an epoch inside prescribed cutoffs}
+Assume the shell multiplicities in Theorem~\ref{thm:iff} are unbounded. Fix $T\ge100$ and a target integer $m\ge2$ before choosing a sufficiently large shell $[H,2H)$, with $H=2^k$. Set $K=16384m^4$. We can choose a shell arbitrarily far out containing at least $Km^2$ prescribed values, since every bounded interval contains only finitely many $L_i$. Divide the shell into $K$ equal half-open intervals. One such interval $J$ of width $H/K$ contains at least $m^2$ values.
+
+For each retained prescribed value $L_i$, let $c_T=\log\log T+\log21$, and define the positive integer
+\[
+ t_i=\lfloor L_i-c_T-8\rfloor.
+\]
+Let $Y_i$ be the least integer with harmonic prime mass $h_i=\sum_{T<p\le Y_i}1/p\ge t_i$. As in Section~2, $t_i\le h_i\le t_i+1/T$, and the elementary envelope \eqref{eq:envelope} gives
+\[
+ L_i-16\le L(Y_i^{21})\le L_i-1.
+\]
+Thus $Y_i^{21}<x_i$ and $\log x_i\le21e^{16}\log Y_i$. Also $\log Y_i\le(4+16\log T)Z_i$ for $Z_i=Q(Y_i)/Q(T)$. All $h_i$ are in $[H/2,3H]$ for sufficiently large $H$ with $T,m$ fixed.
+
+Consequently, whenever an event of selected prime sets with products already restricted to $a\le Y_i^{20}$ has probability at least $c/(2\sqrt H)$ for an absolute $c>0$, its distinct products have reciprocal mass at least $cZ_i/(2\sqrt H)$. All these products are strictly below the prescribed $x_i$, giving normalized reciprocal contribution at least
+\begin{equation}\label{eq:prescribedmass}
+ \frac{\sqrt{L_i}}{\log x_i}\frac{cZ_i}{2\sqrt H}
+ \ge\frac{c}{42e^{16}(4+16\log T)}\ge\frac{c'}{\log T}
+\end{equation}
+for an absolute $c'>0$. We will obtain such a contribution at $m$ selected actual cutoffs simultaneously, with one finite primitive family.
+
+\subsection*{A dense short cluster}
+If some interval of length $\sqrt H$ contains $m$ points of $J$, select those cutoffs in order. Use the common positive integer quota $k=t_1$ in each prefix $(T,Y_i]$. Because their log--log values differ by at most $\sqrt H$, we have $|k-h_i|\le2\sqrt H\le4\sqrt{h_i}$ for large $H$, and $k\le2h_i$. Lemma~\ref{lem:local} gives count probability at least $c_0/\sqrt{3H}$ at every selected point. Retain products $a\le Y_i^{20}$, obtaining \eqref{eq:prescribedmass}. All these products across the $m$ points have the same number $k$ of prime factors, hence their union is primitive.
+
+\subsection*{Separated points}
+Otherwise each interval of length $\sqrt H$ contains at most $m-1$ of the points of $J$. Repeatedly select the least remaining point and discard the following closed interval of length $\sqrt H$. Starting with at least $m^2$ points permits $m$ selected points $L_1<\cdots<L_m$ with consecutive gaps greater than $\sqrt H$ and span at most $H/K$. Use their actual integer targets $t_j$ and cutoffs $Y_j$ as above. For $2\le r\le m$, put
+\[
+ \Delta_r=t_r-t_{r-1}>\sqrt H-1,\qquad s_r=\lfloor\sqrt{\Delta_r}\rfloor+1,
+ \qquad k_j=t_j+1+16m\sum_{r=j+1}^m s_r .
+\]
+The offsets are bounded by $16m^2(\sqrt{H/K+1}+1)\le\sqrt H/2$ once $H$ is large, because $K=16384m^4$. Thus $h_j\le k_j\le5h_j/4$, $|k_j-h_j|\le\sqrt H$, and the integer quotas are strictly increasing:
+$k_j-k_{j-1}=\Delta_j-16ms_j>0$ for large $H$.
+
+Let $C_j$ be the cumulative selected count in the prime prefix through $Y_j$. At stage $j$ write $E_j$ for the exact total-count event $C_j=k_j$. By Lemma~\ref{lem:local}, its probability is at least $c_0/\sqrt{3H}$. Condition on that equality.
+
+For $i<j$, put $d=h_j-h_i\ge\sqrt H-2$ and $D=t_j-t_i$, with $|d-D|\le1/T$. As $(\sum_{r=i+1}^j s_r)^2\ge D$,
+\[
+ k_j-k_i\le d+1/T-16m\sqrt{d-1/T}.
+\]
+The selected count in $(Y_i,Y_j]$ given total $k_j$ has mean at least $d-1/4$ and variance at most $3d$, by Lemma~\ref{lem:cond}. A violation $C_i\ge k_i$ is the event that this complement count is at most $k_j-k_i$. Its threshold lies at least $8m\sqrt d$ below the conditional mean for large $H$. Chebyshev bounds each such violation by $3/(64m^2)<1/(16m)$, so the union costs at most $1/16$.
+
+By the total-count inclusion estimate, the product restriction $a\le Y_j^{20}$ retains at least half the probability of $E_j$ itself. Subtracting the joint probability of any earlier-quota violation, which is at most $\Pp(E_j)/16$, leaves probability at least $\Pp(E_j)/4$ for exact total, all earlier quotas unmet and the product restriction simultaneously. This avoids any band caps. Hence the retained event has probability at least $c_0/(4\sqrt{3H})$, and Equation~\eqref{eq:prescribedmass} applies. Within any stage, the products have the same positive prime-count quota. For different stages the quotas strictly increase, so later products cannot divide earlier products, and an earlier product dividing a later one would force an earlier cumulative quota to be met in the later stage. Thus the union of these $m$ families is primitive. In both the dense and separated cases we have constructed one finite nonempty primitive squarefree family supported on primes in $(T,Y_m]$, with contribution at least $c'/\log T$ at every one of $m$ actual prescribed cutoffs.
+
+\subsection*{Infinite concatenation and bounded shells}
+Start from any $T\ge100$; choose $m$ so large that $m\Psi(c'/\log T)\ge1$, then take the sufficiently large shell guaranteed above. Choose the next $T$ beyond all primes used in earlier epochs, and choose the next shell later than all earlier selected cutoffs. Repeat. Every epoch is primitive with nonempty prime supports; distinct epochs have disjoint prime supports, so products from different epochs cannot divide one another. Their union is a single infinite primitive squarefree set $A$. Every epoch contributes at least one to the nonnegative $\Psi$-series over the prescribed cutoffs. This proves the last assertion and necessity in Theorem~\ref{thm:iff}. Sufficiency follows by partitioning bounded-shell cutoffs by rank within each shell and parity of shell index: at most finitely many classes, each geometrically separated with ratio strictly greater than two. Apply Theorem~\ref{thm:orlicz} and its power consequence to each class. \qed
+
+
+\section*{Verification and attribution}
+The original primary source is cited for the exact statement of Theorem 2 and the omitted proof; we distinguish it from its true Theorem 1 and from the earlier finite Behrend bound. All 53 supplied local Lean modules passed the isolated fresh replay under the unchanged serial resource guard, against pinned official Mathlib. This includes the 34 byte-identical modules of the original universal-counterexample development and 18 new modules proving the uniform corrected positive theorem, plus a final aggregate. The four exact terminal declarations (the every-unbounded-sequence counterexample, the explicit geometric counterexample to the printed Theorem 2, the uniform finite corrected-gauge bound and the infinite corrected-gauge summability bound) use only Lean's three standard axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The positive theorem works for all primitive sets of positive natural numbers and actual real geometrically separated cutoffs, not only squarefree sets. The formal proof first transfers the linear weighted-shadow bound through square parts and then optimizes its scalar parameters, so it avoids any additional convexity argument. The accompanying archive records source and object hashes and raw receipts for the isolated fresh replay. Optimality among arbitrary monotone gauges, the general prescribed-sequence shell criterion and weighted companion variants remain mathematics-only. An earlier, separately archived 28-module guarded fresh replay verifies a direct counterexample to every sublinear-spacing proposal, including the square-root proposal; this weaker conclusion remains true. We explicitly withdraw any earlier suggestion that the printed geometric first-power assertion is valid. Independent internal mathematical audits support the present proofs; they do not constitute human peer review. Jaime Nistal directed the research with assistance from OpenAI Codex. A bounded literature search located the original exact assertion but no earlier matching correction or disproof; this search does not establish priority.
+
+\begin{thebibliography}{9}
+\bibitem{ESS} P. Erd\H{o}s, A. S\'ark\H{o}zy and E. Szemer\'edi, On a theorem of Behrend, \emph{J. Austral. Math. Soc.} 7 (1967), 9--16, especially p.~15, Theorem 2. \href{https://doi.org/10.1017/S1446788700005036}{DOI 10.1017/S1446788700005036}. Author scan: \url{https://www.renyi.hu/~p_erdos/1967-09.pdf}.
+\end{thebibliography}
+\end{document}
