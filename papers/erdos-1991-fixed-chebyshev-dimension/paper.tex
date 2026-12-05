@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dimH}{\operatorname{dim}_{\mathrm H}}
+\newcommand{\Leb}{\operatorname{Leb}}
+\title{The convergence set of signed arithmetic means of Chebyshev interpolation has full Hausdorff dimension}
+\author{Jaime Nistal and Codex (OpenAI)}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $L_n f$ denote interpolation in the $n$ zeros of the first-kind Chebyshev polynomial $T_n$. For every continuous $f$ on $[-1,1]$, the set on which $M^{-1}\sum_{n\le M}L_n f$ converges to $f$ has Hausdorff dimension one in every interior interval. This gives a negative answer to the everywhere-divergence question posed by Erd\H os, and is consistent with the almost-everywhere divergence theorem of Erd\H os and Hal\'asz. The proof uses the oscillation of the Chebyshev cardinal formula in the row index. Splitting the singular kernel into angular annuli gives signed dyadic block estimates outside locally rare cylinders. A covering argument for trees avoids these cylinders without losing the limiting dimension.
+\end{abstract}
+
+\section{Statement}
+Set $\theta_{a,n}=(a+1/2)\pi/n$ and $x_{a,n}=\cos\theta_{a,n}$, $0\le a<n$. For $f\in C[-1,1]$ let $L_nf$ be the polynomial of degree less than $n$ interpolating $f$ at the $x_{a,n}$, and write
+\[
+ \sigma_M f(x)=\frac1M\sum_{n=1}^M L_n f(x).
+\]
+\begin{theorem}\label{main}
+For every real $f\in C[-1,1]$ and every nondegenerate interval $V\subset(-1,1)$,
+\[
+  \dimH\{x\in V:\lim_{M\to\infty}\sigma_M f(x)=f(x)\}=1.
+\]
+\end{theorem}
+Erd\H os~\cite[p.~254]{erdos} asked whether there is a continuous function for which these signed averages diverge at every point. Erd\H os and Hal\'asz~\cite[pp.~263--264]{eh} established almost-everywhere divergence for a suitable continuous function and left the all-point improvement open. The same fixed-grid problem was explicitly restated by Szili and V\'ertesi~\cite[Problem~4.6(D), p.~258]{sv}, with the signed means and their almost-everywhere behavior displayed in their \S4.1. Erd\H os and Hal\'asz explain that the earlier purported all-point argument~\cite{eg} gives an all-point result when absolute values are taken \emph{inside} the sum. This location of the absolute value is decisive in our argument. The conclusion means, in particular, that in any almost-everywhere divergence example the exceptional convergence set is nevertheless locally of full Hausdorff dimension. The means here use different rows of the triangular array, not the partial expansions for a single fixed row; compare~\cite[Remark~1]{szili}. No alternative row choice is made.
+
+\section{An estimate for arbitrary row data}
+Fix a closed nondegenerate angular interval $I\subset(0,\pi)$. All constants below may depend on $I$, but not on the data. Assign arbitrary real numbers $|u_{a,n}|\le1$ to the nodes in each row, and denote their interpolating polynomial by $P_n$. There is no consistency assumption between rows.
+\begin{lemma}\label{blocks}
+For each $b<2$ sufficiently close to $2$ there is a compact set $K_b\subset I$, of Hausdorff dimension at least $\log_2 b$, such that
+\[
+ \sup_{t\in K_b}\sup_{k\ge0}\max_{2^k\le m<2^{k+1}}
+  \frac1{2^k}\left|\sum_{n=2^k}^{m}P_n(\cos t)\right|<\infty.
+\]
+The bound can depend on $I,b$ but is uniform in the row data.
+\end{lemma}
+
+\subsection{The signed annular expansion}
+Fix $k$, put $N=2^k$ and suppose $N\le n<2N$. The cardinal formula for $T_n$, using $T_n'(x_{a,n})=n(-1)^a/\sin\theta_{a,n}$, gives
+\[
+ P_n(\cos t)=-\frac{\cos(nt)}{2n}\sum_{a=0}^{n-1}(-1)^au_{a,n}
+   \left(\cot\frac{t-\theta_{a,n}}2-\cot\frac{t+\theta_{a,n}}2\right).
+\]
+All singularities at nodes are interpreted by continuity. The reflected cotangent is bounded on $I$ uniformly in $a,n$ and gives a total $O_I(1)$. Choose an even smooth function $0\le\chi\le1$ equal to one on $[-1,1]$ and zero outside $[-2,2]$. Put
+\[
+ r_j=\pi 2^{j-k}\quad(0\le j\le k),\qquad
+ \psi_j(s)=\chi(s/r_j)-\chi(s/r_{j-1})\quad(1\le j\le k).
+\]
+Since $|t-\theta_{a,n}|\le\pi=r_k$, the cutoffs telescope to one when supplemented with $\chi(s/r_0)$. At $|s|\le2r_0$ only $O(1)$ nodes contribute. Each summand, with its prefactor, is bounded because $|s\cot(s/2)|\le2$ and $|\cos(nt)|\le n|s|$ for $s=t-\theta_{a,n}$. Thus
+\[
+ P_n(\cos t)=E_n(t)+\cos(nt)\sum_{j=1}^k H_{n,j}(t),\qquad
+ \|E_n\|_{C(I)}\le C,
+\]
+where
+\[
+ H_{n,j}(t)=-\frac1{2n}\sum_{a=0}^{n-1}(-1)^au_{a,n}
+    \psi_j(t-\theta_{a,n})\cot\frac{t-\theta_{a,n}}2.
+\]
+On the support of a summand or its derivative one has $r_j/2\le |s|\le2r_j$, $|s|\le\pi$. The truncated kernel and its derivative are bounded respectively by $C/r_j$ and $C/r_j^2$. The angular spacing $\pi/n$ gives at most $C n r_j$ active summands (use $nr_j\ge\pi$). Hence
+\begin{equation}\label{uniform}
+ \|H_{n,j}\|_{C(I)}\le C,\qquad \|H'_{n,j}\|_{C(I)}\le C/r_j .
+\end{equation}
+
+\subsection{A local measure bound}
+Define the signed partial-block maximum
+\[
+ F_{k,j}(t)=\max_{N\le m<2N}
+  \left|\frac1N\sum_{n=N}^{m}\cos(nt)H_{n,j}(t)\right|.
+\]
+It is $CN$-Lipschitz by \eqref{uniform}. Let $B$ be any depth $k-j$ dyadic subinterval of $I$, so $|B|=|I|2^j/N$. We claim that for $0<\lambda\le1$,
+\begin{equation}\label{local}
+ \frac{\Leb\{t\in B:F_{k,j}(t)>\lambda\}}{|B|}
+    \le C 2^{-j}\lambda^{-4}.
+\end{equation}
+Partition $B$ into at most $C/\lambda$ equal subintervals so that freezing each $H_{n,j}$ at its value at the subinterval center $s$ introduces error at most $\lambda/4$ in each normalized sum. This uses $|B|/r_j=|I|/\pi$ and \eqref{uniform}. Independently select $O(1/\lambda)$ integer endpoints in $[N,2N-1]$ such that replacing any $m$ by one of them changes a frozen sum by at most $\lambda/4$; use consecutive endpoints when $N\lambda/(4C)<1$, otherwise a mesh of width $\lfloor N\lambda/(4C)\rfloor$. For a fixed $s$ and mesh endpoint $m$, cosine orthogonality on the whole circle gives
+\[
+ \int_0^{2\pi}\left|\frac1N\sum_{n=N}^m H_{n,j}(s)\cos(nt)\right|^2\,dt
+  =\frac{\pi}{N^2}\sum_{n=N}^m |H_{n,j}(s)|^2\le C/N.
+\]
+The length on which that polynomial exceeds $\lambda/2$ in absolute value is at most $C/(N\lambda^2)$. A union bound over the $O(1/\lambda^2)$ choices and division by $|B|$ yield \eqref{local}. Orthogonality is applied only after the coefficients have been frozen.
+
+\subsection{Avoidance with a Hausdorff content bound}
+Let $\lambda_j=2^{-j/32}$, $d_j=D+\lceil j/32\rceil$, where a fixed integer $D$ suffices for the oscillation of $F_{k,j}$ on a depth $k+d_j$ cylinder to be at most $\lambda_j/2$. Here and below a cylinder is a node of the binary subdivision of $I$, with a corresponding closed geometric interval. Mark a depth $k+d_j$ cylinder for $(k,j)$ if its closed interval contains a point with $F_{k,j}>\lambda_j$. Then the entire corresponding interval has $F_{k,j}>\lambda_j/2$. Formula \eqref{local} bounds the marked fraction among the depth $k+d_j$ descendants of every depth $k-j$ node by
+\[
+ \epsilon_j=C2^{-7j/8}.
+\]
+Shared endpoints have zero length. Let $\ell_j=j+d_j$, $c_j=\epsilon_j 2^{\ell_j}$. For a given depth $d$ and $j$, the only possible $k$ is $d-d_j$, and then $k\ge j$ means $d\ge\ell_j$. Hence there are at most $c_j$ marks of that type and depth below each ancestor $\ell_j$ generations earlier. Choose $1<b<2$ close enough to 2 that
+\[
+ \tfrac{33}{32}\log_2(2/b)<7/8.
+\]
+Fix $J$ sufficiently large that $\sum_{j\ge J}c_jb^{-\ell_j}<2/b-1$. Exclude marks only for $j\ge J$. Let $X$ be the closed set of infinite binary paths containing no excluded node. Let $K_b$ be its compact geometric image in $I$.
+
+We show that $X$ has cylinder covering cost at least one with weights $b^{-d}$. Take a finite family of cylinders covering $X$. If it includes the root the claim holds; otherwise let $B_d$ count the cylinders in the family at depth $d$. Delete the excluded marks and also the covering nodes, always removing all their descendants. Let $A_d$ count remaining nodes at generation $d$. The tree is finite: by finite branching, an infinite tree would yield an infinite path of $X$ missed by the cover. Now $A_0=1$, and the count of children before deletion gives, for $d\ge1$,
+\begin{equation}\label{rec}
+ A_d\ge 2A_{d-1}-\sum_{j\ge J:\ell_j\le d}c_j A_{d-\ell_j}-B_d.
+\end{equation}
+Indeed, every deleted child of a surviving node not accounted for by the fixed cover must be marked for some $j$, and its ancestor $\ell_j$ levels above survives. The one-parent bound applies regardless of all other marks. Multiply \eqref{rec} by $b^{-d}$ and sum, writing $S=\sum_{d\ge0}A_db^{-d}<\infty$. This yields
+\[
+ \sum_{d\ge1}B_d b^{-d}
+ \ge 1+\left(2/b-1-\sum_{j\ge J}c_j b^{-\ell_j}\right)S\ge1.
+\]
+The absolutely convergent convolution is legitimate even beyond the extinction depth. By compactness the cost bound also holds for countable covers by symbolic cylinders, which are open in path space. In particular $X$ is nonempty.
+
+Set $s=\log_2 b$. An interval of length $0<h\le |I|$ meets at most three depth $d$ geometric cylinders when $|I|2^{-(d+1)}<h\le |I|2^{-d}$. Lifting those cylinders to path space gives covering cost at most $3(2h/|I|)^s$. This handles doubly coded boundary points as well. A countable interval cover of $K_b$ therefore has $s$-cost at least $|I|^s/(3\cdot2^s)$ (zero lengths may be covered by arbitrarily small intervals). In particular $\dimH K_b\ge s$. This argument for boundary dimension uses arbitrary cutsets, not merely counts of surviving finite nodes.
+
+For $t\in K_b$, take a surviving path coding it. For each $(k,j)$ with $j\ge J$ its depth $k+d_j$ node is unmarked, so $F_{k,j}(t)\le\lambda_j$. The omitted $j<J$ contribute at most $CJ$, and the near and reflected parts contribute $O(1)$ to any normalized partial block. The finite bound $C+CJ+\sum_{j\ge J}\lambda_j$ proves Lemma~\ref{blocks}.
+
+\section{Continuous functions}
+Choose the angular interval $I$ so that $\cos I\subset V$. By polynomial density choose $p_k$ of degree less than $2^k$ with $e_k=\|f-p_k\|_\infty\to0$. For $2^k\le n<2^{k+1}$, use row data $u_{a,n}=(f-p_k)(x_{a,n})/e_k$, or zero when $e_k=0$. Apply Lemma~\ref{blocks} once to this one combined array for each fixed $b$. For $t\in K_b$, since $L_n p_k=p_k$, every signed error sum from $n=2^k$ to $m<2^{k+1}$ satisfies
+\[
+ \left|\sum_{n=2^k}^m(L_n f(\cos t)-f(\cos t))\right|
+ \le C_b 2^k e_k .
+\]
+For $2^K\le M<2^{K+1}$, the complete preceding blocks and last partial block give the uniform error bound
+\[
+ \sup_{t\in K_b}|\sigma_Mf(\cos t)-f(\cos t)|
+ \le C_b2^{-K}\sum_{k=0}^K 2^ke_k\longrightarrow 0.
+\]
+(The finitely many early terms vanish after division and the remaining geometric weights sum to at most two.) Thus the image of $K_b$ is a compact set of uniform convergence. Cosine is bi-Lipschitz on $I\subset(0,\pi)$; the convergence set in $V$ has dimension at least $\log_2 b$. Sending $b$ up to $2$ finishes the proof of Theorem~\ref{main}.
+
+\paragraph{Simultaneous convergence for countably many functions.}
+If $(f_q)_{q\ge1}$ is any countable family in $C[-1,1]$, its common convergence set also has dimension one in every interior interval. For fixed $b$, apply the decomposition to the normalized residual data of each $f_q$ and allow the marks for that array only when $j\ge J+q$. At scale $j$ there are at most $j$ active arrays. In \eqref{rec} replace $c_j$ by $jc_j$; the series $\sum_{j\ge J}j c_j b^{-\ell_j}$ still has arbitrarily small tail. A path in the surviving compact set bounds the contribution of the discarded small annuli for each fixed $q$ by $C(J+q)$. The preceding convergence proof applies to each $f_q$ separately there. This is not a set working for \emph{all} continuous functions: the fixed-point divergence theorem attributed to Marcinkiewicz in \cite[\S4.1]{sv} excludes any common point for that uncountable class.
+
+\paragraph{Verification status.}
+Theorem 1 is machine-verified in Lean 4: an isolated clean replay checked all 28 project modules and 13 pinned Mathlib dependencies. The two literal terminal declarations use only propext, Classical.choice, and Quot.sound. The source, raw replay, and mathematical argument were independently audited within the project. The countable-family extension is a mathematical corollary, not a separately machine-verified claim. This work is AI-assisted and has not received external human peer review.
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H os, Problems and results on polynomials and interpolation, in \emph{Approximation Theory} (Kecskem\'et, 1990), Colloq. Math. Soc. J\'anos Bolyai \textbf{58} (1991), 253--261. \href{https://old.renyi.hu/bolyai_archivum/58.PDF\#page=255}{Question, p.~254}.
+\bibitem{eh} P. Erd\H os and G. Hal\'asz, On the arithmetic means of Lagrange interpolation, in the same volume, 263--274. \href{https://old.renyi.hu/bolyai_archivum/58.PDF\#page=264}{Original}.
+\bibitem{eg} P. Erd\H os and G. Gr\"unwald, \"Uber die arithmetischen Mittelwerte der Lagrangeschen Interpolationspolynome, \emph{Studia Math.} \textbf{7} (1938), 82--95. \href{https://doi.org/10.4064/sm-7-1-82-95}{DOI}.
+\bibitem{sv} L. Szili and P. V\'ertesi, On the theorem of G\'eza Gr\"unwald and J\'ozef Marcinkiewicz, \emph{Banach Center Publ.} \textbf{95} (2011), 251--259, \href{https://doi.org/10.4064/bc95-0-12}{DOI}.
+\bibitem{szili} L. Szili, On Fej\'er type summability of weighted Lagrange interpolation on the Laguerre roots, \emph{Ann. Univ. Sci. Budapest. Sect. Comput.} \textbf{35} (2011), 285--304. \href{https://doi.org/10.71352/ac.35.285}{DOI}.
+\end{thebibliography}
+\end{document}
