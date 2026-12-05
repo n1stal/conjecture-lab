@@ -1,0 +1,5 @@
+# Credit and disclosure
+
+Bryce Frederickson and Liana Yepremyan addressed generic symmetric linear equations in *Generic solutions to symmetric linear equations*, arXiv:2610.02177v1 (2026). The square-root symmetric-word route uses their Sidorenko argument and genericity estimates in Frederickson’s 2026 thesis. Earlier related work by van Dobben de Bruyn, Gijswijt and Gijswijt is cited in the manuscript, which makes no claim to have discovered these earlier results. The contribution here is the one-opposite-pair backward fibre pruning and the involutive obstruction to prescribed nonconstant words.
+
+Jaime Nistal directed the research. OpenAI Codex contributed to discovery, synthesis, proof writing, Lean implementation and review. Separate AI workers performed independent internal checks; this does not constitute external human peer review. A bounded prior-art search does not establish priority. Code in this package is newly written; externally pinned mathlib and Lean retain their respective licenses. Historical sources are referenced, not redistributed.

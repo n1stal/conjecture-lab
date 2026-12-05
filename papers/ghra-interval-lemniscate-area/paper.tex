@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Area}{\operatorname{area}}
+\title{An explicit counterexample to the proposed lower bound for interval polynomial lemniscates}
+\author{Jaime Nistal\qquad Codex (OpenAI)}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A_n$ be the infimum of the planar Lebesgue areas of the
+strict unit lemniscates of monic degree-$n$ polynomials with
+all roots in $[-2,2]$. Ghosh and Ramachandran proposed a
+matching lower bound $A_n\ge c/n$ in Remark~4.2 of their recent
+note on the Erd\H{o}s minimal area problem. We disprove the
+assertion by an explicit polynomial of degree $n=m^7$, for every
+integer $m\ge61$, with area at most
+$(256\pi^5+1440)/m^8$. The construction relocates $m^5$
+initial Chebyshev roots to the endpoint $-2$ and bounds its
+actual complex sublevel by a disk and a thin rectangle.
+The resulting arbitrary-large-degree counterexamples and the
+literal negation of the proposed lower bound are verified in Lean.
+\end{abstract}
+
+\section{The exact assertion}
+Let $I=[-2,2]$. For monic complex polynomials of degree $n$
+whose roots, counted with multiplicity, all belong to $I$,
+define
+\[
+ \Lambda_p=\{z\in\C:|p(z)|<1\},\qquad
+ A_n=\inf_{p}\Area(\Lambda_p).
+\]
+Theorem~4.1 in \cite{GR26} establishes the upper bound
+$A_n\le C/n$ using the monic Chebyshev polynomial
+$2T_n(z/2)$. Remark~4.2 then proposes the matching positive
+lower bound; its proof is not in that paper. This lower bound
+is false. The estimate in their separate Remark~4.4 concerns
+the unmodified Chebyshev sequence and is not contradicted
+here.
+
+\begin{theorem}\label{main}
+For every integer $m\ge61$, there exists a monic complex
+polynomial of degree $m^7$, with all roots in $[-2,2]$, such that
+\[
+ \Area(\Lambda_p)\le\frac{256\pi^5+1440}{m^8}.
+\]
+In particular there do not exist constants $c>0$ and $N$
+such that $A_n\ge c/n$ for every $n\ge N$.
+\end{theorem}
+
+The proof is an explicit endpoint-relocation argument,
+adapting a device used by Erd\H{o}s, Herzog and Piranian
+\cite[p.~132]{EHP58} for a real-axis measure estimate.
+Our conclusion is a bound on actual two-dimensional area.
+A separate counterexample to a global capacity-one decay
+dichotomy \cite{TT} uses a disk and a remote isolated point;
+the present theorem treats precisely the connected interval of
+Remark~4.2.
+
+\section{Endpoint relocation}
+Let $Q_n(z)=2T_n(z/2)$, whose zeros in increasing order are
+$-2+d_j$ for $1\le j\le n$, where
+\[
+ d_j=2\left(1-\cos\frac{(j-\tfrac12)\pi}{n}\right).
+\]
+For $k\le n$, move the first $k$ roots to $-2$:
+\[
+ P_{n,k}(z)=(z+2)^k\prod_{j=k+1}^n (z+2-d_j).
+\]
+This is monic of exact degree $n$, with all roots in $I$.
+The offsets are positive and increasing, and the elementary
+sine inequalities imply
+\[
+ \frac{j^2}{n^2}\le d_j\le\frac{\pi^2j^2}{n^2}.
+\]
+Indeed, use $d_j=4\sin^2((j-\tfrac12)\pi/(2n))$ and
+$2x/\pi\le\sin x\le x$ for $x\in[0,\pi/2]$.
+Writing $S=\sum_{j=1}^{k}d_j$, we get
+\[
+ S\ge\frac{k^3}{3n^2}.
+\]
+In what follows set $n=m^7$ and $k=m^5$. Thus
+\begin{equation}\label{offset}
+ d_j\le\frac{\pi^2}{m^4}\quad(j\le k),
+ \qquad S\ge m/3.
+\end{equation}
+
+Put $w=z+2$. If $|w|\ge16\pi^2/m^4$, every moved
+offset is at most $|w|/16$ and all denominator factors
+$w-d_j$ are nonzero. The exact modulus relation is
+\begin{equation}\label{correction}
+ |P_{n,k}(z)|=|Q_n(z)|
+ \prod_{j=1}^k\frac{|w|}{|w-d_j|}.
+\end{equation}
+For brevity denote the product on the right by $F(z)$.
+At every point one has $|w-d_j|\le17|w|/16$, so
+\begin{equation}\label{uniform}
+ F(z)\ge(16/17)^k.
+\end{equation}
+If in addition $\Re w\ge |w|/2$, put $e_j=d_j/|w|$.
+Then
+\[
+ \frac{|w-d_j|^2}{|w|^2}
+ =1-\frac{2d_j\Re w}{|w|^2}+e_j^2
+ \le 1-e_j/2.
+\]
+The inequality $(1-e/2)^{-1/2}\ge1+e/4$ for
+$0\le e\le1/16$ gives $F(z)\ge\prod_j(1+e_j/4)$.
+Expanding the product and keeping the nonnegative linear
+terms proves
+\begin{equation}\label{forward}
+ F(z)\ge1+\frac{S}{4|w|}.
+\end{equation}
+
+\section{Chebyshev geometry and exclusion}
+The Joukowski substitution $z=-(u+u^{-1})$ always has
+a solution with $\rho=|u|\ge1$ (choose from the
+reciprocal roots). The polynomial identity for $Q_n$ is
+\begin{equation}\label{J}
+ Q_n(z)=(-1)^n(u^n+u^{-n}).
+\end{equation}
+Set $c=(\rho+\rho^{-1})/2$ and $x=\Re u/\rho$, so
+$c\ge1$ and $|x|\le1$. Direct expansion yields
+\begin{equation}\label{geometry}
+ |w|=2(c-x),\qquad \Re w=2(1-cx),\qquad
+ |w|-\Re w=2(c-1)(1+x).
+\end{equation}
+If $\Re w<|w|/2$, the last identity gives
+$c-1>|w|/8$ and hence
+\[
+ (\rho-1)^2=2\rho(c-1)>|w|/4.
+\]
+Outside the endpoint disk $|w|<16\pi^2/m^4$, this implies
+$\rho-1\ge2/m^2$. By Bernoulli's inequality,
+$\rho^{m^2}\ge3$. Equation~\eqref{J} then gives, since
+$n=km^2$,
+\[
+ |Q_n(z)|\ge\rho^n-\rho^{-n}\ge3^k/2.
+\]
+Combining this with \eqref{correction} and \eqref{uniform}
+gives
+\[
+ |P_{n,k}(z)|\ge \frac12(48/17)^k>1.
+\]
+Thus the nonforward part outside the endpoint disk
+cannot meet the strict sublevel.
+
+It remains to bound the forward part. Every point of
+$\Lambda_{P_{n,k}}$ satisfies $|z|<3$, because all roots have
+modulus at most two and at $|z|\ge3$ each root distance is
+at least one. In particular $|w|<5$ there. On the
+forward part of this set outside the endpoint disk,
+\eqref{offset} and \eqref{forward} give $F(z)\ge m/60$,
+so \eqref{correction} implies
+\begin{equation}\label{small}
+ |Q_n(z)|<60/m.
+\end{equation}
+
+For completeness, let $0<\varepsilon\le1$ and suppose
+$|Q_n(z)|<\varepsilon$. From \eqref{J},
+$\rho^n-\rho^{-n}<\varepsilon$. Since $\rho\ge1$,
+Bernoulli gives $n(\rho-1)<\varepsilon$. Therefore
+\[
+ |\Re z|<3,\qquad
+ |\Im z|\le \rho-\rho^{-1}\le2(\rho-1)<2\varepsilon/n.
+\]
+Taking $\varepsilon=60/m<1$ in \eqref{small} yields the
+following containment of the entire actual sublevel:
+\begin{equation}\label{cover}
+ \Lambda_{P_{m^7,m^5}}\subset
+ B\left(-2,\frac{16\pi^2}{m^4}\right)
+ \ \cup\
+ \left\{z:|\Re z|<3,\ |\Im z|<\frac{120}{m^8}\right\}.
+\end{equation}
+
+\section{Area and the contradiction}
+The first set in \eqref{cover} has area
+$256\pi^5/m^8$, and the second is the actual
+rectangle of width six and height $240/m^8$.
+Subadditivity of planar Lebesgue measure gives
+\[
+ \Area(\Lambda_{P_{m^7,m^5}})
+ \le\frac{256\pi^5+1440}{m^8}.
+\]
+Together with monicity, exact degree, and the root restriction
+established in Section~2, this proves the first assertion of
+Theorem~\ref{main}. With $C=256\pi^5+1440$ we get
+\[
+ A_{m^7}\le C/m^8,\qquad m^7A_{m^7}\le C/m.
+\]
+For every $c>0$ and integer $N$, choose $m\ge61$ so large
+that $m^7\ge N$ and $m>C/c$. The constructed actual polynomial
+then satisfies
+$\Area(\Lambda_{P_{m^7,m^5}})<c/m^7$. This is exactly the
+negation of the proposed eventual $c/n$ lower bound.
+
+\section*{Verification and attribution}
+The companion Lean development has passed an isolated fresh
+replay of all 11 supplied project modules against pinned
+Mathlib. It uses actual monic complex polynomials,
+actual roots, the entire strict sublevel in $\C$, and planar
+Lebesgue volume. The three terminal declarations in namespace
+\texttt{GhRaInterval2026} are
+\begin{quote}\small\ttfamily
+intervalMinimum\_subsequence\\
+interval\_counterexamples\_arbitrarily\_large\\
+ghosh\_ramachandran\_remark42\_false
+\end{quote}
+All have only the standard Lean axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
+The exact source, raw replay records, and independent audit
+are supplied. This research was developed with assistance from
+OpenAI Codex. The paper does not assert an exact all-degree
+order, an optimal constant, a minimizing configuration,
+or a result for arbitrary capacity-one compact sets.
+No human peer review or certified priority is asserted.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{EHP58} P. Erd\H{o}s, F. Herzog and G. Piranian,
+\emph{Metric properties of polynomials},
+J. Analyse Math. \textbf{6} (1958), 125--148.
+\url{https://www.renyi.hu/~p_erdos/1958-05.pdf}.
+\bibitem{GR26} S. Ghosh and K. Ramachandran,
+\emph{A note on the Erd\H{o}s minimal area problem},
+arXiv:2604.03036v3 (27 August 2026), Remark 4.2.
+DOI \href{https://doi.org/10.1090/proc/17897}{10.1090/proc/17897}.
+\url{https://arxiv.org/abs/2604.03036v3}.
+\bibitem{TT} trureturing,
+\emph{Ghosh--Ramachandran's capacity-one area decay question},
+online formal-proof record.
+\url{https://www.trureturing.org/research/ghosh-ramachandran-2026-capacity-one-decay-rate/}.
+\end{thebibliography}
+\end{document}

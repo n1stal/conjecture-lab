@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Area}{\operatorname{area}}
+\title{Exact leading asymptotics of subunit polynomial lemniscate area}
+\author{Jaime Nistal\qquad Codex (OpenAI)}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Krishnapur, Lundberg and Ramachandran conjectured that, for every fixed
+level $0<t<1$, the infimum area of the strict $t$-lemniscate of monic
+degree-$n$ polynomials with roots in the closed unit disk has order
+$1/n$. We prove that this infimum, multiplied by $n$, converges to
+$-\pi\log(1-t^2)$. The same exact limit holds when all roots are
+required to lie on the unit circle. The proof combines a
+harmonic-growth exclusion of interior inverse roots with an exact
+inverse-fiber area formula and the sharp Cauchy--Schwarz inequality.
+The accompanying Lean development verifies the stated fixed-level
+limits and both exact integral identities.
+\end{abstract}
+
+\section{Statement and context}
+For a compact $K\subset\C$, let $\mathcal P_n(K)$ denote the monic
+complex polynomials of degree $n\ge1$ whose roots, counted with
+multiplicity, all lie in $K$. For $t>0$ put
+\[
+ \Lambda_p(t)=\{z\in\C:|p(z)|<t\},\qquad
+ A_n(K,t)=\inf_{p\in\mathcal P_n(K)}\Area\Lambda_p(t).
+\]
+Here area is ordinary two-dimensional Lebesgue measure. The
+infimum is over all admissible polynomials, and need not be assumed
+to be attained.
+
+In Section~6.3 of \cite{KLR}, Krishnapur, Lundberg and Ramachandran
+asked for the sharp lower order $1/n$ for each fixed $0<t<1$,
+following their earlier partial results. The following theorem
+identifies the limiting multiplier itself.
+\begin{theorem}\label{main}
+For every fixed real $t\in(0,1)$,
+\[
+ \lim_{n\to\infty} nA_n(\overline{\D},t)
+ =\lim_{n\to\infty} nA_n(\T,t)
+ =-\pi\log(1-t^2).
+\]
+\end{theorem}
+In particular, the same fixed-level sharp order holds in both root
+classes. This addresses the subunit question specifically, not the
+unit-level problem (whose sharp order is prior work \cite{KLR,Pendyala}).
+
+\section{A harmonic exclusion principle}
+We first record the growth estimate used to exclude a positive
+harmonic margin on a disk when the entire lemniscate has area
+$O(1/n)$.
+\begin{lemma}\label{positive}
+Let $v$ be harmonic on a neighborhood of the closed disk
+$\overline B(c,R)$, with $R>0$, $v(c)=a>0$, and
+$v\le (N+1)a$ on that disk, where $N$ is a nonnegative integer.
+There is an open disk contained in
+$\overline B(c,R)\cap\{v>0\}$ with squared radius at least
+\[
+ \frac{R^2}{4096(\lfloor\sqrt N\rfloor+1)}.
+\]
+\end{lemma}
+\begin{proof}
+Put $q=\lfloor\sqrt{\lfloor\sqrt N\rfloor}\rfloor$,
+$J=8(q+1)$ and $r=R/(4J)$. Bernoulli's inequality gives
+\[
+ (3/2)^{2(q+1)}\ge q+2,\qquad
+ (3/2)^J\ge(q+2)^4>N+1,
+\]
+where $N+1\le(q+1)^4$. Suppose that no open disk of radius $r$
+contained in $\overline B(c,R)$ is wholly positive. For $0\le j<J$
+choose a point $x$ at which $v$ attains its maximum on
+$\overline B(c,2jr)$; this maximum is at least $a$.
+Some $y\in B(x,r)$ satisfies $v(y)\le0$. If $M_x$ is the maximum of
+$v$ on $\overline B(x,2r)$, apply Harnack's inequality to the
+nonnegative harmonic function $M_x-v$ on this latter disk:
+\[
+ M_x-v(x)\ge \tfrac13(M_x-v(y))\ge M_x/3.
+\]
+Thus the maximum grows by a factor at least $3/2$ upon passing
+from radius $2jr$ to $2(j+1)r$ about $c$. All these disks lie
+in $\overline B(c,R)$. After $J$ steps this contradicts
+$v\le(N+1)a$. Hence a positive disk of radius $r$ exists.
+Since $q^2\le\lfloor\sqrt N\rfloor$ and
+$(q+1)^2\le 2(q^2+1)$, its squared radius is at least the
+displayed bound.
+\end{proof}
+
+In particular, suppose $p_n\in\mathcal P_n(\overline{\D})$ satisfy
+$n\Area\Lambda_{p_n}(t)\le B$ eventually. A harmonic function
+on a disk of fixed positive radius, with fixed positive center
+margin and upper bound $Cn$, cannot have its whole positive
+set in that lemniscate for arbitrarily large $n$. Indeed,
+Lemma~\ref{positive}, with an integer $N=O(n)$ large enough to
+dominate the ratio of the upper bound to the center margin,
+would give an area at least $c/(\sqrt n+1)$, contradicting the
+boundedness of $n\Area\Lambda_{p_n}(t)$.
+
+\section{All interior inverse roots are excluded}
+Write $p_n(z)=\prod_{i=1}^n(z-a_i)$, with $|a_i|\le1$.
+Reflection of each linear factor uses the elementary identity
+\[
+ |1-\overline a z|^2-|z-a|^2=(1-|a|^2)(1-|z|^2).
+\]
+Thus for $|z|\le1$,
+\[
+ |p_n(z)|\le \exp(h_n(z)),\qquad
+ h_n(z)=\sum_{i=1}^n\log|1-\overline{a_i}z|.
+\]
+The function $h_n$ is harmonic on $\D$, $h_n(0)=0$, and on
+every fixed closed subdisk $|z|\le R<1$ it has absolute value
+bounded by $C_Rn$, since every factor has modulus between
+$1-R$ and $1+R$.
+
+Assume throughout this section $n\Area\Lambda_{p_n}(t)$ is
+bounded. Fix $0<r<1$. Eventually
+$h_n(z)>\log(t/2)$ on $|z|\le r$: otherwise at a violating point
+$z_0$ the harmonic function $v=\log t-h_n$ has center value at
+least $\log2$ on a disk of fixed radius about $z_0$ in a larger
+compact subdisk. Its upper bound is $O(n)$, while its positive
+set is contained in $\Lambda_{p_n}(t)$. This contradicts the
+exclusion principle above.
+
+Apply this lower bound on a slightly larger disk.
+Harnack's inequality for the nonnegative harmonic function
+$h_n-\log(t/2)$, whose value at zero is independent of $n$,
+gives a uniform upper bound $h_n\le C_{r,t}$ on $|z|\le r$.
+It follows that eventually all roots lie outside every fixed
+smaller subdisk. Indeed, if $|a_i|\le r<R<1$, then on
+$|z|\le R$ the product reflection, retaining one factor exactly,
+gives
+\[
+ |p_n(z)|\le e^{C_{R,t}}\frac{|z-a_i|}{1-R}.
+\]
+A disk of fixed positive radius about $a_i$, chosen inside
+$|z|\le R$, would therefore lie in $\Lambda_{p_n}(t)$.
+Its area contradicts $\Area\Lambda_{p_n}(t)=O(1/n)$.
+
+Now fix $r<1$ and $0<s<t$, and take $r<R<1$.
+Eventually all roots are outside $|z|\le R$. If some
+$|z_0|\le r$ satisfies $|p_n(z_0)|\le s$, the zero-free disk
+of radius $(R-r)/2$ about $z_0$ supports the harmonic function
+$v=\log t-\log|p_n|$ with center value at least $\log(t/s)>0$.
+On that disk each root distance has a uniform positive lower
+bound, so $v\le Cn$. Again its positive set lies in the
+lemniscate, contradicting the harmonic exclusion principle.
+We have proved that, eventually,
+\begin{equation}\label{exclude}
+ |z|\le r\quad\Longrightarrow\quad |p_n(z)|>s.
+\end{equation}
+
+\section{Exact inverse-fiber integration}
+For any nonconstant monic complex polynomial $p$, the change
+of variables formula gives, for $s>0$,
+\begin{equation}\label{area}
+ \Area\Lambda_p(s)
+ =\int_{|w|<s}\sum_{p(z)=w}|p'(z)|^{-2}\,dA(w),
+\end{equation}
+where the sum runs over the distinct preimages for regular values.
+To justify this equality, remove the finitely many critical
+values and their finite preimages. These are planar null sets.
+The inverse function theorem provides a countable open cover of
+the remaining preimage set on which the polynomial is injective.
+Partition that cover into disjoint Borel pieces, apply the ordinary
+real Jacobian formula on each injective chart, and sum by the
+nonnegative integral. The real Jacobian is $|p'(z)|^2$.
+The formula is therefore valid independently of multiple roots
+of $p$.
+
+For a regular value $w$ not equal to $p(0)$, write the $n$
+local inverse branches of $p$ as $z_i(w)$, counted once each.
+Monicity yields
+\[
+ (-1)^n\prod_{i=1}^n z_i(w)=p(0)-w,\qquad
+ \sum_{i=1}^n\frac{z_i'(w)}{z_i(w)}=-\frac1{p(0)-w}.
+\]
+Cauchy--Schwarz, together with $z_i'(w)=1/p'(z_i(w))$, shows
+that if each $|z_i(w)|>r>0$, then
+\begin{equation}\label{fiber}
+ \sum_{p(z)=w}|p'(z)|^{-2}
+ \ge \frac{r^2}{n|p(0)-w|^2}.
+\end{equation}
+
+We shall use the exact kernel integral, valid for $0<s<|a|$:
+\begin{equation}\label{kernel}
+ \int_{|w|<s}|a-w|^{-2}\,dA(w)
+ =-\pi\log(1-s^2/|a|^2).
+\end{equation}
+Rotate $a$ to the positive real axis, with $A=|a|$. The angular
+mean follows by the convergent geometric series (uniform for
+$r\le s<A$):
+\[
+ \int_0^{2\pi}|A-re^{i\theta}|^{-2}\,d\theta
+ =\frac{2\pi}{A^2-r^2}.
+\]
+Integration against $r\,dr$ from zero to $s$ proves
+\eqref{kernel}.
+
+\section{Proof of Theorem~\ref{main}}
+\begin{proof}
+First use the admissible circle-root polynomial $q_n(z)=z^n-1$.
+For $|w|<t<1$, its inverse roots have common modulus
+$|1+w|^{1/n}$ and are all simple. Formula~\eqref{area} gives
+\[
+ n\Area\Lambda_{q_n}(t)
+ =\int_{|w|<t}|1+w|^{2/n-2}\,dA(w)
+ \longrightarrow -\pi\log(1-t^2),
+\]
+by uniform convergence on the closed $t$-disk and
+\eqref{kernel} with $a=-1$.
+In particular $n A_n(\overline{\D},t)$ is bounded above.
+
+Choose for each $n$ a disk-root polynomial $p_n$ with area
+less than $A_n(\overline{\D},t)+(n+1)^{-2}$.
+Thus the scaled area is bounded and the error in scaled area
+tends to zero. For every fixed $r,s$ satisfying $0<r<1$ and
+$0<s<t$, statement~\eqref{exclude} gives
+$|p_n(0)|>s$ and all inverse roots over $|w|<s$ outside radius $r$
+for sufficiently large $n$. Since also $|p_n(0)|\le1$, integrating
+\eqref{fiber} using \eqref{area} and \eqref{kernel} yields
+\[
+ \begin{aligned}
+ n\Area\Lambda_{p_n}(t)
+ &\ge r^2\int_{|w|<s}|p_n(0)-w|^{-2}\,dA(w)\\
+ &=-\pi r^2\log(1-s^2/|p_n(0)|^2)\\
+ &\ge-\pi r^2\log(1-s^2).
+ \end{aligned}
+\]
+Taking the lower limit and then $r\uparrow1$ and $s\uparrow t$
+proves the sharp lower bound for the disk-root infimum.
+The upper example has circle roots, and
+$A_n(\overline{\D},t)\le A_n(\T,t)\le
+\Area\Lambda_{q_n}(t)$, so both limits follow.
+\end{proof}
+
+\section*{Verification and attribution}
+The companion Lean development uses actual complex polynomials
+with unrestricted multiplicities, genuine planar Lebesgue
+volume, and infima over the disk-root and circle-root classes.
+The isolated fresh replay checked all 31 supplied project modules.
+The four terminal declarations in namespace \texttt{KLR2025} are
+\begin{quote}\small\ttfamily
+leading\_exact\_area\_formula\\
+leading\_kernel\_integral\\
+klr\_fixed\_subunit\_exact\_leading\\
+klr\_fixed\_subunit\_exact\_leading\_circle
+\end{quote}
+All depend only on \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}. The source, raw build records and
+independent audit accompany the paper. The proofs and
+formalization were developed with OpenAI Codex assistance.
+This edition states only the fixed-subunit result and its
+verified proof ingredients. No human peer review or certified
+priority is asserted.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{KLR} M. Krishnapur, E. Lundberg and K. Ramachandran,
+\emph{On the area of polynomial lemniscates}, arXiv:2503.18270v1
+(2025), especially Section~6.3--6.4.
+\url{https://arxiv.org/abs/2503.18270}.
+\bibitem{Pendyala} V. Pendyala,
+\emph{Sharp order in Erd\H{o}s's minimum-area problem for
+polynomial lemniscates}, arXiv:2606.17097v1 (2026).
+\url{https://arxiv.org/abs/2606.17097}.
+\end{thebibliography}
+\end{document}

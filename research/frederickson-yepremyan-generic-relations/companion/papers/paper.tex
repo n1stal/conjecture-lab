@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\spn}{\operatorname{span}}
+\title{An elementary square-root bound for prescribed generic relations over finite fields}
+\author{Jaime Nistal \and Codex (OpenAI)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $b$ be a prescribed full-support affine relation over $\F_q$ with
+$\ell\ge4$ coefficients, at least one pair of which are negatives of one
+another. We give an explicit sufficient size $C_{q,\ell}q^{n/2}$ for an
+arbitrary subset of $\F_q^n$ to contain a tuple of points whose only
+linear relations are scalar multiples of $b$. The proof repeatedly
+prunes small fibres of weighted two-coordinate sums; it works for
+nonsymmetric coefficient lists as well as for symmetric ones. In
+characteristic two it consequently applies to every coefficient list of
+length at least $q$. Over $\F_4$ an involutive Frobenius graph gives the
+matching lower order for every fixed nonconstant affine coefficient
+list of length at least four.
+\end{abstract}
+
+\section{Statement and scope}
+Write $E=\F_q$, $V=E^n$, and $N=|V|=q^n$. A nonzero coefficient
+vector $b=(b_1,\dots,b_\ell)\in E^\ell$ is \emph{affine} if
+$\sum_i b_i=0$, and has \emph{full support} if no $b_i$ is zero. Call
+$x\in A^\ell$ linearly generic for $b$ if
+\[
+   \{c\in E^\ell:\sum_i c_i x_i=0\}=Eb.
+\]
+In particular, this is a definition using all linear relations, not
+only affine relations. For a full-support $b$ of length at least three,
+genericity entails that all the $x_i$ are distinct and nonzero, and no
+two are proportional. A represented configuration is simple when it
+has these properties pairwise. Define $\ex_n(b)$ to be the largest size
+of a simple subset of $V$ that contains no linearly generic solution
+for $b$. We state the upper bound for arbitrary subsets of $V$, which
+is slightly stronger.
+
+\begin{theorem}\label{main}
+Let $b$ be affine with length $\ell\ge3$, full support, and
+$b_i=-b_j$ at distinct indices $i,j$. If
+\[
+    |A|^2>\big((\ell-2)q^{\ell-1}+1\big)N ,
+\]
+then $A\subset V$ contains a linearly generic solution for $b$.
+(The full-support affine assumptions and the opposite pair force
+$\ell\ge4$.) In particular $\ex_n(b)=O_{q,\ell}(\sqrt N)$.
+\end{theorem}
+
+\begin{corollary}\label{even}
+If $q$ is even and $\ell\ge q$, the upper bound in
+Theorem~\ref{main} applies to every full-support affine word $b$ of
+length $\ell\ge3$.
+\end{corollary}
+Indeed, any such word has a repeated coefficient, because there are
+only $q-1$ nonzero field elements, and in characteristic two every
+element is its own negative.
+
+This question is related to the study of generic solutions in
+Frederickson and Yepremyan~\cite{FY}. The square-root argument for
+their symmetric linear equations is already described in their
+Section~1.2 (using the Sidorenko property and the genericity
+estimate in Frederickson's thesis~\cite{Frederickson}). The
+present argument covers the weaker structural hypothesis of a
+single opposite pair. Earlier general estimates for affinely generic
+solutions to balanced systems, including those of van Dobben de Bruyn
+and Gijswijt~\cite{vdBG} and Gijswijt~\cite{G}, address a broader
+class and different density scales. Theorem~\ref{main} prescribes the
+coefficients rather than merely seeking any affine relation on a
+given number of points.
+
+\section{Backward pruning and construction}
+For $t\in E$ and $p=(w,u)\in V^2$ put $f_t(p)=tw+u$. If
+$G\subseteq A^2$ and $D\ge0$, set
+\[
+  P_t(G)=\{p\in G:|G\cap f_t^{-1}(f_t(p))|>D\}.
+\]
+Every removed fibre contributes at most $D$ points and there are
+at most $N$ fibres. Thus $|G\setminus P_t(G)|\le DN$. Moreover, for
+every $p\in P_t(G)$ and every linear subspace $W\subseteq V$ of
+size at most $D$, some $p'=(w',u')\in G$ satisfies
+\[
+ f_t(p')=f_t(p), \qquad w'\notin W.
+\]
+The reason is that the first coordinate is injective on each
+$f_t$-fibre: the value of $t$, the specified fibre, and $w'$ determine
+$u'$ uniquely.
+
+Scale and reorder $b$ to $(1,-1,a_0,\dots,a_m)$, where
+$m=\ell-3$ and $\sum_{i=0}^{m}a_i=0$. Multiplication by a nonzero
+scalar and permutation do not affect the desired one-dimensional
+relation space. For $1\le j\le m$ set
+$t_j=\sum_{i=0}^{j-1}a_i$. Take $D=q^{m+2}$ and define
+\[
+   G_m=A^2,\qquad
+   G_{j-1}=P_{t_j}(G_j)\quad (j=m,m-1,\dots,1),
+   \qquad H=P_0(G_0).
+\]
+The bound on $|A|$ ensures $|H|\ge |A|^2-(m+1)DN>N$.
+Consequently some pair $p\in H$ has nonzero second coordinate $u_0$:
+at most $N$ vectors in $V^2$ have second coordinate zero.
+The fibre of $p$ under $f_0$ within $G_0$ has more than $D$ points.
+Choose $(w_0,u_0)\in G_0$ with $w_0\notin Eu_0$.
+
+Now, inductively, if $(w_{j-1},u_{j-1})\in G_{j-1}$,
+choose $(w_j,u_j)\in G_j$ in the same $f_{t_j}$-fibre with
+$w_j\notin\spn_E(u_0,w_0,\dots,w_{j-1})$. This is always possible:
+the old span has size at most $q^{j+1}\le D$. At the end,
+$u_0,w_0,\dots,w_m$ are linearly independent vectors in $A$, and
+every pair $p_j$ lies in $A^2$. The fibre equations telescope:
+\[
+\begin{aligned}
+   u_m-u_0
+   &=\sum_{j=1}^m t_j(w_{j-1}-w_j)
+     =\sum_{i=0}^m a_iw_i.
+\end{aligned}
+\]
+The last equality uses $t_1=a_0$, $t_{i+1}-t_i=a_i$, and
+$-t_m=a_m$. Thus the tuple $(u_0,u_m,w_0,\dots,w_m)$ satisfies the
+normalized relation. It has exactly $m+3$ columns, and all but
+$u_m$ are independent. Its kernel is therefore one-dimensional and
+is spanned by the displayed relation. This proves
+Theorem~\ref{main}. There are no assumptions on the distribution of the
+sizes of the fibres, and partial sums $t_j=0$ cause no difficulty.
+
+\section{Involutive obstruction and the sharp fourth-field bound}
+\begin{lemma}\label{lower}
+Let $\sigma:E\to E$ be an involutive field automorphism. Suppose
+that $\sigma(b)$ is not proportional to $b$, with $\sigma$ applied
+entrywise. For each integer $d\ge0$, the simple configuration
+\[
+   A_d=\{(1,u,\sigma(u)):u\in E^d\}\subseteq E^{2d+1}
+\]
+has size $q^d$ and contains no linearly generic solution for $b$.
+\end{lemma}
+\begin{proof}
+The first coordinate is always $1$, establishing simplicity.
+If $b$ is a relation among a tuple of these points, then
+\[
+ \sum_i b_i=0,\qquad
+ \sum_i b_i u_i=0,\qquad
+ \sum_i b_i\sigma(u_i)=0.
+\]
+Applying $\sigma$ to these three equations gives the same three
+equations for $\sigma(b)$, using $\sigma^2=1$ and interchanging the
+last two equations. Hence the kernel contains both $b$ and
+$\sigma(b)$, which by hypothesis are not proportional.
+\end{proof}
+
+\begin{theorem}\label{fourth}
+For $E=\F_4$ and every fixed full-support affine word $b$ of length
+$\ell\ge4$ whose coefficients are not all equal,
+\[
+ \ex_n(b)=\Theta_{\ell}(4^{n/2}).
+\]
+\end{theorem}
+\begin{proof}
+The upper bound is Corollary~\ref{even}. The Frobenius automorphism
+$\sigma(a)=a^2$ has order two on $\F_4$. If
+$b_i^2=t b_i$ for all $i$, cancellation of the nonzero $b_i$ implies
+$b_i=t$ for all $i$, contrary to hypothesis. Apply Lemma~\ref{lower}
+with $d=\lfloor(n-1)/2\rfloor$ for $n\ge1$, padding with trailing
+zeros when necessary. The resulting configuration has size
+$4^d\ge4^{-1}4^{n/2}$.
+\end{proof}
+
+The nonconstant hypothesis is important. For constant coefficients
+of even length $2k$, the symmetric additive equation has a different
+threshold, and symmetric-word bounds should not be confused with
+the present result. Nor does Theorem~\ref{fourth} determine the
+maximum size of configurations avoiding \emph{every} coefficient word
+of some fixed length (cf. Question~8.3 of~\cite{FY}). Theorem~\ref{main}
+is a universal upper bound for the stated opposite-pair class;
+Lemma~\ref{lower} gives matching lower bounds on individual words
+with the stated automorphism obstruction. No general prime-field
+matching lower bound is asserted.
+
+\section*{Disclosure and verification scope}
+This investigation and its formalization used AI assistance. The
+Lean definitions in the companion code use actual vectors in
+$\F_q^n$ and all field coefficients. The named formal endpoints
+check Theorem~\ref{main}, Corollary~\ref{even}, the involution
+obstruction including simplicity, and the fourth-field upper and
+lower bounds. The lower construction is checked for every ambient
+dimension $n\ge1$ with exact cardinality $4^{\lfloor(n-1)/2\rfloor}$;
+the zero-padding module proves both preservation of simplicity
+and preservation of all linear relations. The mechanical endpoint
+audit reports only the standard Lean foundations of propositional
+extensionality, classical choice and quotient soundness.
+This is not an assertion of external editorial review or exhaustive
+priority confirmation.
+
+\begin{thebibliography}{9}
+\bibitem{FY} B.~Frederickson and L.~Yepremyan.
+\emph{Generic solutions to symmetric linear equations}.
+arXiv:2610.02177v1, 2026. \url{https://arxiv.org/abs/2610.02177}
+\bibitem{Frederickson} B.~Frederickson.
+\emph{Extremal problems for paths and cycles in graphs and their analogues}.
+PhD thesis, Emory University, 2026.
+\bibitem{vdBG} J.~van Dobben de Bruyn and D.~Gijswijt.
+\emph{On the size of subsets of $\F_q^n$ avoiding solutions to linear
+systems with repeated columns}.
+arXiv:2111.09879. \url{https://arxiv.org/abs/2111.09879}
+\bibitem{G} D.~Gijswijt.
+\emph{Excluding affine configurations over a finite field}.
+Discrete Analysis, 2023:21, doi:10.19086/da.91186.
+\end{thebibliography}
+\end{document}
