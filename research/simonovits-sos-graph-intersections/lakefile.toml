@@ -1,0 +1,17 @@
+name = "SimonovitsSosGraphIntersections"
+version = "0.1.0"
+defaultTargets = ["SSGraphFinal", "SSGraphTreeLog", "SSOscFinal"]
+srcDir = "source"
+
+[leanOptions]
+maxHeartbeats = 12000000
+maxRecDepth = 16000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "SSGraphFinal"
+roots = ["SSGraphBase", "SSGraphLCP", "SSGraphMonotone", "SSGraphOrthoplex", "SSGraphWordBound", "SSGraphAssemble", "SSGraphPatterns", "SSGraphRelabel", "SSGraphWalk", "SSGraphPathGeometry", "SSGraphPathFinal", "SSGraphGridLocal", "SSGraphDiamond", "SSGraphGridGeometry", "SSGraphFewSizes", "SSGraphGridFinal", "SSGraphFinal", "SSGraphTreeLower", "SSGraphTreeCount", "SSGraphTreeLog", "SSOscBase", "SSOscRelabelBase", "SSOscRelabel", "SSOscPeakBasic", "SSOscPeakGeometry", "SSOscPeakReach", "SSOscMarker", "SSOscPeak", "SSOscGlobal", "SSOscTracesBalls", "SSOscTraces", "SSOscLacunary", "SSOscAnalysis", "SSOscFinal"]
