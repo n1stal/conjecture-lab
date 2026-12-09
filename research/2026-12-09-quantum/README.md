@@ -81,7 +81,7 @@ This release contains 46 mathematical proofs, each with two independent internal
 
 | [Determinant-constrained projective simplex](projective-simplex-fixed-determinant/PROOF.md) | Fincher–Olney–Cherry (2015) Conj. 12: all dimensions and determinant values, sharp optimum and equality; geometric application of Aliyev's 2024 scalar minimization. | Mathematical proof |
 
-| [Quantum fractional automorphisms need not be polytopal](quantum-fractional-automorphism-nonpolytope/PROOF.md) | Baptista–Coutinho–Godsil–Schmidt (2026), Q1 and Q3: 216-vertex ordinary connected counterexample with exposed disk image; QI does not preserve polytopality. | Mathematical proof |
+| [Quantum fractional automorphisms need not be polytopal](quantum-fractional-automorphism-nonpolytope/PROOF.md) | Baptista–Coutinho–Godsil–Schmidt (2026), Q1 and Q3: 48-vertex and 216-vertex ordinary connected counterexamples with exposed disk image; QI does not preserve polytopality. Also proves pseudo quantum compactness invariant without regularity. | Mathematical proof |
 
 ## Exact reproducibility
 
