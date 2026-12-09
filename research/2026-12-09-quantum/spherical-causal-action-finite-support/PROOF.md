@@ -153,3 +153,75 @@ Recent Josiah Park arXiv:2609.32973 and 2610.40475 analyze finite-rank restricti
 
 The theorem concerns the actual compact spherical model only. It does not assert discreteness of all general causal fermion systems, does not identify the minimizing configurations at every parameter, and does not infer physical spacetime discreteness. It addresses the exact original spherical C2.1 and the full C2.2 high-phase conjecture.
 
+---
+
+## Quantitative contact bound and critical octahedron
+
+Let N be the number of distinct atoms of the exact finite replacement ν (N≤9⌊16τ²⌋). For τ>√2 the N distinct small circles C_i form a finite embedded graph on S² after introducing one artificial vertex on each circle that has no intersections with the others; all genuine crossings or tangencies are vertices. The graph vertices V count ≤2·binomial(N,2)+N=N², edges E count ≤N·max(1,2(N−1)) since each circle meets others in at most 2(N−1) distinct points and arcs between consecutive points are graph edges; an untouched circle with dummy vertex contributes one loop. Distinct circles have no coinciding arcs. The graph has c connected components, each containing a vertex (by dummy convention), so c≤V. Euler's relation for a finite graph embedded in S², F=E−V+c+1 (F components of the complement), yields F≤E+1. Each open face has fixed active set, and the previously proved nondegenerate critical count gives ≤12 contact points in that face. Each open graph edge has fixed active set on its circle, yielding ≤4 contacts via the strict first harmonic argument. The vertices contribute ≤V. Thus total contacts ≤12F+4E+V≤16E+12+V≤33N²+12 (for N≥2 use E≤2N(N−1), for N=1 E=V=1 gives ≤29). In particular every minimizing support has at most 33(9⌊16τ²⌋)²+12 points = O(τ⁴). Same exact model, no new conjecture count. Standard Euler relation can also be proved by contracting a spanning tree in each component. This refinement is separate from the frozen main proof's crude exponential bound and awaiting parent acceptance/audit.
+
+Optional exact threshold uniqueness. At τ=√2, the low-phase equality proof in combined manuscript §7 gives ∫x dμ=0, ∫xx^T dμ=I/3, and L=D on the actual support S×S. The polynomial D(t)=(1/2)t(t+1) is negative exactly for −1<t<0; therefore any support pair has dot product either −1 or ≥0. Fix x∈S. Since x is a support point, every sufficiently small cap about x has positive mass and x·y>1/2 there, so ∫_{x·y≥0} x·y dμ(y)>0. But the total ∫x·y dμ(y)=0 by balance. Its only possible negative contribution is y=−x (the unit sphere equality for dot −1), so μ({−x})>0 and −x∈S. Thus S is antipodal. If y∈S, y≠±x, its dot products with both x and −x cannot be −1 and must both be ≥0, hence x·y=0. Therefore selecting one representative from each antipodal pair gives a mutually orthogonal set, with at most three pairs. Isotropy M=I/3 forces span R³, so exactly three orthogonal pairs. Their combined masses are each 1/3 from isotropy in each direction; balance forces equal masses of the two members in each pair, hence 1/6 each. Consequently at the critical parameter τ=√2 all minimizers are exactly uniform octahedra up to rotations. Existing existence of octahedral minimizer is known from Finster–Schiefeneder Cor5.1 example and Bilyk et al arXiv1908.00885 Prop8.2; no novelty claimed for existence. This uniqueness argument follows elementary equality conditions, may have appeared informally before, and should be framed as a proof detail of the same phase-transition theorem, not separate conjecture count. The original C2.2 does not require the critical parameter, so both main conclusions stand independently.
+
+---
+
+## Sharp all-minimizers-discrete threshold below the timelike boundary
+
+This refinement concerns the same compact spherical model. This sharpens the mathematical picture of their phase-transition language: the generically timelike boundary in the original sense is τ_c=√2, but the threshold above which **every** minimizer has finite support is earlier, τ_0=√(3/2). The literal original Conjecture 2.2 only asserts timelike separation below τ_c and finite supports above it, both true. The following stronger assertion should not be described as a disproof of the literal C2.2.
+
+### Theorem
+
+For the normalized actual Lagrangian L_τ=max(0,D_τ) on S², D_τ(t)=(1/4)[τ² t²+2t+2−τ²], τ≥1:
+
+1. If 1≤τ<√(3/2), there exists an absolutely continuous global minimizing probability measure whose support has nonempty interior.
+2. At τ=√(3/2), all minimizers are finite, and up to orthogonal rotations are exactly either the uniform octahedral law or convex mixtures of a uniform regular tetrahedron law and the uniform law on its antipodal tetrahedron (mixture parameter θ∈[0,1]).
+3. If √(3/2)<τ≤√2, all minimizers are exactly uniform octahedral laws, up to rotation.
+4. For τ>√2 all minimizers have finite support by the already proved high-phase theorem.
+
+Hence τ_0 is the sharp threshold for the property that every minimizer is finitely supported. This does not assert uniqueness or exact optimizers for τ>√2. No physical spacetime inference.
+
+### 1. Actual low-phase equality conditions
+
+For τ∈[1,√2], the main combined manuscript §7 proves from L≥D and the moment bound that the global minimum value is e=1/2−τ²/6 in this normalization. A spherical Borel probability μ is a minimizer if and only if its mean is zero, its second moment matrix is I/3, and L=D on its actual support S×S. Necessity follows from equality in
+  E_L(μ)≥(1/4)[2−τ²+2||∫x dμ||²+τ² tr((∫xx^T dμ)^2)]≥1/2−τ²/6,
+and continuity/nonnegativity for the L−D gap; sufficiency follows by direct equality. The uniform octahedron realizes these conditions throughout the low phase. Write h=1−2/τ²∈[−1,0]. For t∈[−1,1], the inequality D(t)≥0 is equivalent to t=−1 or t≥h, because D=(τ²/4)(1+t)(t−h). Thus the pair condition is exactly
+  x·y ∈ {−1}∪[h,1] for all x,y∈S.
+The source's 2013 Corollary5.1 already establishes the low-phase generically timelike property; our equality conditions are the direct polynomial moment proof. At τ_c=√2 the antipodal t=−1 zero is permitted.
+
+### 2. Interval √(3/2)<τ≤√2: octahedron only
+
+Here −1/3<h≤0. Fix x∈S. If −x∉S, then every actual support y has t=x·y∈[h,1], since t=−1 would imply y=−x on the unit sphere. On that interval, (t−h)(t−1)≤0, i.e.
+  t²≤(1+h)t−h.
+Integrate against μ. Balance gives ∫t dμ=0, isotropy gives ∫t² dμ=x^T(I/3)x=1/3. Thus 1/3≤−h<1/3, contradiction. Therefore −x∈S for every x∈S.
+
+Choose one unit representative per antipodal support pair, i.e. per distinct unoriented support line. Any two representatives of distinct lines satisfy |x·y|<1/3: both x·y and (−x)·y must lie in [h,1], so |x·y|≤−h<1/3.
+
+There can be at most three distinct lines. Indeed if four representatives existed, their 4×4 Gram matrix G is PSD of trace4 and rank≤3. Cauchy–Schwarz on its nonzero eigenvalues gives tr G²≥16/3; thus its 12 ordered off-diagonal squares sum to at least 16/3−4=4/3. But each is strictly less than 1/9, contradiction. Isotropy implies the support spans R³, so exactly three line pairs. The support is therefore six actual points, with positive atomic masses.
+
+Let v_1,v_2,v_3 be the representatives, and let p_i be total mass of {v_i,−v_i}. The 3×3 matrix A with columns √(3p_i)v_i satisfies AA^T=I by isotropy. Hence A is orthogonal, so its column norms are one and columns orthogonal. Thus p_i=1/3 and the v_i form an orthonormal basis. Balance Σ_i(w_i^+−w_i^−)v_i=0 and linear independence give w_i^+=w_i^−=1/6. Conversely the uniform octahedron is a minimizer. This proves exact uniqueness up to rotation throughout the interval, including the endpoint √2.
+
+### 3. Critical τ_0=√(3/2): all equality configurations
+
+At τ_0, h=−1/3. First suppose some x∈S lacks its antipode in S. The scalar inequality of §2 becomes equality after integration, because now −h=1/3. Its continuous gap (t−h)(1−t) is nonnegative on the entire support angle range, so equality of its μ-integral forces gap zero on every support y. Therefore x·y∈{−1/3,1}; with y≠x the value is exactly −1/3.
+
+This also means there is no antipodal pair anywhere in S. If y,−y∈S, neither equals x (because −x was excluded), and then x·y=−1/3 and x·(−y)=−1/3, impossible. Thus the preceding argument applies to every x∈S. Every two distinct support points have inner product −1/3. Any n such points have Gram matrix (4/3)I−(1/3)J, whose eigenvalue on the all-ones vector is (4−n)/3, so PSD requires n≤4. Thus S has at most four points. Isotropy forces at least three independent directions. If it had exactly three points, they would be linearly independent (rank3), contradicting positive weights summing to a zero mean. Hence exactly four points forming a regular tetrahedron. Its Gram kernel is the all-ones line, so the positive weights giving zero mean and sum1 must all be 1/4. This is the uniform tetrahedral law. It and its antipodal image satisfy the minimizer conditions.
+
+In the other case every support point has its antipode in S. Representatives on distinct lines now have |dot|≤1/3. There are at most four lines: five would yield a PSD trace5 rank≤3 Gram matrix and ordered off-diagonal squared sum≥25/3−5=10/3, whereas 20 ordered off-diagonal entries each ≤1/9 give ≤20/9<10/3. Isotropy again forces at least three lines. If there are exactly three, the square covariance factor proof of §2 gives precisely the uniform octahedron.
+
+If there are exactly four, the Welch calculation for four lines gives both lower and upper 4/3, so equality holds. Every off-diagonal |dot|=1/3, and trace/rank equality means the three nonzero Gram eigenvalues are all 4/3. Thus the Gram matrix is G=(4/3)(I−aa^T) for a real unit vector a spanning its one-dimensional kernel. Its diagonal entries one force a_i²=1/4 for all four indices. Flip representative signs so that a=(1,1,1,1)/2. Then G has every distinct inner product −1/3, so the oriented representatives v_i form one regular tetrahedron; the four antipodes form its opposite tetrahedron. (Their union is a cube's vertex set up to rotation.)
+
+Let p_i be total mass of the antipodal pair on line i. Evaluate isotropy on unit v_i:
+  1/3=v_i^T M v_i=p_i+Σ_{j≠i}p_j/9=p_i+(1−p_i)/9.
+Thus p_i=1/4. Let c_i=w_i^+−w_i^− be the signed difference of its two atomic masses. Balance Σ_i c_i v_i=0 and the tetrahedron's one-dimensional Gram kernel imply all c_i equal to a common c. Hence w_i^+=1/8+c/2 and w_i^−=1/8−c/2. These equal θ/4 and (1−θ)/4, respectively, where θ=1/2+2c. With all eight support points actually present, θ∈(0,1); endpoints θ=0 or1 recover the preceding pure tetrahedral laws.
+
+Conversely every such mixture has mean zero and covariance I/3 because each tetrahedron law does, and all actual pair inner products among the eight points are in {−1,−1/3,+1/3,1}, meeting the exact threshold condition. It is therefore a global minimizer. This completes exhaustive equality classification at τ_0 including zero endpoint weights. All support possibilities are finite.
+
+### 4. Every smaller τ admits continuous full-support-dimension minimizers
+
+Let 1≤τ<τ_0, so h<−1/3. Use the four regular tetrahedron vertices with sign patterns (+,+,+), (+,−,−), (−,+,−), (−,−,+), each divided by √3. Distinct pair inner products are −1/3. Choose δ>0 so 2δ<−1/3−h, and δ small enough that the four caps are disjoint. Around each vertex take the closed spherical chordal cap of radius δ, with its normalized Haar restriction, and average these four laws with weights 1/4. This is an absolutely continuous probability measure and its support contains genuine nonempty open caps.
+
+Its mean is zero and covariance scalar I/3: the measure is invariant under every two-coordinate sign flip preserving the even sign-parity tetrahedron and under cyclic permutation of coordinates, since these are orthogonal maps permuting cap centers and preserving cap radius and Haar measure. Pair sign flips force each mean coordinate zero and every off-diagonal second moment zero (choose a flip changing exactly one of the pair's coordinates), and cyclic coordinate permutations force diagonal moments equal. Trace one then gives I/3.
+
+For any support x,y in caps with centers v_i,v_j, the unit-vector inner-product estimate
+  |x·y−v_i·v_j|≤||(x−v_i)||·||y||+||v_i||·||y−v_j||≤2δ
+shows x·y≥−1/3−2δ>h (also for i=j since center dot1). Hence D≥0 and L=D on the whole support product. The exact moment criteria of §1 prove this continuous law minimizes globally. This works with arbitrarily small positive cap radius even when τ is extremely close to τ_0 from below, and for τ=1 as well.
+
+Combining §§2–4 with the dual-audited τ>√2 theorem proves the sharp all-minimizers-discrete threshold τ_0=√(3/2). The original 2013 paper's Example5.2 gives one narrower continuous range τ<1.00157, and its numerical plot names tetrahedron and octahedron; the exact proof here extends continuous existence throughout the actual allowable interval and determines complete intervening equality classifications. Exact prior searches on this threshold and octahedron/tetrahedron uniqueness did not yield a prior full classification. Priority remains provisional. Do not claim novelty for the known timelike C2.2 low phase or existence of the named finite configurations. No machine verification or publication by this agent.
