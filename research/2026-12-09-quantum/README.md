@@ -8,7 +8,7 @@ This release contains 63 mathematical proof records. Each has at least two indep
 
 We are concentrating on four substantial claims, with an additional specialist-level review of proof, original scope and prior art. The following are candidates for polished manuscripts and external expert validation, not claims of peer-reviewed acceptance:
 
-- [All-prime circulant quantum rigidity](prime-circulants-no-quantum-symmetry/PROOF.md): a uniform all-prime result, not bounded-order computation; four internal adversarial reviews passed, with a simplified finite-field formalization under development.
+- [All-prime circulant quantum rigidity](prime-circulants-no-quantum-symmetry/PROOF.md): a uniform all-prime result, not bounded-order computation; four internal adversarial reviews passed, plus two further reviews of the [polished manuscript](prime-circulants-no-quantum-symmetry/MANUSCRIPT.md); native finite-field formalization under development.
 - [Bipartite and finite hypergraph C*-algebra classification](bipartite-hypergraph-cstar-nuclearity/PROOF.md): nuclearity, exactness and the sharp representation dimension bound.
 - [Double-comet spectral-gap conjecture](double-comet-tree-spectral-gap/PROOF.md): exact residual certificate, with three replays; relies on the published reported checks through order 20 and the October 2026 preprint for orders at least 200.
 - [Harmonic DPP energy minimization](harmonic-dpp-all-riesz-energies/PROOF.md): all finite Riesz and log energies in the original invariant projection-kernel class, with extensions to two-point homogeneous spaces and Green energy.
