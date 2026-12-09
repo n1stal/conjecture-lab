@@ -119,7 +119,7 @@ All records below remain publicly available, including negative results and prio
 
 | [Hyperbolic stress characteristic polynomial disproof](hyperbolic-stress-characteristic-polynomial-disproof/PROOF.md) | Lizhao Zhang (2007/2018) Conj. 3.6 and 3.8 refuted by exact H³ five-point geometry, with reproducible rational certificate for a negative cubic discriminant; also kernel Conj. 2.27/2.28 refuted. | Mathematical proof + reproducible certificate |
 
-| [Equifacetal simplex centers](edmonds-equifacetal-simplex-centers/PROOF.md) | Edmonds (2004/2009): Version 1 follows from Kuchment (1972), credited; explicit finite-list Version 2 proof, 31D Version 3 counterexample, and distinct single-center obstruction for genuine simplices. | Mathematical proof |
+| [Equifacetal simplex centers](edmonds-equifacetal-simplex-centers/PROOF.md) | Edmonds (2004/2009): Version 1 follows from Kuchment (1972), credited; explicit finite-list Version 2 proof, explicit 11D and 31D Version 3 counterexamples, and distinct single-center obstruction for genuine simplices. [Polished manuscript](edmonds-equifacetal-simplex-centers/MANUSCRIPT.md). | Mathematical proof |
 
 | [Six-point planar MST ratio counterexample](six-point-planar-mst-ratio-disproof/PROOF.md) | Dumitrescu–Pach–Tóth (2023/2025), exact arXiv Conj. 1 refuted with six integer planar points and all 31 bipartitions certified; no n≥7 claim. | Mathematical proof + reproducible certificate |
 
