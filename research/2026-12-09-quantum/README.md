@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 56 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 58 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -101,8 +101,11 @@ This release contains 56 mathematical proofs, each with two independent internal
 
 | [Cocommutativity of graph quantum groups is undecidable](cocommutativity-graph-quantum-groups-undecidable/PROOF.md) | Van Dobben de Bruyn–Slofstra (2026) exact open question: RE-complete even for connected finite graphs, with stronger finite-representation promise. | Mathematical proof |
 
+| [Projective free hyperoctahedral permutation obstruction](projective-hyperoctahedral-no-quantum-permutation/PROOF.md) | Gromada (2023) Q5.13: all n≥2 excluded by circle quantum subgroup; rank one trivial. | Mathematical proof |
+| [Sekine quantum permutation groups](sekine-quantum-permutation-groups/PROOF.md) | Banica–McCarthy (2022) finite-set question: all Sekine parameters, faithful action on 4k points. Graph realization remains separate. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 56 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 58 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
