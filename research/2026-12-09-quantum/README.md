@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 34 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 35 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -60,8 +60,10 @@ This release contains 34 mathematical proofs, each with two independent internal
 
 | [Commuting partial magic matrices cannot require quantum completion](commuting-partial-magic-matrix-completion/PROOF.md) | Weber 2023 Problem 3.6: any finite partial commuting pattern admitting quantum completion admits a commuting completion in the generated algebra. | Mathematical proof |
 
+| [Quantum subgraph completion can fail](quantum-subgraph-completion-counterexample/PROOF.md) | Weber 2023 Problem 3.7: explicit 29-vertex marked graph admits a quantum K₆ injection but no quantum-isomorphic graph has a K₆. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 34 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 35 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
