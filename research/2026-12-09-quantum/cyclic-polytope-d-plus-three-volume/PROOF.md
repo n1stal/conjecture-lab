@@ -112,3 +112,122 @@ Therefore for every even d≥4 the explicit P has strictly greater volume than e
 ## Prior-art and verification statement
 
 Current targeted searches of the exact title and arXiv identifier, Problem 1/2, Horváth–Lángi + cyclic + Fourier/Gale, 2026 papers and author lists, indexed Conjectures.io/Palomar/Delphi/LTS/Hexagon/TrureTuring/ProofAtlas/aiXiv and the December LAIF arXiv:2612.01141v1 PDF (no source ID or Horváth hit) reveal no previous full all-even-dimensional answer. The direct recent Medgyes primary citation is affirmative evidence of the remaining open scope in October 2026, and his November follow-up remains confined to four dimensions. The broad 2026 mathematical exploration at scale concerns the Fejes Tóth original three-dimensional problem, not the cyclic d+3 question. Priority remains provisional. The argument uses standard neighborliness, Gale transform/complementary minors, finite Fourier diagonalization, AM–GM, and known Horváth–Lángi noncyclic classification; no claim that these individual tools are new. The proof is mathematical, not yet machine-verified. Two independent mathematical and primary-scope audits passed.
+
+---
+
+## Property Z cyclic realizations are global maximizers
+
+This supplements the full Horváth–Lángi global cyclic and unrestricted-volume theorem proved in the companion manuscript. It answers the additional local-extremality question in their Problem 1, arXiv:1402.6496v3 §5: every cyclic even-dimensional d-polytope with n=d+3 vertices on the unit sphere that satisfies their Property Z is orthogonally congruent to the regular trigonometric cyclic polytope H_d(n). Together with the companion theorem this resolves every part of the intended Problem 1. The source's half-angle typographical issue in its displayed regular model is discussed there.
+
+Use d=2m≥2, n=d+3=2h+1, h=m+1, and the notation, rank-two Gale ordering, and volume formula of the companion proof. We prove that every Property Z cyclic polytope is a global maximizer in its cyclic combinatorial class, so that the already established uniqueness identifies it.
+
+### 1. Property Z yields a strictly positive weighted tight frame
+
+Let V be the d×n matrix of the actual unit vertices v_i, and denote F(V)=d! vol_d(conv{v_i}). We use F as a differentiable function on an ambient neighborhood of the given matrix (not only on the product of spheres). This is legitimate as follows. The companion proof shows every (d+1)-vertex affine minor is nonzero for any cyclic realization with n=d+3. Their signs stay unchanged in a sufficiently small open neighborhood of the original matrix. In that neighborhood the combinatorial type is unchanged: for any d-subset, the signs of the affine determinants formed by appending each remaining vertex determine whether its affine hyperplane supports the hull, and these signs stay unchanged. (The d-subset is affinely independent as a consequence of every (d+1)-subset's independence.) Thus the simplicial facets and all extreme vertices remain the same. Gale bases can be chosen continuously locally, by projecting and orthonormalizing the original basis onto the nearby two-dimensional kernels. Since no two Gale vectors are collinear or zero, their angular label order is locally unchanged as well. The companion volume formula, equivalently its sum of absolute homogeneous affine minors with fixed weights r/n, therefore equals a polynomial on this neighborhood: the signs of the minors are fixed. Each such minor is affine in each individual vertex column, using the appended constant row of ones. Hence F is locally multi-affine in the actual vertices.
+
+By Property Z, each column v_i is a local maximizer of F with the other columns fixed and the given column restricted to the sphere. Its ambient gradient therefore has the form ∇_{v_i}F=λ_i v_i. In fact λ_i>0. First show the gradient is not zero. The other n−1 vertices have a full-dimensional hull because every (d+1)-subset is affinely independent. Let p be an interior point of that hull. Move v_i a small distance outward along the line from p, to v_i'=(1+t)v_i−t p, t>0. The old hull is contained in the new because v_i is a convex combination of p and v_i'. The containment strictly increases d-volume: the new point lies outside the old hull, since ⟨v_i,v_i'⟩=1+t(1−⟨v_i,p⟩)>1, whereas the old hull lies in the unit ball. A full-dimensional convex polytope gains positive volume when an exterior point is added, e.g. the pyramid over any visible facet has positive volume outside it. All these perturbations can be taken in the ambient neighborhood above. If the gradient in that column were zero, the locally affine dependence on it would make F constant under this movement, contradiction. Finally, a nonconstant affine function restricted to a sphere has its local maxima only in the direction of its gradient: the antipodal critical point is a strict local minimum (along any great-circle variation, d≥2). Thus λ_i>0.
+
+Write D=diag(λ_i). Translation invariance of volume gives Σ_i λ_i v_i=0, i.e.
+  V D 1=0.                                                     (1)
+To see the second identity, vary all vertices by the common linear map I+tA with A any real d×d matrix. For t small its determinant is positive, so the volume scales by det(I+tA). The derivative at t=0 is F(V) tr A. On the other hand it is Σ_i ⟨λ_i v_i, A v_i⟩=tr(A V D V^T). Since this holds for every A,
+  V D V^T=F(V) I_d.                                            (2)
+Taking traces and using unit vertex norms yields
+  s:=Σ_i λ_i=dF(V)>0.                                          (3)
+These weighted first-order constraints include all Property Z cases, with no assumption of unweighted centering or isotropy.
+
+### 2. A weighted version of the sharp Gale bound
+
+Fix the positive diagonal D from §1 once and for all. Let e be the all-ones vector, l=D^{1/2}e, and P_l the orthogonal projector onto l^⊥. Let K be the fixed skew circulant n×n matrix from the companion manuscript in the counterclockwise Gale-sorted vertex labels:
+  K_{i,i+r}=r/n, K_{i+r,i}=−r/n, 1≤r≤h,
+with cyclic indices. Define the weighted restricted skew matrix
+  A_D = P_l D^{1/2} K D^{1/2} P_l.
+We view it either on all R^n (zero on l) or on l^⊥.
+
+For an arbitrary cyclic competitor matrix V' with n unit columns, relabel those columns by its own counterclockwise Gale order, using the same index set as the current matrix. This does not change its geometric volume. Put Z'=V'D^{1/2}, U'=[Z';l^T], the latter stacking the row l^T below Z'. Its homogeneous matrix before weighting is Y'=[V';e^T]=U'D^{−1/2}. Choose an orthonormal basis a',b' for ker U' with the orientation that makes its Gale rays have the same counterclockwise label order. This is possible because ker U'=D^{−1/2}ker Y', so any basis of it is obtained from the unweighted Gale rows by positive row rescalings and one common invertible 2×2 matrix; choose its orientation positive. Ray angular order is preserved by orientation-preserving invertible transformations of the plane and positive row rescaling, and the signs of all two-row determinants are preserved.
+
+The companion barycentric gap-average formula uses the same positively oriented pairs (i,i+r) and coefficients r/n. Apply its complementary-minor identity instead to U', and use the identity
+  |det Y'_{omit i,j}|=(det D)^{−1/2}√(λ_iλ_j) |det U'_{omit i,j}|.
+This follows simply by multiplying each retained column by λ_k^{−1/2}. We obtain exactly
+  F(V') = (det D)^{−1/2} √det(U'U'^T) · (a'^T A_D b').           (4)
+Here projection P_l does not change the bilinear pairing because a',b'∈l^⊥. The weighted angular factor is positive, being the gap average of positive determinants with positive weights.
+
+The determinant factor has the universal bound
+  det(U'U'^T) = ||l||² det(Z'P_l Z'^T) ≤ s (s/d)^d.              (5)
+For the identity, subtract from each row of Z' its l-component by adding a multiple of the bottom row of U'; this row operation has determinant one and yields an orthogonal bottom row. Moreover ||l||²=s by (3). The trace of Z'P_l Z'^T is at most tr(Z'Z'^T)=Σ_i λ_i||v_i'||²=s, so AM–GM of its positive eigenvalues gives (5). Full affine span ensures Z'P_l has rank d. For the current matrix V, put Z=VD^{1/2}, U=[Z;l^T]. By (1)–(3), Zl=0 and ZZ^T=F(V)I_d=(s/d)I_d. Hence the current determinant factor attains (5).
+
+The other factor satisfies a'^T A_D b'≤||A_D||_{op}. If we can show the current a,b of ker U attain this bound, then (4)–(5) show the current V is global optimal among all cyclic competitors, even with their arbitrary relabeling. We prove precisely this next.
+
+### 3. Stationarity selects an eigenplane of the weighted skew matrix
+
+The current F, expressed locally in the weighted coordinate Z via V=ZD^{−1/2}, has ambient gradient
+  ∇_Z F = (∇_V F)D^{−1/2}=VD D^{−1/2}=Z.
+Therefore its first derivative vanishes along every smooth variation of Z with constant Frobenius norm, since the derivative is the Frobenius inner product with Z. This observation uses only the stationarity established in §1, not any assumption that the variation keeps all columns individually unit.
+
+Choose an oriented orthonormal basis a,b of ker U with the same Gale angular order as above. For an orthogonal n×n matrix R near identity fixing l, vary Z to ZR^T (the corresponding ambient variation of V is small). Its Frobenius norm stays constant and U becomes UR^T, so its kernel plane basis may be taken as Ra,Rb. The local combinatorial type stays cyclic and the local order unchanged by §1. The determinant factor in (4) is constant under this variation. Thus the first derivative of (Ra)^T A_D(Rb) must vanish for every such smooth orthogonal variation through identity.
+
+For any unit w perpendicular to l,a,b, choose R(t) rotating a towards w and fixing b,l. Then derivative at zero gives w^T A_D b=0. Rotating b towards w instead and fixing a,l gives a^T A_D w=0. Since A_D sends l^⊥ into itself and is skew-symmetric, these identities for every w show that span{a,b} is invariant. Write κ=a^T A_D b. By the positive weighted factor in (4), κ>0, and
+  A_D b=κ a,   A_D a=−κ b.                                    (6)
+It remains to show that this eigenplane is the TOP singular plane of A_D, not a smaller eigenplane. For that the cyclic Gale angular order is decisive.
+
+### 4. The inverse weighted skew matrix is a cycle difference operator
+
+For cyclic shifts (P_r f)_i=f_{i+r}, put L=P_{−h}−P_h. The Fourier calculation in the companion proof gives K eigenvalue κ_l=−i(−1)^l/[2 sin(πl/n)] on the nonconstant harmonic l=1,…,n−1. On the same harmonic, L has eigenvalue
+  −2i sin(2πhl/n)=−2i(−1)^{l+1} sin(πl/n),
+since 2h=n−1. Their product is 1. On the constant vector both matrices vanish. Consequently
+  L K=K L=I−ee^T/n.                                           (7)
+Define
+  L_D=D^{−1/2} L D^{−1/2}.
+It is real skew-symmetric with kernel exactly span{l}. It inverts A_D on l^⊥: indeed L_D l=0, and for any z∈l^⊥,
+  L_D A_D z
+  = D^{−1/2} L K D^{1/2} z
+  = z−D^{−1/2}e(l^T z)/n
+  = z.
+The projection factors cause no change here because L_D kills l and z∈l^⊥. Thus A_D restricted to l^⊥ is invertible, with inverse L_D.
+
+For the current eigenplane, set z=a+i b∈C^n. Equation (6) says A_D z=iκ z. Hence
+  L_D z=−iω z,  ω=1/κ>0.                                      (8)
+Reindex the Gale-sorted labels along the h-step cyclic order i=i_0+jh mod n (possible because gcd(h,n)=1). In this order L acts by (Lf)_j=f_{j−1}−f_{j+1}. Write λ_j for the positive diagonal entries in this order, and ζ_j=z_j/√λ_j. Then (8) is exactly
+  ζ_{j+1}−ζ_{j−1}=iω λ_j ζ_j,                                  (9)
+with period n. The directions of the complex numbers ζ_j, viewed as planar vectors, are the same as the weighted Gale rows (positive rescaling). Those are obtained by orientation-preserving common linear transformation and positive row rescaling of the unweighted Gale rows, as established in §2, and retain the original angular cyclic order.
+
+### 5. A winding invariant identifies the smallest positive frequency
+
+We give a self-contained argument valid for every positive diagonal D, not only the current one. The real skew matrix L_D has rank n−1 by (7), so its complex eigenvalues consist of one zero and h opposite pairs ±iω with ω>0. Each eigenvalue is simple. To see this for the eigenvalue −iω, use the recurrence (9) which holds for any corresponding eigenvector (with ω allowed to be zero or negative as well). A solution is determined by two consecutive complex values. The transfer from (ζ_j,ζ_{j−1}) to (ζ_{j+1},ζ_j) is the 2×2 matrix with rows (iωλ_j,1),(1,0), of determinant −1. The product over a full period n is the monodromy matrix and has determinant (−1)^n=−1. A periodic eigenvector corresponds to its eigenvalue 1; the other eigenvalue is then −1. Therefore the eigenspace of periodic solutions is one-dimensional over C, so the eigenspace of L_D is one-dimensional. Since real skew matrices are normal over C and unitarily diagonalizable, algebraic multiplicity also equals one.
+
+For any nonzero periodic solution of (9), put
+  w_j=i^{−j}ζ_j.
+Then
+  w_{j+1}+w_{j−1}=ω λ_j w_j,        w_{j+n}=i^{−n} w_j.         (10)
+The first recurrence has REAL coefficients and the second is a nonreal twist, since n is odd and i^{−n}=±i. Its Wronskian
+  W_j=Im(conj(w_j)w_{j+1})
+is independent of j: using w_{j+1}=ωλ_j w_j−w_{j−1}, its value is −Im(conj(w_j)w_{j−1})=Im(conj(w_{j−1})w_j). Moreover this constant is nonzero. If it were zero, some consecutive pair (not both zero, as the solution is nonzero) could be multiplied by one complex phase to be both real. The real recurrence would propagate reality to every j, both forward and backward. But the twist in (10) maps any nonzero real entry to a nonreal one after n steps, contradiction. In particular every w_j and ζ_j is nonzero, and every ratio w_{j+1}/w_j has nonzero imaginary part, of the same sign.
+
+For each such eigenvector define
+  T = Σ_{j=0}^{n−1} Arg(w_{j+1}/w_j),                           (11)
+with principal arguments in (−π,π). These arguments are all strictly inside either (0,π) or (−π,0), by the nonzero Wronskian. The sum is unchanged by the arbitrary global complex phase or scaling of the eigenvector. The product of the ratios telescopes to i^{−n}; therefore T belongs to a fixed discrete set consisting of one lift of the argument of i^{−n} plus all multiples of 2π.
+
+Now continuously deform D from the identity to the current positive diagonal, for example λ_j(t)=1+t(λ_j−1), 0≤t≤1. The matrices L_{D(t)} vary continuously and have all eigenvalues simple by the above argument. Their h positive frequencies can be followed continuously in increasing order and cannot cross. More explicitly, L_{D(t)} multiplied by i is Hermitian with continuous entries, so its ordered eigenvalues are continuous; the simple eigenvalues allow local continuous choices of normalized complex eigenvectors (apply the continuous spectral projection onto the simple eigenline to a fixed nonorthogonal vector, then normalize). Consecutive arguments in (11) are continuous for each local choice, since their ratios avoid the real axis by the Wronskian. The phase-independent number T therefore varies locally continuously along each ordered positive-frequency branch. As it lies in a discrete set, it is constant along that branch throughout the interval.
+
+At D=I, the negative-imaginary eigenvalues of L in the h-step order correspond to eigenvectors ζ_j=exp(2πi r j/n), r=1,…,h. Their positive frequencies are
+  ω_r=2 sin(2πr/n)>0.
+For each, w_{j+1}/w_j=exp(i(2πr/n−π/2)), whose angle is strictly inside (−π/2,π/2), and is nonzero because n odd. Thus its invariant (11) is
+  T_r=2πr−nπ/2,
+which takes distinct values for each r.
+
+For the current cyclic Gale eigenvector in (8), the angular increment θ_j from ζ_j to ζ_{j+1} in the h-step order is positively oriented and strictly between 0 and π: consecutive in this order are precisely distance h apart in the counterclockwise Gale-sorted order, and the latter has the half-plane property of §1 of the companion manuscript. The sum of these n increments is exactly 2πh. Indeed every increment is the sum of h consecutive positive elementary Gale angular gaps, and over the h-step cyclic order each gap occurs exactly h times (the start indices run through all n). The w-ratio argument is θ_j−π/2, already strictly inside (−π/2,π/2). Consequently its invariant equals
+  T=2πh−nπ/2=T_h.
+It is therefore the ordered positive-frequency branch originating at r=h, uniquely identified by this invariant. At D=I this branch has the SMALLEST positive frequency, because 2πh/n=π−π/n and for all 1≤r<h the angle 2πr/n is farther from both endpoints 0,π (distance at least 2π/n). Hence ω_h=2 sin(π/n) is strictly smaller than all the other positive frequencies. Simplicity and no crossings imply that the current ω is likewise the smallest positive frequency of L_D.
+
+Since A_D on l^⊥ is its inverse, the largest singular value of A_D is exactly the reciprocal of that smallest positive frequency. Equations (6) and (8) now give
+  κ=1/ω=||A_D||_{op}.                                         (12)
+This is the required top-plane assertion. It is valid even when the stationary polytope's individual Gale magnitudes and gaps are initially arbitrary.
+
+### 6. Completion of the Property Z classification
+
+For the current matrix V, equality holds in (5) by weighted tightness and in the angular bound by (12). Thus it attains the universal upper bound obtained from (4)–(5) for every cyclic competitor:
+  F(V') ≤ (det D)^{−1/2} √[s(s/d)^d] · ||A_D||_{op} = F(V).
+This comparison is over all cyclic inscribed polytopes, not merely those near V, because each may independently be relabeled by its own Gale order and still all its columns have unit length. Therefore every cyclic Property Z polytope is a global maximizer. The independently proved unweighted theorem identifies the unique congruence class as H_d(d+3).
+
+Conversely that global cyclic maximizer DOES satisfy Property Z as defined in the full class, not just in the cyclic class: all its (d+1)-vertex affine minors are nonzero, so a sufficiently small ambient neighborhood retains its cyclic combinatorial type, as explained in §1. Any one-vertex move on the sphere in such a neighborhood is therefore among its cyclic competitors, and cannot increase the volume. This gives exact equivalence, every even d≥2.
+
+The full original global and additional local Problem 1 are now mathematically settled, as well as substantive Problem 2 by the companion proof. The winding proof uses finite real skew-spectrum perturbation, a second-order recurrence and its conserved Wronskian; no numerical or computational assumption. Not machine verified. Independent audit requested.
