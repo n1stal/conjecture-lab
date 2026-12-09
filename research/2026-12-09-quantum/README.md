@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 61 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 62 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -110,8 +110,10 @@ This release contains 61 mathematical proofs, each with two independent internal
 
 | [Equifacetal simplex centers](edmonds-equifacetal-simplex-centers/PROOF.md) | Edmonds (2004/2009), all three versions resolved: finite continuous center characterization, explicit 31D counterexample to perimeter/incenter criterion, and distinct single-center obstruction for genuine simplices. | Mathematical proof |
 
+| [Six-point planar MST ratio counterexample](six-point-planar-mst-ratio-disproof/PROOF.md) | Dumitrescu–Pach–Tóth (2023/2025), exact arXiv Conj. 1 refuted with six integer planar points and all 31 bipartitions certified; no n≥7 claim. | Mathematical proof + reproducible certificate |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 61 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 62 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
