@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 52 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 54 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -94,8 +94,11 @@ This release contains 52 mathematical proofs, each with two independent internal
 
 | [Vector-valued Maclaurin inequalities](vector-valued-maclaurin-inequalities/PROOF.md) | Brazitikos–McIntyre (2021/22) Conj. 1, all dimensions, vector counts and exponents p∈[0,∞], corrected exact equality cases. Prior entropy contraction credited. | Mathematical proof |
 
+| [Quantum-isomorphism invariance of four-point hyperbolicity](quantum-isomorphism-four-point-hyperbolicity/PROOF.md) | Freslon–Meunier–Pournajafi (2025) exact question; all six-distance pattern counts invariant, direct tensor proof and consequence of prior planar hom-count theorem. | Mathematical proof |
+| [Finite quantum-Frucht with every prescribed classical group](finite-quantum-frucht-with-classical-group/PROOF.md) | Van Dobben de Bruyn–Roberson–Schmidt (2025) exact finite-dimensional question: connected graph realizes fixed perfect finite dual factor times any finite classical Γ. General tensor graph gadget. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 52 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 54 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
