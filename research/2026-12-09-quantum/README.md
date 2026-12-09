@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 44 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 45 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -79,8 +79,10 @@ This release contains 44 mathematical proofs, each with two independent internal
 
 | [Two-projection complementary decomposition](weber-two-projection-decomposition/PROOF.md) | Weber (2023) P3.5: exact classification on arbitrary Hilbert space and von Neumann algebras, finite-rank feasibility and topology. Standard polar decomposition and Halmos credited. | Mathematical proof |
 
+| [Determinant-constrained projective simplex](projective-simplex-fixed-determinant/PROOF.md) | Fincher–Olney–Cherry (2015) Conj. 12: all dimensions and determinant values, sharp optimum and equality; geometric application of Aliyev's 2024 scalar minimization. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 44 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 45 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
