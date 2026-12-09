@@ -105,3 +105,93 @@ Then the original conjectured sharp geometric Maclaurin inequality (source eqs(4
 For full-dimensional lists it has equality precisely for m=d orthogonal equal-length generators, i.e. a cube. It holds for arbitrary generating-vector counts, not just parallelotopes. Taking k=d for m=d recovers the known cube surface/volume inequality. This solves the vector-valued Maclaurin conjecture; it does not assert the stronger normalized Newton log-concavity in source eq(3), which is not logically implied by the theorem.
 
 Native Lean verification is pending. Priority for the geometric application is provisional.
+
+## Sharp vector-valued Newton inequalities by Lorentzian principal-minor powers
+
+Released December 9, 2026 after two independent supplementary audits. This is a stronger associated result for Brazitikos–McIntyre 2021/22, jointly complementary to the independent all-p Maclaurin proof above. It settles the original stronger displayed Newton inequality (3) at p=1, and establishes it throughout 0<p≤2. Do not claim Newton for p>2. Native Lean verification is pending.
+
+## 1. Exact source and scope
+
+S. Brazitikos and F. McIntyre, “Vector-Valued Maclaurin Inequalities”, arXiv:2102.05900v1, https://arxiv.org/pdf/2102.05900, Commun. Contemp. Math. 24(6) (2022) 2150044. Their Conjecture1 asks the normalized Maclaurin inequalities for arbitrary m vectors in R^d, m≥d, and p∈[0,∞]. The following stronger vector-valued Newton inequality is explicitly displayed as equation(3), arXiv page 3 lines323–361, as the natural desired statement for p=1:
+\[
+\left(\frac{\sum_{|S|=k}\|\bigwedge_{i\in S}v_i\|}{\binom{m}{k}}\right)^2\ge
+\frac{\sum_{|S|=k-1}\|\bigwedge_{i\in S}v_i\|}{\binom{m}{k-1}}
+\frac{\sum_{|S|=k+1}\|\bigwedge_{i\in S}v_i\|}{\binom{m}{k+1}},\qquad 2\le k\le d-1.
+\]
+The thesis of McIntyre (2021) treats this explicitly as equation(6.6) and discusses attempted Alexandrov–Fenchel approach §6.4. This is stronger than merely monotonic kth roots and retains **m**, the number of generating vectors, in all binomial normalizations. We establish the whole all-m,d,k inequality, not a ball-normalized AF substitute. More generally put V(S)=actual Euclidean wedge volume, V(empty)=1; for every real p in (0,2], the sequence
+\[
+a_k(p)=\binom{m}{k}^{-1}\sum_{|S|=k}V(S)^p\quad (k=0,\ldots,m)
+\]
+is log-concave, i.e. a_k²≥a_{k−1} a_{k+1} for every 1≤k<m. This includes rank-deficient and repeated/zero vectors, with 0^p=0. At p=1 this proves exactly the stronger original equation(3), and all original Maclaurin inequalities in p∈(0,2] follow by log-concavity and a_0=1. The independent entropy proof above covers all p, including >2 and equality/endpoints. We do not claim the stronger Newton statement for p>2.
+
+Main prior mathematical tool: P. Brändén and J. Huh, “Lorentzian polynomials”, Annals of Mathematics 192 (2020), 821–891, DOI 10.4007/annals.2020.192.3.4, arXiv:1902.03719v8, https://arxiv.org/pdf/1902.03719. Use their Theorem2.25 (local quadratic criterion and M-convex support), Theorem2.10 (nonnegative linear substitutions), closedness of Lorentzian class, and Example2.26 (bivariate characterization as ultra log-concavity of coefficients). These are established prior, not claimed novel. The determinant squared p=2 case is classical via principal-minor determinant polynomial. The new bridge is direct Schur-complement matrix domination for fractional wedge powers and the exact ordinary homogenization needed to preserve binomial normalization. Searches exact vector-valued Newton, authors/title, Lorentzian principal-minor fractional powers, zonotope normalized intrinsic volumes and 2025–26 recent work found no direct proof of this exact statement. Priority provisional; registry-wide coverage incomplete. Related current work on mixed volume zonotope inequalities is credited, no overlap identified.
+
+## 2. Signed projective chord kernel domination
+
+For arbitrary unit real vectors u_1,...,u_M and 0<p≤2, let K be the symmetric M×M matrix
+\[
+K_{ij}=(1-\langle u_i,u_j\rangle^2)^{p/2}.
+\]
+So K_ii=0. We prove the **full Loewner matrix inequality**
+\[
+K\preceq \frac{M-1}{M}J_M,\qquad J_M=\mathbf1\mathbf1^T. \tag{A}
+\]
+This is stronger than merely conditional negativity (zero-sum coefficients) and is essential for the exact binomial factors.
+
+Write a=p/2∈(0,1]. The binomial power series
+\[
+1-(1-t)^a=\sum_{l\ge1}c_l t^l,\qquad 0\le t\le1,
+\]
+has all c_l≥0, where c_l=(-1)^{l+1}\binom{a}{l}; for a=1 only c_1=1. Series identity on 0≤t<1 is the ordinary generalized binomial theorem, and ∑ c_l=1 by monotone convergence as t↑1. Thus the equality also holds at t=1. Put T_l=(⟨u_i,u_j⟩^{2l})_{i,j}. Then J−K=∑_l c_l T_l entrywise, all finite entries converge absolutely.
+
+For **arbitrary signed real coefficients** b_i, let w_i=u_i^{⊗ l} be unit tensors in the real tensor-product Hilbert space. Their inner products satisfy ⟨w_i,w_j⟩=⟨u_i,u_j⟩^l. The symmetric operator Z=∑ b_i w_i w_i^T has rank at most M, trace ∑ b_i, and Frobenius norm squared
+\[
+\|Z\|_F^2=\sum_{i,j}b_i b_j\langle w_i,w_j\rangle^2=b^TT_l b.
+\]
+By Cauchy–Schwarz on its real nonzero eigenvalues (no positivity of Z required), (tr Z)^2≤rank(Z)·||Z||_F²≤M||Z||_F². Therefore T_l≽J/M for every l. Averaging by c_l gives J−K≽J/M, proving (A). This works for dependent/repeated unit vectors and is not a maximization over nonnegative masses.
+
+## 3. Homogeneous polynomial with ordinary wedge-power coefficients
+
+Define degree-m polynomial in m+1 variables
+\[
+F(x_0,x_1,\dots,x_m)=\sum_{S\subseteq[m]}V(S)^p\,x_0^{m-|S|}\prod_{i\in S}x_i.
+\]
+We claim F is Lorentzian for every vector family and 0<p≤2. There is **no factorial or binomial normalization of these coefficients before forming F**; that precise choice is what makes its bivariate specialization give the original Newton bounds.
+
+First assume all m vectors are linearly independent (ambient dimension may exceed m, which is permitted for this auxiliary proof). Then all V(S)>0; the support consists of exponent tuples (m−|S|,1_S) for all subsets. This is an M-convex set: for two such exponent vectors α,β and coordinate i with α_i>β_i, if i=0 choose j≥1 with α_j<β_j (exists by equal total degrees), exchange one unit between coordinates 0,j in both vectors, preserving support. If i≥1 and α_0<β_0, choose j=0; α_i=1,β_i=0 and β_0≥1 ensure exchange. Otherwise total-degree equality forces some j≥1 with α_j<β_j, and exchange the indicators i,j. These are precisely the exchange axioms. Thus use BH Theorem2.25: it suffices that every partial derivative of total order m−2 have quadratic Hessian with at most one positive eigenvalue (or identically zero).
+
+Since F is multiaffine in x_i,i≥1, a partial derivative involving a repeated such variable is zero. Otherwise use distinct index set I⊂[m], |I|=s≤m−2, differentiating once in each x_i,i∈I and m−2−s times in x_0. Put M=m−s≥2. Exactly terms S=I∪T with |T|≤2 survive. Let P_I orthogonally project onto (span{v_i:i∈I})^⊥, and for remaining j define l_j=||P_I v_j||>0 and unit u_j=P_I v_j/l_j. Orthogonal Gram decomposition or exterior-product factorization gives
+V(I+j)=V(I)l_j,
+V(I+i+j)=V(I)l_i l_j sqrt(1−⟨u_i,u_j⟩²).
+These follow by subtracting projection onto span I from the additional columns, which leaves the wedge unchanged; the remaining orthogonal wedge multiplies volumes.
+
+Divide the differentiated quadratic by the positive scalar (M−2)! V(I)^p. Its terms are precisely
+\[
+\tfrac12 M(M-1)x_0^2+(M-1)x_0\sum_{j\notin I}l_j^p x_j
++\sum_{i<j,\ i,j\notin I}l_i^p l_j^p K_{ij}x_i x_j.
+\]
+Factorials are exact: after differentiating x_0^{m−|I∪T|}, the multiplicative factor is (M−|T|)!/(2−|T|)!, and each indicated x_i derivative contributes 1. The Hessian in variables x_0 and remaining x_j, after congruence scaling each j-coordinate by 1/l_j^p, is
+\[
+\begin{pmatrix}M(M-1)&(M-1)\mathbf1^T\\(M-1)\mathbf1&K\end{pmatrix}.
+\]
+Its top-left entry is strictly positive. By (A) its corresponding Schur complement is
+K−[(M−1)/M]J≼0.
+By Sylvester inertia law, this block matrix has exactly one positive eigenvalue (other eigenvalues nonpositive). Any variables already differentiated have zero Hessian rows; they do not change positive inertia. This verifies all quadratic derivatives. BH gives F Lorentzian.
+
+For an arbitrary family, including span dimension <m, replace v_j by (v_j,ε e_j) in the orthogonal direct sum with R^m. For every ε>0 these m vectors are linearly independent, so the proven result applies. Exterior volumes V_ε(S) converge to V(S) as ε→0, since their Gram entries converge and the nonnegative determinant square root continuous. Taking power p>0 preserves convergence, including zeros. F_ε→F coefficientwise, and the Lorentzian class is closed (definition in BH and Theorem2.25), so F Lorentzian. This avoids assuming nonzero projected vectors or full rank in the literal original statement.
+
+## 4. Exact Newton specialization and consequence
+
+Under the nonnegative linear substitution x_i=t for all i≥1 and x_0=s, BH Theorem2.10 ensures the bivariate homogeneous polynomial
+\[
+F(s,t,\ldots,t)=\sum_{k=0}^m\left(\sum_{|S|=k}V(S)^p\right)s^{m-k}t^k
+\]
+is Lorentzian. BH Example2.26 states exactly that the coefficient sequence of a degree-m bivariate Lorentzian polynomial is nonnegative and ultra log-concave (with no internal zeros), meaning its coefficients divided by binom(m,k) are log-concave. Hence a_k(p)^2≥a_{k−1}(p)a_{k+1}(p) for all k. No binomial factor was lost during homogenization; this is literal desired equation(3) at p=1. For m≥d all ranks, k up to d follows; for k>d coefficients are zero as they should be.
+
+At p=1, via classical intrinsic-volume identity for zonotope Z=Σ_i[-v_i/2,v_i/2], V_k(Z)=Σ_{|S|=k} V(S), this is the stronger normalized Newton version of the source's geometric formulation:
+\[
+[V_k(Z)/\binom{m}{k}]^2\ge[V_{k-1}(Z)/\binom{m}{k-1}][V_{k+1}(Z)/\binom{m}{k+1}].
+\]
+It is not merely the usual Alexandrov–Fenchel inequalities with ambient ball factors, and applies to arbitrary generating-vector counts. The argument is independent of the entropy method above, which remains necessary for the full Maclaurin range p>2.
+
+Both independent adversarial audits passed; no native Lean verification is claimed.
