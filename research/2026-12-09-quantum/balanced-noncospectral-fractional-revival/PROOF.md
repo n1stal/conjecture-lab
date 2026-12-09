@@ -68,3 +68,35 @@ At τ=t0/M=π/(2√2·116640)>0, actual root block is precisely −i e^(−it0·
 ## 4. Novelty scope and independent verification
 
 Exact primary citation checked and Q7.2 literal scope as above. Search exact phrase "balanced fractional revival" "non-cospectral" plus "noncospectral", "unweighted graph", and targeted registry Conjectures.io found only Godsil–Zhang original unresolved question, prior impossibility in their X(a,k,c), older cospectral balanced antipodes, and Laplacian variants. The 2026 Kirkland–Zhang threshold graph Laplacian FR paper concerns Laplacian rather than adjacency, distinct. 2026 Minh–Sriwongsa zero-divisor graph arXiv:2605.00518 studies (mostly strongly cospectral) adjacency families; it does not give balanced noncospectral existence. Full priority search is provisional, not exhaustive. Our earlier Q7.3 quartic example has phases non-antipodal and is not balanced, distinct target. Expanded searches are not exhaustive; two independent mathematical and primary-scope audits passed.
+
+---
+
+## Compact explicit 10,370-vertex witness for Godsil–Zhang Q7.2
+
+This smaller explicit witness strengthens the preceding existence proof. Both independent mathematical audits passed; native Lean verification is pending.
+
+Let J=[[-1,1],[1,1]], so J²=2I. Set B=36I+6J, H=22I+15J=[[7,15],[15,37]], D=86I+3J=[[83,3],[3,89]]. Three coupling blocks C0=30I+J=[[29,1],[1,31]], C1=C2=12I. Construct the symmetric integer 10×10 block matrix Q, with five layers of size two: root block zero; root-to-middle 36I; middle diagonal H; middle-to-distal j C_j (j=0,1,2); each distal diagonal D; all other blocks zero.
+
+Exact identities:
+    H+D=3B,
+    B²=1368I+432J,
+    HD=1982I+1356J,
+    W:=Σ C_j² = (902+144+144)I+60J =1190I+60J
+               = HD−1296I−3B²+4608I.
+
+Every block is a polynomial in J. Split into orthogonal ±√2 eigendirections, each a five-dimensional sector. For μ=36±6√2, write u=H(μ), v=D(μ), c_j=C_j(μ). The root-visible three-dimensional subspace is spanned by root, middle, and normalized distal direction (c0,c1,c2)/√(Σ c_j²). It is invariant because all distal diagonal entries in the sector equal v; its orthogonal complement is distal-only and root-invisible. The matrix on it is Tμ=[[0,36,0],[36,u,√W(μ)],[0,√W(μ),v]]. Here W(μ)>0 from the two C_j=12I. Trace=3μ, second elementary coefficient=uv−1296−W(μ)=3μ²−4608, determinant=−1296v. Also μ²−72μ+1224=0 and v=68+μ/2, hence
+    μ³−4608μ = (72²−1224−4608)μ−72·1224
+               = −648μ−88128 = −1296v.
+The characteristic polynomial is (x−μ)((x−μ)²−4608). Its three eigenvalues are μ−48√2, μ, μ+48√2. All six root-visible eigenvalues are distinct, and each eigenvector has nonzero root coordinate by the nonzero tridiagonal offdiagonals. Both J-eigenvectors have both coordinates nonzero. Thus both marked roots support exactly these six eigenvalues.
+
+At τ=π/(12√2), the eigenphases of each sector coincide since τ·48√2=4π; the phases of μ+=36+6√2 and μ−=36−6√2 are respectively −i and +i times common ζ=exp(−iτ·36). Consequently exp(−iτQ) preserves the actual root plane, acting there as −iζ J/√2. All four root-block entries have modulus 1/√2 and all other entries in those columns vanish. The two cubic diagonal moments are 1296 H00=9072 and 1296 H11=47952, hence different.
+
+### Actual ordinary graph
+
+Take N=1296 and two singleton roots a,b. Add eight disjoint cells of size N, indexed by Z_N: middle L0,L1, and distal cells R_{j,0},R_{j,1} for j=0,1,2. Join root i to all of L_i, never to any other cell or the other root. Within each nonroot cell with its prescribed Q diagonal k (7,37,83,89), put the simple k-regular circulant with shifts ±1,...,±((k−1)/2) plus antipode N/2. All k odd and k<N, N even, so this is actual simple and degree exact. Between distinct nonroot cells with prescribed Q entry k≥0, join x in the first to x,x+1,...,x+k−1 in the second (mod N), yielding simple k-biregularity, no multiple edges. The only nonzero between-cell entries are H01=15 for middle pair; D01=3 for each distal pair; C0=[[29,1],[1,31]] for middle to distal j=0; C1=C2=12I for the other two. All k≤N, so feasible.
+
+The graph has exactly 2+8N=10,370 vertices and 416N=539,136 edges: roots 2N, middle 22N internal+15N cross, each distal pair 86N internal+3N cross, and middle-distal 62N+24N+24N. Every distal vertex connects to a middle vertex; both middle cells connect to their root and to each other; therefore graph connected. No loops, weights, parallel edges, or hidden adjacency assumption.
+
+The normalized equitable cell embedding P (root singleton vectors, other cell-constant vectors with entries 1/36) is orthonormal, and actual adjacency A_G obeys A_G P=P Q by exact cell degree counts; the root-to-middle normalized entry is √N=36. Thus exp(−itA_G)P=P exp(−itQ) for every real t. At the same positive τ, the actual marked basis vectors therefore exhibit balanced fractional revival, since their two amplitudes each have squared modulus 1/2 and all others vanish. The cubic diagonal moments of true A_G are 9072 and 47952, so roots are noncospectral. The original positive-exponent convention simply conjugates this root matrix, leaving absolute amplitudes unchanged.
+
+This is a direct compact witness to the same original published 2022 Q7.2, no minimum-order claim. No search evidence is part of proof; every coefficient is explicitly rational/integral with elementary checks.
