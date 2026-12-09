@@ -1,8 +1,8 @@
-# Quantum walks and quantum foundations — 9 December 2026
+# Mathematics and quantum science — 9 December 2026
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains twelve mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains thirteen mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -21,8 +21,10 @@ This release contains twelve mathematical proofs, each with two independent inte
 
 | [Complete pair-state transfer classification for distance-regular graphs](distance-regular-pair-state-transfer/PROOF.md) | Kim et al. §9 Q3 in the same-real-s setting: outside prior complete and cycle cases, only antipodal classes of sizes 2, 3, or 4 can transfer, with exact necessary-and-sufficient spectral tests. | Mathematical proof |
 
+| [Asymptotic angular-energy maximization and sphere rigidity](mouchet-angular-energy/PROOF.md) | Mouchet's 2005 C∞: leading maximum coefficient 2/9 and near-maximizer empirical convergence, after a similarity, to uniform sphere measure. Earlier physical conjecture dates to 1991. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All twelve results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All thirteen results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
