@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 40 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 41 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -71,8 +71,10 @@ This release contains 40 mathematical proofs, each with two independent internal
 | [A magic isometry that cannot be completed even after C*-embedding](noncompletable-magic-isometry/PROOF.md) | Weber 2023 P3.3, Schäfer P1.4 and the 2012 question: explicit 4×6 projection array in M₃ with no magic completion in any unital extension. | Mathematical proof |
 | [Faithfulness of the concrete S₄⁺ triple-R model](faithful-triple-r-quantum-permutation-model/PROOF.md) | Jung–Weber and Faroß–Weber: the actual triple-product representation is faithful in full C*-norm, extending the prior degree-50 computation to all degrees. | Mathematical proof; [exact Pauli checker](faithful-triple-r-quantum-permutation-model/pauli-checker.js) |
 
+| [Classical Onsager dihedral critical points](classical-onsager-dihedral-critical-points/PROOF.md) | Yin–Zhang–Zhang (2022) Conj. 3.5: all prismatic orders; two independent proofs, with equal polygon concentration for all sufficiently large coupling. Secondary oblate branch connectivity remains open. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 40 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 41 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
