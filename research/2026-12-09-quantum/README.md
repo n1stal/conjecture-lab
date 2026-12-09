@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 23 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 25 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -41,8 +41,11 @@ This release contains 23 mathematical proofs, each with two independent internal
 
 | [Finite support of large-power simplex-volume maximizers](random-simplex-finite-support/PROOF.md) | Bilyk et al. 2023: every maximizing measure is finitely supported for s>2 throughout the stated simplex dimensions, extending the prior full-dimensional case. | Mathematical proof |
 
+| [Only the cube has adjacency PST among connected cubic graphs](severini-cubic-perfect-state-transfer/PROOF.md) | Severini's 2010 unrestricted conjecture: a connected simple cubic graph admits perfect state transfer iff it is the 3-cube. | Mathematical proof |
+| [No noncospectral fractional revival on trees](tree-noncospectral-fractional-revival/PROOF.md) | Godsil–Zhang published Q7.1: no proper adjacency fractional revival between noncospectral tree vertices; stronger bipartite unique-shortest-path obstruction. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 23 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 25 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
