@@ -10,7 +10,7 @@ We are concentrating on four substantial claims, with an additional specialist-l
 
 - [All-prime circulant quantum rigidity](prime-circulants-no-quantum-symmetry/PROOF.md): a uniform all-prime result, not bounded-order computation; four internal adversarial reviews passed, plus two further reviews of the [polished manuscript](prime-circulants-no-quantum-symmetry/MANUSCRIPT.md); native finite-field formalization under development.
 - [Bipartite and finite hypergraph C*-algebra classification](bipartite-hypergraph-cstar-nuclearity/PROOF.md): nuclearity, exactness and the sharp representation dimension bound.
-- [Double-comet spectral-gap conjecture](double-comet-tree-spectral-gap/PROOF.md): exact residual certificate, with three replays; relies on the published reported checks through order 20 and the October 2026 preprint for orders at least 200.
+- [Double-comet spectral-gap conjecture](double-comet-tree-spectral-gap/PROOF.md): exact independent certificates for every order 2–199, separately replayed and reviewed; still relies on the October 2026 preprint for orders at least 200.
 - [Harmonic DPP energy minimization](harmonic-dpp-all-riesz-energies/PROOF.md): all finite Riesz and log energies in the original invariant projection-kernel class, with extensions to two-point homogeneous spaces and Green energy. [Polished manuscript](harmonic-dpp-all-riesz-energies/MANUSCRIPT.md) gives a shorter discrete spectral-moment proof, independently re-reviewed twice.
 
 All records below remain publicly available, including negative results and prior-art qualifications.
@@ -100,7 +100,7 @@ All records below remain publicly available, including negative results and prio
 
 | [Banica-type hypergraph quantum automorphism group](banica-hypergraph-natural-quantum-action/PROOF.md) | Faroß (2026) Q6.3: intrinsic quantum group for all finite directed hypergraphs, natural C*-algebra action, exact Banica graph reduction and classical automorphisms. | Mathematical proof |
 
-| [Double-comet tree spectral gap](double-comet-tree-spectral-gap/PROOF.md) | Completes Jovović–Koledin–Stanić (2018) Conj. 2.1: every remaining order 21–199 by rigorous interval certificate, combining reported n≤20 and Cai–Chen–Zhang preprint n≥200. | Mathematical proof + reproducible certificate |
+| [Double-comet tree spectral gap](double-comet-tree-spectral-gap/PROOF.md) | Completes Jovović–Koledin–Stanić (2018) Conj. 2.1: every order 2–199 by independent exact certificates, completing the proof with Cai–Chen–Zhang preprint n≥200. | Mathematical proof + reproducible certificate |
 | [Harmonic DPP all Riesz energies](harmonic-dpp-all-riesz-energies/PROOF.md) | Beltrán–Marzo–Ortega-Cerdà (2016) Conj. 1, all admissible ranks, spherical dimensions and finite Riesz/log energies; extended-real comparison for all s≥0. | Mathematical proof |
 
 | [Vector-valued Maclaurin inequalities](vector-valued-maclaurin-inequalities/PROOF.md) | Brazitikos–McIntyre (2021/22) Conj. 1, all dimensions, vector counts and exponents p∈[0,∞], corrected exact equality cases. Prior entropy contraction credited. | Mathematical proof |
