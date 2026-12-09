@@ -1,0 +1,22 @@
+# Quantum walks and quantum foundations — 9 December 2026
+
+**Jaime Nistal** · AI-assisted research with **OpenAI Codex**
+
+This release contains eight mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+
+| Result | Main conclusion | Evidence |
+| --- | --- | --- |
+| [Polynomial-size unweighted perfect state transfer](polynomial-unweighted-perfect-transfer/PROOF.md) | Coutinho–Guo OP2.2: every positive transfer distance is realized at time π/2 with polynomially many vertices. | Mathematical proof; [exact construction verifier](polynomial-unweighted-perfect-transfer/verify.js) |
+| [Irreducible nonquantum systems with reversible entangling interactions](irreducible-hybrid-interaction/PROOF.md) | Counterexample to the strengthened F12 irreducible-cone formulation; tensor-prime restrictions are not claimed. | Mathematical proof |
+| [Infinitely many rank-two average-mixing graphs](rank-two-average-mixing/PROOF.md) | Coutinho–Guo published OP4.1 and Coutinho–Godsil 2021 Q18.6.1: explicit connected unweighted infinite family. | Mathematical proof; [exact Walsh verifier](rank-two-average-mixing/verify.py) |
+| [Irregular graphs with global instantaneous uniform mixing](irregular-uniform-mixing/PROOF.md) | Godsil–Zhan Q6: infinite Cartesian-prime irregular family, first example on 64 vertices. | Mathematical proof |
+| [Zero-coset Hamming quotient criterion and correction](hamming-quotient-uniform-mixing/PROOF.md) | Godsil–Zhan Q1 for q=2,3,4; printed Theorem 7(c) fails in both directions. | Mathematical proof and exact explicit witnesses |
+| [Succinct polynomial-time cubelike PST](cubelike-pst-succinct-algorithm/PROOF.md) | Godsil's connection-set input problem: polynomial-time decision and exact displacement/time/certificate. | Mathematical proof; [executable Python](cubelike-pst-succinct-algorithm/cubelike_pst.py) |
+| [Average-mixing rank of distance-regular graphs](distance-regular-average-mixing-rank/PROOF.md) | Coutinho–Guo published OP4.2: exact kernel formula for all diameter-positive distance-regular graphs, with primitive-case conventions made explicit. | Mathematical proof |
+| [No perfect transfer across nonpendant bridges](no-perfect-transfer-across-bridges/PROOF.md) | Coutinho–Godsil–Juliano–van Bommel Problem 1: no transfer across a bridge with both components of size at least two. | Mathematical proof |
+
+## Exact reproducibility
+
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All eight results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+
+Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.

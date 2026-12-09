@@ -6,6 +6,10 @@ Open mathematical research in discrete mathematics and quantum science. We pursu
 
 [Open research notebooks](research/README.md) · [Research papers](papers/README.md) · [Complete catalogue](results-index.md) · [Project page](https://nist.al/projects/conjecture-lab/) · [Citation guide](docs/provenance.md)
 
+## New mathematical research (Lean verification pending)
+
+[Eight audited quantum-walk and quantum-foundations proofs, 9 December 2026](research/2026-12-09-quantum/README.md). Includes polynomial-size unweighted perfect state transfer, two exact average-mixing rank results, Hamming-quotient and irregular uniform mixing, succinct cubelike PST, and the nonpendant-bridge theorem. These are separate mathematical research notes, not additions to the machine-verified catalogue.
+
 ## Latest research milestone
 
 **[A stronger universal Frankl bound](catalogue/frankl-bound-385.md):** every finite nontrivial union-closed family has an element of frequency strictly greater than 0.385000001; the universal infimum is at least that value, exceeding Peng's same-day announced 0.3845212599668. All 672 scalar blocks, 200 geometric pieces and the actual final theorem passed Lean with standard axioms. [Paper](papers/frankl-bound-385/paper.pdf) · [Exact source and replay](research/frankl-bound-385/README.md). Not a proof of the 1/2 conjecture or a peer-reviewed result.
