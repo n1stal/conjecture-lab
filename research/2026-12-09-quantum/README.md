@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 32 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 33 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -56,8 +56,10 @@ This release contains 32 mathematical proofs, each with two independent internal
 | [Quantum rigidity of the Tutte 12-cage](tutte-12-cage-quantum-rigidity/PROOF.md) | Schmidt's 2020 explicit open case: actual cage quantum automorphisms are classical, by a planar rooted tensor and character-table argument. | Mathematical proof; [exact checker](tutte-12-cage-quantum-rigidity/verify.js) |
 | [Finite-support phase transition for spherical causal action](spherical-causal-action-finite-support/PROOF.md) | Finster–Schiefeneder 2013 Conj. 2.1–2.2: finite minimizing measure exists for every τ≥1, and every minimizer is finitely supported for τ>√2. | Mathematical proof |
 
+| [Quantum rigidity of both uncolored 24-vertex magic-square graphs](magic-square-graph-quantum-rigidity/PROOF.md) | Schmidt 2020 and Weber 2023 Problem 3.8: both actual uncolored quantum-isomorphic magic-square graphs have classical quantum automorphism groups of ordinary order 1152. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 32 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 33 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
