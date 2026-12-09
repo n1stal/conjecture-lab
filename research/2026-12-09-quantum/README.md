@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 42 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 43 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -75,8 +75,10 @@ This release contains 42 mathematical proofs, each with two independent internal
 
 | [Exact simplex shadow-covering optimum](simplex-shadow-covering-exact-optimum/PROOF.md) | Refutes Chen (2012) Conj. 1 and Chen–Khovanova–Klain (2014) sharp interpolation prediction in every n≥3; determines the exact fixed-simplex ratio in every dimension, with equality. General arbitrary-covering-body bound remains open. | Mathematical proof |
 
+| [Bipartite and hypergraph C*-algebra nuclearity](bipartite-hypergraph-cstar-nuclearity/PROOF.md) | Schäfer Problem 1.2 and Schäfer–Weber Problem 8.1: nuclear iff K₂,₃-free in bipartite case; sharp dimension bound, complete finite directed hypergraph classification via published reduction. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 42 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 43 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
