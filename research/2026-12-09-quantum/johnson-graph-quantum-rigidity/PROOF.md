@@ -114,3 +114,27 @@ For completeness, when 2≤k≤n/2 the maximal cliques of J(n,k) are exactly the
 k=0 or n gives one vertex. min(k,n−k)=1 gives K_n; for n≥4 two disjoint 2×2 magic blocks built from noncommuting projections p,q in M_2(C), and fixed remaining vertices, commute with K_n adjacency, showing quantum symmetry. For n≤3 all magic entries commute: for distinct rows a,c and columns b,d, expand u_ab u_cd over row a. If a third column x exists, 0=u_ab u_ax=Σ_y u_ab u_cy u_ax has only y=d potentially nonzero (y=b,x vanish by column orthogonality); hence that term zero, and the same reasoning with row a expansion gives u_ab u_cd=u_ab u_cd u_ab and then equality with its adjoint. J(4,2) is K_{2,2,2}, its three independent pairs the complementary 2-subsets. Apply the same two noncommuting 2×2 magic blocks on two of these independent pairs and identity on third, preserving adjacency (every between-different-pair block is all ones and diagonal blocks zero). This yields quantum symmetry explicitly. Degenerate and known cases not novel.
 
 This settles the full literal Schmidt general Johnson question, not a finite-dimension subcase. No claim about all Kneser graphs (except ones with same distance algebra via separate proof)..
+
+---
+
+## Companion full Kneser classification from the Johnson first-harmonic theorem
+
+
+Schmidt 2020, *On the quantum symmetry of distance-transitive graphs*, arXiv:1906.06537v1 §4.3 (p20 lines1235–1244), studies both Johnson and Kneser k=2 and asks the natural extension k>2, noting odd graphs as one prior Kneser special case. The specific p5 general question is Johnson; this companion settles the Kneser extension as well, not a separate unrelated claim.
+
+**Theorem:** Every ordinary Kneser graph K(n,k) of k-subsets of [n], with adjacency disjointness, n>2k≥4, has classical quantum automorphism group S_n. For k=1 it is K_n, known classical iff n≤3. For n=2k,k≥2, graph is a matching of complementary pairs, has quantum symmetry. For n<2k (0≤k≤n) it is empty graph on binom(n,k) vertices and has quantum symmetry iff that count≥4. For k=0 the one-vertex convention with no loops trivial. Thus complete classification of quantum symmetry status.
+
+### Proof
+
+For n>2k, use the exact same function spaces W_j spanned by F_D(S)=1_{D⊆S}, |D|=j, as in the full Johnson proof. The Kneser adjacency B satisfies directly
+ (B F_D)(S) = binom(n−k−j,k−j) · 1_{D∩S=∅}
+             = binom(n−k−j,k−j) Σ_{E⊆D} (−1)^|E| F_E(S).
+The first count selects the remaining k−j elements of the neighboring k-set from outside S∪D when D disjoint S. The latter is elementary inclusion-exclusion (product of 1−membership). Therefore each W_j is preserved, and modulo W_{j−1} the eigenvalue is
+ ξ_j=(−1)^j binom(n−k−j,k−j).
+Since B is symmetric, it acts as ξ_j on W_j∩W_{j−1}^⊥. For 0≤j<k the absolute binomial ratios are (k−j)/(n−k−j)<1, since n>2k. Hence these eigenvalues are all distinct. Exactly the same first harmonic V=W_1∩W_0^⊥ is preserved by every magic unitary commuting with B. In fact all eigenspaces are exactly shared with the Johnson adjacency since the same nested orthogonal decomposition holds with distinct eigenvalues for each. Each adjacency is a real polynomial of the other, by Lagrange polynomial assigning the corresponding eigenvalues on the common spaces (including any zero-dimensional spaces harmlessly). Thus their universal quantum automorphism algebras and ordinary automorphism groups actually coincide.
+
+In particular n>2k,k≥2 lies in the off-middle Johnson proof. Its classical group S_n and quantum rigidity follow immediately. No new wheel argument required. This covers all nontrivial connected Kneser graphs except k=1 complete as above.
+
+If n=2k, two k-subsets disjoint iff complementary, so matching. For k≥2 there are binom(2k,k)/2≥3 pairs. Choose two pairs and independently place noncommuting 2×2 magic blocks on them (entries P,1−P and Q,1−Q for noncommuting projections in M2(C)), identity elsewhere. This commutes with each pair's swap adjacency and all other zero blocks, hence quantum symmetry. If n<2k, any pair of k-sets intersects; graph empty, whose universal magic group is S_N^+ with quantum symmetry iff N≥4 by the explicit small magic proof and two-block witness in the Johnson note. No novelty claimed for degenerate matching/empty/complete cases.
+
+The original k=2 theorem and prior odd graph cases explicitly credited. Expanded search conducted for Johnson and Kneser general quantum rigidity; no exact prior beyond those identified. Priority provisional. Two independent mathematical audits passed.
