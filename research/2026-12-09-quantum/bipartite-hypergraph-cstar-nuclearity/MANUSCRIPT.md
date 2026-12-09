@@ -188,3 +188,5 @@ The following explicit finite procedure also follows. First perform [3, Algorith
 The local path relations in [2] motivate the transport approach. The new ingredients are central power-sum refinement, the (0,2) walk-class count for this refined graph, and the explicit quotient establishing nonexactness of the fourth minor. No novelty claim is made for the standard (0,2)-graph diameter/counting argument or the cited permanence properties. The general nuclearity theorem does not assert rank-one representations or abelian full corners, which are stronger and in fact need not hold.
 
 The original proof is retained as [PROOF.md](PROOF.md). The accompanying [structural appendix](STRUCTURE.md) gives an exact central-fiber and faithful continuous-matrix realization for the K₂,₃-free bipartite case. It is not needed for Theorems 1–2.
+
+The independently reviewed [corner counterexample](CORNER-COUNTEREXAMPLE.md) exhibits a connected K₂,₃-free graph with a genuinely noncommutative full corner, explaining why the earlier hypercube-specific approach cannot extend without modification.
