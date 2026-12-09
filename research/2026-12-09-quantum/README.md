@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 45 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 46 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -81,8 +81,10 @@ This release contains 45 mathematical proofs, each with two independent internal
 
 | [Determinant-constrained projective simplex](projective-simplex-fixed-determinant/PROOF.md) | Fincher–Olney–Cherry (2015) Conj. 12: all dimensions and determinant values, sharp optimum and equality; geometric application of Aliyev's 2024 scalar minimization. | Mathematical proof |
 
+| [Quantum fractional automorphisms need not be polytopal](quantum-fractional-automorphism-nonpolytope/PROOF.md) | Baptista–Coutinho–Godsil–Schmidt (2026), Q1 and Q3: 216-vertex ordinary connected counterexample with exposed disk image; QI does not preserve polytopality. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 45 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 46 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
