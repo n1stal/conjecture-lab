@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains eight mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains eleven mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -15,8 +15,12 @@ This release contains eight mathematical proofs, each with two independent inter
 | [Average-mixing rank of distance-regular graphs](distance-regular-average-mixing-rank/PROOF.md) | Coutinho–Guo published OP4.2: exact kernel formula for all diameter-positive distance-regular graphs, with primitive-case conventions made explicit. | Mathematical proof |
 | [No perfect transfer across nonpendant bridges](no-perfect-transfer-across-bridges/PROOF.md) | Coutinho–Godsil–Juliano–van Bommel Problem 1: no transfer across a bridge with both components of size at least two. | Mathematical proof |
 
+| [Quantum automorphisms of complete directed hypergraphs](complete-directed-hypergraph-quantum-automorphisms/PROOF.md) | Faross published Q6.1: the quantum automorphism group is the ordinary symmetric group, proper in the quantum symmetric group for n≥4. | Mathematical proof |
+| [Non-tightness and improved bound for strongly cospectral cubelike sets](strongly-cospectral-cubelike-tightness/PROOF.md) | Árnadóttir–Godsil tightness is false: exact dimension-seven maximum four, plus analytic non-tightness for all odd dimensions ≥29 and improved asymptotic bound. | Mathematical proof; [exact finite certificate](strongly-cospectral-cubelike-tightness/certificate.py) |
+| [Perfect transfer in line graphs of Cartesian products](cartesian-product-line-graph-transfer/PROOF.md) | Kim et al. Remark 8.7(c): among two connected nontrivial factors only C₄ admits line-graph adjacency PST. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All eight results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All eleven results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
