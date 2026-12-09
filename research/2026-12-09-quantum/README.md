@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 35 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 36 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -62,8 +62,10 @@ This release contains 35 mathematical proofs, each with two independent internal
 
 | [Quantum subgraph completion can fail](quantum-subgraph-completion-counterexample/PROOF.md) | Weber 2023 Problem 3.7: explicit 29-vertex marked graph admits a quantum K₆ injection but no quantum-isomorphic graph has a K₆. | Mathematical proof |
 
+| [Constructive angular factorization of the Atiyah–Sutcliffe determinant](atiyah-sutcliffe-angular-factorization/PROOF.md) | Malkoun 2019 intended complex angular expansion for all n, and exact four-point formula including the corrected imaginary coefficient. Prior literal real-coefficient refutation credited. | Mathematical proof; [exact integer tally](atiyah-sutcliffe-angular-factorization/fourpoint-checker.js) |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 35 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 36 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
