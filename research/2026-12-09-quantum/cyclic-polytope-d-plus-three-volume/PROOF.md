@@ -231,3 +231,59 @@ This comparison is over all cyclic inscribed polytopes, not merely those near V,
 Conversely that global cyclic maximizer DOES satisfy Property Z as defined in the full class, not just in the cyclic class: all its (d+1)-vertex affine minors are nonzero, so a sufficiently small ambient neighborhood retains its cyclic combinatorial type, as explained in §1. Any one-vertex move on the sphere in such a neighborhood is therefore among its cyclic competitors, and cannot increase the volume. This gives exact equivalence, every even d≥2.
 
 The full original global and additional local Problem 1 are now mathematically settled, as well as substantive Problem 2 by the companion proof. The winding proof uses finite real skew-spectrum perturbation, a second-order recurrence and its conserved Wronskian; no numerical or computational assumption. Not machine verified. Independent audit requested.
+
+---
+
+## Dihedral symmetry does not determine the spherical cyclic realization
+
+### Literal original question and answer
+
+Horváth and Lángi, *Maximum volume polytopes inscribed in the unit sphere*, arXiv:1402.6496v3 (2014), Monatshefte für Mathematik 181 (2016), 341–354, §5 Problem 3, PDF p.10 (https://arxiv.org/pdf/1402.6496), ask whether a cyclic d-polytope P with n≥d+3 vertices on the unit sphere and geometric symmetry group Sym(P)=D_n must be congruent to their standard regular trigonometric cyclic polytope C_d(n). The problem as stated imposes no volume maximality, Property Z, isotropy, or Löwner-ellipsoid hypothesis. The preceding text discusses symmetry-only representations and explicitly observes that odd-dimensional cyclic polytopes have a much smaller combinatorial automorphism group. The ordinary full-turn regular model intended in their Remark 5 is
+  H_d(n)=conv{ (1/√m)(cos(rθ_i),sin(rθ_i))_{r=1}^m : i=0,…,n−1 },
+where d=2m is even and θ_i=2πi/n. The printed half-turn typographical issue is discussed in the companion global volume paper; it is not the basis of the counterexample here.
+
+**Answer:** no, even after using the intended standard model. In fact for every even d≥4 and every n≥d+3 there are noncongruent spherical realizations of the cyclic combinatorial type with the full geometric symmetry group exactly D_n. The construction also shows why symmetry alone cannot force the unit ball to be the Löwner ellipsoid, the inference used in the proof of the source's symmetry-only Theorem 5 for d=4,6. If a volume or Löwner hypothesis had been intended, the counterexamples do not satisfy that stronger hypothesis.
+
+### 1. A family of anisotropic Fourier realizations
+
+Let d=2m≥4 and n≥2m+3. Choose positive real weights w_1,…,w_m summing to 1, not all equal. Define n points of R^d by
+  v_i=(√w_r cos(rθ_i), √w_r sin(rθ_i))_{r=1}^m,  θ_i=2πi/n, 0≤i<n,
+and P=conv{v_i}.
+
+Every vertex has norm squared Σw_r=1. The first harmonic with w_1>0 makes all n points distinct and the strict convexity of the Euclidean unit ball shows each is an extreme point of their hull. Finite Fourier orthogonality on the n equally spaced angles shows each of the 2m coordinate rows has zero sum, mutually orthogonal to all the others, and squared norm n w_r/2 in its two-dimensional harmonic block. Here no aliasing occurs, since n≥2m+3, so every frequency 1,…,m is strictly below n/2 and all signed frequency residues distinct. Thus P is full-dimensional and its arithmetic vertex centroid is 0.
+
+P is combinatorially cyclic: it is the image of H_d(n) under the invertible diagonal linear map with multiplier √(m w_r) on harmonic block r. The regular trigonometric model H_d(n) is cyclic by a classical elementary projective argument: rotate the common parameter angle if necessary so all representatives belong to (−π,π), set t=tan(θ/2), and multiply each homogeneous column (1,cos θ,sin θ,…,cos mθ,sin mθ) by (1+t²)^m. The resulting entries form a basis of polynomials in t of degrees ≤2m, by the half-angle formulas and linear independence of the trigonometric functions. An invertible row transformation therefore takes these positively rescaled homogeneous columns to ordinary moment-curve columns (1,t,…,t^{2m}). Positive column rescaling and invertible row transformation preserve the zero/positive sign patterns of exposing affine functionals, hence the face lattice. This proves the claimed cyclic type, with no reliance on a spectral or volume conjecture.
+
+### 2. The full geometric symmetry group is exactly D_n
+
+For every such positive weight vector, the orthogonal block rotation by r·2π/n in block r sends v_i to v_{i+1} (cyclic indices). The block reflection changing the sign of each sine coordinate sends v_i to v_{−i}. These transformations generate a geometric D_n subgroup acting faithfully on the n vertices.
+
+To ensure there are no additional symmetries, choose the weights explicitly. Let
+  δ=cos(2π/n)−cos(4π/n)>0,
+  ε=δ/[2(δ+2)],
+  w_1=1−ε,  w_r=ε/(m−1) for 2≤r≤m.
+Then every weight is positive, their sum is 1, and w_1≥3/4 while each other weight is ≤1/4 (since δ≤2 and ε≤1/4). In particular they are unequal.
+
+For two vertices whose index difference is k modulo n, their inner product is
+  C(k)=Σ_{r=1}^m w_r cos(2πrk/n).
+It depends only on k and is even under k↔n−k. For 2≤k≤floor(n/2), monotonicity of cosine on [0,π] gives
+  cos(2π/n)−cos(2πk/n)≥δ.
+Each remaining harmonic's cosine difference is ≥−2. Therefore
+  C(1)−C(k) ≥ (1−ε)δ−2ε = δ−ε(δ+2)=δ/2>0.
+Hence the graph joining vertex pairs at the minimum nonzero Euclidean distance (whose squared distance equals 2−2C(k)) is exactly the ordinary n-cycle, with neighbors i and i±1.
+
+Any geometric symmetry of P permutes its vertices and preserves all distances, so acts as an automorphism of this n-cycle. A cycle with n≥3 has exactly the dihedral group D_n as automorphism group: the image of any chosen vertex has n possibilities, and the image of one fixed neighbor has two, forcing all others. The homomorphism from geometric symmetries to vertex permutations is injective because the vertices affinely span R^d. Thus the full geometric symmetry group has at most 2n elements. Combined with the explicit 2n-element subgroup above, it is exactly D_n.
+
+### 3. Noncongruence and the failed Löwner inference
+
+The arithmetic vertex centroid is zero, and the (unnormalized) covariance matrix Σ_i v_i v_i^T of P has eigenvalues n w_r/2, twice for each r. They are not all equal. The regular model H_d(n) has instead the scalar covariance (n/d)I_d. These eigenvalues are preserved under congruences after subtracting the respective vertex centroids (translations disappear, orthogonal transformations conjugate covariance). Thus P is not congruent to H_d(n).
+
+For more geometric context, let B be the Euclidean unit ball. The anisotropic diagonal map T sending H_d(n) to P has multipliers √(m w_r) in the two coordinates of block r. Consequently the ellipsoid T(B) contains P and has volume ratio
+  vol(T(B))/vol(B)=det T=∏_{r=1}^m (m w_r)<1,
+by strict AM–GM since the weights sum to 1 but are unequal. In particular B is NOT the Löwner ellipsoid of P, despite the full D_n symmetry and the origin being the only common fixed point of that group (each harmonic block has nontrivial rotational action). The group representation has multiple harmonic blocks, so an invariant ellipsoid need not be spherical. This directly isolates the missing implication in the symmetry-based argument of the original Theorem 5. Our counterexample satisfies all symmetry and sphere hypotheses literally, not relying on the unrelated missing factor in the printed trigonometric parametrization.
+
+The local Property Z question for n=d+3 is separate: it is answered positively by the companion weighted-Gale argument, and these anisotropic counterexamples are not Property Z. The global cyclic volume maximization and even-dimensional unrestricted case are likewise answered by the companion paper, not contradicted by this family.
+
+### Prior-art and status
+
+Source is the exact original Problem 3 in arXiv:1402.6496v3 §5, also reproduced in the final published paper and the author-hosted version https://math.bme.hu/~ghorvath/inscribedpoly_ddim_4.pdf. The explicit unequal harmonic weights are elementary, and any earlier occurrence should be credited; targeted current title/Problem 3, symmetry and Löwner-ellipsoid searches found no exact match, and two independent mathematical and primary-scope audits passed; priority remains provisional. This proof does not claim novelty for the regular trigonometric model, Fourier orthogonality, or general symmetry groups of cyclic polytopes. No machine verification performed.
