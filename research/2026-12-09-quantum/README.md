@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 28 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 30 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -50,8 +50,11 @@ This release contains 28 mathematical proofs, each with two independent internal
 
 | [Average-mixing rank is unbounded with tree order](tree-average-mixing-rank-finiteness/PROOF.md) | Godsil–Guo–Sinkovic 2018 Conj. 7.1: finitely many trees of rank ≤k; explicit bound n≤k(1+k·2^k) via algebraic elimination. | Mathematical proof |
 
+| [Quantum rigidity of the Johnson graphs](johnson-graph-quantum-rigidity/PROOF.md) | Schmidt's 2020 general Johnson graph question: all nontrivial Johnson graphs are classical except J(4,2), including the unresolved J(6,3) case. | Mathematical proof; [exact symbolic contraction checker](johnson-graph-quantum-rigidity/wheel-checker.js) |
+| [Sharp spherical volume of cyclic d-polytopes with d+3 vertices](cyclic-polytope-d-plus-three-volume/PROOF.md) | Horváth–Lángi 2014: exact unique cyclic maximum and full even-dimensional global classification for d≥4, with local Property Z question kept separate. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 28 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 30 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
