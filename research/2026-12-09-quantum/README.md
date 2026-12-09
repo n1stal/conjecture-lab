@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 59 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 60 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -106,8 +106,10 @@ This release contains 59 mathematical proofs, each with two independent internal
 
 | [All-prime circulant quantum rigidity](prime-circulants-no-quantum-symmetry/PROOF.md) | Resolves Chassaniol (2019) larger prime-type question and Marashdeh (2026) Conj. 9.1, 9.3 and Q9.5: all noncomplete/nonempty vertex-transitive prime-order graphs are quantum rigid; full two-basepoint matrix algebra. | Mathematical proof (three independent audits) |
 
+| [Hyperbolic stress characteristic polynomial disproof](hyperbolic-stress-characteristic-polynomial-disproof/PROOF.md) | Lizhao Zhang (2007/2018) Conj. 3.6 and 3.8 refuted by exact H³ five-point geometry, with reproducible rational certificate for a negative cubic discriminant. | Mathematical proof + reproducible certificate |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 59 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 60 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
