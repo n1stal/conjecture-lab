@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains thirteen mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 15 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -23,8 +23,11 @@ This release contains thirteen mathematical proofs, each with two independent in
 
 | [Asymptotic angular-energy maximization and sphere rigidity](mouchet-angular-energy/PROOF.md) | Mouchet's 2005 C∞: leading maximum coefficient 2/9 and near-maximizer empirical convergence, after a similarity, to uniform sphere measure. Earlier physical conjecture dates to 1991. | Mathematical proof |
 
+| [Six-point angular-energy maximum and octahedron uniqueness](mouchet-six-point-octahedron/PROOF.md) | Mouchet's 2005 C6: exact unrestricted maximum 12(1+√2), uniquely the regular octahedron up to similarity. | Mathematical proof |
+| [Connected unsigned plus-to-minus pair-state transfer](plus-to-minus-pair-state-transfer/PROOF.md) | Kim et al. §9 Q1: explicit connected simple bipartite family with four distinct transfer vertices, starting at 56 vertices and time π/2. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All thirteen results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 15 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
