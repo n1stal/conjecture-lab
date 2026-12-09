@@ -2,7 +2,18 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 63 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 63 mathematical proof records. Each has at least two independent internal AI mathematical and original-statement audits; some records address several related questions, while others are explicit applications or strengthenings of known work. The count is **not** a count of original conjectures solved. None of these records is yet fully Lean-verified or externally peer reviewed. Priority and correctness remain provisional; prior results and dependencies are credited in each proof. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+
+## Current validation priorities
+
+We are concentrating on four substantial claims, with an additional specialist-level review of proof, original scope and prior art. The following are candidates for polished manuscripts and external expert validation, not claims of peer-reviewed acceptance:
+
+- [All-prime circulant quantum rigidity](prime-circulants-no-quantum-symmetry/PROOF.md): a uniform all-prime result, not bounded-order computation; four internal adversarial reviews passed, with a simplified finite-field formalization under development.
+- [Bipartite and finite hypergraph C*-algebra classification](bipartite-hypergraph-cstar-nuclearity/PROOF.md): nuclearity, exactness and the sharp representation dimension bound.
+- [Double-comet spectral-gap conjecture](double-comet-tree-spectral-gap/PROOF.md): exact residual certificate, with three replays; relies on the published reported checks through order 20 and the October 2026 preprint for orders at least 200.
+- [Harmonic DPP energy minimization](harmonic-dpp-all-riesz-energies/PROOF.md): all finite Riesz and log energies in the original invariant projection-kernel class, with extensions to two-point homogeneous spaces and Green energy.
+
+All records below remain publicly available, including negative results and prior-art qualifications.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -104,11 +115,11 @@ This release contains 63 mathematical proofs, each with two independent internal
 | [Projective free hyperoctahedral permutation obstruction](projective-hyperoctahedral-no-quantum-permutation/PROOF.md) | Gromada (2023) Q5.13: all n≥2 excluded by circle quantum subgroup; rank one trivial. | Mathematical proof |
 | [Sekine quantum permutation groups](sekine-quantum-permutation-groups/PROOF.md) | Banica–McCarthy (2022) finite-set question: all Sekine parameters, faithful action on 4k points. Also rules out full ordinary graph realization for all nontrivial Sekine groups. | Mathematical proof |
 
-| [All-prime circulant quantum rigidity](prime-circulants-no-quantum-symmetry/PROOF.md) | Resolves Chassaniol (2019) larger prime-type question and Marashdeh (2026) Conj. 9.1, 9.3 and Q9.5: all noncomplete/nonempty vertex-transitive prime-order graphs are quantum rigid; full two-basepoint matrix algebra. | Mathematical proof (three independent audits) |
+| [All-prime circulant quantum rigidity](prime-circulants-no-quantum-symmetry/PROOF.md) | Resolves Chassaniol (2019) larger prime-type question and Marashdeh (2026) Conj. 9.1, 9.3 and Q9.5: all noncomplete/nonempty vertex-transitive prime-order graphs are quantum rigid; full two-basepoint matrix algebra. | Mathematical proof (four independent internal AI audits) |
 
 | [Hyperbolic stress characteristic polynomial disproof](hyperbolic-stress-characteristic-polynomial-disproof/PROOF.md) | Lizhao Zhang (2007/2018) Conj. 3.6 and 3.8 refuted by exact H³ five-point geometry, with reproducible rational certificate for a negative cubic discriminant; also kernel Conj. 2.27/2.28 refuted. | Mathematical proof + reproducible certificate |
 
-| [Equifacetal simplex centers](edmonds-equifacetal-simplex-centers/PROOF.md) | Edmonds (2004/2009), all three versions resolved: finite continuous center characterization, explicit 31D counterexample to perimeter/incenter criterion, and distinct single-center obstruction for genuine simplices. | Mathematical proof |
+| [Equifacetal simplex centers](edmonds-equifacetal-simplex-centers/PROOF.md) | Edmonds (2004/2009): Version 1 follows from Kuchment (1972), credited; explicit finite-list Version 2 proof, 31D Version 3 counterexample, and distinct single-center obstruction for genuine simplices. | Mathematical proof |
 
 | [Six-point planar MST ratio counterexample](six-point-planar-mst-ratio-disproof/PROOF.md) | Dumitrescu–Pach–Tóth (2023/2025), exact arXiv Conj. 1 refuted with six integer planar points and all 31 bipartitions certified; no n≥7 claim. | Mathematical proof + reproducible certificate |
 
