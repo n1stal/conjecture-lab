@@ -67,3 +67,11 @@ For Q3 adjacency A=X_1+X_2+X_3 where X_j flips coordinate j. They commute and ea
 In §1, the finite Galois argument can be replaced by a shorter trace-of-support calculation. Let δ₀=π/t>0 and integer q_θ=t(3−θ)/π≥0 for θ∈S. Some q_θ>0. Since p(x)=∏_{θ∈S}(x−θ) has rational coefficients, its x^(|S|−1) coefficient shows ∑_{θ∈S}θ∈Q. Summing 3−θ=δ₀q_θ yields
 δ₀ = (3|S|−∑_{θ∈S}θ)/(∑_{θ∈S}q_θ) ∈ Q.
 Thus every θ rational, and as roots of integer adjacency characteristic polynomial all are integers. This avoids any algebraic number fields beyond rational algebraic-integer fact. The preceding Galois proof remains valid but this replacement is preferred. Independent IDP and ED audits passed full original proof; primary v2 exact and explicit v1 correction confirmed by IDP.
+
+## Shorter final classification from the second moment
+
+Once the preceding argument gives bipartiteness and support exactly {−3,−1,1,3}, the graph classification can be shortened. In a connected cubic graph the normalized spectral weight of the Perron eigenvalue 3 at any vertex is 1/n. Bipartite symmetry gives the same weight at −3. The squared eigenvalue is 1 on the remaining support. Since (A²)_{aa}=3,
+
+  3 = 9/n + 9/n + (1−2/n) = 1+16/n.
+
+Thus n=8 immediately. The two parts have equal size four, and every vertex has degree three into the other part. The graph is K_{4,4} minus a perfect matching, which is the three-dimensional cube. This independently audited shortcut avoids the longer walk-counting classification in §4; no other assumptions are needed.
