@@ -96,7 +96,7 @@ All records below remain publicly available, including negative results and prio
 
 | [Polar fixed obstruction for bipartite unitaries](polar-fixed-obstruction-bipartite-unitaries/PROOF.md) | Benoist–Nechita (2017) specified one-step obstruction, explicit every local dimension ≥3, and higher-dimensional realignment fixed points. Distinct from almost-sure convergence. | Mathematical proof |
 
-| [Hyperideal tetrahedron volume conjectures](hyperideal-tetrahedron-volume-conjectures/PROOF.md) | Frigerio–Moraschini (2019) Conj. 3, 4.1, 4.2 refuted by the same compact tetrahedron family, with exact large-edge volume gain and orbit-hull exclusion. Known small-edge theorem unchanged. | Mathematical proof |
+| [Hyperideal tetrahedron volume conjectures](hyperideal-tetrahedron-volume-conjectures/PROOF.md) | Frigerio–Moraschini (2019) Conj. 3, 4.1, 4.2 refuted by the same compact tetrahedron family, with exact large-edge volume gain and orbit-hull exclusion. Known small-edge theorem unchanged. [Sharp asymptotic and eventual unique optimizer](hyperideal-tetrahedron-volume-conjectures/ASYMPTOTIC-AND-MAXIMIZER.md). | Mathematical proof |
 
 | [Banica-type hypergraph quantum automorphism group](banica-hypergraph-natural-quantum-action/PROOF.md) | Faroß (2026) Q6.3: intrinsic quantum group for all finite directed hypergraphs, natural C*-algebra action, exact Banica graph reduction and classical automorphisms. | Mathematical proof |
 
