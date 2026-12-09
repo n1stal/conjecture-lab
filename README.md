@@ -8,7 +8,7 @@ Open mathematical research in discrete mathematics and quantum science. We pursu
 
 ## New mathematical research (Lean verification pending)
 
-[41 audited mathematics and quantum-science proofs, 9 December 2026](research/2026-12-09-quantum/README.md). Includes polynomial-size unweighted perfect state transfer, two exact average-mixing rank results, Hamming-quotient and irregular uniform mixing, succinct cubelike PST, and the nonpendant-bridge theorem. These are separate mathematical research notes, not additions to the machine-verified catalogue.
+[42 audited mathematics and quantum-science proofs, 9 December 2026](research/2026-12-09-quantum/README.md). Includes polynomial-size unweighted perfect state transfer, two exact average-mixing rank results, Hamming-quotient and irregular uniform mixing, succinct cubelike PST, and the nonpendant-bridge theorem. These are separate mathematical research notes, not additions to the machine-verified catalogue.
 
 ## Latest research milestone
 
