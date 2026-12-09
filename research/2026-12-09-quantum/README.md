@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 55 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 56 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -99,8 +99,10 @@ This release contains 55 mathematical proofs, each with two independent internal
 
 | [Two sharp zonotope extremal questions](zonotope-circumradius-and-intrinsic-volume/PROOF.md) | Joós–Lángi (2023) P1 and P3: exact parity-dependent minimum circumradius equality classification and unique intrinsic-volume maximizer at fixed width for all k. | Mathematical proof |
 
+| [Cocommutativity of graph quantum groups is undecidable](cocommutativity-graph-quantum-groups-undecidable/PROOF.md) | Van Dobben de Bruyn–Slofstra (2026) exact open question: RE-complete even for connected finite graphs, with stronger finite-representation promise. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 55 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 56 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
