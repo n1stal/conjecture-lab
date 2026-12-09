@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 51 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 52 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -92,8 +92,10 @@ This release contains 51 mathematical proofs, each with two independent internal
 | [Double-comet tree spectral gap](double-comet-tree-spectral-gap/PROOF.md) | Completes Jovović–Koledin–Stanić (2018) Conj. 2.1: every remaining order 21–199 by rigorous interval certificate, combining reported n≤20 and Cai–Chen–Zhang preprint n≥200. | Mathematical proof + reproducible certificate |
 | [Harmonic DPP all Riesz energies](harmonic-dpp-all-riesz-energies/PROOF.md) | Beltrán–Marzo–Ortega-Cerdà (2016) Conj. 1, all admissible ranks, spherical dimensions and finite Riesz/log energies; extended-real comparison for all s≥0. | Mathematical proof |
 
+| [Vector-valued Maclaurin inequalities](vector-valued-maclaurin-inequalities/PROOF.md) | Brazitikos–McIntyre (2021/22) Conj. 1, all dimensions, vector counts and exponents p∈[0,∞], corrected exact equality cases. Prior entropy contraction credited. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 51 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 52 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
