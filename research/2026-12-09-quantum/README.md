@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 26 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 27 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -46,8 +46,10 @@ This release contains 26 mathematical proofs, each with two independent internal
 
 | [Complete-edge frame inequality for d+2 vertex polytopes](d-plus-two-polytope-edge-frame/PROOF.md) | Ledford–Rivera-Ayala–Schroeder Conj. 5.13: full intended all-dimensional inequality via Radon subdivision; printed dimensional typo disclosed. | Mathematical proof |
 
+| [Disconnected uniform-minimization exponents for an equivalent sphere metric](disconnected-riesz-minimization-exponents/PROOF.md) | Grabner UP24 Q5.1: explicit metric equivalent to geodesic on S² with uniform minimization at 1/2 and 1 but not 3/4. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 26 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 27 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
