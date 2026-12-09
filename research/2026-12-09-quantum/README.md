@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 17 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 19 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -30,8 +30,11 @@ This release contains 17 mathematical proofs, each with two independent internal
 
 | [Pair-state transfer classification in symmetric association schemes](symmetric-association-scheme-pair-transfer/PROOF.md) | Monterde–Pal §10: full same-real-s classification, including arbitrary positive relation-weighted and disconnected graphs, with exact phase and spectral criteria. | Mathematical proof |
 
+| [Classical quantum symmetry for simple binary matroids](simple-binary-matroid-quantum-symmetry/PROOF.md) | Resolves the failed Fano computation in Corey et al.; all simple matroids with lines of size at most three have classical basis quantum symmetry, including Fano and all simple binary matroids. | Mathematical proof |
+| [Sharp quartic spectral support in fractional revival](quartic-fractional-revival/PROOF.md) | Sharp degree-four field bound and an explicit connected 66-vertex unweighted graph with proper noncospectral fractional revival and quartic eigenvalues. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 17 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 19 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
