@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 48 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 49 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -87,8 +87,10 @@ This release contains 48 mathematical proofs, each with two independent internal
 
 | [Hyperideal tetrahedron volume conjectures](hyperideal-tetrahedron-volume-conjectures/PROOF.md) | Frigerio–Moraschini (2019) Conj. 3, 4.1, 4.2 refuted by the same compact tetrahedron family, with exact large-edge volume gain and orbit-hull exclusion. Known small-edge theorem unchanged. | Mathematical proof |
 
+| [Banica-type hypergraph quantum automorphism group](banica-hypergraph-natural-quantum-action/PROOF.md) | Faroß (2026) Q6.3: intrinsic quantum group for all finite directed hypergraphs, natural C*-algebra action, exact Banica graph reduction and classical automorphisms. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 48 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 49 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
