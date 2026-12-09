@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 62 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 63 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -95,25 +95,27 @@ This release contains 62 mathematical proofs, each with two independent internal
 | [Vector-valued Maclaurin inequalities](vector-valued-maclaurin-inequalities/PROOF.md) | Brazitikos–McIntyre (2021/22) Conj. 1, all dimensions, vector counts and exponents p∈[0,∞], corrected exact equality cases. Prior entropy contraction credited. | Mathematical proof |
 
 | [Quantum-isomorphism invariance of four-point hyperbolicity](quantum-isomorphism-four-point-hyperbolicity/PROOF.md) | Freslon–Meunier–Pournajafi (2025) exact question; all six-distance pattern counts invariant, direct tensor proof and consequence of prior planar hom-count theorem. | Mathematical proof |
-| [Finite quantum-Frucht with every prescribed classical group](finite-quantum-frucht-with-classical-group/PROOF.md) | Van Dobben de Bruyn–Roberson–Schmidt (2025) exact finite-dimensional question: connected graph realizes fixed perfect finite dual factor times any finite classical Γ. General tensor graph gadget. | Mathematical proof |
+| [Finite quantum-Frucht with every prescribed classical group](finite-quantum-frucht-with-classical-group/PROOF.md) | Van Dobben de Bruyn–Roberson–Schmidt (2025) exact finite-dimensional question: connected graph realizes fixed perfect finite dual factor times any finite classical Γ. General tensor graph gadget; also all alternating solution groups and sharp PSL₂ perfectness threshold. | Mathematical proof |
 
 | [Two sharp zonotope extremal questions](zonotope-circumradius-and-intrinsic-volume/PROOF.md) | Joós–Lángi (2023) P1 and P3: exact parity-dependent minimum circumradius equality classification and unique intrinsic-volume maximizer at fixed width for all k. | Mathematical proof |
 
 | [Cocommutativity of graph quantum groups is undecidable](cocommutativity-graph-quantum-groups-undecidable/PROOF.md) | Van Dobben de Bruyn–Slofstra (2026) exact open question: RE-complete even for connected finite graphs, with stronger finite-representation promise. | Mathematical proof |
 
 | [Projective free hyperoctahedral permutation obstruction](projective-hyperoctahedral-no-quantum-permutation/PROOF.md) | Gromada (2023) Q5.13: all n≥2 excluded by circle quantum subgroup; rank one trivial. | Mathematical proof |
-| [Sekine quantum permutation groups](sekine-quantum-permutation-groups/PROOF.md) | Banica–McCarthy (2022) finite-set question: all Sekine parameters, faithful action on 4k points. Graph realization remains separate. | Mathematical proof |
+| [Sekine quantum permutation groups](sekine-quantum-permutation-groups/PROOF.md) | Banica–McCarthy (2022) finite-set question: all Sekine parameters, faithful action on 4k points. Also rules out full ordinary graph realization for all nontrivial Sekine groups. | Mathematical proof |
 
 | [All-prime circulant quantum rigidity](prime-circulants-no-quantum-symmetry/PROOF.md) | Resolves Chassaniol (2019) larger prime-type question and Marashdeh (2026) Conj. 9.1, 9.3 and Q9.5: all noncomplete/nonempty vertex-transitive prime-order graphs are quantum rigid; full two-basepoint matrix algebra. | Mathematical proof (three independent audits) |
 
-| [Hyperbolic stress characteristic polynomial disproof](hyperbolic-stress-characteristic-polynomial-disproof/PROOF.md) | Lizhao Zhang (2007/2018) Conj. 3.6 and 3.8 refuted by exact H³ five-point geometry, with reproducible rational certificate for a negative cubic discriminant. | Mathematical proof + reproducible certificate |
+| [Hyperbolic stress characteristic polynomial disproof](hyperbolic-stress-characteristic-polynomial-disproof/PROOF.md) | Lizhao Zhang (2007/2018) Conj. 3.6 and 3.8 refuted by exact H³ five-point geometry, with reproducible rational certificate for a negative cubic discriminant; also kernel Conj. 2.27/2.28 refuted. | Mathematical proof + reproducible certificate |
 
 | [Equifacetal simplex centers](edmonds-equifacetal-simplex-centers/PROOF.md) | Edmonds (2004/2009), all three versions resolved: finite continuous center characterization, explicit 31D counterexample to perimeter/incenter criterion, and distinct single-center obstruction for genuine simplices. | Mathematical proof |
 
 | [Six-point planar MST ratio counterexample](six-point-planar-mst-ratio-disproof/PROOF.md) | Dumitrescu–Pach–Tóth (2023/2025), exact arXiv Conj. 1 refuted with six integer planar points and all 31 bipartitions certified; no n≥7 claim. | Mathematical proof + reproducible certificate |
 
+| [Kac–Paljutkin and H₂⁺ graph actions](kac-paljutkin-free-hyperoctahedral-graph-actions/PROOF.md) | Banica–McCarthy (2022): every graph with faithful Kac–Paljutkin action admits faithful H₂⁺ action, with a complete criterion for lifting the specified embedding. | Mathematical proof + reproducible certificate |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 62 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 63 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.

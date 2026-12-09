@@ -130,3 +130,118 @@ A real cubic has negative discriminant if and only if it has one real simple roo
 The admissible actual 5-point hyperbolic configuration and 1-stress yield a characteristic polynomial having a nonreal conjugate pair. This disproves **Conjecture 3.6 in its entirety**, not merely a sign-count statement. In particular it has four positive stress coefficients but does not have the predicted three positive real nonzero roots. It also disproves **Conjecture 3.8**, because its more general setting explicitly includes m≥n+2 points and thus this case of equality. If one prefers strictly more points, add finitely many generic distinct hyperbolic points, choose their stress coefficients all nonzero and arbitrarily small, and solve the linear stress-sum equation by adjusting coefficients on any four independent original vertices. All original coefficients stay nonzero, every four-subset can be made independent by choosing new generic points, and the polynomial coefficients from (1) vary continuously. Non-real-rootedness persists under a sufficiently small real perturbation of a polynomial with a nonreal simple root (or closedness of the monic real-rooted locus); the author's generalized c_4=0 holds too. Thus the negative generalized answer is not restricted to exactly five points.
 
 The exact BigInt interval checker has been independently replayed twice and matches all quoted integer enclosures. Native Lean verification is pending; priority provisional.
+
+## Hyperbolic volume-angle kernels: exact point classification and uniform failure in transverse dimension at least three
+
+## Scope and attribution
+
+Lizhao Zhang, *Rigidity and invariance properties of a kind of degenerate simplices*, arXiv:math/0702601v4 (first posted 2007), published *Discrete & Computational Geometry* 60 (2018), DOI 10.1007/s00454-017-9956-x. Primary PDF: https://arxiv.org/pdf/math/0702601 . Section 2.5, Definition 2.8 p.11 (PDF index 10), introduces $g_F(P,Q)=(k+2)!\,dV_{k+2}(\widehat F)/d\theta_F$, where $F$ is a convex $k$-polytope, $\widehat F$ the join with $PQ$, and the dihedral angle at $F$ changes with every edge length except $PQ$ fixed. Lemma 2.9 gives additivity under subdivision of $F$. Corollary 2.12, p.12, gives the exact point kernel, restated as Eq. (2.26), p.21. Section 2.11 defines positive definite to mean positive semidefinite on every finite Gram matrix. Theorem 2.25 proves the $H^1$ point case, by Cauchy's determinant identity. Conjectures 2.27 and 2.28 on p.22 (PDF index 21, lines 1693 and 1703) assert respectively the point kernel is positive definite on $H^d$ for $d\ge2$, and the $k$-polytope kernel is positive definite on $H^d$.
+
+Both conjectures are false. The point case is in fact positive semidefinite exactly in ambient dimensions 1 and 2. Moreover, for **every** nondegenerate compact convex $k$-polytope $F\subset H^d$ with $d-k\ge3$, including positive-dimensional $F$, we exhibit four points whose kernel matrix has a strictly negative all-ones quadratic form. This is separate from the characteristic-polynomial disproof in Section 3 of the same paper. No claim is made about general polytope kernels in transverse dimension 1 or 2. Curvature is normalized to $-1$; constant positive metric rescaling multiplies $g_F$ by a positive factor and preserves its sign.
+
+Targeted exact searches (9 Dec 2026) for Zhang + title/Conjecture 2.27/2.28 + hyperbolic positive-definite kernel and counterexample, and indexed Conjectures.io/Palomar/Left to Solve, found no direct prior solution. These searches are not an exhaustive registry, and priority remains provisional.
+
+## 1. The point kernel in all dimensions
+
+Use hyperboloid $H^d=\{X:\langle X,X\rangle_L=-1, X_0>0\}$, Lorentz inner product with negative time coordinate. By isometry put $B=(1,0)$. The Poincaré ball variable $x\in\mathbb R^d$, $|x|<1$, has lift
+$$
+P(x)=\frac{(1+|x|^2,2x)}{1-|x|^2}.
+$$
+For $P=P(x),Q=P(y)$ and $r=|x|,s=|y|$, direct Lorentz calculation gives
+$$
+\langle P-B,Q-B\rangle_L=
+\frac{4(x\cdot y-r^2s^2)}{(1-r^2)(1-s^2)},\qquad
+1-\langle P,Q\rangle_L=
+\frac{2(1-2x\cdot y+r^2s^2)}{(1-r^2)(1-s^2)}.
+$$
+Consequently the source's Eq. (2.26) is precisely
+$$
+g_B(P(x),P(y))=\frac{4(x\cdot y-r^2s^2)}{1-2x\cdot y+r^2s^2}
+=2\left(\frac{1-r^2s^2}{1-2x\cdot y+r^2s^2}-1\right).
+\tag{1}
+$$
+This includes diagonal points without a limiting ambiguity.
+
+In $d=2$, identify the ball with the unit disk in the complex plane, write $x=re^{i\theta}, y=se^{i\phi}$. The elementary geometric series gives
+$$
+g_B(P(x),P(y))=4\sum_{l=1}^{\infty}r^ls^l\cos(l(\theta-\phi))
+=4\sum_{l=1}^{\infty}\operatorname{Re}(x^l\overline{y}^l).
+$$
+Every summand is a real PSD kernel, the Gram kernel of $x\mapsto(\operatorname{Re}x^l,\operatorname{Im}x^l)$. The series converges absolutely on each finite matrix, so the matrix limit is PSD. The same follows for $d=1$ by restriction $the original proof already established (H^1)$.
+
+In $d=3$, choose the six Poincaré coordinates $x_i\in\{\pm e_1/2,\pm e_2/2,\pm e_3/2\}$. Each radius is (1/2). By (1), the diagonal entry is (4/3), the antipodal entry is (-4/5), and all four entries to orthogonal directions are (-4/17). Thus each row sums to
+$$
+\frac43-\frac45-\frac{16}{17}=-\frac{104}{255}<0.
+$$
+The all-ones test vector has quadratic form $-208/85<0$. This is an exact rational counterexample using actual hyperboloid points $P(x)=(5/3,(\pm4/3)e_i)$. It embeds isometrically into every $H^d$, $d\ge3$. This proves the point classification and refutes 2.27, not merely a stronger variant.
+
+## 2. General volume-angle kernel from Lorentz barycentric coordinates
+
+Let $F\$ first be a nondegenerate $k$-simplex with actual hyperboloid vertices $A_0,\ldots,A_k\$ in its ((k+1))-dimensional Lorentz span $W$. Since $W\$ contains a future timelike vector, its orthogonal complement is Euclidean positive definite. Put $B\in W\cap H^d$ anywhere. Choose a unit $u\in W^\perp$, and another unit $v$ making angle $\thetain(0,\pi)$ with $u$. For $S>0$ set $C=\sqrt{1+S^2}$ and
+$$
+P=C B+Su,\qquad Q=C B+Sv.
+$$
+Both points are future unit timelike because $-C^2+S^2=-1$; they are actual points in $H^d$. The Lorentz products $\langle A_i,P\rangle=\langle A_i,Q\rangle=C\langle A_i,B\rangle$ do not depend on $\theta$. Hence all hyperbolic lengths except $PQ$ are fixed during the variation. The normal components to the geodesic $k$-plane of $F$ are $Su,Sv$, so the interior dihedral angle at $F$ is $\theta$ (the normal-section wedge between the rays toward (P,Q)). This is exactly the variation in Definition 2.8, and $\widehat F$ is a nondegenerate ((k+2))-simplex when $0<\theta<\pi$.
+
+Let $m=k+2$, $p=(m+1)/2=(k+3)/2$, and take barycentric weights $(a_0,\ldots,a_k,b,c)$ on the standard $m$-simplex $\Sigma_m$, all nonnegative and summing to 1. Use coordinates with $a_0=1-\sum_{i=1}^k a_i-b-c$, standard Lebesgue $d\lambda=da_1\cdots da_k\,db\,dc$. The unnormalized future timelike vector and its positive Lorentz norm are
+$$
+Z=\sum_{i=0}^k a_iA_i+(b+c)CB+S(bu+cv),\quad
+D=-\langle Z,Z\rangle_L
+=D_0-S^2(b^2+c^2+2bc\,t),\quad t=\cos\theta,
+$$
+where $D_0=-\langle\sum a_iA_i+(b+c)CB,\sum a_iA_i+(b+c)CB\rangle_L$ is independent of $t$. Since $Z$ is a convex combination of future unit vectors, $D\ge1$ for all $t\in[-1,1]$, including limits: every pair satisfies $-\langle X,Y\rangle_L=\cosh d(X,Y)\ge1$.
+
+The map $Z\mapsto Z/\sqrt D$ on the barycentric simplex parametrizes the geodesic simplex, as is seen by passage to the Klein model (ratios of the spatial coordinates to positive time coordinate). In a Lorentz orthonormal basis of the span of $A_0,\ldots,A_k,P,Q$, the volume density is
+$$
+\frac{|\det[A_0,\ldots,A_k,P,Q]|}{D^{(m+1)/2}}d\lambda.
+$$
+For completeness, differentiating $X=Z/\sqrt D$ in independent barycentric coordinates, the terms in each derivative along $Z$ vanish in the determinant $det[X,\partial_1X,\ldots,\partial_mX]$. This leaves $D^{-(m+1)/2}\det[Z,\partial_1Z,\ldots,\partial_mZ]$. The last determinant is the determinant of the original vertex columns, by subtraction of the $A_0$ column and barycentric linearity. The absolute determinant of $X$ and tangent columns equals their hyperbolic volume density since $X$ is a unit timelike normal and tangent vectors are Lorentz-orthogonal to $X$; the Gram determinant has negative sign and absolute square equal to this determinant squared. The projective map is one-to-one because the vertex columns are independent, and its image is precisely the simplex, so change of variables proves the formula.
+
+Writing $\|F\|=\sqrt{|\det(\langle A_i,A_j\rangle_L)|}>0$, the vertex determinant is $\|F\|S^2\sin\theta$ in absolute value: subtract the $W$-components of $P,Q$, and their orthogonal normal matrix has determinant $S^2\sin\theta$ in the basis $u,(v-tu)/\sin\theta$. Therefore
+$$
+V_m(\widehat F)=\|F\| S^2\sin\theta\int_{\Sigma_m}D^{-p}\,d\lambda.
+\tag{2}
+$$
+This formula is valid for the true hyperbolic volume, no Euclidean replacement. Since $D\ge1$, the integral and its derivative extend continuously to $	heta=0,\pi$; differentiation under the integral is justified on the compact barycentric simplex by its smooth positive denominator. The source's derivative thus supplies the natural endpoint values even for coinciding or collinear normal points. In particular its diagonal $P=Q$ is obtained at $	heta=0$ by varying the second point while its distances to $F$ stay fixed. Differentiating (2) gives
+$$
+\frac{g_F(P,Q)}{m!\,\|F\|S^2}
+=\int_{\Sigma_m}\big[tD^{-p}-2pS^2bc(1-t^2)D^{-p-1}\big]d\lambda.
+\tag{3}
+$$
+Here $\partial_\theta D=2S^2bc\sin\theta$, so the second term has a negative sign. This is the volume derivative at fixed non-$PQ$ edge lengths.
+
+## 3. A uniform exact four-point negative test for every $F$ of codimension at least three
+
+Assume $d-k\ge3$. Choose four unit vectors $u_1,\ldots,u_4\in W^\perp$ forming a regular tetrahedron centered at zero, i.e. $u_i\cdot u_j=-1/3$ for $i\ne j$. For example in an orthonormal 3-dimensional normal subspace use the four sign triples ((1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)), divided by $\sqrt3$. Set
+$$
+S^2=\frac{1}{4(p+1)}=\frac{1}{2(k+5)},\qquad P_i=CB+Su_i.
+$$
+For (3) let $D_-=D(t=1)$, $D_+=D(t=-1/3)$. At each barycentric tuple,
+$$
+D_+-D_-=\frac83 S^2bc,\qquad D_-\ge1,\qquad
+\frac{D_+}{D_-}\le1+\frac23S^2,
+$$
+since $bc\le1/4$. For every row of the four-point kernel matrix, the integral in (3) of the row sum is
+$$
+D_-^{-p}-D_+^{-p}-\frac{16p}{3} S^2bcD_+^{-p-1}.
+\tag{4}
+$$
+Indeed one diagonal term uses $t=1$ and three identical off-diagonal terms use $t=-1/3$, $1-t^2=8/9$. The mean-value theorem $or the integral of (-p x^{-p-1})$ bounds the first difference by $p(D_+-D_-)D_-^{-p-1}$. Hence (4) is at most
+$$
+\frac{8p}{3}S^2bc\left[D_-^{-p-1}-2D_+^{-p-1}\right].
+$$
+But
+$$
+\left(\frac{D_+}{D_-}\right)^{p+1}
+\le\left(1+\frac23S^2\right)^{p+1}
+\le e^{(p+1)(2/3)S^2}=e^{1/6}<2.
+$$
+The bracket is strictly negative. Thus (4) is nonpositive everywhere and strictly negative wherever $bc>0$, which is the whole barycentric interior of positive measure. Multiplying by the positive factor in (3) and integrating proves that every row sum is strictly negative, and the quadratic form on the all-ones vector is negative.
+
+The proof works for every nondegenerate $k$-simplex. For a compact convex $k$-polytope $F$, triangulate it into finitely many nondegenerate $k$-simplices in its geodesic plane (ordinary triangulation in the Klein model). Every simplex has the same Lorentz span $W$, the same available normal subspace, and the same chosen $B,S,u_i$. Lemma 2.9 in the primary reference, also immediate by additivity of the joined-simplex volumes and differentiation, gives $g_F=\sum g_{F_j}$. Every term has strictly negative all-ones quadratic form; so does the sum. Taking $k=1,d=4$ already provides a genuinely positive-dimensional counterexample to Conjecture 2.28, and the stronger statement holds for all $k,d$ with transverse dimension at least three. In codimension below two the original join cannot generally be nondegenerate; the disproof makes no assertion in those borderline dimensions.
+
+## Conclusion
+
+The point kernel is PSD exactly in dimensions 1 and 2; the six-point rational test conclusively refutes 2.27 in all $d\ge3$. More generally every convex $k$-polytope of codimension at least three gives a four-point negative Gram test, disproving 2.28 even for positive-dimensional polytopes. The proof uses the actual curvature $-1$ geometry and the source's precise fixed-edge volume-angle derivative.
+
+The mathematical argument and primary scope passed two independent internal reviews. Native Lean verification is pending.
