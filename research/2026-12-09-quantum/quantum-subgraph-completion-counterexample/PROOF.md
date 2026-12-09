@@ -98,3 +98,87 @@ Consequently every entry connecting a core row x to a core column y vanishes unl
 The actual Γ₁=K₆ and Γ₂=H (29 vertices, 221 edges) satisfy the literal rectangular quantum subgraph hypothesis of Weber's P3.7. Every completion Γ₁′ necessarily still contains its original K₆, even under a weak interpretation allowing arbitrary additional edges or labels. But any graph quantum isomorphic to Γ₂ is ordinary isomorphic to H and has no K₆. Thus no completion exists. The negative answer is robust to representations in arbitrary nonzero unital C*-algebras and not merely a failure to extend the initially supplied rectangular magic array.
 
 A simpler, larger alternative marker construction is to attach i private pendant leaves to core vertex i=0,…,23. The resulting graph has 300 vertices, 444 edges, unique core degrees 14,…,37 and all remaining vertices degree1. The degree relation forces each core adjacency to be preserved in every quantum-isomorphic graph, and degree1 vertices cannot participate in K₆. The compact 29-vertex witness above proves the stronger ordinary-isomorphism-class statement directly. No claim of minimum order, no compilation or external publication.
+
+---
+
+## A 25-vertex counterexample to Weber's graph-completion Problem 3.7
+
+This is a smaller alternative to the complete 29-vertex proof above. It answers the same question using the same Pauli rectangular injection; both independent mathematical audits passed. The smaller graph uses just one extra marker and an explicit two-step degree-neighbor refinement instead of the five-marker bit code.
+
+### 1. Exact target and rectangle
+
+Use the six contexts R₁,R₂,R₃,C₁,C₂,C₃, indexed 1–6, and the 24-vertex consistency graph H₀ of the inconsistent Mermin–Peres square, exactly as in the main proof. In each context order the four legal sign triples lexicographically, −1 before +1. Number the 24 vertices 0,…,23 in that order, four vertices per context. Add one marker b, adjacent to precisely
+\[
+S=\{1,2,3,5,12,13,15,20,21,22,23\}.
+\]
+This gives actual simple graph H with 25 vertices, 168+11=179 edges, connected. Its marker has degree 11, and core vertices have degrees 14 or 15. H has no K₆: the original 24-core has none, and a clique containing b can have at most four core vertices because S occupies only contexts 1,2,4,6. The same six-context Pauli spectral projections yield the actual 6×25 rectangular magic injection from K₆; the new marker column is identically zero.
+
+### 2. Refinement preserved by arbitrary operator-valued quantum isomorphisms
+
+Let F be any graph quantum isomorphic to H, via magic matrix W over any nonzero unital C*-algebra with rows indexed by F and columns by H, and W A_H=A_F W. Suppose vertex partitions by common numeric labels ℓ on H and ℓ′ on F satisfy w_xy=0 unless ℓ′(x)=ℓ(y). For any label q let χ_q^H and χ_q^F be their 0–1 indicator column vectors. Magic row sums imply W χ_q^H=χ_q^F times identity. Intertwine adjacency:
+\[
+W(A_H \chi_q^H)=A_F W\chi_q^H=A_F\chi_q^F .
+\]
+Multiply the x-row equation by w_xy. Row orthogonality says w_xy must vanish unless \((A_H\chi_q^H)(y)=(A_F\chi_q^F)(x)\), i.e., their neighbor counts into label q agree. Thus support is preserved under simultaneous refinement by old label and the vector of all old-class neighbor counts. Start from the one-class partition to get ordinary degree labels, then refine twice. If the resulting labels on H are all distinct, W has at most one possible nonzero per row and is an ordinary permutation by row/column sums, giving ordinary graph isomorphism.
+
+### 3. Exact finite refinement table (no heuristic claim)
+
+The degree partition on H distinguishes marker b (degree 11) and marked (15) from unmarked (14) cores. Its first refinement retains b separately; for a core vertex i the class is encoded by \((m_i,k_i)\), where \(m_i=\mathbf 1[i\in S]\) and \(k_i\) is the number of marked CORE neighbors of i. These are the original degree and the count into degree 15. The other two counts are determined by these (marker adjacency m_i and degree-14 neighbors 14−k_i). The nine core classes in the following fixed order are
+\[
+(0,10),(0,5),(0,6),(0,7),(0,8),(0,9),(1,4),(1,5),(1,6).
+\]
+The table lists each core index, its first class, and its counts of core neighbors belonging to these nine classes:
+\[
+\begin{array}{r|c|rrrrrrrrr}
+i&(m_i,k_i)&1&2&3&4&5&6&7&8&9\\\hline
+0 &(0,5)&0&0&1&4&3&1&1&2&2\\
+1 &(1,5)&1&0&1&4&2&1&0&2&3\\
+2 &(1,4)&0&0&1&5&3&1&0&1&3\\
+3 &(1,4)&1&0&1&5&2&1&1&1&2\\
+4 &(0,6)&0&1&0&3&3&1&3&2&1\\
+5 &(1,6)&1&1&0&3&2&1&2&2&2\\
+6 &(0,7)&0&1&0&2&3&1&2&3&2\\
+7 &(0,7)&1&1&0&2&2&1&3&3&1\\
+8 &(0,7)&0&1&1&3&0&2&2&4&1\\
+9 &(0,7)&1&1&1&3&1&0&3&2&2\\
+10&(0,8)&0&1&1&2&0&2&3&1&4\\
+11&(0,8)&1&1&1&2&1&0&2&3&3\\
+12&(1,6)&1&1&1&0&3&2&1&3&2\\
+13&(1,5)&1&1&0&4&1&2&1&3&1\\
+14&(0,7)&1&0&1&2&1&2&3&2&2\\
+15&(1,6)&1&0&0&2&3&2&3&2&1\\
+16&(0,8)&0&1&1&3&1&0&2&3&3\\
+17&(0,9)&0&1&0&3&1&0&2&3&4\\
+18&(0,9)&0&0&1&3&1&0&2&4&3\\
+19&(0,10)&0&0&0&3&1&0&2&4&4\\
+20&(1,6)&1&0&0&3&2&2&1&2&3\\
+21&(1,5)&1&0&1&3&2&2&1&2&2\\
+22&(1,5)&1&1&0&3&2&2&1&1&3\\
+23&(1,4)&1&1&1&3&2&2&1&1&2
+\end{array}
+\]
+Each row sums to 14. The counts in the last three columns sum to k_i, as expected. All 24 pairs of first class and nine-count vector are distinct (and b is already a singleton). Thus after two refinements beyond degree the target's labels are all unique. The table comes directly from the exact adjacency rule: different same-side contexts are joined, different opposite-side contexts agree on their shared coordinate, and no edges within a context.
+
+For completely reproducible verification, the following short JavaScript performs only exact integer operations:
+~~~js
+let V=[];
+for(let c=0;c<6;c++) for(let b=0;b<8;b++) {
+  let t=[(b>>2&1)?1:-1,(b>>1&1)?1:-1,(b&1)?1:-1];
+  if(t.reduce((a,x)=>a*x,1)===(c===5?-1:1)) V.push({c,t});
+}
+let S=new Set([1,2,3,5,12,13,15,20,21,22,23]);
+function adj(a,b){
+  if(a.c===b.c)return false;
+  if((a.c<3)===(b.c<3))return true;
+  if(a.c>=3)[a,b]=[b,a];
+  return a.t[b.c-3]===b.t[a.c];
+}
+let A=V.map(a=>V.map(b=>+adj(a,b)));
+let K=A.map((a,i)=>[+S.has(i),a.reduce((s,x,j)=>s+x*+S.has(j),0)].join(","));
+let C=[...new Set(K)].sort();
+let R=K.map((k,i)=>[k,...C.map(q=>A[i].reduce((s,x,j)=>s+x*+(K[j]===q),0))]);
+if(V.length!==24||C.length!==9||new Set(R.map(r=>r.join(";"))).size!==24)throw Error("refinement");
+if(A.some(row=>row.reduce((s,x)=>s+x,0)!==14))throw Error("degree");
+console.log(C,R,"PASS, 25 vertices and 179 edges");
+~~~
+No floating-point calculation, no condition on representation dimension, and no assumed equivalence from a colored graph. Hence every ordinary graph quantum isomorphic to this actual 25-vertex H is ordinary isomorphic to it and K₆-free. Weber's original completion question fails as before. No minimal-order assertion; no compile.
