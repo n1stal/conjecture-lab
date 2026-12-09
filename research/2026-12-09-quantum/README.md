@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains eleven mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains twelve mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -19,8 +19,10 @@ This release contains eleven mathematical proofs, each with two independent inte
 | [Non-tightness and improved bound for strongly cospectral cubelike sets](strongly-cospectral-cubelike-tightness/PROOF.md) | Árnadóttir–Godsil tightness is false: exact dimension-seven maximum four, plus analytic non-tightness for all odd dimensions ≥29 and improved asymptotic bound. | Mathematical proof; [exact finite certificate](strongly-cospectral-cubelike-tightness/certificate.py) |
 | [Perfect transfer in line graphs of Cartesian products](cartesian-product-line-graph-transfer/PROOF.md) | Kim et al. Remark 8.7(c): among two connected nontrivial factors only C₄ admits line-graph adjacency PST. | Mathematical proof |
 
+| [Complete pair-state transfer classification for distance-regular graphs](distance-regular-pair-state-transfer/PROOF.md) | Kim et al. §9 Q3 in the same-real-s setting: outside prior complete and cycle cases, only antipodal classes of sizes 2, 3, or 4 can transfer, with exact necessary-and-sufficient spectral tests. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All eleven results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All twelve results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
