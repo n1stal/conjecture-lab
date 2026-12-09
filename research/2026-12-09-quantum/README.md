@@ -2,7 +2,7 @@
 
 **Jaime Nistal** · AI-assisted research with **OpenAI Codex**
 
-This release contains 46 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
+This release contains 47 mathematical proofs, each with two independent internal mathematical and original-statement audits. They are **not yet Lean-verified**, registered on Palomar, or externally peer reviewed. Prior-art searches found no exact matching solutions; priority remains provisional. This separate research-notebook collection does not alter the machine-verified catalogue or its counts.
 
 | Result | Main conclusion | Evidence |
 | --- | --- | --- |
@@ -83,8 +83,10 @@ This release contains 46 mathematical proofs, each with two independent internal
 
 | [Quantum fractional automorphisms need not be polytopal](quantum-fractional-automorphism-nonpolytope/PROOF.md) | Baptista–Coutinho–Godsil–Schmidt (2026), Q1 and Q3: 48-vertex and 216-vertex ordinary connected counterexamples with exposed disk image; QI does not preserve polytopality. Also proves pseudo quantum compactness invariant without regularity. | Mathematical proof |
 
+| [Polar fixed obstruction for bipartite unitaries](polar-fixed-obstruction-bipartite-unitaries/PROOF.md) | Benoist–Nechita (2017) specified one-step obstruction, explicit every local dimension ≥3, and higher-dimensional realignment fixed points. Distinct from almost-sure convergence. | Mathematical proof |
+
 ## Exact reproducibility
 
-The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 46 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
+The construction and arithmetic scripts use only standard Node.js or Python, without numerical matrix exponentiation. Their finite checks corroborate the general proofs rather than replace them. All 47 results still require native formal verification; uncompiled Lean source drafts are not included in this release.
 
 Existing [Lean-verified research archive](../../results-index.md) and citations are unchanged.
