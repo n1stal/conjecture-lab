@@ -5,7 +5,7 @@
 
 ## 1. Exact numbered conjecture and scope
 
-Jianyuan Yin, Lei Zhang, Pingwen Zhang, “Solution landscape of the Onsager model identifies non-axisymmetric critical points,” Physica D 430 (2022), 133081, arXiv:2104.09766v1, https://arxiv.org/pdf/2104.09766 . Their precise model in §1, equation (2), is the entropy-plus-quadratic functional of a probability density ρ on the unit two-sphere:
+Jianyuan Yin, Lei Zhang, Pingwen Zhang, “Solution landscape of the Onsager model identifies non-axisymmetric critical points,” Physica D 430 (2022), 133081, arXiv:2104.09766v3, https://arxiv.org/pdf/2104.09766v3 . Their precise model in §1, equation (2), is the entropy-plus-quadratic functional of a probability density ρ on the unit two-sphere:
 \[
 E_\mu(\rho)=\int_{S^2}\rho\log\rho\,dA+\frac\mu2\iint_{S^2\times S^2}\sqrt{1-(x\cdot y)^2}\,\rho(x)\rho(y)\,dA_xdA_y .
 \]
@@ -126,7 +126,7 @@ Supplement to the independent primary-bifurcation proof of Yin–Zhang–Zhang C
 
 ## 1. Exact setting and result
 
-Source: Jianyuan Yin, Lei Zhang, Pingwen Zhang, “Solution landscape of the Onsager model identifies non-axisymmetric critical points,” Physica D 430 (2022), 133081, arXiv:2104.09766v1, https://arxiv.org/pdf/2104.09766 . See their equation (2), §3.4 equation (28) (D_{2nh} is **invariance** under azimuth rotation π/n and the two reflections), and the displayed Conjecture 3.5 on PDF page 14. They conjecture a nonaxisymmetric critical point of the actual classical functional for every prismatic order at some μ>0, followed by a stronger suggested mechanism of successive secondary bifurcations from the oblate state, producing density concentration at equally spaced points of a great circle. Ball 2020/21 Thm3.5 and prior 2022 Thm3.1 treat cubic/icosahedral invariant critical points by unconstrained symmetry-restricted minimization; the authors specifically note this strategy fails for the dihedral classes because axisymmetric prolate states share the same symmetry. Our extra symmetry-compatible local basin overcomes that obstacle. The primary-bifurcation proof is separate; see the first argument above for the source and prior-art screen. No native Lean verification or physical large-density extrapolation claim.
+Source: Jianyuan Yin, Lei Zhang, Pingwen Zhang, “Solution landscape of the Onsager model identifies non-axisymmetric critical points,” Physica D 430 (2022), 133081, arXiv:2104.09766v3, https://arxiv.org/pdf/2104.09766v3 . See their equation (2), §3.4 equation (28) (D_{2nh} is **invariance** under azimuth rotation π/n and the two reflections), and the displayed Conjecture 3.5 on PDF page 14. They conjecture a nonaxisymmetric critical point of the actual classical functional for every prismatic order at some μ>0, followed by a stronger suggested mechanism of successive secondary bifurcations from the oblate state, producing density concentration at equally spaced points of a great circle. Ball 2020/21 Thm3.5 and prior 2022 Thm3.1 treat cubic/icosahedral invariant critical points by unconstrained symmetry-restricted minimization; the authors specifically note this strategy fails for the dihedral classes because axisymmetric prolate states share the same symmetry. Our extra symmetry-compatible local basin overcomes that obstacle. The primary-bifurcation proof is separate; see the first argument above for the source and prior-art screen. No native Lean verification or physical large-density extrapolation claim.
 
 Let σ denote uniform probability on S². For probability laws μ on S² use interaction
 \[
@@ -258,3 +258,75 @@ The literal symmetry requirement is invariance (equation 28), so n=1 follows fro
 
 This variational proof establishes the complete numbered existence C3.5 and the described large-parameter equatorial concentration, as well as a new unbounded-parameter existence regime. It still does not prove that these states bifurcate from the oblate branch or any claimed connectedness/ordering of secondary branches. Do not present it as a proof of that more specific mechanism or the global minimizer-axisymmetry C3.4. It is independent of the local primary-bifurcation proof and supplies the expected concentrated configurations, not merely near-isotropic branches.
 
+## Every higher isotropic bifurcation of the classical Onsager model admits non-axisymmetric critical points
+
+Mathematical proof released December 9, 2026 after two independent adversarial audits. This answers a separate explicit conjecture of Ball 2020/2021 at every higher spectral level. It complements, does not replace, the two already independently audited proofs of Yin–Zhang–Zhang numbered Conjecture 3.5 and the general-kernel counterexample. Native Lean verification is pending.
+
+## 1. Exact source and intended endpoint
+
+J. M. Ball, “Axisymmetry of critical points for the Onsager functional,” arXiv:2008.04009v3, https://arxiv.org/pdf/2008.04009, §3.3 p13 lines1347–1362; published Phil. Trans. R. Soc. A 379 (2021), 20200110, DOI 10.1098/rsta.2020.0110. After citing Vollmer's exact isotropic bifurcation eigenvalues for the classical Onsager interaction, Ball explicitly conjectures that for every r>1 there is bifurcation to non-axisymmetric critical points, suggesting restriction to spaces invariant under appropriate O(3) subgroups. This is distinct from his following broad minimizer-axisymmetry question (which our separate polynomial-kernel theorem answers negatively). Yin–Zhang–Zhang's later Physica D 430 (2022), 133081, arXiv:2104.09766v3, §4 conclusion lines1140–1146 repeats the belief that larger isotropic bifurcation points lead to non-axisymmetric critical points; previous cubic/icosahedral existence at high parameter does not by itself prove a branch approaching the isotropic state at each exact spectral value.
+
+M. A. C. Vollmer, Arch. Ration. Mech. Anal. 226 (2017), 851–922, arXiv:1509.02469v1, gives exact eigenvalues and the first l=2 isotropic bifurcation (uniaxial). Ball 2020/2021 Thm3.5 gives cubic-invariant critical points for parameters with instability in their symmetry class, not necessarily bifurcating at each higher eigenvalue. Searches quoted Ball higher-bifurcation statement, later Onsager branch work and current registries found no full all-level non-axisymmetric theorem. Priority provisional. We use standard compact spectral theory, polynomial harmonic decomposition and the established variational Morse-index bifurcation theorem, crediting the suggested symmetry-restriction strategy in the original. No claim of new abstract bifurcation machinery.
+
+For the actual kernel k(x,y)=|x×y|=√(1−(x·y)²), normalized sphere measure σ, source's ratio μ of interaction coefficient to positive temperature, every higher even-degree spectral level l=2r, r≥2, is a bifurcation point from the uniform law of positive smooth nonconstant densities with full signed-coordinate-permutation symmetry. Every such nonconstant density is non-axisymmetric about every axis. Explicitly there are sequences of nontrivial solutions f_j→1 uniformly and μ_j→μ_r at each r≥2, where μ_r is the explicit isotropic crossing. This is the ordinary local mathematical definition of bifurcation; no claim of globally connected branches or Morse-index classification. The actual classical local/global minimizer conjecture remains open here.
+
+## 2. The fixed symmetry group supplies every higher harmonic degree
+
+Let G be the group of all signed permutations of 3 Cartesian coordinates (full cubic/octahedral reflection group of 48 orthogonal matrices). This is the same symmetry Ball uses in his Theorem3.5. It has no common invariant real line: a line invariant under every independent coordinate sign flip must be some coordinate axis (if a vector has at least two nonzero coordinates, flipping exactly one of them gives a nonparallel line), and coordinate permutations send each coordinate axis to another. Consequently any continuous nonconstant G-invariant function on S² is non-axisymmetric about every line. To see this, if invariant under all rotations about an axis e, conjugacy by any R∈G also implies invariance under all rotations about Re (even when R is orientation-reversing, conjugation sends the rotation subgroup to the corresponding rotation subgroup). If these lines differ, their infinitesimal generators and commutator span so(3), as identified with the cross product on R³; the closed stabilizer therefore contains all SO(3), forcing constancy. Thus a nonconstant function's axial line would have to be common G-invariant, impossible.
+
+We now show that every even degree l≥4 has a nonzero real G-invariant spherical harmonic. Set
+\[
+P_4(x,y,z)=x^2y^2+x^2z^2+y^2z^2,\qquad P_6(x,y,z)=x^2y^2z^2.
+\]
+Every even l≥4 equals 4a+6b for nonnegative integers a,b: if l/2 is even use b=0, otherwise l/2 is odd≥3 and use b=1. The homogeneous G-invariant polynomial P=P_4^a P_6^b has degree l. It is not divisible over the real polynomial ring by R²=x²+y²+z²: at the complex point (1,1,i√2), R²=0, while P_4=−3,P_6=−2, so P≠0 there. (Real polynomial divisibility implies complex polynomial divisibility and vanishing at such a zero.) By the classical Fischer decomposition, the degree-l homogeneous polynomial has a unique representation P=H_l+R²Q_{l-2}, with H_l homogeneous harmonic of degree l and Q homogeneous of degree l−2. This basic decomposition applies over the reals; e.g. orthogonal harmonic decomposition follows from the polynomial Laplacian and positive Fischer inner product, where multiplication by R² is adjoint to the Laplacian. Since orthogonal transformations preserve harmonicity and R², uniqueness makes H_l G-invariant. If H_l=0 then R² divides P, contradiction. Its restriction to S² is nonzero (homogeneity), has integral zero for l>0, and is an actual G-invariant harmonic of degree l.
+
+For clarity, the Fischer inner product proof uses homogeneous monomials x^α as an orthogonal basis with squared norm α!, a positive definite real inner product. Against degree-l and degree-(l−2) monomials, ∂²/∂x_i² is adjoint to multiplication by x_i², as verified from α_i(α_i−1)(α−2e_i)!=α!. Thus multiplication by R² has adjoint Δ, giving direct orthogonal decomposition of degree-l polynomial space as range(R²·)+ker Δ, hence the claimed uniqueness. No nonvanishing assertion about a formal harmonic projection is left unproved.
+
+## 3. Actual Euler equation and all exact spectral crossings
+
+Let f=1+u be probability density with respect to σ. Work in real Banach space X of continuous mean-zero G-invariant functions, supremum norm. Define K u(x)=∫|x×y|u(y)dσ(y) and P0 subtraction of σ mean. The actual positive-density Euler–Lagrange equation is
+\[
+F(u,\mu)=P_0[\log(1+u)+\mu K u]=0,\qquad \|u\|_\infty<1.
+\]
+This is analytic jointly in u,μ on its open domain, because the logarithm has uniformly convergent Banach-algebra power series on strictly smaller balls. K is compact on continuous functions by uniform equicontinuity of its image of bounded sets, continuous bounded kernel and compact sphere (Arzelà–Ascoli). It maps X to X, by rotational invariance and mean preservation, and is self-adjoint for L²(σ). It has the exact Funk–Hecke eigenvalue on degree 2s, s≥1,
+\[
+\kappa_{2s}=-\frac18\frac{\Gamma(s-\tfrac12)\Gamma(s+\tfrac12)}{\Gamma(s+1)\Gamma(s+2)}<0,\quad
+\mu_s=-1/\kappa_{2s}.
+\]
+These values are Vollmer's spectral formula, as written in normalized form by Yin–Zhang–Zhang §3.4 (their area-measure K eigenvalues are divided by 4π). Odd harmonic eigenvalues are zero and constants excluded from X. Magnitude ratio between s+1 and s equals (s−1/2)(s+1/2)/[(s+1)(s+2)]<1, so all exact even nonzero levels distinct. For Ball's notation with interaction strength κ0>0 and temperature τ, the same ratio μ=κ0/τ corresponds to exact τ=κ0/μ_s; hence our result concerns each of his exact higher isotropic temperatures, not arbitrary parameter values.
+
+Fix r≥2 and l=2r. Let E be the real degree-l G-invariant harmonic space, with any L²(σ)-orthonormal basis. By §2 its dimension d≥1. At μ0=μ_r, the kernel of F_u(0,μ0)=I+μ0 K on X is exactly E, by complete spherical harmonic spectrum and no other eigenvalue equality (continuous functions also in L²). The L²-orthogonal projection P onto finite E is bounded in supremum norm and commutes with K; Y=(I−P)X is a closed invariant complement. On Y, I+μ0 K is identity plus compact with trivial kernel, hence a bounded isomorphism by the Fredholm alternative. No assumption about d being odd or 1 is used.
+
+As in the separate two-mode proof, choose scalar parameter λ=1+μκ_l and represent u=a+w, a∈E,w∈Y. Analytic implicit function theorem solves complementary equation (I−P)F(a+w,μ(λ))=0 uniquely for w=W(a,λ) near (0,0), where μ(λ)=(λ−1)/κ_l. Here W(0,λ)=0 for every small λ. Differentiating in a at a=0 gives D_a W(0,λ)=0, because (I−P)(I+μK)|E=0 and invertibility on Y persists near λ=0.
+
+## 4. Variational reduced potential and bifurcation even at even multiplicity
+
+Define on positive normalized densities near f=1, ignoring additive constants,
+\[
+\Phi_\mu(u)=\int(1+u)\log(1+u)\,d\sigma+\frac\mu2\int uKu\,d\sigma.
+\]
+Its directional derivative at any u for mean-zero h∈X equals ⟨F(u,μ),h⟩_{L²(σ)}, because entropy derivative's +1 vanishes against zero mean and the kernel is symmetric. The finite-dimensional real analytic function
+\[
+\psi(a,\lambda)=\Phi_{\mu(\lambda)}(a+W(a,\lambda))
+\]
+therefore has gradient in the Euclidean E (with the L² inner product)
+\[
+\nabla_a\psi(a,\lambda)=P F(a+W(a,\lambda),\mu(\lambda)).
+\]
+Indeed the chain-rule derivative against h+D_a W h has no second contribution: F lies in E by the complementary equation, while D_a W h∈Y is L² orthogonal to E. In particular equality ∇ψ=0 is exactly equivalent to the full Euler equation F=0 in this neighborhood. For each λ, a=0 is stationary and D²_a ψ(0,λ)=λ I_E, since D_a W(0,λ)=0 and L_μ|E acts as 1+μκ_l=λ.
+
+We use the standard variational bifurcation theorem (Krasnoselskii / Smoller–Wasserman Morse-index form): for a continuous C² family of real potentials on a finite-dimensional Euclidean space with common stationary origin, invertible origin Hessians at the endpoints of a parameter interval and different Morse indices, there is a parameter in the interior from which nontrivial stationary points bifurcate from the origin. This theorem holds regardless of eigenvalue multiplicity parity. One precise primary literature statement is M. Izydorek, J. Janczewska, M. Starostka and N. Waterstraat, “The equivariant spectral flow and bifurcation for functionals with symmetries: part I,” Math. Ann. (2025), DOI 10.1007/s00208-025-03291-7, Theorem1.1, https://link.springer.com/article/10.1007/s00208-025-03291-7 . In the finite-dimensional case all Morse indices are finite, all Hessians Fredholm; the cited theorem is the standard non-equivariant form and requires exactly the differing indices with invertible endpoints. It is equivalently local critical-group continuation: if the trivial branch were uniformly isolated, continuation would give equal local critical groups, but nondegenerate maximum and minimum have their nonzero group in degrees d and 0 respectively. We need only the stated established theorem, not the more general equivariant results of that paper.
+
+Apply to λ in [−δ,δ] for δ>0 small enough that ψ is defined on a uniform open ball of E. If a global domain is desired for the theorem, multiply ψ by a smooth cutoff in a that equals 1 near 0 and has compact support inside that ball, and extend by zero. This produces a C² family on all E, without changing its local stationary points or origin Hessians. At λ=−δ, Hessian −δI has Morse index d≥1; at +δ, +δI has index 0. Thus theorem gives bifurcation at some interior λ*. The only possible such parameter is λ*=0: for λ*≠0, D²ψ(0,λ*) invertible and ordinary implicit function theorem says the only nearby stationary branch is a=0, precluding bifurcation. Consequently there are actual nontrivial stationary points a_j≠0 tending to 0 with λ_j→0. They produce actual nonzero u_j=a_j+W(a_j,λ_j)→0 uniformly, and μ_j→μ0>0, solving F=0. This uses no approximate spectral truncation.
+
+Because u→0 uniformly, f_j=1+u_j is positive for large j, mean exactly 1. It is G-invariant and nonconstant because P u_j=a_j≠0. The complete equation F(u_j,μ_j)=0 holds pointwise, not merely projected along E or Y in the full domain: F maps X to X and all its components have been set to zero. Thus these are unrestricted actual critical densities in the original model. The convolution kernel is absolutely continuous as scalar function on [−1,1], with integrable derivative, so the solutions are smooth by Ball's Theorem2.2. By §2 every nonconstant G-invariant density is non-axisymmetric about every axis line.
+
+If one wants an actual local arc rather than only the standard bifurcating sequence, it also follows from the ordinary real-analytic curve selection lemma applied to the semianalytic finite-dimensional solution set { (a,λ): ∇ψ(a,λ)=0, ||a||²>0 } at its closure point (0,0), followed by analytic W. No graph in the parameter, global connectedness or ordering assertion is needed for Ball's stated bifurcation conjecture.
+
+Since r≥2 was arbitrary, this proves **every higher isotropic bifurcation of the actual Onsager model has non-axisymmetric critical points**, as conjectured by Ball 2020/2021 and reiterated by Yin–Zhang–Zhang 2022. It includes all even harmonic levels, not only those used in the separate explicit prismatic two-mode construction. It does not assert these are full-space local minima; at r>1, the degree-2 direction is already negative at the isotropic state and remains negative for nearby positive critical densities. It does not assert connectedness to the oblate secondary branches or identify every non-axisymmetric state.
+
+End.
+
+## Prior-credit precision
+
+Ball already explicitly constructs an invariant harmonic of every degree 2r≥4 in his own equations (3.14)–(3.15), arXiv p11. It is u(p)=P_{2r}(p_1)+P_{2r}(p_2)+P_{2r}(p_3), whose value at e1 is 1+2P_{2r}(0)>0 since |P_{2r}(0)|<1/2 for r>1. This is a complete alternative (and simpler) nonzero-harmonic input for §2. Credit Ball's original construction explicitly; the Fischer argument here is an independent elementary alternative, not a priority claim of existence of these harmonics. Ball only used his harmonics to show nontrivial cubic minimizers of the invariant class at lower temperatures, not bifurcation at every exact higher spectral crossing. The novel closure is the exact all-level gradient-bifurcation application in §§3–4, following his suggested symmetry subgroup approach.
