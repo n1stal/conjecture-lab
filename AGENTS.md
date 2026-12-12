@@ -1,0 +1,3 @@
+# Conjecture Lab contributor guidance
+
+Use [the research and release standard](docs/research-release-standard.md) for all new results. Apply the statement, novelty and impact gates before spending serious effort. Before making a paper, catalogue entry or headline claim public, record the exact original statement, closest prior work, complete proof and independent audit, verification status, and release scope. A passing Lean build alone is not a new discovery. Keep partials and weak candidates out of the featured and verified lists. Preserve prior credits, immutable proof links and version history. See [provenance and citations](docs/provenance.md).
