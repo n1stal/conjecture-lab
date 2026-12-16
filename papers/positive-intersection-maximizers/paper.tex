@@ -1,0 +1,549 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Exponentially many positive intersection maximizers and constant positive John volume}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pos}{\mathcal P}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\1}{{\bf1}}
+\title{Exponentially many positive intersection maximizers and constant positive John volume}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove the single-valuedness conjecture of Artstein-Avidan and
+Putterman for positive maximal intersection. A triangular bipyramid and
+its negative in dimension three suffice. In every sufficiently large
+dimension $n$, there are two equal-volume convex bodies with at least
+$2^{n/7}$ pairwise non-translate optimizing images. They can have
+real-analytic boundaries of everywhere positive curvature. The
+construction amplifies a shear gain by taking products. Instead of
+assuming that the optimization tensorizes, we bound the overlap
+of any positive matrix with a small orbit under the symmetries of the product.
+We also disprove the conjecture of the same authors that constant
+positive John volume as the orientation varies requires one body to
+be an ellipsoid. We give analytic counterexamples in every dimension
+at least two. In dimensions at least three both affine symmetry
+groups can be trivial, even with an $n(n-1)/2$-dimensional family
+of optimal matrices as orientation varies.
+\end{abstract}
+
+\section{The question and an inversion symmetry}
+
+Let $\pos_n$ consist of the real symmetric positive definite $n$ by $n$
+matrices with determinant one. For convex bodies $K,L$ in $\R^n$,
+maximize
+\[
+       |K\cap(PL+b)|,\qquad P\in\pos_n,\quad b\in\R^n.
+\]
+These are the fixed orientation and scale $U=I$, $r=1$ in
+\cite[(6.52)--(6.53)]{AP}. We address the conjecture immediately after
+(6.53) that the correspondence of maximizing pairs is single-valued.
+The examples for this question do not rely on translating one body
+inside the other. Section~\ref{detsection} separately addresses
+the determinant conjecture for largest inscribed positive images.
+
+\begin{theorem}\label{thm}
+For every $n\ge3$ there is a convex body $K\subset\R^n$ such that for
+$L=-K$ the maximal intersection is strictly smaller than $|K|$, and is
+attained by two or more different matrices. For every sufficiently large
+$n$ one can require at least $2^{n/7}$ different maximizing
+matrices. Their images are pairwise distinct even up to translation.
+In both assertions one can take $K$ to have real-analytic boundary of
+everywhere positive curvature.
+\end{theorem}
+
+For $P\in\pos_n$ write
+\begin{equation}\label{overlap}
+ M_K(P)=\max_b |K\cap(b-PK)|
+       =\max_b\int_K\1_K(b-Px)\,dx.
+\end{equation}
+All the required maxima exist. Indeed, the overlap is continuous in
+the parameters by dominated convergence, since boundaries are null.
+If the smallest eigenvalue tends to zero then $b-PK$ lies in a strip of
+vanishing width, giving vanishing overlap uniformly in $b$.
+A positive lower bound on that eigenvalue bounds all the others by the
+determinant condition. Nonempty intersection then bounds $b$.
+Positive overlap is possible.
+
+Applying $x\mapsto P^{-1}(b-x)$ to the intersection gives
+\begin{equation}\label{inv}
+                     M_K(P)=M_K(P^{-1}).
+\end{equation}
+Hence one strict improvement over $M_K(I)$ gives two distinct
+maximizers $A,A^{-1}$. Distinct positive definite matrices $P,Q$
+cannot send $K$ to translates of one another: otherwise $Q^{-1}P$
+preserves $K$ up to translation. This map is similar to a positive
+definite symmetric matrix, and comparison of widths in all its left
+eigendirections forces every eigenvalue to be $1$. Likewise
+$M_K(A)=|K|$ would mean $K=b-AK$, forcing $A^2 K$ to be a translate of
+$K$ and $A=I$.
+
+\section{A three-dimensional gain}
+
+Put
+\[
+ C=\{(x,y,z):x+|z|\le1,\quad -x+\tfrac32|y|+|z|\le\tfrac32\}.
+\]
+This is the bipyramid with vertices $(1,\pm5/3,0)$, $(-3/2,0,0)$
+and $(-1/4,0,\pm5/4)$, as seen by slicing at fixed $z$. Its volume
+is $125/36$.
+
+\paragraph{The best translation at $I$.}
+The translation overlap $b\mapsto|C\cap(b-C)|$ is log-concave by
+Pr\'ekopa's theorem, and invariant under either of the $y,z$ reflections.
+Thus it suffices to use $b=(a,0,0)$. At fixed $y$, the region
+$x+|z|\le U$, $-x+|z|\le V$ has area $(U+V)_+^2/2$.
+Writing $v(u)=\tfrac32(1-u)$, the overlap is therefore
+\[
+            4\int_0^\infty \min\{1-a/2,v(u)+a/2\}_+^2\,du.
+\]
+At $a=0$ this is $20/9$ and its derivative is
+$4(-1/3+\int_{1/3}^1 v(u)\,du)=0$. Differentiation is justified by
+bounded difference quotients on a common compact interval and pointwise
+differentiability except at the switch. Thus $M_C(I)=20/9$ by
+log-concavity. The vanishing derivative in $a$ is not a consequence
+of central symmetry.
+
+\paragraph{A translated shear does better.}
+Take $S(x,y,z)=(x+sy,y,z)$, $s=3/2$, and $b=ae_1$ with $a=-1/2$.
+In the intersection $C\cap(b-SC)$ the combined bounds at fixed
+$y$ have
+\[
+ U=\min\{1,v(|y|)+a+sy\},\qquad
+ V=\min\{v(|y|),1-a-sy\}.
+\]
+Thus the slices at $y=\pm u$, $u\ge0$, give
+\begin{align*}
+ |C\cap(b-SC)|
+ &=\frac12\int_0^\infty
+       \big((5/2-3u/2)_+^2+(5/2-9u/2)_+^2\big)\,du\\
+ &=\frac{125}{54}=\frac{25}{24}M_C(I).
+\end{align*}
+
+\paragraph{Making the matrix positive.}
+Let $\epsilon=1/1000$, $T=\operatorname{diag}(\epsilon,1,1)$,
+$B=TC$ and
+\[
+ P_0=\begin{pmatrix}1&s\epsilon&0\\
+ s\epsilon&1+s^2\epsilon^2&0\\0&0&1\end{pmatrix}\in\pos_3 .
+\]
+Then $T^{-1}P_0T=RS$ where $R(x,y,z)=(x,y+s\epsilon^2x,z)$.
+Since $|x|\le3/2$ on $C$, one has $RC\subset cC$ for
+$c=1+9\epsilon^2/4$. Thus
+\[
+       TR(C\cap(b-SC))/c\subset B\cap(TRb/c-P_0B),
+\]
+using also $C/c\subset C$. With
+\[
+        V=|B|=\epsilon\,125/36,\qquad
+        \Delta=M_B(I)=\epsilon\,20/9,\qquad
+        \beta=1041/1000
+\]
+we obtain
+\begin{equation}\label{improve}
+        M_B(P_0)\ge\frac{25}{24c^3}\Delta >\beta\Delta.
+\end{equation}
+This proves nonuniqueness in dimension three. It also shows that even
+after optimizing translations, $\log M_B(P_0^t)$ need not be concave
+in $t$: it is even but is not maximal at $0$.
+
+\section{Two bounds for products}
+
+We need an overlap estimate in which the three-dimensional input
+matrix is allowed to have determinant different from one.
+
+\begin{lemma}\label{diag}
+If $D=\operatorname{diag}(d,\lambda,\mu)$ has positive entries and
+$d\lambda\mu\ge1$, then
+\[
+      \int_B \1_B(b-Dx)\,dx \le \Delta\qquad(b\in\R^3).
+\]
+\end{lemma}
+\begin{proof}
+By log-concavity and the two reflections it suffices to take
+$b=(a,0,0)$. Set $E=\{x\in B:b-Dx\in B\}$. Over a point $(y,z)$
+let the first-coordinate fiber of $E$ be a nonempty interval $J$.
+The corresponding fibers of $B$ over $(y,z)$ and $(\lambda y,\mu z)$ contain
+$J$ and $a-dJ$, respectively. The latter assertion uses both
+reflections. Set $\theta=1/(1+d)$. Over
+$(\lambda^\theta y,\mu^\theta z)$ the fiber of $B$ contains
+\[
+ (1-\theta)J+\theta(a-dJ)=\theta a+(1-\theta)(J-J).
+\]
+Indeed convexity first gives this inclusion at the arithmetic mean
+of the base points, and the geometric mean is coordinatewise closer
+to zero in absolute value. Decreasing either absolute value preserves
+membership in $B$.
+
+These new intervals have a common center $\theta a$, so are contained
+in the fibers of $B\cap((2\theta a,0,0)-B)$. Integrating gives
+\[
+   \Delta\ge 2(1-\theta)(\lambda\mu)^\theta |E|
+     \ge\frac{2d^{d/(1+d)}}{1+d}|E|\ge |E|.
+\]
+The last factor is at least $1$: the derivative of its logarithm is
+$\log d/(1+d)^2$.
+\end{proof}
+
+Now let $n=3k+q$, $0\le q<3$, and take
+\[
+             K=B^k\times[-1,1]^q .
+\]
+Let $\Gamma$ be the orthogonal group generated by permutations of
+the $k$ copies and independent sign changes of their second and third
+coordinates. It fixes the last $q$ coordinates pointwise. For
+$P\in\pos_n$ write $N=|\{UPU^{-1}:U\in\Gamma\}|$.
+
+Call a copy \emph{good} if both individual sign changes there
+commute with $P$; call the other copies bad. On good copies set
+$i\sim j$ if $i=j$ or the block transposition interchanging $i,j$
+commutes with $P$. This is an equivalence relation by conjugation
+of transpositions.
+
+\begin{lemma}\label{integrate}
+If some equivalence class of good copies has size $m\ge2$, then
+\[
+               M_K(P)\le 2^q\,10m\,\Delta^m V^{k-m}.
+\]
+\end{lemma}
+\begin{proof}
+Write the inputs in these $m$ copies as $X_i=(x_i,y_i,z_i)$, and
+collect all other inputs in $X'$. On those copies the output of $P$
+has the form
+\begin{equation}\label{rankone}
+       D X_i+\Big(\gamma\sum_{j=1}^m x_j+\ell(X')\Big)e_1,
+                          \qquad 1\le i\le m ,
+\end{equation}
+with a common positive diagonal matrix $D$, scalar $\gamma$, and
+linear functional $\ell$. Indeed each selected $y_i,z_i$ is an
+eigendirection by sign symmetry. Permutations make all selected
+diagonal blocks equal, all their off-diagonal blocks equal, and
+the coupling to the other inputs identical. On the difference
+subspace $\sum_{i=1}^m X_i=0$, $X'=0$, the action is by $D$ on each
+copy, so $D$ is positive. For $P^{-1}$ the same symmetries hold and
+the difference matrix is $D^{-1}$. By \eqref{inv} take $\det D\ge1$.
+
+Use \eqref{overlap} and discard all output constraints except on the
+$m$ selected copies. Fix $X'$ in its input domain of volume
+$2^q V^{k-m}$. If $\gamma=0$, Lemma~\ref{diag} gives $\Delta^m$ as an
+upper bound for the remaining integral. Otherwise, change the variable
+$x_m$ to $t=\gamma\sum_{j=1}^m x_j$, with Jacobian factor
+$1/|\gamma|$. Since each $x_j$ lies in an interval of length
+$5\epsilon/2$, the range of $t$ has length at most
+$|\gamma|m(5\epsilon/2)$. Drop the last output constraint and retain
+only the bounding rectangle for $y_m,z_m$, of area
+$(10/3)(5/2)$. For fixed $t,X'$ the other $m-1$ integrals now
+separate by \eqref{rankone}, each at most $\Delta$ by
+Lemma~\ref{diag}. The bound follows from
+\[
+          (5\epsilon/2)(10/3)(5/2)<10\Delta .
+\]
+\end{proof}
+
+\section{Counting maximizers}
+
+At $I$ the best translation overlap factors as $2^q\Delta^k$.
+The block diagonal competitor with $P_0$ on each copy and identity
+on the last $q$ coordinates attains more than
+$2^q(\beta\Delta)^k$ by \eqref{improve}. This already gives two
+distinct maximizers for all $n\ge3$.
+
+In fact, we claim that every $P$ attaining at least
+$2^q(\beta\Delta)^k$ has $N\ge2^{n/7}$ for all sufficiently
+large $k$. For any good class of size $m\ge2$,
+Lemma~\ref{integrate} gives
+\[
+ \beta^k\le 10k(V/\Delta)^{k-m}=10k(25/16)^{k-m}.
+\]
+Since $(1041/1000)^{100}>(25/16)^9$, every good class has
+size at most $0.91k$ for all sufficiently large $k$.
+
+Let $t$ be the number of bad copies. Use
+$H(p)=-p\log_2 p-(1-p)\log_2(1-p)$ with $0\log_2 0=0$ and
+$\binom{k}{j}\ge 2^{kH(j/k)}/(k+1)$, since $j$ is a mode
+of the binomial law with parameter $j/k$. We give four cases,
+each with strict slack over the exponent $3k/7$, so that the
+rounding error $q/7$ and logarithmic terms cause no problem.
+
+\paragraph{Many bad copies.}
+If $t\ge0.1k$, select one offending coordinate line from each bad
+copy. Regard these lines and their common orthogonal complement
+as vertices of a graph, joining two whenever the corresponding
+off-diagonal block of $P$ is nonzero. None of the $t$ lines is
+isolated. A sign assignment commutes with $P$ exactly when signs
+agree along all edges, with the complement fixed at $+1$. There
+are at most $2^{t/2}$ such assignments, since each component
+disjoint from the complement has at least two vertices. Thus the
+sign orbit has size at least $2^{t/2}$ and preserves the bad set.
+All bad sets of size $t$ occur by permutations, giving
+\[
+ N\ge\binom{k}{t}2^{t/2},\qquad
+ \min_{0.1\le p\le1}\big(H(p)+p/2\big)=1/2
+\]
+by concavity and the endpoint values.
+
+\paragraph{A large good class.}
+Now $t<0.1k$. If the largest good class has size $m\ge0.09k$,
+every $m$-subset occurs as such a class under permutations, while
+each orbit point counts at most $k/m$ such classes. Consequently
+\[
+ N\ge\binom{k}{m}m/k,\qquad
+ H(m/k)\ge H(0.09)>3/7 .
+\]
+
+\paragraph{Many nonsingletons.}
+Suppose all classes have size less than $0.09k$ and at least
+$0.4k$ copies are in nonsingleton good classes. Add such classes
+until their union has size $j\ge0.4k$, so $j<0.49k$.
+Every $j$-subset occurs as a union of nonsingleton good classes
+under permutations. Each matrix permits at most $2^{k/2}$ such
+unions. Hence
+\[
+ N\ge\binom{k}{j}2^{-k/2},\qquad H(j/k)-1/2\ge H(0.4)-1/2>3/7 .
+\]
+The entropy comparisons in these cases can also be checked by
+$10^{20}>2^9 9^{18}$, $100^{700}>2^{300}9^{63}91^{637}$
+and $5^{70}>2^{93}3^{42}$, respectively.
+
+\paragraph{Many singletons.}
+The remaining case has $r>k/2$ singleton good copies. Permute
+these alone. Encode each one's diagonal block and coupling to
+the fixed complement by a vertex color. Between two such copies
+only the first coordinates can couple, giving an undirected
+edge color by symmetry of $P$. The stabilizer is the group
+preserving these colors. Any two vertices of the same color must
+differ in their edge color to some third vertex, or their
+transposition would commute with $P$.
+
+Start with the vertex color classes and repeatedly refine by
+edge colors to singleton classes until stable. If two vertices
+$u,v$ remain in the same class, a third vertex $w$ distinguishing
+them cannot be a singleton. Fix $w$ individually and repeat
+refinement. This increases the class count by at least two:
+isolating $w$ and separating $u,v$, even if all three were in
+one class. At most $\lfloor r/2\rfloor$ individually fixed
+vertices therefore suffice. Their pointwise stabilizer preserves
+every successive class, hence is trivial. The stabilizer order is
+at most $r!/\lceil r/2\rceil!$ by the choices of their images.
+Thus $N\ge\lceil r/2\rceil!$, proving the claim.
+
+As $K$ is invariant under $\Gamma$, every orbit point of a maximizer
+is a maximizer. Finally, write the polytope $K$ as
+$\{x:\ell_i(x)\le1,\ 1\le i\le h\}$ with linear forms closed under
+$\Gamma$, and put
+\[
+ K_j=\left\{x:\sum_{i=1}^h e^{j\ell_i(x)}\le e^j\right\}
+ \qquad(j>\log h).
+\]
+The defining function has positive definite Hessian since the forms
+span the dual, and the level is regular since $0$ lies strictly
+inside. Thus $K_j$ is $\Gamma$-invariant with real-analytic boundary
+and everywhere positive curvature.
+Moreover $(1-j^{-1}\log h)K\subset K_j\subset K$. Replacing $K$ by
+$K_j$ changes any overlap by at most $2|K\setminus K_j|$. For fixed
+$n$ take $j$ large so the block competitor still beats
+$2^q(\beta\Delta)^k$. Every optimizer for $K_j$ then attains at least
+this threshold for $K$ by inclusion, so the same orbit bound applies.
+This proves Theorem~\ref{thm}.
+
+\section{A different question: constant positive John volume}\label{detsection}
+
+For the rest of the paper $P$ is symmetric positive definite
+\emph{without} a determinant constraint. For convex bodies $K,L$ and
+$U\in O(n)$ set
+\[
+          d(U)=\max\{\det P:\ b+PUL\subset K\text{ for some }b\}.
+\]
+Conjecture 5.3 of \cite{AP} predicts that $d$ cannot be constant
+unless at least one body is an ellipsoid. This is a statement about
+how the optimum \emph{value} varies, not about uniqueness at a
+prescribed orientation. We give two independent counterexamples.
+The first construction can avoid even a single nonidentity affine
+symmetry of either body; the second uses central symmetry in the plane.
+
+We specify bodies by their radial functions on the unit sphere.
+A positive real-analytic radial function sufficiently close to $1$
+in $C^2$ always gives a convex body with real-analytic boundary and
+positive curvature: the Hessian of the squared gauge
+$|x|^2/\rho(x/|x|)^2$ is uniformly close to $2I$ off the origin.
+Convexity extends across zero by continuity of the gradient there.
+
+\begin{theorem}\label{johnhigh}
+In every dimension $n\ge3$ there are two bodies $K,L$ of the
+above regularity, both with trivial affine symmetry groups,
+for which $d(U)=1$ for every $U$. In fact for any prescribed
+$D\in\pos_n$ we can arrange that the unique optimal pair is
+\[
+                    P=UD^{-1}U^{\mathsf T},\qquad b=0.
+\]
+This allows a constant optimizer or, for $D$ of simple spectrum,
+a family of dimension $n(n-1)/2$.
+\end{theorem}
+\begin{proof}
+Choose $c\in\R^n$ of norm less than $1$ with distinct positive
+coordinates. For $|x|=1$ put $p(x)=(1+c\cdot x)\prod_i x_i^2$
+and take
+\[
+              \rho_K=1+\delta p,\qquad \rho_{L_0}=1-\delta p
+\]
+for sufficiently small $\delta>0$. Clearly $UL_0$ lies in the
+unit ball and the latter lies in $K$.
+
+Fix $U$ and write $v_j=Ue_j$ for the rotated coordinate vectors.
+Every unit $w\perp e_i,v_j$ gives two common contacts $\pm w$
+of $UL_0$ and $K$. The outer normals of $K$ there are $\pm w$,
+since $K$ contains the ball and is smooth. All common contacts
+lie on coordinate hyperplanes. Thus if $b+PUL_0\subset K$,
+\[
+                       w\cdot Pw+|b\cdot w|\le1 .
+\]
+
+Let $\Pi_{ij}$ be the orthogonal projection onto
+$\operatorname{span}(e_i,v_j)^\perp$ and $c_{ij}=e_i\cdot v_j$.
+We have the exact identity
+\[
+           \sum_{i,j}(1-c_{ij}^2)\Pi_{ij}=(n-1)(n-2)I .
+\]
+Indeed, with $c=c_{ij}$ the summand is
+\[
+ (1-c^2)I-e_i e_i^{\mathsf T}-v_jv_j^{\mathsf T}
+       +c(e_i v_j^{\mathsf T}+v_j e_i^{\mathsf T}),
+\]
+also when $|c|=1$. Each cross sum is $I$ and $\sum c_{ij}^2=n$.
+Using an orthonormal basis of each projection range we get
+$\operatorname{tr}(P\Pi_{ij})\le\operatorname{tr}\Pi_{ij}$.
+The identity gives $\operatorname{tr} P\le n$ and hence $\det P\le1$,
+with equality only for $P=I$. Then $b=0$ as these contact
+directions span by the identity. By polar decomposition, every
+invertible affine map carrying $L_0$ inside $K$ has absolute
+determinant at most one, with equality precisely for the linear
+orthogonal maps.
+
+We check that each body has trivial affine symmetry group.
+The ball is the unique largest ellipsoid in $K$. Indeed $K$ lies
+in the coordinate cube by tangency at the signed coordinate
+vectors. If $b+AB_2^n$ lies in that cube, all rows of $A$ have
+norm at most one, so $|\det A|\le1$ by Hadamard, with equality
+only for $A$ orthogonal and $b=0$. Dually $L_0$ contains all
+signed coordinate vectors, so the ball is the unique smallest
+ellipsoid containing $L_0$: if $b+AB_2^n$ contains those vectors,
+averaging $|A^{-1}(\pm e_i-b)|^2\le1$ over the two signs gives
+$|A^{-1}e_i|^2+|A^{-1}b|^2\le1$, and now apply Hadamard to the
+columns of $A^{-1}$. Any affine symmetry preserves the body's
+extremal ellipsoid (its absolute determinant is one), hence is
+orthogonal. It must preserve the union of the coordinate hyperplanes,
+the cone over the contact set with the ball. It permutes them,
+since a real vector space is not a finite union of proper
+subspaces. Such a signed permutation preserving $p$ must fix
+$c$, so is the identity.
+
+Take $L=DL_0$. Its affine symmetry group remains trivial by
+conjugation. Now $P=UD^{-1}U^{\mathsf T}$ maps $UL$ onto
+$UL_0$. Every optimum has $PUD$ orthogonal and $b=0$ by
+the characterization above, whence
+$P(UD^2U^{\mathsf T})P=I$. The positive square root forces the
+stated $P$. For simple spectrum the stabilizer in $O(n)$ is
+finite, giving the claimed dimension.
+\end{proof}
+
+\begin{theorem}\label{johnplane}
+In the plane there are two nonellipsoidal bodies of the above
+regularity for which $d(U)=1$ for every $U$, although no single
+matrix $P$ is optimal for all $U$.
+\end{theorem}
+\begin{proof}
+We use a near-circular Radon curve. For earlier analytic examples see
+Bialy, Bor and Tabachnikov \cite[\S3.3 and Example 4.11]{BBT}.
+Here we give the construction needed for the two-body inclusion.
+
+Write $e(\theta)=(\cos\theta,\sin\theta)$, and for small $\epsilon>0$
+let
+\[
+ h(\theta)=\theta+\epsilon\sin(6\theta),\qquad
+ T(\theta)=h^{-1}(h(\theta)+\pi/2),\qquad
+ \alpha(\theta)=T(\theta)-\theta.
+\]
+These are real-analytic with $h,T$ increasing,
+$T(T(\theta))=\theta+\pi$, and $0<\alpha<\pi$.
+Since $h$ is odd and commutes with addition of $\pi/3$,
+$\alpha(-\theta)=\pi-\alpha(\theta)$ and $\alpha$ is $\pi/3$-periodic.
+Hence $u'(\theta)=\cot\alpha(\theta)$ has a $\pi/3$-periodic
+primitive $u$. Take $x_\theta=e^{u(\theta)}e(\theta)$.
+By $\alpha(T(\theta))=\pi-\alpha(\theta)$, differentiation gives
+\[
+   \frac{d}{d\theta}\big(u(\theta)+u(T(\theta))
+                       +\log\sin\alpha(\theta)\big)=0 .
+\]
+Choose the additive constant so the expression in parentheses is
+zero. With brackets denoting determinant, $[x_\theta,x_{T(\theta)}]=1$.
+For fixed $\theta$ and $\theta<\phi<\theta+\pi$ the logarithmic
+derivative in $\phi$ of $[x_\theta,x_\phi]$ is
+\[
+    \cot\alpha(\phi)+\cot(\phi-\theta).
+\]
+Its only zero is at $T(\phi)=\theta+\pi$, or $\phi=T(\theta)$.
+Since the determinant vanishes at the two ends, this is its maximum.
+
+The body $K$ of radius $e^u$ is centrally symmetric and tends to the
+unit disk in radial $C^2$ as $\epsilon\to0$, so has the required
+regularity. It is not a disk, since $h$ does not commute with addition
+of $\pi/2$, and its sixfold symmetry excludes other ellipses. We have
+proved $|[x,y]|\le1$ for all $x,y\in K$.
+
+Let $A_\theta$ have columns $x_\theta,x_{T(\theta)}$.
+Then $\det A_\theta=1$ and $A_\theta^{-1}K$ contains $\pm e_1,\pm e_2$
+and lies in $[-1,1]^2$, by the determinant bound. Its radial function
+$r_\theta$ is $1$ with derivative $0$ at the four coordinate directions
+and tends uniformly in $\theta$ to $1$ in $C^2$: indeed $A_\theta$
+tends uniformly to rotation by $\theta$. Taylor's theorem at the
+nearest coordinate direction therefore gives
+\[
+       |r_\theta(\phi)-1|\le o(1)\sin^2(2\phi)
+                  \qquad(\epsilon\to0)
+\]
+uniformly in both angles. Fix a small $\eta>0$ and take
+$\rho_L(\phi)=1-\eta\sin^2(2\phi)$. This is a fourfold symmetric
+nonellipse with the required regularity. For sufficiently small
+positive $\epsilon$ we have $A_\theta L\subset K$ for all $\theta$.
+
+In the polar decomposition $A_\theta=P_\theta U_\theta$ the rotations
+$U_\theta$ cover $SO(2)$: the first column of $U_\theta$ has positive
+dot product with $x_\theta$, so its angle is $\theta$ plus a continuous
+$2\pi$-periodic offset in $(-\pi/2,\pi/2)$. Reflections are covered
+using reflection symmetry of $L$. Any feasible image can be
+recentered at zero by averaging with its negative, since both
+bodies are centrally symmetric. Conversely $PUL\subset K$ implies
+$\det P\le1$ by applying the determinant bound to the images of
+$e_1,e_2\in L$. This proves $d\equiv1$.
+
+Finally if one optimal $P$ worked for all $U$, then $K$ would contain
+$P$ applied to the disk, by rotating $e_1$. For any $x\in K$ we would
+have $|P^{-1}x|=\max_{|v|\le1}|[x,Pv]|\le1$ since $\det P=1$.
+This would make $K$ an ellipse, a contradiction.
+\end{proof}
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+\begin{thebibliography}{1}
+\bibitem{AP}
+S. Artstein-Avidan and E. Putterman,
+Some new positions of maximal volume of convex bodies,
+\href{https://doi.org/10.1007/s44007-022-00031-0}{La Matematica
+\textbf{1} (2022), 765--808};
+\href{https://arxiv.org/abs/2112.02525}{arXiv:2112.02525}.
+\bibitem{BBT} M. Bialy, G. Bor and S. Tabachnikov,
+Self-B\"acklund curves in centroaffine geometry and Lam\'e's equation,
+Commun. Amer. Math. Soc. \textbf{2} (2022), 232--282;
+\href{https://arxiv.org/abs/2010.02719}{arXiv:2010.02719}.
+\end{thebibliography}
+\end{document}
