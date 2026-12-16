@@ -1,0 +1,1666 @@
+\documentclass[11pt]{article}
+\renewcommand{\labelitemi}{$\bullet$}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathrm{N}}
+\newcommand{\PN}{\mathrm{NG}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\title{Sharp clique bounds and subgraph counts\\in projective norm graphs}
+\author{Jaime Nistal}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $t\ge3$ the projective norm graph $\PN(q,t)$ has clique number at most
+$2^{t-1}+1$. For every fixed $t$ there is equality for all
+sufficiently large odd prime powers $q$, and for $q=2^e$ there is
+equality precisely when $e>1$ and $\gcd(e,t-1)=1$.
+We classify the cliques attaining the bound. Their first coordinates
+satisfy a common equation $x^\sigma=g(x^2)$ with $\sigma$ a generator
+of the Galois group and $g$ a projectivity. The proof uses an
+evaluation space of minimal growth and a factorization of a
+B\'ezoutian. Full symmetric monodromy gives the asymptotic number of
+ordered cliques attaining the bound in odd characteristic.
+
+For $t=4$ we determine the clique number for every $q$. Already six
+vertices of a clique force a common equation, yielding $(2+o(1))q^9$ labeled
+copies of each of $K_6,K_7,K_8,K_9$ for odd $q$. In characteristic
+two we determine all clique counts exactly. For fixed $3$-degenerate
+$H$ with $\kappa$ four-cliques the labeled count has the random-graph
+asymptotic for odd $q$ but acquires a factor $2^\kappa$ for even $q$.
+The four-clique count contradicts the published quasirandomness
+prediction, and the five-clique count contradicts Conjecture~4(ii)
+of Bayer, M\'esz\'aros, R\'onyai and Szab\'o. We also answer their
+question on characteristic-specific subgraphs. Finally, $K_{65}$ in $\PN(q,33)$ disproves even the
+earlier order-of-magnitude version: its labeled count is at least
+$(1-o(1))q^{96}$ over every large field, against a prediction of $q^{65}$.
+\end{abstract}
+
+\noindent
+Bayer, M\'esz\'aros, R\'onyai and Szab\'o ask for the behavior of
+the clique number of projective norm graphs \cite[Section~4]{BMRS}.
+We distinguish their published leading-coefficient conjecture from
+the earlier order-of-magnitude conjecture \cite{Explore}.
+The sharp bound and its equality cases are in
+Section~\ref{sec:arbitrary}, which can be read independently.
+Sections~\ref{sec:large} and~\ref{sec:exact} refine the answer in
+extension degree three. Section~\ref{sec:weak} treats their earlier,
+weaker conjecture with a different obstruction. We begin with subgraph counts in that degree,
+where a characteristic obstruction is visible already on four
+vertices.
+
+\section{The four-clique obstruction}
+Put $F=\F_q$, $K=\F_{q^3}$, $Q=q^3$ and $\N=\N_{K/F}$, with $q$ a
+prime power. The projective norm graph $\PN(q,4)$ has vertex set
+$K\times F^\times$. Distinct vertices $(A,a),(B,b)$ are adjacent if
+$\N(A+B)=ab$. For a simple graph $H$, let $X_H$ count injective maps
+of its vertices into $\PN(q,4)$ preserving all edges. Nonedges need
+not be preserved. Write $X_s=X_{K_s}$ and $\fall{x}{j}=x(x-1)\cdots
+(x-j+1)$.
+
+For $H$ with $v$ vertices and $m$ edges the random-graph prediction
+is $q^{4v-m}$ to leading order, since $\PN(q,4)$ has $q^3(q-1)$
+vertices and density asymptotic to $q^{-1}$. Bayer, M\'esz\'aros,
+R\'onyai and Szab\'o \cite[Theorem~4]{BMRS} proved
+$X_H=\Theta_H(q^{4v-m})$ for fixed $3$-degenerate $H$. In the remarks
+after that theorem they conjectured that the leading coefficient is one with relative
+error $O_H(q^{-1/2})$. The earlier \cite[Theorem~3, Remark~1]{Explore}
+proposed this in the setting of odd prime powers. We confirm it for
+odd prime powers but refute it in the published generality.
+The correct answer depends only on the
+characteristic and the number of copies of $K_4$ in $H$.
+
+Let $\kappa(H)$ count the four-element subsets of vertices of $H$
+spanning a clique. Write $\varepsilon=1$ for even $q$ and
+$\varepsilon=0$ for odd $q$.
+\begin{theorem}\label{th:degenerate}
+Let $H$ have $v$ vertices, $m$ edges and an ordering in which each
+vertex has at most three earlier neighbors. Then
+\[
+ X_H=\left(2^{\varepsilon\kappa(H)}+O_H(q^{-1/2})\right)q^{4v-m}.
+\]
+Thus among fixed $3$-degenerate graphs the random-graph asymptotic
+along all prime powers holds precisely for the $K_4$-free ones.
+
+More uniformly, let $b$ count the vertices with exactly three earlier
+neighbors, excluding, when $q$ is even, those for which the three
+neighbors span a triangle of $H$. For $v\le\sqrt q$ we have
+\begin{equation}\label{eq:uniform}
+ \frac{X_H}{2^{\varepsilon\kappa(H)}q^{4v-m}}
+ =1+O\left(\frac{v}{\sqrt q}+\frac{2^b-1}{q}\right)
+\end{equation}
+with an absolute constant.
+\end{theorem}
+
+Here $\kappa(H)$ counts actual four-cliques, not just
+vertex-disjoint ones. The mechanism behind the coefficient is that an
+embedded triangle has twice the usual number of extensions in even
+characteristic. The same exceptional behavior can occur accidentally,
+but an extra constraint makes each such accident rare.
+
+\begin{proof}
+We first record the common-neighbor estimates \cite[Section~2.3,
+Corollary~1 and preceding discussion]{BMRS}. In this proof, temporarily
+count solutions of the edge equations, allowing a vertex to be its
+own neighbor. Two distinct vertices with the same first coordinate
+have no common neighbor. For a list of $k\le3$ vertices with distinct
+first coordinates the counts are $q^{4-k}(1+O(q^{-1/2}))$, except
+for certain triples where the count is $2q+O(1)$. For $k=4$ the
+upper bound is six. If $P_i=(A_i,a_i)$, put
+\[
+  R_{ij}=\frac{\N(A_i-A_j)}{a_i a_j}.
+\]
+The condition for an exceptional triple in \cite[Corollary~1(a)]{BMRS}
+is exactly
+\begin{equation}\label{eq:exception}
+ R_{12}=R_{23}=R_{31}.
+\end{equation}
+Indeed, divide through by $R_{12}$ and use $\N(-x)=-\N(x)$.
+The condition is independent of the order, since reversing it negates
+all three terms. In even characteristic $R_{ij}=1$ is the edge
+condition. Thus a triangular triple is then necessarily exceptional.
+
+Embed $H$ in the given order, at each step choosing uniformly from
+the common neighbors of the prescribed earlier vertices, excluding
+all previously used images. If there are no choices, stop with failure.
+Let $k_i$ be the number of earlier neighbors at step $i$ and $D_i$
+the number of available choices, setting all remaining $D_i$ to zero
+on failure. Weighting each completed path by the reciprocal of its
+probability gives
+\[
+    X_H=\mathbb E\prod_{i=1}^{v}D_i .
+\]
+Whenever the earlier neighbors in a reached step have distinct first
+coordinates, $D_i\gg q^{4-k_i}$ for large $q$: excluding at most $v$
+used vertices changes the count by at most $\sqrt q$. Thus the only
+cause of failure is repetition among those first coordinates.
+
+Here are two useful conditional bounds. At a reached nonempty step,
+a specified first coordinate has probability $O(1/q)$: for $k_i>0$
+it fixes the label by any one neighbor and for $k_i=0$ there are only
+$q-1$ labels. Also, requiring an additional norm adjacency to any
+specified vertex whose first coordinate differs from the $k_i$
+prescribed ones has probability $O(1/q)$. This follows by the
+common-neighbor upper bound for $k_i+1$ divided by the lower bound
+for $D_i$. Both assertions hold uniformly for any previous history.
+In particular the probability of failure is $O(v/q)$, by the first
+bound applied to each pair among the at most three predecessors at
+each step, when the later member of that pair is chosen.
+
+Call the $b$ triples counted in the definition of $b$ unforced, with
+repetition if used at different steps. For each such triple the
+probability that it is reached with distinct first coordinates and
+is exceptional is $O(1/q)$. To prove this, order its members as
+$P_1,P_2,P_3$ by the embedding order.
+\begin{itemize}
+\item In even characteristic, if the triple contains an edge of $H$,
+then it also contains a missing edge of $H$. By \eqref{eq:exception}
+that missing edge must be present in the image. When choosing its
+later endpoint, this is one extra adjacency. Its earlier endpoint
+may share a first coordinate with a prescribed neighbor only with
+probability $O(1/q)$, by the first conditional bound on each of at
+most three fixed pairs. Otherwise apply the second bound.
+\item In the remaining cases, $R_{23}=R_{12}$ requires the image
+of the third vertex to be a norm neighbor of
+\[
+              (-A_2,-R_{12}a_2).
+\]
+In odd characteristic the extra first coordinate $-A_2$ differs from
+each prescribed coordinate except with probability $O(1/q)$:
+for a different predecessor apply the first bound to the later of
+the two choices, and for $P_2$ itself the obstruction is $A_2=0$.
+In even characteristic the triple in this case has no prescribed
+internal edge, so $P_2$ is not a prescribed predecessor of $P_3$.
+The same pair bound applies. On avoiding these coincidences the
+second conditional bound proves the assertion.
+\end{itemize}
+
+The number of forced steps is $\varepsilon\kappa(H)$: every $K_4$
+has a unique last vertex and that vertex has no room for any fourth
+earlier neighbor. Let $L$ be the number of reached unforced exceptional
+steps. On a completed path the product divided by
+$2^{\varepsilon\kappa(H)}q^{4v-m}$ lies between
+$2^L(1-C/\sqrt q)^v$ and $2^L(1+C/\sqrt q)^v$ for an absolute $C$.
+The probability of completion gives a lower bound
+$1-O(v/\sqrt q)$ for the normalized expectation. For the upper
+bound, expand $2^L$ as the product over the $b$ steps of one plus
+the corresponding exception indicator. Every nonempty term has
+expectation $O(1/q)$, by bounding it by any one of its factors.
+Thus $\mathbb E 2^L\le1+O((2^b-1)/q)$, with no independence assumption.
+Since $v\le\sqrt q$, this proves \eqref{eq:uniform}.
+\end{proof}
+
+\subsection*{A sharp threshold}
+The exponential term in \eqref{eq:uniform} cannot in general be omitted.
+For even $q$, let $H_b$ consist of a three-vertex path and $b\ge1$
+independent vertices joined to every vertex of the path. It is
+$K_4$-free and $3$-degenerate. Uniformly for $b=o(\sqrt q)$,
+\[
+   \frac{X_{H_b}}{q^{10+b}}=(1+o(1))\left(1+\frac{2^b}{q}\right).
+\]
+Indeed there are $(1+O(1/q))q^{10}$ ordered paths, of which
+$(1+O(1/q))q^9$ close to triangles by Theorem~\ref{th:cliques} below.
+The paths whose endpoints have the same first coordinate cannot
+occur, since they share the middle neighbor. Exactly the triangles
+are exceptional. After excluding the three used vertices there are
+$q+O(\sqrt q)$ choices for a common neighbor of an ordinary path
+and $2q+O(1)$ for a triangle; taking falling factorials of order $b$
+gives the display. Thus already at $b$ near $\log_2 q$, exceptional
+triples can have a leading-order effect without a single $K_4$ in $H_b$.
+
+\section{Exact clique counts in characteristic two}
+The preceding classification gives a counterexample at $H=K_4$ to
+the clique conjecture \cite[Conjecture~4(ii)]{BMRS}. In fact there is
+another one at $K_5$, outside the $3$-degenerate regime.
+\begin{theorem}\label{th:cliques}
+Let $q=2^e$ and set $r=0$ if $e$ is odd, $r=2$ if $e$ is even.
+For $3\le s\le 9$ one has
+\[
+ X_s=Q(Q-1)(Q+1-s)M_s,\qquad
+ \begin{array}{ll}
+ M_3=1,& M_4=2(q+1)-r,\\
+ M_5=10(q+1)-9r,&\\
+ M_s=\boldsymbol{1}_{3\nmid e}\fall{6}{s-3}&(6\le s\le9).
+ \end{array}
+\]
+There are no larger cliques. For $3\nmid e$ every clique of size at
+least six projects into a unique projective $\F_8$-subline in
+$\PP^1(K)$.
+\end{theorem}
+The first two counts are $X_1=Q(q-1)$ and $X_2=Q(q-1)(Q-1)$.
+Thus the clique number for $q=2$ is eight, and for $q>2$ it is five
+or nine according as $3\mid e$ or not.
+
+The graph has $n=Q(q-1)$ vertices and edge density $p\sim 1/q$.
+For both $s=4,5$ the prediction $n^s p^{\binom{s}{2}}$ is asymptotic
+to $q^{10}$. By Theorem~\ref{th:cliques} the ratios to that prediction
+tend to $2$ and $10$ through even prime powers. In Section~\ref{sec:odd}
+we show by construction that $K_5$ occurs for every sufficiently
+large odd prime power too. Hence the hypothesis of \cite[Section~4,
+Conjecture~4(ii)]{BMRS} holds for both choices but the conclusion fails.
+Here we use the definition in the published paper \cite[Section~2.4]{BMRS},
+requiring a $1+o(1)$ relative factor, not the weaker order-of-magnitude
+terminology of the earlier preprint~\cite{Explore}. The case $K_4$ also disproves the
+conjectural extension of (2.3) to all $3$-degenerate graphs at $t=4$ in
+the remarks following Theorem~4 of \cite{BMRS}, without contradicting
+the proved order-of-magnitude estimate (2.4).
+
+The projective normalization below reduces the clique counts to a
+local graph $U$. Its cardinality is the edge codegree in the norm-one
+Cayley graph considered by Soto~\cite{Soto}. More substantially, the
+induced graph on $U$, including the two orientation classes,
+the five-neighbor rule and the $\F_8$ component, was already
+determined in the public note~\cite{Local}. We include a direct
+calculation for completeness. The new use of these facts here is the
+transfer to all projective clique counts and the comparison across
+characteristics. The general pattern theorem above uses only the
+common-neighbor estimates of~\cite{BMRS}, not the local classification.
+
+\subsection{Normalization on the projective line}
+Assume $q=2^e$ throughout this section.
+Distinct vertices of a clique have distinct first coordinates since
+$\N(A+A)=0$. Write points of $\PP^1(K)$ using representatives
+$p_x=(x,1)^{\mathsf T}$ and $p_\infty=(1,0)^{\mathsf T}$.
+For finite $x,y$ we have $\det(p_x,p_y)=x+y$.
+Call a list of distinct projective points admissible if it has
+nonzero labels $a_x\in F^\times$ with
+\[
+   \N\big(\det(p_x,p_y)\big)=a_xa_y\qquad (x\ne y).
+\]
+For $g\in\mathrm{GL}_2(K)$ write $g p_x=d_x p_{g(x)}$.
+The new label
+\[
+   a_{g(x)}=\frac{\sqrt{\N(\det g)}}{\N(d_x)}a_x
+\]
+proves invariance of admissibility under projectivities. The square
+root exists uniquely in $F$. For lists of length at least three, labels
+are unique if they exist: the ratios of two labelings multiply to one
+on each pair and hence are all one.
+
+The projective group acts sharply transitively on ordered triples of
+distinct points. Normalize the first three to $(\infty,0,1)$, all of
+whose labels must be one. Every additional label must also be one
+by adjacency to $\infty$. Thus the remaining points form an ordered
+clique in the graph on
+\[
+   U=\{x\in K:\N(x)=\N(x+1)=1\},\qquad
+   x\sim y\iff\N(x+y)=1.
+\]
+Let $M_s$ be the number of such lists of length $s-3$.
+For each normalized list there are $Q(Q-1)(Q+1)$ projectivities,
+and exactly the fraction $(Q+1-s)/(Q+1)$ send the entire list to
+finite points, by uniformity of the preimage of $\infty$.
+Distinct choices of a normalized list and such a map give distinct
+ordered affine lists, since the first three images recover the map.
+This proves the formula for $X_s$ in terms of $M_s$.
+
+\subsection{The local graph}
+Define $h(x)=(x+1)/x$, so $h^2(x)=1/(x+1)$ and $h^3(x)=x$.
+We use the familiar two Singer-type sets of norm solutions
+(cf.~\cite{BMRS, Singer}):
+\[
+ U_+=\{x:x^q=h(x)\},\qquad U_-=\{x:x^q=h^2(x)\}.
+\]
+In each set we take $x\ne 0,1$.
+Indeed, for $x\in U$ put $y=x^q$; then $x^{q^2}=1/(xy)$, and
+\[
+  0=(1+x)(1+y)(1+xy)+xy=(xy+x+1)(xy+y+1).
+\]
+Conversely each relation gives the three conjugates
+$x,h(x),h^2(x)$ in some order, and both norm equations follow.
+The respective polynomials $X^{q+1}+X+1$ and
+$X^{q+1}+X^q+1$ have no repeated roots and all their roots lie
+in $K$ by iterating the relation three times. Thus $|U_\pm|=q+1$.
+Their intersection consists of the roots of $X^2+X+1$ fixed by
+the $q$-power Frobenius and has size $r$. In particular $|U|=M_4$
+as claimed.
+
+For $x,y$ in the same set, taking the product over the three
+conjugates gives
+\[
+ \N(x+y)=\frac{(x+y)^3}{xy(1+x)(1+y)}.
+\]
+The condition $\N(x+y)=1$ thus reduces to
+$(y+x^2)(y^2+x)=0$. Both squaring and its inverse preserve each
+set. For $x,y$ in opposite sets, the product instead is
+\[
+ \N(x+y)=\frac{(x+y)(xy+y+1)(xy+x+1)}
+                  {xy(1+x)(1+y)}.
+\]
+Set $a(x)=(x^3+x^2+1)/(x^2+x)$. Subtracting one in this last
+equation and collecting terms shows that adjacency is equivalent to
+\begin{equation}\label{eq:mixed}
+ a(y)=a(x)+1,\qquad\text{or equivalently}\qquad
+ y^3+a(x)y^2+(a(x)+1)y+1=0.
+\end{equation}
+Its three roots, with multiplicity, are
+$1+x$, $1/x$ and $x/(x+1)$, by direct multiplication. These are
+the conjugates of $1+x$. Translation by one interchanges the two
+sets, as is also seen by conjugating $h$ to $h^2$.
+
+For $x\in U$ outside their intersection, $x^2$ and $\sqrt{x}$ are
+distinct (else $x^3=1$) and are in the same set as $x$ only.
+Its three opposite-set neighbors are distinct because $1+x$ is not in
+$F$, and lie outside the intersection as well. If $x$ belongs to the
+intersection, all five expressions give the single neighbor $x^2$.
+Hence $M_5=5(2(q+1)-2r)+r$.
+
+Now consider any triangle in $U$, assigning one of the two signs to each
+vertex according to membership. Two vertices have the same sign, so
+write them as $x,x^2$ after interchanging them if necessary. If the third
+has that sign too, the three distinct vertices form a three-cycle of
+squaring: each vertex has only its successor and predecessor available.
+Thus $x^8=x$ and the three belong to $\F_8\setminus\F_2$.
+If the third has the opposite sign, \eqref{eq:mixed} forces
+$a(x)=a(x^2)=a(x)^2$. Hence $a(x)\in\F_2$ and $x$ is a root of
+$X^3+X^2+1$ or $X^3+X+1$. Both cubics are irreducible over $\F_2$.
+The opposite neighbor is also in $\F_8\setminus\F_2$ by the explicit
+formulas. Every clique of size at least three in $U$ is consequently
+contained in $\F_8\setminus\F_2$.
+
+If $3\mid e$ then $\F_8\subseteq F$, and $\N(x)=x^3\ne1$ for
+$x\in\F_8\setminus\F_2$. If $3\nmid e$ the conjugates of every
+nonzero element of $\F_8$ under the $q$-power map have product one,
+so all six elements belong to $U$ and are pairwise adjacent.
+This proves the formula for $M_s$ for $s\ge6$ and the upper bound.
+The unique subline assertion follows since any three distinct points
+determine a unique image of $\PP^1(\F_8)$: after normalization, the
+three preimages can themselves be normalized over $\F_8$.
+\hfill$\square$
+
+\section{A five-clique in odd characteristic}\label{sec:odd}
+Suppose $q$ is odd and $q\ge13$. The polynomial $X^{q+1}+X+1$
+has $q+1$ distinct roots, all in $K$: at a root
+$x^q=-(1+x)/x$, and this fractional transformation has order three.
+Its three iterates give $\N(x)=1$. Also $\N(-1-x)=1$, since
+$-1-x=xx^q$. Consequently there are at least $(q+1)/2$ unordered
+pairs $\{x,-1-x\}$ of norm-one elements, disjoint unless equal,
+with at most one singleton. Choose two nonsingleton pairs, represented
+by $u,w$. Choose a third root $z$ outside both pairs and outside any
+singleton. Put
+\[
+ X_1=(u+w+z+1)/2,\qquad X_2=u-X_1,\quad X_3=w-X_1,\quad X_4=z-X_1 .
+\]
+Each $X_i$ has slope $1/2$ or $-1/2$ in $z$, so avoiding at most four
+more root values ensures that all $X_i$ are nonzero. The six pair sums
+are $u,w,z,-1-u,-1-w,-1-z$ in some order; they are distinct, which
+also forces the $X_i$ to be distinct. They all have norm one.
+It follows directly that
+\[
+  (0,1),\qquad \big(1/X_i,\N(1/X_i)\big)\quad(1\le i\le4)
+\]
+span a $K_5$. This proves the claimed all-large-prime-powers
+containment without invoking a quasirandomness conjecture.
+
+\section{A characteristic-specific subgraph}
+The following answers the question immediately after Conjecture~4
+of~\cite{BMRS}, already posed in~\cite{Explore}. The parameter $t=4$
+is fixed. The difference is not confined to small fields.
+\begin{theorem}\label{th:characteristic}
+Let $J$ be the join of $K_4$ with six independent vertices.
+Then $J$ is absent from $\PN(q,4)$ for every power of two, but present
+for $q=11^j$ whenever $3\nmid j$.
+\end{theorem}
+\begin{proof}
+In characteristic two, normalize the first three vertices of a four-clique
+as in Section~2.1. The fourth vertex lies in $U$, and any common
+neighbor of the four vertices must map to a neighbor of that vertex
+in $U$. The maximum degree there is at most five.
+
+For the other direction, take $K_0=\F_{11}[T]/(T^3-T-7)$; the cubic
+has no root in $\F_{11}$. Write triples for coefficients in the
+basis $1,T,T^2$. Consider
+\[
+\begin{split}
+ C&=\{(10,0,0),(10,3,0),(7,6,9)\},\\
+ D&=\{(3,1,1),(8,6,2),(4,0,3),(1,4,4),(7,4,5),(2,8,8)\}.
+\end{split}
+\]
+For explicit verification, the norm of $(u,v,w)$ is
+\[
+ \det\begin{pmatrix}
+ u&7w&7v\\
+ v&u+w&v+7w\\
+ w&v&u+w
+ \end{pmatrix},
+\]
+the determinant of multiplication by $u+vT+wT^2$. In the order
+displayed the three-by-nine matrix of norms of sums $X+Y$,
+$X\in C,\ Y\in C\cup D$, is
+\[
+  \begin{pmatrix}
+   3&1&1&1&1&1&1&1&1\\
+   1&3&1&1&1&1&1&1&1\\
+   1&1&3&1&1&1&1&1&1
+  \end{pmatrix}.
+\]
+Thus $(0,1)$ together with $(1/X,\N(1/X))$ for $X\in C$ forms a
+four-clique with the six required common neighbors given by the same
+map on $D$. This is an ordinary subgraph statement; no condition
+is needed on edges within $D$. For $q=11^j$, $3\nmid j$, the
+$q$-power Frobenius permutes the three conjugate positions in $K_0$
+cyclically. Since $K_0\subseteq\F_{q^3}$, the norm to $\F_q$ on
+$K_0$ is unchanged, and the same certificate works.
+\end{proof}
+
+
+\section{The common neighbors of a four-clique}\label{sec:joins}
+
+The preceding arguments are elementary. For a stronger separation,
+let $J_j=K_4\vee\overline K_j$ for $0\le j\le6$. Thus $J_0=K_4$,
+$J_1=K_5$ and $J_6=J$. Each graph has the same random-graph
+prediction $q^{10}$.
+\begin{theorem}\label{th:joins}
+For every $0\le j\le6$, as $q$ grows through odd prime powers,
+\[
+   X_{J_j}=q^{10}+O(q^{19/2}).
+\]
+For $q=2^e$, with $r$ as in Theorem~\ref{th:cliques}, exactly
+\[
+  X_{J_j}=Q(Q-1)(Q-3-j)
+       \left[(2(q+1)-2r)\fall5j+r\fall1j\right].
+\]
+In particular $J_6$ occurs over every sufficiently large odd field
+and no even field. For a uniformly random ordered four-clique the
+count of common neighbors converges in law to the number of fixed
+points of a uniform permutation of six letters in odd characteristic,
+and to the constant five in characteristic two.
+\end{theorem}
+
+For the even formula, normalize the first three vertices as before,
+choose one $x\in U$ for the fourth and $j$ ordered distinct neighbors
+of $x$ in $U$. These choices determine all labels, and the same count
+of projectivities taking the list to finite points applies. There
+are $r$ choices of degree one, the others of degree five. For the
+distribution, the $j$-th falling factorial moment is $X_{J_j}/X_4$;
+the common degree is at most six. For a uniform permutation of six
+letters these moments are one for $0\le j\le6$, by counting ordered
+lists of fixed letters. The stated limits follow from the counts.
+
+It remains to prove the odd formula. The point is that the four
+anchors must themselves form a clique. Kravatskiy's prior unrestricted
+common-neighbor monodromy and $K_{t,s}$ counts \cite{Kra} do not impose
+the edges among these anchors. We use a row-constrained monodromy
+argument for this clique-conditioned family.
+
+\subsection{A constrained monodromy lemma}
+We work over an algebraically closed field $k$ of characteristic
+different from two. We use monodromy in the sense of finite \'etale
+covers, on the open of distinct solutions. Pullback to any connected
+base can only give a subgroup, with fibers identified at a common
+geometric point \cite[Tag~0BND]{Stacks}. On a normal integral base one
+can equivalently use the Galois action on the geometric generic fiber.
+
+\begin{lemma}\label{lem:constrained}
+Let $d\ge3$ and $\alpha,\beta\in k^\times$ with
+$\alpha\ne(-1)^d\beta$. Let $B$ parameterize arrays
+$c=(c_{ij})_{1\le i,j\le d}$ with pairwise distinct entries in each
+column and $\prod_j c_{ij}=\alpha$ for every row. Then the equations
+\begin{equation}\label{eq:center}
+    \prod_{j=1}^d(z_j-c_{ij})=\beta,\qquad 1\le i\le d,
+\end{equation}
+have $d!$ simple solutions generically and their monodromy is the full
+symmetric group on these solutions.
+\end{lemma}
+
+\begin{proof}
+The base is a smooth open of a torus. Homogenize in $(\PP^1)^d$.
+A coordinate at infinity cannot kill a factor on the left. If any
+coordinate is infinite, the right sides vanish and each remaining
+coordinate can kill a factor in at most one row, an impossibility.
+Thus the family is projective and affine over $B$, hence finite. Each
+fiber is a proper intersection of $d$ divisors of multidegree
+$(1,\dots,1)$, of length $d!$ by the product of their classes. The
+cover is flat: locally the $d$ equations in a smooth relative
+$d$-space cut out a complete intersection of dimension $\dim B$;
+apply miracle flatness \cite[Tag~00R4]{Stacks}.
+
+\paragraph{A line of centers.}
+Put $a=(-1)^d\beta$ and $b=a-\alpha$, so $0,a,b$ are distinct.
+For a generic monic degree-$d$ polynomial $f$, let $\lambda_i$ be
+the ordered roots of $f-a$ and $\mu_j$ those of $f-b$. Take
+$c_{ij}=\lambda_i-\mu_j$. This belongs to $B$ since
+$\prod_j(\lambda_i-\mu_j)=a-b$. The monic polynomial
+$g(T)=\prod_j(T-z_j-\mu_j)$ must agree with $f$ at all $d$
+distinct $\lambda_i$, and conversely. Hence $g=f$, also
+scheme-theoretically by interpolation. The solutions are the
+$d!$ bijections from the coordinate positions to the roots of $f$,
+via $j\mapsto z_j+\mu_j$, and they are simple by the Vandermonde
+determinant.
+
+The permutations of the roots of $f$ still give all of $S_d$
+after the two sets of ordered roots have been adjoined. Indeed the
+generic polynomial has group $S_d$ by taking independent indeterminates
+as roots. Adjoining the two splitting fields leaves a normal subgroup.
+Choose a monic $f_0$ with one double root at $0$ and all $d-2$ other
+roots simple and nonzero, with both $f_0-a$ and $f_0-b$ separable.
+Such a choice is possible: scale the roots of any polynomial of the
+indicated multiplicities by a common factor so its finitely many
+critical values avoid $a,b$. Its derivative is not identically zero.
+Over the completed coefficient space at $f_0$ the two shifted
+polynomials split by Hensel's lemma. The remaining quadratic factor
+of $f$ at the double root has discriminant of order one: vary the
+constant term alone, so the quadratic's constant term varies to
+first order, its linear coefficient vanishes at the origin and
+$2\ne0$. Thus over the fraction field of this completion there
+is a single transposition of the roots of $f$. A normal subgroup
+of $S_d$ containing a transposition is $S_d$.
+
+\paragraph{Splitting the collisions.}
+At the center array $c^0$ given by $f_0$ (choose any orderings of the
+two shifted root lists), the solutions come in $d!/2$ double points,
+indexed by the distinct arrangements $u=(u_j)$ of the root multiset
+of $f_0$, where $z_j=u_j-\mu_j$. Indeed interpolation still applies
+and the two entries of the double root give the quadratic collision.
+More explicitly, the $d-2$ simple roots lift uniquely in a local
+factorization, and the remaining two positions have fixed sum and
+product. Over $R=\widehat{\mathcal O}_{B,c^0}$, the finite flat
+algebra therefore splits into rank-two factors by Hensel's lemma
+\cite[Tag~03QD]{Stacks}. Each is $R[w]/(w^2-D_u)$ with $D_u$ in the
+maximal ideal: lift a generator of the special fiber and complete the
+square.
+
+We show that the $D_u$ have nonzero, pairwise nonproportional linear
+parts. The Jacobian in $z$ after dividing rows by $\beta$ is
+$(1/(u_j-\lambda_i))_{ij}$, a Cauchy matrix with one repeated
+column. Its rank is $d-1$. A left kernel vector $h$ can be chosen
+the same for every arrangement, and has no zero entries, since
+deleting a row and one repeated column gives an invertible Cauchy
+matrix. A tangent variation $\delta c$ satisfies
+$\sum_j\delta c_{ij}/(\lambda_i-\mu_j)=0$ for every $i$.
+The linearized equations in $\delta z$ are solvable exactly when
+\[
+       L_u(\delta c)=\sum_i h_i\sum_j
+                \frac{\delta c_{ij}}{\lambda_i-u_j}=0.
+\]
+By the quadratic description this is precisely the kernel of the
+linear part of $D_u$: a lift of the point over the dual numbers
+must have $w^2=0$.
+
+Suppose $L_u=\gamma L_v$ on the tangent space, where $\gamma=0$
+is allowed. Since the row variations are independent and $h_i\ne0$,
+the functions
+\[
+  G_j(T)=(T-\mu_j)\left(\frac1{T-u_j}
+                   -\frac{\gamma}{T-v_j}\right)
+\]
+have a common value at $T=\lambda_i$ for each $i$. They are therefore
+identical: their common denominator can be taken to be the product
+of the $d-1$ distinct linear factors of $f_0$, with numerator degrees
+at most $d-1$. For any simple root $\xi$ of $f_0$, if its positions
+in $u$ and $v$ differ, then $G_j$ at its position in $u$ has a pole
+at $\xi$ and a third position has none. This is impossible since
+$\mu_j\ne\xi$ and $d\ge3$. Thus $u=v$, and a simple root likewise
+forces $\gamma=1$. This proves the assertion.
+
+As $R$ is a power series ring, the $D_u$ generate distinct prime
+ideals of height one, and their square classes in $\operatorname{Frac}R$
+are independent by their valuations. Hence monodromy over this
+field contains the transposition within each of the $d!/2$ pairs
+individually.
+
+\paragraph{Putting the actions on the same fiber.}
+To make the identification explicit, let $S$ be the completed
+coefficient ring at $f_0$. The chosen orderings lift uniquely for
+$f-a,f-b$ over $S$. This gives a map $R\to S$ by the center formula.
+The generic point of $\operatorname{Spec}S$ is in the distinct-solution
+open by interpolation, so a geometric point over it can serve as base
+point both for the line-of-centers family and for the distinct-solution
+open of $\operatorname{Spec}R$. On the latter, the rank-two factors
+are still the pairs of solutions reducing to the same $u$. By Hensel
+factorization in $S$, each is the pair of bijections differing by
+interchange of the two roots specializing to zero. The individual
+swaps found over $\operatorname{Frac}R$ are valid with this base point
+as well: the distinct-solution open of $\operatorname{Spec}R$ is
+connected, and transport preserves every one of its rank-two factors.
+On the other hand the field of the generic coefficients with the two
+shifted root lists adjoined embeds in $\operatorname{Frac}S$. Its
+$S_d$ action, permuting root names, thus acts on this same marked
+fiber through the monodromy over $B$.
+
+Conjugation supplies the individual transposition between any two
+bijections differing by a swap of two names. These are the edge
+transpositions of a connected graph on all bijections, and so they
+generate the full symmetric group.
+\end{proof}
+
+\subsection{The four-clique base in odd characteristic}
+Let $q$ be odd. For an ordered four-clique $(A,a),(A_i,a_i)$,
+$1\le i\le3$, put
+\[
+  s=2A,\qquad x_i=(A+A_i)^{-1},\qquad u_i=1-sx_i,
+  \qquad \rho=a^{-2}.
+\]
+All four first coordinates are distinct since any two have a
+common neighbor. Each $x_i$ is defined by adjacency and
+$a_i=1/(a\N(x_i))$. The other three edges become
+\[
+  \N(W_i)=\rho,\qquad
+  W_i=x_l+x_m-sx_l x_m,\qquad\{i,l,m\}=\{1,2,3\}.
+\]
+A common neighbor $(Y,b')$ has $T=(Y+A)^{-1}$,
+$b'=1/(a\N(T))$ and
+\begin{equation}\label{eq:k4extension}
+     \N(x_i+u_iT)=\rho,\qquad i=1,2,3.
+\end{equation}
+
+Regard elements of $K$ as triples over $F$ in a fixed basis. To analyze
+the geometry pass to $k=\overline F$; the algebra $K\otimes_F k$
+splits as $k^3$, with componentwise operations and norm the product.
+Take as base $\mathcal B$ the variety of $(s,a,x_1,x_2,x_3)$ with
+$a\ne0$, $\N(W_i)=\rho$, each $u_i$ invertible, and each $x_l-x_m$
+invertible for $l\ne m$. We allow $x_i$ itself to be noninvertible
+for now.
+
+The base is smooth and geometrically irreducible of dimension ten.
+Indeed the map to $(s,a,W_1,W_2,W_3)$, subject to the same three
+norm conditions, is \'etale: in each split coordinate its Jacobian
+determinant in the three $x$ variables is $2u_1u_2u_3$ in that
+coordinate. The target is a product of an affine three-space and a
+seven-dimensional torus. Every component therefore dominates it.
+Over the function field of this split target, using
+\[
+  1-sW_i=u_lu_m,\qquad
+  u_1^2=\frac{(1-sW_2)(1-sW_3)}{1-sW_1},
+\]
+one square root in each of the three split coordinates determines all
+variables. These three square classes are independent, since the
+three coordinates of $s$ are independent indeterminates and in
+coordinate $r$ the divisor $1-s_r W_{1r}=0$ gives an odd valuation
+only in the $r$-th expression. The generic $W_{ir}$ for different
+$i$ are distinct. Hence the generic fiber is the spectrum of a
+field of degree eight, proving the claim.
+
+The family \eqref{eq:k4extension} is finite flat of degree six by the
+same argument as in Lemma~\ref{lem:constrained}; its three centers
+$-x_i/u_i$ are coordinatewise distinct since
+$x_i u_l-x_l u_i=x_i-x_l$. On the subfamily $s=0$, $a=1$, the
+$W_i$ are arbitrary unit-norm rows with entries distinct down each
+column. In fact
+\[
+ x_i=\tfrac12(W_1+W_2+W_3)-W_i,\qquad
+ z=T+\tfrac12(W_1+W_2+W_3)
+\]
+turns \eqref{eq:k4extension} into
+$\prod_{r=1}^3(z_r-W_{ir})=1$. The hypothesis of
+Lemma~\ref{lem:constrained} is $1\ne-1$. Thus this subfamily already
+has geometric monodromy $S_6$, and so does the full family.
+
+\subsection{Returning to rational points}
+Over the open of six simple solutions, the cover of $j$ ordered
+distinct solutions is geometrically connected by the $S_6$ action,
+hence geometrically irreducible by smoothness. In particular there
+is no constant-field obstruction; the arithmetic permutation group
+also equals $S_6$. The split coordinates were used only to prove
+geometric statements.
+
+For counting, impose also that each $x_i$ is invertible, and for
+each of the $j$ solutions require $T$, $T-x_i$ and $1-sT$ invertible
+for all applicable $i$. These are exactly the conditions over $F$
+to reconstruct distinct vertices by the displayed formulas. The
+first restriction is generically satisfied (for instance on $s=0$
+the formulas with generic $W_i$ make each $x_i$ invertible).
+To see that the others do not remove the generic fiber, if any
+solution has a particular coordinate zero or equal to that of
+$x_i$ or $1/s$, then by transitivity the same coordinate would be
+fixed for all six geometric solutions. This is impossible generically:
+on $s=0$, $a=1$ the line-of-centers example with distinct roots
+has three distinct values in each coordinate. Equality of that
+coordinate across all sheets is a closed condition on the
+simple-solution open (or check the coordinate function modulo scalars
+in the finite locally free algebra).
+
+Equivalently, take the variety given by the base equations and the
+$j$ copies of \eqref{eq:k4extension}, removing the forbidden loci
+and pairwise diagonals but not requiring simplicity. It has exactly
+one geometric component of dimension ten: the ordered cover is
+generically irreducible as above, and all fibers even before removal
+have at most six choices per entry. Every component over a proper
+closed subset of the base has dimension at most nine. All equations
+and exclusions in an $F$-basis have bounded number and degree,
+independently of $q$. By the bounded-degree Lang--Weil estimate
+\cite{LW} (taking closures and charging lower-dimensional sets by
+degree), there are $q^{10}+O(q^{19/2})$ rational points, uniformly
+in odd characteristic. These count the labeled copies of $J_j$.
+\hfill$\square$
+
+
+\section{The sharp clique bound in arbitrary dimension}
+\label{sec:arbitrary}
+In this section, fix $d\ge2$, set $K=\F_{q^d}$, $F=\F_q$,
+$Q=q^d$, $\N=\N_{K/F}$, and use the graph $\PN(q,d+1)$, defined
+as before by $\N(x+y)=ab$ on $K\times F^\times$. Write
+\[
+          M=2^d,\qquad n=M+1,\qquad m=M/2.
+\]
+A clique is called \emph{oriented} if, for some
+$1\le j<d$ coprime to $d$ and $g\in\PGL_2(K)$, all its first
+coordinates satisfy
+\begin{equation}\label{eq:general}
+                 x^{q^j}=g(x^2).
+\end{equation}
+\begin{theorem}\label{th:general}
+The clique number of $\PN(q,d+1)$ is at most $2^d+1$. Every
+clique meeting this bound is oriented, with a unique pair $(j,g)$.
+\begin{itemize}
+\item For odd $q$ the number of labeled $n$-cliques is
+$\varphi(d)q^{3d}+O_d(q^{3d-1/2})$. In particular the bound is
+sharp for every sufficiently large odd prime power.
+\item For $q=2^e$ the bound is attained exactly when $e>1$ and
+$\gcd(e,d)=1$. In that case the first coordinates of the largest
+cliques are precisely the projective $\F_M$-sublines avoiding
+infinity, each with a unique labeling by elements of $F^\times$.
+The number of labeled $n$-cliques is
+\[
+                     \frac{Q(Q-1)(Q-M)}{M(M-1)(M+1)}\, n!.
+\]
+\end{itemize}
+\end{theorem}
+
+The mechanism is a rank bound with rigidity in the equality case.
+An omitted coordinate gives an evaluation space with minimal growth
+under multiplication by $x^2$. An interpolation identity then forces
+the remaining coordinate degrees to be distinct powers of two.
+
+\subsection{The rank bound, including isotropic vertices}
+Let $(x_i,a_i)$ be the vertices of a clique of size at least three.
+The $x_i$ are distinct by the common-neighbor condition. The
+$x_i^2$ are also distinct, since $x_i+x_h\ne0$ for $i\ne h$.
+Form the $M$-vector
+\[
+        v_i=\left(\prod_{\ell\in S}x_i^{q^\ell}\right)_
+                     {S\subseteq\{0,\ldots,d-1\}}
+\]
+and let $J$ be the permutation matrix taking each subset to its
+complement. Then $v_i^{\mathsf T}Jv_h=\N(x_i+x_h)$. Hence
+$w_i=(v_i,a_i)$ are mutually orthogonal for
+$L=\operatorname{diag}(J,-1)$, with self-products
+$\Delta_i=\N(2x_i)-a_i^2$.
+
+\begin{lemma}\label{lem:independent}
+The $w_i$ are independent, and the clique size plus the number of
+indices with $\Delta_i=0$ is at most $n$.
+\end{lemma}
+\begin{proof}
+A dependence involves only the indices with $\Delta_i=0$,
+called isotropic. These can occur only in odd characteristic, and
+then have $x_i\ne0$. For the isotropic indices form the vectors
+$v_i'$ obtained by omitting the factor indexed by $0$, that is,
+retaining only subsets not containing $0$. Their Gram matrix with
+the corresponding complementation pairing is
+\[
+ \left(\prod_{\ell=1}^{d-1}(x_i^{q^\ell}+x_h^{q^\ell})\right)_{i,h}
+                   =\left(\frac{a_i a_h}{x_i+x_h}\right)_{i,h},
+\]
+\emph{including the diagonal}. This scaled Cauchy matrix is
+nonsingular since the $x_i$ are distinct and all sums are nonzero.
+Thus the isotropic vectors are independent even after projection.
+The dimension bound follows since their span lies in the orthogonal
+complement of the span of all the $w_i$.
+\end{proof}
+
+\subsection{Omitting a coordinate}
+Suppose now there are $n$ vertices. The $w_i$ are an orthogonal
+basis with $\Delta_i\ne0$. Inverting their Gram identity gives
+\[
+       \sum_i \Delta_i^{-1} v_i v_i^{\mathsf T}=J.
+\]
+Let $U\subset K^n$ be the row space of the matrix with columns
+$v_i'$, and $D=\operatorname{diag}(x_i^2)$. Then $\dim U=m$,
+$\boldsymbol1\in U$, and for the nondegenerate pairing with weights
+$\Delta_i^{-1}$,
+\[
+                        U+DU\subseteq U^\perp .
+\]
+Indeed the row pairs omitting coordinate $0$ in both factors,
+or containing $0$ in both factors, are never complementary.
+Since $\dim U^\perp=m+1$, $U$ grows by at most one under $D$.
+It contains no nonzero $D$-invariant subspace, for otherwise it
+would contain a coordinate vector by the distinct diagonal entries,
+contradicting total isotropy.
+
+Consequently
+\begin{equation}\label{eq:rs}
+ U=\left\{\bigl(u_i P(x_i^2)\bigr)_i:\deg P<m\right\}
+\end{equation}
+for some $u_i\ne 0$. To see this, put
+$U_r=\{w:D^a w\in U,\ 0\le a\le r\}$. We have
+$\dim U_1=m-1$, and $D$ induces injections
+$U_r/U_{r+1}\to U_{r-1}/U_r$ for $r\ge1$. The dimensions therefore
+drop by one at each step until zero, since an earlier equality
+would give an invariant subspace. For nonzero $u\in U_{m-1}$ the
+vectors $u,Du,\ldots,D^{m-1}u$ form a basis, again by the absence
+of invariant subspaces. All coordinates of $u$ are nonzero since
+$\boldsymbol1\in U$.
+
+Let $P_S$ denote the polynomial in \eqref{eq:rs} for each row,
+$S\subseteq\{1,\ldots,d-1\}$. The identities
+\[
+        P_{S\cup\{\ell\}}P_\varnothing=P_S P_{\{\ell\}}
+                       \qquad(\ell\notin S)
+\]
+hold as polynomials: they hold at $n$ distinct arguments and the
+degree is at most $2m-2$. Write
+$g_\ell=P_{\{\ell\}}/P_\varnothing=A_\ell/B_\ell$ in lowest
+terms and $r_\ell=\deg g_\ell$ as a rational map. In particular
+\[
+                 x_i^{q^\ell}=g_\ell(x_i^2),\qquad r_\ell>0 .
+\]
+Since all products $P_\varnothing\prod_{\ell\in S}g_\ell$ are
+polynomial, $P_\varnothing$ is divisible by $\prod_\ell B_\ell$:
+for each irreducible factor use the subset of denominators divisible
+by it. The quotient divides every $P_S$, hence is constant because
+the rows span all polynomials of degree less than $m$. Taking the
+largest of their degrees gives
+\begin{equation}\label{eq:digits}
+                   \sum_{\ell=1}^{d-1}r_\ell=m-1.
+\end{equation}
+
+\subsection{The B\'ezoutian identity}
+Put
+\[
+ R(T,U)=\prod_{\ell=1}^{d-1}
+ \left(A_\ell(T)B_\ell(U)+B_\ell(T)A_\ell(U)\right),\qquad
+ b_i=a_i\prod_\ell B_\ell(x_i^2).
+\]
+Each $b_i$ is nonzero. The clique identity gives
+\[
+              (x_i+x_h)R(x_i^2,x_h^2)=b_i b_h\qquad(i\ne h).
+\]
+Let $P(X)=\prod_i(X-x_i)$ and let $B(X)$ have degree at most
+$n-1$ and values $B(x_i)=b_i$. Write $\lambda=[X^{n-1}]B$.
+Interpolation gives the identity
+\begin{equation}\label{eq:bez}
+ (X+Y)R(X^2,Y^2)
+ =B(X)B(Y)-\lambda\frac{P(X)B(Y)-B(X)P(Y)}{X-Y}.
+\end{equation}
+Indeed both sides have degree at most $n-2$ in each variable, by
+\eqref{eq:digits} on the left and cancellation on the right.
+They agree off the diagonal of the interpolation grid, hence first
+for each $Y=x_h$ and then identically.
+
+Setting $Y=-X$ shows $\lambda\ne0$ and
+$\lambda P(X)/B(X)-X\in K(X^2)$. In odd characteristic this is
+invariance under $X\mapsto-X$; in characteristic two the diagonal
+specialization gives $(\lambda P/B)'=1$, so the difference has
+zero derivative. Since $P,B$ are coprime, there are coprime
+polynomials $D_0,E_0$ with
+\[
+ B(X)=D_0(X^2),\qquad
+ \lambda P(X)=X D_0(X^2)+E_0(X^2),\qquad
+ \deg D_0=m,\quad\deg E_0\le m.
+\]
+Substitution into \eqref{eq:bez} gives
+\begin{equation}\label{eq:bezkernel}
+ (T-U)R(T,U)=D_0(T)E_0(U)-E_0(T)D_0(U).
+\end{equation}
+
+In particular every $r_\ell$ divides $m$. Here is a proof that
+also covers inseparability. Set $h=E_0/D_0$ and $z=g_\ell(T)$.
+In the polynomial ring $K(T)[U]$, reduce \eqref{eq:bezkernel}
+modulo $A_\ell(U)+zB_\ell(U)$, a polynomial of degree $r_\ell$
+whose coefficients lie in $K(z)$. It is coprime to $D_0(U)$
+since $z$ is transcendental and $A_\ell,B_\ell$ are coprime.
+The reduction gives $h(U)=h(T)$ in the quotient. But the
+remainder representing $h(U)$ already has coefficients in
+$K(z)$, by division over that field. Uniqueness of the remainder
+forces $h(T)\in K(z)$, as claimed by multiplicativity of degrees.
+
+Thus the $d-1$ positive terms in \eqref{eq:digits} are powers of
+two. Their sum $2^{d-1}-1$ has $d-1$ ones in binary, so no carrying
+is possible: the terms are $1,2,4,\ldots,2^{d-2}$ in some order.
+The unique degree-one term gives \eqref{eq:general}. No other
+projectivity can occur, since agreement with $g_\ell$ at all
+$n$ arguments forces equality by the degree bound. Iterating
+\eqref{eq:general} with its conjugates through $d/\gcd(j,d)$
+steps gives every $x_i$ as a fixed point of a rational map of
+degree $2^{d/\gcd(j,d)}$. Thus $\gcd(j,d)=1$.
+
+\subsection{Characteristic two}
+Write $q=2^e$. By taking the square root of
+\eqref{eq:general}, the automorphism $x\mapsto x^{2^{ej-1}}$
+agrees with a projectivity on the $n$ first coordinates.
+Normalize any three of these coordinates to $\infty,0,1$ by a
+projectivity. In the new coordinates the automorphism still agrees
+with a projectivity, which must now be the identity. All points
+therefore belong to the projective line over the fixed field,
+of size $2^{\gcd(ej-1,ed)}=2^{\gcd(ej-1,d)}$ as a field. Necessarily
+$d\mid ej-1$, so $\gcd(e,d)=1$ and the normalized set is the whole
+$\PP^1(\F_M)$. Also $e>1$ since the original set is finite in the
+affine chart and $Q\ge n$ is necessary.
+
+Conversely, for $\gcd(e,d)=1$ every nonzero element of $\F_M$
+has norm one, since the conjugates under $q$-powering run through
+the binary conjugates with multiplicities. Take a projectivity
+with matrix $\left(\begin{smallmatrix}a&b\\c&f\end{smallmatrix}\right)$
+of determinant $\delta$ mapping the subline away from infinity.
+Give the image of $[u:v]\in\PP^1(\F_M)$ the label
+$\sqrt{\N(\delta)}/\N(cu+fv)$. The difference formula for a
+projectivity proves adjacency; labels are independent of the chosen
+representatives and are unique since the characteristic is two.
+The sublines form one orbit under $\PGL_2(K)$ with stabilizer
+$\PGL_2(\F_M)$ by sharp three-transitivity. A proportion
+$(Q-M)/(Q+1)$ avoid infinity, by transitivity on points. This
+proves the stated count and existence for $e>1$.
+
+\subsection{Odd characteristic}
+Fix $j$ coprime to $d$ and put $\sigma=q^j$. Represent the map $g$
+by a matrix $\left(\begin{smallmatrix}a&b\\c&f\end{smallmatrix}\right)$
+of determinant $\delta$. For distinct solutions $x,y\in K$ of
+\eqref{eq:general}, we have
+\[
+ x^\sigma-y^\sigma=
+   \frac{\delta(x-y)(x+y)}{(cx^2+f)(cy^2+f)},\qquad
+ \N(x+y)=\frac{\N(cx^2+f)\N(cy^2+f)}{\N(\delta)}.
+\]
+For at least three such coordinates with clique labels, the ratios
+of the numerator factors to the labels have pairwise product
+$\N(\delta)$; thus they are equal and $\N(\delta)$ is a square.
+It follows that $\delta$ is a square in $K$ by
+$\N(\delta)^{(q-1)/2}=\delta^{(Q-1)/2}$. We may therefore use
+\begin{equation}\label{eq:orientation}
+      x^\sigma=\frac{ax^2+b}{cx^2+f},\qquad
+          \begin{pmatrix}a&b\\c&f\end{pmatrix}\in\mathrm{SL}_2(K).
+\end{equation}
+Conversely any list of distinct finite solutions gives a clique
+by using the labels $\N(cx^2+f)$, or their simultaneous negatives.
+For a fixed orientation and an ordered list of at least three
+coordinates, the projectivity is unique by interpolation (the
+squares are distinct). There are two determinant-one lifts and two
+simultaneous sign choices for the labels. For even $d$ both lifts
+give the same displayed label list; the equality here is
+of counts, not a canonical pairing of lifts with label choices.
+In particular the number of labeled
+cliques for this orientation equals the number of ordered solution
+lists with a determinant-one matrix. This argument applies in
+both parities of $d$.
+
+\begin{lemma}\label{lem:matrixcount}
+For any fixed $3\le s\le n$ and $j$ coprime to $d$,
+the number of ordered distinct $s$-solution lists with matrix in
+\eqref{eq:orientation} is $q^{3d}+O_d(q^{3d-1/2})$.
+\end{lemma}
+\begin{proof}
+In an $F$-basis of $K$, regard $x\mapsto x^\sigma$ as an $F$-linear
+automorphism. Over $k=\overline F$ the $d$ split coordinates are
+cyclically permuted. The matrix space becomes $\mathrm{SL}_2^d$
+and the equations on projective lines become
+\[
+                     x_{\ell+1}=g_\ell(x_\ell^2)
+                     \qquad(\ell\bmod d)
+\]
+after relabeling the coordinates. The $d$ matrices are independent
+on this geometric base. The first coordinate is a fixed point of
+a degree-$M$ rational map and the rest are determined. Thus there
+are $n$ projective solutions with multiplicity, as the fixed-point
+equation is a nonzero binary form of degree $n$.
+
+The geometric monodromy on these solutions is $S_n$. On the
+open of simple fibers this is a finite \'etale cover. It suffices
+to restrict to all maps but the last equal to the identity, giving
+$x=g(x^M)$. First let $g$ vary in $\PGL_2$. The action is doubly
+transitive since the incidence of ordered distinct solutions $x,y$
+is irreducible. Indeed $x^M\ne y^M$, and over the open of such pairs
+the maps taking $(x^M,y^M)$ to $(x,y)$ form a locally trivial family
+with fiber a one-dimensional torus, by normalization of both ordered
+pairs to $(0,\infty)$.
+
+To obtain a transposition in every odd characteristic, take
+\[
+              g(1+t)=1+\frac{t}{M+\theta t}.
+\]
+The fixed-point equation becomes
+\[
+      (x-1)^2\left(\theta A(x)-B(x)\right)=0,\qquad
+      A(x)=1+x+\cdots+x^{M-1},\qquad B(x)=\frac{A(x)-M}{x-1}.
+\]
+For generic $\theta$ the last factor has $M-1$ simple finite
+roots away from $1$. Indeed $A$ has $M-1$ simple roots, none shared
+with $B$, so $B/A$ has simple poles and is separable. Also $A(1)=M$
+is nonzero. Postcomposing $g$ with translation by an indeterminate
+$u$ changes the value at the double root to first order and leaves
+the determinant unchanged. Over $k((u))$, after a good constant
+choice of $\theta$, the simple roots lift and the quadratic factor
+has discriminant of valuation one. This also shows the simple open
+is nonempty. The transposition together with double transitivity
+gives $S_n$. Passing to $\mathrm{SL}_2$ leaves a normal subgroup
+of index at most two, still containing this transposition since the
+translation family lifts after a constant rescaling. Thus the group
+remains $S_n$, proving the claim on the full base.
+
+The ordered distinct $s$-solution cover on the simple open is
+therefore geometrically irreducible of dimension $3d$. Requiring
+all coordinates to be finite does not cut out the generic fiber:
+in the preceding specialization generic $g$ gives no fixed point
+at infinity. As above, nonsimple fibers have at most $n$ distinct
+solutions as well, so contribute only lower-dimensional pieces.
+In an $F$-basis the equations after clearing denominators and
+the exclusions have complexity bounded in terms of $d$. The
+Lang--Weil estimate \cite{LW} gives the result.
+\end{proof}
+Every $n$-clique has just one orientation, so summing over the
+$\varphi(d)$ choices of $j$ proves Theorem~\ref{th:general}.
+
+\section{The six-point threshold in odd characteristic}
+\label{sec:large}
+We return to $K=\F_{q^3}$ and $\PN(q,4)$. In odd characteristic every clique
+of size at least six has an orientation: on its first coordinates,
+one of the two generators of $\operatorname{Gal}(K/F)$ agrees with a
+fractional linear transformation of the squaring map. This rigidity
+places all four remaining clique counts on the same scale.
+\begin{theorem}\label{th:large}
+For odd $q$ and $6\le s\le9$,
+\[
+              X_s=2q^9+O(q^{17/2}).
+\]
+No clique has size greater than nine.
+\end{theorem}
+For comparison, the random-graph predictions at $s=6,7,8,9$ are
+$q^9,q^7,q^4,1$, respectively. Our proof of the rigidity statement
+is independent of the monodromy calculation in Section~5.
+
+\subsection{A six-point interpolation lemma}
+Suppose six vertices $(x_i,a_i)$, $1\le i\le6$, form a clique.
+Write $y_i=x_i^q$, $z_i=x_i^{q^2}$ and $P_i=(x_i,y_i,z_i)$.
+The $x_i$ are distinct since any pair has a common neighbor. The
+$x_i^2$ are distinct too, by the edge condition. For indeterminates
+$X,Y,Z$ put
+\[
+ R_i=(X+x_i)(Y+y_i)(Z+z_i),\qquad
+ d_i=R_i(P_i)-a_i^2 .
+\]
+The defining identities are $R_i(P_j)=a_i a_j$ for $i\ne j$. We
+allow $d_i=0$ throughout.
+
+\begin{lemma}\label{lem:rigid}
+There is a nonsingular fractional linear map $g$ over $K$ such that
+either $x_i^q=g(x_i^2)$ for all six indices, or
+$x_i^{q^2}=g(x_i^2)$ for all of them.
+\end{lemma}
+\begin{proof}
+We work over $k=\overline F$, retaining the conjugacy of the given
+points. Polynomials of degrees at most $e_1,e_2,e_3$ in the respective
+variables are called forms of degree $(e_1,e_2,e_3)$, homogenizing in
+each variable when working on the product of projective lines. Let
+$\Lambda$ take the coefficient of $XYZ$ in a form of degree $(2,2,2)$
+in the original affine coordinates. For any trilinear form $G$, that
+is, one of degree $(1,1,1)$, we have
+\[
+     \Lambda(R_i G)=G(P_i).
+\]
+
+\paragraph{Independence.}
+The six vectors $(R_i,a_i)$ in a nine-dimensional space are mutually
+orthogonal for the nondegenerate symmetric form
+$\Lambda(RG)-ab$ on $(R,a),(G,b)$. They are independent by
+Lemma~\ref{lem:independent}. Write $B$ for the four-by-six matrix
+with columns $(1,y_i,z_i,y_i z_i)^{\mathsf T}$ and $D_x$ for
+$\operatorname{diag}(x_i)$. Then $B$ has rank four on \emph{any}
+five columns. Otherwise the associated five pairs $(y_i,z_i)$
+lie on a curve of bidegree $(1,1)$. It must be the graph of a
+projectivity since both coordinates are distinct across the five
+points. By conjugacy all three coordinates are projectivities of
+the first. Restriction to this parametrization puts the five evaluation vectors,
+equivalently the five $R_i$, in a space of dimension at most four,
+since binary cubics have dimension four. By independence the span
+of the five $(R_i,a_i)$ then contains the pure last-coordinate vector.
+This contradicts orthogonality to the remaining vertex whose label
+is nonzero.
+
+\paragraph{Three bilinear forms.}
+Define
+\[
+ \mathcal V=\left\{F=\sum_i c_i R_i:\ \sum_i c_i a_i=0\right\}.
+\]
+It has dimension five by independence. Write $c_i(F)$ for the unique
+coefficients. Then
+\begin{equation}\label{eq:V}
+  F(P_i)=d_i c_i(F),\qquad
+  \Lambda(FG)=\sum_i c_i(F)G(P_i)
+\end{equation}
+for any trilinear $G$.
+We show that $\mathcal V$ contains both $L_x(Y,Z)$ and
+$XL_x(Y,Z)$ for a nonzero bilinear form $L_x$ with
+\begin{equation}\label{eq:coeff}
+ c_i(L_x)\ne0,\qquad c_i(XL_x)=x_i c_i(L_x)\quad(1\le i\le6).
+\end{equation}
+Let $J$ be the four-by-four matrix reversing the order of coordinates,
+$M=B^{\mathsf T}JB$, $D=\operatorname{diag}(d_i)$ and
+$a=(a_i)_i$. Then
+\[
+             D_x M+M D_x=D+aa^{\mathsf T}.
+\]
+Choose $0\ne w\in\ker B$ with $a^{\mathsf T}w=0$. This is possible
+since $\dim\ker B=2$. If $a\in\operatorname{im}B^{\mathsf T}$ the
+latter condition is automatic, so impose also $a^{\mathsf T}D_xw=0$.
+The displayed matrix identity gives
+\[
+    MD_xw=Dw,\qquad MD_x^2w=a(a^{\mathsf T}D_xw).
+\]
+If $a\notin\operatorname{im}B^{\mathsf T}$, the second equality
+itself forces $a^{\mathsf T}D_xw=0$. In all cases $BD_x^2w=0$,
+since $\ker M=\ker B$. The support of $w$ must have size six:
+otherwise $w,D_x^2w$ would give two independent dependencies on at
+most five columns, impossible by the five-column rank result.
+Here we used distinctness of the $x_i^2$ and that no column vanishes.
+It follows also that any four columns of $B$ are independent, as
+$w,D_x^2w$ form a kernel basis and no nonzero combination can have
+two zero entries.
+
+Now $\sum w_iR_i$ is independent of $X$ by $Bw=0$; call it $L_x$.
+The relation $BD_x^2w=0$ gives $\sum x_iw_iR_i=XL_x$,
+proving \eqref{eq:coeff}. The construction is over $K$. Take the two
+conjugate forms $L_y(Z,X),L_z(X,Y)$ by cyclically permuting variables
+and raising coefficients to the $q$-th power. They satisfy the
+corresponding assertions.
+
+\paragraph{A twisted diagonal.}
+The three bilinear forms have rank two. Suppose instead that $L_x$
+is a product of one linear form in each of $Y,Z$. By conjugacy
+the same is true cyclically. If the two linear forms used at one
+coordinate are not proportional, this holds at each coordinate.
+Choosing them as coordinate functions, the six forms $L_x,XL_x$
+and their cyclic counterparts span six different monomials in
+homogeneous coordinates: for example, with
+$L_x=Y_0Z_1$, $L_y=Z_0X_1$, $L_z=X_0Y_1$, each is multiplied
+by either coordinate in the omitted factor. This contradicts
+$\dim\mathcal V=5$.
+
+In the remaining rank-one case the common vanishing points of the
+linear factors give a point $P$ whose coordinates form a conjugate
+triple, allowing infinity. All six forms vanish to order at least
+two at $P$; they span the four-dimensional space of trilinear forms
+vanishing to that order (use coordinates centered at $P$).
+Consequently the first jets, meaning values and first partial
+derivatives at $P$, of all $R_i/a_i$ lie in an affine line:
+their differences belong to $\mathcal V$, whose image on jets has
+dimension at most one. At least five $R_i$ do not vanish at $P$,
+since the exceptional index, if any, must be the same in all three
+coordinates by conjugacy. Normalize the jets by their values. They
+now lie on a projective line in the value-one chart, since their
+linear span has dimension at most two. Each derivative divided by
+the value is a projectivity of the corresponding coordinate of $P_i$:
+for the first it is $1/(X(P)+x_i)$ at a finite coordinate and $x_i$
+at infinity, using the standard local trivializations. Hence the
+$Y,Z$ coordinates of these five points are related by a
+projectivity, again contradicting the rank of $B$.
+
+Thus we may change projective coordinates to make the first two
+equations $L_x=L_y=0$ read $Y=Z$ and $X=Z$. Their products with
+the two linear forms in the omitted coordinate span the full
+four-dimensional kernel of restriction from trilinear forms to
+the diagonal, by direct inspection. Since $\dim\mathcal V=5$,
+$L_z$ vanishes identically on the diagonal too: otherwise its two
+products would restrict to independent cubics. In these coordinates
+$\mathcal V$ is exactly the space of trilinear forms whose diagonal
+restriction is a scalar multiple of one nonzero binary cubic $h$.
+Denote by $D_0$ its degree-three zero divisor on the diagonal,
+keeping multiplicities. We may choose the common diagonal parameter
+so every point of $D_0$ and all the anchor coordinates are finite
+in these new charts.
+
+If $d_i=0$, \eqref{eq:V} puts $P_i$ in $D_0$. If $d_i\ne0$,
+\eqref{eq:coeff} gives $L_x(P_i)\ne0$, so $(y_i,z_i)$ is off
+the projected diagonal.
+
+\paragraph{The moment relations at isotropic points.}
+We spell out this step since simply dividing by every $d_i$
+would lose cliques. Every $(2,2,2)$ form $P$ vanishing on $D_0$
+is a sum of products $FG$ with $F\in\mathcal V$ and $G$ trilinear.
+Indeed on the diagonal the degree-six restriction is $h$ times a
+cubic, and any cubic is the restriction of a trilinear form. After
+subtracting one such product it suffices to treat the kernel of
+diagonal restriction. In the normalized coordinates this kernel is
+spanned by differences of monomials with the same total degree.
+Transfer one exponent at a time between variables, staying within
+the individual bound two. Each difference for a single transfer is
+divisible by one of $X-Y,Y-Z,Z-X$ with quotient of individual
+degrees at most one in those two variables, at most two in the
+third. Splitting off a linear factor in the third variable as needed
+gives the assertion.
+
+For an isotropic index $i$, let $\mathcal I_i$ be the local ideal of
+$D_0$ at $P_i$ and $\mathfrak m_i$ the maximal ideal there. We take
+local polynomial representatives in the \emph{original} affine
+coordinates, so products and values at $P_i$ have their original
+meaning. The quotient $\mathcal I_i/\mathfrak m_i\mathcal I_i$ has
+dimension three: in normalized local coordinates it has basis given
+by two coordinate differences and $(Z-t_i)^{m_i}$, where $t_i$
+is the diagonal parameter and $m_i$ its multiplicity in $h$.
+The map from $\mathcal V$ onto this quotient is surjective: use the
+two diagonal equations and a form restricting to $h$. Its kernel
+has dimension two, and is spanned in the original coordinates by
+\[
+                  (X-x_i)L_x,\qquad (Y-y_i)L_y.
+\]
+These forms lie in the kernel and are independent since the
+irreducible bilinear factors are distinct. By \eqref{eq:coeff} and
+its conjugate, $c_i$ kills both. Thus $c_i$ factors through a linear
+functional $\psi_i$ on the local quotient. In particular
+$\psi_i(FG)=c_i(F)G(P_i)$, as $G-G(P_i)\in\mathfrak m_i$.
+
+Using \eqref{eq:V} on the products just established, we have proved
+for every $(2,2,2)$ form $P$ vanishing on $D_0$ that
+\begin{equation}\label{eq:resid}
+ \Lambda(P)=
+ \sum_{d_i\ne0}\frac{P(P_i)}{d_i}+\sum_{d_i=0}\psi_i(P).
+\end{equation}
+
+\paragraph{A pencil on two projective lines.}
+Write $D'$ for the projection of $D_0$ to the $Y,Z$ pair. It is a
+degree-three divisor on the smooth curve $L_x=0$. For a $(2,2)$ form
+$Q(Y,Z)$ vanishing on $D'$, set
+\[
+    \eta_i(Q)=
+    \begin{cases}
+       Q(y_i,z_i)/d_i,&d_i\ne0,\\
+       \psi_i(Q),&d_i=0 .
+    \end{cases}
+\]
+These use the original polynomial coordinates; $Q$ and $X^jQ$
+for $j=0,1,2$ vanish on $D_0$ upon homogenization. Applying
+\eqref{eq:resid} gives
+\begin{equation}\label{eq:moments}
+  0=\sum_i\eta_i(Q),\qquad
+  0=\sum_i x_i^2\eta_i(Q),\qquad
+  [YZ]Q=\sum_i x_i\eta_i(Q).
+\end{equation}
+The first two relations are independent on the six outputs, so
+$Q\mapsto(\eta_i(Q))$ has rank at most four on a space of dimension
+at least $9-3=6$. Choose two independent $Q_1,Q_2$ in its kernel.
+Both have vanishing $YZ$ coefficient and vanish at all six projected
+points.
+
+We claim these two forms must have a common factor. Otherwise
+their intersection number on $\PP^1\times\PP^1$ would be eight.
+There are the nonisotropic points off $L_x=0$, and the divisor
+$D'$ on it, already contributing their full lengths. At each
+isotropic point the local intersection multiplicity exceeds its
+multiplicity in $D'$ by at least one. Indeed if $\mathcal I'_i$ is
+the local ideal of $D'$ there, then $\psi_i$ restricts to a
+functional on $\mathcal I'_i/\mathfrak m'_i\mathcal I'_i$
+by viewing functions of $Y,Z$ as functions on the threefold.
+This functional is nonzero since $\psi_i(L_x)=c_i(L_x)\ne0$.
+As it kills $Q_1,Q_2$, their local ideal is strictly smaller than
+$\mathcal I'_i$, proving the multiplicity assertion by lengths of
+the local quotients. The total is at least $6+3=9$, a contradiction.
+
+No four of the projected points lie on a $(1,1)$ curve, by
+four-column independence of $B$. A greatest common divisor of
+bidegree $(1,1)$ would therefore cover at most three points, leaving
+at least three for the residual pair of $(1,1)$ forms, whose
+intersection number is only two. A greatest common divisor supported
+on fibers of just one projection, of degree $d=1$ or $2$, covers
+at most $d$ points and the residual intersection number is $4(2-d)$,
+again insufficient. Thus the greatest common divisor has bidegree
+$(1,2)$ or $(2,1)$. The residual linear forms in one variable have
+no common zero and span all such forms. For bidegree $(1,2)$,
+call the divisor equation $H(Y,Z)$. Both $H$ and $YH$ have zero
+$YZ$ coefficient, so $H$ has the shape
+\[
+                 A+BY+CZ^2+EYZ^2.
+\]
+It vanishes at all six points and expresses $Y$ as a projectivity of
+$Z^2$; a singular coefficient matrix would cover at most three points
+on fibers. The other bidegree gives the reverse relation. The
+projectivity is defined over $K$ by interpolation on three points,
+and conjugating gives the asserted alternatives.
+\end{proof}
+
+\subsection{From orientations to matrices}
+For a clique of size at least six the orientation is unique. Indeed,
+agreement on even five points between $x^q=g(x^2)$ and
+$x^{q^2}=g'(x^2)$ would make a degree-four rational map and a
+degree-two one agree there. More precisely, in the variable $t=x^2$
+the maps $g^{(q)}(g(t)^2)$ and $g'(t)$ have degrees two and one,
+respectively, where the superscript acts on coefficients; they cannot
+agree at four distinct $t$. By applying Lemma~\ref{lem:rigid} to
+six-subsets with five common members, and interpolating, one orientation
+and one projectivity work on the entire clique.
+
+For either orientation the labeling argument in
+Section~\ref{sec:arbitrary} counts the labeled $s$-cliques by their
+ordered solution lists with matrix in \eqref{eq:orientation}.
+Thus Lemma~\ref{lem:matrixcount} gives the count $q^9+O(q^{17/2})$
+for each orientation. Combining the two disjoint counts and applying
+the upper bound in Theorem~\ref{th:general} proves
+Theorem~\ref{th:large}. \hfill$\square$
+
+\section{The exact clique number}
+\label{sec:exact}
+The cutoff implicit in the preceding asymptotic can be removed.
+\begin{theorem}\label{th:exact}
+For every prime power $q$,
+\[
+ \omega(\PN(q,4))=
+ \begin{cases}
+   8& q=2,\\
+   5& q=3\ \text{or}\ q=2^{3m}\text{ with }m\ge1,\\
+   7& q=5,\\
+   9&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The even case is Theorem~\ref{th:cliques}. For odd $q\ge 7$ it
+suffices to exhibit nine distinct finite solutions to a single
+equation \eqref{eq:orientation}. We do this first for $q\ge1369$.
+The idea is to make Frobenius act on two period-three orbits of a
+quadratic polynomial, in the same direction on each. For background
+on the classical period-three parametrization see \cite{MR}; we give
+the identities needed here.
+
+\smallskip
+\noindent\emph{A simultaneous twist.}
+Set
+\[
+ \tau(t)=1-1/t,\quad
+ \pi(t)=\frac{-t^3+3t-1}{2t(t-1)},\quad
+ s'=-1-s,\quad c=-s^2-s-2,\quad D=1-4c.
+\]
+Thus $c$ is unchanged on interchanging $s,s'$. The map $\pi$ is the
+cyclic quotient of degree three by $\tau$, since $\pi\tau=\pi$ and
+$\tau$ has order three. A finite fiber is given by
+\[
+       t^3+2st^2-(2s+3)t+1=0.
+\]
+Its discriminant is $(4s^2+6s+9)^2$; infinity has three distinct
+preimages. Consider the smooth projective curve given by normalizing
+\[
+             \pi(t)=s,\quad \pi(u)=s',\quad w^2=D.
+\]
+It is geometrically irreducible. Indeed the two geometric cyclic
+cubic extensions of $k(s)$ have different branch sets: one uses
+$4s^2+6s+9$, the other $4s^2+2s+7$. These sets differ even in
+characteristic three, when each is a singleton. Hence the extensions
+are linearly disjoint. Moreover $D=4s^2+4s+9$ has two simple roots
+and so remains nonsquare in the compositum of odd degree. Before
+adjoining $w$ we have the normalization of a curve of bidegree
+$(3,3)$ in $\PP^1\times\PP^1$, of genus at most four. The double
+cover has at most $18$ branch points, all over the roots of $D$,
+since poles have even order. Riemann--Hurwitz gives genus at most
+$2\cdot4-1+18/2=16$.
+
+Twist by simultaneous application of $\tau^{-1}$ to $t,u$, fixing
+$s,w$. Explicitly, this automorphism is defined over $F$ and has
+order three, so composing it with arithmetic Frobenius gives a
+descent datum through $K/F$. By finite Galois descent and the
+Hasse--Weil bound, at least $q+1-32\sqrt q$ geometric points satisfy
+\[
+             t^q=\tau(t),\quad u^q=\tau(u),\quad s,w\in\PP^1(F)
+\]
+in projective coordinates. Exclude $s=\infty$
+and the zeros of $D,c,2s+1$ and the two branch polynomials. At most
+ten fibers of degree $18$ are lost, whereas the lower bound is at
+least $186$ for $q\ge1369$.
+
+For a remaining point, $x=t+s$ satisfies
+\[
+        x^q=s+\tau(t)=x^2+c
+\]
+by the cubic identity. This gives a three-cycle in $K$ of trace
+$s$, since the three conjugates of $t$ sum to $-2s$. Similarly
+$u+s'$ gives a disjoint three-cycle of trace $s'$. Add the two
+distinct fixed points in $F$ of $x\mapsto x^2+c$ and the point
+at infinity. None of these nine points is zero. Taking reciprocals
+yields the desired finite solutions of $X^q=X^2/(1+cX^2)$,
+whose matrix has determinant one.
+
+\smallskip
+\noindent\emph{Finite verification.}
+For reproducibility we describe a second, low-degree certificate
+for the $234$ odd prime powers $7\le q<1369$. Choose three distinct
+elements $1,x,y$ of $F$, with elementary symmetric functions
+$e,h,b$ in order. Write
+\[
+ \delta=eh-b,\qquad f(T)=\frac{eT^2+b}{T^2+h}.
+\]
+Skip $\delta=0$. Starting with $(P_0,Q_0)=(T,1)$ form
+\[
+ P_{j+1}=eP_j^2+bQ_j^2,\qquad Q_{j+1}=P_j^2+hQ_j^2,\qquad
+ H=TQ_3-P_3.
+\]
+The certificate is
+\[
+ \deg H=9,\qquad \gcd(H,H')=1,\qquad
+                H\mid T^qQ_i-P_i\quad(i=1\text{ or }2).
+\]
+Indeed each root $z$ then satisfies $f^{\circ3}(z)=z$ and
+$z^q=f^{\circ i}(z)$, so $z\in K$ and $z^{q^i}=f(z)$.
+There are no indeterminacies because $f$ defines a morphism and
+the iterated pairs are coprime. For $X=\delta z$, the equation
+for $X^{q^i}$ has determinant-one matrix
+$\left(\begin{smallmatrix} e/\delta&\delta b\\
+\delta^{-2}&h\end{smallmatrix}\right)$.
+
+Here is complete search pseudocode, with arithmetic in $F[T]$.
+All fields pass. With $F=\F_p[U]/(U^a-C)$ for $q=p^a$, $a>1$,
+take the first $C$ in base-$p$ coefficient order for which $U$
+runs through every nonzero residue by powering. In this ordering
+even restricting $x$ to indices $2$ through $\min(14,q-1)$ and
+$y$ to smaller indices suffices.
+\begin{verbatim}
+for q in odd prime powers from 7 to 1368:
+  found = false
+  for x,y in F with 1,x,y distinct:
+    e,h,b = 1+x+y, x+y+x*y, x*y
+    if e*h == b: continue
+    P,Q = T,1
+    repeat 3 times: P,Q = e*P^2+b*Q^2, P^2+h*Q^2
+    H = T*Q-P
+    if degree(H)!=9 or degree(gcd(H,H'))!=0: continue
+    A = T^q mod H
+    if (A*(T^2+h) - (e*T^2+b)) mod H == 0: found = true
+    if (e*A^2+b - T*(A^2+h)) mod H == 0: found = true
+    if found: break
+  assert found
+\end{verbatim}
+The second test says $f(z^q)=z$, equivalent to $z^q=f^{\circ2}(z)$
+on the fixed points of $f^{\circ3}$.
+
+Finally for $q=3,5$ form the graph directly using
+$K=F[U]/(U^3-U-2)$ and $\N(z)=z^{q^2+q+1}$. For clarity, set
+$C(\varnothing)=1$ and, recursively on vertex subsets,
+\[
+ C(S)=1+T\!\sum_{v\in S}
+ C\bigl(\{u\in S:u>v,\ u\sim v\}\bigr)
+\]
+in any fixed total order. This counts each clique once by its least
+vertex. On the full set the coefficient lists in increasing order are
+\[
+ \begin{array}{c|l}
+ q & [T^i]C\\\hline
+ 3&1,54,689,2600,3042,754\\
+ 5&1,500,30938,310124,534812,140492,1860,124.
+ \end{array}
+\]
+This finishes the finite check and the proof.
+\end{proof}
+
+\section{Failure even at the order-of-magnitude scale}
+\label{sec:weak}
+The earlier version \cite[Conjecture~3(ii)]{Explore} uses a
+weaker notion than the published one: it only asks that the
+number of copies have the right order once the clique occurs
+over every sufficiently large field. The characteristic-two
+constant factors in Section~2 do not disprove this formulation.
+Here is a counterexample with a polynomial discrepancy in every
+characteristic.
+
+\begin{theorem}\label{th:weak}
+For every sufficiently large prime power $q$, the graph
+$\PN(q,33)$ contains $K_{65}$. Its number of labeled copies is
+at least $(1-o(1))q^{96}$ for odd $q$ and at least
+$(1-o(1))q^{194}$ for even $q$. The random-graph prediction is
+asymptotic to $q^{65}$.
+\end{theorem}
+\begin{proof}
+Indeed $33\cdot65-\binom{65}{2}=65$. Put $d=32$ and
+$K=\F_{q^{32}}$. For odd $q$ take the orientation $j=1$ in
+Lemma~\ref{lem:matrixcount}, with $s=65$. It remains to treat even
+$q$, including arbitrarily large powers of two whose exponent is
+not coprime to $32$.
+
+\paragraph{The split product.}
+Work over $k=\overline{\F}_2$. For $x=(x_1,\ldots,x_5)$ and
+$0\le b\le63$ with binary digits $b_i$ numbered from zero, put
+\[
+            L_b(x)=b_0+\sum_{i=1}^5 b_i x_i.
+\]
+Let $X$ be affine five-space with the hyperplanes $L_b=0$
+for $2\le b\le63$ removed, and map it to the torus $A=\mathbb G_m^{62}$ by
+$f(x)=(L_b(x))_{2\le b\le63}$. For a block $B$ of indices let
+$f_B:X^B\to A$ multiply the maps $f$ coordinatewise. We study
+\[
+   W=\left\{(x^{(j)})_{j=0}^{31}\in X^{32}:
+                  \prod_{j=0}^{31} f(x^{(j)})=1\right\}.
+\]
+We will exhibit an irreducible component of dimension
+$32\cdot5-62=98$ fixed by all permutations of the factors and by
+binary Frobenius. No irreducibility assertion about all of $W$
+is necessary.
+
+\paragraph{A differential certificate.}
+Take $z=(u,u^2,u^4,u^8,u^{16})$ with
+\[
+               u^{32}+u^7+u^5+u^3+u^2+u+1=0.
+\]
+Here $u$ is a generator of $\F_{2^{32}}^\times$; this is checked
+below. Thus $z\in X$, and $P=(z,z^2,\ldots,z^{2^{31}})$ belongs
+to $W$ since every nonzero element has norm one to $\F_2$.
+For any $14$ consecutive cyclic indices $B$, $f_B$ is smooth
+at $P_B$. By Frobenius it suffices to check the first $14$.
+The logarithmic derivative in the target has matrix
+\[
+          \left(\frac{b_i}{L_b(z)^{2^j}}\right)_
+          {2\le b\le63,\quad 0\le j<14,\ 1\le i\le5}.
+\]
+Its first six blocks of five columns and the first four columns
+of each remaining block have determinant \texttt{AAF8AFF2} in
+hexadecimal, using bit $a$ for the coefficient of $u^a$.
+For completeness, here is reproducible pseudocode:
+\begin{verbatim}
+R = F2[u]/(u^32+u^7+u^5+u^3+u^2+u+1)
+N = 2^32-1
+assert u^N == 1 and all(u^(N/p)!=1 for p in [3,5,17,257,65537])
+for b = 2,...,63:
+  v = 1/L_b(z)
+  row = []
+  for j = 0,...,13:
+    for i = 1,...,(5 if j<6 else 4): append b_i*v to row
+    v = v^2
+  append row to matrix
+assert determinant(matrix) == 2868424690  # base-two encoding
+\end{verbatim}
+The order check certifies the field since these distinct powers
+exhaust all nonzero residues. Ordinary Gaussian elimination gives
+the displayed determinant.
+
+\paragraph{Why the component descends.}
+Since the differential is onto, $P$ is smooth in $W$. Let $Z$
+be the unique component through $P$, of dimension $98$. For a transposition of two adjacent
+indices, choose a cyclic block $B$ of $14$ indices
+disjoint from the pair, and write $C$ for the other $18$.
+Both $f_B$ and $f_C$ are smooth at the indicated coordinates of
+$P$, since each contains a full-rank block. Hence $Z$ dominates
+$A$ under the common map $f_B=f_C^{-1}$, where inverse means
+inversion of the torus value. Indeed locally at $P$ this map
+from the fiber product is smooth.
+
+Over the generic point of $A$, the fiber of $f_C$ is integral,
+since $X^C$ is integral and $f_C$ is dominant. Its geometric
+irreducible components are therefore transitively permuted by
+Galois (the generic fiber is integral, and extension from the
+separable to the algebraic closure is a universal homeomorphism).
+The transposition fixes at least one of these components:
+the geometric generic fiber has a smooth point with the two
+indicated entries equal. To see this, fix the two entries at the
+same arbitrary point of $X(k)$, and vary the remaining sixteen.
+Their product map is dominant and generically smooth at the source
+by the fourteen-factor certificate. Thus one can meet the generic
+target with full differential, even with these two entries fixed.
+A smooth fixed point lies on just one geometric component.
+The transposition commutes with Galois, so it fixes every geometric
+component. The same argument applies to the inverted map.
+
+Over the geometric generic point the fiber product is a product
+of the two fibers, and the transposition acts trivially on the
+first one. It follows that it fixes every component dominating $A$,
+in particular $Z$. Adjacent transpositions generate the symmetric
+group, so $Z$ is invariant under all permutations. Binary Frobenius
+sends $P$ to a cyclic shift of itself and hence fixes $Z$ as well.
+
+\paragraph{Counting norm-one spaces.}
+For even $q$ seek $x\in X(K)$ for which all $L_b(x)$, $2\le b\le63$,
+have norm one to $\F_q$. Writing the coordinates in any $\F_q$-basis
+of $K$ gives an $\F_q$-variety whose base change to $k$ is $W$.
+Indeed the $32$ split factors are permuted cyclically by Frobenius,
+and the norm becomes their product. The component $Z$ descends
+since it is fixed both by the coordinate permutation and by
+$q$-power Frobenius. Its degree and ambient dimension are bounded
+independently of $q$, so Lang--Weil gives at least
+$q^{98}-O(q^{97.5})$ such ordered tuples.
+
+For each tuple, the binary span of $1,x_1,\ldots,x_5$ has size
+$64$ and every nonzero element has norm one. Adjoin $\infty$ to
+this span. All pairwise projective determinants have norm one, so
+as in Section~2 the list has all labels one. Order it starting with
+$\infty,0,1,x_1,\ldots,x_5$, ordering the remainder by binary code.
+There are exactly $Q(Q-1)(Q-64)$ projectivities sending the entire
+list away from infinity, where $Q=q^{32}$. The transformed ordered
+list determines the projectivity by its first three entries and
+then the original tuple. The label transport from Section~2 applies
+unchanged. This gives at least $(1-o(1))q^{98+96}$ labeled cliques,
+as claimed.
+\end{proof}
+
+
+
+\paragraph{AI contribution.}
+GPT-6.3 Astra developed and wrote the mathematical argument. Separate
+GPT-6.3 Astra Persistent reviews tested the proof, sought improvements
+and checked prior work. Jaime Nistal directed the work and takes
+responsibility for this manuscript. This is not human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BMRS} T.~Bayer, T.~M\'esz\'aros, L.~R\'onyai and T.~Szab\'o,
+Subgraphs of the projective norm graph,
+\emph{Forum Math. Sigma} \textbf{14} (2026), e121,
+\href{https://doi.org/10.1017/fms.2026.10245}{doi:10.1017/fms.2026.10245}.
+\bibitem{Explore} T.~Bayer, T.~M\'esz\'aros, L.~R\'onyai and T.~Szab\'o,
+Exploring projective norm graphs,
+\href{https://arxiv.org/abs/1908.05190v1}{arXiv:1908.05190v1} (2019).
+\bibitem{Local} \texttt{eliottcassidy2000/math},
+Binary cubic norm-class graph: oriented cycle blocks and the full
+neighborhood spectrum, 11 December 2026,
+\href{https://github.com/eliottcassidy2000/math/blob/1e966d7467a3ea1e88d7c234567387285d7d4440/05-knowledge/results/binary_cubic_norm_neighborhood_spectrum_erdos_20261211.md}{GitHub, commit \texttt{1e966d7467a3}}.
+\bibitem{Singer} T.~M\'esz\'aros, L.~R\'onyai and T.~Szab\'o,
+Singer difference sets and the projective norm graph,
+\href{https://arxiv.org/abs/1908.05591}{arXiv:1908.05591}.
+\bibitem{Soto} F.-J.~Soto, Codegrees and an exact triangle formula
+for the norm-one Cayley graph over $\F_{q^3}$ in characteristic $2$,
+\emph{Arithmetic of Finite Fields}, LNCS \textbf{16611} (2026), 358--365,
+\href{https://doi.org/10.1007/978-3-032-27574-5_22}{doi:10.1007/978-3-032-27574-5\_22}.
+\bibitem{Kra} A.~Kravatskiy, Common-neighbor counts in projective norm
+graphs, 7 December 2026,
+\href{https://github.com/alexlegeartis/MathNotSlop/tree/493f629be9e14970df7133ba3ef8f67dc293b819/results/graph-theory/projective-norm-graph-counts}{GitHub, commit \texttt{493f629be9e1}}.
+\bibitem{MR} P.~Morton and S.~Raianu, Arithmetic properties of
+$3$-cycles of quadratic maps over $\mathbb Q$,
+\href{https://arxiv.org/abs/2105.07435v5}{arXiv:2105.07435v5} (2022).
+\bibitem{LW} S.~Lang and A.~Weil, Number of points of varieties in
+finite fields, \emph{Amer. J. Math.} \textbf{76} (1954), 819--827.
+\bibitem{Stacks} The Stacks Project Authors,
+\emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/00R4}{Tag 00R4},
+\href{https://stacks.math.columbia.edu/tag/03QD}{Tag 03QD} and
+\href{https://stacks.math.columbia.edu/tag/0BND}{Tag 0BND}.
+\end{thebibliography}
+\end{document}
