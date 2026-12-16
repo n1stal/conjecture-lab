@@ -74,7 +74,7 @@ Gallian's survey, already in 1998 \cite[\S3.8]{G98} and also in
 2026 \cite[\S3.11]{G26}, attributes the parity obstruction to
 Shixin and Yu \cite{SY}, lists examples for
 $n=2,3,4,6,9,11,16,18$, and reports their conjecture that the
-condition suffices. Thus Theorem~\ref{thm:main} gives:
+condition suffices for $k\ge5$. Thus Theorem~\ref{thm:main} gives:
 
 \begin{corollary}
 For all sufficiently large $n$, $K_n$ is Hamming-graceful if and
@@ -83,7 +83,7 @@ only if $n=k^2$ or $n=k^2+2$ for some integer $k$.
 
 We do not give a practical threshold or settle the conjecture for
 every order. Separate finite witnesses attain $N+g(n)$ for every
-$2\le n\le123$; see Section~\ref{sec:checks}.
+$2\le n\le123$; see Section~\ref{sec:checks} and \cite{Data}.
 
 \paragraph{Related work.}
 Brukhim, Bruner and Raz \cite[Theorems 5 and 6]{BBR} construct large
@@ -831,7 +831,8 @@ are distinct.
 For clarity, the order of constants is as follows. First fix $D$
 from the prefix lemma. The type and bin estimates have absolute
 constants, so choose $L$ and the absolute rounding adjustments in
-\eqref{eq:w}. Fix the ordinary bandwidth $K$ and $G$ by
+\eqref{eq:w}. Fix the ordinary bandwidth $K$ (which may depend on $D$)
+and $G$ by
 \eqref{eq:interval} and \eqref{eq:allocation}. The bound $A$ on
 $|E_{ij}|/j$ for $j<m$ is now absolute. Choose $C$ even and large enough
 for $M_1\ge B(A,K)$ and the first marginal counts in \eqref{eq:duo}.
@@ -1089,19 +1090,21 @@ not an unrelated family for each final index. This proves Lemma~\ref{lem:bisect}
 
 
 \section{Finite witnesses and verification}\label{sec:checks}
+The \href{https://github.com/n1stal/conjecture-lab/tree/8acd7c92c78dab91ba9c647c3ea284ed71d59fc5/papers/distinct-hamming-distances}{witnesses and checkers} are archived at
+commit \texttt{8acd7c9} of Conjecture Lab~\cite{Data}.
 The two theorems do not rely on any unreported computations. The
 finite seed for Lemma~\ref{lem:bisect} was found by integer optimization,
 but its verification uses only the displayed masks. The accompanying
-\texttt{rainbow-universal.py} implements the infinite construction.
+\href{https://raw.githubusercontent.com/n1stal/conjecture-lab/8acd7c92c78dab91ba9c647c3ea284ed71d59fc5/papers/distinct-hamming-distances/rainbow-universal.py}{\texttt{rainbow-universal.py}} implements the infinite construction.
 
-Separately, the file \texttt{binary.hex.gz} supplies explicit binary
+Separately, the file \href{https://raw.githubusercontent.com/n1stal/conjecture-lab/8acd7c92c78dab91ba9c647c3ea284ed71d59fc5/papers/distinct-hamming-distances/binary.hex.gz}{\texttt{binary.hex.gz}} supplies explicit binary
 witnesses attaining the parity bound for each $n=2,\ldots,123$.
 Each block gives $n$ and the length, followed by $n$ hexadecimal words
 padded on the left. To check a block, compute the minimum of
 $\max(2a(n-a)-1,2N-2a(n-a))$ over $0\le a\le n$, check that this
 is the stated length and that the words fit, and sort the population
 counts of their pairwise exclusive ORs. The $N$ values must be
-positive and distinct. The script \texttt{verify-binary.py} implements
+positive and distinct. The script \href{https://raw.githubusercontent.com/n1stal/conjecture-lab/8acd7c92c78dab91ba9c647c3ea284ed71d59fc5/papers/distinct-hamming-distances/verify-binary.py}{\texttt{verify-binary.py}} implements
 these checks and can also compare the words bit by bit. These examples
 do not bound the threshold in Theorem~\ref{thm:main}.
 
@@ -1114,6 +1117,9 @@ The proofs are not machine-checked formalizations.
 \bibitem{BBR} N.~Brukhim, A.~Bruner and O.~E.~Raz,
 \emph{A note on the distinct distances problem over finite fields},
 \href{https://arxiv.org/abs/2510.10869}{arXiv:2510.10869}, 2025.
+\bibitem{Data} J.~Nistal, \href{https://github.com/n1stal/conjecture-lab/tree/8acd7c92c78dab91ba9c647c3ea284ed71d59fc5/papers/distinct-hamming-distances}{\emph{Distinct Hamming distances:
+the parity bound and a universal ternary array}, supplementary files},
+\texttt{n1stal/conjecture-lab}, commit \texttt{8acd7c9}.
 \bibitem{G98} J.~A.~Gallian, \emph{A dynamic survey of graph labeling},
 Electron. J. Combin., Dynamic Survey DS6,
 \href{https://www.combinatorics.org/files/Surveys/ds6/ds6v0-1998.pdf\#page=25}{original version (1998)}, \S3.8, p.~25.
@@ -1121,8 +1127,11 @@ Electron. J. Combin., Dynamic Survey DS6,
 Electron. J. Combin., Dynamic Survey DS6,
 \href{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf\#page=123}{version 29 (2026)}, \S3.11, p.~123 and reference [3564], p.~769.
 \bibitem{ND} Claude (AI model),
-\href{https://github.com/ndesmo/leaning/blob/486f3e1292be1ae697fb18d7a3dbcd15b6a875f8/docs/distinct-distance-cube/index.html}{\emph{Distinct Hamming distances in the cube:
-$N(m)=L(m)$ for $m\le11$, and $N(m)\sim m^2/2$}},
+\href{https://github.com/ndesmo/leaning/blob/486f3e1292be1ae697fb18d7a3dbcd15b6a875f8/docs/distinct-distance-cube/index.html}{\emph{Points of the Hamming cube with all pairwise
+distances distinct: exact values for $m\le11$, perfect 9- and 11-point sets,
+and $N(m)=(1/2+o(1))\,m^2$}},
+headed ``Distinct Hamming distances in the cube: $N(m)=L(m)$ for
+$m\le11$, and $N(m)\sim m^2/2$'',
 \texttt{ndesmo/leaning}, 30 November 2026, Theorems 1--3 and open questions;
 see also \href{https://github.com/ndesmo/leaning/issues/170}{issue~170}
 and \href{https://github.com/ndesmo/leaning/blob/486f3e1292be1ae697fb18d7a3dbcd15b6a875f8/search/distinct-distance-cube/FINDINGS.md}{\texttt{FINDINGS.md}, Claim 4}.
