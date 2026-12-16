@@ -1,0 +1,832 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Escape rates and recurrence for outer symplectic billiards}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\id}{\mathrm{Id}}
+\title{Escape rates and recurrence for outer symplectic billiards}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For smooth quadratically convex outer symplectic billiards in any
+dimension, every orbit grows more slowly than any positive power
+of the iteration number. For real analytic tables the bound is
+logarithmic. This improves the square-root estimate of Albers,
+Chavez Caliz and Tabachnikov. In dimension $D$ we also obtain
+almost-everywhere recurrence when the support function on the
+sphere lies in $W^{D,1}$. The argument writes the second iterate,
+after rescaling on a distant shell, as a splitting into two
+implicit midpoint steps. The modified energy is a finite expression
+in the genuine iterates. In the plane we recover the known square-root
+bound for arbitrary convex bodies, including singular choices, and
+prove a little-oh improvement for
+absolutely continuous radius measure. In all even dimensions,
+without regularity, we give a sublinear bound of order
+$k/\log k$ for arbitrary convex bodies. For the corresponding
+dimension-uniform width increment we determine the sharp leading
+constant $8\pi$, attained asymptotically even with analytic
+tables in growing dimension.
+\end{abstract}
+\section{Results}
+
+Write $D=2d$, $J^T=-J$, $J^2=-I$ on Euclidean $\R^D$, and
+$\omega(v,w)=Jv\cdot w$. Let $K$ be a compact convex body with
+nonempty interior and support function
+$h(v)=\max_{p\in K}p\cdot v$. Use the following convention for
+the outer symplectic billiard:
+\begin{equation}\label{def}
+       Tz=2p-z,\qquad z=p-\lambda Jn,\qquad
+    \lambda>0,\quad |n|=1,\quad p\in K,\quad p\cdot n=h(n).
+\end{equation}
+For strictly convex $K$ this is an exterior homeomorphism; we
+include the justification below. Smoothness assumptions on $h$
+are on the unit sphere, or equivalently locally off zero for
+the homogeneous extension. For example, positive principal
+curvatures and a smooth (respectively real analytic) boundary
+give a smooth (respectively real analytic) $h$ by inversion of
+the Gauss map. Our convention on smoothness is $C^\infty$.
+
+Albers, Chavez Caliz and Tabachnikov \cite[Theorems~1--2]{ACT}
+approximate $T^2$ at infinity by a Hamiltonian flow and prove a
+growth bound of order $\sqrt{k}$ in $k$ steps. They explicitly
+anticipate slower growth \cite[p.~5 of the preprint]{ACT}. Our
+bounds are uniform over bounded sets of initial points and apply
+in both time directions.
+
+\begin{theorem}\label{speed}
+If $h\in C^m$ with $m\ge2$ an integer, then
+\[
+                      |T^k z|=o(|k|^{1/m}).
+\]
+For $h\in C^{m,\alpha}$, $0<\alpha\le1$, the estimate is
+$O(|k|^{1/(m+\alpha)})$. In particular, for smooth $h$ the
+growth is $o(|k|^\epsilon)$ for every $\epsilon>0$.
+If $h$ has Gevrey order $\sigma\ge1$, then
+\[
+                 |T^k z|=O\big((\log(2+|k|))^\sigma\big).
+\]
+This includes the real analytic case $\sigma=1$.
+\end{theorem}
+
+Gevrey order means $\|D^j h\|\le C L^j(j!)^\sigma$ on compact
+annuli, with constants allowed to depend on the annulus.
+Here $D^j$ in a derivative denotes the $j$th differential,
+not a power of the dimension.
+\begin{theorem}\label{rec}
+If $h\in W^{D,1}(\mathbb S^{D-1})$, Lebesgue-almost every
+exterior point is recurrent in both time directions. In
+particular the escaping set has measure zero and the map is
+nonwandering.
+\end{theorem}
+
+\begin{theorem}\label{planar}
+In the plane, for \emph{every} convex body, the growth is
+$O(\sqrt{|k|})$ along all exterior trajectories satisfying
+\eqref{def}, with any choices at ambiguities. The order cannot
+be improved in this class. If the radius measure $h+h''$ in
+the normal angle is absolutely continuous, the growth is
+$o(\sqrt{|k|})$.
+\end{theorem}
+
+The planar square-root order is not new: see Tabachnikov
+\cite[\S2, Corollary, p.~36]{T96} for regular strictly convex
+tables in his setting. More generally, Dolgopyat
+\cite[\S2.6, Question~10]{D13} explicitly records it for any
+curve. Our proof gives a uniform estimate including arbitrary
+choices in \eqref{def}, and yields the little-oh refinement
+above under absolute continuity. For special planar tables
+there are also earlier null-escape results; see
+\cite[Theorem~16]{D13} for two circular arcs and for the
+one-flat-point case specified there, and \cite[Corollary~4.4(b)]{DN}
+for lenses.
+
+The segment, which permits linear growth, has empty interior.
+The semicircle with its diameter has nonempty interior but a
+side, hence a radius atom. The escaping open ball of Dolgopyat
+and Fayad \cite[Theorem~1]{DF} shows sharpness, as also
+discussed in \cite[Remark~3.4]{ACT}; we give a volume argument
+for the order below. In the smooth positively curved planar
+case, invariant curves at infinity give actual boundedness
+\cite[Introduction]{ACT}; our smooth estimates are of interest
+in higher dimensions. We do not assert existence of escaping
+orbits for smooth tables.
+
+\begin{theorem}\label{rough}
+For an arbitrary convex body with nonempty interior in
+any even dimension, every exterior trajectory of \eqref{def},
+with any choices at ambiguities, satisfies
+\[
+              |z_k|=O\big(|k|/\log(2+|k|)\big).
+\]
+\end{theorem}
+This last bound needs neither uniqueness of supporting contact
+nor differentiability of the table. Its proof uses the discrete
+Hilbert transform to obtain cancellation from the skew symmetry
+of the equations. For the associated width estimate, we can
+identify the optimal asymptotic constant.
+
+\begin{theorem}\label{sharp}
+Put $A(x)=2(h(Jx)+h(-Jx))$ and $b=\max_{p\in K}|p|$.
+For integer $L\ge2$ define
+\[
+ C_L=\sup\frac{\log L}{L b^2}|A(z_{2L})-A(z_0)|,
+\]
+where $\log$ is natural and the supremum is over all even
+dimensions, all such convex bodies and all exterior orbit
+segments as in Theorem~\ref{rough}. Then $C_L\to8\pi$.
+The limit is the same if one restricts to origin-symmetric
+real analytic quadratically convex tables.
+\end{theorem}
+The dimension and table can vary with $L$. No sharpness
+for a fixed dimension or for Euclidean displacement is claimed.
+
+Our smooth method is Hamiltonian interpolation, not a new general
+principle of backward error analysis. For analytic near-identity
+symplectic maps see Benettin--Giorgilli \cite{BG}; for
+interpolation by iterates and adiabatic invariants see
+Gelfreich--Vieiro \cite{GV,GV2,GV3}. We give a direct
+interpolation formula adapted to this splitting, so that even
+at the critical Sobolev regularity we need no uniform bounds
+on derivatives of the maps.
+
+\section{Two exact midpoint steps}
+
+Put $X_F=-J\nabla F$, so $\iota_{X_F}\omega=dF$, and set
+\[
+       H(x)=2h(Jx),\qquad G(x)=H(-x),\qquad A=H+G.
+\]
+The width $A$ is a norm. For $t>0$ let $M_{F,t}$ denote a
+midpoint step $y=x+tX_F((x+y)/2)$. When $F$ is one of our
+convex functions, a subgradient may replace the gradient.
+With $t=1/R$ and $z=Rx$, \eqref{def} gives exactly
+\begin{equation}\label{mid}
+       -T(Rx)/R=M_{H,t}(x),\qquad
+       T^2(Rx)/R=\Psi_t(x):=M_{G,t} M_{H,t}(x).
+\end{equation}
+Indeed, the first midpoint is $x-tp$ and $J(x-tp)$ is a
+positive multiple of $n$. The corresponding subgradient of
+$H$ is $-2Jp$, giving velocity $-2p$. Conjugation by $-I$
+changes $H$ into $G$. The signs here reflect our choice of
+Hamiltonian vector field. Except in the last two sections we
+estimate on the shell $A(x)\asymp1$ for small $t$.
+
+\paragraph{Existence and volume.}
+Here are details also covering nonsmooth strictly convex tables.
+Strict convexity is equivalent to differentiability of $h$
+away from zero: the subdifferential is the supporting face.
+In that case the gradient is continuous. To solve
+$m=x-\tfrac t2 Jq$, $q\in\partial H(m)$, one can smooth $H$
+by convolution and apply Brouwer's fixed point theorem on a
+sufficiently large ball, since the smoothed gradients obey the
+same uniform bound. Pass to a convergent subsequence and use
+the subgradient inequality. For $Rx$ outside $K$, $m=0$ is
+impossible because $\partial H(0)=-2JK$. For two solutions,
+$(m-m')\cdot(q-q')=0$ by skew symmetry, so both subgradient
+inequalities are equalities. Hence $q,q'$ support at both
+midpoints, forcing $q=q'$ and $m=m'$ by differentiability.
+This proves existence and uniqueness in \eqref{def}.
+The other endpoint is exterior since its supporting plane
+meets $K$ only at $p$. Reversing the characteristic gives the
+inverse, and compactness of the possible contacts gives continuity
+in both directions.
+
+For smooth support, the derivative of a midpoint step is the
+Cayley transform of $\tfrac t2 DX_F$ at the midpoint; it is
+symplectic. Indeed $DX_F$ is Hamiltonian, and the denominator
+is invertible for convex $F$: if $v=-\tfrac t2 JD^2F\,v$,
+taking the inner product with $D^2F\,v$ gives $D^2F\,v=0$.
+Thus $T$ preserves volume. For general strictly convex $K$,
+approximate $h$ uniformly on the sphere by smooth supports,
+using rotational averaging followed by addition of small
+balls. The corresponding maps and inverses converge on compact
+subsets of the exterior, by the same compactness and uniqueness
+argument. Volume invariance passes to the limit: integrate a
+continuous compactly supported test function on the exterior,
+extended by zero; all inverse images lie in a common bounded
+region since $|Tz+z|$ is uniformly bounded. The boundaries
+have measure zero, so dominated convergence applies.
+
+\section{Finite modified energy}
+
+In this section and the next two, work on fixed compact shells
+away from zero, enlarging them slightly when necessary. Our
+formula also applies locally to nonconvex smooth $H,G$ for
+the near-identity branches of the steps. For a fixed positive
+integer $N$, starting at $u_0=x$ perform $2N$ midpoint steps,
+alternating $F_i=H,G$ starting with $H$. Put
+\[
+  m_i=(u_i+u_{i+1})/2,\qquad
+  v_i=X_{F_i}(m_i),\qquad u_{i+1}=u_i+t v_i.
+\]
+For $0\le j<N$ define
+\begin{align}
+ B_j(x,t)&=\sum_{i=2j}^{2j+1}
+       \left[F_i(m_i)+\tfrac12\omega(m_i-x,v_i)\right],\label{bj}\\
+ I_N(x,t)&=\sum_{k=0}^{N-1}\frac{(-1)^k}{k+1}
+           \sum_{j=0}^k(-1)^{k-j}\binom kj B_j(x,t).
+ \label{en}
+\end{align}
+For bounded velocities and Lipschitz Hamiltonians,
+\begin{equation}\label{near}
+                I_N(x,t)=A(x)+O_N(t)
+\end{equation}
+by cancellation of constants in the differences of positive
+order. Write
+\[
+          \mathcal D_N(x,t)=I_N(\Psi_t x,t)-I_N(x,t).
+\]
+This uses $2N+2$ steps from $x$ with a change of base point
+in \eqref{bj} for the first term.
+
+\begin{lemma}\label{formal}
+For smooth Hamiltonians $\mathcal D_N$ vanishes through order
+$N$ in $t$ at zero.
+\end{lemma}
+\begin{proof}
+Write $\lambda_x(v)=\omega(x,v)/2$, $d\lambda=\omega$,
+and $P=\Psi_t^*$ for pullback on functions and forms, with
+$d$ acting in space only. A single midpoint step has
+\[
+              M_{F,t}^*\lambda-\lambda
+          = t\,d\big[F(m)+\tfrac12\omega(m,X_F(m))\big].
+\]
+Indeed subtract the primitives at $m\pm tX_F(m)/2$ and use
+$\omega(X_F,dm)=dF$. Thus $P\lambda-\lambda=da$ where
+\[
+           a=t\sum_{i=0}^1
+          \big[F_i(m_i)+\tfrac12\omega(m_i,v_i)\big].
+\]
+All calculations below are formal in $t$. Set $\Delta=P-1$
+and $Y=(\log P)x$ componentwise. The operator $\log P$ is the
+Lie derivative along $Y$. To see this directly,
+$P^s=\sum_{k\ge0}\binom sk\Delta^k$ acts as pullback by the
+formal map $P^s x$: at each order this identity is polynomial
+in $s$ by Taylor expansion, and holds for nonnegative integers.
+Differentiate at $s=0$. Cartan's formula now gives
+\[
+  \iota_Y\omega
+       =(\log P)\lambda-d\lambda_x(Y)
+       =d\left[\sum_{k\ge0}\frac{(-1)^k}{k+1}\Delta^k a
+                      -\lambda_x(Y)\right].
+\]
+The bracket, denoted by $tI$, is annihilated by $Y$ since
+$\omega(Y,Y)=0$. Thus $PI=\exp(\log P)I=I$.
+The two series in this bracket pair up: explicitly
+\[
+            t B_j=P^j a-\lambda_x(P^j\Delta x),
+\]
+where $\lambda_x$ is evaluated at the fixed base point.
+Consequently $I_N$ in \eqref{en} is the truncation retaining
+the terms $k<N$ in the two series after division by $t$.
+As $\Delta$ raises order by at least one and $a=O(t)$,
+$I-I_N=O(t^N)$ formally. Applying $\Delta$ gives the result.
+\end{proof}
+
+We record two bounds allowing comparison only with polynomials.
+All local constants below can depend on a common bound for
+the velocities, but not on higher derivatives unless specified.
+The complex extension of $\omega$ is bilinear.
+\begin{lemma}\label{poly}
+Suppose $H,G$ are polynomials with gradients bounded by $M$ in
+the complex ball of radius $a\le1$ about $x$. For
+$|t|\le c a/(N+1)$ all the required steps exist analytically
+on the small branch, stay within the ball, and satisfy
+\begin{equation}\label{disc}
+       |\mathcal D_N(x,t)|
+       \le C(N+1)2^N |t|
+                    \left(\frac{(N+1)|t|}{ca}\right)^N ,
+\end{equation}
+where $C,c>0$ depend only on $M$ and the dimension.
+Moreover
+\begin{equation}\label{first}
+  |I_N(x,t)-A(x)|
+       \le C (N+1)2^N |t| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Cauchy's estimate bounds the Hessians on the half ball by
+$C M/a$. Choose $c$ small so that the midpoint fixed point
+equation is contractive there for starting points within
+the quarter ball (or solve in a ball of radius $M|t|$ around
+the current point), and $(2N+2)M|t|\le a/4$.
+The analytic branches then stay in this neighborhood.
+In both energy expressions each $B_j$ is $A(x)+O((N+1)|t|)$.
+The absolute sum of coefficients in \eqref{en} is at most
+$2^N$, proving \eqref{first} and bounding
+$|\mathcal D_N/t|$ by $C(N+1)2^N$. Lemma~\ref{formal} and
+the maximum principle give \eqref{disc}.
+\end{proof}
+
+\begin{lemma}\label{transfer}
+Keep the assumptions of Lemma~\ref{poly} for two polynomial
+surrogates. Suppose the actual Hamiltonians agree with them
+at $x$ and have bounded gradients differing from theirs by
+at most $\rho$ within real distance $C_*(N+1)t$ of $x$,
+where $C_*$ is a sufficiently large fixed multiple of the
+common velocity bound. Assume $0<t\le ca/(N+1)$, decreasing
+$c$ if needed. For the actual midpoint iterates, both $I_N$
+and $\mathcal D_N$ differ from their surrogate values by at
+most
+\begin{equation}\label{terr}
+                        C (N+1)2^N t\rho .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The actual paths also stay in the indicated real neighborhood
+by the velocity bound. The polynomial fields are $C/a$-Lipschitz
+there. The maximum distance $e$ of corresponding iterates satisfies
+\[
+       e\le(2N+2)t(\rho+Ce/a)
+\]
+by summing the step errors. Hence $e\le C'(N+1)t\rho$,
+and velocity discrepancies are $O(\rho)$. The energy values
+$F_i(m_i)$ in \eqref{bj} differ by $O((N+1)t\rho)$ using
+agreement at $x$ and integration along a segment. So do
+the symplectic terms since the multiplier of a velocity is
+only $O((N+1)t)$ and the two base points differ by at most
+$e$. Summing proves \eqref{terr}.
+\end{proof}
+
+\section{Rates on smooth shells}
+
+\begin{proof}[Proof of Theorem~\ref{speed}]
+For $h\in C^m$ take $N=m$ and as surrogates use the degree-$m$
+Taylor polynomials at $x$. The complex ball in
+Lemma~\ref{poly} can have fixed radius uniformly on the shell.
+We have $\rho=o(t^{m-1})$, or $O(t^{m-1+\alpha})$ in the
+H\"older case, by Taylor's theorem. Equations \eqref{disc}
+and \eqref{terr} give
+\begin{equation}\label{power}
+       \mathcal D_m=o(t^m), \qquad
+       \mathcal D_m=O(t^{m+\alpha})\quad\text{in the H\"older case}.
+\end{equation}
+
+For Gevrey regularity take variable $N$ and the degree-$N$
+Taylor polynomials at $x$. Their gradients are uniformly bounded
+in the complex ball of radius $a_N=bN^{1-\sigma}$ for small
+fixed $b>0$. Indeed the degree-$j$ terms of those gradients,
+$0\le j<N$, are bounded there by
+\[
+   C L^{j+1}((j+1)!)^\sigma a_N^j/j!
+       \le C L(j+1)^\sigma (Lb)^j
+\]
+after enlarging $L$ for complexification. Taylor's theorem in
+the real ball of radius $C_*(N+1)t$ gives
+\[
+   \rho\le C L (N+1)^\sigma
+                  (L C_*(N+1)t N^{\sigma-1})^N.
+\]
+Choosing $N=\lfloor\eta t^{-1/\sigma}\rfloor$ for a sufficiently
+small fixed $\eta>0$ makes both the base in parentheses and
+$q=(N+1)t/(ca_N)$ at most $1/8$. Thus uniformly
+\begin{equation}\label{expo}
+       |\mathcal D_N|\le C\exp(-c' t^{-1/\sigma}).
+\end{equation}
+To bound $I_N-A$ itself, work first with the surrogates.
+For $k\ge1$ the inner difference in \eqref{en} vanishes to
+order at least $k$, by the identity for $t B_j$ in
+Lemma~\ref{formal}. On the common complex disk in
+Lemma~\ref{poly}, it is bounded by $C(k+1)2^k|t|$ by the
+step estimates there using only the first $2k+2$ steps.
+The maximum principle applied after division by $t$ improves
+this at our real step to $C(k+1)2^k t q^{k-1}$.
+Sum over $k$, use $B_0=A+O(t)$, and transfer back by
+\eqref{terr}: $I_N=A+O(t)$.
+
+Finally suppose an orbit of $T^2$ crosses from $A(z)\le R$ to
+$A(z)\ge2R$ for $R$ large. Each change of $A$ is bounded by
+a constant since $|Tz+z|$ is bounded and $A$ is an even norm.
+Keep the segment from its last visit to $A\le R$ until the
+first subsequent visit to $A\ge2R$. It scales to the fixed shell
+$1/2\le A(x)\le3$ and traverses it by \eqref{mid} with $t=1/R$.
+Its endpoint energies differ by at least $1/2$, by \eqref{near}
+or the Gevrey estimate above. Writing $L_R$ for the duration, we have $L_R/R^m\to\infty$
+in the $C^m$ case, $L_R\ge c R^{m+\alpha}$
+in the H\"older case, and $L_R\ge c\exp(c'R^{1/\sigma})$
+in the Gevrey case. The same argument
+works backwards by summing the same defects. Taking $2R$ to
+be a large attained level and using evenness and equivalence of
+the norm gives all claims, including odd times.
+\end{proof}
+
+\section{Critical Sobolev regularity}
+
+Let $l=D-1$. For $h\in W^{l+1,1}(\mathbb S^l)$ the gradient
+of the homogeneous extension has a continuous representative by
+the endpoint embedding $W^{l,1}\subset C^0$ on $l$-dimensional
+coordinate patches. In particular $h$ is $C^1$ off zero and
+$K$ is strictly convex. We use also
+$W^{l,1}\subset W^{j,l/j}$ locally for $1\le j\le l$, obtained
+by iterating the first-order Sobolev inequality (only $j=l$
+is needed when $l=1$). The endpoint continuous embedding follows,
+for example, by integrating a mixed derivative once in each
+coordinate for compactly supported smooth functions and passing
+to the limit after applying a cutoff.
+
+\begin{lemma}\label{sob}
+If $Y$ is homogeneous of degree zero with angular function
+in $W^{l,1}(\mathbb S^l)$, then for every fixed $M>0$ on
+any compact shell away from zero,
+\[
+  \int\sup_{|y-x|\le Mt}|Y(y)-P_x^lY(y)|\,dx=o(t^l),
+\]
+where $P_x^l$ is the Taylor polynomial using the weak jets at
+almost every $x$.
+\end{lemma}
+\begin{proof}
+First let $u$ be in a relatively compact angular chart and
+$f$ the coordinate expression of $Y$. The rescaled endpoint
+embedding with a cutoff bounds the supremum of
+$|f(v)-P_u^l f(v)|$ on $|v-u|\le Ct$ by
+\[
+ C'\sum_{j=0}^l t^{j-l}
+  \int_{|w|\le2Ct}
+  |D^j f(u+w)-(P_u^{l-j}D^j f)(u+w)|\,dw .
+\]
+For each $w$ the integral of the absolute error in $u$ is
+$o(|w|^{l-j})$, uniformly in direction. This is translation
+continuity in $L^1$ for $j=l$; for $j<l$ use the integral
+Taylor formula along $w$ with the final derivative difference
+bounded in $L^1$ by the same translation continuity. That
+formula follows in $L^1$ by smooth approximation on a slightly
+larger chart. Integration in $w$ now gives $o(t^l)$.
+In a shell, compose the chart polynomials with angular projection.
+Truncating that composition at order $l$ in $y-x$ costs at most
+$C t^{l+1}\sum_{j\le l}|D^j f(u)|$ by smoothness of the projection
+and yields the indicated ambient jets by the chain rule.
+Finite patches and bounded radial integration prove the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rec}]
+Work on $1/2\le A(x)\le3$ with $N=D$. We prove
+\begin{equation}\label{flux}
+              \int |\mathcal D_D(x,t)|\,dx=o(t^D).
+\end{equation}
+As polynomial surrogates use the weak degree-$D$ Taylor
+polynomials of $H,G$. Put
+\[
+  L(x)=1+\sum_{F=H,G}\sum_{j=1}^l
+                         |D^{j+1}F(x)|^{1/j}.
+\]
+It lies in $L^l$ on the shell by the angular Sobolev bounds
+for the two gradients. The polynomial gradients are uniformly
+bounded in the complex ball of radius $a=1/L(x)$: each term
+of degree $j$ is bounded by a fixed multiple of
+$|D^{j+1}F(x)| a^j$.
+On $t L(x)\le c/(D+1)$ the polynomial defect \eqref{disc} is
+at most $C t(tL(x))^D$. Divided by $t^D$ this tends to zero
+pointwise and is dominated by a constant times $L^l$.
+The integrated transfer error is $o(t^D)$ by
+Lemma~\ref{sob} applied to both gradients and \eqref{terr}.
+The exceptional set has measure $o(t^l)$, by integrability
+of $L^l$ on its shrinking tails. There the actual defect is
+$O(t)$ by \eqref{near} and the Lipschitz bound on $A$.
+This proves \eqref{flux}.
+
+If $E$ is a bounded measurable wandering set for $T^2$, the
+forward images are disjoint. Almost every point of $E$ tends
+to infinity under $T^2$: for each bounded region the integral
+on $E$ of the number of visits is at most its volume.
+Thus almost every orbit from $E$ crosses the shell from $R$
+to $2R$, accumulating absolute defect at least $1/2$ on that
+segment. By disjointness and volume preservation,
+\[
+ \tfrac12 |E|
+ \le \int_{\{R/2\le A(z)\le3R\}}
+                 |\mathcal D_D(z/R,1/R)|\,dz=o(1).
+\]
+There is no positive-volume wandering set. For each member
+of a countable base the subset never returning is wandering;
+deleting these null sets gives recurrence. Apply the argument
+also to backward time, or use invertibility and the equivalence
+of the two wandering properties.
+\end{proof}
+
+\section{The planar square-root threshold}
+
+\begin{proof}[Proof of Theorem~\ref{planar}]
+Use the same shell and let $x$ and $x'$ denote the ends of
+a scaled two-step. All subgradients are bounded and
+\[
+ x'=x-tJ(q_0+q_1),\qquad q_0\in\partial H(m_0),\quad
+ q_1\in\partial G(m_1),\qquad |m_i-x|\le Ct .
+\]
+Since $q_i\cdot m_i=F_i(m_i)$,
+\[
+       \omega(x,x'-x)=-t A(x)+O(t^2).
+\]
+The angle in the orientation of $J$ therefore decreases by
+between $ct$ and $Ct$ per pair. On a block of at most
+$\lfloor1/t\rfloor$ pairs the angular arcs of any fixed radius
+$M t$ about successive directions have bounded overlap, since
+there are only boundedly many turns.
+
+An angular support function $u$ in the plane is Lipschitz
+and $u+u''$ is a finite nonnegative measure, as seen by
+smoothing by rotations and using convexity. The ambient
+subgradient in direction $n$ lies on
+\[
+        u(n)n+[u'_-(n),u'_+(n)]\,Jn
+\]
+where the derivatives are one-sided in angle. This follows
+by directional differentiation of the supporting maximum.
+Thus variations of the subgradients of $H$ and $G$ on any
+short closed arc $B$ are at most $C\mu(B)$ for a single finite
+positive measure $\mu$, by taking angular length plus the
+total variations of their angular second derivatives.
+Choose an arc $B_x$ of radius $Mt$ about the direction of $x$
+containing the directions of $x',m_0,m_1$. By convexity the
+increment $A(x')-A(x)$ is bounded below and above by pairing
+$x'-x$ with subgradients at $x$ and $x'$. These may be taken
+as sums of subgradients and differ from $q_0+q_1$ by at most
+$C\mu(B_x)$. As $(x'-x)\cdot(q_0+q_1)=0$,
+\[
+               |A(x')-A(x)|\le Ct\mu(B_x).
+\]
+The cost per block is $O(t)$ by bounded overlap. A shell
+crossing thus needs at least $c/t^2$ pairs, as claimed.
+
+If the radius measure is absolutely continuous then the
+angular support is in $W^{2,1}$, and the degree-zero gradients
+are absolutely continuous in angle. We improve the bound on
+each block to $o(t)$ using $I_2$ instead of $A$.
+Fix $\epsilon>0$ and choose smooth angular approximations to
+the two gradients whose angular derivatives differ from the
+true ones by a total $L^1$ error less than $\epsilon$.
+To do this, smooth $H,G$ by rotations before differentiating.
+Use as polynomial surrogates at $x$ the degree-two Taylor
+polynomials of these smooth Hamiltonians, changing only the
+affine terms to match the actual values and gradients at $x$.
+For $t$ sufficiently small we may use a radius $a_\epsilon>0$
+with uniform gradient bound independent of $\epsilon$.
+On the real neighborhoods of Lemma~\ref{transfer} the gradient
+errors are bounded by
+\[
+               C_\epsilon t^2+\int_{B_x} e_\epsilon(\theta)\,d\theta ,
+\]
+where $e_\epsilon$ is the sum of the absolute angular derivative
+errors. Indeed, after matching at $x$, the variation of the
+discarded gradient is bounded by this integral; take $M$ fixed
+sufficiently large. Thus \eqref{disc} and \eqref{terr} give
+a total absolute defect of at most
+$C_\epsilon t^2+C\epsilon t$ on each block, the second constant
+independent of $\epsilon$. This is $o(t)$, proving the stronger
+bound by the crossing argument.
+
+For sharpness, if the uniform bound were $o(\sqrt{k})$ on
+bounded starts for the semicircle, then any bounded forward
+wandering set would have measure zero: its first $k$ images
+lie in a disk of area $o(k)$. This contradicts \cite[Theorem~1]{DF},
+since a positive-area escaping set gives a positive-area
+wandering set by taking the last visits to a bounded set.
+Here one uses the usual almost-everywhere invertible,
+area-preserving semicircle map: away from the singular rays,
+the pieces are circular outer billiards or point reflections.
+\end{proof}
+
+\section{A sublinear bound without regularity}
+
+\begin{proof}[Proof of Theorem~\ref{rough}]
+Write $b=\max_{p\in K}|p|$ and $S_m=\sum_{r=1}^m1/r$, including
+$S_0=0$. For a segment of $2L$ steps, $L\ge1$, we show
+\[
+  |A(z_{2L})-A(z_0)|\le (32+8\pi)b^2 L/S_L.
+\]
+Put $x_j=z_{2j}$, $a_j=A(x_j)$, $0\le j\le L$. In pair $j<L$
+use \eqref{mid} at $t=1$, with $u_0=x_j$, $u_1=-z_{2j+1}$,
+$u_2=x_{j+1}$, $m_i=(u_i+u_{i+1})/2$ and $F_0=H$, $F_1=G$.
+The actual contacts give $q_{ji}\in\partial F_i(m_i)$ with
+$|q_{ji}|\le2b$ and $u_{i+1}-u_i=-Jq_{ji}$. Thus
+\[
+ q_j=q_{j0}+q_{j1},\quad x_{j+1}-x_j=-Jq_j,\quad
+ |q_j|\le4b,\quad |\Delta a_j|=|a_{j+1}-a_j|\le16b^2.
+\]
+By homogeneity and Lipschitz continuity,
+$0\le F_i(y)-q_{ji}\cdot y\le4b|y-m_i|$.
+For either endpoint $x$ of the pair, the two distances
+$|x-m_i|$ are bounded by $b$ and $3b$ in some order. Hence
+\[
+ A(y)\ge q_j\cdot y\quad\text{for all }y,\qquad
+ 0\le A(x)-q_j\cdot x\le16b^2\quad(x=x_j,x_{j+1}).
+\]
+In particular $q_j$ is an approximate, not necessarily exact,
+subgradient at both endpoints.
+
+Apply this inequality at $x_j$ and $y=x_{\max(j-r,0)}$, averaging
+over $r\ge1$ with probabilities $1/(r(r+1))$. Increment $i<j$
+is included with probability $1/(j-i)$, so
+\[
+ \sum_{0\le i<j}\frac{\Delta a_i}{j-i}
+ \le16b^2-\sum_{0\le i<j}\frac{q_j\cdot Jq_i}{j-i}.
+\]
+Sum over $0\le j<L$. The coefficient of $\Delta a_i$ is
+$S_{L-1-i}$. Replacing these by $S_L$ costs at most $16b^2L$,
+since $\sum_{i=0}^{L-1}(S_L-S_{L-1-i})=L$.
+
+Extend $q$ by zero on $\Z$. The discrete Hilbert transform
+$(\mathcal H q)_j=\sum_{i\ne j}q_i/(j-i)$ has $\ell^2$ norm
+at most $\pi$ times that of $q$: with Fourier series
+$\sum_j q_j e^{ij\theta}$ its multiplier is $i(\pi-\theta)$
+on $(0,2\pi)$, by computing the Fourier coefficients and applying
+Parseval. Skew symmetry and orthogonality give
+\[
+ \left|2\sum_{0\le i<j<L}\frac{q_j\cdot Jq_i}{j-i}\right|
+ =\left|\sum_j q_j\cdot J(\mathcal H q)_j\right|
+ \le\pi\sum_j|q_j|^2\le16\pi b^2L .
+\]
+This proves the upper bound for $A(z_{2L})-A(z_0)$. Reverse
+$x_0,\ldots,x_L$ and the list of $q_j$, replacing $J$ by $-J$
+in the increment identity. The approximate support bound holds
+at either endpoint, giving the other direction. Since $A$ is
+a norm and $|z_{j+1}+z_j|\le2b$, the estimate follows also
+for odd and negative times.
+\end{proof}
+
+\section{The sharp dimension-uniform width constant}
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+\emph{Upper bound.}
+Keep the notation from the preceding section. The estimate there
+on each subsegment gives
+\[
+ |a_j-a_i|\le(32+8\pi)b^2(j-i)/S_{j-i}\qquad(i<j).
+\]
+Now let $R=\lceil\log L\rceil$, $c_d=1/(R+d)$ for $d\ge1$,
+$S=\sum_{d=1}^L c_d=\log L-\log\log L+O(1)$.
+Average the same support inequality using instead the lag
+distribution with tail $\Pr(r\ge d)=(1+R)c_d$, and divide
+by $1+R$. Summing in $j$ gives
+\[
+ \sum_{d=1}^L c_d(a_{L-d}-a_0)
+  =\sum_{0\le i<j<L}c_{j-i}\Delta a_i
+  \le\frac{16b^2L}{1+R}-
+     \sum_{0\le i<j<L}c_{j-i}\,q_j\cdot Jq_i .
+\]
+The convolution kernel $\operatorname{sgn}(d)c_{|d|}$, set to
+zero at $d=0$, still has operator norm at most $\pi$ on
+$\ell^2$. Indeed its multiplier on $0<\theta<\pi$ is
+\[
+   2i\int_0^1\frac{u^R\sin\theta}{1-2u\cos\theta+u^2}\,du ,
+\]
+of modulus at most $\pi-\theta$ by comparison with $R=0$;
+use oddness on the other half-period. To justify this formula,
+integrate the geometric series up to $1-\epsilon$, use the
+same bound, and pass to the limit in the Fourier coefficients.
+Thus the last sum is bounded in absolute value by $8\pi b^2L$,
+as before. Replacing the left side by $S(a_L-a_0)$ costs at most
+\[
+ \sum_{d=1}^L c_d|a_L-a_{L-d}|
+ \le (32+8\pi)b^2\sum_{d=1}^L 1/S_d
+ =O(b^2 L/\log L),
+\]
+by splitting at $\sqrt L$. Reversing the segment as before proves
+the upper bound.
+
+\emph{Sharp examples.}
+Put $N=2L$, $D=3N$ and now index individual steps, not pairs.
+On each symplectic coordinate plane use an orthonormal frame
+$Je=f$, $Jf=-e$. Define $q_i$, $0\le i<N$, by the following
+orthogonal components.
+\begin{itemize}
+\item On $N/2$ frequency planes, indexed by odd $1\le s<N$,
+put
+\[
+ \theta_s=s\pi/N,\quad c_s^*=(2/N)\cot(\theta_s/2),\qquad
+ \sqrt{c_s^*}\big(\cos(i\theta_s)e-\sin(i\theta_s)f\big)
+ \quad\text{as component of }q_i.
+\]
+\item For each $h=1,\ldots,N-1$ use a separate plane with
+component $\sqrt2\, e$ in $q_h$ and $\sqrt2\, f$ in $q_{h-1}$.
+\item On one last plane put $e_*$ in $q_0$. All unspecified
+components are zero.
+\end{itemize}
+The discrete sine expansion of the constant vector gives
+$\sum_{s\ {\rm odd}}c_s^*\sin(r\theta_s)=1$ for $1\le r<N$:
+the sum of $\sin(rs\pi/N)$ over $r=1,\ldots,N-1$ is zero for
+even $s$ and $\cot(s\pi/(2N))$ for odd $s$, and the orthogonal
+sine vectors have squared norm $N/2$. Consequently
+\[
+ -q_i\cdot Jq_j=\operatorname{sgn}(i-j)p_{|i-j|},
+ \qquad p_0=0,\quad p_1=3,\quad p_r=1\ (r\ge2).
+\]
+Since $\cot v-1/v$ is bounded for $0<v\le\pi/2$,
+\[
+ B^2=\max_i |q_i|^2
+ =4+\sum_{s\ {\rm odd}} c_s^*
+ =\frac4\pi\sum_{\substack{1\le s<N\\s\ {\rm odd}}}\frac1s+O(1)
+ =\frac2\pi\log N+O(1).
+\]
+
+With $\mathbb B$ the unit ball put
+\[
+ E=\operatorname{conv}\big(\{\pm q_i:0\le i<N\}
+                   \cup(4B)^{-1}\mathbb B\big),\qquad K=JE/2.
+\]
+Then $H=G=h_E$, $A=2h_E$, $b=B/2$. Prescribe
+\[
+ x_0=2e_*,\quad x_{j+1}=x_j-Jq_j,\quad
+ m_j=x_j-\tfrac12Jq_j,\quad z_j=(-1)^jx_j.
+\]
+The $e_*$ coordinate of $x_j$ is $2$, whereas on $K$ its absolute
+value is at most $1/(8B)$. Thus the trajectory stays exterior.
+Writing $P_j=\sum_{r=1}^j p_r$ ($P_0=0$, $P_j=j+2$ for $j>0$),
+we obtain
+\[
+ q_i\cdot m_j=
+ \begin{cases}
+   j+2 & i=j,\\
+   j+p_{i-j}/2 & i>j,\\
+   2\mathbf 1_{i=0}+P_i-P_{j-i-1}-p_{j-i}/2 & i<j.
+ \end{cases}
+\]
+For $i\ne j$ the absolute value is at most $j+3/2$: for
+$i<j$ the nonnegative quantities being subtracted are bounded
+by $j+1$ and $j+3/2$ respectively. The small ball contributes
+at most $(2+(j+1/2)B)/(4B)<j+3/2$.
+Thus $q_j$ is the unique supporting point of $E$ in direction
+$m_j$. In \eqref{def} this gives contact $(-1)^jJq_j/2$ and
+normal $(-1)^jJm_j/|m_j|$. Since $h_E(x_0)=2$ and
+$h_E(x_N)\ge q_{N-1}\cdot x_N=P_{N-1}=N+1$, we have
+\[
+ C_L\ge \frac{(2N-2)\log L}{(N/2)(B^2/4)}\longrightarrow8\pi.
+\]
+
+Finally approximate $E$ by symmetric bodies with support functions
+\[
+ h_\ell(v)=\left[\big(|v|/(4B)\big)^{2\ell}+
+          \sum_i(q_i\cdot v)^{2\ell}\right]^{1/(2\ell)}
+          +\ell^{-1}|v|.
+\]
+The triangle inequality gives support functions analytic off
+zero, with positive curvature-radius matrices by the last term.
+They converge uniformly on the sphere. For each fixed $N$ the
+corresponding trajectories for the rotated and scaled tables
+from $x_0$ converge step by step. Indeed any limiting midpoint
+and supporting vector obey the limiting midpoint relation
+and support inequalities. Subtract that midpoint equation
+from the prescribed one and pair with the difference of supporting
+vectors: skew symmetry gives equality in both subgradient
+inequalities, so the limiting vector supports at the prescribed
+midpoint, whose face is a singleton. Compactness and induction
+prove the assertion. Widths and circumradii converge as well,
+proving sharpness in the restricted class.
+\end{proof}
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{ACT}
+P.~Albers, A.~Chavez Caliz and S.~Tabachnikov,
+Outer symplectic billiard map at infinity, J. Mod. Dyn.
+\textbf{22} (2026), 321--343;
+\href{https://arxiv.org/abs/2508.15142}{arXiv:2508.15142}.
+\bibitem{BG}
+G.~Benettin and A.~Giorgilli, On the Hamiltonian interpolation
+of near-to-the-identity symplectic mappings with application
+to symplectic integration algorithms, J. Statist. Phys.
+\textbf{74} (1994), 1117--1143.
+\bibitem{D13}
+D.~Dolgopyat,
+\href{https://math.umd.edu/~dolgop/PWSmoothrev.pdf}{Piecewise
+smooth perturbations of integrable systems} (2013),
+\href{https://doi.org/10.1142/9789814449243_0002}{doi:10.1142/9789814449243\_0002}.
+\bibitem{DN}
+D.~Dolgopyat,
+\href{https://math.umd.edu/~dolgop/BBNotes2.pdf}{Lectures on
+bouncing balls}, lecture notes.
+\bibitem{DF}
+D.~Dolgopyat and B.~Fayad, Unbounded orbits for semicircular
+outer billiard, Ann. Henri Poincar\'e \textbf{10} (2009),
+357--375.
+\bibitem{GV}
+V.~Gelfreich and A.~Vieiro,
+Interpolating vector fields for near identity maps and averaging,
+\href{https://arxiv.org/abs/1711.01983}{arXiv:1711.01983}.
+\bibitem{GV2}
+V.~Gelfreich and A.~Vieiro, On exponentially accurate approximation
+of a near the identity map by an autonomous flow,
+\href{https://arxiv.org/abs/2411.03188}{arXiv:2411.03188}.
+\bibitem{GV3}
+V.~Gelfreich and A.~Vieiro, Discrete averaging for discrete time
+dynamical systems,
+\href{https://arxiv.org/abs/2603.10737}{arXiv:2603.10737}.
+\bibitem{T96}
+S.~Tabachnikov, Asymptotic dynamics of the dual billiard
+transformation, J. Statist. Phys. \textbf{83} (1996), 27--37;
+\href{https://doi.org/10.1007/BF02183638}{doi:10.1007/BF02183638}.
+\end{thebibliography}
+\end{document}
