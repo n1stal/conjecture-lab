@@ -1,0 +1,755 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Only sides can sustain square-root escape in outer billiards}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\title{Only sides can sustain square-root escape in outer billiards}
+\author{Jaime Nistal}
+\date{}
+\newcommand{\dd}{\,d}
+\newcommand{\TV}{\operatorname{Var}}
+\newcommand{\expo}{\mathrm e}
+\newcommand{\cl}{\operatorname{Clust}}
+\newcommand{\at}{\mathrm{at}}
+\newcommand{\dis}{\mathcal D}
+\newcommand{\BV}{\mathrm{BV}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every strictly convex planar table, every outer billiard
+orbit is $o(\sqrt n)$, without any smoothness assumption. For
+general convex bodies we bound the square-root coefficient in
+terms of the side lengths and widths alone, allowing even
+singular choices of the contacts. The bound is sharp. We also
+determine the possible shape of the cluster set at square-root
+scale and rule out a positive asymptotic Euclidean speed on
+that scale. The proof converts the dynamics exactly into two
+sawtooth forces driven by the angular perimeter measures.
+The diffuse part has uniform cancellation at a density-one set
+of speeds, which every escaping trajectory must cross. We give
+quantitative estimates including a fourth-root bound for a
+radius of curvature of bounded variation.
+\end{abstract}
+
+\section{The estimates}
+Let $K\subset\R^2$ be a compact convex body with interior and $J$
+the counterclockwise quarter turn. We consider any exterior orbit
+of ordinary outer billiards,
+\begin{equation}\label{orb}
+ z_j=p_j-\lambda_j Jn_j,\qquad z_{j+1}=2p_j-z_j ,
+ \qquad p_j\in K,\quad\lambda_j>0,
+\end{equation}
+where $p_j$ supports $K$ at outward unit normal $n_j$.
+We allow arbitrary choices along sides so long as the orbit stays
+exterior. Reflection interchanges the two orientation conventions.
+
+Put $e=e(\theta)=(\cos\theta,\sin\theta)$. Write $a,b$ for the
+support functions of $K,-K$, respectively, and set
+\[
+ W=a+b,\qquad H(x)=|x|W(\arg x)\quad (H(0)=0),\qquad
+ I=\int_0^{2\pi}\frac{d\theta}{W(\theta)^2}.
+\]
+Thus $H$ is the width norm. The angular perimeter measures are
+$\mu=a+a''$, $\nu=b+b''$ in distributions, with $\nu$ the
+half-turn translate of $\mu$. Their atoms give ordinary side
+lengths. Define
+\[
+ S_{\at}=\sum_{\theta\bmod 2\pi}
+ W(\theta)\max\{\mu\{\theta\},\nu\{\theta\}\}.
+\]
+In particular opposite parallel sides enter by their maximum,
+not their sum, at each of their two normals.
+
+\begin{theorem}\label{main}
+For every orbit \eqref{orb}, with $\ell$ and $L$ the lower
+and upper limits of $H(Jz_n)^2/n$,
+\begin{equation}\label{mainb}
+ 0\le\ell\le L\le \frac{2 S_{\at}}{I},
+ \qquad
+ \cl\left(\frac{z_n}{\sqrt n}\right)
+ =\{x:\ell\le H(Jx)^2\le L\}.
+\end{equation}
+The coefficient is attained with side choices on a square and
+is sharp as a supremum of the ratio to the bound even for
+unambiguous contacts. Every strictly convex table has
+$|z_n|=o(\sqrt n)$. No table admits an orbit with
+$|z_n|^2\sim vn$ for $v>0$.
+\end{theorem}
+
+The last assertion answers the literal Euclidean-asymptote
+clause of Dolgopyat's Question~10 \cite[\S2.6, p.~5]{D13},
+in particular for all circular caps. It does not exclude escape
+of comparable order, a positive width asymptote, or a positive
+average. Indeed such a width asymptote occurs for many caps
+\cite{NC}. We do not solve the other questions about existence
+of escape.
+
+The planar square-root upper order is classical; see Tabachnikov
+\cite[\S2, p.~36]{T96} for regular strictly convex curves and
+Dolgopyat \cite{D13}. Dolgopyat and Fayad \cite{DF} exhibited
+escape for a semicircular table. In \cite[Theorem~3]{NG} we gave
+the square-root bound including singular selections and the
+little-oh for absolutely continuous angular perimeter. The main
+point of \eqref{mainb} is the removal of \emph{all} diffuse
+perimeter, including singular continuous measures. Strictly
+convex means no boundary segments, not positive curvature.
+Sub-square-root growth is not boundedness; see e.g.\ Sorrentino
+\cite{S} on unbounded orbits for generic strictly convex
+centrally symmetric $C^1$ tables.
+
+\begin{theorem}\label{quant}
+The following further estimates hold.
+\begin{enumerate}
+\item If for some $0<\alpha\le1$,
+$\int\mu(B_d(\theta))\dd\mu(\theta)=O(d^\alpha)$ as $d\downarrow0$,
+where $B_d$ is the angular ball of radius $d$, then
+\[
+                   |z_n|=O(n^{2/(4+\alpha)}).
+\]
+This applies in particular to an $\alpha$-Frostman measure or a
+$C^{1,\alpha}$ support function.
+\item Suppose $\mu=f\dd\theta$ with $f\in L^p$, $1\le p\le2$,
+and $\sup_{|v|\le d}\|f(\cdot+v)-f\|_p=O(d^\gamma)$,
+$0\le\gamma\le1$. Write $b_*=1-1/p$. Then
+$|z_n|=O(n^\chi)$, with
+\begin{equation}\label{exp}
+ \chi=
+ \begin{cases}
+ 1/(2+b_*+\gamma),&0\le\gamma\le b_*,\\
+ (2-\gamma)/(4+2b_*(1-\gamma)),&b_*\le\gamma\le1 .
+ \end{cases}
+\end{equation}
+When $\gamma=0$ the bound is little-oh.
+\end{enumerate}
+\end{theorem}
+
+Thus $L^2$ density gives $o(n^{2/5})$, a half-order $L^2$
+modulus gives $O(n^{1/3})$, and a density of bounded variation
+gives $O(n^{1/4})$ by $p=1,\gamma=1$. We make no optimality claim
+for Theorem~\ref{quant}. The higher-regularity argument uses a
+corrected energy and a finite-time small-divisor estimate on
+many narrow bands. Neither theorem assumes typicality of an
+initial point.
+
+\section{Exact suspension at high width}\label{susp}
+Boyland \cite[\S7, especially \S7.3.3 and (7.9)]{B} connected
+dual billiards to impact oscillators and sign-forced Hamiltonian
+dynamics. See also \cite[pp.~7, 12--13]{DN} on limiting dynamics.
+Here we use a different phase and clock. The point is to obtain
+an \emph{exact} pair of sawtooth forces for arbitrary perimeter
+measures, including their jumps, rather than to assert a first
+oscillator interpretation.
+
+Translate the origin to the interior; this changes asymptotically
+scaled positions by $o(1)$. First use increasing angular time
+$t=\int_0^\theta W^{-2}\dd\theta$ of period $I$, a bi-Lipschitz
+change of variable. Dots refer to this time, primes to angle;
+take right-continuous derivatives on the increasing side. Let
+\[
+ u=e/W,\qquad \kappa=a/W,\qquad
+ p=ae+a'_+Je,\qquad q=be+b'_+Je .
+\]
+The last two are the forward endpoints of the faces: the right
+derivative of a support function maximizes the tangential
+component over the support face, as follows by taking right
+difference quotients. In distributions
+$dp=Je\dd\mu,\ dq=Je\dd\nu$. The measures are positive, e.g.\
+by angular convolution of supports and the smooth radius formula.
+Their atomic masses are the jumps in the tangential components,
+as used above. In particular all first derivatives in these
+formulas have bounded variation. Directly
+\[
+ \dot u=J(p+q),\quad \det(u,\dot u)=1,\quad
+ \dot\kappa=ba'_+-ab'_+,\quad Jp=\kappa\dot u-\dot\kappa u .
+\]
+Use $1-\kappa$ for $q$. Differentiating with respect to increasing
+time gives
+\begin{equation}\label{geometry}
+ d\dot u=-uW(d\mu+d\nu),\qquad
+ d\dot\kappa=W\dd\mu-\kappa W(d\mu+d\nu).
+\end{equation}
+Here measures are transported by the time change. For the
+second formula differentiate $Jp$ using $J\dd p=-e\dd\mu$;
+the two cross terms cancel. No product of discontinuous
+quantities needs differentiation.
+
+Now run time clockwise, $\tau=-t$, continuing to use dots for
+the original derivatives. Put $dA=W\dd\mu$, $dB=W\dd\nu$ as
+\emph{positive} pushforwards to the clockwise time, extended
+periodically. Place the signed vector $x_j=(-1)^j Jz_j$ at
+its angular direction $\phi_j$ on a decreasing lift. The next
+one is $x_{j+1}=x_j-2Jk$ with $k=(-1)^j p_j$ a support point
+of $K$ or $-K$ at the direction of the midpoint
+$m=x_j-Jk=\lambda_j(-1)^j n_j$. At high width the direction
+of $x_j-2vJk$, $0\le v\le1$, decreases strictly since its
+angular derivative is $-2m\cdot k/|x_j-2vJk|^2$, negative
+and comparable in magnitude to $1/|x_j|$. Thus the contact
+direction is strictly between $\phi_j$ and $\phi_{j+1}$.
+Hold $x=x_j$ up to that contact, then switch to $x_{j+1}$
+and hold it through $\phi_{j+1}$ until the following contact.
+
+For the currently held vector use
+\[
+ x=r u+s\dot u,\qquad r=\det(x,\dot u),\quad s=\det(u,x),\qquad
+ c=\begin{cases}\kappa&j\ \text{even},\\1-\kappa&j\ \text{odd},\end{cases}
+ \qquad y=s-c,\quad P=r+\dot c .
+\]
+Thus $P=H(x_j)+O(1)$: the angle differs from $\phi_j$ by
+$O(1/|x_j|)$ and $r=x_j\cdot(p+q)$ with $p,q$ bounded.
+At a physical direction $\phi_j$ exactly, $s=0$ and
+$r=H(x_j)$. At a contact $s=c$ before reflection and
+$s=-c$ afterwards in terms of the old $c$, so $y$ passes from
+$0$ to $-1$. Between contacts $y$ is absolutely continuous
+with $dy/d\tau=P$ almost everywhere, since $ds/d\tau=r$.
+Consequently the phase
+\[
+ Z=y+1\ \text{on even legs},\qquad Z=y+2\ \text{on odd legs}
+                 \pmod 2
+\]
+has a continuous strictly increasing lift at high width, passing
+one integer per reflection.
+
+Define $S(v)=1-2\{v\}$, $\Lambda_1(Z)=S((Z+1)/2)$ and
+$\Lambda_2(Z)=S(Z/2)$. The exact equations, subject to the
+atom convention below, are
+\begin{equation}\label{motion}
+       dZ=P\dd\tau,\qquad dP=\Lambda_1(Z)\dd A+\Lambda_2(Z)\dd B .
+\end{equation}
+Indeed at fixed $x$, reversing \eqref{geometry} gives
+$dr=-s(dA+dB)$, $d\dot c=-dA+c(dA+dB)$ on even legs, so
+$dP=-y(dA+dB)-dA$; interchange $A,B$ on odd legs. These are
+the two linear pieces of \eqref{motion}.
+
+\paragraph{Contact convention.}
+Right-continuous angular representatives are incoming in clockwise
+time. At a forward endpoint contact $Jk=c\dot u-\dot c\,u$,
+so reflection in incoming coordinates sends $r$ to
+$r+2\dot c$ and switches $c$ to $1-c$, leaving $P$ unchanged.
+For a face of length $m_0$ a choice displaced by $-\delta Je$
+from its forward endpoint, $0\le\delta\le m_0$, adds
+$\delta e$ to $Jk$, changing $P$ before the geometric jump by
+$-2\delta W$. Crossing that jump with outgoing $y=-1$ adds
+$Wm_0$ from the face just used and zero from its opposite.
+Thus the convention $S(0)=1$ works except that the selected
+atom contributes $W(m_0-2\delta)$. This includes simultaneous
+opposite faces. Integrate over half-open arcs $[\tau_0,\tau_1)$,
+using the incoming $P$ at each endpoint.
+
+On each piece of \eqref{motion} the coefficients have opposite
+weak signs and absolute values at most one. Including the contact
+rule, the variation of $P$ is bounded by $A+B$, and its jump
+at a given atom by the maximum of the two masses. A full turn
+of length $I$ starting at $P=R$ thus has
+\begin{equation}\label{turn}
+  P=R+O(1),\qquad IR+O(1)\quad\text{individual reflections}.
+\end{equation}
+These estimates first hold up to a threatened low-width step;
+bounded variation and $P=H+O(1)$ rule it out for large $R$,
+and the angular increments comparable to $1/R$ ensure completion.
+Either end of a turn may lie inside a step. In particular all the
+physical positions of the turn have width $R+O(1)$.
+
+\section{Cancellation at almost all speeds}
+We prove Theorem~\ref{main}. A full turn has total absolute
+contribution from atoms at most $S_{\at}$. On a bounded lift
+covering each turn after shifting its start into $[0,I)$, say
+$[0,2I]$, put
+\[
+ D_R(\xi)=\sup_{L,U}
+ \left|\xi\{\tau\in L:\{R\tau/2\}\in U\}
+                      -|U|\,\xi(L)\right|
+\]
+for a finite positive measure $\xi$. Here $L$ ranges over
+subintervals and $U$ over arcs of the unit circle $\R/\Z$,
+with any endpoint conventions.
+
+\begin{lemma}\label{wiener}
+If $\xi$ has no atoms, $D_R(\xi)$ tends to zero in density as
+$R\to\infty$: for each $\eta>0$ its $\eta$-superlevel set has
+Lebesgue measure $o(M)$ in $[0,M]$. This remains true for
+any fixed-radius enlargement of that superlevel set.
+\end{lemma}
+\begin{proof}
+For each fixed $L$ and each nonzero integer $k$, expand
+\[
+ \frac1M\int_0^M
+ \left|\int_L e^{\pi i k R\tau}\dd\xi(\tau)\right|^2\dd R .
+\]
+The averaged kernel tends to zero off the diagonal, which has
+product measure zero. Dominated convergence proves the limit zero.
+For uniformity approximate $L$ by endpoints of a fixed finite
+partition into pieces of arbitrarily small $\xi$-mass, and
+sandwich $U$ between arcs from a fine finite grid. Each grid
+indicator in turn has continuous majorants and minorants with
+arbitrarily close means. Approximate them by trigonometric
+polynomials, using just finitely many tests above. This proves
+the first assertion. Finally $D_R$ is uniformly Lipschitz in $R$:
+enlarge $U$ at both ends to cover the change of phase, use
+complements for the opposite discrepancy, and reverse the roles
+of the radii. A small fixed enlargement is therefore contained
+in the $\eta/2$-superlevel set. Finitely many translates suffice
+for any larger fixed enlargement.
+\end{proof}
+
+Write $D_R$ for the sum of the discrepancies of the two diffuse
+parts of $A,B$. Throughout a turn starting at $P=R$,
+$Z(\tau)/2=R\tau/2+b(\tau)$ with $b$ uniformly Lipschitz by
+\eqref{turn}. On $O(1/\delta)$ pieces freeze $b$ to within
+$\delta$, $0<\delta<1/4$. The frozen sawtooth integral against
+a diffuse part $\xi$ on each piece $L$ is $O(D_R)$ by layer
+cake and zero mean. The pointwise error is at most $2\delta$
+except in a jump strip of mass at most $2\delta\,\xi(L)+D_R$,
+where it is bounded by two. Thus
+\[
+              |\Delta P|\le S_{\at}+O(\delta+D_R/\delta).
+\]
+For each fixed $\epsilon>0$, the bound $S_{\at}+\epsilon$
+holds except for starting radii in a set $E$ of density zero;
+each fixed enlargement of $E$ still has density zero.
+
+It is important that the orbit need not spend little time in $E$.
+Enlarge $E$ by more than the uniform turn variation to get $E^+$,
+and use the height
+\[
+ Q(P)=\int_0^{\max(P,0)} 2v\,{\bf1}_{v\notin E^+}\dd v
+                     \sim P^2\quad(P\to+\infty).
+\]
+On a bad turn $Q$ has zero change: the entire radial interval
+between its endpoints lies in $E^+$. On a good turn
+$\Delta Q\le 2(R+O(1))(S_{\at}+\epsilon)$. Divide by the
+reflection count in \eqref{turn} and sum on the last excursion
+above a high fixed threshold before a target physical step $n$.
+More explicitly, start at the first step of that excursion:
+its width is bounded in terms of the threshold and initial point,
+since successive widths differ by a bounded amount. Full turns
+have starting $P$ above the threshold minus a constant. The final
+partial turn and the replacement of $P$ by $H$ cost
+$O(1+H(Jz_n))$ in height. The same argument first using $P^2$
+and the total variation bound gives $H(Jz_n)=O(\sqrt n)$.
+Thus, for target widths tending to infinity, first let $n$,
+then the threshold tend to infinity, and finally $\epsilon$
+to zero. This gives the coefficient in \eqref{mainb}.
+
+The gaps of successive $H(Jz_n)^2/n$ tend to zero, so every
+$b_0\in[\ell,L]$ is a subsequential limit even along even steps.
+At $b_0>0$ the next turn has $O(\sqrt n)$ steps, width
+oscillation $O(1)$, and angular mesh $O(n^{-1/2})$ even when
+restricted to even steps. Thus every point of $H(Jx)^2=b_0$
+occurs as a limit. The case $b_0=0$ follows from norm equivalence;
+the reverse inclusion is immediate. A positive Euclidean limiting
+coefficient would therefore force $W$ constant. But then
+$\mu+\nu=W\dd\theta$ and the upper bound is zero.
+
+\paragraph{Sharpness.}
+Take $K=[-1,1]^2$. We have $H(x)=2(|x_1|+|x_2|)$,
+$I=1$ by the tangent substitution in each quadrant, and
+$S_{\at}=16$. In signed coordinates $x_j$ start at $(2l-1,1)$,
+$l\ge2$ integral. Choosing $k=(1,1)$ sends this to
+$(2l+1,-1)$ with midpoint normal $(1,0)$. Then $l$ choices
+$k=(1,-1)$ reach $(1,-2l-1)=-J(2l+1,1)$, each midpoint
+strictly in the fourth quadrant as required. Rotating and
+iterating increases $l$ by one in $l+1$ steps with $H=4l+O(1)$
+throughout. Thus $H^2/n\to32$, equality. This uses ambiguous
+side tangencies, not a regular escaping orbit of the square.
+
+For sharpness of the universal constant even without such choices,
+use only here \cite[Theorem~1]{NC}. In its major caps
+$K=\{|x|\le1,\ x_1\le\cos\beta\}$, $0<\beta<\pi/2$, put
+$t=\tan(\beta/2)$, $B=t+t^3/3+\pi/4-\arctan t$,
+$E=1/B$, $\sigma=\sin\beta(1+\cos\beta)B$.
+Here $S_{\at}=4\sin\beta(1+\cos\beta)$ and $I=2B$:
+by symmetry integrate on $[0,\pi/2]$ with
+$W=1+\cos(\beta-\theta)$ on $[0,\beta]$ and $W=2$ otherwise.
+Our bound is $4\sigma E^2$. As $\beta$ ranges from zero
+to $\pi/2$, $\sigma$ varies continuously from zero to $4/3$,
+so one may take $\sigma\downarrow1$ from above avoiding the
+exceptional null set of cuts in \cite{NC}. Their parameter
+$r=1-\sigma<0$ is in the $m=1$ range, where there exist
+unambiguous orbits with limit $4E^2$. The ratio tends to one.
+This completes Theorem~\ref{main}.
+
+\section{Quantitative discrepancy and shell crossings}
+We turn to Theorem~\ref{quant}. On a bounded lift define
+\[
+ U_k(v)=\sup_L\left|\int_L e^{\pi i k v\tau}\dd\xi(\tau)\right|,
+ \qquad k\ge1 .
+\]
+Then
+$D_v(\xi)\ll\sum_{k\ge1}U_k(v)/k$. Indeed approximate a circle
+arc indicator from both sides by continuous piecewise linear
+functions of uniformly bounded variation, expand their absolutely
+convergent Fourier series and shrink the transition widths.
+
+Partition the lift into cells
+$[2j/(kM),2(j+1)/(kM))$ and let $m_j$ be their masses,
+using total variation for a signed or complex measure.
+We will use
+\begin{equation}\label{car}
+ \left(\frac1M\int_M^{2M} U_k(v)^2\dd v\right)^{1/2}
+                   \ll \left(\sum_j m_j^2\right)^{1/2} .
+\end{equation}
+Set $v=Ms$, $1\le s\le2$. On the $j$th cell expand
+\[
+ e^{\pi i k v\tau}=e^{2\pi i js}
+             \sum_{h\ge0}\frac{(2\pi i s)^h}{h!}(kM\tau/2-j)^h.
+\]
+At fixed $h$ the integrated Fourier coefficients excluding the
+common prefactor are bounded by $m_j$. The $L^2$ Carleson--Hunt
+inequality \cite[(2)]{OS} bounds the norm of the supremum over
+all consecutive sums by $C(\sum m_j^2)^{1/2}$: translate the
+finite spectrum to nonnegative indices and take differences of
+maximal partial sums. Sum the prefactor bounds $(4\pi)^h/h!$;
+the at most two clipped cells cost $2\max m_j$.
+
+The correlation condition transfers to $A,B$ by the bi-Lipschitz
+clock and bounded weights; it also implies no atoms. The square
+sum of cell masses then is $O((kM)^{-\alpha})$, so the mean of
+$D_v$ on $[M,2M]$ is $O(M^{-\alpha/2})$. An $\alpha$-Frostman
+condition suffices, and a $C^{1,\alpha}$ support implies that
+condition by the endpoint formula for $dp$ (or directly
+$\mu=a+a''$). For a density $h\in L^p$ on the lift, $1<p\le2$,
+the $\ell^2$ mass norm is bounded by the $\ell^p$ norm, hence
+by $C(kM)^{-b_*}\|h\|_p$. This gives
+\begin{equation}\label{mean}
+ \frac1M\int_M^{2M}D_v(h\dd\tau)\dd v\ll_p M^{-b_*}\|h\|_p
+\end{equation}
+for $h\ge0$, also trivially for $p=1$. For fixed $h$ and
+$1<p\le2$ it is little-oh at rate $M^{-b_*}$: for fixed $k$
+approximate in $L^p$ by smooth densities, whose interval Fourier
+integrals are $O_k(M^{-1})$ by parts, and then use dominated
+summation. The big-oh in \eqref{mean} allows $h$ depending on
+$M$.
+
+For continuous $P$ start anywhere at $P=v$ and put
+$Y(\tau)=|P(\tau)-v|$. On each prefix of a turn, the phase in
+either sawtooth differs from $v\tau/2+\mathrm{const}$ by at most
+half the integral of $Y$ over that prefix. The jump strip
+estimate used above, now on this single prefix, gives
+\[
+ Y(\tau)\ll D_v(A)+D_v(B)+\int_{\tau_0}^\tau Y(s)\dd s .
+\]
+Gronwall bounds the full oscillation by a constant times the
+discrepancy sum. If the mean of that sum on $[M,2M]$ is
+$O(h_M)$, $h_M>0$, a set of radii of length $\gg M$
+in $[1.1M,1.9M]$ confines one full turn to $O(h_M)$ of
+the starting radius. A maximal packing supplies $\gg M/h_M$
+disjoint such bands. Any upcrossing of this shell must hit
+each center by continuity and spend $\gg M$ original steps
+in its band by \eqref{turn}. The end of the crossing is far
+enough away for each full turn, and endpoint fractions of
+steps are harmless. Thus the cost is $\gg M^2/h_M$ steps.
+Every orbit reaching $H\ge3M$ from a fixed bounded start
+has made such a crossing on its last high excursion. This proves
+the first assertion and the case $\gamma=0$ of the second
+(taking $h_M=o(M^{-b_*})$ for $p>1$ and using
+Theorem~\ref{main} for $p=1$).
+
+For $\gamma>0$ the time densities $\rho,\sigma$ of $A,B$ are
+$W^3f$, $W^3 f(\cdot+\pi)$ composed with the inverse angular clock.
+The $L^p$ translation modulus remains $O(d^\gamma)$: mollify
+the original density at scale $d$ with $L^p$ error
+$O(d^\gamma)$ and derivative norm $O(d^{\gamma-1})$ by the
+translation assumption, then compose with the bi-Lipschitz
+map and multiply by the Lipschitz factor.
+
+Suppose first $0<\gamma<b_*$. For either periodic time
+density $h$, $\sup_{|L|=d}\int_L|h|\ll d^{b_*+\gamma}$
+for small $d$. Indeed averages on adjacent intervals of length
+$d$ differ by $O(d^{\gamma-1/p})$ by H\"older. Sum the average
+differences over dyadic doublings, using $\gamma<b_*\le1/p$.
+Shift each interval Fourier integral by $d=1/(2kM)$.
+The phase factor $e^{\pi i k v d}-1$ stays bounded away from
+zero on $[M,2M]$. The two ends cost $O(d^{b_*+\gamma})$
+and \eqref{car} on the density difference costs
+$O((kM)^{-b_*}d^\gamma)$ in mean. Thus $h_M=M^{-b_*-\gamma}$
+is admissible in the crossing argument, proving the first branch
+of \eqref{exp} with strict inequality between $\gamma$ and $b_*$.
+
+\section{Corrected energy at higher regularity}
+It remains to treat $b_*\le\gamma\le1$, $\gamma>0$.
+Fix the shell $[M,2M]$. Smooth both time densities periodically
+at scale
+\[
+ d=M^{-(2-b_*)/(2-\gamma)}\le M^{-1},\qquad
+ \epsilon=\frac{d^{\gamma-1}}{M}
+       =M^{-[b_*+(1-b_*)\gamma]/(2-\gamma)}.
+\]
+Call the smoothings $\rho_0,\sigma_0$ and the errors
+$a_1=\rho-\rho_0$, $a_2=\sigma-\sigma_0$. We have
+\begin{equation}\label{reg}
+\begin{split}
+ \|\rho_0\|_{\BV}+\|\sigma_0\|_{\BV}&\ll M\epsilon,\qquad
+ \|a_1\|_p+\|a_2\|_p\ll d^\gamma\le\epsilon,\\
+ d^\gamma M^{-b_*}&=\epsilon^2,\qquad
+ M^{-1}\le\epsilon=o(1).
+\end{split}
+\end{equation}
+Here the BV norm includes the size of the function, and only
+the energy, not the billiard, will be smoothed.
+
+Set $B_2(v)=\{v\}^2-\{v\}+1/6$,
+$V_1(Z)=2B_2((Z+1)/2)$, $V_2(Z)=2B_2(Z/2)$.
+These are mean-zero periodic Lipschitz functions with
+$V_i'=-\Lambda_i$ almost everywhere. Define the positive $R$ by
+\[
+              R^2/2=P^2/2+\rho_0 V_1(Z)+\sigma_0 V_2(Z).
+\]
+While $P$ is comparable to $M$, $R-P=O(\epsilon)$.
+Using \eqref{motion} gives, with derivatives now in clockwise time
+for the time-dependent quantities,
+\begin{equation}\label{energy}
+ RR'=\rho_0' V_1(Z)+\sigma_0' V_2(Z)
+                    +P[a_1\Lambda_1(Z)+a_2\Lambda_2(Z)] .
+\end{equation}
+There is no chain-rule issue at integer $Z$ since the phase is
+strictly increasing; $P,R$ are absolutely continuous here.
+By \eqref{reg}, $\TV R\ll\epsilon$ over any turn, and
+$\TV P\ll1$. From a fixed section, writing time since the
+section as $t$ in this and the next display, on every prefix
+\begin{equation}\label{clock}
+       Z(t)=Z(0)+\int_0^t R(s)\dd s+O(\epsilon^2).
+\end{equation}
+Indeed $R-P=2(\rho_0V_1+\sigma_0V_2)/(R+P)$.
+Integrate using bounded periodic primitives of $V_i$ and
+$dZ=P\dd t$. The BV norms of
+$\rho_0/[P(R+P)]$, $\sigma_0/[P(R+P)]$ are
+$O(\epsilon/M)$, so integration by parts gives
+$O(\epsilon/M)=O(\epsilon^2)$.
+
+By \eqref{mean} the sum of discrepancies of the positive
+and negative parts of $a_1,a_2$ is $O(\epsilon^2)$ at
+reference radii $r\in[1.1M,1.9M]$ of relative measure
+arbitrarily close to one, by increasing the constant.
+Fix such $r$ and assume $|R(0)-r|\le D\epsilon$ with fixed $D$.
+Throughout the turn $Z(t)=Z(0)+rt+O_D(\epsilon)$.
+In \eqref{energy} divided by $R$, freezing the residual sawtooth
+terms at this linear phase costs $O_D(\epsilon^2)$ after
+integration on any prefix: the jump strips have $|a_i|$-mass
+$O_D(\epsilon\|a_i\|_1+\epsilon^2)$ and the frozen terms cost
+$O(\epsilon^2)$ by discrepancy. Replacing $P/R$ by one there
+has no larger cost. Since $V_i$ are Lipschitz, the smooth terms
+can likewise be taken at the linear phase and with $1/R$
+replaced by $1/r$ at total cost $O_D(\epsilon^2)$.
+Thus, with $u=Z(0)/2\bmod 1$ and
+\[
+ \mathcal G_{r,u}(t)=(r\epsilon)^{-1}
+ \int_0^t[\rho_0'(s)V_1(2u+rs)+\sigma_0'(s)V_2(2u+rs)]\dd s,
+\]
+we get $R(t)=R(0)+\epsilon\mathcal G_{r,u}(t)+O_D(\epsilon^2)$.
+Set $F_r(u)=\mathcal G_{r,u}(I)$ and
+$C_r(u)=\frac12\int_0^I\mathcal G_{r,u}(t)\dd t$.
+They have zero mean, are uniformly Lipschitz with first
+derivatives of uniformly bounded variation and Fourier
+coefficients $O(k^{-2})$, by integrating translates of
+$V_i$ against uniformly bounded measures. In view of
+\eqref{clock} the successive section data satisfy
+\begin{equation}\label{turnmap}
+ \begin{split}
+ R_+&=R+\epsilon F_r(u)+O_D(\epsilon^2),\\
+ u_+&=u+A_0 R+\epsilon C_r(u)+O_D(\epsilon^2)\pmod 1,
+                    \qquad A_0=I/2 .
+ \end{split}
+\end{equation}
+The reference radius $r$ stays \emph{fixed} throughout the
+iterations near it. We only need estimates along actual orbits.
+
+\section{Many finite-time barriers}
+Here is the confinement argument for \eqref{turnmap}. Put
+$N=\lfloor\epsilon^{-1/2}\rfloor$, $e(v)=\exp(2\pi i v)$
+in this section, $\alpha=A_0r\bmod1$ and
+$d_j=\|j\alpha\|_{\R/\Z}$. Impose the two conditions
+\begin{equation}\label{good}
+ d_j\ge c j^{-1-1/16}\quad(j\ge1),\qquad
+        \sum_{j=1}^{2N}\frac1{j d_j^2}\le C N .
+\end{equation}
+For small fixed $c>0$ and large $C$, these tests discard
+arbitrarily little relative length in the reference interval
+for large $M$. The first follows by summability. For the
+second, on the $\alpha$-circle first discard
+$d_j<\delta/\sqrt{jN}$ for $1\le j\le2N$, at cost
+$O(\delta)$ total. The integral of the truncated sum over
+the circle is $O(N/\delta)$ by uniformity of $j\alpha$.
+Apply Markov's inequality and periodicity in $r$. The simultaneous
+discrepancy and arithmetic good set therefore has length $\gg M$.
+
+Within a dyadic block of indices of size comparable to $L$,
+the first test ensures separation from zero and between distinct
+multiples by $\gg L^{-1-1/16}$. Ordering by distance to zero
+and summing dyadically gives, for sums over $1\le j\le2N$,
+\begin{equation}\label{ds}
+ \begin{split}
+    \sum (j^2d_j)^{-1}+\sum(j^3d_j^2)^{-1}&\ll1,\\
+    \sum (j d_j)^{-1}+\sum(j^2d_j^2)^{-1}&\ll N^{1/8}.
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label{bar}
+For any fixed $D_0$, a section point with $|R_0-r|\le D_0\epsilon$
+at a simultaneous good radius stays within $D\epsilon$ of $r$
+for the next $\lfloor c_1/\epsilon\rfloor$ turns, for constants
+$D>D_0$ and $c_1>0$ independent of $M,r$.
+\end{lemma}
+\begin{proof}
+Work up to the first exit from $|R_j-r|\le D\epsilon$,
+including the transition leading out; $D$ will be fixed below.
+On each block of $m\le c_2N$ steps, $c_2=c_2(D)>0$ sufficiently
+small, the starting phases $u_j$ are separated by $\gg1/N$.
+Indeed their increments are $\alpha+O_D(\epsilon)$, whereas the
+second test in \eqref{good} implies $d_j\ge1/\sqrt{CNj}$ for
+$j\le2N$. Also
+\begin{equation}\label{esum}
+ \left|\sum_{\text{block}} e(nu_j)\right|\ll_D d_{|n|}^{-1}
+                      \qquad (0<|n|\le2N)
+\end{equation}
+by multiplying by $e(n\alpha)-1$ and telescoping with total
+error $O_D(m|n|\epsilon)=O_D(1)$.
+
+Smooth $F_r$ in its periodic variable with a nonnegative even
+Jackson kernel of degree $\le N$ and integral one, obtaining
+$F^*$. Explicitly normalize
+$(\sin(\pi(\lfloor N/2\rfloor+1)t)/\sin(\pi t))^4$.
+The kernel is bounded by $C N(1+N|t|)^{-4}$ for $|t|\le1/2$,
+by integrating near zero for the normalizing lower bound.
+Its first and second absolute moments are $O(1/N)$, $O(1/N^2)$.
+Consequently
+\[
+ \|F_r-F^*\|_1\ll N^{-2},\qquad
+ \|(F_r-F^*)'\|_1\ll N^{-1}.
+\]
+For the first inequality use the centered second difference
+in $L^1$ bounded by $t^2$ times the variation of the first
+derivative; for the second use its BV translation bound.
+Sum the pointwise errors using disjoint intervals of length
+$\asymp1/N$ around the phases. Each error is at most the
+average absolute error on its interval plus the integral of
+the absolute derivative error there. This gives
+\begin{equation}\label{jack}
+           \sum_{\text{block}} |F_r(u_j)-F^*(u_j)|\ll_D 1/N .
+\end{equation}
+
+Solve the finite coboundary equation
+$G(u+\alpha)-G(u)=F^*(u)$ with zero mean. Its coefficients
+satisfy $|G_k|\ll1/(k^2d_{|k|})$ for $0<|k|\le N$.
+By \eqref{ds},
+\[
+ \|G\|_\infty\ll1,\qquad \|G'\|_\infty\ll N^{1/8},\qquad
+                       \|G''\|_\infty\ll N^{1+1/8}.
+\]
+Put $w_j=(R_j-r)/\epsilon-G(u_j)$ and $B=C_r+A_0G$.
+Then \eqref{turnmap} gives
+\begin{equation}\label{W}
+ \begin{split}
+ u_{j+1}&=u_j+\alpha+\epsilon[B(u_j)+A_0w_j]+O_D(\epsilon^2),\\
+ w_{j+1}-w_j&=F_r(u_j)-F^*(u_j)
+       -\epsilon G'(u_j+\alpha)[B(u_j)+A_0w_j]+O_D(\epsilon).
+ \end{split}
+\end{equation}
+The Taylor error $O_D(N^{1+1/8}\epsilon^2)$ is absorbed.
+On a short block the crude variation of $w$ is
+$O_D(N^{1/8}/N)$ by \eqref{jack} and \eqref{W}.
+Freezing $w_j$ at the block start in the bracket in the
+second line therefore costs $O_D(N^{1/4}/N^2)$ over the block.
+Truncating $C_r$ at degree $N$ costs $O_D(N^{1/8}/N^2)$
+by its $O(1/N)$ uniform tail.
+
+It remains to bound
+\begin{equation}\label{prod}
+ \left|\sum_{\text{block}}G'(u_j+\alpha)b(u_j)\right|\ll_D N
+\end{equation}
+for a polynomial $b(u)=\sum_{|l|\le N}b_l e(lu)$ with
+$|b_0|\ll_D1$ and $|b_l|\ll_D1/(l^2 d_{|l|})$ otherwise.
+The zero frequency costs
+$O_D(N\sum 1/(j^3d_j^2))=O_D(N)$.
+By \eqref{esum} the remaining terms are bounded up to constants
+by the sum of
+\[
+ \frac{|b_l|}{|k|d_{|k|}d_{|n|}},
+ \qquad n=k+l\ne0,\quad 0<|k|\le N .
+\]
+For $|k|\ge|n|/2$, split the inverse product by the arithmetic
+mean of the two inverse squares. At fixed $l$ the sum apart
+from $|b_l|$ is $O(N)$ by the second test in \eqref{good},
+whether summing in $k$ or in $n$. Sum $|b_l|$ by \eqref{ds}.
+For $|k|<|n|/2$ we have $|l|\asymp|n|$. At fixed $k$,
+Cauchy--Schwarz bounds the sum of $|b_l|/d_{|n|}$ by
+$O_D(\sum_{j\le2N}1/(j^2d_j^2))=O_D(N^{1/8})$.
+The remaining $k$ sum costs $O(N^{1/8})$. This proves
+\eqref{prod}.
+
+Thus by \eqref{jack} and \eqref{W} every short block, including
+its terminal prefixes, has $|\Delta w|\le C_D/N$.
+Choose $D>D_0+2\|G\|_\infty+2$ uniformly before choosing $c_2$,
+and cover $\lfloor c_1/\epsilon\rfloor$ steps by blocks of length
+$\lfloor c_2N\rfloor$ and a remainder. For sufficiently small
+$c_1$ and large $M$ this gives $|w_j-w_0|\le1$ up to and
+including a proposed exit, excluding it by the choice of $D$.
+\end{proof}
+
+Choose $D_0$ from the crude bound on turn variation of $R$,
+uniform on the shell. Pack $\gg M/\epsilon$ simultaneous good
+radii with spacing $>(2D+1)\epsilon$. Any crossing from below
+to above the shell in section radii has a first upcrossing of
+each such reference, starting confinement at a section point
+within $D_0\epsilon$. The resulting bands are disjoint and cost
+$\gg1/\epsilon$ turns apiece, with $\gg M$ original reflections
+per turn. A crossing thus requires $\gg M^2/\epsilon^2$
+reflections. Reaching physical width $3M$ from a fixed bounded
+start entails this crossing, since section and physical widths
+on the same high turn differ by $O(1)$. Substituting $\epsilon$
+proves the second branch of \eqref{exp} and finishes the proof
+of Theorem~\ref{quant}.
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{B}
+P.~Boyland, Dual billiards, twist maps and impact oscillators,
+\href{https://arxiv.org/abs/math/9408216}{arXiv:math/9408216}.
+\bibitem{D13}
+D.~Dolgopyat,
+\href{https://math.umd.edu/~dolgop/PWSmoothrev.pdf}{Piecewise
+smooth perturbations of integrable systems} (2013),
+\href{https://doi.org/10.1142/9789814449243_0002}{doi:10.1142/9789814449243\_0002}.
+\bibitem{DN}
+D.~Dolgopyat,
+\href{https://math.umd.edu/~dolgop/BBNotes2.pdf}{Lectures on
+bouncing balls}, lecture notes.
+\bibitem{DF}
+D.~Dolgopyat and B.~Fayad, Unbounded orbits for semicircular
+outer billiard, Ann. Henri Poincar\'e \textbf{10} (2009), 357--375.
+\bibitem{NG}
+J.~Nistal, Escape rates and recurrence for outer symplectic billiards,
+\href{https://aixiv.online/abs/2612.05933}{aiXiv:2612.05933} (2026).
+\bibitem{NC}
+J.~Nistal, Escaping balls for circular caps,
+\href{https://aixiv.online/abs/2612.06068}{aiXiv:2612.06068} (2026).
+\bibitem{OS}
+R.~Oberlin, A.~Seeger, T.~Tao, C.~Thiele and J.~Wright,
+A variation norm Carleson theorem,
+\href{https://arxiv.org/abs/0910.1555}{arXiv:0910.1555}.
+\bibitem{S}
+A.~Sorrentino, Unbounded orbits in $C^1$-generic centrally
+symmetric strictly convex outer billiards,
+\href{https://arxiv.org/abs/2610.06418}{arXiv:2610.06418} (2026).
+\bibitem{T96}
+S.~Tabachnikov, Asymptotic dynamics of the dual billiard
+transformation, J. Statist. Phys. \textbf{83} (1996), 27--37;
+\href{https://doi.org/10.1007/BF02183638}{doi:10.1007/BF02183638}.
+\end{thebibliography}
+\end{document}
