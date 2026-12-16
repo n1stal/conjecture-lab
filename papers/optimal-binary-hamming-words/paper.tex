@@ -1,0 +1,941 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm,top=24mm,bottom=26mm]{geometry}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Optimal binary words with distinct pairwise Hamming distances},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\xor}{\mathbin{\mathrm{xor}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ds}{d_{\mathrm f}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\title{\vspace*{-11mm}\bfseries Optimal binary words with distinct pairwise Hamming distances}
+\author{Jaime Nistal}
+\date{}
+\allowdisplaybreaks[1]
+\begin{document}
+\maketitle
+\vspace*{-5mm}
+\begin{abstract}
+The parity of the weights partitions any family of binary words
+into two classes: exactly the distances across the cut are odd.
+We show that this elementary counting bound gives the minimum
+length of $n$ binary words with all pairwise Hamming distances
+distinct, for every $n$. In particular the length $\binom n2$ is
+attained precisely when $n$ is a square or two more than a square,
+proving the Hamming-graceful complete graph conjecture of Shixin
+and Yu. The construction fills four arithmetic progressions by
+adding quartets of words. For the remaining $\sqrt n+O(1)$ words
+we construct a binary matrix with prescribed inner products,
+using pairwise independent signs, edge colouring and an exact
+Walsh correction. The algorithm is deterministic and runs in time
+linear in the output size up to logarithmic factors. The finite
+checks use binary witnesses and integer arithmetic.
+\end{abstract}
+
+\section{The sharp length}
+
+Write $d$ for Hamming distance and $\wt$ for the number of ones in a
+binary word. Let $L(n)$ be the least length of $n$ binary words with
+all $\binom n2$ distances positive and distinct. Write $N=\binom n2$.
+
+\begin{theorem}\label{thm}
+For every $n\ge2$,
+\[
+ L(n)= \min_{0\le u\le n}\max\{2u(n-u)-1,\;2N-2u(n-u)\}
+ =N+\frac{\min_{0\le k\le n,\ k\equiv n\ (2)}
+                 |n-1-k^2|-1}{2},
+\]
+where both minima range over integers.
+Moreover, words attaining this minimum can be constructed
+deterministically in $O(n^3(\log n)^{O(1)})$ time.
+\end{theorem}
+
+If $u$ words have odd weight, exactly $u(n-u)$ distances are odd.
+The two terms in the maximum bound the required length from below
+by counting the odd and even distances separately. The second
+formula follows by putting $k=|n-2u|$. We denote this common lower
+bound by $Q$ and construct words of length $Q$. The convention of
+allowing the empty word also gives $L(1)=0$.
+
+A graph with $N$ edges is \emph{Hamming-graceful} if its vertices
+can be labeled by distinct words in $\{0,1\}^N$ so that the Hamming
+distances on its edges are exactly $1,\ldots,N$. Theorem~\ref{thm}
+gives the following consequence, since $Q=N$ precisely when $n-1$
+is one away from a square of the required parity.
+
+\begin{corollary}
+For $n\ge2$, the complete graph $K_n$ is Hamming-graceful if and
+only if $n=k^2$ or $n=k^2+2$ for some nonnegative integer $k$.
+\end{corollary}
+
+Gallian's survey in 1998 \cite[\S3.8]{G98} and again in 2026
+\cite[\S3.11]{G26} attributes necessity in the corollary to
+Shixin and Yu \cite{SY}, records examples at
+$n=2,3,4,6,9,11,16,18$, and reports their conjecture that the
+two forms suffice for $k\ge5$.
+
+The related problem of rainbow subsets of Hamming spaces was
+studied by Brukhim, Bruner and Raz \cite[Theorems 5 and 6]{BBR}.
+Issue~170 and the note in \texttt{ndesmo/leaning} \cite{ND} ask
+whether the cut lower bound on the length is sharp for every
+$n$. The earlier paper \cite{N} proves this for all sufficiently
+large $n$, without a practical threshold, and gives witnesses through
+$n=123$. The new construction below bridges the gap. It does not
+use the earlier asymptotic result.
+
+\paragraph{Plan.}
+Six words establish four progressions. Each subsequent quartet
+uses the same small binary masks; increasing prefixes of orthogonal
+sign rows supply the quadratic part of the distances. The last
+$\sqrt n+O(1)$ words, called terminals, must fill prescribed holes.
+Their distances to the preceding words constrain their weights
+but leave a large binary matrix free. A block of pairwise independent
+signs removes a positive rank-one term from its prescribed inner
+products. We then realize the residuals by edge colouring a
+multigraph and correcting along matchings. The finite checks are
+in Section~\ref{sec:finite}. No computation is needed to prove
+existence when the minimizing $k$ is at least 64.
+
+\section{Parameters and distance classes}\label{sec:param}
+
+For now suppose $n\ge124$ and take $k$ as in Theorem~\ref{thm}.
+Write
+\[
+ n=k^2+2a,\qquad 2-k\le a\le k+1,\qquad
+ \delta=\one_{\{a\ge1\}},\qquad G=\max\{-a,a-1\}.
+\]
+Indeed $k\ge11$ and the displayed interval follows by comparing
+$n-1$ with the midpoints between $k^2$ and its neighbors
+$(k\pm2)^2$; equality at a midpoint is impossible by parity.
+Conversely this interval characterizes the minimizing $k$.
+We have $Q=N+G$. Write $n-k=4b+2\epsilon$ with
+$\epsilon\in\{0,1\}$; in particular $b\ge28$. Set
+\begin{equation}\label{parameters}
+ R=b-2,\quad q=k+2+2\epsilon,\quad p=2b(b-1),\quad
+ F_i=2p+2bi\quad(1\le i\le q).
+\end{equation}
+Then
+\[
+ n=6+4R+q,\quad \binom{k}{2}=2b+\epsilon-a,\quad
+ Q=2F_q+(2k+2)\epsilon-\delta+2G(1-\delta).
+\]
+Each word is built in \emph{folded} form with a type
+$x\in\{0,1,2,3\}$. The word actually used is its complement if
+$x\in\{2,3\}$ and the word itself otherwise. For a pair of types
+$x,y$ put $g=x\xor y$ (bitwise exclusive OR). A folded distance $\ds$
+becomes
+\[
+          d=\begin{cases}\ds&g=0,1,\\ Q-\ds&g=2,3.\end{cases}
+\]
+In each class $g$ we use folded distances of parity $g\bmod2$;
+only class 2 uses $0$, on two all-zero anchors of types 0 and 2
+which become antipodal after complementation.
+
+\paragraph{Layout of the coordinates.}
+For $0\le r<R$ put
+\[
+ \psi_r=4r^2+8r,\qquad m_r=\psi_r-12(r\bmod2),\qquad
+ M=\psi_{R-1}=4(b-2)^2-4 .
+\]
+Divide the coordinates as follows:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part & Number of bits\\
+\midrule
+Common marks & $S=20-2\delta$\\
+One mark block for each quartet & $J=16+\delta$ per block\\
+Main part & $2M$ bits, in $M$ ordered pairs called duos\\
+Auxiliary part & $W=Q-S-RJ-2M$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last part will be used only by terminals. In particular
+\begin{equation}\label{width}
+ W=4bq+(8-\delta)b+(2k+2)\epsilon-12+3\delta+2G(1-\delta).
+\end{equation}
+
+\section{The first \texorpdfstring{$6+4R$}{6+4R} words}\label{sec:first}
+
+\subsection{Main part}
+
+The six initial words are zero here. For each $0\le r<R$ there
+is a quartet with one word of each type. We want each main part at
+rank $r$ to have weight $\psi_r$, and a pair at ranks $s\le r$ to
+have main distance $\psi_r$, including distinct words of rank $r$.
+
+First consider the first $m_r$ duos. Each receives $10$ or $01$
+according to a sign. The sign row for type $x$ is
+$y_r\otimes H_4(x,\cdot)$, where $H_4$ is a Walsh matrix with
+rows indexed from zero. We use $H_{2^a}$ for the sign matrix
+$\big((-1)^{i\cdot j}\big)$ on binary $a$-tuples and write
+$[a]=\{1,\ldots,a\}$. Here $y_r$ is a sign row of length
+\[
+ u'_r=m_r/4=4\left\lfloor\frac{(r+1)^2-1}{4}\right\rfloor.
+\]
+We require that $y_s$ be orthogonal to the restriction of $y_r$
+to the first $u'_s$ positions whenever $s<r$.
+
+\begin{lemma}\label{reserve}
+Such prefix-orthogonal rows exist.
+\end{lemma}
+\begin{proof}
+The first two lengths are zero. For the rest, maintain the maximal
+aligned dyadic partition of $[0,u'_r)$, starting with blocks of
+length four. A new block of length four has a reserve of four
+orthogonal Walsh rows. At a merge of two siblings with $a$ and
+$b'$ reserve rows left, match $\min(a,b')$ pairs of rows and form
+both concatenations $(v,w),(v,-w)$ from each pair. The new rows
+are mutually orthogonal and their fraction of the block length
+is the smaller of the two previous fractions. At time $r$, after
+all merges, use and remove one row on each block, concatenating
+the removed rows to give $y_r$. The remaining reserves stay
+orthogonal to previously used rows on each whole block from
+which such a row was removed.
+
+A block of length $L$ in a maximal partition has right endpoint
+$a$ an odd multiple of $L$, with $u'_r\in[a,a+L)$. Since both
+boundaries are multiples of four, $(r+1)^2-1$ belongs to the same
+interval. For $L=4$ there is at most one such time, by the
+increments of $u'_r$. At larger scales there are at most
+$1+(\sqrt2-1)\sqrt L$ such times, by subtracting the square roots
+of the endpoints shifted by one, using $a\ge L$. The total loss
+of reserve fraction along any ancestry is strictly less than
+\[
+ \frac14+\sum_{L=8,16,\ldots}
+ \left(\frac1L+\frac{\sqrt2-1}{\sqrt L}\right)=1.
+\]
+Strictness holds already at $L=8$ by integrality. Thus every
+removal is possible.
+\end{proof}
+
+For odd $r$, use the next twelve duos as a special block. Number
+its first six positions $0,\ldots,5$ and index its other six
+by the unordered pairs of distinct types. Type $x$ has $11$ in
+positions $0,1,2+x$ and on the three pairs containing $x$. All
+unmentioned duos are $00$. These blocks are disjoint: at an odd
+rank the block ends at $\psi_r$, and the next $m_{r+1}$ exceeds
+this. Write
+\[
+        \nu=12\lfloor R/2\rfloor,\qquad B=M-\nu,\qquad
+        \ell=B/2 .
+\]
+There are $\nu$ special duos and $B$ ordinary duos; $\ell$ is even.
+
+Each special block adds weight 12 to its own quartet and contributes
+12 to the distance within that quartet, since two types share three
+of their six $11$ positions. A later row uses one bit per duo
+there and meets exactly half of those 12 ones. On the earlier
+one-bit prefix, orthogonality means that exactly half of the
+earlier ones are shared. The same fact holds within a quartet
+on this prefix by the Walsh rows. Thus the weights and distances
+are as claimed.
+
+\subsection{Marks}\label{sec:marks}
+
+The following small masks describe all remaining nonzero coordinates
+of these words. They are hexadecimal integers, padded to the given
+bit length; coordinates may be read from the low bit first. The
+six initial types in order are $(0,2,0,1,1,2)$, with common marks
+\[
+ \begin{array}{c|llllll}
+ \delta=0&0&0&\mathtt{300}&\mathtt{80}&\mathtt{7C}&\mathtt{C3}\\
+ \delta=1&0&0&\mathtt{3C0}&\mathtt{200}&\mathtt{13C}&\mathtt{03}
+ \end{array}
+\]
+and all other bits zero. For a rank-$r$ word of type $x$, put
+$A_x$ in the common marks, $P_x$ in each block before $r$,
+$O_x$ in block $r$ itself, and zero in later blocks:
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$\delta$ & mask &0&1&2&3\\
+\midrule
+0 & $A$ &\texttt{00B22}&\texttt{00C22}&\texttt{008F6}&\texttt{FF03A}\\
+  & $O$ &\texttt{81E0}&\texttt{F1FC}&\texttt{C1F0}&\texttt{FE00}\\
+  & $P$ &\texttt{81F3}&\texttt{D1F0}&\texttt{A1F4}&\texttt{3E1A}\\
+\midrule
+1 & $A$ &\texttt{204BB}&\texttt{205FC}&\texttt{206C3}&\texttt{3FA30}\\
+  & $O$ &\texttt{1C0F8}&\texttt{180C0}&\texttt{180E0}&\texttt{1FF00}\\
+  & $P$ &\texttt{181F2}&\texttt{180E7}&\texttt{180DB}&\texttt{13E14}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lanes}
+The folded distances between these words run through each indicated
+progression exactly once:
+\[
+ \begin{array}{c|c}
+ g & \text{folded distances}\\ \hline
+ 0 & 2,4,\ldots,2p-4b+6\\
+ 1,3 & 1,3,\ldots,2p-1\quad\text{in each class}\\
+ 2 & 0,2,\ldots,2p-2 .
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Among the six initial words the maxima in classes $0,1,2,3$
+are respectively $6,7,6,7$, with the stated initial values and
+step two. Put $\theta_r=\psi_r+8r$. We give the remaining small
+mask checks explicitly as rules, so that they can also be
+verified by hand. For each $g$ start a list with
+\[
+ d(A_x,z)+\wt(O_x)
+\]
+for each initial common mark $z$ of type $y$ and each $x$ with
+$x\xor y=g$. These are the distances from quartet $r$ to the
+initial words, after subtracting $\theta_r$, since $\wt(P_x)=8$.
+For distinct $x,y$, let
+\[
+ a_{xy}=d(A_x,A_y)+d(O_x,O_y),\qquad
+ c_{xy}=d(A_x,A_y)+d(O_x,P_y)+\wt(O_y)-8
+\]
+where the latter formula also defines $c_{xx}$. Add $a_{xy}$ to
+list $g=x\xor y$ once per unordered pair $x\ne y$.
+
+In class 0 the resulting list is $8,10,\ldots,18$ and
+$\{c_{xx}\}=\{0,2,4,6\}$. For $g\ne0$ put $l=8+(g\bmod2)$ and
+$h=l+14$. The list is $l,l+2,\ldots,h$. The two unordered pairs
+of types in this class have the following data, for both choices
+of $\delta$:
+\[
+\begin{array}{c|ccc}
+ &d(P_x,P_y)&a_{xy}&\{c_{xy},c_{yx}\}\\ \hline
+ 3\notin\{x,y\}&4&l&\{l-2,l\}\\
+ 3\in\{x,y\}&12&h&\{h,h+2\}.
+\end{array}
+\]
+These identities follow by counting ones in the displayed masks
+and their exclusive ORs.
+
+For a pair from ranks $s<r$, with earlier type $x$ and later type
+$y$, the folded value is
+\[
+       \theta_r+c_{xy}+s\big(d(P_x,P_y)-8\big).
+\]
+For two distinct types at the same rank $r$ it is
+$\theta_r+a_{xy}+r(d(P_x,P_y)-8)$. In class 0 the new distances
+therefore fill, in steps of two,
+\[
+             \theta_r+[8-8r,18].
+\]
+In every other class the two end values $l,h$ of the list move
+to $l-4r,h+4r$. The two orientations of each earlier-rank
+contact fill the vacated portions up to these new endpoints,
+so that the new distances are $\theta_r+[l-4r,h+4r]$ in steps of
+two. As $\theta_{r+1}-\theta_r=8r+20$, consecutive intervals
+abut without overlap. Substitution of $R=b-2$ gives the lemma.
+\end{proof}
+
+\section{Specifying every remaining distance}\label{sec:terminal}
+
+The terminals are numbered $1,\ldots,q$. Call $1,2$ the first two,
+$3,\ldots,k+2$ the bulk, and, if $\epsilon=1$, call $q-1,q$ the
+last two. Their types $t_i$ are all 3 except that $t_q=2$ if
+$\epsilon=1$. For a terminal of type $t$ take common mark $Z_t$
+and the same mask $V_t$ in every quartet block. Require its
+entire folded weight to be $F_i-f_t$, with data
+\[
+\begin{array}{cc|rrr}
+  \delta&t&Z_t&V_t&f_t\\ \hline
+ 0&3&\mathtt{1FC68}&\mathtt{0FF8}&3\\
+ 0&2&\mathtt{FFB64}&\mathtt{12FE}&2\\
+ 1&3&\mathtt{27AFF}&\mathtt{00FD7}&1\\
+ 1&2&\mathtt{3F9D7}&\mathtt{00EFE}&2
+\end{array}
+\]
+As on the initial words, the marks are in hexadecimal.
+On every special block use $11$ in the first six duos and $00$
+in the other six. Pair off the ordinary duos consecutively.
+Each pair of ordinary duos has form $(11,00)$ or $(00,11)$;
+write the choice as a bit of a free word $X_i$ of length $\ell$.
+The total main weight is $M$. In every initial segment of $m_r$
+duos there are exactly $m_r/2$ full duos: special blocks contained
+in the segment are balanced, and the other duos there are a union
+of complete pairs. An odd quartet additionally shares three full
+duos with the terminal in its own special block. Hence every
+terminal has main distance $M$ to every preceding nonterminal.
+
+\subsection{Contacts with nonterminals}
+
+Put $(h_0,h_1,h_2,h_3)=(2\delta,1,2,1)$. The distances between
+terminal $i$ and nonterminals of type $x$, in class $g=t_i\xor x$,
+are
+\begin{equation}\label{slots}
+ F_i-h_g-2j,\qquad 0\le j<b,
+\end{equation}
+except that the two positions $j=0,1$ are missing if $x=3$.
+Indeed, with $\cap$ denoting bitwise intersection, on the two
+initial words of each type $x\ne3$ the values
+\[
+ f_t-\wt(z)+2\wt(z\cap Z_t)
+\]
+are $h_g,h_g+2$. For the quartets the masks give
+\[
+\begin{split}
+ \wt(P_x\cap V_t)&=5,\\
+ f_t-\wt(A_x)-\wt(O_x)+2\wt(A_x\cap Z_t)+2\wt(O_x\cap V_t)
+    &=4+h_g .
+\end{split}
+\]
+Each preceding mark block increases this last expression by
+$2\cdot5-8=2$. Subtracting from $F_i$ gives \eqref{slots} with
+$j=r+2$.
+
+\subsection{The terminal pairs}
+
+We now prescribe the folded distances $d_{ij}$ between terminals.
+For $i\ge3$, use the two missing positions in \eqref{slots} for
+the pairs $1i,2i$ respectively:
+\[
+ d_{1i}=F_i-h_{t_i\xor3},\qquad d_{2i}=d_{1i}-2.
+\]
+The remaining missing positions from \eqref{slots} are all in
+class 0; in the specified order they are
+\[
+ \mathcal H=(F_1-2\delta,F_1-2\delta-2,F_2-2\delta,F_2-2\delta-2).
+\]
+If $\epsilon=0$, remove the last entry and use it as $d_{12}$.
+If $\epsilon=1$, keep all four entries and use
+\begin{align*}
+ d_{12}&=F_q-2\delta+2,\\
+ d_{j+2,q-1}&=F_q-2\delta+2+2j
+                         &&(1\le j\le k),\\
+ d_{j+2,q}&=F_q+2j-1    &&(1\le j\le k+1).
+\end{align*}
+Only the pairs within the bulk remain. Start with the list of
+even numbers
+\begin{equation}\label{gap}
+                2p-4b+8,\ 2p-4b+10,\ \ldots,\ 2p-2\delta.
+\end{equation}
+\begin{itemize}
+\item If $\delta=1$, delete the first $G$ entries of \eqref{gap}.
+There are enough entries since $G\le k$ and $2b-4\ge k$.
+\item If $\delta=0$, keep the list intact but assign the following
+$G$ distances to edges of a path in the bulk:
+\[
+      d_{j+2,j+3}=F_q+(2k+2)\epsilon+2j,\qquad 1\le j\le G .
+\]
+Here $G\le k-2$. Using a path limits the effect of these
+exceptionally large distances on any one word.
+\end{itemize}
+Append the remaining entries of $\mathcal H$ to the list.
+Assign the result to the remaining bulk pairs in lexicographic
+order. Indeed the original list with the remaining holes has
+$2b-3-\delta+3+\epsilon=2b+\epsilon-\delta$ entries;
+the number of bulk pairs is $2b+\epsilon-a$.
+
+\begin{lemma}\label{perfection}
+If the terminal weights and pair distances are realized, the
+resulting $n$ words have distinct positive distances.
+\end{lemma}
+\begin{proof}
+In each class the segments \eqref{slots} with all holes filled
+are consecutive progressions with step two, since $F_{i+1}-F_i=2b$.
+They follow the progressions of Lemma~\ref{lanes} immediately
+except in class 0, where \eqref{gap} lies between them. Of that
+list only the first $\delta G$ entries are unused. For
+$\epsilon=1$ the extra assignments append $k+1$ terms to each of
+classes 0 and 1, and the path extends class 0 by $(1-\delta)G$
+more terms. The four folded maxima are therefore
+\[
+ Q-F_q-\delta,\quad Q-F_q+\delta-1-2G(1-\delta),\quad F_q-2,\quad F_q-1.
+\]
+Since $Q\equiv\delta\pmod 2$, classes $2+\delta$ and $3-\delta$
+become even and odd, respectively, on reflection about $Q/2$.
+After reflection their minima exceed the maxima in classes 0 and 1
+by $2$ and $2+2G(1-\delta)$, respectively. This accounts for
+all $G$ unused distances without a collision. The reflected zero
+is $Q$.
+\end{proof}
+
+\subsection{The smaller metric problem}\label{sub:reduce}
+
+The auxiliary bits of terminal $i$ must form a word $Y_i$ of
+weight
+\begin{align}
+ u_i&=F_i-f_{t_i}-\wt(Z_{t_i})-R\wt(V_{t_i})-M \notag\\
+    &=(2i+3-\delta)b-7-\one_{\{t_i=2\}}(3-2\delta).
+       \label{weights}
+\end{align}
+Put $s_{ij}=d(Z_{t_i},Z_{t_j})+R\,d(V_{t_i},V_{t_j})$. This is
+zero for equal types; for distinct terminal types it is
+$8+6R$ or $6+4R$ as $\delta=0$ or 1. Since opposite choices
+in a pair of ordinary duos differ in four bits, it remains to solve
+\begin{equation}\label{metric}
+       4d(X_i,X_j)=d_{ij}-s_{ij}-d(Y_i,Y_j)
+       \qquad(i\ne j).
+\end{equation}
+The weights in \eqref{weights} already give the necessary parities:
+$d_{ij}-s_{ij}\equiv u_i+u_j\pmod2$. Indeed terminal pairs have
+even assigned distances except those involving the unique terminal
+of type 2. We shall arrange divisibility of the right side by eight.
+
+\section{Constructing the terminal words}\label{sec:cut}
+
+\subsection{Constructing the auxiliary words}\label{sub:aux}
+
+Let $r$ be the least power of two at least $q$, and put
+\[
+ \tau=\left\lfloor\frac{W-6q-r}{r^2}\right\rfloor,\qquad V=\tau r^2.
+\]
+For each $i$ write
+\[
+ u_i-3i=rv_i+\sigma_i,\quad 0\le\sigma_i<r,\qquad
+ a_i=rv_i.
+\]
+The inequalities $\tau\ge1$ and $0\le v_i\le r\tau$ will be
+verified below. The following procedure fixes the auxiliary
+distances $A_{ij}=d(Y_i,Y_j)$ uniquely, without a search.
+
+\begin{enumerate}
+\item On $\tau$ blocks of length $r^2$, choose distinct slopes
+$\xi_i$ in the field $\mathbb F_r$ and index each block by
+$(x,y)\in\mathbb F_r^2$. On block $h$ put a one in row $i$ if
+$x+\xi_i y$ belongs to a set of size
+\[
+ t_{ih}=\lfloor v_i/\tau\rfloor+
+        \one_{\{1\le h\le v_i\bmod\tau\}} .
+\]
+The row receives $a_i$ ones. Two different slopes give a bijection
+from the plane to the two field values, so rows $i,j$ intersect
+in exactly $t_{ih}t_{jh}$ positions of block $h$.
+\item On the next $r$ positions put ones in the first $\sigma_i$
+positions of row $i$, leaving the rest zero.
+\item Reserve $q$ blocks of six bits each. In its own block $i$,
+row $i$ takes $111000$, and in all later blocks it takes zero.
+In each block $j<i$ it takes $w$ ones at the start of the first
+half and $3-w$ ones at the start of the second half, where
+$0\le w\le3$. Work in increasing row order and, within a row,
+in increasing $j$. If $I$ is the intersection size of rows $i,j$
+so far, choose
+\[
+           w\equiv (u_i+u_j-d_{ij}+s_{ij})/2-I \pmod4 .
+\]
+The intersection with $j$ increases by exactly $w$; rows before
+$j$ are zero in this block, and $j$ is zero in all later blocks.
+\end{enumerate}
+Unused coordinates are zero. Each row gets $3i$ ones in the final
+step, so its weight is correct. As
+$A_{ij}=u_i+u_j-2\wt(Y_i\cap Y_j)$, the desired divisibility follows.
+
+Write $\alpha=V/2$ and $z_i=1-a_i/\alpha$. A useful estimate is
+\begin{equation}\label{approx}
+ A_{ij}=\alpha(1-z_i z_j)+e_{ij},\qquad
+ |e_{ij}|\le 2(r+3q)+\tau/2 .
+\end{equation}
+Indeed, $\sum_h t_{ih}t_{jh}$ differs from $a_i a_j/V$ by at
+most $\tau/4$ by Cauchy--Schwarz: each centered sequence has
+mean square at most $1/4$, since its entries before centering are
+two consecutive integers. The remaining nonzero positions lie in
+$r+6q$ bits and contain at most $r+3q$ ones per row.
+
+\subsection{Paying for arbitrary residuals}
+
+Represent a bit $x$ by $(-1)^x$. By \eqref{metric} we need
+the following off-diagonal inner products $\ell-2d(X_i,X_j)$:
+\[
+       J_{ij}=C_{ij}/2,\qquad
+       C_{ij}=B-d_{ij}+s_{ij}+A_{ij},\qquad
+       J_{ij}\equiv\ell\pmod 4.
+\]
+We set diagonal entries of these target arrays to zero and
+impose no diagonal constraints. With $r$ as above, put $m=r/2$
+and write
+\[
+      H_*=(q-1+(q\bmod 2))\,4m(\log_2m-1).
+\]
+
+Take any sign block of length $L$ with inner products $U_{ij}$
+such that $U_{ij}\equiv L\pmod4$. Add $h=(\ell-L)\bmod r$
+all-positive columns. Put
+\[
+ R_{ij}=J_{ij}-U_{ij}-h,\qquad
+ w_{ij}=\left\lfloor\frac{|R_{ij}|+r/2-1}{r}\right\rfloor.
+\]
+Every $R_{ij}$ is divisible by four. Form the loopless multigraph
+with $w_{ij}$ edges joining $i,j$. Write $\Delta$ for its maximum
+degree and $\mu$ for its maximum multiplicity.
+
+\begin{lemma}\label{budget}
+If
+\begin{equation}\label{cost}
+            L+h+H_*+r(\Delta+\mu)\le\ell,
+\end{equation}
+the block extends to sign rows with the required inner products.
+\end{lemma}
+\begin{proof}
+Vizing's bound\footnote{V.~G.~Vizing,
+\href{https://www.tu-ilmenau.de/fileadmin/Bereiche/MN/komgra/BackMatterWiley.pdf}{\emph{On an estimate of the chromatic class of a $p$-graph}},
+Diskretnyi Analiz \textbf{3} (1964), 25--30.}
+decomposes the multigraph into at most
+$\Delta+\mu$ matchings. For each matching assign a distinct Walsh
+row of length $r$ to each pair and to each unmatched vertex,
+giving the two endpoints the same row with relative sign
+$\operatorname{sgn}(R_{ij})$. This simultaneously adds
+$\pm r$ to each chosen pair, with no contribution to other pairs.
+Use empty matchings to fill any unused length in multiples of $r$.
+The remaining discrepancies are divisible by four and of magnitude
+at most $r/2=m$.
+
+The fine correction uses precisely $H_*$ columns. Partition the
+edges of the simple complete graph into $q-1+(q\bmod2)$ matchings by cyclic
+one-factorization with a dummy vertex if needed. Complete each
+matching to $m$ pairs using dummies. For $a'=1,2,\ldots,m/4$
+running over powers of two, use a block of $4m$ signs independently
+adding $0,4a'$ or $-4a'$ to each pair, zero off those pairs.
+The binary expansion of the discrepancy divided by four suffices.
+
+For completeness, index pairs by $(g,j)$ and four-sign cells by
+$(t,l)$ in $[m/a']\times[a']$. Write $e_0,e_1,e_2,e_3$ for the
+four Walsh rows of length four. Take a matrix $S$ of order $m/a'$
+with diagonal zero and other entries $\pm1$ and mutually orthogonal
+rows. One choice is $S=G-I$ where
+\[
+ G_1=(1),\qquad G_{2d}=
+ \begin{pmatrix}G_d&G_d\\ -G_d^{\mathsf T}&G_d^{\mathsf T}\end{pmatrix};
+\]
+induction gives $G_dG_d^{\mathsf T}=dI$ and $G_d+G_d^{\mathsf T}=2I$.
+Use the following vectors in the cell, multiplying both by
+the Walsh entry $(H_{a'})_{jl}$:
+\[
+ \begin{array}{c|c}
+ t\ne g & S_{gt}(e_1,e_2)\\
+ t=g,\ \text{zero} &(e_3,e_0)\\
+ t=g,\ \text{target }4a'\eta,\ \eta=\pm1 &(e_3,\eta e_3).
+ \end{array}
+\]
+For different $j$ the sum over $l$ vanishes. For equal $j$ and
+different $g$ the two distinguished groups are orthogonal, and
+the remaining products sum to zero by the Walsh rows or by $S$.
+The within-pair products give the required corrections.
+\end{proof}
+
+\paragraph{Constructive colouring.}
+Here is the fan argument for the bound used above. Add edges one
+at a time using a palette of $\Delta+\mu$ colours. For an uncoloured
+edge $xy$, start a list at $y$ of distinct neighbours of $x$.
+Append a new neighbour if its edge to $x$ has a colour missing
+at some earlier list vertex, recording that earlier vertex and
+edge. If a colour is missing at both $x$ and a list vertex,
+use it there, shifting the freed colours back along the recorded
+predecessors to colour $xy$.
+
+Otherwise extend the list to maximality. A colour $b'$ is missing
+at two list vertices: indeed a list of length $l$ has at least
+$l\mu+1$ missing-colour incidences, while every such colour occurs
+on one of at most $l\mu-1$ coloured edges from $x$ into the list.
+Take the first two vertices missing $b'$ and a colour $a'$ missing
+at $x$. Of the two vertices choose the first whose alternating
+$a',b'$ path does not meet $x$. This is possible since all three
+are endpoints. Interchange the colours on this path. The chosen
+vertex now misses $a'$, and no earlier list vertex has changed its
+missing colours: any earlier vertex missing $b'$ was on the
+component of $x$. The recorded predecessor edges keep their
+colours since they meet $x$. Thus the shift described above works.
+
+\section{One positive rank-one block for \texorpdfstring{$k\ge64$}{k at least 64}}
+\label{sec:large}
+The purpose of our initial block is to remove most of $J$ at once.
+We first check the parameters of Section~\ref{sub:aux}. All
+decimal constants denote exact rationals. The parameter range gives
+\[
+ \frac{k^2-3k+2}{4}\le b\le\frac{k^2+k+2}{4},
+ \qquad .238k^2\le b\le .255k^2,\qquad q\le 17k/16 .
+\]
+As $0\le\nu\le6b$, we have
+\[
+ B\ge 4b^2-22b\ge(k^2-3k-20)b\ge .948bk^2 .
+\]
+From \eqref{width} and $G\le k$,
+\[
+ (4k+14)b\le W\le(4k+25)b,\qquad
+ (2k-3)b\le\alpha\le(2k+13)b .
+\]
+For the last bounds use $V>W-6q-r-r^2$ and
+$8q+4q^2<20b$. Hence $\tau\ge1$, and $3i\le u_i<V$
+by \eqref{weights}. Also $\tau\le W/q^2\le1.12k$ and $r<2q$,
+so \eqref{approx} gives $|e_{ij}|\le b$. We have
+$0\le u_i-a_i<5q\le .35b$ and $|z_i|\le1$.
+
+\paragraph{Centering the bulk.}
+On the bulk $i=3,\ldots,k+2$, put
+\[
+ c_0=\alpha-18b,\quad \kappa=c_0-\alpha/4,\quad
+ \rho_i=\alpha/2-a_i,\quad
+ P_i=\frac{\alpha-36b+a_i}{\sqrt{6(\alpha-24b)}} .
+\]
+Set $P_i=0$ outside the bulk. The key identity on the bulk is
+\begin{equation}\label{center}
+ c_0-\alpha z_i z_j=2P_iP_j-\frac{c_0}{\alpha\kappa}\rho_i \rho_j .
+\end{equation}
+The second term involves \emph{centered} weights.
+For $i=j+2$, $1\le j\le k$, we have $u_i=(2j+7-\delta)b-7$,
+so $|\rho_i-(k+1-2j)b|\le9.5b$. In particular
+\[
+ \max|\rho_i|\le(k+8.5)b,\qquad
+ \sum|\rho_i|\le(k^2/2+9.5k)b.
+\]
+Since $c_0/\kappa\le428/303<1.414$, the absolute entries of
+the second term in \eqref{center} are at most $.931bk$, and
+its absolute row sums are at most $.534bk^2$. For instance, use
+$k+8.5\le1.133k$, $k^2/2+9.5k\le.649k^2$ and
+$\alpha\ge1.953bk$.
+
+\paragraph{Realizing the positive term.}
+We have
+\[
+ P_i^2\le\frac{(4k-16)^2}{6(2k-27)}b\le1.5bk .
+\]
+Take $T=\lceil 1.5bk/r^2\rceil$, $L=Tr^2$. Then
+$L\le(1.5k+19)b\le1.8bk$ since $r^2<4q^2\le19b$.
+For row $i$ take a nearest integer
+\[
+      l_i=\operatorname{nint}\left(\frac{Tr}{2}(1+P_i/\sqrt L)\right)
+               \ \in[0,Tr].
+\]
+Distribute it as evenly as possible over $T$ blocks, using sizes
+$l_{is}=\lfloor l_i/T\rfloor+\one_{\{s\le l_i\bmod T\}}$.
+As in the auxiliary construction, index a block by
+$(x,y)\in\mathbb F_r^2$, choosing distinct slopes $\xi_i$.
+Use the negative sign in row $i$ if $x+\xi_i y$ belongs to a set
+of $l_{is}$ elements and the positive sign elsewhere. Each row
+has an even number of negative signs, so $U_{ij}\equiv L\pmod4$.
+For $i\ne j$,
+\[
+ U_{ij}=\sum_{s=1}^T (2l_{is}-r)(2l_{js}-r),\qquad
+ |U_{ij}-P_iP_j|\le2r+T .
+\]
+Indeed the average of $2l_{is}-r$ differs from $rP_i/\sqrt L$
+by at most $1/T$ and both have magnitude at most $r$. The
+variance about the average is at most one, so Cauchy--Schwarz
+bounds the centered contribution by $T$.
+
+\paragraph{The residual graph.}
+Since $T\le1.8b/k\le.459k$, rounding in Lemma~\ref{budget} gives
+\begin{equation}\label{round}
+ 2rw_{ij}\le |C_{ij}-2P_iP_j|+7r+2T
+            \le |C_{ij}-2P_iP_j|+1.04b .
+\end{equation}
+For bulk pairs we have $s_{ij}=0$ and $24\le B-2p+18b\le30$.
+Except on the exceptional path, $|d_{ij}-2p|\le4b$; on that path
+the absolute difference is at most $(2k+9)b$. Consequently
+\[
+ \left|C_{ij}-(c_0-\alpha z_i z_j)\right|
+ \le 5.04b+(2k+9)b\one_{\{ij\text{ on path}\}}.
+\]
+
+For clarity, the bounds needed for the exceptional rows are
+\[
+ \begin{array}{c|c}
+ \text{pair}& |C_{ij}|/b\ \text{at most}\\ \hline
+ 1,2&2k+28\\
+ 1\text{ or }2\text{ with any }i\ge3 &24\\
+ \text{last two with each other or the bulk, when }\epsilon=1 &46 .
+ \end{array}
+\]
+To check them write $F_i=M+u_i+c_i$ with $0\le c_i\le10b$;
+then $|s_{ij}-\nu-c_i|\le16b$. For $s=1,2$ one has $u_s\le7b$,
+$|A_{si}-u_i|\le7b$ and $|d_{si}-F_i|\le4$ for $i\ge3$,
+while $2p\le d_{12}\le F_q+2$ and $A_{12}\le14b$. For
+$s=q-1,q$ when $\epsilon=1$,
+$(2k+7)b\le a_s\le u_s\le(2k+11)b$ since
+$u_s\ge(2k+8)b-7$ and $7+5q\le b$. Thus
+$\alpha |z_s|,|\alpha-u_q|\le14b$. In the last line of the table
+$|A_{si}-u_q|\le29b$ and $|d_{si}-F_q|\le b$, as required.
+
+Combining these estimates with \eqref{center}--\eqref{round}
+bounds every $2rw_{ij}$ by $3.2bk$. In a bulk row their sum is
+at most
+\[
+ .534bk^2+5.04bk+2(2k+9)b+140b+1.04(q-1)b \le .76bk^2 ;
+\]
+the factor two uses the degree bound on the path. In a nonbulk row
+it is at most $(46k+94+1.04(q-1))b\le .76bk^2$.
+This gives $2r(\Delta+\mu)\le.81bk^2$. Also
+\[
+ 2(L+h)\le .057bk^2,\qquad
+ 2H_*\le8q^2\log_2 q\le .8q^3\le .064bk^2 .
+\]
+Thus twice the left hand side of \eqref{cost} is at most
+$.931bk^2\le B=2\ell$. This completes the large-order construction.
+
+\section{Finite checks}\label{sec:finite}
+
+The verification uses only integer arithmetic and is reproducible
+with \texttt{python3 check.py} (Python 3.10 or later, with the
+standard library). We specify the finite algorithm and the
+witness format so neither the search programs nor the checker
+has to be trusted.
+
+\paragraph{Finite budgets.}
+Enumerate $11\le k\le64$ and $2-k\le a\le k+1$, omitting
+$n=k^2+2a<124$. Of the resulting 4,039 cases, 261 have direct
+witnesses described below. They include all cases with $k<18$.
+In the other 3,778 cases use the prescribed order of $d_{ij}$ and
+compute the parameters of Section~\ref{sec:cut}. Check
+$\tau\ge1$, $0\le v_i\le r\tau$, divisibility by eight in
+\eqref{metric}, and the budget \eqref{cost} for an initial block
+of signs produced as follows.
+
+\begin{enumerate}
+ \item Try the parameter pairs $(f,d)=(0,1),(1,1),(1,2)$, in
+ order. For each start with the empty block. At step $j=0,\ldots,120$
+ let $Z_{il}=J_{il}-U_{il}$ for $i\ne l$, with diagonal zero.
+ Check \eqref{cost}. Stop with this block if it passes.
+ If $L+H_*\ge\ell$ or $j=120$, go to the next parameter pair.
+ \item To enlarge the block, order the rows cyclically starting at
+ $1+(j\bmod q)$ for $f=0$, or by decreasing $\sum_l|Z_{il}|$
+ breaking ties by increasing index for $f=1$. Start $s=0$ and set,
+ in this order, $s_i=+1$ if $(Zs)_i\ge0$ and $s_i=-1$ otherwise.
+ Make five more passes in the same order, negating $s_i$ whenever
+ $s_i(Zs)_i<0$. All changes take effect immediately.
+ \item Append $w$ copies of $s$ and proceed to the next step, where
+ \[
+ w=4\max\left\{1,\operatorname{nint}
+             \left(\frac{s^{\mathsf T}Zs}{4d q(q-1)}\right)\right\}
+ \]
+ with ties to even. Multiplicity four preserves the congruence
+ hypothesis for the new block.
+\end{enumerate}
+
+There are 3,778 cases to test for $18\le k\le64$ after omitting
+direct witnesses. The three parameter pairs succeed first in
+$3{,}775$, $2$ and $1$ cases respectively. The largest successful
+step is 117. All 128 cases at $k=64$ also pass the large-order
+algorithm as a boundary check. Some examples give the following
+total costs, including padding, from the left side of \eqref{cost}:
+\[
+\begin{array}{r|r|r|r}
+ n&\text{initial block}&\ell&\text{cost}\\\hline
+326& (0,1),\ j=1&11026&10642\\
+360& (0,1),\ j=52&13530&13466\\
+361& (1,2),\ j=14&13530&13242\\
+579& (0,1),\ j=35&36582&36454\\
+3972&\text{field}&1898326&1090902\\
+4226&\text{field}&2151772&1071836
+\end{array}
+\]
+
+\paragraph{Direct witnesses.}
+The companion file \texttt{all.bin.xz} has SHA-256
+\begin{center}\scriptsize
+\texttt{0b73f732f16668a553c2f55d241233413d2750040933f5231cda8b215c4f94eb}.
+\end{center}
+After XZ decompression all integers are unsigned little-endian
+with high padding bits zero. First take each $n=2,\ldots,123$ in
+order. Read $n$ words of $\lceil Q/8\rceil$ bytes each. The
+words are taken from the data for \cite{N}, repacked. For each
+$n$ they have length $Q$ and their pairwise exclusive ORs have
+distinct positive weights.
+
+The remaining 261 records are ordered by increasing $n$ with
+$124\le n\le534$. Each starts with $n$ in two bytes. Recompute
+$k,a$ and all parameters from Sections~\ref{sec:param}--\ref{sec:terminal}.
+Read the two complete matrices $X,Y$ using
+$\lceil q\ell/8\rceil$ and $\lceil qW/8\rceil$ bytes, respectively;
+row~1 occupies the lowest bits, with no padding between rows.
+These witnesses, found by a separate search, need not follow the
+auxiliary prescription of Section~\ref{sec:cut}. Check the
+weights \eqref{weights} and the 46,633 pair equations
+\eqref{metric} directly, and check exhaustion of the file.
+All pass. As a redundant check, \texttt{python3 check.py --literal}
+expands the 261 records into complete binary words and checks
+the 10,377,324 pair distances over all 383 directly witnessed
+orders, including those through 123.
+
+Run \texttt{python3 check.py --tail 4226} to construct the terminal
+words and check all their equations at that order, or
+\texttt{python3 check.py --words 326} to expand and check every pair
+at order 326 before writing the words in hexadecimal. Full expansion
+is intended for modest orders only.
+
+\paragraph{Conclusion of the existence proof.}
+The short words directly settle $n\le123$. For $n\ge124$,
+either $X,Y$ are given explicitly or the conditions for the
+auxiliary words and the budget \eqref{cost} are verified by
+this section or by Section~\ref{sec:large}. In the latter case
+Lemma~\ref{budget} produces the free words. In either case
+Lemma~\ref{perfection} gives distinct positive distances at
+length $Q$, proving sharpness of the cut bound.
+
+\section{Output complexity}
+
+For sufficiently large $k$, even greedy edge colouring with
+$2\Delta$ colours fits. Indeed the estimates of Section~\ref{sec:large} give
+\[
+ \frac{2r\Delta}{bk^2}\le \frac13+O(1/k):
+\]
+in the bulk use $c_0/\kappa=4/3+O(1/k)$, $\alpha/b=2k+O(1)$,
+$\max |\rho_i|/b\le k+O(1)$ and $\sum |\rho_i|/b\le k^2/2+O(k)$;
+all remaining row terms are $O(bk)$. Since $B/(bk^2)\to1$
+and $L+h+H_*=o(bk^2)$, the claim follows.
+Use this option whenever its cost passes, and Vizing's method
+otherwise. In contrast, the reference program always uses Vizing's
+method when colouring the multigraph.
+
+To see the time bound, work with $O(\log n)$-bit indices.
+Here $q,r=O(k)$, $\ell=O(k^4)$ and $\Delta=O(k^3)$.
+Greedily colour all parallel edges of each pair together by
+scanning the palette for colours available at both ends; the
+$O(q^2(1+\Delta))$ operations suffice because each edge meets fewer
+than $2\Delta$ other edges. Constructing all terminal columns
+costs $O(q\ell)$ elementary operations up to logarithmic factors.
+Finite fields of order $r$ can be found even by trying binary
+monic polynomials of degree $\log_2r$ and testing whether
+multiplication by the residue class of $x$ cycles through all
+nonzero elements; a primitive polynomial exists and the search
+takes $O(r^2)$ operations up to logarithmic factors. The nearest
+integers in Section~\ref{sec:large} use rational comparisons after squaring,
+not floating-point arithmetic.
+
+In the prefix construction of Section~\ref{sec:first} one need not store
+quadratic lists of Walsh rows. Index the Walsh rows in bit-reversed
+order. When two equal blocks with $c_1,c_2$ initial rows discarded
+merge, discard the first $2\max(c_1,c_2)$ rows in the new block:
+each remaining row restricts, up to sign, to an unused row on
+each child. This is the reserve rule of Lemma~\ref{reserve}. Each output
+coordinate now costs at most a logarithmic factor to evaluate.
+The $nQ=\Theta(n^3)$ output bits dominate the running time up to
+such factors. The reference program's optional exhaustive pair
+check is not part of the generation bound.
+This proves the algorithmic assertion of Theorem~\ref{thm}.
+\hfill$\square$
+
+\paragraph{AI disclosure.}
+OpenAI models developed the construction and proof, performed the
+computational searches and checks, and drafted the manuscript.
+The proof has not been formally verified in a proof assistant.
+
+\begin{thebibliography}{9}\small
+\bibitem{BBR} N.~Brukhim, A.~Bruner and O.~E.~Raz,
+\emph{A note on the distinct distances problem over finite fields},
+\href{https://arxiv.org/abs/2510.10869}{arXiv:2510.10869}, 2025.
+\bibitem{G98} J.~A.~Gallian, \emph{A dynamic survey of graph labeling},
+Electron. J. Combin., Dynamic Survey DS6,
+\href{https://www.combinatorics.org/files/Surveys/ds6/ds6v0-1998.pdf\#page=25}{original version (1998)}, \S3.8, p.~25.
+\bibitem{G26} J.~A.~Gallian, \emph{A dynamic survey of graph labeling},
+Electron. J. Combin., Dynamic Survey DS6,
+\href{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf\#page=123}{version 29 (2026)}, \S3.11, p.~123 and reference [3564], p.~769.
+\bibitem{N} J.~Nistal, \emph{Distinct Hamming distances: the parity
+bound and a universal ternary array},
+\href{https://aixiv.online/abs/2612.05548}{aiXiv:2612.05548}, 2026;
+\href{https://github.com/n1stal/conjecture-lab/tree/8acd7c92c78dab91ba9c647c3ea284ed71d59fc5/papers/distinct-hamming-distances}{supplementary files}.
+\bibitem{ND} Claude (AI model),
+\href{https://github.com/ndesmo/leaning/blob/486f3e1292be1ae697fb18d7a3dbcd15b6a875f8/docs/distinct-distance-cube/index.html}{\emph{Points of the Hamming cube with all pairwise
+distances distinct: exact values for $m\le11$, perfect 9- and 11-point sets,
+and $N(m)=(1/2+o(1))\,m^2$}},
+\texttt{ndesmo/leaning}, 30 November 2026; see also
+\href{https://github.com/ndesmo/leaning/issues/170}{issue~170}.
+\bibitem{SY} S.~Shixin and S.~Yu, \emph{On Hamming-graceful graphs},
+unpublished, cited via \cite{G98,G26}.
+\end{thebibliography}
+\end{document}
