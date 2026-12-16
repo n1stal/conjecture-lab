@@ -1,0 +1,599 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Hyperbolic satellites of circular caps}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\title{Hyperbolic satellites of circular caps}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a residual set of circular caps, the outer billiard has
+hyperbolic periodic orbits arbitrarily far from the table, each
+inside a bounded invariant open set disjoint from the singularities.
+The corresponding bounded nonrecurrent orbits answer a question
+of Dolgopyat and Fayad in the Baire sense for circular caps.
+The central step is to prove nondegeneracy at a dense sequence
+of high-order resonances of genuine returns in a one-parameter
+family. A common choice of coordinates for caps larger and
+smaller than a semicircle reduces this nondegeneracy at orders
+$2^\nu+1$ to a computation modulo four.
+\end{abstract}
+
+\section{The question}
+
+For $0<\beta<\pi$ let $c=\cos\beta$, $s=\sin\beta$ and
+\[
+ K=\{(x,y):x^2+y^2\le1,\ x\le c\}.
+\]
+If $v$ supports $K$ with outward unit normal $n$, write
+$F(v-dJn)=v+dJn$ for $d>0$, with $J$ the positive quarter-turn.
+Only regular orbits are used: no chord support and no transition
+between the circular and vertex rules.
+Dolgopyat and Fayad \cite[\S4, p.~363, Question~3(c)]{DF} ask whether a generic
+outer billiard in several classes has bounded non-quasiperiodic
+orbits. For their Question~1 class (a) we prove the following.
+
+\begin{theorem}\label{main}
+For every $M>0$, an open dense set of parameters $\beta$
+has the following property. There is a bounded open set
+$U\subset\{|z|>M\}$, invariant in both directions, on which
+all iterates are regular. It contains a hyperbolic periodic orbit
+and a nontrivial arc of nonrecurrent points converging to that
+orbit in forward time.
+\end{theorem}
+
+Consequently this holds for every $M$ simultaneously on a
+residual set. The arc is non-quasiperiodic since quasiperiodic
+motion is recurrent. We do not infer a positive measure of such
+orbits, a transverse homoclinic intersection, or a
+measure-theoretic genericity statement. We make no entropy claim.
+
+Dolgopyat and Fayad suggested using elliptic periodic points
+and KAM stability in this problem. Li \cite{Li} analyzed elliptic
+islands and the limiting piecewise linear model. We use the
+one-turn charts from the companion paper \cite{Is}; we include
+the facts needed here, including second-order accuracy of the
+switching clock. The new issue is not
+the first twist coefficient alone. It is a different, arbitrarily
+high coefficient at each rational angle, needed in the genuine
+map rather than only in a limit.
+
+\section{The resonance test}
+
+Consider a real-analytic family of analytic area-preserving
+plane germs centered on elliptic fixed points. Let the positive
+angle $\omega\in(0,\pi)$ vary with nonzero derivative through
+$\omega_0=2\pi j/p$, with $(j,p)=1$ and $p\ge7$ odd. Write
+$\lambda=e^{i\omega_0}$ and $P$ for the map at resonance.
+Consider the following equation on complexifications:
+\begin{equation}\label{obs}
+ P(V(z))=V(\lambda z)\pmod {z^p},\quad
+ V(0)=0,\quad V'(0)\ne0.
+\end{equation}
+Fix the first coefficient along the $\lambda$-eigenline.
+Degrees $2,\ldots,p-2$ then have unique solutions since
+$\lambda^n$ is neither eigenvalue. At degree $p-1$ the
+obstruction is the projection of the residual onto the
+$\lambda^{-1}$-eigenline. Vanishing is unchanged by analytic
+coordinate changes or by rescaling $z$. With a local choice of
+nonzero eigenvector, the projected vector is analytic on the
+resonant locus. For algebraic calculations one can take a
+nonzero column of the spectral projector; all choices of columns,
+including the zero ones, give vanishing vectors if the test is
+solvable.
+
+\begin{lemma}\label{sat}
+Suppose \eqref{obs} is obstructed and the first Birkhoff twist is
+nonzero. Then arbitrarily close to the given parameter there is
+an open interval of parameters with hyperbolic $p$-cycles and
+nonrecurrent arcs as above, trapped in any prescribed common
+neighborhood of the centers.
+\end{lemma}
+\begin{proof}
+We give the local argument to fix the precise nondegeneracy
+condition; see \cite{GG} for resonant normal forms.
+Use complex rotation coordinates and finite symplectic
+normalization through degree $p-1$. The result is
+\[
+ z' = z\exp\{i(\omega+b_1 |z|^2+\cdots+
+                   b_{(p-3)/2}|z|^{p-3})\}
+            +d\,\bar z^{p-1}+O(|z|^p).
+\]
+The coefficients vary analytically. Indeed, after matching an
+area-preserving normal form through degree $n-1$, the remaining
+degree-$n$ correction pulled back by the rotation is divergence free,
+hence generated by a homogeneous Hamiltonian of degree $n+1$.
+Remove its nonresonant monomials $z^a\bar z^b$ by the time-one map
+of a homogeneous Hamiltonian, dividing by
+$e^{i(a-b)\omega}-1$ only when $a-b$ is not divisible by $p$.
+The radial monomials extend the angle polynomial. The only other
+ones retained through this order are $z^p,\bar z^p$ in the final
+Hamiltonian. At resonance the pure eigenline $(z,0)$ in independent
+coordinates $(z,\bar z)$ solves the lower equations, so
+\eqref{obs} gives exactly the condition $d\ne0$ for obstruction.
+
+Put $\omega=\omega_0-b_1(\omega_0)\epsilon^2$ and
+$z=\epsilon a e^{i\phi}$, $a$ near one.
+After $p$ iterates, the changes in $a$ and in angle (less $2\pi j$)
+are respectively
+\[
+ \epsilon^{p-2}\big(p a^{p-1}
+    \operatorname{Re}(\lambda^{-1}d(\omega_0)e^{-ip\phi})+O(\epsilon)\big),
+\qquad
+ \epsilon^2\big(p b_1(\omega_0)(a^2-1)+O(\epsilon)\big).
+\]
+The remainders after division extend analytically to zero.
+There are $2p$ simple zeros at $\epsilon=0$. For small positive
+$\epsilon$ these give points of least period $p$, by the distinct
+rotated angles. At half the zeros the determinant of the derivative
+of the displacement is negative, by the opposite signs of the two
+possible angular slopes in the first equation. Equivalently
+$\det(I-DP_\omega^p)<0$ there, giving hyperbolicity by area preservation.
+
+For uniform confinement, fix a small radius $\rho$ independent
+of $\epsilon$. On $1<|z|/\rho<2$, the iterate of order
+$\lfloor\rho^{-2}\rfloor$ is, in angle and action $I=|z|^2/\rho^2$,
+a small perturbation of a twist
+$(\phi,I)\mapsto(\phi+\mathrm{const}+b_1 I,I)$.
+Indeed in the scaled variables the one-step error from rotation
+with angle $\omega+\rho^2 b_1 I$ is $O(\rho^4)$.
+Sum using derivative bounds $1+C\rho^2$; the estimate holds
+also on a smaller fixed complex tube since the angle drift
+from the real rotation is bounded over that many steps and its
+imaginary part is small on a thin tube. The real iterates stay
+in the prescribed neighborhood, also on the enclosed disk.
+By Moser's invariant curve theorem \cite{M} the iterate preserves
+an essential circle (uniform nonzero twist; the intersection property
+follows from area preservation and the fixed center). It maps the bounded
+interior onto itself. Taking its finite orbit gives an open
+invariant neighborhood for the original germ. The satellite
+lies inside for $\epsilon\ll\rho$, as does a short arc of its
+local stable manifold, with the periodic point removed.
+\end{proof}
+
+\section{Regular returns and a free clock}
+
+Put $t=\tan(\beta/2)$, $W=1+c$, $f(t)=t+t^3/3$.
+We work on two open intervals, major ($t<1$) and minor ($t>1$).
+For odd $q$ put $h=1/q$ and $x_j=(-1)^j h JF^j z$.
+The midpoint of $x_j,x_{j+1}$ is a positive multiple of
+$(-1)^j n$. The step is thus a midpoint step with the following
+fields, using the argument $\phi$ of the midpoint in $(-\pi,0)$:
+\[
+\begin{array}{c|cc}
+ &\text{vertex}&\text{otherwise}\\\hline
+j\text{ even}& V=-2J(c,-s),\quad\phi>-\beta&D(x)=-2Jx/|x|\\
+j\text{ odd}& U=2J(c,s),\quad\phi<-\pi+\beta&D(x).
+\end{array}
+\]
+The disk rule, rotation by $-2\arcsin(h/|x|)$, extends
+past $-\pi$ for even steps and past $0$ for odd steps.
+Write $D^v$ for the continuous flow, and $\Phi_i^v$ for those of
+\[
+ G_1=(V+D)/2,\quad G_3=(D+U)/2,\qquad
+ G_2=\begin{cases}D&\text{major},\\(V+U)/2&\text{minor}.\end{cases}
+\]
+Set
+\[
+\begin{array}{c|cc}
+ &B&u\\\hline
+\text{major}& f(t)+\pi/4-\arctan t&f(t)/(2B)\\
+\text{minor}&(1+t^2)^2(17t^2-1)/(48t^3)&(7t^2+1)/(17t^2-1),
+\end{array}
+\qquad E=1/B,\quad R=E/W.
+\]
+The limiting trajectory $X$ from $a=(R,0)$ follows these three
+fields for times $u,1-2u,u$ and ends at $-a$. Indeed on
+the first piece $E=|X|+(c,-s)\cdot X$ is conserved and
+$p=\tan((\phi+\beta)/2)$ satisfies
+$|X|=E(1+p^2)/2$, $\dot f(p)=-2/E$.
+The first join is at $p=0$ or $p=-c/s$ respectively.
+The middle is rotation at radius $E/2$ or translation at height
+$-E/(2s)$; the last piece is the first reversed and reflected
+in the vertical axis. These give the stated times.
+Neighboring fields agree at the two joins, and angular speed
+stays strictly negative.
+
+Define the frozen return with an independent time parameter by
+\[
+ P(t,\tau)=-\Phi_3^\tau\circ\Phi_2^{1-2\tau}\circ\Phi_1^\tau .
+\]
+At $\tau=u(t)$, $P(t,u)a=a$, $\partial_\tau P(t,u)(a)=0$
+by matching. Put $\sigma=s/R$, $r=1-\sigma$ and $\theta=\arccos r$.
+The derivative of $P(t,u)$ sends $a$ to $a+G_3(-a)$
+by homogeneity and $G_1(a)$ to $-G_3(-a)$ by shifting time;
+the switch-time derivatives vanish. Thus in the basis of lengths
+$R,W$ along the axes the derivative is
+$\left(\begin{smallmatrix}r&r^2-1\\1&r\end{smallmatrix}\right)$.
+Here $0<\sigma<2$: on the minor interval
+$\sigma=(17t^2-1)/(12t^2)$, and on the major one
+$\sigma=4tB/(1+t^2)^2<4/3$ by
+$\pi/4-\arctan t\le(1-t)/(1+t)$.
+The fixed point continues analytically for nearby $(t,\tau)$.
+
+In time order take the word below with $N$ even; its letters
+denote steps, not flows:
+\[
+\begin{array}{c|ccc|c}
+ &\text{first}&\text{middle}&\text{last}&\tau\\\hline
+\text{major}&(VD)^{N/2}&D^{q-2N}&(UD)^{N/2}&Nh\\
+\text{minor}&(VD)^{N/2}&(VU)^{(q-2N-1)/2}D&(UD)^{N/2}&(N+1)h .
+\end{array}
+\]
+Let $\widehat P_{q,N}$ denote $x_0\mapsto -x_q$ conjugated by
+$D^{h/2}$ on input and $D^{-h/2}$ on output.
+
+\begin{lemma}\label{clock}
+On a fixed complex neighborhood of $a$, locally uniformly
+near each $(t,u(t))$, the trial maps (without support tests)
+obey
+\begin{equation}\label{clockjet}
+ \widehat P_{q,N}=P(t,\tau)+O(h^2).
+\end{equation}
+This includes any fixed number of spatial derivatives and a
+$t$-derivative at fixed $q,N$ on a smaller neighborhood.
+If $|q(u(t)-\tau)|\le 1/2$ and $q$ is large, the
+unconjugated word is genuine in a disk of radius $\eta h$
+about its fixed point $(R,-h)+O(h^2)$, for some $\eta>0$.
+All physical distances to the origin over this itinerary are
+comparable with $q$.
+\end{lemma}
+
+\begin{proof}
+Conjugating makes each outside pair a symmetric splitting
+through degree two since a disk step is $D^h+O(h^3)$. Thus it
+agrees with the time-$2h$ map of $G_i$ up to $O(h^3)$.
+The major middle consists simply of disk steps, commuting
+with the conjugacy. In the minor middle the paired translations
+are exact, and with $\tau_0=Nh$ the conjugated middle is
+\[
+ D^{h/2}\circ\Phi_2^{1-2\tau_0-h}\circ D^{h/2}+O(h^3).
+\]
+At entrance and exit $x_1,x_2$ of the limiting translation,
+\[
+ \tfrac12(D(x_1)+D(x_2))-G_2
+   =G_1(x_1)+G_3(x_2)-2G_2 .
+\]
+Hence at fixed $\tau_0$ the order-$h$ coefficient for the
+whole minor word equals $\partial_\tau P(t,\tau_0)$ as a
+map, giving exactly the shift $\tau=\tau_0+h$ in \eqref{clockjet}.
+The local errors $O(h^3)$ over $O(1/h)$ steps give $O(h^2)$:
+on a small complex tube about the reference arcs all fields
+are analytic and bounded, each step has derivative norm bounded
+by $1+Ch$, and the iterates stay in the tube on shrinking
+the initial neighborhood and parameter intervals.
+Cauchy estimates give the stated derivatives.
+The final negation commutes with $D^v$. Matching and invertibility
+of $I-D_xP(t,u)(a)$ now give the claimed fixed point on undoing
+conjugation.
+
+For genuine support tests write $Z=(f_o-f_e)/4$ along $X$,
+where $f_o,f_e$ are the odd and even fields in the three
+sectors. This is continuous. Extend the last fields slightly.
+For $v_j=(j+1/2)h$ the fixed-point trial trajectory satisfies
+\[
+ x_j=X(v_j)+h(-1)^j Z(X(v_j))+O(h^2),\qquad
+ (x_j+x_{j+1})/2=X((j+1)h)+O(h^2).
+\]
+In fact the initial correction uses $G_1/2+Z=D/2$.
+Centered differences give the midpoint estimate on the
+approximate nodes and step residual $O(h^3)$ except within
+$O(h)$ of a switch, where Lipschitz continuity gives $O(h^2)$.
+The fields sampled at these central times do prescribe the word:
+even steps have odd midpoint count $j+1$, odd steps even count.
+In the major case the last lower vertex and first upper vertex
+have counts $N-1,q-N+1$; in the minor case the first upper
+vertex and last lower vertex have counts $N+2,q-N-2$.
+The indicated switch margin keeps all tests a distance
+$\gg h$ from the relevant boundaries, including the first
+and last chord tests (the final even disk step is regular at $-\pi$).
+Summation with the same derivative bounds proves both estimates;
+the bounded partial derivatives then give the whole genuine disk.
+\end{proof}
+
+\section{Analytic tests and tuning}
+
+We give the formulas needed to check transversality, twist,
+and the high-order obstruction. Near $\tau=u$, the fixed point
+of $P(t,\tau)$ lies at some $(R',0)$ by reversibility:
+if $\mathcal A$ takes the motion to half time in coordinates
+where vertical reflection is $(K,T)\mapsto(K,-T)$, then
+\[
+ P(t,\tau)=\mathcal R\,\mathcal A^{-1}\mathcal R\,\mathcal A,
+ \qquad\mathcal R(x,y)=(x,-y),
+\]
+using input coordinates with horizontal reflection in the same
+form. This follows by reversing the three flows and applying
+vertical reflection, then negating. Reversibility and local
+uniqueness give the assertion about the fixed point and
+$\mathcal A(R',0)$ on the reflection line.
+
+Use inputs $R'(1+x,y)$, centered at $x=y=0$, and set
+\[
+ 1+d=\frac{\sqrt{(1+x)^2+y^2}+c(1+x)-sy}{W},\qquad
+ P_0=\frac{s(1+x)+cy}{W(1+d)}.
+\]
+If $l$ is the first-flow terminal parameter for the center,
+it is $v$ on the perturbed orbit, where
+\[
+ f(v)=f(P_0)-\frac{f(t)-f(l)}{1+d},\qquad
+ \tau=R' W(f(t)-f(l))/2 .
+\]
+This is just first-sector integration. At the natural
+duration $\tau=u$, $l=0$ (major) or $l=-c/s$ (minor).
+In the major case we only need the half-map at this natural
+duration. Writing $m=\pi/2-\beta$ gives
+\begin{equation}\label{maj}
+ K=(1+d)(1+v^2)-1,\qquad
+ T=2\arctan v+m(1-1/(1+K)).
+\end{equation}
+These are fractional radial shift and angle relative to
+the downward direction after the middle rotation up to half time.
+
+In the minor case put
+\[
+ A(v)=s(1-v^2)-2cv,\qquad B_1(v)=c(1-v^2)+2sv .
+\]
+Then
+\begin{equation}\label{minor}
+ \begin{split}
+ K&=(1+d)A(v)-A(l),\qquad
+ T=(1+d)B_1(v)-B_1(l),\\
+ \tau&=\frac{f(t)-f(l)}{2(f(t)-f(l))+B_1(l)/s}.
+ \end{split}
+\end{equation}
+Indeed $(B_1(v),-A(v))$ multiplied by $R'W(1+d)/2$
+is the first-sector endpoint; the remaining motion to half
+time is translation by $-s(1-2\tau)$ horizontally,
+taking the center to the vertical axis.
+At $l=-c/s$, $\partial_l\tau=-6t/(17t^2-1)\ne0$.
+
+\begin{lemma}\label{generic}
+On each interval, except at isolated parameters,
+\begin{enumerate}
+\item $\theta'(t)\ne0$, and the angle derivative with
+respect to $t$ at \emph{fixed} $\tau$, evaluated at
+$\tau=u(t)$, is also nonzero;
+\item the first Birkhoff twist of $P(t,u)$ is nonzero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Both germs extend analytically to $t=1,\tau=1/2$, where
+the middle duration vanishes. The first angle is nonconstant
+from its explicit formula. For the fixed-clock derivative at
+this point, use \eqref{minor} with $l=(t-1)/(t+1)$ since
+$B_1(l)=0$. Writing
+$D\mathcal A=\left(\begin{smallmatrix}a&b\\d_1&e\end{smallmatrix}\right)$,
+half the trace is $1+2bd_1/(ae-bd_1)$. Substitution gives
+\[
+ \frac{t^6+5t^5+8t^4+t^3-14t^2-22t-3}{9(t+1)^3}
+\]
+of derivative $13/18$ at one, with angle strictly elliptic.
+
+For the twist, replace $y$ in the input formulas by $(k/t)y$,
+$k=\sqrt{\sigma/(2-\sigma)}$, so the differential in $z=x+iy$
+is rotation by $\lambda=e^{i\theta}$. Write $a_2,b_2,c_2$
+for the coefficients of $z^2,z\bar z,\bar z^2$, and $d_3$ for
+that of $z^2\bar z$ in the complex output. The twist is
+\[
+ \operatorname{Im}(d_3/\lambda)-3|a_2|^2/k
+              -\frac{1-3k^2}{k(3-k^2)}|c_2|^2 .
+\]
+Indeed use $b_2=-2\lambda^2\bar a_2$ from area preservation,
+and remove the quadratics by adding to the variable the three
+quadratic terms divided respectively by
+$\lambda^2-\lambda,1-\lambda,\bar\lambda^2-\lambda$.
+The cubic correction is the differential of the old quadratic
+part applied to this change. This gives an analytic twist
+off the low resonances, with at worst isolated poles there.
+At $t=1$, $k=\sqrt2$. Directly from \eqref{maj},
+\[
+ a_2=-1/9-5i\sqrt2/18,\qquad
+ c_2=-1/9-i\sqrt2/18,\qquad d_3=1/9-i\sqrt2/12,
+\]
+giving $-\sqrt2/4$. For reproduction, expand
+$v=g-g^3/3$ to degree three with $g=f(P_0)-f(1)/(1+d)$.
+Solve $\mathcal A\circ\mathcal R\circ P=\mathcal R\circ\mathcal A$
+successively in degrees one to three, each time inverting
+the same linear part. This proves the lemma by analyticity.
+\end{proof}
+
+Choose $t_0$ obeying Lemma~\ref{generic} with
+$\theta(t_0)=2\pi j/p$, $p=2^\nu+1\ge 9$, $(j,p)=1$.
+Such choices are dense. Indeed the number of coprime fractions
+of denominator $p$ in a fixed interval $I\subset(0,1)$ is
+$|I|\varphi(p)+O(2^{\omega(p)})$ by inclusion-exclusion,
+where $\omega(p)$ counts distinct prime divisors.
+For odd $p$ the ratio $\varphi(p)/2^{\omega(p)}$ tends to
+infinity by the Euler product. No primality assumption is made.
+
+In the major case $t_0$ is transcendental. Otherwise
+$m=2(B-f(t_0))$ is a nonzero algebraic number because
+$\sigma=1-\cos(2\pi j/p)$ is algebraic, but $e^{im}$ is algebraic,
+contradicting Hermite--Lindemann. Thus $u_0=u(t_0)$ is irrational:
+$u_0=2t_0 f(t_0)/(\sigma(1+t_0^2)^2)$.
+In the minor case $u_0=2/\sigma-1$ is irrational as well,
+since $2\cos(2\pi j/p)$ is an algebraic integer, rational
+only for orders $1,2,3,4,6$.
+
+In Section~\ref{both} we prove that \eqref{obs} is obstructed
+at the natural return $P(t_0,u_0)$. To see why this suffices,
+take arbitrarily large odd $q$ admitting a clock as in
+Lemma~\ref{clock} with $|\tau-u_0|<\epsilon_0 h$, for a
+sufficiently small fixed $\epsilon_0>0$. Such $q$ exist by
+irrationality, since $qu_0$ modulo two is dense for odd $q$,
+and we require proximity to an even integer in the major case
+or to an odd one in the minor case. By fixed-clock transversality
+and \eqref{clockjet}, there is a parameter
+\[
+ t_q=t_0+O(\epsilon_0 h+h^2)
+\]
+at which the angle of the centered $\widehat P_{q,N}$
+is exactly $\theta(t_0)$ and varies transversely at fixed $q,N$.
+Indeed, the fixed point continues by invertibility of the
+linearized displacement, and the corresponding angle functions
+converge in $C^1$ to that for $P(t,u_0)$, with the displayed
+error at $t_0$. Taking $\epsilon_0$ sufficiently small ensures
+$|q(u(t_q)-\tau)|<1/2$, still true locally in $t$.
+At $t_q$ the centered jets through degree $p-1$ converge to
+the limiting jet, so the obstruction remains nonzero.
+By Lemma~\ref{generic} and convergence the first twist is
+nonzero as well. Lemma~\ref{sat} now applies in the genuine
+disk for each such $q$. Take the finite forward orbit of its
+trapping open set through $q-1$ steps to get the invariant
+set for $F$. These steps are regular and at distance $\gg q$
+from the origin; reverse steps are unique on these same
+branches. A nonperiodic stable point for the return tends to
+the finite physical cycle and is therefore nonrecurrent also
+for $F$. This proves Theorem~\ref{main} subject to the claimed
+nonvanishing.
+
+\section{A common two-adic resonance test}\label{both}
+
+We prove obstruction already at the natural clock on both sides.
+Set $\chi=\lambda+\lambda^{-1}$ and $\gamma=2-\chi=2\sigma$.
+Use input variables $d,b=2ty$ in the half-map, and put
+\[
+ X=1+d,\quad \xi=s(P_0-t),\quad H=f(t)-f(l),\quad w=v-l .
+\]
+This change has nonsingular differential because $d_x(0)=1$.
+Horizontal reflection is $R_1(d,b)=(d+b,-b)$.
+Since $y=-WX A(P_0)/2$ and $st+c=1$, the equations become
+\begin{equation}\label{udiv}
+ 2\xi+\xi^2=b/X,\qquad
+ f(l+w)-f(l)=H d/X+\frac{t b}{s^2X}+\frac{\xi^3}{3s^3}.
+\end{equation}
+Indeed, the linear and quadratic terms of $f(t+\xi/s)-f(t)$
+combine to give $t(2\xi+\xi^2)/s^2$.
+
+In the minor case put $m_0=-c/s+2Hs^2$ and take output coordinates
+\[
+ D=sK,\qquad B_0=(T-m_0K)/(1+t^2).
+\]
+Here $m_0/t=\gamma$, by direct substitution of $l=-c/s$.
+Since $A(l+w)=1/s-sw^2$ and
+$B_1(l+w)=-c/s^2+2w/s-cw^2$, the half-map has the form
+\begin{equation}\label{minorjet}
+ D=d-s^2Xw^2,\qquad
+ B_0=b+\frac Xt\left(\frac{\xi^3}{3s}
+                   +Hs^4w^2-\frac{s^2w^3}{3}\right).
+\end{equation}
+In obtaining the second equality use \eqref{udiv} and $1+l^2=1/s^2$.
+The differential is the identity, and output reflection is
+$R_2(D,B_0)=(D,-\gamma D-B_0)$.
+
+In the major case take $D=K$ and
+$B_0=(T-(2H+m)K)/(2t/s^2)$.
+The differential is again the identity and output reflection
+is $R_2$ as above. Indeed $l=0$ and $2H+m=\gamma t/s^2$.
+Substitute $m=\gamma t/s^2-2H$ at fixed $\lambda$.
+Every jet, including the obstruction obtained by fixing a nonzero
+eigenvector of $R_1R_2$, is rational in $t$ over the algebraic
+numbers. Thus vanishing at the transcendental $t_0$ would imply
+vanishing at $t=1$, where these expressions are regular. This
+specialization is purely algebraic; $m$ need not be the physical
+middle angle there. Accordingly, in the major case we now use only
+$t=s=1$, $H=4/3$, $m=\gamma-8/3$ and
+\begin{equation}\label{majorjet}
+ D=d+Xw^2,\qquad
+ B_0=\arctan w-H D-\frac{mD^2}{2(1+D)}.
+\end{equation}
+
+Work in a number field containing the coefficients just used,
+localized at a prime above two. The reduction of $\lambda$ still
+has order $p$: $z^p-1$ splits with distinct roots modulo this
+prime as $p$ is odd. Hence $\chi,\gamma$ are units. In the minor
+case
+\[
+ t^2=\frac{1}{5+6\chi},\qquad
+ s=\frac{1}{3t(1+\chi)},\qquad c=\frac{2+3\chi}{3(1+\chi)} .
+\]
+These are units since $\chi=1$ in the residue field would give
+order three. Thus $H,l$ are integral and $1+l^2$ is a unit.
+The same integrality assertions hold at the major specialization.
+
+Scale $d,b,D,B_0$ by $4$, writing the new input as $(x,y)$.
+In \eqref{udiv} set $\xi=2U$, $w=4V$. After division by four
+both implicit equations have integral coefficients and unit
+linear terms in the unknowns, so $U,V$ have integral coefficients.
+In particular $U+U^2=y/(1+4x)$.
+Modulo the ideal $(4)$ the rescaled half-map $\mathcal A$ is
+\[
+ \mathcal A(x,y)\equiv(x,y)+2(0,C(y)+e x^2),\qquad
+ C(y)=U(0,y)^3/(3st),
+\]
+where $e=0$ in \eqref{minorjet} and $e=-m$ in \eqref{majorjet}.
+Here $U(x,y)\equiv U(0,y)$ modulo $(4)$ by its implicit equation;
+in the major case the series of $\arctan$ has only odd denominators.
+Consequently the rescaled return $P=R_1\mathcal A^{-1}R_2\mathcal A$ satisfies
+\[
+ P\equiv M(x,y)+2(-1,1)\big(C(y)+C(-\gamma x-y)\big)\pmod4,
+ \quad
+ M=R_1R_2=\begin{pmatrix}1-\gamma&-1\\\gamma&1\end{pmatrix}.
+\]
+The possible $x^2$ terms cancel modulo four because $R_2$ fixes $x$.
+
+Take the first series coefficient in \eqref{obs} to be
+$v_1=((\lambda-1)/\gamma,1)$. Through degrees $2,\ldots,p-2$
+all solved coefficients belong to $(2)$, because the matrices
+$M-\lambda^n I$ are invertible modulo the prime and the nonlinear
+part belongs to $(2)$. Their contributions to the nonlinear
+residual in degree $p-1$ thus vanish modulo $(4)$.
+In the residue field,
+\[
+ U(0,y)=\sum_{j\ge0}y^{2^j},\qquad U^3=U+y+yU .
+\]
+In particular $C_{p-1}$ is a unit since $p-1=2^\nu$, $\nu\ge3$.
+The degree-$p-1$ residual, divided by two and reduced modulo the
+prime, is therefore a nonzero multiple of
+$(-1,1)(1+\lambda^{-1})$. It is not in the $\lambda$-eigenline:
+$(-1,1)$ is not proportional to $v_1$ even after reduction, as
+that would give $\lambda^{-1}=1$. The projector onto the other
+eigenline is integral since $\lambda-\lambda^{-1}$ is a unit.
+Thus the obstruction is nonzero, proving the assertion.
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{DF}
+D.~Dolgopyat and B.~Fayad, Unbounded orbits for semicircular
+outer billiard, Ann. Henri Poincar\'e \textbf{10} (2009), 357--375;
+\href{https://doi.org/10.1007/s00023-009-0409-9}{doi:10.1007/s00023-009-0409-9}.
+\bibitem{GG}
+V.~Gelfreich and N.~Gelfreikh, Unique resonant normal forms
+for area preserving maps at an elliptic fixed point,
+\href{https://arxiv.org/abs/0809.1614}{arXiv:0809.1614}.
+\bibitem{Is}
+J.~Nistal, Elliptic islands for every circular cap,
+\href{https://github.com/n1stal/conjecture-lab/tree/main/papers/elliptic-islands-circular-caps}{companion preprint} (2026).
+\bibitem{Li}
+Z.~Li, Elliptic islands and zero measure escaping orbit in a
+class of outer billiards, Discrete Contin. Dyn. Syst.
+\textbf{47} (2026), 144--189;
+\href{https://doi.org/10.3934/dcds.2025115}{doi:10.3934/dcds.2025115}.
+Numbering refers to
+\href{https://arxiv.org/abs/2506.18433}{arXiv:2506.18433}.
+\bibitem{M}
+J.~Moser, On invariant curves of area-preserving mappings of
+an annulus, Nachr. Akad. Wiss. G\"ottingen Math.-Phys.
+Kl.~II (1962), 1--20.
+\end{thebibliography}
+\end{document}
