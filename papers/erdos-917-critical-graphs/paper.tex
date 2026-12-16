@@ -1,0 +1,2403 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\m}{\mathrm{m}}
+\newcommand{\Tau}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\title{The maximum number of edges in critical graphs\\of chromatic number at least nine}
+\author{Jaime Nistal}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\textbf{AI disclosure.} Under the author's direction,
+OpenAI models developed the arguments and computational checks, drafted
+the manuscript, and performed additional proof reviews. These checks
+do not constitute human peer review or formal verification.}
+\endgroup
+
+\begin{abstract}
+For every fixed $k\ge9$, the maximum number of edges in an $n$-vertex
+$k$-chromatic graph in which deletion of any edge lowers the chromatic
+number is
+\[
+ \frac12\left(1-\frac1{k-4}\right)n^2-\Theta_k(n^{3/2}).
+\]
+The same estimate holds if every proper subgraph must be
+$(k-1)$-colorable. We bound the deficit above and below by absolute
+multiples of $n^{3/2}/\sqrt{k-4}$, for $n$ sufficiently large
+depending on $k$. The two-grid construction in Cinna Davis's
+\emph{Solved conjectures} project already gives the lower bound
+for fixed $k$; we share four odd cycles across all grids to obtain
+the dependence on $k$. For the
+upper bound we apply the project's witness-rectangle dimension
+bound to all the classes missing one label of a $(k-3)$-clique.
+Internal matching estimates control the ranks of these classes,
+forcing too many nonedges when the clique has high degree sum. A high-degree clique is obtained by a greedy argument using
+the distribution of degree deficits. The cases $k=9,10$ use
+computer-assisted rational interval certificates; the proof for
+$k\ge11$ is independent of them. Finally we count the nonedges
+needed to distinguish individual vertices in a nearly complete
+$(k-4)$-partite core.
+\end{abstract}
+
+\section{The edge problem}
+We use finite simple graphs. Write $f_k(n)$ for the maximum edge count
+when $\chi(G)=k$ and $\chi(G-e)<k$ for every edge $e$, as in
+Erd\H{o}s \cite[p.~28]{E}. We use \emph{critical} in this sense.
+Deleting a single edge lowers the chromatic number by at most one.
+The common alternative definition, requiring every proper subgraph
+to have smaller chromatic number, just rules out isolated vertices.
+Write $f_k^*(n)$ for the latter maximum. Put
+\[
+ \Tau_t(n)=\frac{t-1}{2t}n^2 .
+\]
+
+\begin{theorem}\label{thm:main}
+Fix $k=t+4$ with $t\ge5$. For all sufficiently large $n$,
+\[
+ \Tau_t(n)-C_t n^{3/2}
+ \ \le\ f_k^*(n)\ \le\ f_k(n)\
+ \le\ \Tau_t(n)-c_t n^{3/2}
+\]
+for positive constants $c_t,C_t$. More precisely,
+\begin{align*}
+ \frac{\sqrt2}{5}
+ &\le \liminf_{n\to\infty}\frac{\Tau_t(n)-f_k(n)}{n^{3/2}/\sqrt t}\\
+ &\le \limsup_{n\to\infty}\frac{\Tau_t(n)-f_k^*(n)}{n^{3/2}/\sqrt t}
+ \le \frac{4(t-1)}{t}.
+\end{align*}
+\end{theorem}
+
+Erd\H{o}s conjectured a leading coefficient with $\lfloor k/3\rfloor$
+in place of $k-4$. The formula had already been refuted: see the
+account of Toft's bounds in \cite{LMY}, Gu's construction
+\cite{Gu} for multiples of three from twelve on, and the two-grid
+construction \cite{D} at nine. The latter also gives the lower
+bound $f_k(n)\ge\Tau_{k-4}(n)-O_k(n^{3/2})$ for every fixed $k\ge7$.
+In particular, the construction in \cite{D} with five, six or seven grids
+already gives the lower bounds with leading coefficients $2/5$,
+$5/12$ and $3/7$ at $k=9,10,11$, respectively.
+Our contribution is the matching
+upper bound, including the order of the deficit, for $k\ge9$,
+and the dependence on $k$ up to absolute factors.
+For comparison, Luo, Ma and Yang \cite[Theorem~1.1]{LMY} improved
+the upper bound of Stiebitz to
+$\Tau_{k-2}(n)-n^2/(36(k-1)^2)$ for large $n$, and noted the
+question of existence of the limit of $f_k^*(n)/n^2$. We do not
+settle the specific six-color limit in Erd\H{o}s Problem~917. On that question,
+Yu \cite{Yu} gave a conditional obstruction to a partition into
+three large parts with few exceptions and small cross defects.
+The witness-rectangle bound of the \emph{Solved conjectures}
+project \cite{DR} strengthened this to a linear obstruction,
+in a form covering every $k\ge6$ with $k-3$ parts.
+The same project's subsequent six-color analysis \cite{DT}
+proves the quarter bound at a balanced three-part threshold
+and in certain unequal cases. These are conditional results:
+our argument for $k\ge9$ starts with no prescribed partition.
+
+\section{The two clique obstructions}
+Fix $k=t+4$, $t\ge5$, and put $q=t+3$. Suppose we have a sequence
+of critical graphs $G$ of chromatic number $k$, with orders
+$n\to\infty$, such that
+\[
+ D_n:=1-2e(G)/n^2\le 1/t+o(1).
+\]
+The diagonal counts as missing. We shall take subsequences freely,
+and use lower-case letters for limiting proportions; in particular
+write $D=\lim D_n$. In a $q$-coloring of $G-xy$ the only monochromatic
+edge of $G$ is $xy$. When a clique is disjoint from the deleted edge
+we normalize its colors to $1,2,\ldots$ and call the remaining
+colors \emph{free}.
+
+The next bound is classical: see Abbott and Zhou \cite{AZ}.
+For graphs without isolates and $n>k$, Gao and Ma \cite{GM}
+proved the sharp bound $n-k+3$. To use these statements under
+the edge-deletion convention, first discard any isolated vertices,
+handling a remaining $K_k$ separately. We include the rational
+independence argument from the proof of Wang's Lemma~2.2
+\cite[p.~3]{W} in our notation.
+\begin{lemma}\label{lem:cliqueinc}
+There are at most $n$ copies of $K_q$ in $G$.
+\end{lemma}
+\begin{proof}
+The incidence vectors of the $q$-cliques are independent over
+$\mathbb Q$. Indeed, in a relation with coefficients $\lambda_C$,
+let $J(S)=\sum_{C\supseteq S}\lambda_C$. This vanishes for singletons,
+hence also for the empty set by summation. Induct on $|S|$;
+if $S$ is not a clique there is nothing to prove. Otherwise take an edge
+$xy$ in $S$, set $R=S\setminus\{x,y\}$, and let $F$ be the common color
+class of $x,y$ in a $q$-coloring of $G-xy$. Each $q$-clique has one
+member of $F$ unless it contains $xy$, when it has two. Hence
+\[
+ J(S)=\sum_{C\supseteq R}\lambda_C(|C\cap F|-1)
+ =\sum_{v\in F}J(R\cup\{v\})-J(R)=0.
+\]
+Taking $S=C$ proves the assertion.
+\end{proof}
+Call a vertex light if it lies in fewer than $n^{3/4}$ copies of
+$K_q$. At most $qn^{1/4}$ vertices are not light.
+Another consequence is that every set of $pn+o(n)$ vertices of $G$
+accounts for at least $(p^2/(t+2)-o(1))n^2$ ordered nonedges:
+delete $O(n)$ edges hitting all $q$-cliques and apply Tur\'an's theorem.
+
+\subsection{One free color}
+The private-neighbor step below and in the one-free-color arguments
+for $k=9,10$ is the method of Luo, Ma and Yang
+\cite[Lemma~2.1]{LMY}: the relevant common neighborhood has
+a distinct private witness for every one of its vertices. We keep
+track also of the color of each witness and of which incidences
+the witnesses can use simultaneously.
+\begin{lemma}\label{lem:one}
+Let $t\ge7$. For any sequence of $(t+2)$-cliques $T$ containing at least two light
+vertices, the following holds whenever the limit exists:
+\[
+ 1+\eta:=\lim\sum_{v\in T}\left(1-\frac{d_G(v)}n\right)
+ \quad\Longrightarrow\quad t\eta\ge \lambda_t:=\begin{cases}17/5&t\ge8,\\29/10&t=7.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Write $r=t+2$. Index the clique by $v_1,\dots,v_r$. There are
+$o(n)$ common neighbors of $T$, since each creates a $q$-clique
+through a light vertex. Among the vertices missing precisely $v_i$
+of $T$, every internal edge likewise creates a $q$-clique using
+$T\setminus\{v_i\}$. Thus, discarding $T$ and $o(n)$ further vertices,
+we obtain independent sets $A_i$ containing all remaining vertices
+of this type. Put $A=\bigcup_i A_i$, $B=V(G)\setminus A$ and let
+$a_i,a,p$ be the proportions of $A_i,A,B$. Counting missed vertices
+of $T$ (including oneself) gives $p\le\eta$.
+
+For each $i$ choose $y_i\in A\setminus A_i$ maximizing
+$|X_i|$ where $X_i=A_i\cap N(y_i)$. Use $X_i=\varnothing$ if
+there is no choice. Write $d_i=\lim|X_i|/n$, $d=\sum d_i$.
+For each $x\in X_i$, a coloring of $G-xy_i$ gives $x,y_i$ the
+only free color. Vertex $x$ must have a neighbor $w_x$ of color
+$i$, or recoloring $x$ would repair the coloring. This neighbor
+belongs to $B$, misses $v_i$, and sees no member of $X_i$ except
+$x$: every other member must have color $i$. Thus for fixed $i$ the
+$w_x$ are all distinct. We count at least
+$(\sum_i d_i^2-o(1))n^2$ nonedges from $B$ to $A$. Moreover
+$2e(G[A])\le\sum_i |X_i|(|A|-|A_i|)$. Hence
+\begin{equation}\label{eq:first}
+ D\ \ge\ a(a-d)+3d^2/r+p^2/r
+ \ \ge\ (3a^2+p^2)/r ,
+\end{equation}
+using $\sum_i a_i d_i\ge\sum_i d_i^2\ge d^2/r$ and $0\le d\le a$,
+$r\ge6$.
+
+There is a second cost. In \emph{any} deletion coloring for an edge
+between different $A_i$ let $F$ denote the free class. There are
+$(p+\eta+o(1))n$ incidences $(w,i)$ with $w\in B$ missing $v_i$.
+Of these, $(d+o(1))n$ distinct incidences were selected as
+$(w_x,i)$ above. Each $w\in B\setminus F$ uses an incidence,
+namely its own color. If that incidence was selected, the corresponding
+$x$ must belong to $F$: it sees $w$, and can only use color $i$ or
+the free color. Consequently
+\[
+ |B\setminus F|\le (p+\eta-d+o(1))n+|A\cap F|,
+ \qquad |F|\ge (d-\eta-o(1))n .
+\]
+Apply this with the deleted edge $xy_i$, $x\in X_i$.
+Apart from the endpoints, all members of $F$ miss both of them,
+and are thus outside $X_i$. Vertex $x$ therefore misses at least
+$(d_i+d-\eta-o(1))n$ vertices. Summing these rows, counting also
+the known nonedges from $B$ to $A$ and inside $B$, gives
+\begin{equation}\label{eq:second}
+ D\ \ge\ 2d^2/r+d(d-\eta)+p^2/r .
+\end{equation}
+
+For $t\ge9$, \eqref{eq:first} gives $3a^2+p^2\le1+2/t<1.24$,
+so $p>0.4$ and the result follows. For $t=8$ we similarly have
+$p>0.39$. Suppose $\eta\le0.425$, so $a\ge0.575$. If $d\le0.53$
+the first expression in \eqref{eq:first} is at least its value
+$0.1282075$ at $a=0.575$, $d=0.53$, since it is increasing in $a$
+and decreasing in $d$ on this range. If $d>0.53$ then
+\eqref{eq:second} gives $D>0.127$ using $p>0.39$. Both contradict $D\le1/8$.
+
+When $t=7$, \eqref{eq:first} gives $p>0.38$.
+If $\eta\le 29/70$, then $a\ge41/70$. For $d\le0.535$, the
+first expression in \eqref{eq:first} is minimized on this range
+at $a=41/70,\ d=0.535$, where it exceeds $1/7$. For $d>0.535$,
+\eqref{eq:second} exceeds $1/7$ using $p>0.38$.
+Both contradict $D\le1/7$.
+\end{proof}
+
+\subsection{Two free colors}
+The dimension count here is the witness-rectangle lemma of
+\cite[Counting lemma]{DR}. In that lemma the certified edges of
+a bipartite graph with part sizes $a,b$ and witness ranks $r,s$
+number at most $ab-(a-r)(b-s)$. We give the argument in quotient
+notation to exhibit our application: a fixed clique supplies
+two free colors, and we use all one-miss classes, bounding the
+internal witness ranks by matching numbers.
+For the rest of the clique argument use mass in units of $n/t$,
+that is, $\m(S)=t|S|/n$. Put $c(v)=t(1-d_G(v)/n)$, the mass
+missing $v$.
+\begin{lemma}\label{lem:rank}
+Let $T=\{v_1,\ldots,v_{t+1}\}$ be a clique and write $C=\sum_{i}c(v_i)$.
+Let $U$ be its common neighborhood, and let $Y_i$ consist of the
+vertices outside $T$ missing precisely $v_i$ of $T$.
+Write $u=\m(U)$, $y_i=\m(Y_i)$, $m_i=t\nu(G[Y_i])/n$, where
+$\nu$ denotes the maximum matching size. Set $m_*= \sum_i m_i$,
+$b_i=(2y_i-c(v_i)-2m_i)_+$ and $B_*=\sum_i b_i$. Then
+\[
+ t^2D_n\ge B_*^2,\qquad
+ B_*\ge 4t-3C-4u-2m_*+
+       \big(c(v_{t+1})-2y_{t+1}+2m_{t+1}\big)_+-O_t(1/n).
+\]
+\end{lemma}
+\begin{proof}
+Let $L_i\subseteq\FF^{Y_i}$ be spanned by the indicators of
+$N(w)\cap Y_i$ for all $w$ missing $v_i$. Those with $w\in Y_i$
+span a space of dimension at most $2\nu(G[Y_i])$. Indeed, for a
+symmetric matrix a basis of coordinate vectors modulo its radical
+selects a nonsingular principal submatrix of order its rank. For
+an adjacency matrix over $\FF$ this submatrix has a perfect matching,
+by pairing inverse permutations in its determinant. Consequently
+$\dim(\FF^{Y_i}/L_i)\ge b_i n/t$.
+
+To apply the count of \cite{DR} to each pair of distinct classes,
+for an edge $xy$ from $Y_i$ to $Y_j$, $i\ne j$, take a normalized
+coloring of $G-xy$. The endpoints have the same free color.
+There is a neighbor $w$ of $x$ of color $i$, and a neighbor $w'$ of
+$y$ of color $j$, by criticality. They miss $v_i,v_j$, respectively.
+The sets $P=N(w)\cap Y_i$ and $Q=N(w')\cap Y_j$ use only the two
+free colors. Encode them on these sets by bits $s,s'$, respectively,
+setting the vectors to zero elsewhere. The matrix
+\[
+ {\bf1}_P{\bf1}_Q^{\mathsf T}
+    +s{\bf1}_Q^{\mathsf T}+{\bf1}_P(s')^{\mathsf T}
+\]
+records equality of colors on $P\times Q$ and vanishes off it.
+On edges it is precisely the indicator of $xy$. Its image vanishes in
+$(\FF^{Y_i}/L_i)\otimes(\FF^{Y_j}/L_j)$.
+Thus the coordinate matrices of nonedges span this quotient:
+each edge matrix has the same image as a sum of nonedge matrices.
+There are at least $b_i b_j(n/t)^2$ missing pairs between these sets.
+Within each $Y_i$, the unmatched vertices form an independent set
+of mass $y_i-2m_i\ge b_i$. This proves the first bound.
+For the second, counting vertices missed by $T$ gives
+$C\ge \sum y_i+2(t-u-\sum y_i)-O_t(1/n)$. Now sum the
+expressions inside the positive parts, keeping the correction in
+the last coordinate.
+\end{proof}
+
+\section{Finding a forbidden clique}
+\begin{lemma}\label{lem:greedy}
+Along the sequence above there cannot be induced subgraphs $H$
+on $n-o(n)$ light vertices with $e(H)>\Tau_t(|H|)$.
+\end{lemma}
+\begin{proof}
+We start the argument for all $t\ge5$ and finish it here for $t\ge8$.
+Suppose otherwise. Put $c_H(v)=t(1-d_H(v)/|H|)$; this differs
+from $c(v)$ by $o(1)$ uniformly on $H$. Following Faudree's
+$P$-sequence \cite{Fa} (see Bollob\'as and Nikiforov
+\cite[Section~2, Theorem~1]{BN}), greedily take a vertex
+of highest degree in $H$ in the common neighborhood of the
+vertices already chosen. Write $c_i=c_H(v_i)$ in nondecreasing
+order. The first $t$ choices exist and have sum less than $t$.
+Indeed, suppose a first partial sum reaches $t$ at some $j\le t$
+(an empty common neighborhood also forces this). Take $w_i=c_i$
+for $i<j$, $w_j=t-\sum_{i<j}c_i$. At most a fraction
+$\sum_{i<\ell}c_i/t$ of the vertices can have $c_H$ strictly below
+$c_\ell$, because such vertices were already excluded at step
+$\ell$. Thus the mean of $c_H$ is at least
+$\sum_{i\le j}w_i c_i/t\ge\sum_i w_i^2/t\ge1$, impossible.
+
+We may therefore choose $v_{t+1}$. Set
+\[
+ \sum_{i\le t} c_i=t-y,\qquad c_{t+1}=2-z,\qquad
+ V=\sum_{i\le t}(c_i-1)^2,\qquad g=y+z.
+\]
+On the interval of length $t$, the increasing list of $c_H$ values
+(each occupying length $t/|H|$) dominates the step function with
+values $c_i$ on successive intervals of length $c_i$, $i\le t$,
+and value $2-z$ on the last interval of length $y$.
+The integral of this lower function is
+$\sum_{i\le t}c_i^2+y(2-z)=t+V-yz$. In particular $V<yz$, so
+$z>0$, and every $c_i$ is at least $1-\sqrt{yz}\ge1-g/2$.
+
+For $t=7$ the proof continues in Section~\ref{sec:eleven};
+for $t=6$ in Sections~\ref{sec:tenpacket}--\ref{sec:tengreedy};
+for $t=5$ in Sections~\ref{sec:nineone}--\ref{sec:ninegreedy}.
+Suppose now $t\ge8$. We need a bound on the total excess over $9/8$. In what follows
+take subsequential limits of the displayed parameters and the
+quantities in Lemma~\ref{lem:rank}. Since $(s-9/8)_+$ is
+$1$-Lipschitz, the integral of this function of $c_H$ is at most its
+integral on the lower step function plus $yz-V$. Using
+\[
+ s(s-9/8)_+\le (81/32)(s-1)^2\qquad (s\ge0)
+\]
+(which follows by completing the square), we get
+\begin{equation}\label{eq:excess}
+ \limsup\frac tn\sum_{v\in V(G)} (c(v)-9/8)_+
+ \le R:=\begin{cases}
+  (7/8)y+(49/32)yz,&z\le7/8,\\
+  yz,&z>7/8 .
+ \end{cases}
+\end{equation}
+Indeed, in the second case every value of the lower step function
+is at most $9/8$. In the first case its final interval contributes
+$y(7/8-z)$, and we use $V\le yz$. Changing $H$ to $G$ costs $o(1)$.
+
+Apply Lemma~\ref{lem:rank} to this clique. Its limiting $C$ is
+$t+2-g$. Each $v\in U$ extends it to a $(t+2)$-clique, so
+Lemma~\ref{lem:one} gives
+$c(v)\ge 17/5-2+g-o(1)$.
+Each matched edge $ab$ inside $Y_i$ forms a $(t+2)$-clique
+with $T\setminus\{v_i\}$. Hence
+\[
+ c(a)+c(b)\ge 17/5-2+g+c_i-o(1)
+       \ge 12/5+g/2-o(1).
+\]
+The errors are uniform by choosing a worst offender in each graph.
+Put $L=11/80+g/2$ and $h=(7/8-z)_+$. Each member of $U$
+contributes at least $17/5-2+g-9/8=2L$ to the excess in
+\eqref{eq:excess}, up to $o(1)$. Each matched pair contributes
+at least $12/5+g/2-9/4\ge L$, again up to $o(1)$.
+
+We can charge an \emph{additional} $h$ on each matched pair in
+$Y_{t+1}$. Indeed, if $z\le7/8$, use $c_{t+1}=2-z$ in the first
+bound on $c(a)+c(b)$ to obtain a contribution at least
+\[
+ 17/5-2+g+(2-z)-9/4=23/20+y=2L+h
+\]
+up to $o(1)$; if $z>7/8$ no extra charge is needed.
+Every unmatched vertex of $Y_{t+1}$ in $H$ contributes at least
+$h-o(1)$ because it was available at the final greedy step.
+There are only $o(n)$ exceptions outside $H$. Thus the extra charge
+applies once per unmatched vertex and once per pair in $Y_{t+1}$,
+with total mass
+$r=(y_{t+1}-2m_{t+1})+m_{t+1}=y_{t+1}-m_{t+1}$.
+Since the vertex sets used in these estimates are disjoint,
+\[
+  L(2u+m_*)+hr\le R.
+\]
+The last correction in Lemma~\ref{lem:rank} is exactly
+$(2-z-2r)_+$ in the limit. Using
+$2hr/L+(2-z-2r)_+\ge(2-z)\min(1,h/L)$, we obtain
+\begin{equation}\label{eq:B}
+ B_*\ge t-6+3g-2R/L+(2-z)\min(1,h/L)>t-5.
+\end{equation}
+For completeness the strict inequality is equivalent to
+\[
+ (3g-1)L+(2-z)\min(L,h)-2R>0 .
+\]
+For $z>7/8$ the left side is at least
+$g^2-(7/80)g-11/80>0$, since $4yz\le g^2$.
+For $z\le7/8$ the two choices in the minimum give the quadratics
+\begin{align*}
+ &11/80-(67/80)y+(31/40)z+(3/2)y^2-(9/16)yz+z^2,\\
+ &129/80-(147/80)y-(237/80)z+(3/2)y^2-(1/16)yz+(5/2)z^2.
+\end{align*}
+Both are positive: in the first absorb $(9/16)yz$ into
+$y^2/10+z^2$, in the second absorb $yz/16$ into
+$(y^2+z^2)/32$, then minimize the remaining univariate quadratics.
+But $B_*\le\sqrt t$ by Lemma~\ref{lem:rank}, contradicting
+\eqref{eq:B} for $t\ge8$.
+\end{proof}
+
+\section{Eleven colors}\label{sec:eleven}
+\begin{proof}[Proof of Lemma~\ref{lem:greedy} for $t=7$]
+We refine the counting of the degree deficits, and track where
+a vertex is first excluded by the greedy choice. Start from the
+preceding proof up to the inequality $V\le yz$ in the limit.
+Write $c_8=2-z$, $g=y+z$, and set
+\begin{align*}
+  x&=c_7-1+y/7,\qquad E=yz-y^2/7,\\
+  A&=1-z+y/7,\qquad B=g-1/10+y/7,\qquad C'=y+2z-11/10.
+\end{align*}
+Thus $x\ge0$, $A-x=c_8-c_7\ge0$ and $B-A=C'$. All
+estimates below are in limiting masses as in
+Lemma~\ref{lem:greedy}; one passes to subsequences throughout.
+Since $\sum_{i\le7}(c_i-1)=-y$, Cauchy's inequality gives
+\[
+ V\ge y^2/7+7x^2/6,\qquad
+ 0\le y\le7,\quad 0\le z\le2,\quad y\le7z.
+\]
+
+\paragraph{First exclusions.}
+Group the vertices in $H$ by the first of $v_1,\ldots,v_7$ to
+which they are nonadjacent. Write $c_i-\delta_i$ for the mass of
+bin $i$, and $\delta=\sum_{i\le7}\delta_i$, so $\delta_i\ge0$.
+The remaining bin has mass $u+y_8=y+\delta$, being the common
+neighborhood of the first seven vertices. Every vertex of bin $i$
+has deficit at least $c_i$, and in the remaining bin at least
+$c_8$, by greedy choice. With $M=\sum_{i\le7}m_i$ and
+$S=\delta+M$, we have
+\begin{equation}\label{eq:k11cost}
+ (A-x)\delta+(B-x)_+M+(C')_+(u+m_8)
+ \ \le\ yz-V\ \le\ E-7x^2/6.
+\end{equation}
+Indeed, the sum of the bin minima multiplied by their masses is
+\[
+ \sum_{i\le7}c_i(c_i-\delta_i)+c_8(y+\delta)
+   =7+V-yz+\sum_{i\le7}(c_8-c_i)\delta_i.
+\]
+The total integral of the deficit is at most $7$.
+Each vertex of $U$ has deficit at least $9/10+g$ by applying
+the one-free-color bound to the extended clique. Each matched pair
+in $Y_i$ has total deficit at least $9/10+g+c_i$ by replacing
+$v_i$ with the pair. Here $Y_i$ lies in bin $i$ (the last bin
+for $i=8$), so the additional cost per pair is at least
+$(9/10+g-c_i)_+$. These charges are disjoint, and vertices or
+matched edges meeting $V(G)\setminus H$ cost $o(1)$ in normalized
+mass. This proves \eqref{eq:k11cost}.
+
+\paragraph{A stronger use of the rank bound.}
+Write $b=\sum_{i\le7}b_i$, $s=\sum_{i\le7}y_i$,
+$\beta=7-y-\delta-s$. The last quantity is the mass outside
+$U$ and the eight $Y_i$. Counting incidences as in
+Lemma~\ref{lem:rank} gives $s\ge5+z-u-\delta$ and hence
+\[
+ b\ge 2s-(7-y)-2M\ge3+y+2z-2u-2S.
+\]
+There are only $o(n)$ triangles in each $Y_i$, since with the
+other seven clique vertices each gives a $K_{10}$ through a light
+vertex. Similarly there are $o(n)$ edges in $U$. Deleting the
+vertices of all these triangles changes the matching masses by
+$o(1)$. In a triangle-free graph of mass $y_i$ with maximum
+matching of mass $m_i$, the ordered nonedge mass is at least
+$(y_i-m_i)^2+m_i^2$: unmatched vertices are independent, each
+has at most one neighbor per matched pair, and two matched pairs
+have at most two edges between them. The $O(n)$ matching edges
+make no contribution in the limit.
+Using the rank bound between the first seven classes,
+the cost of $U$, and the Tur\'an bound on the remainder of
+mass $\beta$, we get
+\begin{align*}
+ 7&\ge b^2+\sum_{i\le7}\big[(y_i-m_i)^2+m_i^2-b_i^2\big]
+           +u^2+\beta^2/9\\
+  &\ge b^2+(7-y-S-b)^2/16+u^2.
+\end{align*}
+In the last inequality use $0\le b_i\le y_i-m_i$, then Cauchy's
+inequality on the seven differences and the remainder.
+Consequently
+\[
+ 34+8y+18z-19S-15u
+ \le 10b+(7-y-S-b)+3u\le \sqrt{875}<148/5.
+\]
+Thus, with $a_0=15/19$,
+\begin{equation}\label{eq:k11necessary}
+ S+a_0u>Q:=\frac{22/5+8y+18z}{19},
+ \qquad u\le y+\delta.
+\end{equation}
+We also use $B_*\le\sqrt7<8/3$ in the original rank lemma.
+Since $B_*\ge1+3g-4u-2M-2m_8$ and
+$B-x\ge C'$, \eqref{eq:k11cost} implies for $C'\ge0$ that
+\begin{equation}\label{eq:k11global}
+ J:=C'(3g-5/3)/4\le E-7x^2/6.
+\end{equation}
+
+\paragraph{A clique exchange for small $g$.}
+Suppose $g\le1/4$. Then $7/8\le c_i\le9/8$ for $i\le7$,
+since $\sqrt{yz}\le g/2$.
+Each pair matched in $Y_i$, $i\le7$, with both endpoints in $H$
+must in fact have total deficit at least $2c_i+1/20-o(1)$.
+Otherwise, take a violating sequence. Replace $v_i,v_8$ by that
+pair to obtain an eight-clique $T'$ in $H$. Its sum of deficits
+is at most $7-y+9/8+1/20$, so if this sum is $9-g'$ in the
+limit then $g'\ge33/40+y$. The total integrated excess over
+$9/8$ is at most
+\[
+ y(7/8-z)+yz-V\le 7y/8
+\]
+by the greedy step function for the original clique. For $T'$
+each common neighbor contributes at least $9/10+g'-9/8\ge3/5$
+to this excess, each matched pair in its one-miss classes contributes
+at least $9/10+g'+7/8-9/4\ge3/10$, and the original rank lemma
+applied to $T'$ therefore gives
+\[
+ \sqrt 7\ \ge\ B'_*
+ \ \ge\ 1+3g'-2(7y/8)/(3/10)
+ \ \ge\ 139/40-(17/6)y\ >\ 8/3.
+\]
+This is impossible. The exchange is legitimate because $T'$
+need not be greedy for the rank lemma. Now $A-x\ge5/8$, so
+the first-exclusion argument with the improved pair cost yields
+$(5/8)\delta+M/20\le E$. Therefore
+\[
+ S+a_0u\le20E+a_0 y,
+\]
+contradicting the first row of the table below.
+
+\paragraph{Eliminating the remaining scalars.}
+Suppose $g\ge1/4$. Put
+\[
+ D'=Q-a_0 y=(22/5-7y+18z)/19,\quad
+ F=D'/(1+a_0),\quad u_0=y+F.
+\]
+Scale $\delta,M,u$ down proportionally until $S+a_0u=Q$.
+This preserves $u\le y+\delta$ and \eqref{eq:k11cost}
+after dropping $m_8$. Thus $0\le u\le u_0$ and $S=Q-a_0u$.
+
+If $C'\le0$, then $\delta\ge(u-y)_+$ and
+\[
+ (B-x)S-C'(u-y)_+ \le E-7x^2/6.
+\]
+For fixed $x$, the left side is affine on each side of $u=y$.
+We have $D'>0$ here from $y\le7z$ and $y+2z\le11/10$.
+It suffices to rule out the endpoints $0,y,u_0$. At these the
+left side is respectively $(B-x)Q$, $(B-x)D'$, $(A-x)F$.
+Using $7x^2/6-xw\ge-3w^2/14$, rows 2--4 of the table
+exclude all three.
+
+If $C'\ge0$, the necessary inequality is
+\[
+ (A-x)S+C'u\le E-7x^2/6.
+\]
+This is affine in $u$ on $[0,u_0]$; enlarging the interval to $u_0$
+is harmless even if $S$ would become negative. At $u=u_0$ the
+left side is $(B-x)F+C'y$, excluded by row 5. At $u=0$ add
+\eqref{eq:k11global} and use $7x^2/3-xQ\ge-3Q^2/28$.
+For $z\le3/4$ this is excluded by row 6; for $z\ge3/4$ row 7
+already contradicts \eqref{eq:k11global}.
+
+All rows use $0\le y\le7$, $0\le z\le2$, $y\le7z$.
+Write $\mathcal P_\pm$ for the parts of this polygon with
+$g\ge1/4$ and $\pm C'\ge0$. For each quadratic $f$, evaluate at all
+feasible intersections of the boundary lines and at the feasible
+solutions of $\nabla f=0$. On each boundary $ay+bz=c$, include
+also feasible intersections with $bf_y-af_z=0$ (if the restriction
+is constant, the endpoints suffice). Taking the smallest of these
+rational values gives the indicated minimum.
+\[
+\begin{array}{c|c|c}
+\text{region}&\text{quadratic}&\text{minimum}\\ \hline
+g\le1/4 &D'-20E&58/1805\\
+\mathcal P_-& BQ-3Q^2/14-E&10007/582400\\
+\mathcal P_-& BD'-3(D')^2/14-E&10301/590200\\
+\mathcal P_-& AF-3F^2/14-E&38933/3792000\\
+\mathcal P_+& BF+C'y-3F^2/14-E&38933/3792000\\
+\mathcal P_+,\ z\le3/4& AQ+J-3Q^2/28-2E&6898697/626976000\\
+\mathcal P_+,\ z\ge3/4& J-E&46697/1440000
+\end{array}
+\]
+This proves the required contradiction for $t=7$ as well.
+\end{proof}
+
+\section{An eight-clique bound for ten colors}\label{sec:tenpacket}
+In this section and the next take $t=6$, $k=10$. Use units of $n/6$ for
+vertices, $(n/6)^2$ for ordered pairs, including the diagonal as
+missing, and pass to subsequential limits. Thus the total mass is
+$6$, and the ordered nonedge mass is at most $6$.
+
+\begin{lemma}\label{lem:packet}
+For any eight-clique $T=\{v_i\}_{i=1}^8$ containing at least two light
+vertices, if all limiting deficits $c_i=c(v_i)$ are at most
+$H=11/5$, then $\sum_i c_i>87/10$.
+\end{lemma}
+\begin{proof}
+Suppose $\sum c_i=6+\lambda$ with $\lambda\le27/10$.
+Write $M(z)$ for the indices of vertices of $T$ nonadjacent to
+$z$. There are $o(n)$ vertices missing no index, and within each
+one-miss class there are $o(n)$ edges, by counting nine-cliques
+through light vertices. As in the proof of Lemma~\ref{lem:one},
+remove $T$ and these exceptions to get independent one-miss
+classes $A_i$. Write $A=\bigcup A_i$, $B=V(G)\setminus A$ and
+$a_i,a,p$ for their masses. Then $a+p=6$ and $p\le\lambda$.
+
+For each $i$, maximize $|X_i|=|A_i\cap N(y_i)|$ over
+\emph{all} $y_i\notin T$ adjacent to $v_i$, taking
+$X_i=\varnothing$ if necessary. Write $d_i$ for its mass and
+$d=\sum d_i$. For each $x\in X_i$, a nine-coloring of $G-xy_i$
+gives both endpoints the only free color. Thus $x$ has a witness
+$w_x$ of color $i$ adjacent to $x$ and missing all other vertices
+of $X_i$. It belongs to $B$ and misses $v_i$, and these witnesses
+are distinct for fixed $i$. Call the incidences $(w_x,i)$ selected.
+
+Set $e_i=a_i-d_i$, $e=\sum e_i=a-d$. There are $p+\lambda$
+incidences in $B$ in total, so a mass at least $d-\lambda$ of
+vertices in $B$ have all incidences selected. A mass at most
+$\lambda-p$ misses more than two indices. Therefore a mass at
+least $d-2\lambda+p\ge3/5-e$ consists of vertices $w$ missing
+exactly two indices $i,j$, both selected. They yield disjoint
+\emph{triples} $P=\{w,x_i,x_j\}$ where $x_i\in X_i$ and
+$x_j\in X_j$ are the respective vertices witnessed by $w$.
+Choose triples of total mass $s=(3/5-e)_+$, counting one unit per
+triple, up to rounding and $o(n)$ discrepancies.
+
+\paragraph{The cost of a triple.}
+Call an edge outside $T$ eligible if its endpoints miss nonempty
+disjoint sets of indices. In a coloring after its deletion the
+endpoints must have the free color. At least one member of each
+triple also has that color: if $w$ uses $i$ or $j$ the corresponding
+$x_i$ or $x_j$ must be free. Ignoring edges incident with $P$,
+every eligible edge therefore lies inside the nonneighbors of a
+member of $P$. The eligible-edge graph is eight-partite (select
+any missed index at each vertex). Its ordered edge mass is at
+least $30-\sum c_i^2+\sum a_i^2+2\sum d_i^2$: we subtracted all
+pairs sharing a missed index, but can restore the nonedges inside
+each $A_i$ and those between $X_i$ and its selected witnesses.
+These restored nonedges are disjoint and have a shared missed
+index. Hence, uniformly for the triples and up to vanishing errors,
+\[
+ \left(\sum_{v\in P}c(v)^2\right)^{1/2}
+ \ \ge\ R:=\sqrt{\frac87
+ \left(30-\frac{87}{10}H+\frac{a^2+2d^2}{8}\right)} .
+\]
+
+\paragraph{Row accounting.}
+Each vertex in $A_i$ misses mass at least $e+d_i$ inside $A$,
+and each vertex of $X_i$ misses a further $d_i$ in $B$ (its
+class's selected witnesses apart from its own).
+Each $w\in B\setminus T$ misses at least
+\[
+ L_w:=\sum_{i\notin M(w)}e_i+
+       \sum_{i:(w,i)\text{ selected}}d_i
+\]
+inside $A$, up to vanishing errors. With $p^2/8$ for ordered
+nonedges in $B$, this gives the following baseline:
+\begin{align*}
+ L&=ae+\sum a_i d_i+\sum d_i^2
+       +\sum (p-c_i+a_i)e_i+\sum d_i^2+p^2/8\\
+  &=\sum (3d_i^2+2e_i d_i+e_i^2+(6-c_i)e_i)+p^2/8\\
+  &\ge\frac{3a^2-4ae+2e^2+p^2}{8}+(6-H)e+2V_d,
+   \qquad V_d=\sum(d_i-d/8)^2 .
+\end{align*}
+Indeed $3d_i^2+2e_i d_i+e_i^2=2d_i^2+(d_i+e_i)^2$.
+
+For each selected triple we may add all three coordinatewise
+positive excesses of $(c(x_i),c(x_j),c(w))$ above
+\[
+ (e+2d_i,\ e+2d_j,\ e+d_i+d_j+2p/8).
+\]
+For the last coordinate remove only the $w$ with positive excess
+from the internal Tur\'an count on $B$, losing at most $2p/8$
+per vertex of removed mass, and use their full row in place of
+$L_w$; the other two coordinates use distinct rows in $A$.
+The norm of the displayed vector is at most
+\[
+ N+\sqrt{6V_d},\quad
+ N=\sqrt{2(e+d/4)^2+(e+(p+d)/4)^2}.
+\]
+It follows from the triangle inequality and completing the square
+in $\sqrt{V_d}$ that
+\[
+ 6\ge \frac{3a^2-4ae+2e^2+p^2}{8}
+       +(6-H)e+s(R-N)-3s^2/4.                 \tag{P}
+\]
+If $e\ge3/5$, the right side is at least $6.375$:
+first decrease $e$ to $3/5$ and then increase $p$ to $2.7$.
+If $0\le e\le3/5$, we can likewise take $p=2.7$:
+the derivative of the first fraction in $p$ is at most $-1.5$,
+$R$ is decreasing, and $|\partial N/\partial p|\le\sqrt2/4$.
+Now $R\ge4.13-0.24e$ and $N\le1.91+1.30e$ by squaring.
+Thus the right side of (P) is at least
+$6.057-0.094e+1.04e^2>6$, the desired contradiction.
+\end{proof}
+
+\section{The greedy lemma for ten colors}\label{sec:tengreedy}
+\begin{proof}[Proof of Lemma~\ref{lem:greedy} for $t=6$]
+Keep $t=6$. Suppose that $H$ is an induced subgraph on $n-o(n)$
+light vertices beating $\Tau_6(|H|)$. Select its greedy clique
+$T=\{v_i\}_{i=1}^7$ and pass to limits as in the main greedy proof:
+\[
+ c_1\le\cdots\le c_7,\qquad
+ \sum_{i\le6} c_i=6-y,\qquad c_7=2-z,\qquad
+ V=\sum_{i\le6}(c_i-1)^2\le yz,\qquad g=y+z .
+\]
+In particular $y,z\ge0$. Deficits in $H$ and $G$ differ by $o(1)$.
+Define
+\begin{gather*}
+ r=y+2z,\quad x=c_6-1+y/6,\quad h=c_6=1-y/6+x,\quad a=c_7=2-z,\\
+ A=a-h,\quad D=yr/2-2y^2/3-6x^2/5,\quad
+ p=6-2y+yz.
+\end{gather*}
+Here $x,A\ge0$. Cauchy's inequality on the first five entries
+gives $V\ge y^2/6+6x^2/5$, so $D\ge D_0:=yz-V\ge0$.
+Note that $p\ge\sum_{i\le6}c_i^2$.
+For the moment put
+\[
+ Z=\min(7/10+g,11/5),\qquad B=(Z-h)_+,\qquad C=(Z-a)_+.
+\]
+
+\paragraph{First exclusions and charges.}
+Use $U,Y_i,u,y_i,m_i,b_i,B_*$ from the two-free-color rank lemma.
+Write $\delta_i$ for $c_i$ minus the mass first excluded at
+$v_i$, $i\le6$. These numbers are nonnegative. Put
+$\delta=\sum_{i\le6}\delta_i$, $M=\sum_{i\le6}m_i$,
+$v=u+m_7$, $b=\sum_{i\le6}b_i$. Then
+\begin{equation}\label{eq:k10bin}
+ v\le y+\delta,\quad b\ge 2+r-2(\delta+M+v),
+ \qquad 3g-4v-2M\le B_*\le\sqrt6.
+\end{equation}
+Indeed, $u+y_7=y+\delta$, and counting misses gives
+$\sum_{i\le6}y_i\ge4+z-u-\delta$. This proves the first two
+claims, while the last two follow from the rank lemma.
+
+The deficit is at least $c_i$ on bin $i$ and at least $a$ on
+the remaining bin $U\cup Y_7$. The integrated cost of these bin
+minima is $6-D_0+\sum_{i\le6}(a-c_i)\delta_i$.
+On $U$ the deficit is at least $Z$, by Lemma~\ref{lem:packet}
+applied to the extended clique if it is at most $11/5$.
+Similarly, each matched pair in $Y_i$ has total deficit at least
+$Z+c_i$. Indeed replace $v_i$ by the pair and use the same
+lemma; if one endpoint exceeds $11/5$, the other is in bin $i$
+and already has deficit at least $c_i$. The last case covers
+$i=7$ also. All inequalities about individual vertices or pairs
+are uniform up to $o(1)$ by passing to worst offenders, and pairs
+meeting the $o(n)$ removed vertices can be discarded. Consequently
+\begin{equation}\label{eq:k10cost}
+ A\delta+BM+Cv\le D_0\le D .
+\end{equation}
+
+\paragraph{A row inequality.}
+There are $o(n)$ triangles in each $Y_i$: together with
+$T\setminus\{v_i\}$ each creates a nine-clique through a light
+vertex. Thus the ordered mass of internal nonedges in $Y_i$ is
+at least $(y_i-m_i)^2+m_i^2$, by deleting the triangle vertices
+and counting across matched pairs as in the eleven-color argument.
+Let $E_i$ be the integrated excess over $c_i$ in $Y_i$.
+Between $Y_i$ and $Y_j$ there are at least $b_i b_j$
+nonedges in our units by the rank lemma. For any index set $I$
+and $B_I=\sum_{i\in I}b_i$, we obtain
+\[
+ b_i(B_I-b_i)+(y_i-m_i)^2+m_i^2\le c_i y_i+E_i
+ \qquad(i\in I).
+\]
+Since $2(y_i-m_i)=b_i+c_i$ when $b_i>0$, this implies
+\[
+ b_i(B_I-3b_i/4)\le c_i^2/4+c_i m_i+E_i .
+\]
+For $I=\{1,\ldots,6\}$ the sum of the terms $c_i m_i+E_i$
+is at most $hM+D_0-A\delta-Cv$. Thus we use $N=hM+D-A\delta-Cv$ for these terms and $P=p$
+as an upper bound on the sum of the $c_i^2$. For all seven
+classes the corresponding bounds are $N=D+a(M+v)$ and
+$P=p+a^2$.
+
+\paragraph{How rows give a convex constraint.}
+Suppose $0\le b_i\le H_0$, $\sum b_i=b$, and
+\[
+ b_i(b-3b_i/4)\le p_i/4+n_i,\quad
+ 0\le p_i\le H_0^2,\quad n_i\ge0,\quad
+ \sum p_i\le P,\quad\sum n_i\le N.
+\]
+Certainly $b(b-3H_0/4)-P/4\le N$. For $b>H_0>0$ put
+\[
+ u(b)=(2b+\sqrt{4b^2-3H_0^2})^{-1}.
+\]
+Then we also have
+\begin{equation}\label{eq:k10rows}
+ F(b)=\left(b-\frac34(H_0+H_0^2u(b))\right)
+          (b-Pu(b))\le N.
+\end{equation}
+Indeed, $q_i=p_i u(b)$ satisfies
+$q_i(b-3q_i/4)\ge p_i/4$ since $4bu-3H_0^2u^2=1$.
+If $b_i\ge q_i$, subtract and factor to get
+$n_i\ge(b_i-q_i)(b-\frac34(H_0+H_0^2u))$; this holds also
+when $b_i<q_i$, since the last factor is positive. Sum over $i$.
+The same reasoning works if the $b$ inside $b_i(b-3b_i/4)$
+is replaced by $f>H_0$, with $u(f)$ in both factors of
+\eqref{eq:k10rows}, $f$ in the first factor, and $b=\sum b_i$
+in the second.
+
+Take $P\ge H_0^2$, increasing it if necessary. Then $F$ is convex:
+\[
+ F(b)=b^2-\frac34H_0b-\frac3{16}H_0^2-\frac P4
+       +\frac34 H_0 P u-\frac9{16}H_0^4u^2 .
+\]
+In fact $u'=-2u/\sqrt{4b^2-3H_0^2}$ and
+$u''\ge (u')^2/u$, so $F''\ge2$ by $3H_0u\le1$.
+Thus either the coarse or the refined left side can be bounded
+below by a tangent at any available lower bound for $b$ in its
+domain. We use only tangents of nonnegative slope.
+
+\paragraph{Reduction to three bounded variables.}
+If $g\ge3/2$, then $C=1/5+z$ and $B\ge C$.
+Equations \eqref{eq:k10bin}--\eqref{eq:k10cost} give
+\[
+ (1/5+z)(3g-49/20)/4\le D\le gy-7y^2/6.
+\]
+But the left side minus the right side is at least
+$3(g-3/2)^2/32+89(g-3/2)/320+43/12800$ by minimizing in $y$.
+So $g<3/2$, and the remaining conditions imply
+\[
+ 0\le r\le3,\quad 0\le y\le3/2,\quad 0\le x\le1,\quad
+ 4y\le3r,\quad r+y\le3,\quad D,A\ge0 .
+\]
+Here $z=(r-y)/2$; the bound on $x$ follows from $6x^2/5\le yz$.
+Also
+\[
+ A=1-r/2+2y/3-x,\quad
+ B=(r/2-3/10+2y/3-x)_+,\quad C=(r-13/10)_+.
+\]
+
+\paragraph{Small charges and clique exchange.}
+For a positive number $\sigma$, test the following alternative.
+If no matching edge in the first six classes has total deficit
+less than $2c_i+\sigma-o(1)$ in its class, then
+\eqref{eq:k10cost} holds with $B$ replaced by $\sigma$.
+Otherwise, by a subsequence one such pair has limiting sum at
+most $2c_i+\sigma$. In the first six clique vertices replace
+$v_i$ by this pair to obtain a new seven-clique $T'$ in $H$.
+Its maximum deficit is at most $h'=h+\sigma$ and
+$8-\sum_{v\in T'}c(v)\ge g'=2+y-h'$.
+The minimum deficit among all vertices of $H$ is at least
+\[
+ \ell=1-y/6-x/5-\sqrt{4D/5};
+\]
+indeed, the first five deficits have mean $1-y/6-x/5$ and sum
+of squared deviations from that mean at most $D$.
+The integrated excess above $h$ over all vertices is at most
+\[
+ R=D+y(a-h)=y(1-x)-6x^2/5
+\]
+by the greedy lower step function, since its first six steps
+are at most $h$.
+
+Use this exchange only if $h'\le11/5$. Put
+\[
+ U_0=\min(7/10+g',11/5)-h,\qquad P_0=U_0+\ell-h.
+\]
+For the new clique, each common neighbor costs at least $U_0$
+in the excess, and each matched edge in any one-miss class costs
+at least $P_0$. This follows as before from the eight-clique bound;
+if one endpoint exceeds $11/5$, the other still has deficit at
+least $\ell$ up to negligible exceptions. When both costs are
+positive the rank lemma therefore gives
+\[
+ B'_*\ge b_0:=3g'-R\max(4/U_0,2/P_0),\qquad m'_*\le R/P_0 .
+\]
+This already rules out $b_0>49/20$. For a stronger test let
+$R_i$ be the integrated excess over $h$ inside $Y'_i$. Using
+$\int_{Y'_i} c\le h y'_i+R_i$ in the proof of the row inequality,
+we obtain
+\[
+ b'_i\big[B'_*-(h-\ell)/2-3b'_i/4\big]\le h^2/4+h m'_i+R_i .
+\]
+For $b'_i>0$ this follows by expanding with
+$y'_i-m'_i=(c'_i+b'_i)/2$, dropping $(c'_i-h)^2/4+(m'_i)^2$,
+and using $c'_i\ge\ell$; otherwise it is immediate. The variant
+of \eqref{eq:k10rows} with $f=b_0-(h-\ell)/2>h'$ implies
+\[
+ [f-3(h'+(h')^2u(f))/4](b_0-7h^2u(f))
+       \le R(1+h/P_0),
+\]
+where $u$ uses $H_0=h'$.
+
+\paragraph{Finite rational verification.}
+For clarity we describe the complete box check in the Python 3 checker
+in Appendix~\ref{app:checker}. In each closed box for
+$(r,y,x)$ take lower bounds on $r,A,B,C$ and upper bounds on
+$y,h,p,D$; denote the upper bound on $y$ by $Y$.
+For $D$, maximize $yr/2-2y^2/3$ at the upper endpoint of $r$
+by clamping $3r/8$ to the $y$ interval, then subtract the lower
+bound on $6x^2/5$. All other bounds use endpoint substitution.
+Unless otherwise specified each symbol below stands for its relaxed
+box bound. A slope-$d$ tangent at $b_{\min}$ excludes a list of
+points $(b_{\rm low},N_{\rm high})$ if $d\ge0$ and the tangent
+at every $b_{\rm low}$ exceeds $N_{\rm high}$. Here $b_{\min}$
+is the minimum of the listed lower bounds. This suffices for
+their convex hull, so we need only check vertices of affine pieces.
+
+If the lower bound on $C$ is zero, use $v\le Y+\delta$,
+$A\delta+BM\le D$. For the first six classes it suffices to
+test
+\[
+ (b_{\rm low},N_{\rm high})
+ =(2+r-2Y-4\delta-2M,\ hM+D-A\delta)
+\]
+at $(\delta,M)=(0,0),(D/A,0),(0,D/B)$, with positive
+denominators. If this fails, seek $\sigma$ giving a successful
+test in place of $B$ and rule out the other alternative by the
+clique exchange. The choice of $\sigma$ is merely a search:
+a successful test is required at the value used.
+
+If the lower bound on $C$ is positive, the actual $B=A+C$.
+Use $\Delta=\delta+M,\ w=v+M$, so
+\[
+ L=\max(0,(3g-49/20)/4)\le w\le Y+\Delta,\qquad
+ A\Delta+Cw\le D,\qquad 0\le M\le\min(\Delta,w),
+\]
+where $g$ uses lower endpoints. Thus
+$w\le W=\min(D/C,(D+AY)/(A+C))$.
+The all-seven test uses the single point
+$(3g-4W,D+aW)$, with $H_0$ an upper bound for $a$ and
+$P=p+H_0^2$. For the first six classes the test uses
+\[
+ (2+r-2(\Delta+w-M),\
+   D-A\Delta-Cw+(h+A+C)M).
+\]
+The latter budget is $D-A\delta-Cv+hM$; hence relaxing $A,C$
+downward is valid. With $A>0$ enumerate
+$L,W,Y,D/(A+C)$ as possible $w$, then
+$\max(0,w-Y),(D-Cw)/A,w$ as possible $\Delta$, and
+$0,\min(\Delta,w)$ as possible $M$, always checking feasibility.
+These suffice: after taking the two endpoints for $M$,
+the only interior change of slope in the $(w,\Delta)$ polygon
+is on $\Delta=w$. This line meets the sloping upper bound
+at $w=D/(A+C)$.
+
+For an unexcluded box, bisect a longest side. All computations use
+rational arithmetic; for a nonnegative rational $s$ the lower
+square root is $\lfloor 2^{48}\sqrt{s}\rfloor/2^{48}$ and the
+upper adds $2^{-48}$. In the tangent formula use an upper $u$
+for the value of $F$ (only with both factors positive); the slope
+is bounded below in
+\[
+ F'=2b-3H_0/4-(6H_0P-9H_0^4u)u/(4\sqrt{4b^2-3H_0^2})
+\]
+by a lower $u$ inside parentheses and an upper $u$ outside.
+Both the parenthesis and denominator are positive.
+The two starting boxes split at $r=13/10$. The exhaustive
+counts, including rejected domain or slack boxes, are
+\[
+\begin{array}{c|r|r|r}
+r&\text{nodes}&\text{leaves}&\text{maximum depth}\\\hline
+{[0,13/10]}&79\,479&39\,740&32\\
+{[13/10,3]}&17\,575&8\,788&29
+\end{array}
+\]
+Every leaf is excluded, proving the greedy lemma for $t=6$.
+\end{proof}
+
+% Addendum to critical-r7. Insert before the core lemma.
+\section{Seven-clique bounds for nine colors}\label{sec:nineone}
+We treat $t=5$, $k=9$, with mass in units of $n/5$ and ordered
+pairs in units of $(n/5)^2$. Thus the vertex mass is $5$ and the
+missing mass is at most $5$ in the limit. As before, we discard $o(n)$
+vertices or $o(n^2)$ pairs where justified, and use limits after
+taking subsequences. Integrals denote sums with the same normalization.
+All finite decimals are exact.
+
+\begin{lemma}\label{lem:nineone}
+For seven-cliques with at least two light vertices and all limiting
+deficits at most $2.2$ one has $\sum_{i=1}^7c_i>7.6$.
+Furthermore, let $T$ be a six-clique of light vertices, with
+$c_i\le2$ and $\sum_{i=1}^6c_i=7-g$. Let $u>0$ be the mass of
+its common neighborhood $U$. If
+\[
+ g\ge .75,\qquad u\le1.2,\qquad u\le 2g-1.1,
+\]
+then the average deficit on $U$ is at least $\min(2.2,.77+g)$.
+\end{lemma}
+
+\begin{proof}
+We give a common test for the two assertions, called the ordinary
+and tagged tests. The first uses an arbitrary seven-clique $T'$ as in
+the assertion. The second, applied after the first, uses $T'=T\cup
+\{z\}$ with $z\in U$ of minimum deficit. Write
+$\sum_{v\in T'}c(v)=5+\lambda$. Suppose the stated conclusion fails.
+The following parameters will be used:
+\[
+\begin{array}{c|cccc}
+ &r&H&\ell&u\\ \hline
+\text{ordinary}&7&2.2&2.6&0\\
+\text{tagged}&6&2&2.77&\m(U)
+\end{array}
+\]
+In either case $\lambda\le\ell$, and the first $r$ deficits
+of $T'$ are at most $H$. In the tagged case, every member of
+$U$ has deficit at least $\min(2.2,.6+g)$ by the ordinary case
+(up to uniform vanishing errors, by taking a worst vertex). Hence
+our supposition implies $g<1.6$ and $\lambda\ge2.6$.
+
+In the tagged test remove $U$, charging ordered missing mass
+$R_* = 2\int_U c-u^2$ as a lower bound for the cost of all pairs
+so removed; in the ordinary test put $R_*=0$. Write $s=5-u$.
+After removing $T'$ and $o(n)$ exceptions we have independent
+classes $A_i$, $1\le i\le r$, missing precisely label $i$ of $T'$,
+and a set $B$ missing at least two labels. Indeed, a vertex missing
+no label and each internal edge of a one-miss class create
+eight-cliques through light vertices; in the tagged test the class
+missing only $z$ was removed with $U$.
+Write $A=\bigcup A_i$ and use masses $a_i,a,p$ for $A_i,A,B$.
+Then $a+p=s$, $p\le\lambda$, and a mass at most $\lambda-p$ of $B$
+misses three or more labels. Almost all removed members of $U$
+miss exactly the last label.
+For $0\le\alpha\le .35$ we will use
+\begin{align}
+ R_* -2\alpha(\lambda-p)
+ &\ge R-2\alpha(\ell-p)
+      +2\min(\alpha,u)(\ell-\max(2.6,p)),\label{eq:niner}\\
+ R&=(2\max(.6,p-2)+1.1)u+(.4-u)_+u.\notag
+\end{align}
+For the tagged test this follows from
+$c(z)=g+\lambda-2$, $g\ge\max(.75,.55+u/2)$ and
+$\max(2.6,p)\le\lambda\le\ell$ by minimizing the affine expression
+over the two endpoints; the ordinary test is immediate.
+
+\paragraph{Witnesses and missing pairs.}
+For every $i\le r$ choose $y_i\notin T'$ seeing $v_i$ maximizing
+$|X_i|=|N(y_i)\cap A_i|$ (use the empty set if needed). Put
+$d_i=\m(X_i)$, $e_i=a_i-d_i$, $d=\sum d_i$, $e=\sum e_i$,
+\[
+ S=\sum d_i^2=d^2/r+\nu^2,\qquad
+ A_2=\sum a_i^2,\qquad \chi=1-1/r .
+\]
+The vertex $y_i$ is allowed in the removed set. For each $x\in X_i$,
+every eight-coloring after deleting $xy_i$ gives both endpoints the
+one free color. A witness $w_x$ of color $i$ adjacent to $x$ is
+needed to prevent recoloring $x$; it misses $v_i$ and all other
+vertices of $X_i$. For fixed $i$ these witnesses are distinct.
+They belong to $B$, apart from $o(n)$ exceptional witnesses,
+since $A_i$ is independent and in the tagged test $U$ sees $v_i$.
+Call these incidences $(w_x,i)$ selected; their exceptional losses
+are negligible.
+
+Let $Q$ be the ordered missing mass between different $A_i$.
+A vertex seeing $v_i$ misses at least $e_i$ in $A_i$, while a
+selected witness at $i$ misses at least $d_i$ there up to vanishing
+errors. The latter two charges are disjoint. The former charge
+on $B$ totals
+\[
+ T_0=\sum_i(p-c_i+a_i)e_i\ge T_0' :=
+             \big((p-H)e+e^2/r\big)_+ .
+\]
+Here and below the labels in sums over $A_i$ range only up to $r$.
+Thus $Q+T_0\ge (s-H)e$, and with
+$L=(s-H)e+T_0'$, $Q_0=(s-H)e-T_0'$,
+\[
+ Q+2T_0\ge L+|Q-Q_0|,\qquad
+ 5\ge R_*+2S+Q+2T_0+A_2+p^2/7 .
+\]
+For the last term use the eight-clique incidence bound and Tur\'an.
+In particular $\nu,e\le2$, using $R_*\ge2.3u$ and $s-H\ge2.8-u$.
+The ordered edge mass $E$ inside $A$ satisfies
+\[
+ E=a^2-A_2-Q\ge E_0:=a^2-5+R+p^2/7+2S+2T_0'.
+\]
+By the triangle inequality on deviations from the mean,
+$A_2\le a^2/r+\Delta$, where $\Delta=(\nu+\sqrt\chi\,e)^2$.
+Split into $i_0=0$ when $Q\le Q_0+.30$ and $i_0=.30$ otherwise, so
+\begin{align*}
+  Q+2T_0&\ge L+i_0+(Q-Q_0-i_0)_+,\\
+  5&\ge K+i_0+a^2/r+p^2/7,\qquad K=R+2S+L,\\
+  E&\ge E_*=\begin{cases}
+   \max(E_0,a^2\chi-\Delta-Q_0-.30),&i_0=0,\\
+   E_0,&i_0=.30.
+  \end{cases}
+\end{align*}
+The certificate below uses the following argument only on boxes
+where $E_*>0$.
+
+\paragraph{Averaging over deletions.}
+Delete a uniformly random ordered edge in $A$ and choose any
+eight-coloring as above. Write $f_i$ for the free mass in $A_i$,
+$f=\sum f_i$, and $b,u_1,\ldots,u_7$ for the free and ordinary
+masses in $B$. Bars denote expectations. Then
+\begin{equation}\label{eq:ninef}
+  \bar f\le Q\big(a-Q/(a\chi)\big)/E
+       \le \eta Q,\qquad \eta=\frac{1+\Delta/E_*}{a\chi}.
+\end{equation}
+Indeed, at $x\in A_i$ let $m_j(x)$ be the mass missing in $A_j$
+for $j\ne i$, set $m_i(x)=0$, and write $q(x)=\sum_j m_j(x)$.
+For a deleted edge $xy$ with $x\in A_i$,
+$f\le q(x)+m_i(y)$ up to endpoint errors. Summing the bound over
+ordered edges gives
+\[
+ E\bar f\le \sum_i\int_{A_i} q(x)(a-a_i-q(x))
+            +\int_A\sum_j m_j(x)(a_j-m_j(x))
+ = aQ-\int_A(q^2+\sum_j m_j^2),
+\]
+where the two mixed terms cancel by symmetry. Cauchy--Schwarz gives \eqref{eq:ninef}.
+
+For $w\in B$, let $J_w$ be its selected labels, and let $r_w$ be
+the mass missed in $A$ beyond
+\[
+ \sum_{i:w\sim v_i}e_i+\sum_{i\in J_w}d_i .
+\]
+We may ignore a uniform $O(1/n)$ error in taking $r_w\ge0$.
+If $w$ is assigned color $i\le r$, it also misses all of the
+nonfree portion of $A_i$. This is extra unless $(w,i)$ was selected,
+in which case the corresponding $x$ is free; there are at most $f_i$
+such exceptions in mass. Thus the extra nonedges from $B$ to $A$
+are at least
+\[
+ \sum_{i\le r}(u_i-f_i)(a_i-f_i)
+        +\int_{w\in B\text{ free}}r_w .
+\]
+Inside $B$ count $b^2+\sum_{i\le7}u_i^2$. Completing squares
+with $A_2$ and the ordinary charges gives
+\[
+ 5\ge R_*+2S+Q+2T_0+
+      \frac{(s-f-b)^2}{7}+\frac{f^2}{r}+b^2
+             +2\int_{w\in B\text{ free}}r_w .
+\]
+For the tagged test color $7$ contributes the separate square $u_7^2$.
+
+Write $\beta_w$ for the probability that $w$ is free. Both endpoints
+of the deleted edge must then be nonneighbors of $w$. The available
+mass is at most $r_w+e+\sum_{i\in J_w}d_i$; the missing portions of
+the selected $X_i$ are independent within each class, so
+\[
+ E\beta_w\le (r_w+e+\textstyle\sum_{i\in J_w}d_i)^2
+                         -\sum_{i\in J_w}d_i^2.
+\]
+Consequently
+\begin{align*}
+ \int_B \beta_w r_w&\ge\alpha\bar b-\alpha(\lambda-p)-W/E_*,\\
+ W&=p(\alpha e^2+e\alpha^2/2+4\alpha^3/27)
+       +2S(\alpha e+\alpha^2/4)
+       +\alpha(d^3/r^2+3d\nu^2/r+\nu^3).
+\end{align*}
+To see this, bound $\int\beta_w(\alpha-r_w)_+$, charging $\alpha$
+per unit of mass on vertices missing at least three labels. For the
+rest, $|J_w|\le2$ so $(\sum_{i\in J_w}d_i)^2\le2\sum_{i\in J_w}d_i^2$.
+Use $\max_{0\le x\le\alpha}(\alpha-x)x=\alpha^2/4$ and
+$\max_{0\le x\le\alpha}(\alpha-x)x^2=4\alpha^3/27$.
+The selected sums of $d_i$ and of $d_i^2$ integrate to $S$
+and $\sum d_i^3\le d^3/r^2+3d\nu^2/r+\nu^3$, respectively.
+
+Take expectations, use convexity of the three squares, and minimize
+over $\bar b$ without constraints. With
+$h=1/8+1/r$, $z=(s+\alpha)/4$, this leaves
+$s^2/8+s\alpha/4-7\alpha^2/8+h\bar f^2-z\bar f$
+from the three squares and $2\alpha\bar b$.
+For $0\le t'\le1/\eta$ use
+$(Q-Q_0-i_0)_+\ge t'(\bar f-\eta(Q_0+i_0))$
+and complete the square in $\bar f$. By \eqref{eq:niner},
+\begin{align}
+ 5\ge{}&K+i_0+2\min(\alpha,u)(\ell-\max(2.6,p))
+          +s^2/8+s\alpha/4-7\alpha^2/8\notag\\
+ &-2\alpha(\ell-p)-2W/E_*-
+       t'\eta(Q_0+i_0)-(z-t')^2/(4h). \label{eq:ninecert}
+\end{align}
+The routine \texttt{one} in the accompanying checker, on
+$0\le p\le\ell$, $0\le e,\nu\le2$, and the displayed $u$ ranges,
+either excludes a box by $d<0$ or $K+i_0+a^2/r+p^2/7>5$,
+or verifies $E_*>0$ and contradicts \eqref{eq:ninecert}.
+It tries $\alpha\in\{.35,.28,0\}$. For clarity, it can enlarge
+$\eta,z$ before choosing $t'$, since $\bar f,Q\ge0$.
+\end{proof}
+
+\section{The greedy lemma for nine colors}\label{sec:ninegreedy}
+\begin{proof}[Proof of Lemma~\ref{lem:greedy} for $t=5$]
+We first sharpen the rank bound and record which inequalities will
+be used by the finite certificate.
+
+\paragraph{Row bounds.}
+Take any light six-clique, with notation as in Lemma~\ref{lem:rank}.
+Use $b_i=(2y_i-c_i-2m_i)_+$, except where explicitly replaced by
+larger lower bounds for the normalized quotient dimensions. Write
+$b=\sum_i b_i$ and $X=b+u$. We have
+\begin{equation}\label{eq:ninex}
+ X\le\sqrt5,\qquad X\ge20-3\sum_i c_i-3u-2\sum_i m_i .
+\end{equation}
+In fact $U$ has $o(n)$ edges, since each creates an eight-clique
+through a light vertex. Include it as an additional class of
+dimension $u$ in the two-color argument: all its vertices are
+forced to free colors, so it suffices to quotient its coordinate
+space by the single all-ones vector, at negligible cost.
+For edges between $U$ and $Y_i$ use the witness on $Y_i$ and the
+whole of $U$ in the equality matrix. This gives $ub_i$ missing mass;
+the second inequality follows by the same summation as in
+Lemma~\ref{lem:rank}.
+
+Write $E_i=\int_{Y_i}(c-c_i)_+$. The class $Y_i$ has $o(n)$
+triangles by the same light-vertex count. Removing $o(n)$ vertices
+leaves a triangle-free graph. For a maximum matching, each unmatched
+vertex sees at most one endpoint per edge, and two matching edges
+have at most two cross edges. The ordered missing mass is therefore
+at least $(y_i-m_i)^2+m_i^2$. Counting rows in $Y_i$ gives
+\[
+ b_i(X-b_i)+(y_i-m_i)^2+m_i^2\le c_i y_i+E_i.
+\]
+Here $0\le b_i\le y_i-2m_i\le c_i$. Completing squares gives
+\begin{equation}\label{eq:ninerow}
+ b_i(X-b_i/2)\le c_i^2/2+E_i,\qquad
+ b_i(X-\theta b_i)\le c_i^2/4+c_i m_i+E_i ,
+\end{equation}
+where $\theta=1$ always works, and $\theta=3/4$ for the original
+$b_i$, since then $y_i-m_i=(c_i+b_i)/2$ if $b_i>0$.
+If $c_i\le H$, $E_i\le E$, and $X\ge x\ge0$, put
+\[
+ \kappa(x,H,E)=\min\{H,x-\sqrt{(x^2-H^2-2E)_+}\},\qquad
+ \mu_\theta(x,H,E)=x-\theta\kappa(x,H,E).
+\]
+We may replace $X-\theta b_i$ by $\mu_\theta(x,H,E)$ as a lower
+bound. Indeed $b_i\le X$, so the first row inequality gives
+$b_i\le\kappa(X,H,E)$, and $\mu_\theta$ is nondecreasing in $x$.
+Write $\mu=\mu_{3/4}$.
+
+\paragraph{Greedy parameters.}
+As in the start of the greedy proof take a light six-clique
+$v_1,\ldots,v_6$ greedily in an induced graph on $n-o(n)$ light
+vertices beating $\Tau_5$. Use
+\[
+ \sum_{i\le5}c_i=5-y,\quad a=c_6=2-z,\quad
+ g=y+z,\quad r=y+2z,\quad h=c_5=1-y/5+x,\quad j_0=1-y/5-x/4 .
+\]
+Set
+\begin{align*}
+ &\sum_{i\le4}(c_i-j_0)^2=4w^2/3,\quad
+ j=\min(h,j_0+w),\quad P_4=4j_0^2+4w^2/3,\quad P=P_4+h^2,\\
+ &A=a-h,\qquad A_4=a-j,\qquad
+ D=yz-y^2/5-5x^2/4-4w^2/3\ge0 .
+\end{align*}
+Here $x,w\ge0$, $c_4\le j$ by Cauchy--Schwarz, and $D$
+is the unused part of the greedy budget, not the graph density.
+Partition by the first missed label among $1,\ldots,5$. Its $i$th
+bin has mass $c_i-\delta_i$ where $\delta_i\ge0$; put
+$\delta=\sum_{i\le5}\delta_i$. The leftover common neighborhood
+$C$ of the first five has mass $y+\delta=u+y_6$. The deficit
+at each vertex of bin $i$ is at least $c_i$, and on $C$ at least
+$a$, to within vanishing errors inside the greedy graph. Outside
+it the exceptional mass is negligible. Thus the integral of
+excess over these floors is at most
+\begin{equation}\label{eq:ninebudget}
+ D-\sum_{i\le5}(a-c_i)\delta_i.
+\end{equation}
+Indeed, the floor integral equals $\sum_{i\le5}c_i^2+ya+
+\sum_{i\le5}(a-c_i)\delta_i$.
+
+By Lemma~\ref{lem:nineone} each member of $U$ costs at least
+$Z=\min(2.2,.6+g)$ in deficit. Each matched pair in $Y_i$
+costs at least $Z+c_i$, by using the other five labels.
+If an endpoint exceeds $2.2$, its partner still costs at least
+$c_i$ from its floor. These estimates hold uniformly up to
+vanishing errors, omitting edges incident with an exceptional
+$o(n)$ vertices. If $g\ge1.6$, \eqref{eq:ninex} and
+$\sqrt5<2.237$ imply $u+\sum_i m_i>g-1.079$, whence
+\[
+ 0\ge(g+.2-y)(g-1.079)-yg+6y^2/5
+ \ge(g+.2)(g-1.079)-(2g-1.079)^2/4.8>0 .
+\]
+The last quadratic is positive and increasing from $g=1.6$ on.
+So $g<1.6$, and $Z=.6+g$.
+
+We shall use
+\begin{align}
+ \sum_{i\le5}y_i&\ge3+z-u-\delta,\notag\\
+ \sum_{i\le5}b_i&\ge 1+r-2(u+\delta+M),\qquad
+ M=\sum_{i\le5}m_i .\label{eq:ninefive}
+\end{align}
+For the first inequality, the mass missing two or more of the
+first five labels is at most $\delta$ (the total multiplicity beyond
+the first miss). The mass missing only one is thus at least
+$5-y-2\delta$, and at most $a-(y+\delta-u)$ of it misses the last
+label. The second follows from the original rank formula.
+For the sum over the first four $b_i$ one can subtract $h$ on the
+right of \eqref{eq:ninefive} and restrict both $M,\delta$ to
+the first four labels, since $y_5\le h-\delta_5$.
+
+\paragraph{The case $r\ge1.4$.}
+Take the original $b_i$. Write $C_1=r-1.4=Z-a$,
+and $C_0=C_1$, except when $g\ge.75$, $u\le1.2$ and
+$u\le2g-1.1$, when we can take
+$C_0=\min(2.2-a,r-1.23)$ by the tagged assertion on $U$.
+Put
+\[
+ v=\sum_{i\le6}m_i,\qquad
+ R=\sum_{i\le5}(a-c_i)(\delta_i+m_i),\qquad
+ L=D-C_0u,\qquad f=-1+3g-3u .
+\]
+The following constraints are necessary:
+\begin{align}
+ R+C_1 v&\le L,\qquad R\ge A(u-y+v),\qquad R\ge0,\notag\\
+ \sum_i E_i&\le L,\qquad
+ \sum_i(E_i+c_i m_i)\le L-R+av,\notag\\
+ X&\ge f-2v,\qquad d X\ge d X_j-2R\quad
+   ((d,X_j)=(A,1+r-u),(A_4,1+r-u-h)). \label{eq:ninelate}
+\end{align}
+The first line follows from \eqref{eq:ninebudget}, matched-pair
+costs and $u+2m_6\le y+\delta$; the second from the same budget,
+keeping the matched-pair excess in $E_i$. The last line is
+\eqref{eq:ninex} and \eqref{eq:ninefive}. Use zero and all the
+following lower bounds for $X$, skipping zero denominators:
+\[
+ f-2L/C_1,\quad
+ f-\frac{2(L+A(y-u))}{A+C_1},\quad
+ X_j-2L/d,\quad
+ \frac{dX_j+C_1f-2L}{d+C_1}.
+\]
+For the last bound, use the weighted sum of the two rank bounds
+in \eqref{eq:ninelate}. Call the resulting maximum $X_0$.
+For the first five or four labels respectively take
+$(H_j,P_j)=(h,P),(j,P_4)$, with the corresponding $d,X_j$,
+and write $m=\mu(X_0,H_j,L)$. If $d>0$, \eqref{eq:ninerow}
+requires
+\[
+ ad v\ \ge\ d\{m(X_j-u)-P_j/4-L\}+(d-2m)R .
+\]
+For all six labels let $m=\mu(X_0,a,L)$. Similarly,
+\[
+ (a+2m)v\ge m(f-u)-(P+a^2)/4-L+R.
+\]
+Each constraint $Mv\ge k+d'R$ implies
+$M(L-R)\ge C_1(k+d'R)$ and
+$M(R+A(y-u))\ge A(k+d'R)$.
+Thus the routine \texttt{late} can exclude a box by a single
+interval intersection on $A(u-y)_+\le R\le L$, or directly by
+$X_0>2.24$ or an empty budget.
+
+One additional test replaces $v_6$ by a minimum-deficit vertex
+of $U$ after omitting the $o(n)$ vertices on its internal edges.
+For $A,u>0$, write
+\[
+ F=D-A(u-y)_+,\quad e=F/u,\quad
+ B=2.6+y-a-e-h.
+\]
+The new deficit is at most $a+e$. Use the test only if $a+e\le2.2$
+and $B>0$. Each matched pair in the first five new one-miss
+classes costs excess at least $B$, since $2.6+y-a-e\le2.2$
+by $g<1.6$. These classes still lie in their original bins.
+Their total matching is at most $F/B$, and the new common mass
+is at most $u_0=y+D/A-u$. By the argument of
+\eqref{eq:ninefive} we have
+\[
+ X_{\rm new}\ge X_s=1+r-2(e+D/A+F/B)-u_0 .
+\]
+So when $X_s>0$ the first five rows require
+$\mu(X_s,h,F)(X_s-u_0)\le P/4+F+hF/B$.
+
+\paragraph{The case $r\le1.4$: a matching refinement.}
+Let $R_i$, $i\le5$, be the mass class missing precisely $i$ among
+the first five labels. It contains $Y_i$. There is a maximum matching
+of $Y_i$ together with disjoint links from $Y_i$ to $R_i\setminus
+Y_i$, disjoint also from the matching, of masses $m_i,l_i$ such that
+the rank of adjacency with rows $R_i$ and columns $Y_i$, in units
+of $n/5$, is at most $2m_i+l_i$.
+
+Indeed, take a nonsingular square minor over $\FF$ and orient a
+determinant term from its columns to its rows. It is a union of
+paths and cycles, with only final vertices of paths possibly
+outside $Y_i$. Terms containing a cycle of length at least three
+cancel by reversing the first such cycle (ordered by minimum
+vertex). Take a remaining term. A two-cycle yields one internal
+matching edge of weight two. On each path take the first, third,
+and subsequent alternate edges. With weight two on internal edges
+and one on links, the weight is at least the path length.
+Finally augment the internal matching to a maximum one: each
+augmentation loses at most the two links on the new endpoints.
+This proves the assertion, and one may use the induced classes
+inside the greedy graph at cost $o(1)$ in normalized rank.
+
+In this case use for $i\le5$ the improved quotient bound
+\[
+ b_i=\big(y_i-2m_i-l_i-(c_i-\m(R_i))\big)_+ .
+\]
+Indeed there are at most $c_i-\m(R_i)$ further rows, in mass,
+and $l_i\le\m(R_i)-y_i$. Thus this bound is at least the old one
+and at most $y_i-2m_i$. As
+$\sum_{i\le5}(c_i-\m(R_i))\le2\delta$ by counting multiple
+misses, \eqref{eq:ninefive} gives
+\[
+ \sum_{i\le5}b_i\ge3+z-u-3\delta-2M-\sum_{i\le5}l_i .
+\]
+For the first four one may subtract $h$ and restrict $M,\sum l_i$
+to those labels. A useful hybrid estimate keeps all five labels,
+but uses $2m_5+l_5\le m_5+(h-\delta_5)/2$.
+
+\paragraph{Forcing a cheap pair.}
+Test the block $I$ of the first $j'=5$ or $4$ labels, and write
+$J=h$ or $j$ respectively, $P_I=P$ or $P_4$, and $s_I=0$ or $h$.
+Assume every edge in every $R_i$ for $i\in I$ (within the greedy
+graph) has deficit sum at least $2c_i+Q$, for a trial $Q\ge0$.
+Put $M_I=\sum_{i\in I}m_i$, $L_I=\sum_{i\in I}l_i$.
+Since the edges and links selected above are disjoint,
+\[
+ A\delta+\max(Q,Z-J)M_I+Q L_I\le D .
+\]
+In the hybrid test with $j'=4$ one may replace $A\delta$ by
+$A_e\delta_e+(Z-h)m_5$ when $Z>h$, with
+\[
+ A_e=\min(A_4,8A/7),\qquad \delta_e=\delta-\delta_5/8,
+\]
+as the fifth matching is disjoint from all first-four charges
+and $\sum (a-c_i)\delta_i\ge A_e\delta_e$.
+
+The routine \texttt{early} uses the following three tests:
+\[
+\begin{array}{c|ccccccc}
+ &b_0&H_0&P_0&D_0&d_0&l&m\\ \hline
+\text{original bound}&1+r-s_I&J&P_I&A&\delta&0&0\\
+\text{improved bound}&3+z-s_I&J&P_I&A&\delta&L_I&0\\
+\text{hybrid}&3+z-h/2&h&P&A_e&\delta_e&L_I&m_5
+\end{array}
+\]
+Here $l,m$ identically zero are omitted, and positive denominators
+are required on retained variables. For the rows being tested
+($I$ in the first two cases, all five in the hybrid) the sum of
+$b_i$ is at least $b_0-2y-4d_0-2M_I-l-m$. Also
+$X\ge b_0-y-3d_0-2M_I-l-m$. These follow from the bounds just
+proved, including $u\le y+\delta$; in the hybrid case the
+correction $\delta_5/2$ covers the substitutions in both bounds.
+The possible nonnegative variables satisfy
+\[
+ D_0d_0+\max(Q,Z-J)M_I+Ql+(Z-h)m\le D.
+\]
+Minimize the displayed lower bound for $X$ over this simplex and,
+if the result $x_0$ is positive, put $k_0=\mu_1(x_0,H_0,D)$.
+The rows require
+\[
+ k_0(b_0-2y-4d_0-2M_I-l-m)
+ \le P_0/4+D-D_0d_0+J M_I+h m .
+\]
+If this fails at every vertex, the assumed edge costs are
+impossible. In particular $Q=0$ gives an unconditional exclusion.
+Otherwise, for a successful test at $Q>0$, there must be an edge
+$xy\subset R_i$ for some $i\in I$ with
+$c(x)+c(y)\le 2c_i+Q$. All choices can be made along a subsequence:
+if the asserted limiting cheap edge did not exist, every retained
+edge and link would obey the assumed lower bounds. The checker
+tries $Q=.4$ and, upon success, takes ten bisection steps retaining
+a verified successful right endpoint; it never requires monotonicity
+of success.
+
+\paragraph{Exchanging two labels.}
+Use the cheap edge to replace $v_i,v_6$ with $x,y$.
+Write $e=J-c_i\ge0$, and for the new clique use primes:
+\[
+ H=\max(h,J+Q),\quad G=2+y-J-Q,\quad
+ g'=7-\sum c'_j\ge G+e,\quad
+ \sum (c'_j)^2\le P'=P+(J+Q)^2 .
+\]
+Here $c(x),c(y)\ge c_i$, so $H$ also bounds every $c'_j$.
+Assume $H\le2.2$. Put
+\[
+ Z_0=\min(2.2,.6+G),\quad B_0=Z_0-h>0,\quad
+ s=\m(C\setminus U'),\quad w'=\m(U'\setminus C).
+\]
+As before each member of $U'$ costs at least $Z_0$, and a
+matched pair in $Y'_j$ at least $Z_0+c'_j$ provided both
+endpoints cost at least $c'_j$. For a new label, endpoints may
+only cost $c_i$ in $R_i$. In this event, if an endpoint exceeds
+$2.2$, use instead the high endpoint's excess over its original floor as detailed
+below. We have
+\[
+ u'=y+\delta-s+w'\le y+D/\min(A,B_0)
+\]
+by charging $B_0 w'$ beyond the first-exclusion floors.
+Take $Z_1=Z_0$, except when $H\le2$, $G\ge.75$, and
+$y+D/\min(A,B_0)\le\min(1.2,2G-1.1)$, when use
+$Z_1=\min(2.2,.77+G)$ by the tagged assertion. Write
+$\Delta=(Z_1-a)_+$ and
+\[
+ F=D-A\delta-\Delta(y+\delta-s),\qquad R=F-B_0 w'\ge0 .
+\]
+Indeed, for $\Delta>0$ the average bound on $U'$ charges the
+displayed excess on $U'\cap C$ and at least $B_0$ off $C$ in
+aggregate; otherwise use the pointwise bound off $C$ alone.
+
+The following inequalities price the new matching and the rows:
+\begin{equation}\label{eq:nineexchange}
+ \sum_j m'_j\le R/B_0+\beta s,\qquad
+ \sum_j E'_j\le R+(a-J+e)s,\qquad
+ \beta=\min(1,\max(1/2,(a-h)/B_0)).
+\end{equation}
+For a retained label $j$, vertices in its new one-miss class have
+old floors at most $c_j$ (their first miss comes no later than $j$).
+A matched pair therefore spends at least $B_0$ above old floors.
+For a new label, the one-miss class lies in $R_i\cup C$.
+A pair within $R_i$ spends at least $Z_0-c_i\ge B_0$: use
+Lemma~\ref{lem:nineone} if both endpoints have deficits at most
+$2.2$, and otherwise use $2.2+c_i$ for their sum.
+A mixed pair spends at least $(Z_0-a)_+$ by the same reasoning,
+and a pair inside $C$ spends at least zero. These are respectively
+at least $B_0(1-\beta d)$ for $d=0,1,2$ endpoints in $C$.
+Each member of $C$ used here lies outside $U'$.
+For the row bound, only vertices in $C\setminus U'$ can need an
+extra allowance over the old excess, of at most $a-c_i=a-J+e$.
+This proves \eqref{eq:nineexchange}.
+
+For fixed $s\in[0,y+D/A]$ put
+\[
+ d=(s-y)_+,\quad F_0=D-Ad-\Delta(y-s)_+,\quad
+ j_*=d+F_0/B_0 .
+\]
+Since $\delta\ge d$ and $A+\Delta\ge B_0$,
+$0\le R\le F\le F_0$ and $\delta+F/B_0\le j_*$.
+Using the original rank bound for the new clique gives
+\begin{align*}
+ X'&\ge X_0+3e+R/B_0,&
+ X_0&=5-3(J+Q)-3j_*+(3-2\beta)s,\\
+ b'&\ge b_0+3e+2R/B_0,&
+ b_0&=5-3(J+Q)-y-4j_*+(4-2\beta)s .
+\end{align*}
+If $X_0>H$, put
+\[
+ k_0=X_0-\tfrac34\max\{\kappa(X_0,H,F_0+(a-J)s),s/3\}.
+\]
+Indeed, for $b'_j>s/3$ the term $3e b'_j$ in the first
+inequality of \eqref{eq:ninerow} covers the extra $es$ in the
+row budget. Thus the maximum bounds each $b'_j$.
+For $3k_0\ge s$, \eqref{eq:ninerow} now requires
+\[
+ k_0 b_0\le P'/4+(H\beta+a-J)s+
+            \max(0,1+(H-2k_0)/B_0)F_0.
+\]
+The checker covers the $s$ interval by bisection and excludes
+each part by $F_0<0$, $X_0>2.24$, or failure of this last
+inequality. This finishes the early case subject only to the
+finite checks described next.
+\end{proof}
+
+\subsection{The finite certificate for nine colors}\label{sec:ninecert}
+This is a computer-assisted proof, not a formalization.
+The C++17 checker in Appendix~\ref{app:nine} uses four closed initial boxes:
+\[
+\begin{array}{c|l|rrr}
+ & \text{variables and intervals}&\text{nodes}&\text{leaves}&
+ \text{depth}\\\hline
+\texttt{one}&(p,e,\nu)\in[0,2.6]\times[0,2]^2
+ &3547&1774&23\\
+\texttt{tag}&(p,e,\nu,u)\in[0,2.77]\times[0,2]^2\times[0,1.2]
+ &1296021&648011&37\\
+\texttt{late}&(r,y,x,w,u)\in[1.4,3.2]\times[0,1.6]\times[0,1]^2
+                                  \times[0,5]
+ &735115&367558&39\\
+\texttt{early}&(r,y,x,w)\in[0,1.4]\times[0,1]\times[0,.4]^2
+ &62061&31031&29
+\end{array}
+\]
+The first two boxes were justified above. The third uses
+$r\le2g$, $yz\le g^2/4$ and $D\ge0$. For the fourth, $D\ge0$
+implies $7y\le5r$ and
+$5x^2/4+4w^2/3\le yr/2-.7y^2\le .175$.
+For the two greedy boxes also exclude $a<h$, $D<0$, $g>1.6$ and
+$7y>5r$ when certified. The upper bound on $D$ uses the vertex
+$5r/14$ of its quadratic in $y$, clamped to the box.
+Each remaining box is either proved or split in one coordinate
+at an integer grid midpoint, including that point in both children.
+A failure to prove or split aborts the run. Internal bisections on
+$s$ in the early test are not included in the counts.
+
+For precision about endpoint substitutions, \texttt{Bound} uses
+upper bounds for $h,j,a,D,P,P_4$, lower bounds for $A,A_4,r,g,z$,
+and both endpoints of $y$. In the late test one can weaken
+$A,A_4,C_0,C_1$ to certified nonnegative lower bounds in the
+budgets and rank inequalities \emph{before} combining them.
+For example, the first-five bound is obtained from
+$R\ge A\sum_{i\le5}(\delta_i+m_i)$, valid after this substitution.
+Use the lower endpoint of $u$ in costs and the upper in rank losses;
+use the upper endpoint of $y$ in the relaxed $v$ constraint.
+For the last-label exchange use the lower endpoint of $u$,
+upper of $y$, and a lower bound on $B$.
+In the cheap-pair test take $J$ itself to be the common upper
+bound on the indicated deficits, so $e=J-c_i$ is still nonnegative.
+The first-exclusion costs may use the same upper $h$ to define a
+smaller $B_0$, and $\beta$ is then computed for that charge with the
+upper $a$. In reducing to $j_*$, first use actual $A,a,\Delta$ so
+$A+\Delta\ge B_0$, then take upper bounds for $d,F_0,j_*$.
+For an upper bound on $F_0$ use lower bounds for $A,d,\Delta,(y-s)_+$.
+These choices avoid assumptions of monotonicity in the reduced formulas.
+
+All stored bounds have denominator $10^8$. The program rounds outward
+using signed 128-bit products and floor and ceiling division;
+any new endpoint of magnitude over $4\cdot10^{18}$ in integer units
+is rejected. Thus even temporary sums and products fit their types.
+The square root uses a floating seed only: integer comparisons correct
+it to the exact floor before either endpoint is returned.
+The checker takes no input; compile with
+\texttt{g++ -std=c++17 -O3 -ftrapv check9.cpp} and run
+\texttt{./a.out}. As stress checks, suppressing the free-class
+excess price in the ordinary test, asking for $2.94$ in place of
+$2.77$ in the tagged test, disabling the last-label exchange in the
+late test, or deleting the hybrid test in the early case each leaves
+an unresolved box in the corresponding run. These negative controls
+test the certificate; they do not assert existence of graphs
+in the unresolved regions.
+
+\section{The core and its deficit}
+\begin{lemma}\label{lem:core}
+In a sequence of critical $(t+4)$-chromatic graphs on $n\to\infty$
+vertices with $e(G)\ge\Tau_t(n)-O_t(n^{3/2})$,
+one may remove $O_t(\sqrt n)$ vertices so that the rest splits into
+$t$ independent sets of size $n/t+O_t(n^{3/4})$, with $O_t(n^{3/2})$ missing
+cross pairs in total. Every remaining vertex misses fewer than
+$n/(3t(t+3))$ vertices in each other part.
+\end{lemma}
+
+\begin{proof}
+Discard first the $O_t(n^{1/4})$ nonlight vertices. With
+$\eta=1/(100t^4)$ repeatedly remove a vertex of degree less than
+$(1-1/t-\eta)m$ at current order $m$. Each such removal increases
+$e(H)-\Tau_t(m)$ by at least $\eta m-O(1)$. Thus the procedure
+stops after $O_t(\sqrt n)$ removals: otherwise stop it after a
+sufficiently large constant times $\sqrt n$ removals, contradicting
+Lemma~\ref{lem:greedy}.
+
+The terminal $H$ contains no $(t+2)$-clique, by
+Lemma~\ref{lem:one} for $t\ge7$ since $2+t(t+2)\eta<\lambda_t$.
+For $t=6$ use Lemma~\ref{lem:packet}: each deficit in the clique
+is at most $1+6\eta+o(1)<11/5$, and $8(1+6\eta)<87/10$.
+For $t=5$ Lemma~\ref{lem:nineone} similarly excludes a seven-clique
+since $7(1+5\eta)<7.6$.
+If $H$ contained a $(t+1)$-clique, then in Lemma~\ref{lem:rank}
+we would have $u,m_*=o(1)$, since each common neighbor and every
+matched edge must meet the deleted set. Thus
+$C\le(t+1)(1+t\eta)+o(1)$ yields
+$B_*\ge t-3-3t(t+1)\eta-o(1)$, which exceeds $\sqrt t$ for $t\ge6$.
+For $t=5$ put $H_0=1+5\eta<1.001$. Every remaining vertex has
+$c\le H_0+o(1)$, so counting rows in $Y_i$ gives
+$b_i(B_*-b_i)+y_i^2\le H_0 y_i+o(1)$, using $m_i=o(1)$.
+Since $b_i\le H_0+o(1)$ we obtain
+$B_*(B_*-H_0)\le6H_0^2/4+o(1)$, contradicting $B_*>1.99$.
+
+We give the short high-minimum-degree partition argument. A greedy
+choice yields a $t$-clique in $H$, as $(t-1)(1/t+\eta)<1$.
+Let $A_i$ consist of all vertices adjacent to every member of this
+clique except its $i$th vertex. Each $A_i$ is independent by
+$(t+1)$-clique-freeness. In units of $m$, it has size at least
+$1/t-(t-1)\eta$, and every vertex of $A_i$ misses at most $t\eta$
+outside $A_i$. Every vertex $v$ has at most $t^2\eta$ neighbors
+in some $A_i$, or else we could greedily choose a clique from its
+neighbors, one per part. Assign $v$ to such an $i$. It misses at most
+$(t+t^2)\eta$ outside $A_i$. Two adjacent vertices assigned to $i$
+would have at least
+$1/t-(t-1)\eta-2(t+t^2)\eta>t^2\eta$
+common neighbors in each $A_j$, $j\ne i$, again giving a forbidden
+clique. This gives the desired partition: original $A_i$ vertices
+can be kept in their own part, so the per-vertex cross defect is at
+most $(t+t^2)\eta m$. The deficit from $\Tau_t(m)$ is $O_t(n^{3/2})$,
+which controls both the missing cross pairs and half the sum of the
+squared deviations of the part sizes from $m/t$.
+\end{proof}
+
+\subsection{A uniform price for distinguishing vertices}
+We show that for every fixed $t\ge5$,
+\[
+ \liminf_{n\to\infty}
+ \frac{\sqrt t}{n^{3/2}}\bigl(\Tau_t(n)-f_{t+4}(n)\bigr)
+ \ \ge\ \frac{\sqrt2}{5}.
+\]
+Thus, together with the four-cycle construction, the constants in the
+order of the deficit can be taken to be absolute multiples of $1/\sqrt t$.
+The order threshold is still allowed to depend on $t$.
+
+Compare the paired witnesses for singleton intersections in the
+unequal-size argument of \cite{DT}. Here the first witness must
+be exceptional, but a second witness may lie in the core.
+We charge these latter witnesses to the missing cross pairs
+at the $n^{3/2}$ scale.
+
+Take any sequence of critical graphs with
+$e(G)\ge\Tau_t(n)-O_t(n^{3/2})$, and put $M=n/t$.
+By Lemma~\ref{lem:core} we have a core $H$ with exceptional set
+$S$ of size $O_t(\sqrt n)$ and $D_H=O_t(n^{3/2})$ missing cross pairs.
+Each core part has size $M+O_t(n^{3/4})$, and each core vertex
+misses fewer than $n/(3t(t+3))$ vertices in every other core part. A core vertex is \emph{good} if it misses at most $n^{3/4}$ other-part
+vertices altogether; only $O_t(n^{3/4})$ are not good. All little-oh
+terms below allow dependence on $t$.
+
+Partition $S$ into $T$ and $Q$, where $w\in T$ if its good core
+neighbors contain a clique meeting all $t$ parts. Then uniformly
+\[
+ |N(w)\cap H|\ \le\ (1+o(1))M\qquad (w\in T).
+\]
+Indeed, fix the transversal $v_1,\dots,v_t$ and apply the
+witness-rectangle dimension argument of Lemma~\ref{lem:rank} to
+the clique consisting of these vertices and $w$. In the $i$th core
+part $A_i$, all but $o(M)$ neighbors of $w$ see all the $v_j$ for
+$j\ne i$. Omitting $v_i$ itself gives an independent subset of the
+one-miss class of mass $a_i+o(1)$, where
+$a_i=|A_i\cap N(w)|/M$. All witness rows from $A_i$ vanish on this
+independent subset. Outside $A_i$, only $O_t(n^{3/4})$ vertices miss
+$v_i$, by goodness and the size of $S$. Thus this restricted quotient
+has dimension at least $(a_i-o(1))M$. The number of missing pairs
+between any two such subsets is both $o(M^2)$ and at least
+$(a_i a_j-o(1))M^2$, by the same argument on the restricted rows and
+columns as in Lemma~\ref{lem:rank}. Hence at most one $a_i$ can
+have a positive limit along any subsequence, proving the bound.
+
+For $w\in Q$ and a core part $A$, put $m_A(w)=|A\setminus N(w)|/M$
+and $\delta(w)=(\sum_A m_A(w)-1)_+$. Charge the missing pairs between
+$w$ and $A$ precisely when $w$ has a good neighbor in $A$. We claim
+\begin{align*}
+ \sum_{A\ {\rm charged}}m_A(w)&\le 2\delta(w)+o(1),\\
+ \#\{A\ {\rm charged}:m_A(w)\ge 1/3-n^{-1/8}\}
+     &\le 3\delta(w)+o(1),
+\end{align*}
+where the slack $n^{-1/8}$ tends to zero. Call a part sparse for
+$w$ if it contains at most $n^{7/8}$ of its neighbors. There must be a
+sparse part; and if there is just one, it cannot contain a good
+neighbor. Otherwise greedily form a transversal of good neighbors,
+starting in the unique sparse part if present. At each subsequent
+step only $O_t(n^{3/4})$ vertices are excluded. When there is just
+one sparse part, its uncharged mass is $1+o(1)$, proving both claims.
+With $r\ge2$ sparse parts, set $a$ equal to the sum of $m_A(w)$
+over the nonsparse parts. Then $\delta(w)=r-1+a+o(1)$, and the two left
+sides are at most $r+a+o(1)$ and $r+3a+o(1)$, respectively.
+
+Set
+\[
+ \tau=\frac{|T|}{\sqrt M},\quad u=\frac{t-2}{t}\tau,\quad
+ v=\frac{\sum_{w\in Q}\delta(w)}{t\sqrt M},\quad
+ h=\frac{D_H}{tM^{3/2}},\qquad E=u+v+h .
+\]
+Each $w\in Q$ misses at least $(1-o(1))M$ core vertices.
+Consequently
+\[
+ \frac{\Tau_t(n)-e(G)}{tM^{3/2}}\ \ge\ E-o(1).
+\]
+Indeed, the deficit in $H$ pays for $D_H$, the cost of adding each
+vertex of $S$ is $(t-1)M-|N(w)\cap H|$ up to a total error
+$O_t(|S|^2)$, and the costs in $T,Q$ are at least
+$(t-2-o(1))M$ and $(\delta(w)-o(1))M$, respectively.
+
+For distinct core parts $A,B$ let $h_{AB}$ be the number of missing
+pairs between them divided by $M^{3/2}$. Let $d_A$ count all core
+missing cross pairs incident to $A$ and all charged missing pairs
+between $A$ and $Q$, again divided by $M^{3/2}$. Put $W_A=T$ together
+with all $w\in Q$ charged at $A$ with $m_A(w)\ge1/3-n^{-1/8}$,
+and set $q_A=|W_A|/\sqrt M$.
+Taking arithmetic means over parts, we have
+\[
+ \overline d\le 2(v+h)+o(1),\qquad
+ \overline q\le \tau+3v+o(1),\qquad \tau\le5u/3 .
+\]
+
+For each edge $xy$ between good vertices $x\in A,y\in B$, color
+$G-xy$ with $t+3$ colors. In each part its most frequent color
+is private in the core by the individual defect bound, since this
+color occurs at least $(1-o(1))M/(t+3)$ times in its part.
+The remaining three colors are the common color $Z$ of $x,y$ and two
+others. In $A$ or $B$ the color $Z$ occurs $o(M)$ times by goodness
+of the opposite endpoint: in fact there are at most $n^{3/4}+1$
+occurrences. Thus the most frequent colors of $A,B$, say $a,b$,
+occur at least $M/3-O_t(n^{3/4})$ times in their respective
+parts. Criticality gives neighbors $w,z$ of $x,y$ of colors $a,b$,
+respectively. Both are in $S$ by independence and privacy; they
+belong to $W_A,W_B$ since they miss every occurrence in the core of
+their own color and each sees a good vertex in the corresponding part.
+
+We claim for every ordered pair $A,B$ of distinct parts that
+\[
+ 1\ \le\ 2q_Bh_{AB}+q_A\tau+\sqrt{2q_A d_A}+o(1).
+\]
+Write $b(x)=|B\setminus N(x)|$ and
+$V=\{y'\in B:y'\text{ good},\ y'\sim z,\ y'\sim x\}$.
+Discard $xy$ when $|V|\le2b(x)+1$. For fixed $x$, each choice of $z$
+determines $V$ and $y\in V$. Thus at most
+$|W_B|\sum_{x\in A}(2b(x)+1)=(2q_Bh_{AB}+o(1))M^2$
+edges are discarded. By averaging,
+fix $y$ with at least $(1-2q_Bh_{AB}-o(1))M$ retained neighbors $x$.
+
+Group these $x$ by their chosen $w$ and order each group by
+nondecreasing $b(x)$. In the coloring for $x$, the vertices of
+$V\setminus\{y\}$ have just the two colors other than $Z$ and the
+private colors available to them. One, say $L$, occurs more than
+$b(x)$ times there. Every earlier group member $x'$ sees a vertex
+of color $L$, since $b(x')\le b(x)$. It sees $w,y$ as well, so
+must have the remaining color $R$. By criticality $x$ has a neighbor
+$p_x$ of color $R$. This neighbor misses every earlier member in
+the group. In particular these $p_x$ are distinct within each group:
+a later witness cannot be adjacent to an earlier member.
+
+There are at most $|W_A||T|$ members with $p_x\in T$. Delete these
+members and let $\ell_w$ be the remaining group sizes. Each remaining
+$p_x$ lies in a core part other than $A$, or in $Q$ charged at $A$
+since it sees the good vertex $x$. The missed earlier members contribute
+distinct missing pairs, by distinctness within groups and disjointness
+of the groups. Hence $\sum_w\binom{\ell_w}2\le d_A M^{3/2}$.
+Cauchy--Schwarz gives $\sum_w\ell_w\le(\sqrt{2q_A d_A}+o(1))M$,
+proving the claim. The factor two is important: the ordering only
+certifies a triangular family of misses.
+
+Average over ordered pairs. Since $\sum_{A\ne B}h_{AB}\le th$ for
+each fixed $B$, and $2t/(t-1)\le5/2$, Cauchy--Schwarz gives
+\begin{align*}
+ 1 &\le \overline q(\tau+5h/2)+2\sqrt{\overline q(v+h)}+o(1)\\
+   &\le \overline q(\tau+5h/2+2(v+h))+\tfrac12+o(1)\\
+   &\le 25E^2/4+\tfrac12+o(1).
+\end{align*}
+Here $2\sqrt{\overline q(v+h)}\le2\overline q(v+h)+1/2$.
+Also $\overline q+\tau+5h/2+2(v+h)\le
+(10/3)u+5v+(9/2)h+o(1)\le5E+o(1)$, so the last bound follows
+by AM--GM. This proves the asserted lower bound on
+the normalized deficit, since $tM^{3/2}=n^{3/2}/\sqrt t$.
+Sequences with larger positive normalized deficit pose no restriction.
+
+\section{The lower bound at every order}
+We use the two-grid construction of the \emph{Solved conjectures}
+project \cite{D}, which gives, for each odd $m\ge3$ and $t\ge3$,
+a graph on $tm^2+O_t(m)$ vertices containing all edges between
+$t$ grids of $m^2$ vertices each. It has no $(t+3)$-coloring,
+but deleting any one intergrid edge permits such a coloring.
+The mechanism is to select two grids and force a common extra color
+at one prescribed row--column intersection in each of them.
+A minimal non-$(t+3)$-colorable subgraph must keep every intergrid
+edge, hence gives a proper-subgraph-critical graph of order
+$N\in[tm^2,tm^2+O_t(m)]$ and at least $\binom t2 m^4$ edges.
+This already gives the fixed-$t$ order of the lower bound with
+isolated vertices allowed.
+
+We include the adjustment when isolated vertices are excluded.
+A Haj\'os join of disjoint $k$-critical graphs with no isolated
+vertices deletes edges $ab,cd$ in the respective graphs, identifies
+$a,c$ and adds $bd$. It is again critical. Indeed a $(k-1)$-coloring
+would equate $b$ and $d$ with the identified vertex. Deleting $bd$
+allows the deletion colorings of the two graphs to be combined.
+On deletion of another edge in the first graph, use a coloring of
+that graph minus the newly deleted edge, keeping $a,b$ distinct;
+in the second graph use a coloring after deleting $cd$, aligning
+$c,d$ with $a$. The reverse case is symmetric. No isolated vertices
+arise, and a single edge can increase the chromatic number by at most
+one.
+
+Joining with $K_k$ in this way adds $k-1$ vertices. Other available
+increments are $k+1$ and $k+2$: take the complete join of $K_{k-3}$
+with $C_5$, or of $K_{k-4}$ with the seven-vertex Haj\'os join of
+two copies of $K_4$. Complete joins preserve criticality and add
+chromatic numbers: on deletion of a cross edge its two endpoints
+can share a fresh color after coloring the rest on disjoint palettes.
+The three increments have greatest common divisor one, so their
+nonnegative combinations contain every sufficiently large integer
+(use the residues modulo $k-1$).
+
+\subsection{Sharing four cycles across all grids}
+
+The two-selector construction of the \emph{Solved conjectures} project
+\cite{D} already gives the right power of the deficit. We refine
+its auxiliary-vertex count. Instead of a row and column cycle
+for each grid, it suffices to use four odd cycles in total. For fixed $t\ge5$ we obtain
+\[
+ f^*_{t+4}(n)\ \ge\
+ \Tau_t(n)-\frac{4(t-1)}{t^{3/2}}\,n^{3/2}-O_t(n).
+\]
+No optimality of the displayed constant is asserted.
+The point of the construction is the uniform dependence on $t$,
+with the threshold for $n$ still depending on $t$.
+
+Take a palette clique with colors $[t],R,B,Z$, where $[t]=\{1,\ldots,t\}$.
+A list means adjacency to the palette vertices outside that list;
+colors are fixed up to relabeling. Make $t$ independent grids of odd
+side $m\ge5$, joined completely across grids. Each cell of grid $h$
+has list $\{h,R,B,Z\}$. In grid $1$ only, merge $r$ disjoint pairs
+of positions, each within a row and in nonconsecutive columns modulo
+$m$. For instance in any row we may pair columns $4j,4j+2$ in
+zero-based indexing whenever $4j+2<m$. A merged pair is a single
+cell incident to both columns and its one row. We allow
+$0\le r\le m\lfloor(m+1)/4\rfloor$. For each $h$, place a blocker
+$b_h$ with list $\{R,B\}$ adjacent to all cells of grid $h$.
+
+For $X=R,B$ set $d_R=1,d_B=2$ and $I_X=[t]\setminus\{d_X\}$.
+Add adjacent selectors $p_R,p_B$ with respective lists $I_R,I_B$.
+For each $X$ separately, do the following.
+\begin{enumerate}
+\item Add a clique of gates $g_h^X$, $h\in I_X$, each adjacent to $p_X$
+with list $\{h,Z\}$. For each such $h$ add $c_h^X$ with list $\{X,Z\}$,
+adjacent to $g_h^X$ and $b_h$.
+\item Add a row cycle of length $m$ with list $I_X\cup\{R,B\}$ at
+each vertex. Every vertex sees all gates for $X$ and all cells in
+its own row, on \emph{every} grid.
+\item Add a column cycle of length $m$ with list $\{d_X,Z,X\}$ at
+each vertex. Every vertex sees all cells in its own column on
+the grids in $I_X$, and none in grid $d_X$.
+\end{enumerate}
+There are no other edges. The order is $tm^2-r+4m+6t+1$.
+
+Suppose the graph is $q$-colorable, $q=t+3$. For $X=R,B$ write
+$i_X$ for the color of $p_X$. Then $g^X_{i_X}$ must have color $Z$,
+and all other gates for $X$ have their own base colors. Hence
+$c^X_{i_X}$ has color $X$ and $b_{i_X}$ has the opposite spare color
+in $\{R,B\}$. The row cycle must use $i_X$ somewhere since an odd
+cycle cannot alternate $R,B$; the column cycle must similarly use
+$X$. Their intersection cell on grid $i_X$ is forced to use $Z$.
+Since $i_R\ne i_B$, this gives a monochromatic cross edge.
+
+Conversely, delete an arbitrary cross edge. Orient its two grids as
+$i_R,i_B$ so that $i_R\ne1$, $i_B\ne2$; this is always possible.
+Use these selector colors and the forced gate, proxy and blocker colors
+just described; use $Z$ on all remaining proxies $c_h^X$ and either
+available color on each unselected blocker. In grid $i_X$ give the
+endpoint color $Z$, the other cells in its row color $X$, and every
+other cell color $i_X$. All remaining grids use only their base colors.
+
+In the $X$ row cycle put $i_X$ at that endpoint's row. Alternate
+$R,B$ along the remaining path, choosing the phase to avoid the
+opposite spare color at the other endpoint's row, if different.
+There are no other row conflicts: the cells using spare colors
+are confined to those two rows. In the $X$ column cycle put $X$
+on every column of its endpoint. This is one column, or two
+nonconsecutive columns when the endpoint is merged. Alternate
+$d_X,Z$ on the remaining path or paths. The only other cell of
+color $Z$ is the opposite endpoint. If visible in this cycle,
+it has only one column: a merged opposite endpoint would be in
+grid $1$, hence would belong to the $B$ selector and would be
+invisible to the $R$ cycle. Choose the phase on its
+path to avoid $Z$ there, if needed. No cell visible in this
+column cycle uses $d_X$. The only cells of color $X$ lie in
+the selected row of grid $i_X$, and the intersections with the
+chosen columns are precisely the one endpoint of color $Z$.
+Thus the deleted edge was the only conflict.
+
+Any minimal non-$q$-colorable subgraph retains all cross edges
+and all grid cells. Deleting one vertex and using a fresh color
+for it shows that the subgraph has chromatic number $q+1$.
+Its order is at most $tm^2-r+4m+6t+1$.
+Let $s_t$ be a fixed threshold from which every order increment
+is possible by the critical joins described above. For large $n$
+take the least odd $m\ge5$ for which $tm^2+4m+6t+1+s_t\ge n$ and
+take $r=tm^2+4m+6t+1+s_t-n$. Then $0\le r<4t(m-1)+8=O_t(m)$,
+so there are enough pairs. Pad the critical subgraph up to $n$ by
+these joins. Writing $M=tm^2-r=n-4m-O_t(1)$, the cross-edge count
+before padding is
+\[
+ \binom t2m^4-(t-1)rm^2
+   =\Tau_t(M)-\frac{t-1}{2t}r^2.
+\]
+The lower bound follows since $m=\sqrt{n/t}+O_t(1)$ and the joins
+do not decrease the edge count. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{99}
+\bibitem{AZ} H. L. Abbott and B. Zhou, \emph{On a conjecture
+of Gallai concerning complete subgraphs of $k$-critical graphs},
+Discrete Math. 100 (1992), 223--228.
+\href{https://doi.org/10.1016/0012-365X(92)90642-S}{DOI}.
+\bibitem{GM} J. Gao and J. Ma, \emph{Tight bounds towards a
+conjecture of Gallai}, Combinatorica 43 (2023).
+\href{https://doi.org/10.1007/s00493-023-00020-z}{DOI}.
+\bibitem{Fa} R. J. Faudree, \emph{Complete subgraphs with large
+degree sums}, J. Graph Theory 16 (1992), 327--334.
+\href{https://doi.org/10.1002/jgt.3190160406}{DOI}.
+\bibitem{Yu} Y. Yu, \emph{Erd\H{o}s's 6-Critical Edge Problem:
+Cross-Part Nonneighbors and Exceptions Bound the Smallest
+Nonexceptional Part}, 3 December 2026.
+\href{https://zenodo.org/records/24802080}{Zenodo 24802080}.
+\bibitem{BN} B. Bollob\'as and V. Nikiforov,
+\emph{The sum of degrees in cliques}, Electron. J. Combin. 12 (2005),
+N21. \href{https://arxiv.org/abs/math/0410218}{arXiv:math/0410218}.
+\bibitem{W} H. Wang, \emph{Equality in the clique bound for critical
+graphs}, 2026. \href{https://arxiv.org/abs/2611.26330}{arXiv:2611.26330}.
+\bibitem{E} P. Erd\H{o}s, \emph{Problems and results in chromatic
+graph theory}, in Proof Techniques in Graph Theory, Academic Press,
+1969, 27--35. \href{https://users.renyi.hu/~p_erdos/1969-13.pdf#page=2}{Page 28}.
+\bibitem{LMY} C. Luo, J. Ma and T. Yang, \emph{On the maximum number
+of edges in $k$-critical graphs}, Combin. Probab. Comput. 32 (2023),
+900--911. \href{https://arxiv.org/abs/2301.01656}{arXiv:2301.01656}.
+\bibitem{Gu} Q. Gu, \emph{Dense critical graphs and Erd\H{o}s
+Problem 917}, revised version,
+\href{https://hexagonmath.org/2612.00037v1}{Hexagon 2612.00037v1},
+1 December 2026. The author's comments identify
+\emph{Dense critical graphs from saturated graphs},
+\href{https://doi.org/10.5281/zenodo.22569201}{Zenodo 22569201},
+6 September 2026 (deposited anonymously), as an earlier version.
+\bibitem{D} C. Davis, \emph{Solved conjectures} project,
+\emph{Dense critical graphs from two selected grids}, 11 December 2026.
+\href{https://github.com/1337isnot1337/solved-conjectures/commit/2f6d085}{Initial commit 2f6d085};
+\href{https://itsdavis.com/solved-conjectures/results/erdos-917-critical-graphs/}{Project record};
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/68cd93d755cb0263d3aaec2acce9d6334cb2c87e/results/erdos-917-critical-graphs/PROOF.md}{proof, later snapshot 68cd93d}.
+\bibitem{DR} C. Davis, \emph{Solved conjectures} project,
+\emph{One dimension bound for all witness rectangles},
+11 December 2026.
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/1387#issuecomment-7633553443}{Issue 1387, linear defect bound};
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/8e733bbc3936d8374820cef069f4a1e4ca0ed49c/research/erdos-917-six-critical/PROOF.md}{proof, 8e733bbc}.
+\bibitem{DT} C. Davis, \emph{Solved conjectures} project,
+\emph{The quarter bound at the three-part threshold},
+11 December 2026.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/dd7a7e8af6ce2682d5723240f7de90935350e1cf/research/erdos-917-six-critical/THRESHOLD.md}{Proof, dd7a7e8}.
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Exact box certificate for ten colors}\label{app:checker}
+This standalone verifier uses the Python 3 standard library and rational
+arithmetic with outward rounding for square roots. It is a
+computer-assisted inequality check, not a formal verification of the
+underlying graph argument. Run as \texttt{python3 check10.py}.
+\begingroup\small
+\begin{verbatim}
+"""Exhaustive k=10 box certificate. Python 3 standard library.
+All quantities are rational. sqrt_down is the only rounded operation.
+"""
+from fractions import Fraction as F
+from math import isqrt
+from collections import Counter
+H=F(11,5)
+def sqrt_down(x):
+    return F(isqrt((x.numerator<<96)//x.denominator),1<<48)
+def sqrt_up(x):
+    return sqrt_down(x)+F(1,1<<48)
+
+def exclude(points,h,p):
+    # (b lower bound, row budget), evaluated at every LP vertex.
+    b=min(v for v,n in points)
+    if b<=0:return False
+    def support(f,d):
+        return d>=0 and all(f+d*(v-b)>n for v,n in points)
+    if support(b*b-3*b*h/4-p/4,2*b-3*h/4):return True
+    if b<=h:return False
+    p=max(p,h*h)
+    w=sqrt_down(4*b*b-3*h*h)
+    U=1/(2*b+w)
+    L=1/(2*b+sqrt_up(4*b*b-3*h*h))
+    if b<=p*U or b<=3*(h+h*h*U)/4:return False
+    f=(b-3*(h+h*h*U)/4)*(b-p*U)
+    d=2*b-3*h/4-(6*h*p-9*h**4*L)*U/(4*w)
+    return support(f,d)
+
+def early(r,Y,D,h,p,A,B):
+    if min(A,B)<=0:return False
+    b=2+r-2*Y
+    return exclude([(b,D),(b-4*D/A,0),(b-2*D/B,D*(1+h/B))],h,p)
+
+def late(r,y,Y,D,h,p,A,C):
+    L=max(F(0),3*(r+y)/8-F(49,80))
+    W=min(D/C,(D+A*Y)/(A+C))
+    if L>W:return True
+    a=2+(Y-r)/2
+    if exclude([(3*(r+y)/2-4*W,D+a*W)],a,p+a*a):return True
+    if A<=0:return False
+    points=[]
+    for w in [L,W,Y,D/(A+C)]:
+        if not L<=w<=W:continue
+        lo=max(F(0),w-Y);hi=(D-C*w)/A
+        for t in (lo,hi,w):
+            if not lo<=t<=hi:continue
+            for m in (0,min(t,w)):
+                points.append((2+r-2*(t+w-m),D-A*t-C*w+(h+A+C)*m))
+    return exclude(points,h,p)
+
+def exchange(r,y,Y,x,X,D,h,p,A):
+    if A<=0:return False
+    lo=F(0);hi=F(1,4)
+    if not early(r,Y,D,h,p,A,hi):return False
+    for _ in range(9):
+        mid=(lo+hi)/2
+        if early(r,Y,D,h,p,A,mid):hi=mid
+        else:lo=mid
+    hp=h+hi
+    if hp>H:return False
+    gp=2+y-hp
+    low=1-Y/6-X/5-sqrt_up(4*D/5)
+    tail=Y*(1-x)-6*x*x/5
+    if tail<0:return True
+    U=min(F(7,10)+gp,H)-h
+    P=U+low-h
+    if min(U,P)<=0:return False
+    b=3*gp-tail*max(4/U,2/P)
+    if b>F(49,20):return True
+    f=b-(h-low)/2
+    if f<=hp:return False
+    d=2*f+sqrt_down(4*f*f-3*hp*hp)
+    if b*d<=7*h*h:return False
+    return (f-3*(hp+hp*hp/d)/4)*(b-7*h*h/d)>tail*(1+h/P)
+
+def verify(q):
+    r,R,y,Y,x,X=q
+    if 4*y>3*R or r+y>3:return 'domain'
+    u=min(Y,max(y,3*R/8))
+    D=u*R/2-2*u*u/3-6*x*x/5
+    if D<0 or 1-r/2+2*Y/3<x:return 'slack'
+    A=max(F(0),1-R/2+2*y/3-X)
+    B=max(F(0),r/2-F(3,10)+2*y/3-X)
+    C=max(F(0),r-F(13,10))
+    h=1-y/6+X
+    p=6-2*y+Y*(R-y)/2
+    if C>0:
+        if late(r,y,Y,D,h,p,A,C):return 'late'
+        return ''
+    if early(r,Y,D,h,p,A,B):return 'early'
+    if exchange(r,y,Y,x,X,D,h,p,A):return 'exchange'
+    return ''
+
+def run(start):
+    stack=[(start,0)];n=0;counts=Counter();deep=0
+    while stack:
+        q,depth=stack.pop();n+=1
+        status=verify(q)
+        if status:
+            counts[status]+=1;deep=max(deep,depth)
+            continue
+        if depth>=60 or n>1000000:raise ValueError((q,depth,n,counts))
+        i=max((0,2,4),key=lambda j:q[j+1]-q[j])
+        lo,hi=q[i:i+2];m=(lo+hi)/2
+        stack.append((q[:i]+(lo,m)+q[i+2:],depth+1))
+        stack.append((q[:i]+(m,hi)+q[i+2:],depth+1))
+    print('PASS',start,n,deep,counts,flush=True)
+if __name__=='__main__':
+    for r,R in [(0,F(13,10)),(F(13,10),3)]:
+        run(tuple(map(F,(r,R,0,F(3,2),0,1))))
+\end{verbatim}
+\endgroup
+\clearpage
+\section{Exact box certificate for nine colors}\label{app:nine}
+See Section~\ref{sec:ninecert} for domains and running instructions.
+The integer arithmetic uses the 128-bit extension of GNU C++.
+\begingroup\scriptsize
+\begin{verbatim}
+// Exhaustive interval certificate for the nine-color case.
+// g++ -std=c++17 -O3 -ftrapv check9.cpp && ./a.out
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+using std::min; using std::max;
+using i64=long long;
+using Wide=__int128_t;
+constexpr i64 B=100000000;
+i64 narrow(Wide a){ if(a>4000000000000000000LL || a< -4000000000000000000LL)std::abort(); return i64(a); }
+i64 divlo(Wide a,i64 d){ if(d<=0)std::abort();return narrow(a>=0?a/d:-((-a+d-1)/d));}
+i64 divhi(Wide a,i64 d){return -divlo(-a,d);}
+struct I {
+    i64 l,h;
+    I(int x=0):l(i64(x)*B),h(l){}
+    I(i64 l_,i64 h_):l(l_),h(h_){if(l>h || narrow(l)!=l || narrow(h)!=h)std::abort();}
+    I lo()const{return I(l,l);}
+    I hi()const{return I(h,h);}
+    bool pos()const{return l>0;}
+    bool neg()const{return h<0;}
+};
+I q(int x){return I(1000000LL*x,1000000LL*x);} // hundredths
+I rng(I x,I y){return I(x.l,y.h);}
+I operator+(I a,I b){return I(a.l+b.l,a.h+b.h);}
+I operator-(I a,I b){return I(a.l-b.h,a.h-b.l);}
+I operator-(I a){return I(-a.h,-a.l);}
+I up(I a,I b){return I(max(a.l,b.l),max(a.h,b.h));}
+I dn(I a,I b){return I(min(a.l,b.l),min(a.h,b.h));}
+I pp(I a){return up(a,0);}
+I operator*(I a,I b){
+    Wide v=Wide(a.l)*b.l,w=Wide(a.h)*b.h;
+    if(a.l>=0 && b.l>=0)return I(divlo(v,B),divhi(w,B));
+    Wide x=Wide(a.l)*b.h,y=Wide(a.h)*b.l;
+    return I(divlo(min(min(v,w),min(x,y)),B),divhi(max(max(v,w),max(x,y)),B));
+}
+I operator/(I a,I b){
+    return I(divlo(Wide(a.l)*B,a.l>=0?b.h:b.l),
+             divhi(Wide(a.h)*B,a.h>=0?b.l:b.h));
+}
+I sq(I a){return pp(a*a);}
+I cube(I a){return a*sq(a);}
+i64 isq(i64 x){
+    if(x<0)std::abort();
+    Wide t=Wide(x)*B;
+    i64 y=i64(std::sqrt((long double)t));
+    while(Wide(y)*y>t)--y;
+    while(Wide(y+1)*(y+1)<=t)++y;
+    return y;
+}
+I root(I a){return I(isq(a.l),isq(a.h)+1);}
+
+using Box=std::array<I,5>;
+i64 calls,leaves;
+int depth;
+using Test=bool(*)(Box);
+void cover(Box v,Test prove,std::array<int,5> weights,int d=0){
+    ++calls;
+    if(prove(v)){++leaves; depth=max(d,depth);return;}
+    int j=0;i64 size=0;
+    for(int i=0;i<5;++i){
+        i64 w=(v[i].h-v[i].l)*weights[i];
+        if(w>size){j=i;size=w;}
+    }
+    I z=v[j];i64 m=(z.h+z.l)/2;
+    if(d>=118 || m==z.l || calls>500000000){
+        std::printf("UNRESOLVED depth=%d nodes=%lld ",d,calls);
+        for(auto b:v)std::printf("[%lld,%lld] ",b.l,b.h);
+        std::printf("\n");std::exit(1);
+    }
+    v[j]=I(m,z.h);cover(v,prove,weights,d+1);
+    v[j]=I(z.l,m);cover(v,prove,weights,d+1);
+}
+void run(const char* name, Box v,Test prove,std::array<int,5> weights){
+    calls=0;leaves=0;depth=0;
+    cover(v,prove,weights);
+    std::printf("PASS %s: %lld nodes, %lld leaves, depth %d\n",name,calls,leaves,depth);
+    std::fflush(stdout);
+}
+
+template<bool tag> bool one(Box v){
+    I p=v[0], e=v[1], V=v[2],u=v[3];
+    I H=q(tag?200:220),r=tag?6:7,lim=q(tag?277:260);
+    I s=5-u,a=s-p,d=a-e;
+    if(d.neg())return true;
+    d=pp(d);
+    I R=(2*up(q(60),p-2)+q(110))*u+pp(q(40)-u)*u;
+    I S=sq(d)/r+sq(V);
+    I T=pp((p-H)*e+sq(e)/r);
+    I Q0=pp((s-H)*e-T);
+    I K=R+2*sq(a)/r+2*sq(V)+(s-H-4*a/r)*e+2*sq(e)/r+T;
+    I basic=K+sq(a)/r+sq(p)/7;
+    if((basic-5).pos())return true;
+    I E0=sq(a)-5+R+sq(p)/7+2*S+2*T;
+    I chi=(r-1)/r, dev=sq(V+root(chi)*e);
+    auto test=[&](I add,I E){
+        if((basic+add-5).pos())return true;
+        if(!E.pos())return false;
+        I eta=((1+dev/E)/(a*chi)).hi();
+        I h=I(1)/8+I(1)/r;
+        I q0=(Q0+add).hi();
+        for(I alpha: {q(35),q(28),I(0)}){
+            I z=((s+alpha)/4).hi();
+            I t=pp(dn(1/eta,z-2*h*eta*q0)).lo();
+            I W=p*(sq(e)*alpha+e*sq(alpha)/2+4*cube(alpha)/27)
+                +2*S*(e*alpha+sq(alpha)/4)
+                +alpha*(cube(d)/sq(r)+3*d*sq(V)/r+cube(V));
+            I Z=alpha*(lim-p)+W/E;
+            I rhs=K+add+2*dn(alpha,u)*pp(lim-up(q(260),p))
+                +sq(s)/8+s*alpha/4-7*sq(alpha)/8-2*Z
+                -t*eta*q0-sq(z-t)/(4*h);
+            if((rhs-5).pos())return true;
+        }
+        return false;
+    };
+    return test(0,up(E0,sq(a)*chi-dev-Q0-q(30))) && test(q(30),E0);
+}
+
+I mu(I X,I H,I E,I floor=0){
+    if(!X.pos())return 0;
+    I K=dn(H,X-root(pp(sq(X)-sq(H)-2*E)));
+    return pp(X-q(75)*up(K,floor)).lo();
+}
+struct Bound {
+    I r,Y,y,g,z,h,j,a,A,A4,D,P,P4;
+    bool outside;
+    Bound(Box v){
+        r=v[0].lo();I R=v[0].hi();y=v[1].lo();Y=v[1].hi();
+        I x=v[2].lo(),X=v[2].hi(),w=v[3].lo(),W=v[3].hi();
+        g=((r+y)/2).lo();z=((r-Y)/2).lo();
+        h=(1-y/5+X).hi(); a=(2-z).hi();
+        I j0=1-y/5-x/4;j=dn(h,j0+W).hi();
+        A=(1-R/2+q(70)*y-X).lo();
+        A4=up(A,1-R/2+q(70)*y+x/4-W).lo();
+        I yn=dn(Y,up(y,5*R/14));
+        D=(yn*R/2-q(70)*sq(yn)-q(125)*sq(x)-4*sq(w)/3).hi();
+        P4=(4*sq(j0)+4*sq(W)/3).hi();
+        P=(P4+sq(h)).hi();
+        outside=(g-q(160)).pos() || D.neg()
+            || (1-r/2+q(70)*Y-x).neg() || (5*R-7*y).neg();
+        A=pp(A);A4=pp(A4);
+    }
+};
+
+bool early(Box b){
+    Bound t(b);if(t.outside)return true;
+    auto [r,Y,y,g,z,h,j,a,A,A4,D,P,P4,ignored]=t;
+    if(!A.pos())return false;
+    I Z=q(60)+g;
+    I dt=(D/A).hi();
+    auto try_block=[&](bool four){
+        I J=four?j:h;
+        I T=four?P4:P, sub=four?h:I(0);
+        auto cost=[&](I Q){
+            I B4=up(Q,Z-J);
+            if(!B4.pos())return false;
+            I M=(D/B4).hi(), dl=0;
+            if(Q.pos()) dl=(D/Q).hi();
+            auto test=[&](I b0,I H,I p,I e,I m,bool hybrid=false){
+                I dt=(D/(hybrid?dn(A4,8*A/7):A)).hi();
+                I x=b0-Y-up(up(3*dt,2*M),up(e,m));
+                if(!x.pos())return false;
+                I k=(x-dn(H,x-root(pp(sq(x)-sq(H)-2*D)))).lo();
+                if(!k.pos())return false;
+                I a0=k*(b0-2*Y)-p/4;
+                return (a0-4*k*dt).pos() && (a0-D-(2*k+J)*M).pos() &&
+                       (a0-D-k*e).pos() && (a0-D-(k+h)*m).pos();
+            };
+            if(test(1+r-sub,J,T,0,0))return true;
+            if(!Q.pos())return false;
+            if(test(3+z-sub,J,T,dl,0))return true;
+            return four && (Z-h).pos() && test(3+z-h/2,h,P,dl,D/(Z-h),true);
+        };
+        if(cost(0))return true;
+        I Q=q(40);
+        if(!cost(Q))return false;
+        i64 low=0,hi=Q.h;
+        for(int i=0;i<10;++i){
+            i64 m=(low+hi)/2;
+            if(cost(I(m,m)))hi=m;else low=m;
+        }
+        Q=I(hi,hi);
+        I H=up(h,J+Q),G=2+y-J-Q;
+        I Z0=dn(q(220),q(60)+G),B0=Z0-h;
+        if((q(220)-H).neg() || !B0.pos())return false;
+        I lim=(Y+D/dn(A,B0)).hi();
+        I Z1=Z0;
+        if(H.h<=I(2).h && G.l>=q(75).l && lim.h<=q(120).h &&
+           (2*G-q(110)-lim).l>=0)Z1=dn(q(220),G+q(77));
+        I delta=pp(Z1-a);
+        I bc=dn(1,up(q(50),(a-h)/B0)).hi();
+        I a0=pp(a-J);
+        I pt=P+sq(J+Q),threshold=5-3*(J+Q);
+        auto check=[&](auto&& self,I s,I S,int it)->bool{
+            I d0=pp(s-Y),d1=pp(S-y);
+            I R=(D-A*d0-delta*pp(y-S)).hi();
+            if(R.neg())return true;
+            I m=R/B0;
+            I jp=d1+m;
+            I X=(threshold-3*jp+(3-2*bc)*s).lo();
+            if((X-q(224)).pos())return true;
+            if((X-H).pos()){
+                I k=mu(X,H,R+a0*S,S/3);
+                if((3*k-S).l>=0){
+                    I b0=threshold-Y-4*jp+(4-2*bc)*s;
+                    if((k*b0-pp(R+(H-2*k)*m)-pt/4-(H*bc+a0)*S).pos())return true;
+                }
+            }
+            if(!it)return false;
+            i64 w=(s.l+S.h)/2;
+            return self(self,s,I(w,w),it-1)&&self(self,I(w,w),S,it-1);
+        };
+        return check(check,0,(Y+dt).hi(),9);
+    };
+    return try_block(false)||try_block(true);
+}
+
+bool late(Box b){
+    Bound t(b);if(t.outside)return true;
+    auto [r,Y,y,g,z,h,j,a,A,A4,D,P,P4,ignored]=t;
+    I u=b[4].lo(),U=b[4].hi();
+    I C=pp(r-q(140));
+    I C0=(g.l>=q(75).l && U.h<=q(120).h && (2*g-q(110)-U).l>=0)?
+        up(C,dn(q(220)-a,r-q(123))) : C;
+    I L=(D-C0*u).hi();
+    if((L-A*pp(u-Y)).neg())return true;
+    if(A.pos() && (u-q(30)).pos() && (D-A*pp(u-Y)-q(15)).neg()){
+        I F=pp(D-A*pp(u-Y)).hi();
+        I ex=(F/u).hi(),B=(q(260)+y-a-ex-h).lo();
+        if(B.pos() && (a+ex-q(220)).h<=0){
+            I M=(F/B).hi(),dt=(D/A).hi();
+            I uy=pp(Y+dt-u).hi();
+            I s2=(1+r-2*(ex+dt+M)-uy).lo();
+            if((mu(s2,h,F)*(s2-uy)-P/4-F-h*M).pos())return true;
+        }
+    }
+    I f=(-1+3*g-3*U).lo(),X5=1+r-U,X4=X5-h;
+    I X=0;
+    if(C.pos())X=up(X,f-2*L/C);
+    if((A+C).pos())X=up(X,f-2*(L+A*(Y-u))/(A+C));
+    auto lift=[&](I c,I k){
+        if(c.pos())X=up(X,k-2*L/c);
+        if((c+C).pos())X=up(X,(c*k+C*f-2*L)/(c+C));
+    };
+    lift(A,X5);lift(A4,X4);
+    X=X.lo();
+    if((X-q(224)).pos())return true;
+    I low=(A*pp(u-Y)).lo(),high=L;
+    auto cut=[&](I k,I d){ // k+dR >= 0
+        k=k.hi();d=d.hi();
+        if(d.pos()){
+            if((k+d*high).neg())return true;
+            if(k.neg())low=up(low,(-k/d).lo());
+        }else if(d.neg()){
+            if((k+d*low).neg())return true;
+            if((k+d*high).neg())high=dn(high,(k/(-d)).hi());
+        }else if(k.neg())return true;
+        return low.l>high.h;
+    };
+    auto need=[&](I k,I d,I m){ // m v >= k+dR
+        return cut(m*L-C*k,-m-C*d) || cut(A*(m*(Y-u)-k),m-A*d);
+    };
+    auto partial=[&](I c,I m,I k,I p){
+        return c.pos() && need(c*(m*(k-U)-p/4-L),c-2*m,a*c);
+    };
+    I mf=mu(X,a,L);
+    return partial(A,mu(X,h,L),X5,P) ||
+           partial(A4,mu(X,j,L),X4,P4) ||
+           need(mf*(f-U)-(P+sq(a))/4-L,1,a+2*mf);
+}
+
+int main(){
+    run("one",{{rng(0,q(260)),rng(0,2),rng(0,2),0,0}},one<false>,{{4,3,2,1,0}});
+    run("tag",{{rng(0,q(277)),rng(0,2),rng(0,2),rng(0,q(120)),0}},one<true>,{{4,3,2,2,0}});
+    run("late",{{rng(q(140),q(320)),rng(0,q(160)),rng(0,1),rng(0,1),rng(0,5)}},late,{{4,4,6,2,3}});
+
+    run("early",{{rng(0,q(140)),rng(0,1),rng(0,q(40)),rng(0,q(40)),0}},early,{{3,4,6,3,0}});
+
+}
+
+\end{verbatim}
+\endgroup
+\end{document}
