@@ -1,0 +1,775 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Escape and oscillation in a smooth outer billiard with one flat point}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\title{Escape and oscillation in a smooth outer billiard with one flat point}
+\author{Jaime Nistal}
+\date{}
+\newcommand{\dd}{\,d}
+\newcommand{\TV}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a smooth strictly convex planar outer billiard
+with only one point of zero curvature and with both escaping and
+oscillatory orbits. The zero is infinitely flat. One example
+has normal deviations $e^{-1/s^2}$ on both sides in signed
+arclength; the rest of the table can be arbitrary
+with positive curvature. A high invariant graph would give an
+increasing circle map satisfying an approximate second-order
+difference equation. Between visits to a small interval, four ordered
+trajectories nearly refocus as in a linear oscillator. A signed
+third derivative and a distortion estimate on the two halves of
+the excursion make this refocusing impossible. A topological argument then gives both types of orbit.
+\end{abstract}
+
+\section{Result}
+Let $K$ be a compact strictly convex planar body with $C^\infty$
+boundary. Strict convexity here means absence of line segments.
+Write $J$ for rotation through $\pi/2$ and $e(\theta)=(\cos\theta,
+\sin\theta)$. For the support point $p(\theta)$ with outward
+unit normal $e(\theta)$, the ordinary outer billiard is
+\[
+ F(p(\theta)-\lambda Je(\theta))=p(\theta)+\lambda Je(\theta),
+                         \qquad \lambda>0.
+\]
+An orbit is escaping if $|F^n z|\to\infty$ as $n\to+\infty$,
+and oscillatory if its lower limit is finite and upper limit
+infinite.
+
+\begin{theorem}\label{thm}
+Suppose the curvature is positive except at one point, with
+outward normal $e(0)$. In signed arclength $s$ increasing
+\emph{clockwise} from this point suppose the normal angle is,
+locally,
+\begin{equation}\label{flat}
+ \theta(s)=
+ \begin{cases}
+ -\exp(-s^{-1/d})&s>0,\\
+ 0&s=0,\\
+ \exp(-|s|^{-1/b})&s<0,
+ \end{cases}
+ \qquad d,b>0 .
+\end{equation}
+Then the outer billiard has escaping and oscillatory orbits,
+for either orientation.
+In fact it has a closed annulus of instability in the natural
+compactification with infinity as one boundary. Inside it there
+is an invariant continuum containing both boundary circles on
+which visiting arbitrarily small neighborhoods of both circles
+infinitely often in both time directions is residual.
+\end{theorem}
+
+Such tables exist; $d=b=1/2$ gives the example in the
+abstract. Identical germ exponents do not mean central
+symmetry: the unique flat point has no opposite mate. In
+particular these are existence results for the
+one-flat-point class in Dolgopyat's Questions~11(2) and 12
+\cite[\S2.6, p.~5]{D}. We do not assert the result for every
+one-flat-point curve, for a zero of finite order, or for the
+other tables in those questions. See also the broader
+Question~7(2) there, attributed to Moser. Our convention puts
+the table to the left instead of the right; this only exchanges
+forward and backward time. The conclusion is compatible with
+boundedness at high smoothness with \emph{positive} curvature,
+and with the zero-area escape conclusion in \cite[Theorem~16]{D}.
+In particular, there is no straight side here, in contrast
+with the semicircle of Dolgopyat and Fayad \cite{DF}.
+The unbounded orbits do not require singular or ambiguous
+reflection choices.
+
+Sorrentino \cite{S} proves generic escape for centrally symmetric
+strictly convex $C^1$ tables, using singular angular perimeter
+measure and topological twist dynamics. See also \cite{N} for
+positive curvature at $C^2$ regularity. Here the table is
+$C^\infty$, the angular perimeter measure absolutely continuous,
+and the mechanism is different. We use an exact phase description
+related to the impact oscillators of Boyland \cite[\S7]{B};
+the phase description is also used in separate work on escape
+rates and is derived here in full. Unlike a limiting map
+with a jump of fixed size, here the jump scale tends to zero.
+Discarding the smaller nonlinear term in the forcing would
+lose the obstruction. For the passage to escape we follow
+Le Calvez and Sorrentino \cite{LC,S}; the argument for
+oscillation also uses the triple boundary lemma \cite{KLT}
+and is related to the common-closure theorem for instability
+regions in \cite[Theorem~3.1]{LC87}.
+
+\paragraph{Making the table.}
+Integrate the smooth unit tangent $-Je(\theta(s))$ near
+$s=0$, prescribing the initial point freely. The curvature
+vanishes just at $0$ and to infinite order. Retain a short
+closed arc. In increasing normal angle the complementary open
+interval has length greater than $\pi$; complete the curve
+there by prescribing $p'(\theta)=\rho(\theta)Je(\theta)$.
+Take $\rho$ smooth positive and matching the given radii near
+the two regular ends. Add nonnegative multiples of three
+nonnegative smooth bumps in the open interval chosen so that
+their vector integrals against $Je(\theta)$ positively span
+the plane. This realizes the required chord and closes the
+curve. The tangent angle increases strictly by one full turn,
+so projection onto each normal has a unique maximum at its
+specified contact, proving strict convexity.
+
+\section{A phase at high tangencies}\label{phase}
+Put the origin in the interior. Denote the supports of $K,-K$
+by $a_1,a_2$ and write $W=a_1+a_2$. The angular perimeter
+densities are $\rho_i=a_i+a_i''$. Indeed off the exceptional
+normals these are the radii of curvature, and on the two sides
+of zero the first density is
+\[
+ \rho_1(\theta)=\frac{\gamma}{|\theta|(\log(1/|\theta|))^{1+\gamma}},
+ \quad\text{with }\ \gamma=d\ (\theta<0),\quad
+                          \gamma=b\ (\theta>0).
+\]
+This follows by differentiating arclength. The densities are
+integrable and $a_i'$ are absolutely continuous, since the
+support points are continuous at the exceptional normals.
+All differentiation below is classical or for absolutely
+continuous functions.
+
+Use increasing angular time $t=\int_0^\theta W^{-2}\dd\theta$,
+with dots for this derivative, but run the dynamics in clockwise
+time $\tau=-t$. Put $T=\int_0^\pi W^{-2}\dd\theta$.
+Define, at the corresponding angles,
+\[
+ U=e/W,\qquad \kappa_i=a_i/W,\qquad
+ A_i(\tau)=W^3\rho_i .
+\]
+A shift by $T$ interchanges $A_1,A_2$ and $\kappa_1,\kappa_2$,
+and negates $U$. If $p_i=a_i e+a_i'Je$ are the support points,
+then
+\[
+ \dot U=J(p_1+p_2),\qquad \det(U,\dot U)=1,\qquad
+ Jp_i=\kappa_i\dot U-\dot\kappa_i U .
+\]
+Differentiating and using $p_i'=\rho_i Je$ gives
+\begin{equation}\label{acc}
+ \ddot U=-(A_1+A_2)U,\qquad
+ \ddot\kappa_i=A_i-\kappa_i(A_1+A_2).
+\end{equation}
+
+Let $z_j=F^j z_0$ and use $x_j=(-1)^j Jz_j$ at the angular
+direction $\phi_j=\arg x_j$ on a decreasing lift.
+Write $i=1$ on even legs $j$, $i=2$ on odd ones.
+At high distance,
+\[
+ x_{j+1}=x_j-2Jp_i(\alpha),\qquad
+ x_j-Jp_i(\alpha)=\lambda_j e(\alpha),\qquad
+                     \phi_j>\alpha>\phi_{j+1}.
+\]
+Here the signed normal angle $\alpha$ equals the actual contact
+angle minus $j\pi$ modulo $2\pi$. The argument of
+$x_j-2vJp_i(\alpha)$, $0\le v\le1$, decreases strictly, since its
+derivative is $-2\lambda_j a_i(\alpha)/|x_j-2vJp_i(\alpha)|^2$.
+The angular step is comparable to $1/|x_j|$. Hold $x=x_j$ from
+the preceding contact up to this one, at which time change it
+to $x_{j+1}$. Use coordinates
+\[
+ x=rU+s_0\dot U,\quad r=\det(x,\dot U),\quad s_0=\det(U,x),
+ \qquad y=s_0-\kappa_i,\quad P=r+\dot\kappa_i .
+\]
+While holding this vector,
+\[
+ P=H(x_j)+O(1),\qquad H(x)=|x| W(\arg x),
+\]
+since $r=x\cdot(p_1+p_2)$ and the angle differs from $\phi_j$
+by $O(1/|x_j|)$. At contact, $s_0$ changes from $\kappa_i$
+to $-\kappa_i$, and $r$ changes by $2\dot\kappa_i$.
+Thus $P$ is continuous and $y$ goes from $0$ to $-1$ because
+$\kappa_i$ switches to $1-\kappa_i$. Between contacts,
+$dy/d\tau=P$. Lift the phase
+\[
+       Z=y+i\pmod 2
+\]
+continuously, so it passes one integer per reflection. With
+$S(v)=1-2\{v\}$ the equations in clockwise time are
+\begin{equation}\label{sus}
+ \frac{dZ}{d\tau}=P,\qquad
+ \frac{dP}{d\tau}=A_1 S((Z+1)/2)+A_2 S(Z/2).
+\end{equation}
+Indeed by \eqref{acc} at fixed $x$,
+$dr/d\tau=-s_0(A_1+A_2)$, giving $dP/d\tau=-y(A_1+A_2)-A_i$.
+The values at the discrete contacts are immaterial.
+In particular the variation of $P$ on any fixed-length time interval
+is uniformly bounded while the tangencies are high.
+
+\section{From an invariant graph to a circle equation}
+Suppose there is a high invariant graph $\lambda=\lambda(\theta)$,
+continuous and periodic with large minimum. The lift of successive
+contact angles on it is an increasing homeomorphism, advancing by
+an amount in $(0,\pi)$: the on-graph map has degree one by this
+lift, and is a homeomorphism by invariance. The gap from $\pi$
+is uniformly small, comparable to $1/\lambda$. In particular signed
+contact times in $\tau$ increase with small positive increments,
+and for each parity the next time is an increasing homeomorphism
+of the current time in lifted coordinates.
+
+\begin{lemma}\label{gl}
+On this graph, a section at any fixed $\tau$ is parametrized by
+$Z\bmod 2$. The sequences
+\[
+        X_l=\frac{Z(lT)+1+l}{2},\qquad l\in\Z,
+\]
+are exactly the iterates of a single increasing lift $f$ of a
+circle homeomorphism, with all initial values $X_0$ allowed.
+There is $R$ tending to infinity with the graph minimum such
+that $P=R+O(1)$ uniformly on all these trajectories.
+\end{lemma}
+\begin{proof}
+Use both parities, specifying a trajectory by its upcoming
+signed contact time and parity. This determines the actual
+contact and distance on the graph. At fixed $\tau$ and parity
+the possible upcoming times form a closed interval, from
+$\tau$ to the next time of a trajectory whose previous contact
+is at $\tau$. Its endpoints give $y=0,-1$ respectively, with
+the two parity intervals glued by reflection. For a pair of
+strictly ordered upcoming times in one such interval their
+previous times are in the same strict order. In the common
+holding interval, from the later previous time to the earlier
+upcoming time, the first $y$ is strictly larger at both ends.
+Their difference is $\det(U,x-\widehat x)$ for fixed vectors,
+and the angular interval has length less than $\pi$, so this
+difference is strictly positive throughout. This also covers
+a one-point intersection. Thus the phase parametrizes the
+section continuously and bijectively.
+
+Following the trajectories between sections preserves this order
+of lifted phases by continuity and uniqueness in both directions.
+In detail the contact maps and their inverses are continuous,
+there are only finitely many contacts on bounded time intervals
+on this fixed compact graph, and at a change of index the two
+phase formulas agree. Increasing $\tau$ by $T$ and changing the
+sign of $x$ and interchanging parity identifies the sections:
+the actual contact data are unchanged, $P$ is the same, and
+$Z$ changes by one modulo two. Thus
+$(Z(\tau)+1+l)/2$ in the $l$th block $lT\le\tau\le(l+1)T$
+advances by the same lifted phase map in each block, with the
+same extra $1/2$ at the end. The resulting lift $f$ satisfies
+$f(X+1)=f(X)+1$. Finally
+\[
+        f(X_0)-X_0=\tfrac12+\tfrac T2 P(0)+O(1)
+\]
+by \eqref{sus}. The displacement of an increasing degree-one lift
+has oscillation at most one. Hence all section values of $P$
+lie within a bounded distance of any one of them, and so do all
+intervening values.
+\end{proof}
+
+
+\section{The force to first nonlinear order}
+Let $W_0=W(0)$ and set
+\[
+ M=\log(R/(2W_0^2)),\quad m=\lfloor\sqrt R/2\rfloor,\quad
+ C=TW_0/2,\quad
+ w_\gamma(u)=\frac{1}{u(M-\log u)^{1+\gamma}}\quad(0<u\le m).
+\]
+All implied constants are independent of the proposed high graph.
+Define the continuous periodic functions
+\[
+ D(x)=C d\int_0^m S(x+u) w_d(u)\dd u,\qquad
+ B(x)=C b\int_0^m S(x-u) w_b(u)\dd u .
+\]
+Continuity follows by dominated convergence.
+
+\begin{lemma}\label{force}
+Uniformly for $x\in\R$,
+\begin{equation}\label{forceeq}
+ f(x)+f^{-1}(x)-2x=D(x)+B(x)+O(R^{-1/2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $X_0=x$. By twice integrating \eqref{sus}, the left side is
+\[
+              \tfrac12\int_{-T}^T (T-|v|)P'(v)\dd v ,
+\]
+where the prime denotes clockwise time derivative. Set $h=2m/R$.
+At distance at least $h$ from $0,\pm T$ the densities multiplied
+by $T-|v|$ have bounded variation norm $O(\sqrt R)$ (we include
+the supremum in the norm). This follows from monotonicity of the
+singular radii near their exceptional normals and the Lipschitz
+remaining factors. The corresponding integral is $O(R^{-1/2})$:
+use a bounded Lipschitz primitive of each zero-mean wave as a
+function of $Z$, integrating by parts after division by $P$,
+whose reciprocal has bounded variation norm $O(1/R)$ by
+Lemma~\ref{gl} and \eqref{sus}. The $h$-neighborhoods of $\pm T$
+cost $O(h)$ by the vanishing tent factor. On $|v|\le h$ the
+bounded term $A_2$ costs $O(h)$, and we may replace $T-|v|$ by
+$T$ with the same error.
+
+Here $\theta=-W_0^2v+O(v^2)$, so
+\[
+ A_1(v)=
+ \frac{\gamma W_0(1+O(|v|))}
+ {|v|(\log(1/(W_0^2|v|)))^{1+\gamma}},
+ \quad \gamma=d\ (v>0),\quad \gamma=b\ (v<0).
+\]
+Discarding the relative error costs $O(h)$. In $u=R|v|/2$ the
+wave argument $(Z(v)+1)/2$ is $x\pm u+O(u/R)$, with the plus
+sign for $v>0$. Freezing it at $x\pm u$ costs $O(h)$ even at
+jumps. Indeed apart from strips
+$\dist(x\pm u,\Z)\le C_1 u/R$ the pointwise error is $O(h)$.
+For each of the $O(m+1)$ possible integers the strip has
+$\int\dd u/u=O(1/R)$ since its endpoints, before truncation,
+are a common positive number divided by $1\pm C_1/R$ (a tie
+at zero adds nothing). The substituted integrals are precisely
+$D$ and $B$.
+\end{proof}
+
+Now set
+\[
+ \begin{gathered}
+ \Phi=D+B,\qquad a=C(M^{-d}+M^{-b}),\qquad
+ \eta=M^{-4-4\min(d,b)},\\
+ \mu_+=M^{-1-d},\qquad \mu_-=M^{-1-b},\qquad\mu=\mu_++\mu_- .
+ \end{gathered}
+\]
+For $0<x<1$ put
+\[
+   v_j(x)=\frac{\mu_+}{(1-x)^j}+\frac{\mu_-}{x^j},
+             \qquad j=1,2,3.
+\]
+Uniformly on $[\eta,1-\eta]$ we have
+\begin{equation}\label{der}
+ |\Phi'(x)+2a|\ll v_1(x),\qquad
+ |\Phi''(x)|\ll v_2(x),\qquad
+ \Phi'''(x)\gg v_3(x).
+\end{equation}
+In particular the third derivative keeps one sign even for
+equal exponents on the two sides. To see these estimates, split
+at the jumps. On $(0,1)$,
+\[
+ D'(x)=2Cd\Big(\sum_{k=1}^m w_d(k-x)-\int_0^m w_d(u)\dd u\Big).
+\]
+The terms $k\ge2$ differ in sum from the integral starting at
+one by $O(w_d(1))$ by monotonicity, and $d\int_0^1w_d=M^{-d}$.
+The analogous formula for $B'$ has $w_b(k-1+x)$ instead.
+For $L=M-\log u$ and $p=1+\gamma$ the weights have derivatives
+\[
+ w'_\gamma(u)=\frac{-1+p/L}{u^2 L^p},
+ \qquad
+ w''_\gamma(u)=\frac{2-3p/L+p(p+1)/L^2}{u^3 L^p} .
+\]
+Here $L\asymp M$ for $\eta\le u\le m$. The absolutely summable
+inverse squares and the two nearest inverse cubes give the last
+two bounds of \eqref{der}. We will use
+\begin{equation}\label{aff}
+ \int_\eta^{1-\eta} v_1(x)\dd x\ll\mu\log M=o(a),\qquad
+ \Phi(x)=a(1-2x)+o(a)\quad(\eta\le x\le1-\eta).
+\end{equation}
+For the second assertion it suffices to check $x=1/2$. On
+$0<u<1/2$ the sawtooth is $O(u)$ there, and on $1/2\le u\le m$
+one can integrate by parts with its bounded primitive, giving
+$\Phi(1/2)=O(\mu)$.
+
+\section{Failure of refocusing}
+Write $E=[-\eta,\eta]\bmod 1$, and set
+$\omega=\arccos(1-a)\asymp\sqrt a$,
+$N=\lceil 2\pi/\omega\rceil$. The image lengths
+$|f(E)|,|f^{-1}(E)|$ sum to $2a+o(a)$ by \eqref{forceeq}
+and \eqref{aff} at $\pm\eta$. Interchanging $f$ and $f^{-1}$
+if needed (the equation is unchanged), we may suppose
+$I=f(E)$ has length comparable to $a$.
+
+Consider on $I$ the first visit to the closed arc $E$ at a
+time in $\{0,\ldots,N\}$, recording no visit if there is none.
+There are at most two possible cuts of $I$ where this label can
+change. Indeed a first visit at an endpoint $y$ of $E$ can only
+be at the \emph{least} $i\ge0$ with $f^{-i}y\in I$: any other
+such time $j>i$ gives an earlier visit at $j-i-1$ since
+$f^{-1}I=E$. Elsewhere the label is locally constant by
+continuity and finiteness of the time window. Thus there is a
+closed subarc $J\subset I$ of length $c_0 a$, for a fixed small
+$c_0>0$, avoiding the cuts and with one common label. It cannot
+be contained in $E$. Let $k\in[1,N]$ be the common first hit,
+or set $k=N+1$ if none. Put $J_i=f^iJ$. Then $J_{-1}\subset E$,
+$J_0,\ldots,J_{k-1}$ avoid $E$, and the latter arcs are disjoint:
+$J_j\cap J_i\ne\varnothing$ for $j>i\ge0$ would give
+$J_{j-i-1}\cap J_{-1}\ne\varnothing$.
+
+\paragraph{A linear approximation on the whole excursion.}
+Let $\lambda_i=|J_i|$ and $L_i$ denote the length at time $i$ of
+any fixed subarc of $J$. By order and \eqref{forceeq},
+\begin{equation}\label{err}
+ L_{i+1}-2\cos(\omega)L_i+L_{i-1}=e_i,\qquad
+ \sum_{i=0}^{k-1}|e_i|\ll\mu\log M+N R^{-1/2}=o(a).
+\end{equation}
+Indeed on each $J_i$, taken in $[\eta,1-\eta]$, the difference
+of the nonlinear residual is bounded by a constant times
+$\int_{J_i}v_1$ plus $O(R^{-1/2})$; use disjointness.
+The lengths are computed along the same lifts, with no wraps
+in the difference equation. Summing impulses with kernel
+$\sin(n\omega)/\sin\omega$, of modulus at most $n$, and using
+$L_{-1}\le 2\eta$ gives
+\begin{equation}\label{sine}
+ L_j=\frac{\sin((j+1)\omega)}{\sin\omega}L_0+
+          o((j+1)a),\qquad 0\le j\le k ,
+\end{equation}
+uniformly in the subarc. In particular, for the whole arc a hit
+is impossible while $(j+1)\omega\le\pi-\delta$ for any fixed
+small $\delta>0$, since then $\lambda_j\gg_\delta (j+1)a$.
+A hit is compulsory before an index with $(j+1)\omega$ closest
+to $\pi+\delta$, since otherwise \eqref{sine} gives negative
+lengths. Thus $J_k\subset E$ and $(k+1)\omega\to\pi$.
+
+Let $m_0$ be an index with $(m_0+1)\omega$ closest to $\pi/2$.
+Divide $J_{m_0}$ into five equal arcs, tracking the four internal
+points at all times. For each fifth \eqref{sine} evaluated at
+$m_0$ gives $L_0=c_0 a/5+o(a)$. Applying the same formula backwards
+from $k-1$ with $L_k\le 2\eta$ gives $L_{k-1}=c_0a/5+o(a)$.
+Using the forward formula up to $m_0$ and the backward one after
+$m_0$ gives, for every fifth,
+\begin{equation}\label{lengths}
+ L_i\asymp\lambda_i\asymp a\min(i+1,k-i),
+                              \qquad 0\le i<k .
+\end{equation}
+
+\paragraph{Four trajectories.}
+Write $x_{i,0}<x_{i,1}<x_{i,2}<x_{i,3}$ for the four internal
+points, with consecutive lengths $l_i,h_i,r_i$. Use translates
+in $[\eta,1-\eta]$ for $0\le i<k$. Put
+$V_{i,j}=v_j(x_{i,1})$. On $[x_{i,0},x_{i,3}]$ both distances
+to the ends of $(0,1)$ are comparable to those at $x_{i,1}$ by
+the two outer fifths and \eqref{lengths}. Consequently
+\begin{equation}\label{weight}
+ V_{i,2}^2\le V_{i,1}V_{i,3},\qquad
+ \sum_{i=0}^{k-1}\lambda_i V_{i,1}\ll\mu\log M=o(a),\qquad
+ \mathcal G:=\sum_{i=0}^{k-1}\lambda_i^4 V_{i,3}
+                      \gg \mu a^{3/2}.
+\end{equation}
+Use Cauchy--Schwarz, disjointness and \eqref{aff} for the first
+two, and $\gg a^{-1/2}$ indices with $\lambda_i\gg\sqrt a$
+for the third. Below sums without bounds run from $0$ to $k-1$.
+In particular $\eta+R^{-1/2}=o(\mathcal G)$.
+
+First we control the distortion $z_i=r_i-l_i$. Let $p_{i,j}$
+be the secant slopes of $\Phi$ on the three consecutive gaps,
+$j=0,1,2$. From \eqref{forceeq},
+\[
+ z_{i+1}-2\cos(\omega)z_i+z_{i-1}
+    =(p_{i,0}+2a)z_i+(p_{i,2}-p_{i,0})r_i+O(R^{-1/2}).
+\]
+The right side is $O(V_{i,1}|z_i|+\lambda_i^2V_{i,2}+R^{-1/2})$
+by \eqref{der}. Importantly $z_{m_0}=0$. Extend by
+$z_{-2}=z_{k+1}=0$, and write
+\[
+     \mathcal A=\sum_{i=-2}^{k}(z_{i+1}-z_i)^2,\qquad
+     \mathcal V=\sum V_{i,1}z_i^2.
+\]
+The Dirichlet eigenvalue on a chain of $L$ edges is
+$4\sin^2(\pi/(2L))$ (use the sine basis). On the two chains
+divided at $m_0$ one has $L\omega\to\pi/2$, so the eigenvalues
+are asymptotic to $4\omega^2$. Thus
+$2a\sum_{i=-1}^k z_i^2\le\mathcal A/2$ for large $R$.
+Multiplying the last difference equation by $-z_i$, summing by
+parts and using \eqref{weight} gives
+\[
+ \mathcal A/2\ll
+    \mathcal V+\sqrt{\mathcal V\mathcal G}+\eta+R^{-1/2}.
+\]
+Here the extra endpoint terms are $O(\eta)$ since $|z_{-1}|,|z_k|
+\le 2\eta$, and $\sum |z_i|\le1$ by disjointness. But
+$z_i^2\le\min(i+2,k+1-i)\mathcal A\ll(\lambda_i/a)\mathcal A$
+by summing differences from the nearer endpoint. Hence
+$\mathcal V=o(\mathcal A)$ in the sense
+$\mathcal V\le o(1)\mathcal A$, by \eqref{weight}.
+Absorbing terms gives $\mathcal A=o(\mathcal G)$ and in
+particular $\mathcal V=o(\mathcal G)$.
+
+Finally write $Q_i(l,h)=l_i h_{i+1}-h_i l_{i+1}$ and
+$W_i=Q_i(h,r)-Q_i(l,h)$. If $D_0,D_1$ denote the second divided
+differences of $\Phi$ on the first and last triples at time $i$,
+the exact length equations give
+\[
+ \begin{split}
+ W_i-W_{i-1}
+ &= h_i\big[r_i(p_{i,2}-p_{i,1})-l_i(p_{i,1}-p_{i,0})\big]
+                                    +O(\lambda_iR^{-1/2})\\
+ &= h_i r_i(h_i+r_i)(D_1-D_0)
+  + h_i z_i(l_i+h_i+r_i)D_0+O(\lambda_iR^{-1/2}).
+ \end{split}
+\]
+By \eqref{der} and the mean value formula for divided differences,
+$D_1-D_0\gg\lambda_i V_{i,3}$ and $|D_0|\ll V_{i,2}$.
+Sum and use Cauchy--Schwarz with \eqref{weight}:
+\[
+ W_{k-1}-W_{-1}\ \ge\
+ c'\mathcal G-O\big(\sqrt{\mathcal V\mathcal G}+R^{-1/2}\big).
+\]
+The left side is $O(\eta)$ since $J_k,J_{-1}\subset E$.
+The right side is larger for large $R$. This contradiction
+excludes every invariant graph of sufficiently large minimum height.
+\section{The instability annulus and escape}\label{top}
+For completeness we give the topological passage, including
+the nonwandering property that we will use for oscillation.
+In incoming coordinates $(\theta,\lambda)$ compactify by
+$v=\lambda/(1+\lambda)$. Write $h=a_1$. The next angle is
+$\theta+\delta$, $0<\delta<\pi$, where
+\[
+ \lambda=\frac{h(\theta+\delta)-h(\theta)\cos\delta}
+                  {\sin\delta}-h'(\theta).
+\]
+This is the outgoing ray's intersection with the next tangent.
+The derivative in $\delta$ has numerator
+$h(\theta)-h(\theta+\delta)\cos\delta+h'(\theta+\delta)
+\sin\delta$ over $\sin^2\delta$; it is positive by the
+strict support inequality for $p(\theta+\delta)$ at $\theta$.
+The limits at zero and $\pi$ are zero and infinity uniformly
+by $C^1$ regularity and positive width. The previous angle
+strictly decreases with height, by the reflected formula. These
+coordinates are global, since through every exterior point
+there are exactly two support lines with opposite incoming
+and outgoing assignments. Thus the compactification gives an
+annulus homeomorphism fixing the lower edge and rotating the
+upper edge by $\pi$ (height continuity also follows from the
+tangent intersections and $F(z)+z=2p(\theta)$). Both strict
+orders include the endpoints of every vertical.
+
+An invariant graph that meets the top is all at the top.
+Indeed its increasing lift $g$ has $g^2(\theta)=\theta+2\pi$
+somewhere. By order and equivariance $g^n(u)-u-n\pi$ is
+bounded for any $u$. But at a finite height the step shortfall
+$\pi-\delta$ is $\gg1/(1+\lambda)$ by the angle formula,
+including the lower edge. Since $|F^j z|\le |z|+2j\max|p|$
+and $\lambda_j\le |F^j z|+\max|p|$, this contradicts divergence
+of the harmonic series.
+
+The invariant graphs other than the top form a compact family
+in the uniform topology. Indeed any Hausdorff limit is invariant,
+projects onto the full angle circle, and is not the top by our
+high-graph exclusion. It is single-valued: if two points in one
+fiber were attained in the limit, approach them on the same
+sequence of graphs, fixing the order of approximating lifted
+angles by a subsequence. Both forward and backward lifted angles
+must then have that order, contradicting the strict opposite
+orders on the limiting vertical. Thus the limit is a continuous
+graph with uniform convergence to it. The family contains the
+bottom. Its pointwise maximum $v_*(\theta)$ is continuous and
+uniformly below one. Its graph is invariant since the region
+below and including it is the union of invariant closed lower
+regions (use its relative frontier together with bottom contacts,
+which are fixed). Straighten the closed annulus above it by
+$v\mapsto(v-v_*)/(1-v_*)$. Both twist orders are preserved,
+and the only invariant graphs are its two edges, denoted
+$C_0,C_1$ from bottom to top.
+
+\begin{lemma}\label{nw}
+Every nonzero power of $F$ is nonwandering on this annulus.
+\end{lemma}
+\begin{proof}
+Planar area is invariant: the incoming and outgoing tangent
+parametrizations have the same absolute Jacobian
+$\lambda\,d\lambda\,d\theta$ off the exceptional normal, whose
+rays are null. Moreover, uniformly from bounded starting sets,
+\begin{equation}\label{sub}
+                        |F^j z|=o(\sqrt j).
+\end{equation}
+This is the absolutely continuous case of \cite[Theorem~3]{NG};
+here is a direct verification. On any high segment of length
+at most $2T$ in clockwise time the change in $P$ is $o(1)$ as
+the minimum height tends to infinity. In \eqref{sus} approximate
+the integrable periodic $A_i$ in $L^1$ by smooth functions,
+then integrate by parts against the bounded wave primitives as
+in Lemma~\ref{force}. The estimate is uniform in starting time
+and phase. A crossing in $H(x_j)$ from below $L$ to above $2L$
+therefore costs $\gg L^2/\varepsilon$ reflections for any fixed
+$\varepsilon>0$ and all sufficiently large $L$: take the last
+low point before the first high one; one-step changes are
+bounded by the Lipschitz property of $H$, and $P=H+O(1)$.
+There must be $\gg L/\varepsilon$ complete time intervals of
+length $2T$, each with $\gg L$ reflections by $Z'=P$.
+This proves \eqref{sub}. Thus disjoint iterates under a fixed
+positive power of any nonempty open set with compact closure
+in the interior are impossible: the first $n$ iterates would
+have area proportional to $n$ in a disk of area $o(n)$.
+Every relatively open set contains such a subset and returning
+in one direction is equivalent to returning in the other.
+\end{proof}
+
+Apply Le Calvez's topological Mather theorem
+\cite[Theorem~4.1 in the preprint]{LC} to the inverse.
+In detail, the homeomorphism preserves both edges and their
+orientations, so is isotopic to the identity. For the vertical
+foliation $F$ is decreasing in Le Calvez's convention:
+by the argument of \cite[Proposition~5.9]{S}, the four order
+relations at the start of the proof of \cite[Proposition~2.4
+in the preprint]{LC} suffice, the rest of that proof being
+topological. They state that on each lifted vertical for
+points ordered upwards the forward angles strictly increase
+and the backward angles strictly decrease, and conversely for
+the reversed pair. Hence $F^{-1}$ is increasing in that convention.
+Essential simple transverse loops are graphs. By
+Lemma~\ref{nw} and the absence of other invariant graphs, the
+theorem gives connecting orbits in both directions. Thus each time direction
+has an orbit approaching $C_1$, which is
+precisely escape.
+
+\section{Oscillation}
+We give details because the preceding conclusion alone does
+not assert oscillation. We use only the following whole-edge consequence
+of \cite[Lemma~4.2 in the preprint]{LC}: an invariant
+continuum \emph{containing an entire edge} is either that edge
+or contains both edges. Here invariant means mapped onto itself
+and a continuum is nonempty, compact and connected.
+
+To recall why, a complementary component at a missing point
+of the opposite edge is either an edge annulus or a periodic
+edge disk. By the transverse frontier argument of
+\cite[Theorem~3.1 and proof of Lemma~4.2]{LC}, in the annulus
+case its frontier must be the contained edge, giving equality
+of the continuum with that edge. In the disk case the finitely
+many transverse frontier arcs together with the remainder of
+the opposite edge give a forbidden new invariant graph.
+For precision, the periodic-disk step uses the proof of that
+Theorem~3.1 simultaneously on the disjoint disks in the cycle,
+\emph{not} a twist assumption on an iterate. With its notation,
+take $K_j=X_j$ and $O_j\subset K_j$ in each disk. Equivariance
+of the natural lifts in \cite[\S2]{LC} gives
+$f(X_j)\subset O_{j+1}$ for the increasing map $f$ there,
+just as in its Lemma~3.2. Thus $\bigcup O_j$ minus
+$f(\bigcup K_j)$ is open wandering, hence empty. The $O_j$
+are relatively closed as well as open and miss the edge, so
+are empty. The reverse inequalities work identically. The
+transverse frontier conclusion in that proof now applies
+disk by disk, with the same bounds for the moved foliations
+by cycling the disks.
+
+\begin{lemma}\label{disks}
+If $X$ is an invariant continuum containing both edges, every
+component of its complement has closure disjoint from both edges.
+\end{lemma}
+\begin{proof}
+Cap the annulus to a sphere. The union of $X$ with the caps is
+connected, so each complementary component $V$ is an open
+topological disk (each Jordan curve in it bounds a disk there).
+It is periodic, say of period $q$, by Lemma~\ref{nw}.
+Normalize the angle in turns, write $\mathcal T$ for horizontal
+unit translation on the covering strip, and use the preceding
+lift $\widetilde F$, with top advance $1/2$. A lifted disk
+$\widetilde V$ projects homeomorphically onto $V$. For some
+integer $p$ the map
+\[
+                     G=\mathcal T^{-p}\widetilde F^q
+\]
+preserves $\widetilde V$ and all its distinct deck translates.
+On each it is conjugate to $F^q|_V$, hence nonwandering.
+Its top translation $q/2-p$ is strictly positive. Otherwise
+horizontal displacement would be strictly negative throughout
+the interior, giving wandering neighborhoods in the disk:
+choose one whose first image is entirely to its left.
+
+Extend $G$ to the plane by using the boundary lifts at unchanged
+heights outside the strip, and to the sphere by fixing infinity.
+This is an orientation-preserving homeomorphism. If $\overline V$
+meets the top, a lifted top point is approached by points in
+translates of $\widetilde V$. If only finitely many translates
+are used, one has the lifted point in its closure. Then by
+$G^{2j}$ its closure also contains all integer translates of
+that point by $j(q-2p)$, $j\in\Z$. Thus in either case every
+neighborhood of the lifted point meets infinitely many translates
+of the disk. A sufficiently small closed disk about the point
+is disjoint from its $G$-image, and meets three such pairwise
+disjoint invariant open disks. By \cite[Theorem~4 and the
+observation following it]{KLT}, this implies a boundary trapping
+region and hence wandering points \emph{inside} one of the
+three disks, a contradiction. We do not assume nonwandering
+on the extended sphere.
+
+Thus the closure misses the top. If it met the bottom, the
+union of $C_0$ with the finite orbit of $\overline V$ would be
+an invariant continuum strictly containing $C_0$ and missing
+$C_1$, again impossible.
+\end{proof}
+
+For either $C_i$ choose a closed collar $U_i$ excluding the other
+edge. As in the last part of the proof of \cite[Theorem~4.1]{LC}
+the component $K_i$ of $\bigcap_{n\ge0}F^{-n}U_i$ containing
+$C_i$ strictly contains it. Here is the argument. Take a thin
+connected open collar $W$ of $C_i$ whose first $n$ backward
+images are in the relative interior of $U_i$. The closure of
+its full saturation is an invariant continuum strictly containing
+$C_i$, so reaches the opposite edge. Its backward saturation
+has the same closure: any open set meeting $F^j W$ for $j>0$
+also meets some $F^{-l}W$, $l\ge0$, by arbitrarily late returns
+of its open intersection with $F^j W$ under backward iteration
+(use Lemma~\ref{nw} for a power greater than $j$).
+Take the first $m>n$ at which $F^{-m}W$ goes outside $U_i$.
+A path in this image from the edge to outside, stopped at the
+other boundary of the collar, is in $U_i$ and its first $n$
+forward images remain there. A Hausdorff limit as $n\to\infty$
+is in $K_i$ and reaches that other boundary.
+
+Now $F K_i\subset K_i$ and $\bigcap_{n\ge0}F^nK_i=C_i$ by
+the invariant-continuum alternative. Thus all points in
+$Y_i=\bigcup_{n\ge0}F^{-n}K_i$ approach $C_i$ in forward time.
+The closure of $Y_i$ is an invariant continuum containing both
+edges, since the union is increasing. By Lemma~\ref{disks}
+every such continuum contains $Y_i$: the closures in the finite cycle
+of complementary disks for a point outside it stays away from both
+edges. The same construction works in backward time. It follows
+that all four closures agree, say with $X$.
+
+For each edge, each positive integer $j$, and each direction
+of time, visiting the open $1/j$-neighborhood of that edge at
+some time at least $j$ in the given direction is open and dense
+in $X$, by these dense approach sets. Baire's theorem proves the
+residual conclusion. Such points are off the edges and
+oscillatory since $C_0$ represents bounded height and $C_1$
+infinity. This proves Theorem~\ref{thm}.
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{B}
+P.~Boyland, Dual billiards, twist maps and impact oscillators,
+\href{https://arxiv.org/abs/math/9408216}{arXiv:math/9408216}.
+\bibitem{D}
+D.~Dolgopyat,
+\href{https://math.umd.edu/~dolgop/PWSmoothrev.pdf}{Piecewise
+smooth perturbations of integrable systems}, in XVIIth International Congress on Mathematical Physics (2013),
+\href{https://doi.org/10.1142/9789814449243_0002}{doi:10.1142/9789814449243\_0002}.
+\bibitem{DF}
+D.~Dolgopyat and B.~Fayad, Unbounded orbits for semicircular
+outer billiard, Ann. Henri Poincar\'e \textbf{10} (2009), 357--375.
+\bibitem{KLT}
+A.~Koropecki, P.~Le Calvez and F.~A.~Tal,
+A triple boundary lemma for surface homeomorphisms,
+\href{https://arxiv.org/abs/1711.00920}{arXiv:1711.00920}.
+\bibitem{LC87}
+P.~Le Calvez, Propri\'et\'es dynamiques des r\'egions d'instabilit\'e,
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{20} (1987), 443--464,
+\href{https://doi.org/10.24033/asens.1539}{doi:10.24033/asens.1539}.
+\bibitem{LC}
+P.~Le Calvez, Twist maps of the annulus: an abstract point
+of view, Regul. Chaotic Dyn. \textbf{28} (2023), 343--363;
+\href{https://arxiv.org/abs/2210.11110}{arXiv:2210.11110}.
+\bibitem{N}
+J.~Nistal, Escape for positively curved $C^2$ outer billiards,
+\href{https://aixiv.online/abs/2612.05549}{aiXiv:2612.05549} (2026).
+\bibitem{NG}
+J.~Nistal, Escape rates and recurrence for outer symplectic billiards,
+\href{https://aixiv.online/abs/2612.05933}{aiXiv:2612.05933} (2026).
+\bibitem{S}
+A.~Sorrentino, Unbounded orbits in $C^1$-generic centrally
+symmetric strictly convex outer billiards,
+\href{https://arxiv.org/abs/2610.06418v1}{arXiv:2610.06418v1} (2026).
+\end{thebibliography}
+\end{document}
