@@ -1,0 +1,1392 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Elliptic islands for every circular cap}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\title{Elliptic islands for every circular cap}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the outer billiard of a disk cut by an arbitrary secant,
+elliptic islands occupy positive area density uniformly over
+translated expanding disks. For every cut, every sufficiently
+large odd integer occurs as a least period.
+A subfamily has a uniform positive lower inradius bound; its centers
+form a Delone set with a perimeter-order counting error.
+The relative density of its periods among odd integers is at least
+$2/3$ and can be taken arbitrarily close to one outside countably
+many cuts. Throughout the full selection the proportion of
+each island covered by invariant curves tends to one. This answers Li's question for generic cuts
+without a genericity assumption. It also gives infinite
+measure of bounded quasiperiodic orbits for circular caps,
+as asked by Dolgopyat and Fayad.
+A prescribed itinerary gives an analytic return with a simple
+limit: compose three flows with the switching times held fixed,
+not the actual switched flow. Integer rounding detunes a fourth-order
+resonance and, for a different cut, restores nonzero twist.
+To obtain all large odd periods, we rule out persistent grazing
+by an arithmetic argument.
+\end{abstract}
+
+\section{Statement and method}
+For $0<\beta<\pi$ put
+\[
+ c=\cos\beta,\quad s=\sin\beta,\quad W=1+c,\quad
+ K=\{(x,y):x^2+y^2\le1,\ x\le c\}.
+\]
+The circular arc has angle $2\pi-2\beta$. We call $\beta\le\pi/2$
+the major case, including the semicircle, and the rest the minor case.
+The strict major case excludes the semicircle.
+With $J$ positive rotation by $\pi/2$, the outer billiard $F$ sends
+$z=p-\lambda Jn$ to $2p-z$, where $p$ is a supporting point with
+outward unit normal $n$ and $\lambda>0$. We work only on regular
+branches: the supporting point is unique and the normal
+does not lie on the boundary between the vertex and circular-arc
+rules. Vertex contacts in the interior of a vertex normal cone
+are regular. Reflections
+change the convention as to which side of the tangent contains
+the table.
+
+\begin{theorem}\label{main}
+For every such $\beta$ there is a set of odd integers $q$ of
+relative natural density at least $2/3$ among odd integers with
+the following property. For each such $q$ there is a cycle of $q$
+open disks (topological disks) permuted by $F$, all disjoint,
+also for different $q$. Each contains a Euclidean disk of a
+common radius $\delta_*>0$ about an elliptic point of least
+period $q$. Inside each, the proportion of area occupied by
+analytic invariant circles of $F^q$ carrying quasiperiodic
+dynamics tends to one as $q\to\infty$, uniformly within the cycle.
+All these islands lie in $a_\beta q<|z|<b_\beta q$
+with $0<a_\beta<b_\beta<\infty$.
+
+For all but countably many cuts, the relative density of selected
+periods may be taken greater than $1-\epsilon$ for any $\epsilon>0$;
+the common radius may then depend on $\epsilon$. In particular the
+realizable odd periods have relative density one for these cuts.
+For the semicircle one may take all sufficiently large odd periods.
+
+For each selection the elliptic centers form a Delone set:
+uniformly separated and relatively dense. In any disk of radius
+$L$ their count is a fixed positive multiple of $\pi L^2$
+plus $O(L+1)$, uniformly in the center. The islands and a
+measurable union of their invariant circles can be chosen to
+have the same positive area density, likewise uniformly in
+the center as $L\to\infty$.
+\end{theorem}
+
+For the semicircle Li \cite[Theorem~1 and Definition~4]{Li}
+proved the positive-proportion island result. In \cite[\S7,
+Question~1]{Li} he asks for generic circular sectors and suggests
+testing the twist around the distant elliptic points. We use his
+term in the sense of his Appendix~B.1: a disk cut by a line.
+Li's question is Conjecture~7.1 in the journal version.
+His analysis of the limiting return for $0<\beta<\pi/2$ also
+gives the linear elliptic data. Our method computes the nonlinear
+terms from a three-flow model and proves the required estimates
+even at the exceptional parameters.
+
+For the circular-cap class (a), this also answers
+Dolgopyat and Fayad \cite[\S4, pp.~7--8 of the preprint,
+Question~3(b)]{DF}: bounded quasiperiodic orbits have infinite
+area for every cut. Indeed the $q$ images of each quasiperiodic
+circle carry a translation on $\Z/q\Z\times\T$, $\T=\R/\Z$:
+transport the angular coordinate around the cycle and distribute
+the return rotation equally over its $q$ steps. Positive area
+density gives the assertion. We make no claim here for the other
+classes, oscillation, or escape. Quasiperiodic islands are
+consistent with escape, as the semicircle illustrates
+\cite{DF,Li}.
+
+The uniform-radius conclusion costs some periods. If radii may
+shrink, Theorem~\ref{odd} gives \emph{all sufficiently large odd
+periods} for every cut. Sections~2--7 prove the uniform result
+independently of the arithmetic analysis in Sections~8--10.
+The extra difficulty in the latter is to exclude exact boundary
+contacts even on subsequences with arbitrarily close approaches.
+
+The distinction between the fixed-time and switched models matters.
+Their first derivatives agree at the orbit because the two fields
+agree at each switch. Their higher derivatives need not. The
+fixed-time model extends to a uniform analytic neighborhood,
+even though the genuine branch is used on a shrinking patch.
+We give the major case first, then the minor modifications;
+the invariant-curve and counting arguments apply to both.
+
+\section{The three flows}
+
+Take $q$ odd and $h=1/q$. Set $x_j=(-1)^jh JF^j z$.
+If $p$ is the contact at step $j$ then
+\[
+ x_{j+1}=x_j-2h J((-1)^jp),\qquad
+ \tfrac12(x_j+x_{j+1})=(-1)^jh\lambda n.
+\]
+The contact thus maximizes the scalar product with the midpoint
+on $(-1)^jK$ after the same sign change. In the lower half-plane,
+with midpoint argument $\phi\in(-\pi,0)$, the available fields
+of this midpoint scheme are
+\[
+ \begin{array}{c|cc}
+ &\text{vertex field}&\text{otherwise}\\ \hline
+ j\ {\rm even}& V=-2J(c,-s)\ \text{if }\phi>-\beta&D(x)=-2Jx/|x|\\
+ j\ {\rm odd}& U= 2J(c,s)\ \text{if }\phi<-\pi+\beta&D(x).
+ \end{array}
+\]
+We avoid the boundary rays of the vertex cones. The disk rule
+for even $j$ extends across $-\pi$; for odd $j$ it extends across
+$0$. A disk step $\D_h$ is rotation through $-2\arcsin(h/|x|)$.
+A vertex step is translation by $hV$ or $hU$. These analytic
+maps preserve area and are invertible on the relevant branches.
+
+Let $G_1=(V+D)/2$, $G_3=(D+U)/2$. In the major case set
+$G_2=D$; in the minor case $G_2=(V+U)/2=(-2s,0)$.
+Write $\Phi_i^v$ for their time-$v$ flows, and $D^v$ for
+the flow of $D$. They are Hamiltonian with convention $-J\nabla$;
+the field obtained by averaging the even and odd rules at the same
+location has Hamiltonian $H(x)$, the width of $K$ in direction
+$x$ multiplied by $|x|$. Its value in the first sector is
+$|x|+(c,-s)\cdot x$, in the middle $2|x|$ or $-2s x_2$,
+and in the last $|x|-(c,s)\cdot x$.
+The switches are at $-\delta$ and $-\pi+\delta$,
+$\delta=\min(\beta,\pi-\beta)$, and fields agree there.
+
+Put $t=\tan(\beta/2)$, $f(v)=v+v^3/3$, and
+\[
+ \begin{array}{c|cc}
+ & A & B\\ \hline
+ \mathrm{major}&f(t)/2&2A+(\pi-2\beta)/4\\
+ \mathrm{minor}&(f(t)-f(l))/2&2A-c/(2s^3)
+ \end{array}
+ \quad (l=-c/s\ \text{in the minor case}).
+\]
+For the major case these are the integrals in Li's normal form
+\cite[Lemma~4]{Li}. Define
+\[
+ u=A/B,\quad R=1/(WB),\quad a=(R,0),\quad
+ \sigma=s/R,\qquad 0<u\le1/2 .
+\]
+The averaged trajectory $X(v)$ from $a$ takes time one to
+reach $-a$, with switches at $u,1-u$. Indeed, its energy
+is $E=RW$, so its angle has derivative $-E/|X|^2$.
+In the first sector, $p=\tan((\phi+\beta)/2)$ gives
+$|X|=E(1+p^2)/2$, $\dot f(p)=-2/E$. The end value of
+$p$ is $0$ or $l$. The middle time follows from rotation
+at radius $E/2$ or horizontal translation at height $-E/(2s)$,
+and the last time follows by symmetry.
+
+Our analytic model for the scaled return at the chosen period is
+\begin{equation}\label{frozen}
+ \Pp_\tau=-\Phi_3^\tau\circ\Phi_2^{1-2\tau}\circ\Phi_1^\tau
+ \quad\text{near }a,\qquad \tau\text{ near }u.
+\end{equation}
+The leading minus sign removes the sign of the odd iterate.
+All three fields are analytically continued through the switching
+rays. With $\tau=u$, $\Pp_u(a)=a$; also
+$\partial_\tau\Pp_\tau(a)|_{u}=0$ since the fields agree
+at the switches. Linearization gives
+\begin{equation}\label{lin}
+ L=D\Pp_u(a)=
+ \begin{pmatrix}1-\sigma&-t(2-\sigma)\\
+                   \sigma/t&1-\sigma\end{pmatrix}.
+\end{equation}
+Indeed $-L$ takes $G_1(a)=(-s,-W)$ to $G_3(-a)=(-s,W)$.
+By homogeneity of the fields, scaling the initial condition
+multiplies the time to reach the opposite point by the same
+factor. Changes in the switching times do not contribute at
+first order, so $-La=-a-G_3(-a)$, proving \eqref{lin}.
+
+We have $0<\sigma\le4/3$ in the major case, as verified below,
+while in the minor case
+\begin{equation}\label{minor}
+ B=\frac{(1+t^2)^2(17t^2-1)}{48t^3},\qquad
+ u=\frac{7t^2+1}{17t^2-1},\qquad \sigma=\frac{17t^2-1}{12t^2}.
+\end{equation}
+Consequently $L$ is elliptic with eigenvalues $e^{\pm i\theta}$,
+$\cos\theta=1-\sigma$, $0<\theta<2\pi/3$. The only possible
+resonance of order at most four is $\sigma=1$ in the major case.
+The minor case also excludes order five.
+
+\section{A genuine itinerary with a movable detuning}
+
+For the itinerary only, use the minor prescription also at the
+semicircle: $G_2=(V+U)/2$ is then used for zero limiting time.
+Take $q$ odd with an even $N$ and put
+\begin{equation}\label{rounding}
+ d=qu-N\in
+ \begin{cases}
+  (-1,1)&\text{strict major},\\
+  (0,2)&\text{minor or semicircle},
+ \end{cases}
+ \qquad \tau=Nh=u-dh .
+\end{equation}
+We keep $d$ a fixed positive distance from the endpoints.
+There will be additional detuning restrictions at two types
+of exceptional parameters, and we make the final selection
+of $q$ below.
+
+Define a trial composition by the following words in time order,
+writing $D,V,U$ for the disk and the two vertex \emph{steps}:
+\[
+\begin{array}{c|ccc}
+ &\text{first}&\text{middle}&\text{last}\\ \hline
+  \text{strict major}&(VD)^{N/2}&D^{q-2N}&(UD)^{N/2}\\
+  \text{minor or semicircle}&(VD)^{N/2}&(VU)^{(q-2N-1)/2}D&(UD)^{N/2}.
+\end{array}
+\]
+Let $P_q$ be the map from $x_0$ to $-x_q$ given by this word,
+provisionally ignoring branch restrictions, and
+$\widehat P_q=D^{-h/2}\circ P_q\circ D^{h/2}$ in flow notation.
+
+\begin{lemma}\label{genuine}
+On a fixed complex neighborhood of $a$,
+\begin{equation}\label{first}
+       \widehat P_q=\Pp_u+h\big(B_0-d\,\partial_\tau
+                     \Pp_\tau|_{u}\big)+O(h^2).
+\end{equation}
+Here $B_0=0$ in the strict major case and
+$B_0=\partial_\tau\Pp_\tau|_u$ in the other cases; in particular
+$B_0(a)=0$. The map $P_q$ has a fixed
+point $a_q=(R,-h)+O(h^2)$ and the word is genuine throughout
+$|x_0-a_q|<\eta h$ for some fixed $\eta>0$. On this disk
+all partial iterates up to $q$ have uniformly bounded
+differentials and inverse differentials.
+\end{lemma}
+
+\begin{proof}
+After conjugation by $D^{h/2}$, each vertex--disk pair
+$VD$ or $UD$ is a symmetric splitting up to $O(h^3)$:
+$\D_h=D^h+O(h^3)$, and
+$D^{h/2}\circ(\id+hV)\circ D^{h/2}=\Phi_1^{2h}+O(h^3)$,
+by Taylor expansion; similarly for $\Phi_3$. Thus the two
+outside blocks become $\Phi_1^\tau,\Phi_3^\tau$ up to $O(h^2)$.
+All estimates here are analytic. Indeed the real path $X$ stays
+in a compact set off zero, so the fields and the indicated
+small branches are holomorphic with bounded derivatives in a
+fixed complex tube, using the positive branch of
+$(x_1^2+x_2^2)^{1/2}$. On a smaller tube derivatives of the
+steps have norm at most $1+Ch$, and similarly for their inverses.
+The products of these bounds are bounded by $e^C$; summing
+local errors first on the central path and then taking a
+sufficiently small fixed complex initial neighborhood keeps
+all iterates in the tube. This also justifies differentiation
+of \eqref{first} on a smaller neighborhood.
+
+In the strict major case the middle gives
+$\Phi_2^{1-2\tau}+O(h^2)$.
+For the minor or semicircle word the middle pairs are exact translations, so
+the conjugated middle is
+\[
+ D^{h/2}\circ\Phi_2^{1-2\tau-h}\circ D^{h/2}+O(h^3).
+\]
+This depends analytically on $\tau,h$. At $h=0,\tau=u$ let
+$z_1=\Phi_1^u(x)$ and $z_2=\Phi_2^{1-2u}(z_1)$. Since the middle
+flow is a translation,
+\[
+  \frac{D(z_1)+D(z_2)}2-G_2=G_1(z_1)+G_3(z_2)-2G_2 .
+\]
+Applying $-D\Phi_3^u(z_2)$ to these equal quantities gives,
+respectively, the $h$-derivative of the full conjugated model at
+fixed $\tau$ and the $\tau$-derivative at $h=0$. The final
+negation commutes with $D^v$. This proves \eqref{first}. Since $I-L$ is
+invertible and $\partial_\tau \Pp_\tau(a)|_u=0$, a fixed point
+of $\widehat P_q$ lies at $a+O(h^2)$ by the implicit function
+theorem (or contraction using $(I-L)^{-1}$). This gives
+the stated $a_q$.
+
+We check the support tests to the accuracy needed at distance
+$O(h)$ from a boundary. Let $f_e,f_o$ denote the even and odd
+fields prescribed by the three continuous sectors. On $X$
+put $Z=(f_o-f_e)/4$; it is continuous at the switches.
+Extend by the last fields a little beyond time one. With
+$v_j=(j+1/2)h$, the trial orbit starting at $a_q$ satisfies
+\begin{equation}\label{nodes}
+ x_j=X(v_j)+h(-1)^j Z(X(v_j))+O(h^2),\qquad
+ (x_j+x_{j+1})/2=X((j+1)h)+O(h^2).
+\end{equation}
+At the start this uses $G_1/2+Z=D/2$.
+For the approximate nodes given by the first formula without
+the error, the midpoint estimate follows by centered differences
+and Lipschitz continuity. The increment is
+$h(G-2(-1)^j Z)$ evaluated at the central time, up to $O(h^3)$
+when the step does not meet a switch; here $G=(f_e+f_o)/2$.
+At a switch the error is $O(h^2)$, on only a bounded number
+of steps. At the central times the indicated fields are
+exactly the trial word. In the strict major case the even first
+vertex steps have odd $j+1\le N-1$ and the odd last vertex steps
+have even $j+1\ge q-N+1$, since the two switch indices in time
+units of $h$ are $N+d$ and $q-N-d$. In the other cases the
+even vertex steps have $j+1\le q-N-2$ and the odd vertex steps
+have $j+1\ge N+2$, by the other window of \eqref{rounding}.
+At the semicircle $d$ is $1/2$ or $3/2$, $q-2N$ equals
+$1$ or $3$, and the vertex fields coincide at the simultaneous
+switch. Thus the midpoint equations hold to these same orders;
+their local inverses are uniformly bounded. Summing the errors
+proves \eqref{nodes}.
+
+The angular speed of $X$ is bounded away from zero. By
+\eqref{rounding} the sampled angles are at least a constant
+times $h$ from the boundaries relevant to the parity of the step,
+including the initial and final diameter directions when applicable.
+A switch ray of the other parity does not affect the decision.
+The endpoint $j+1=q$ itself uses the regular even disk rule. Hence
+\eqref{nodes} proves the genuine branch tests. The derivative
+bounds already proved extend the conclusion to the stated
+disk with sufficiently small $\eta$.
+\end{proof}
+
+\section{The return jet for major segments}
+Use linear coordinates $(X_1,Y_1)$, abbreviated $(x,y)$ in
+the jet calculations, in which the initial vector is
+\begin{equation}\label{coord}
+              R(1+x,(k/t)y),\qquad
+              k=\sqrt{\sigma/(2-\sigma)}=\tan(\theta/2).
+\end{equation}
+Thus $L$ acts as multiplication by $\lambda=e^{i\theta}$ in the
+complex coordinate $z=x+iy$. Constant changes of area unit are
+harmless. For a nearby real area-preserving map with elliptic
+fixed point, center there and use linear coordinates, varying
+smoothly, reducing its differential to a rotation. We allow
+a fixed convention for the area factor, or smooth bounded
+changes in that factor, bounded away from zero. The vanishing
+of the twist coefficient, and its order at a zero, do not
+depend on this choice.
+
+\paragraph{Cubic convention.}
+In the expansion
+\[
+ z'=\lambda z+a_2z^2+b_2z\bar z+c_2\bar z^2
+                +d_3 z^2\bar z+\text{other cubics}+O(|z|^4)
+\]
+write
+\begin{equation}\label{tw}
+ \mathcal B=\operatorname{Im}(d_3/\lambda)
+ -\frac3k|a_2|^2-\frac{1-3k^2}{k(3-k^2)}|c_2|^2.
+\end{equation}
+This is the angle coefficient of $|z|^2$ after quadratic
+normalization, well defined also if the other resonant cubic
+$\bar z^3$ is present. Indeed $b_2=-2\lambda^2\bar a_2$ by
+area preservation. Removing the quadratics by $z=w+Q(w)$
+uses coefficients $a_2/(\lambda^2-\lambda)$, $b_2/(1-\lambda)$,
+$c_2/(\bar\lambda^2-\lambda)$ in $Q$. The cubic correction is the
+differential of the original quadratic part applied to $Q$;
+taking the indicated imaginary part gives \eqref{tw}.
+Any cubic term in the change of variables leaves this
+coefficient unchanged.
+
+\paragraph{Half-return calculation.}
+Let $\mathcal R$ denote reflection in the horizontal axis.
+Reflection in the vertical axis
+reverses the three-flow journey, interchanging its start and
+end sectors. Therefore if $\mathcal A=(K_1,T_1)$ is the map to time
+one-half in coordinates in which vertical reflection takes
+$(K_1,T_1)$ to $(K_1,-T_1)$, the full frozen return at $u$
+is $\mathcal R \mathcal A^{-1}\mathcal R \mathcal A$, where both coordinate
+reflections flip the second coordinate. We now give exact
+formulas for $\mathcal A$.
+
+Write $w=(1+x,(k/t)y)$, $\rho=|w|$,
+\[
+ 1+d_0=(\rho+cw_1-sw_2)/W,\quad
+ P=\frac{sw_1+cw_2}{W(1+d_0)},\qquad \ell=\pi-2\beta.
+\]
+At the end of the first flow $p$ has become $v$ where
+$f(v)=f(P)-f(t)/(1+d_0)$. The middle rotates at constant
+speed; thus the fractional change of radius from $RW/2$
+and the angle relative to $-\pi/2$ at time one-half are
+\begin{equation}\label{Amaj}
+  K_1=(1+d_0)(1+v^2)-1,\qquad
+  T_1=2\arctan v+\frac{\ell}{2}\left(1-\frac1{1+K_1}\right).
+\end{equation}
+At the origin the rows of $D\mathcal A$ are
+\[
+ p_0=(1,-k),\qquad q_0=m(k,1),
+ \qquad m=\frac{k(1+t^2)^2}{t(1+k^2)}.
+\]
+
+\begin{lemma}\label{twist}
+For major segments $\mathcal B(\Pp_u)<0$.
+At $\sigma=1$, the derivative of the trace of the centered
+linearization of $\Pp_\tau$ with respect to $\tau$ is nonzero
+at $u$.
+\end{lemma}
+
+\begin{proof}
+Here is an exact arithmetic verification of the sign, including
+a recipe for reproducing the finite polynomial calculation.
+For $C_{ij}$ in the following table (rows $i=0,\ldots,11$,
+columns $j=0,\ldots,4$), \eqref{tw} gives
+\[
+ \mathcal B(\Pp_u)=
+ \frac{\sum C_{ij}t^{2i} k^{2j}}
+ {11664 k^3 t^2(k^2-3)(1+t^2)^4}.
+\]
+\[
+\begin{array}{r|rrrrr}
+i\backslash j&0&1&2&3&4\\\hline
+0 & 0&0&0&4374&-1458 \\
+1 & 0&0&-4374&10206&-8748 \\
+2 & 0&0&20412&9963&-9477 \\
+3 & 0&-34992&147258&-19197&-11907 \\
+4 & 0&-268272&250776&-33291&-5103 \\
+5 & 116640&-431568&252396&-31887&-1863 \\
+6 & 233280&-374544&168048&-20790&-270 \\
+7 & 194400&-222480&78300&-9558&54 \\
+8 & 86400&-91152&29160&-3321&27 \\
+9 & 21600&-23472&8586&-1053&45 \\
+10 & 2880&-3312&1620&-279&9 \\
+11 & 160&-192&138&-47&3
+\end{array}
+\]
+For details, truncate in $x,y$ after degree three, put
+$\rho=1+x+w_2^2(1-x)/2$ and $v=g-g^3/3$ with
+$g=f(P)-f(t)/(1+d_0)$. In \eqref{Amaj} substitute
+$\ell=2k^2(1+t^2)^2/(t(1+k^2))-4f(t)$.
+Write $\mathcal A_i$ for the homogeneous parts. Start $Y$ at
+$\mathcal R L(x,y)$ in rotation coordinates. For $i=2,3$ set
+\begin{equation}\label{jet}
+ Y\ \leftarrow\ Y+\mathcal A_1^{-1}
+ [\mathcal R \mathcal A(x,y)-\mathcal A(Y)]_i .
+\end{equation}
+Indeed $Y$ is the jet of $\mathcal R\Pp_u$. Substitute
+$x=(z+\bar z)/2$, $y=(z-\bar z)/(2i)$ in $Y_1-iY_2$ to
+read \eqref{tw}. This gives the displayed integer table.
+
+For its sign write $\zeta=(1-t)/(1+t)$ and
+$B_{\rm time}=f(t)+\arctan\zeta$ for the earlier time
+constant $B$. Use
+$\arctan\zeta/\zeta\in[2/3,1]$, with the endpoint value
+understood. Homogenize by $t=X/(1+X)$,
+$\arctan\zeta/\zeta=(2+3Y)/(3+3Y)$, $X,Y\ge0$.
+With $C=1+X$, $D=1+2X$ set
+\[
+ M=(3XC^2+X^3)(1+Y)D+(2+3Y)C^3,\quad
+ Q=3(C^2+X^2)^2D(1+Y),\quad E_0=Q-2XM.
+\]
+Then $\sigma=4XM/Q$. Both $E_0$ and $2E_0-2XM$ have
+nonnegative coefficients and positive constant terms, so
+$k^2=2XM/E_0\le2$. This also proves the claimed bound
+on $\sigma$. Multiplying the numerator by
+$C^{22}E_0^4/X^3$ gives
+\[
+ \sum_{C_{ij}\ne0} C_{ij} X^{2i+j-3}
+ C^{22-2i}(2M)^j E_0^{4-j}.
+\]
+All 200 coefficients of bidegrees $(0,\ldots,39)\times
+(0,\ldots,4)$ are positive, with minimum $839808$.
+To check this by integer operations, start an array with the
+single constant $C_{ij}$ for each nonzero entry, convolve with $[1,1]$ in the first index $22-2i$
+times, with the arrays of $2M$ and $E_0$ respectively $j$
+and $4-j$ times, then add shifted by $2i+j-3$ in the first
+index. The positive coefficient of $X^{39}Y^4$ also covers $t=1$
+after division by the leading terms.
+This proves the sign.
+
+For the trace assertion, changing $\tau$ varies the first
+flow duration and the complementary middle half-duration.
+The difference field $G_1-D$ vanishes at the switch, and its
+differential there on an angular increment $\delta\phi$ is
+the negative radial unit vector times $\delta\phi$.
+The middle half-flow shears angle by $b_0=\ell/2$ times
+fractional radial change. Consequently, with $r_*=RW/2$,
+the row variations are
+\[
+   \dot p_0=-(q_0-b_0p_0)/r_*,\qquad \dot q_0=b_0\dot p_0.
+\]
+There is no first-order change of the fixed point. Half the
+trace is $(p_{01}q_{02}+p_{02}q_{01})/\det D\mathcal A$ by reflection.
+When $k=1$ its numerator vanishes and has derivative
+$-2(m^2+b_0^2)/r_*$, as required.
+\end{proof}
+
+\section{Minor segments: a zero of the twist}
+This section is needed only for $\pi/2<\beta<\pi$.
+For the same half-return, allow the first duration to change
+by $RW\epsilon$ from $u$, with a compensating change in the
+middle. Put $a_0=-c>0$. The first sector ends at the parameter
+$v$ given by
+\[
+ f(v)=f(P)-\frac{f(t)-f(l)+2\epsilon}{1+d_0},
+ \qquad \eta=v-l .
+\]
+Now the middle flow is horizontal. The half-return coordinates,
+equal to the negative vertical coordinate scaled by $2s/(RW)$
+and shifted by $-1$, and the horizontal coordinate scaled by
+$2/(RW)$ respectively, are
+\begin{equation}\label{Amin}
+ \begin{split}
+ K_1&=(1+d_0)(1-s^2\eta^2)-1,\\
+ T_1&=d_0l/s+(1+d_0)(2\eta/s+a_0\eta^2)+4s\epsilon .
+ \end{split}
+\end{equation}
+Indeed at the first switch the Cartesian position divided by
+$RW(1+d_0)/2$ is
+$(c(1-v^2)+2sv,-s(1-v^2)+2cv)$; the subsequent translation
+gives \eqref{Amin}. The input $a$ needs no displacement at
+first order in $\epsilon$.
+
+\begin{lemma}\label{exception}
+There is precisely one minor segment with $\mathcal B(\Pp_u)=0$.
+There $u$ is irrational, and the derivative of the centered
+twist with respect to $\tau$ is nonzero.
+\end{lemma}
+\begin{proof}
+Here $k^2=(17t^2-1)/(7t^2+1)$ by \eqref{minor}. Put $w=t^2$.
+In coordinates \eqref{coord} the computation gives
+\[
+ \mathcal B(\Pp_u)=
+ \frac{k\,P_9(w)}{48w(w+1)^5(7w+1)(17w-1)^2},
+\quad
+\left.\frac{d\mathcal B}{d\epsilon}\right|_0=
+ \frac{-8kt^3 P_{12}(w)}
+ {9(w+1)^{10}(7w+1)^2(17w-1)^3}.
+\]
+The coefficient lists in increasing order, broken across
+lines, are
+\[
+\begin{array}{rl}
+P_9:\ &3,-135,1664,-4376,-99090,-143630,-446824,\\
+ &2284416,-3830281,1451821;\\
+P_{12}:\ &135,-6254,91312,33654,-3875721,6951540,74891448,\\
+ &249346092,865250373,-2118384486,2687482072,\\
+ &-5894388290,4099053693.
+\end{array}
+\]
+
+We detail the derivative convention and reproduction. Work
+modulo $\epsilon^2$, to degree three in $x,y$. At $\epsilon=0$
+put $g=f(P)-f(t)+(f(t)-f(l))d_0/(1+d_0)$. Starting with
+$\eta=s^2g$ substitute
+$\eta\leftarrow s^2(g-l\eta^2-\eta^3/3)$ twice.
+To the resulting \eqref{Amin} at zero add respectively
+\[
+ \epsilon\frac{4s^2\eta}{1+(l+\eta)^2},
+ \qquad
+ 4\epsilon\left(s-\frac{1/s+a_0\eta}{1+(l+\eta)^2}\right).
+\]
+These follow by implicit differentiation of $f$.
+For $\mathcal A_1=\left(\begin{smallmatrix}p&r\\m&n\end{smallmatrix}\right)$
+the rotation normalization requires $pm=-rn$. Thus multiply
+the input $y$ by
+$1+\tfrac12\epsilon\,\partial_\epsilon
+\log(-pm/(rn))|_0$ and recompute $\mathcal A_1$; this is the
+normalization used for the derivative. Set
+$C=(pn+rm)/\det \mathcal A_1$, $S=2pm/\det \mathcal A_1$. Use \eqref{jet}
+with the rotation of cosine $C$ and sine $S$, and \eqref{tw}
+with $S/(1+C)$ in place of $k$, reducing $k^2$ by the
+relation above. This gives both displayed lists. The
+nonvanishing of the derivative at a zero does not depend
+on a smooth area normalization.
+
+The coefficients of $P_9(1+x)$ have just one sign change.
+Since $P_9(3/2)<0<P_9(2)$, there is one root $w>1$.
+All coefficients of $P_{12}(1+x)$ other than the constant
+$-33554432$ are positive, the linear coefficient being
+$1296039936$. Thus $P_{12}>0$ at that root. The leading
+coefficient of $P_9$ is nonzero modulo $17$ and the polynomial
+has no root among the $17$ residues. This rules out rational
+$w$, hence also rational $u$ by \eqref{minor}.
+\end{proof}
+
+\section{Uniform islands from a small twist}
+
+We return to both cases. Let $\theta_q,b_q$ be the angle and
+coefficient \eqref{tw} for the centered $\widehat P_q$, in
+smoothly varying linear rotation coordinates. For all sufficiently
+large selected $q$ the fixed point is elliptic. All limits and
+derivatives of $b_q$ used below are of the smooth jet function
+\eqref{tw}; in particular this function has no pole at
+$\theta=\pi/2$. The coordinate choice can be made by smoothly
+choosing one nonzero basis vector and taking for the other
+its image by $(L_q-\cos\theta_q I)/\sin\theta_q$, with $L_q$
+the differential. The area factor may equally be adjusted to a
+given smooth choice.
+
+In the major case $|b_q|$ is bounded away from zero by
+Lemma~\ref{twist}. Even if $\sigma=1$, \eqref{first} and
+Lemma~\ref{twist} give $|e^{4i\theta_q}-1|\asymp h$ provided
+$d$ stays away from zero. In the minor case there is no resonance
+of orders one to five. Except at the cut in Lemma~\ref{exception},
+$|b_q|$ is again bounded away from zero. At that cut,
+\eqref{first} gives
+\[
+            b_q=h(1-d)\gamma+O(h^2),\qquad \gamma\ne0,
+\]
+where $\gamma$ is the derivative in $\tau$ there. Indeed the
+centered jet depends smoothly on a map near $\Pp_u$, since
+$I-L$ is invertible. Keep $d$ a fixed distance from $1$ at this
+cut, so $|b_q|\asymp h$.
+
+\paragraph{Period selection.}
+In the strict major case at $\sigma=1$, $u$ is irrational too.
+Indeed $B=(1+t^2)^2/(4t)$ there, so rational
+$u=2tf(t)/(1+t^2)^2$ would make $t$ and $B$ algebraic.
+But $B-f(t)=\arctan((1-t)/(1+t))$ is then nonzero algebraic
+with the exponential of $2i$ times it algebraic, contradicting
+the Hermite--Lindemann theorem. Thus for rational $u=a_*/b_*$
+in lowest terms we need only avoid boundary hits in
+\eqref{rounding}, as the phases are finite. Among odd $q$
+these hits occur precisely at multiples of $b_*$ when $b_*$
+is odd and $a_*$ is odd for strict major or even for minor;
+otherwise there are none. In particular the semicircle
+works for every sufficiently large odd $q$, and any fraction
+lost is $1/b_*$ with $b_*\ge3$.
+
+For irrational $u$ write $q=2n+1$ and $\xi=qu/2\bmod 1$.
+Only finitely many phase points must be avoided with fixed
+positive margins. Select finitely many disjoint half-open intervals
+whose closures avoid these points and whose total length exceeds
+$1-\epsilon$, each with length $\ell=\{M u\}$ for some positive
+integer $M$ (braces denote fractional part). This is possible
+by density. Select the $q$ with phase in their union.
+For each interval $[a_*,a_*+\ell)$ the centered indicator is
+$\{\xi-a_*-\ell\}-\{\xi-a_*\}$. Since $\xi$ advances by $u$,
+the sum telescopes with bounded error. Consequently in both
+rational and irrational cases the selected $q$ have count
+$\delta T+O(1)$ up to $T$, with relative density $2\delta$
+among odd periods as asserted. A finite initial discard makes
+no difference. Finally $u$ increases strictly on the strict
+major interval by $u=f(t)/(2(f(t)+\pi/4-\arctan t))$, and
+decreases strictly on the minor interval by \eqref{minor};
+only countably many cuts have rational $u$.
+
+\paragraph{Normalization.}
+
+Use centered variables scaled by $h$, so a fixed small disk is
+inside the genuine domain of Lemma~\ref{genuine}. In analytic
+area coordinates on a smaller fixed disk the return now reads
+\begin{equation}\label{small}
+ U_q(z)=e^{i(\theta_q+h^p \nu_q|z|^2)}z+O(h^{p+1}),
+ \qquad 0<\nu_*\le|\nu_q|\le \nu^*<\infty ,
+\end{equation}
+where $p=2$ normally, $p=3$ at the exceptional minor cut,
+and $\nu_q=h^{2-p}b_q$. The remainder is uniform on a
+fixed complex neighborhood (complexifying both real variables).
+
+Here are details of this finite-order normalization. Before the
+$h$ scaling, remove quadratic terms by a bounded area-preserving
+change tangent to the identity. At degree three keep the radial
+twist, removing all other terms unless $\theta=\pi/2$; in the
+latter case temporarily keep $\bar z^3$ as well. At the
+exceptional minor cut also remove degree four. To see these
+steps directly, factor off the rotation, including any lower-order
+radial angle already normalized. The first unmatched homogeneous
+term of degree $j$ is divergence-free by the determinant condition,
+hence is the Hamiltonian field of a real homogeneous polynomial
+of degree $j+1$. Conjugate by a time-one map of a field of that
+type. On a Hamiltonian monomial $z^a\bar z^{j+1-a}$ the equation
+is scalar with divisor $1-e^{i(2a-j-1)\theta_q}$, up to sign,
+by subtracting the rotated polynomial. Pair conjugate monomials.
+The zero harmonic at degree three is exactly the radial angle;
+there is no zero harmonic at degrees two or four. All divisors
+used so far are uniformly separated from zero. The only deferred
+pair is frequency four at degree three. In the scaled coordinates
+its field has size $O(h^2)$, so the divisor of order $h$ requires
+a field of size only $O(h)$. Its time-one map cancels that pair
+with $O(h^3)$ remainder: it commutes with the rotation up to
+$O(h^2)$ since the rotated field differs by $O(h^2)$, and the
+difference of the two flow maps differs from the difference
+of their fields by $O(h^3)$ by Taylor expansion on a smaller
+disk. Interactions with the retained twist are also $O(h^3)$.
+This proves \eqref{small}, with coordinate changes and inverses
+uniformly Lipschitz on a fixed smaller disk.
+
+For clarity we give the invariant-curve argument including the
+measure issue. This is the usual analytic twist mechanism of
+Moser \cite{M}, with a moving frame as in \cite{dlL}.
+Put $m=q^p$. On every compact subannulus of the fixed small
+disk in variables $(x,r)=(\arg z,|z|^2)$,
+\begin{equation}\label{power}
+       G_q=U_q^m:(x,r)\longmapsto
+          (x+m\theta_q+\nu_q r,r)+O(h).
+\end{equation}
+Indeed after removing the rigid rotation at each step, the
+integrable steps have derivative $I+O(1/m)$ and the errors are
+$O(h/m)$. The integrable trajectory up to $m$ stays on a fixed
+complex strip when started in a suitably smaller one; the summed
+errors are $O(h)$ there. On the real disk the radial errors
+are also $O(h)$ in total, so the maps are area preserving and
+injective on disks containing the subannuli, fixing zero.
+
+\begin{lemma}\label{kam}
+Under \eqref{power}, analytic circles on which $G_q$ is
+analytically conjugate to an irrational rotation fill all but
+$o(1)$ area of any such compact subannulus.
+\end{lemma}
+
+\begin{proof}
+Write $G=G_q$, $\rho=m\theta_q$ modulo $2\pi$, $\nu=\nu_q$,
+and fix $\kappa>0$ small. Use parameters $r_0$ in the action
+interval, with $\omega=\rho+\nu r_0$ satisfying
+\[
+             |e^{in\omega}-1|\ge\kappa |n|^{-2}
+                 \quad(0\ne n\in\Z).
+\]
+The excluded length is $O(\kappa)$ by summing the individual
+bounds, uniformly since $|\nu|$ stays between positive constants.
+On the retained compact set use the norm given by the supremum
+on a common angular strip plus the Lipschitz seminorm in $r_0$.
+All corrections below are periodic in angle. In this norm the
+zero-mean equation
+$w-w_+=f$, $w_+(\theta)=w(\theta+\omega)$, with zero-mean
+$f$, has a zero-mean solution bounded by
+$C_\kappa \epsilon^{-6}\|f\|$ after losing strip width
+$0<\epsilon<1$. Indeed the reciprocal Fourier divisors are
+$O_\kappa(|n|^2)$ with Lipschitz bound $O_\kappa(|n|^5)$,
+and one sums with the exponential loss. A derivative or a
+translation by $\omega$ costs at most $C\epsilon^{-1}$ in
+these norms.
+
+Start with $K(\theta)=(\theta,r_0)$, $c_0=0$, and iterate to
+solve $E=G(K)-K_+-(0,c_0)=0$. Write $K=(X,Y)$ and
+$M=(K',(0,1/X'))$ in columns. For embeddings close in two
+derivatives to the initial one, $M$ is unimodular and
+\[
+ M_+^{-1} DG(K)M=
+ \begin{pmatrix}1&A\\0&1\end{pmatrix}+O(E').
+\]
+In fact the first column is $(1,0)^T+M_+^{-1}E'$;
+the determinant is one, and $A$ is the actual upper-right
+entry, close to $\nu$. The frames, their shifts and $A$ are
+bounded in the chosen norm at this stage. Set
+$e=M_+^{-1}E$. Solve for the correction $M(u,v)$ and scalar
+increment $\Delta$ from
+\[
+ v-v_+=-e_2+X'_+\Delta,\qquad
+ u-u_+=-e_1-Av.
+\]
+Take $\Delta$ to be the mean of $e_2$ since the mean of $X'_+$
+is one. Fix the free mean of $v$ to make the second right side
+have mean zero, using $|\langle A\rangle|$ bounded away from zero.
+
+The updated $K+M(u,v)$ and $c_0+\Delta$ have corrections of
+size at most $C_\kappa\epsilon^{-14}\|E\|$ including two
+derivatives, and new defect at most
+$C_\kappa\epsilon^{-30}\|E\|^2$ on narrowing by $5\epsilon$.
+Indeed there are two Fourier solves and two derivatives;
+the uncancelled terms are the frame error times the correction
+and the quadratic Taylor remainder. All composition derivatives
+are bounded on interior strips by \eqref{power}. Taking geometric
+losses $\epsilon=\epsilon_0 2^{-j}$ with $10\epsilon_0$ below
+the initial strip width gives convergence: the initial defect
+is $O(h)$, so the quadratic recursion decays doubly exponentially
+for fixed $\kappa$ and sufficiently small $h$. This keeps the
+embeddings in the chosen neighborhoods and close in two derivatives.
+In the limit $c_0=0$: otherwise the graph and its image differ
+by a nonzero vertical translation, impossible by area preservation
+on their interiors around zero. Finally the embeddings together
+are a Lipschitz perturbation of $(\theta,r_0)$ by $o(1)$ in
+Lipschitz norm, so the area loss is $O(\kappa)+o(1)$ (the area
+element is constant in these variables). Boundary leakage is
+$o(1)$. Let $\kappa$ decrease to zero.
+\end{proof}
+
+Each such circle is also invariant under $U_q$. Its image under
+$U_q$ is another circle with the same minimal dynamics for
+$G_q$, by commutation. They intersect since their enclosed
+areas agree and both surround zero; minimality gives equality.
+The action-angle estimates allow the circles to be taken
+arbitrarily close to a fixed outer circle in the small disk.
+Choosing one as boundary and using Lemma~\ref{kam} on compact
+subannuli inside it gives an invariant disk containing a fixed
+smaller disk and filled up to relative area $1-o(1)$.
+Here one can take a sequence of subannuli exhausting the chosen
+radius and pass diagonally. These circles also carry quasiperiodic
+dynamics for $U_q$, since in the conjugacy for the power, a
+commuting circle homeomorphism is a rotation.
+
+\section{Counting genuine disjoint islands}
+In physical coordinates the initial islands just constructed
+can be confined to arbitrarily small fixed disks about
+\[
+             Jz_q=(qR,-1)+O(1/q)
+\]
+in the $J$-rotated plane, and each contains a fixed smaller
+disk. Indeed the two scale factors $h$ from the physical
+coordinates and from \eqref{small} cancel, with uniformly
+bounded changes and inverses. All their images through step
+$q$ lie in an annulus of radii comparable to $q$ by
+\eqref{nodes} and Lemma~\ref{genuine}; they likewise contain
+fixed disks around their centers. The lower inclusion follows
+also by lifting short segments up to the first exit with
+the uniform inverse bound.
+
+For large $q$ the intermediate centers
+$JF^j z_q$, $1\le j<q$, stay a uniform positive distance from
+the ray $\{(x,-1):x>0\}$. Otherwise \eqref{nodes} and the
+nonvanishing angular speed of $X$ force bounded $j$ with
+even parity or bounded $q-j$ with odd $j$. For fixed such
+$j>0$, the vertical coordinate is $-1-jW+O(h)$ by
+\eqref{nodes}. For fixed positive $i=q-j$ with $i$ even
+it is $-1+iW+O(h)$, using the final field. Both contradict
+approach to the ray. Thus all intermediate disks miss all
+initial ones by choosing the initial size sufficiently small;
+the initial ones themselves are separated by the spacing of
+the $qR$. The regular outer map is injective, the reverse
+support construction giving the inverse. Cancelling common
+iterates proves disjointness of \emph{all} the disks, and
+also least period $q$ of the centers. The return dynamics and
+area fractions are transported to each by conjugacy and area
+preservation.
+
+\paragraph{Uniform counting.}
+In the $J$-rotated plane consider the two maps from the wedge
+$0<y<Q$ given by
+\[
+              (Q,y)\longmapsto\pm QX(y/Q).
+\]
+They map bijectively onto the lower and upper half-planes
+respectively, since the angle runs strictly from $0$ to $-\pi$.
+Their absolute Jacobian is $|\det(X,X')|=E$. The two derivative
+columns $X-(y/Q)X'$ and $X'$ are bounded, so the maps and
+inverses are Lipschitz by convexity of the domains.
+
+Write $q_n$ for the selected periods in increasing order by
+$q_n=n/\delta+O(1)$. For even or odd $j$ respectively use the
+plus or minus map on $(q_n,j+1/2)$ in the wedge. By
+\eqref{nodes} their images are within bounded distance of
+the corresponding centers. The points in the parameter wedge
+are a bounded perturbation of the rectangular grid
+\[
+          (n/\delta,2i+\rho),\qquad
+          \rho=1/2\ \text{or}\ 3/2,\qquad i,n\in\Z,
+\]
+cut by the wedge, with a possible mismatch only within bounded
+distance of its boundary. To count in any disk of radius $L$,
+pull back its intersection with each half-plane. These preimages
+have boundary of length $O(L)$ uniformly in the disk center:
+use the inverse Lipschitz bounds on the circular arcs and the
+possible diameter or chord. The maps and inverses extend
+continuously to the respective closures. Each discrepancy from
+moving grid points or changing the wedge cutoff costs $O(L+1)$
+points, by covering a fixed-width neighborhood of the preimage
+boundary by $O(L+1)$ bounded boxes. For the final bounded
+displacement in physical coordinates one can first enlarge
+and shrink the test disk by a fixed radius. Tiling the interior
+by grid cells of area $2/\delta$ and adding the two half-planes
+now gives
+\[
+      \#\{\text{centers in the disk}\}
+            =\frac{\delta}{2E}\pi L^2+O(L+1).
+\]
+Separation follows from the common inradius, and relative
+density from the uniform estimate.
+
+Choose the initial invariant disks with boundary approaching a
+fixed small action $|z|^2=r_*$ in the normalized variables,
+as above, using linear coordinates converging to \eqref{coord}.
+Then each physical area is $m+o(1)$,
+$m=\pi r_* R^2 k/t$, by area preservation and cancellation of
+the two scale changes. Use measurable families of circles from
+the compact parameter sets in Lemma~\ref{kam}; their area per
+island also tends to $m$. All diameters are uniformly bounded.
+Thus the contribution near an observation boundary costs
+$O(L+1)$ by the counting estimate. The finitely many small
+periods contribute $O(1)$ for any fixed cutoff, and the
+per-island area errors for the remaining periods are uniformly
+small as the cutoff grows. The two uniform area densities
+therefore exist and equal $\delta m/(2E)$. This proves
+Theorem~\ref{main}.
+
+\section{All large odd periods: the grazing test}\label{allodd}
+
+The uniform inradius in Theorem~\ref{main} required a choice
+of periods. Dropping this uniformity removes the arithmetic
+restriction altogether.
+\begin{theorem}\label{odd}
+For every cut, \emph{every sufficiently large odd integer} is the
+least period of a regular elliptic point with an elliptic island.
+The islands can be selected disjointly, with relative area of
+invariant circles tending to one as in Theorem~\ref{main}.
+For almost every cut, for each $\epsilon>0$ they can be taken
+to contain Euclidean disks of radii at least
+$c_{\beta,\epsilon} q^{-1-\epsilon}$ throughout each cycle.
+\end{theorem}
+We prove the result in the remaining sections. The arithmetic
+finiteness arguments are not effective. Exclude the semicircle,
+already proved. Throughout the branch and grazing analysis, we
+can work locally uniformly on compact subintervals of either
+strict case. The trial maps, their local fixed points and
+\eqref{nodes} still apply for $|qu-N|\le4$, before testing the
+word. Indeed, at most a bounded number of steps use the wrong
+field, with difference $O(h)$ there, so each new local error
+is $O(h^2)$. These points and midpoints are real analytic in
+$\beta$ for fixed $q,N$, with first two derivatives bounded
+uniformly. To see this, continue in the parameter on a common
+small complex disk: each step has parameter variation bounded
+by $Ch$ times the parameter change, so the same tube estimate
+works. The implicit fixed point extends to a smaller uniform
+parameter disk by contraction, as $I-L$ is uniformly invertible.
+Only the central parameter needs to obey the rounding bound for
+this argument.
+
+Let $S(x,y)=(-x,y)$. Remove the last disk step of the trial
+word, calling the remaining product $Z$. Its reversal is obtained
+by interchanging $V,U$. Since $S$ conjugates each step into the
+inverse of its switched step, $SZS=Z^{-1}$. If $\D_h Z x_0=-x_0$,
+then $x_0'=S Z x_0=-\D_h S x_0$ is another solution tending to $a$,
+so $x_0'=x_0$ by local uniqueness. Thus the trial nodes and
+midpoints satisfy
+\[
+     x_{q-1-j}=S x_j,\qquad m_{q-2-j}=S m_j,\qquad
+     m_j=(x_j+x_{j+1})/2.
+\]
+In particular $(x_0)_2=-h$, since $-\D_h S x_0=x_0$ near $a$.
+
+Only phases within, say, $1/4$ of a window endpoint need new
+branch tests. Write $N$ even, $d=qu-N$, $|d-d_*|\le1/4$, with
+$d_*=1$ in the strict major case, $d_*=0$ in the minor case.
+Compare this word with the one for $N+2$ in the major case or
+$N-2$ in the minor case. The words differ only at
+$j_*=N+d_*-1$ and its mirror $q-2-j_*$, where our word uses
+a disk and the alternative uses a vertex. All other tests have
+margins at least a constant times $h$ in the required direction.
+Put $g_N=\ell_\beta(m_{j_*})$, with $\ell_\beta$ the signed
+perpendicular distance to the switching line, positive on
+the vertex side. Thus the first word is genuine for $g_N<0$.
+
+The two trial steps at a common input differ by $O(h|g_N|)$
+at this switch, since the fields agree on the ray and the disk
+field has bounded derivative there. The same holds at the mirror
+by reflection. Propagation costs a bounded factor. Hence the
+two trial returns at the first fixed point differ by
+$O(h|g_N|)$, and so do the two fixed points by the uniform
+local inverse bound. In particular, for the alternative word
+$g_{N\pm2}=g_N+O(h|g_N|)$, where this denotes the test at
+the \emph{same} index. The signs agree, so exactly one word
+is genuine unless there is an exact tie, $g_N=0$.
+
+The first-switch expansion from \eqref{nodes} gives
+\[
+  g_N=A(\beta)((N+d_*)h-u(\beta))+O(h^2),\qquad
+  A(\beta)=\ell_\beta(G_1(X(u)))\ne0 .
+\]
+The derivative of the error is $O(h)$ by the uniform second
+derivative bounds and the estimate on a parameter neighborhood
+of length comparable to $h$ (apply a difference quotient).
+Thus $g_N'=-A u'+O(h)$ is bounded away from zero by the formulas
+for $u$. Each tie is isolated. In fact $t=\tan(\beta/2)$ must
+then be algebraic. The trial equations, fixed point and tie
+test are semialgebraic over $\mathbb Q$: $c,s$ are rational
+in $t$, and the disk steps use rational operations and square
+roots only. Restricting to a small rational box around the
+isolated solution and projecting to the $t$ coordinate proves
+the assertion by real quantifier elimination.
+
+The derivative estimate also shows that for a.e.\ cut, for
+any $\epsilon>0$,
+$|g_N|\ge q^{-2-\epsilon}$ eventually in the indicated phase
+ranges. Indeed there are $O(q)$ choices of $N$ and the total
+parameter length at each $q$ is $O(q^{-1-\epsilon})$ for
+the complementary event. Apply Borel--Cantelli and take a
+countable exhaustion in the parameter and $\epsilon$.
+A non-tied branch has genuine scaled radius at least a
+constant times $\min(h,|g_N|)$ by the partial derivative bounds,
+or a constant times $h$ away from the switching phases.
+
+\section{Algebraic rigidity of a tied orbit}
+
+Fix a cut with ties for arbitrarily large $q$, so $t$ is
+algebraic. Use Cartesian coordinates rotated by $\beta$ and
+multiplied by $q$. In these coordinates the first vertex step
+is translation by $-2i$ (we identify the plane with $\mathbb C$)
+and the first $N$ steps are $N/2$ vertex--disk pairs.
+Let $w$ be the vector at step $N$ in these coordinates.
+In the strict major case the next disk step is tied, so
+\[
+   w=\lambda+i,\qquad \lambda=\cot(L/m),\qquad
+   L=\pi/2-\beta,\quad m=q-2N-2 .
+\]
+Indeed the $q-2N-1$ disk steps from $x_N$ to $Sx_N$ turn
+through $2L+2\arctan(1/\lambda)$, with no additional revolution
+by \eqref{nodes}. In the minor case the preceding disk step is tied:
+\[
+   w=e^{i\vartheta}(\lambda-i),\qquad
+   \vartheta=2\beta-\pi,\qquad \lambda=m s/(-c),\quad m=q-2N .
+\]
+Indeed the $q-2N-1$ vertex steps from $x_N$ to $Sx_N$ are
+horizontal in sum in the original coordinates, giving
+$-c\lambda-s=s(q-2N-1)$. In each case $m$ is a positive odd
+integer comparable to $q$, and $\lambda\asymp q$.
+
+\begin{lemma}\label{rigid}
+All Cartesian coordinates in the first $N$ steps and all positive
+square roots $\sqrt{|v|^2-1}$ used to reverse disk steps there
+belong to the real field $\mathbb Q(t,\lambda)$.
+\end{lemma}
+\begin{proof}
+Reverse the pairs starting from $w$. For a vector $v$, one
+backward pair is
+\[
+ v\longmapsto e^{\pm2i\arcsin(1/|v|)}v+2i,
+\]
+with plus sign in the actual orbit. These are exactly the two
+possibilities on allowing either sign of the square root in
+the Cartesian rotation formula. Initially $\operatorname{Im} w\ge1$
+for large $q$. All choices remain real in Cartesian coordinates:
+the rotation moves the vector by distance $2$, so its imaginary
+part after the full pair does not decrease; the squared norm
+does not decrease either, since just before adding $2i$ the
+imaginary part is at least $-1$. All norms thus remain comparable
+to $q$. Every field embedding over $\mathbb Q(t,\lambda)$ yields
+one such sequence. Its endpoint must be $e^{i\beta}(\rho-i)$
+for a real $\rho$, by the initial line condition. Necessarily
+$\rho>0$ by the imaginary part, and $\rho\asymp q$.
+
+In centered coordinates $\chi=v-i=r e^{i\phi}$ define
+\[
+  T(\chi)=\frac{r(1+\cos\phi)}2
+       \big(f(t)-f(\tan(\phi/2))\big).
+\]
+The imaginary part of $\chi$ is nonnegative. The centered pair
+is the symmetric composition of translation by $i$, the signed
+disk step and translation by $i$. On scaling by $1/q$ it differs
+by $O(q^{-3})$ from the time-$2/q$ flow of
+$G_\pm(\chi)=i(1\pm e^{i\phi})$, by symmetric splitting as
+before. On $0\le\phi\le\beta$,
+\[
+ dT(G_+)=-1,\qquad
+ dT(G_-)=\sin\phi\big(f(t)-f(\tan(\phi/2))\big)
+           +\tan^2(\phi/2)\ge0 .
+\]
+Thus an unscaled step changes $T$ by $-2+O(q^{-2})$ for plus,
+and by at least $-O(q^{-2})$ for minus. For the second estimate
+one may use the derivative along the exact minus flow, which
+decreases the angle and stays in $[0,\beta]$. The plus identity
+holds also a little beyond this interval.
+
+At either required endpoint $v=e^{i\beta}(\rho-i)$ the clock
+is $1+O(q^{-1})$ by expansion. Along the actual all-plus orbit
+in reverse, the angles lie in a small enlargement of
+$[0,\beta]$ by \eqref{nodes}, so $T(w-i)=N+1+O(q^{-1})$.
+The initial angle of $w-i$ is between $0$ and $\beta$.
+Inductively after $j$ backward steps the clock is at least
+$N+1-2j+2b_j-O(q^{-1})$, with $b_j$ the number of minus signs.
+It stays positive up to $N/2$, justifying the angular range:
+a step changes the angle by $O(q^{-1})$, the imaginary part
+stays nonnegative, and positive $T$ precludes crossing $\beta$.
+The endpoint value forces $b_{N/2}=0$. Every embedding therefore
+fixes the positive roots and coordinates, proving the lemma
+by separability.
+\end{proof}
+
+\section{Finiteness of ties}
+
+We use Siegel's theorem in its standard function form:
+on a smooth projective curve over a number field, points
+defined over that field where a nonconstant function belongs
+to a fixed finitely generated subring are finite if the function
+has at least three distinct geometric poles, or if the genus
+is at least two \cite[Theorem~1.1]{BI}. We pass to smooth
+projective models, ignoring finitely many exceptional values.
+
+\paragraph{Minor case.}
+Here $\lambda$ belongs to the fixed number field $\mathbb Q(t)$
+and ranges over integer multiples of a fixed nonzero element.
+Set $C=\cos\vartheta,\ S_*=\sin\vartheta$. After the first
+backward pair the vector is
+\[
+   a+ib=(\lambda+i)e^{i\vartheta}+2i .
+\]
+Write $T,U$ for the next two positive disk square roots, both in
+$\mathbb Q(t)$ by Lemma~\ref{rigid}. In these local notations
+\begin{equation}\label{tower}
+ \begin{split}
+ T^2&=a^2+b^2-1=(\lambda+2S_*)^2+4C(1+C),\\
+ U^2&=T^2+4+\frac2i\left(
+    (a+ib)\frac{T+i}{T-i}-(a-ib)\frac{T-i}{T+i}\right).
+ \end{split}
+\end{equation}
+The last line follows by taking the squared norm after rotating
+$a+ib$ through $2\arcsin(1/|a+ib|)$ and adding $2i$, then
+subtracting one.
+
+If $C\ne0$ the first equation is a smooth conic, since
+$C>-1$. The right side of the second has a simple pole at
+$T=i,\ a-ib=0$. Indeed $\lambda$ is a local coordinate there,
+$a-ib$ is a nonconstant linear polynomial in it, and
+$(a+ib)(T+i)/(T-i)=(T+i)^2/(a-ib)$, while the subtracted
+term is regular. Hence the second equation gives a geometrically
+irreducible double cover. At the two points over $\lambda=\infty$
+on the conic, $T\sim\pm\lambda$ and the right side is
+$T^2+O(T)$. Each point therefore splits geometrically in two,
+so $\lambda$ has four poles on this cover. This contradicts
+Siegel's theorem for infinitely many ties.
+
+If $C=0$, $T=\lambda+2$ and
+$U^2=(T+2)^2-16T/(T^2+1)$. Clearing the denominator by
+squaring $(T^2+1)U$ gives the squarefree sextic
+\[
+   (T^2+1)(T^4+4T^3+5T^2-12T+4).
+\]
+The quartic has discriminant $-92672$ and no common root
+with the quadratic. The resulting curve has genus two by
+Riemann--Hurwitz, giving the same contradiction.
+
+\paragraph{Strict major case.}
+After one backward pair from $\lambda+i$, the next disk root
+has square
+\[
+      \lambda^2+4+4\frac{3\lambda^2-1}{\lambda^2+1}
+        =\lambda^2\frac{\lambda^2+17}{\lambda^2+1}.
+\]
+Put $\zeta=e^{2iL/m}$ and $\alpha=e^{2iL}$, so
+$\zeta^m=\alpha$ and $\lambda=i(\zeta+1)/(\zeta-1)$.
+By Lemma~\ref{rigid}, over $K_0=\mathbb Q(t,i)$ we have
+\[
+       9-4(\zeta+\zeta^{-1})=
+           \frac{\lambda^2+17}{\lambda^2+1}
+        \quad\text{a square in }K_0(\zeta).
+\]
+Here $\alpha=-e^{-2i\beta}\in K_0$.
+
+If $\alpha$ is a root of unity, apply the cyclotomic Hilbert
+irreducibility theorem \cite[Theorem~2.1]{Z} to the cover
+$y^2=9-4(x+1/x)$ of the multiplicative group over $K_0$.
+Its pullback by every power map is geometrically irreducible,
+because the right side retains simple nonzero roots.
+The theorem gives irreducible fibers over the cyclotomic closure
+at all but finitely many roots of unity, impossible as $\zeta$
+runs through infinitely many distinct such roots.
+
+Suppose now that $\alpha$ is not torsion. Write
+$K_c=K_0(\mu_\infty)$ and $d=[K_c(\zeta):K_c]$.
+The Galois action over $K_c$ multiplies $\zeta$ by a subgroup
+of the $m$th roots of unity of order $d$. Thus $d\mid m$,
+$\gamma=\zeta^d\in K_c$ and $\gamma^{m/d}=\alpha$.
+We recall why only finitely many such $\gamma$ are possible.
+Choose a positive integer $A_0$ with
+$K_0\cap\mathbb Q(\mu_\infty)\subset\mathbb Q(\mu_{A_0})$,
+and put $A=2A_0$. For $b=m/d$ there is an automorphism
+$\sigma$ of $K_c/K_0$ acting on $\mu_b$ by a unit $u$ with
+$\gcd(u-1,b)\mid A$: take a cyclotomic action congruent
+to $1$ modulo $A_0$, equal locally to $1+p^{v_p(A)}$ at
+primes $p\mid A$ and to $2$ at all other primes.
+For any other automorphism $\tau$, acting by $v$ on $\mu_b$,
+write $\sigma\gamma=\rho\gamma,\ \tau\gamma=\eta\gamma$.
+Commutativity gives $\eta^{u-1}=\rho^{v-1}$.
+Choosing $a(u-1)\equiv A\bmod b$ shows that
+$\gamma^A/\rho^a$ lies in $K_0$ and has $b$th power $\alpha^A$.
+These elements have bounded height and lie in a fixed number
+field, hence form a finite set by Northcott's theorem. As
+$\alpha$ is not torsion, $b$ is bounded. This proves the assertion.
+
+Pass to an infinite subsequence with fixed $\gamma$ and
+$d\to\infty$. The minimal polynomial over $K_0(\gamma)$ is
+$X^d-\gamma$ by the degree over $K_c$. With
+$r=(9+\sqrt{17})/8$ the right side of the square condition
+factors as $-4(\zeta-r)(\zeta-r^{-1})/\zeta$.
+Taking norms to $K_0(\gamma)$ gives a square
+\[
+ 4^d r^d\left(1-(\gamma+\gamma^{-1})r^{-d}+r^{-2d}\right).
+\]
+Thus, adjoining $\sqrt r$ once, we obtain points on the
+smooth conic
+\[
+       y^2=1-(\gamma+\gamma^{-1})x+x^2,\qquad x=r^{-d},
+\]
+where $\gamma\ne\pm1$. The function $x+1/x$ has four
+geometric poles, and its indicated values belong to the
+finitely generated ring $\mathbb Z[r,1/r]$.
+This again contradicts Siegel's theorem.
+We have proved finiteness of ties for every fixed cut.
+
+\section{Exceptional jets and the odd-period conclusion}
+
+We still have to allow the two detunings of Section~6
+to become arbitrarily small. The following arguments use
+either of the two trial words near grazing.
+
+\paragraph{The fourth resonance.}
+Suppose $\sigma=1$. Here $t$ is transcendental:
+if it were algebraic, $B=(1+t^2)^2/(4t)$ would be algebraic,
+contradicting the Hermite--Lindemann argument of Section~6.
+At fixed word, half the trace of the centered trial return
+has nonzero $t$-derivative for all large $q$. Indeed, at this
+parameter the derivative tends to
+\[
+ -\sigma'(t)+u'(t)(m^2+b_0^2)
+ =-\frac{t(5t^{14}+64t^{12}+264t^{10}+447t^8+
+              93t^6-342t^4-18t^2-81)}{27(1+t^2)^5}\ne0
+\]
+with $m,b_0$ as in Lemma~\ref{twist}. To verify the limit,
+compare the conjugated return with $\Pp_\tau$ at fixed
+$\tau=N/q$, to error $O(h^2)$ also in parameter derivative
+by the same analytic tube and splitting estimates. The half
+trace along $\tau=u(t)$ is $1-\sigma$; its partial
+$\tau$-derivative is $-(m^2+b_0^2)$ by that lemma since
+$m r_*=1$. Use $B'=1+t^2-1/(1+t^2)$ before substituting
+$B=(1+t^2)^2/(4t)$. An exact zero of the half trace would
+now be isolated and semialgebraic over $\mathbb Q$, by the
+same argument as in Section~\ref{allodd}, applied also to
+the Cartesian derivatives. Thus the nearby returns do not
+have exact fourth resonance.
+
+\paragraph{The vanishing cubic twist.}
+At the exceptional minor cut of Lemma~\ref{exception}, the
+limiting rotation has no resonance of order at most six
+and the fifth-order radial twist is nonzero. Here are details
+of an exact finite-field verification. Work first with
+$w=t^2$ at the real root of $P_9$. This polynomial is
+irreducible over $\mathbb Q$: modulo $17$ it has degree nine,
+$w^{17^9}=w$ modulo $P_9$, and the inverse of $w^{17^3}-w$
+modulo $P_9$ has coefficient list
+$(-3,5,-8,-6,6,-8,-6,1,3)$ in increasing order.
+These checks by repeated squaring imply irreducibility by
+the finite-field factorization of $X^{17^d}-X$.
+
+Specialize $w=5$ modulo $41$, a root of $P_9$, and extend
+this reduction to $t,k,i$, where $i^2=-1$. At least one
+extension exists by lying over, since the square roots
+are integral over the local ring at the chosen reduction
+($7w+1$ is a unit). All possible signs are covered by
+\[
+   t=\pm13,\qquad k=\pm4,\qquad i=\pm9,\qquad
+   \lambda=\frac{1+ik}{1-ik}\in\{13,19\}.
+\]
+Each of these two values of $\lambda$ has order $40$,
+so all nonresonant divisors through degree five below are
+units and the asserted nonresonance follows too.
+
+Test linearizability through degree five with independent
+variables $z,v=\bar z$. Seek a change $H=(Z,V)$ starting at
+$(z,v)$ and solving
+$\Pp_u H=H\circ\Lambda$ with
+$\Lambda(z,v)=(\lambda z,\lambda^{-1}v)$. At each degree
+$n=2,\ldots,5$ form the degree-$n$ residual before adding
+the degree-$n$ part. In the two components and at each
+monomial $z^a v^b$, divide the residual by
+$\lambda^{a-b}-\lambda^{\pm1}$ to obtain the coefficient to
+add to $H$. When the denominator is zero, record the
+residual and set that coefficient to zero. If a linearization
+existed its free resonant coefficients could be set to zero by
+precomposing with changes commuting with $\Lambda$.
+
+The two degree-three residuals vanish; the degree-five
+residuals at $(a,b)=(3,2)$ in the first component and $(2,3)$
+in the second are
+\[
+ \begin{array}{c|cc}
+   \lambda&\text{first}&\text{second}\\\hline
+    13&24&28\\
+    19&28&24
+ \end{array}
+ \quad\bmod 41.
+\]
+For reproduction without inverse jets, let $(x,y)$ be
+$((Z+V)/2,(Z-V)/(2i))$. Compute $\mathcal A(x,y)$
+by \eqref{Amin} with $\epsilon=0$, using
+\[
+ \rho=1+x+\frac{w_2^2}{2(1+x)}-
+                 \frac{w_2^4}{8(1+3x)}
+\]
+through degree five, and iterate the substitution for $\eta$
+of Section~5 five times from zero. If $(x',y')=(x,y)\circ\Lambda$,
+the needed residual is the degree-$n$ part of
+\[
+  (D\mathcal A(0)\mathcal R)^{-1}
+       \big(\mathcal R\mathcal A(x,y)-\mathcal A(x',-y')\big)
+\]
+converted back to complex coordinates, since the lower
+orders already agree. These operations give the displayed
+table for every choice of signs; in particular all denominators
+in this recipe are units. This rules out linearization through
+degree five in characteristic zero. In the area-preserving
+normal form of Section~6 continued through degree five, the only
+new unavoidable term is the radial angle of order $|z|^4$.
+It must therefore be nonzero since the cubic twist vanishes.
+
+\paragraph{Small islands.}
+For each sufficiently large odd $q$ a genuine elliptic trial
+point exists by the preceding sections. Where the cubic twist
+is nonzero, use the same area normalization through degree
+three, possible since there is no exact fourth resonance.
+For each $q$ we may use an arbitrarily small scale $\rho_q$
+inside the genuine disk. In scaled coordinates the radial angle
+is $\theta_q+b_q\rho_q^2 |z|^2$ with map remainder
+$O_q(\rho_q^3)$. Choose $\rho_q$ so small that
+$\lceil |b_q|^{-1}\rho_q^{-2}\rceil$ iterates give the analogue
+of \eqref{power} with uniform twist and error tending to zero.
+Indeed for fixed $q$ the accumulated analytic error tends
+to zero with $\rho_q$ by the argument of Section~6; take
+it below $1/q$ on a fixed small complex neighborhood.
+All nonlinear changes in the scaled coordinates may likewise
+be made arbitrarily close to the identity.
+
+If the cubic twist vanishes for arbitrarily large $q$, we
+must be at the exceptional minor parameter. Then the fifth
+coefficient $D_q$ is bounded away from zero by convergence
+of the jets just proved. The same argument uses radial angle
+$\theta_q+D_q\rho_q^4 |z|^4$, remainder $O_q(\rho_q^5)$
+and $\lceil |D_q|^{-1}\rho_q^{-4}\rceil$ iterates.
+On compact subannuli the twist derivative with respect to
+action is bounded away from zero. Lemma~\ref{kam} applies
+unchanged there, replacing the affine frequency by this
+quadratic function: only bounded derivatives and a uniform
+lower bound on the absolute first derivative on the chosen
+action interval are used.
+
+For a.e.\ cut neither exceptional parameter is at issue,
+and one can take $\rho_q$ comparable to the lower bound
+for the scaled branch radius in Section~\ref{allodd}, since
+the normalizations are uniform and the limiting cubic twist
+is nonzero. The conversion to physical radius multiplies by
+$q$, proving the claimed inradius. For periods already selected
+by Theorem~\ref{main} retain the original disks, with the final
+outer action chosen sufficiently small. Section~7 proves
+disjointness and least periods for all these disks, needing
+only a small uniform \emph{upper} diameter bound there, not a
+common inradius. This proves Theorem~\ref{odd}.
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{dlL}
+R.~de la Llave, A.~Gonz\'alez, \`A.~Jorba and J.~Villanueva,
+KAM theory without action-angle variables, Nonlinearity
+\textbf{18} (2005), 855--895;
+\href{https://doi.org/10.1088/0951-7715/18/2/020}{doi:10.1088/0951-7715/18/2/020}.
+\bibitem{DF}
+D.~Dolgopyat and B.~Fayad, Unbounded orbits for semicircular
+outer billiard, Ann. Henri Poincar\'e \textbf{10} (2009), 357--375;
+\href{https://math.umd.edu/~dolgop/outer15.pdf}{author preprint}.
+\bibitem{Li}
+Z.~Li, Elliptic islands and zero measure escaping orbit in a
+class of outer billiards, Discrete Contin. Dyn. Syst.
+\textbf{47} (2026), 144--189;
+\href{https://doi.org/10.3934/dcds.2025115}{doi:10.3934/dcds.2025115}.
+Unless otherwise specified, numbering refers to
+\href{https://arxiv.org/abs/2506.18433}{arXiv:2506.18433}.
+\bibitem{M}
+J.~Moser, On invariant curves of area-preserving mappings of
+an annulus, Nachr. Akad. Wiss. G\"ottingen Math.-Phys.
+Kl.~II (1962), 1--20.
+\bibitem{BI}
+Y.~Bilu and M.~Illengo, Effective Siegel's theorem for modular
+curves, \href{https://doi.org/10.1112/blms/bdq130}{doi:10.1112/blms/bdq130};
+theorem numbering as in
+\href{https://arxiv.org/abs/0905.0418}{arXiv:0905.0418}.
+\bibitem{Z}
+U.~Zannier, Hilbert irreducibility above algebraic groups,
+\href{https://doi.org/10.1215/00127094-2010-027}{doi:10.1215/00127094-2010-027};
+theorem numbering as in
+\href{https://arxiv.org/abs/1001.3079}{arXiv:1001.3079}.
+\end{thebibliography}
+\end{document}
