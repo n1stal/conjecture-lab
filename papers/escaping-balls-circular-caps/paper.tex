@@ -1,0 +1,1025 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Escaping balls for circular caps}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Rot}{\mathcal R}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\title{Escaping balls for circular caps}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider outer billiards about a unit disk cut by a line,
+retaining the arc of angle $2\pi-2\beta$.
+For $\beta_*<\beta<\pi$, where $\beta_*\simeq0.25523$,
+outside a set of Hausdorff dimension zero there is an open ball
+escaping to infinity. The images of this ball are disjoint,
+occupy positive area density uniformly in translated disks,
+and escape at an explicit square-root rate in the width norm.
+No orbit can escape faster in that norm.
+This gives a partial answer to questions of Dolgopyat--Fayad and Li.
+We lift finite accelerating cycles of a limiting sawtooth map.
+The order-one-over-radius correction depends on a moving
+switch phase; driving a whole ball to infinity requires controlling
+this correction even when the ball straddles derivative singularities.
+Area preservation makes its radial part have zero angular mean
+at every switch phase. A further cancellation gives
+bi-Lipschitz convergence in a uniformly rotating frame.
+\end{abstract}
+
+\section{The result}
+Write $J$ for counterclockwise rotation through $\pi/2$. For
+$0<\beta<\pi$ put
+\[
+ c=\cos\beta,\quad s=\sin\beta,\quad W=1+c,\qquad
+ K=\{(x,y):x^2+y^2\le1,\ x\le c\}.
+\]
+The outer billiard $F$ takes $z=p-\lambda Jn$ to $2p-z$,
+where $p$ supports $K$ with outward unit normal $n$ and $\lambda>0$.
+We use the map wherever this contact is unique. In particular
+we include the two circle--vertex transitions where the formulas
+agree but the derivative can jump. Reflections interchange the two
+orientation conventions. Write
+\[
+ H(x)=\max_{p\in K}x\cdot p-\min_{p\in K}x\cdot p .
+\]
+This is a norm, not necessarily Euclidean.
+
+Put $t=\tan(\beta/2)$ and $f(t)=t+t^3/3$. Use the parameters
+\begin{equation}\label{pars}
+\begin{array}{c|cc}
+ &B&u\\ \hline
+0<\beta<\pi/2& f(t)+\pi/4-\arctan t&f(t)/(2B)\\[1mm]
+\pi/2<\beta<\pi& (1+t^2)^2(17t^2-1)/(48t^3)&(7t^2+1)/(17t^2-1).
+\end{array}
+\end{equation}
+Call the two cases major and minor, respectively. Set
+\[
+ E=1/B,\qquad R=E/W,\qquad
+ \sigma=s/R,\qquad r=1-\sigma,\qquad
+ \theta=\arccos r,\qquad w=\sin\theta.
+\]
+Let $r_*$ be the root in $(1/2,0.61)$ of
+$8r^4-10r^2+r+2=0$. Let $\beta_*$ be the cut with $r=r_*$:
+$r_*\simeq 0.609155$ and $\beta_*\simeq0.255228$ radians.
+
+\begin{theorem}\label{thm}
+For every $\beta\in(\beta_*,\pi)$ outside a set of Hausdorff
+dimension zero, there is an open Euclidean disk $U$ such that
+$F^k$ is defined on $U$ for every $k\ge0$, and
+\[
+ \lim_{k\to\infty}\frac{H(J F^k z)^2}{k}
+       =\frac{4E^2}{m}\qquad(z\in U)
+ \quad\text{uniformly},\qquad
+ m=\begin{cases}
+ 1& r<0,\\
+ 3&0<r<1/2,\\
+ 9&1/2<r<r_*.
+ \end{cases}
+\]
+The images $F^k U$ are pairwise disjoint, with bounded diameters.
+Their union $\mathcal U$ satisfies
+\[
+ |\mathcal U\cap B(x,L)|=\frac{m|U|}{4E}\pi L^2+O(L+1)
+\]
+uniformly in $x\in\R^2$. Here $|\cdot|$ denotes area.
+\end{theorem}
+
+If derivative singularities are deleted from the domain by convention,
+the conclusion then applies to a full-measure subset of the disk,
+not literally a disk: the deleted iterated curves are null.
+Ambiguous supports on the chord are always avoided.
+Section~\ref{secsharp} proves a matching upper bound on width
+for \emph{every} forward orbit in the three open speed ranges,
+without the arithmetic exclusions.
+
+Dolgopyat and Fayad \cite{DF} proved escape for a semicircle and
+observed the persistence of unbounded orbits for nearby caps;
+Dolgopyat \cite[\S2.4, Corollary~2.9(a)]{D} explicitly states
+infinite measure of escaping orbits for caps of angle near $\pi$.
+Dolgopyat and Fayad ask for generic unboundedness for circular caps in
+\S4, Question~1(a). Li \cite[\S7, Question~2]{Li}
+(Conjecture~7.2 in the journal version) asks for an escaping
+ball outside a resonant family on the
+major side. Our interval covers more than $91\%$ of the length
+of the full parameter interval, but this is neither a result
+for all nonresonant cuts nor a genericity theorem on the full
+interval. The semicircle itself is not used here.
+
+For the major case our limiting cylinder map is the single-step
+model of Li \cite[Lemma~4, (5.4)--(5.5)]{Li}, whose square
+appears in his return, with $C_\beta=2\sigma$.
+Its linear trace is $2-2\sigma=2\cos\theta$.
+Li's Theorem~2 exhibits a sequence of cuts with null escape.
+We omit the spectral resonances $\theta/\pi\in\mathbb Q$.
+For clarity, (5.8) of the cited preprint prints
+$\arcsin(\sqrt{\Delta(1-\Delta)}/2)$, not the eigenangle
+of (5.7) (journal (36) and (35), respectively).
+The formula $\arcsin(\sqrt{\Delta(4-\Delta)}/2)$ after (5.9)
+(journal Proposition~5.5) is consistent on $0<\Delta<2$.
+We can and do
+discard also every cut where this
+printed quantity at $\Delta=C_\beta$ is real and equals $\pi/n$
+for some integer $n\ge 3$. Both exclusions are countable.
+
+The sawtooth map also occurs in Fermi--Ulam dynamics:
+de Simoi and Dolgopyat \cite[\S2, Table~1]{DSD}
+list the numerical accelerator ranges of periods one and three
+used below, and discuss longer cycles and passage from the
+limiting model to escape. Dolgopyat and Fayad \cite[\S3, Lemma~4]{DF}
+use square-root-length blocks and an area cancellation for
+the single quadratic correction in a nonsingular semicircle
+accelerator patch. We follow their strategy, but for the present
+cuts a second phase moves the derivative boundaries through
+the patch. A bound $O(1/q)$ for each turn at distance comparable with $q$
+need not sum. We retain the phase of the first correction, prove
+a flux cancellation even across moving switches, and sum its
+effect by averaging on blocks. The argument applies to any
+interior cycle with a unit increase in the limiting cylinder map.
+
+\section{A turn and its two switching times}
+
+Let $q$ be odd and $h=1/q$. Set $x_j=(-1)^j h JF^j z$.
+A step with contact $p$ satisfies
+\[
+ x_{j+1}=x_j-2h J((-1)^j p),\qquad
+ (x_j+x_{j+1})/2=(-1)^j h\lambda n.
+\]
+Thus the midpoint gives the supporting direction for $(-1)^j K$.
+For a midpoint in the lower half-plane with angle
+$\phi\in(-\pi,0)$ the fields of the midpoint rule are
+\[
+\begin{array}{c|cc}
+ &\text{vertex field}&\text{otherwise}\\ \hline
+ j\ {\rm even}& V=-2J(c,-s)\ \text{if }\phi>-\beta&D(x)=-2Jx/|x|\\
+ j\ {\rm odd}& U_+= 2J(c,s)\ \text{if }\phi<-\pi+\beta&D(x).
+\end{array}
+\]
+The disk rule extends past angle $0$ for odd steps and past $-\pi$
+for even steps. Vertex steps are translations and a disk step
+$\D_h$ is a rotation through $-2\arcsin(h/|x|)$.
+The rules preserve area. At a vertex--disk transition the two
+updates coincide, since their midpoint fields agree on the ray.
+They give a continuous piecewise analytic map there: indeed sending
+a midpoint $b$ to the input $b-h f_j(b)/2$, with $f_j$ its parity
+field, is locally bi-Lipschitz with both Lipschitz constants at
+most $1+Ch$ off the origin and chord ambiguity, on the compact
+patches in question. The same applies to the output. One can
+thus follow the rule through the transition without requiring
+an itinerary constant on the ball.
+
+Write $G_1=(V+D)/2$, $G_3=(D+U_+)/2$ and let $G_2$ be $D$
+in the major case, $(V+U_+)/2=(-2s,0)$ in the minor case.
+The half-plane path for the average of the even and odd rules
+uses $G_1,G_2,G_3$ in order, switching at angles
+$-\delta,-\pi+\delta$, with $\delta=\min(\beta,\pi-\beta)$.
+These fields agree at consecutive switches. They equal $-J\nabla H$
+in their sectors, with $H$ given there by
+\[
+ |x|+(c,-s)\cdot x,\qquad
+ 2|x|\ \text{or}\ -2s x_2,\qquad |x|-(c,s)\cdot x .
+\]
+Let $a=(R,0)$. The trajectory $X(v)$ from $a$ stays on $H=E$
+and reaches $-a$ at time one, switching at $u$ and $1-u$.
+To verify this, $\dot\phi=-E/|X|^2$.
+In the first sector $p=\tan((\phi+\beta)/2)$ gives
+$|X|=E(1+p^2)/2$ and $\dot f(p)=-2/E$.
+The terminal value is $0$ or $-c/s$, respectively.
+The middle sector is a rotation at radius $E/2$ or a translation
+at height $-E/(2s)$, and the last is the reflection in the
+vertical axis of the time-reversed first. This gives \eqref{pars},
+in particular $0<u<1/2$.
+
+For $x$ near $a$ use the first field analytically extended at
+the start, switch continuously at the prescribed angles and
+extend the last field at the end. The time-one map with final
+negation has derivative at $a$ given by
+\[
+ \begin{pmatrix}R&0\\0&W\end{pmatrix}
+ L\begin{pmatrix}R&0\\0&W\end{pmatrix}^{-1},\qquad
+ L=\begin{pmatrix}r&-w^2\\1&r\end{pmatrix}.
+\]
+Indeed the derivative sends $G_1(a)$ to $-G_3(-a)$.
+By homogeneity scaling the start scales the time to the opposite
+point, so it sends $a$ to $a+G_3(-a)$.
+Equivalently one may differentiate the three flows with fixed
+switching times: each switching-time derivative cancels since the
+two vector fields agree. The switches are transverse, so all
+these differentiations are justified also for nearby trajectories.
+
+Use physical section coordinates $b=(\xi,y)$, with
+\[
+  Jz=(R(q+\xi),-1+W y),\qquad
+  (\Xi,Y)=L b.
+\]
+The signed trajectory to compare against starts at
+$a+h(R\xi,W y)$. Its first switch time in step units, and
+the time back from time one to the last switch, are respectively
+$P+O(h)$ and $Q+O(h)$, where
+\begin{equation}\label{switch}
+ P=u q+(1-u)y+u Y,\qquad
+ Q=u q-u y-(1-u)Y .
+\end{equation}
+In fact in the first sector the time to the ray is energy times
+the integral of $(1+\cos(\phi+\beta))^{-2}$ from the ray angle
+to the initial angle. The energy changes by $hE(\xi-\sigma y)+O(h^2)$
+and the upper-limit term contributes $hy+O(h^2)$.
+The reverse-time calculation uses $(\Xi,-Y)$ in place of
+$(\xi,y)$ by reflection, giving the second formula.
+
+\section{A uniform correction through the joins}
+
+Write $T_q b$ for the coordinates of $F^q z$ using the
+\emph{same} $q$ in the section formula. The strip relevant to the
+turn is $|y|<1$; here \emph{section} just specifies a chart,
+not an assumption about first returns.
+
+\begin{lemma}\label{turn}
+Let $u$ be irrational. On compact subsets of
+$\Omega=\{b:|y|<1,\ |Y|<1\}$, for large odd $q$ the map is
+defined and has the expansion
+\begin{equation}\label{exp}
+ T_q b=L b + q^{-1} g(\{u q/2\},b)+O(q^{-2}).
+\end{equation}
+The function $g$ is periodic in the first variable (period one)
+and locally Lipschitz in both variables. For each phase $\alpha$,
+$L^{-1}g(\alpha,\cdot)$ has zero divergence in $\Omega$.
+All partial physical maps through time $q$ have uniformly bounded
+local Lipschitz constants, and
+\[
+ J F^j z=(-1)^j q X(j/q)+O(1),\qquad 0\le j\le q .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Midpoints.}
+Let $\widetilde X$ denote the switched path from
+$a+h(R\xi,W y)$ used in \eqref{switch}, with the analytic field
+extensions near the two ends. Let $f_e,f_o$ be the two parity
+fields, likewise extended along this path, and $Z=(f_o-f_e)/4$.
+With $v_j=(j+1/2)h$, one has
+\begin{equation}\label{nodes}
+ x_j=\widetilde X(v_j)+h(-1)^j Z(\widetilde X(v_j))+O(h^2),
+ \quad
+ \frac{x_j+x_{j+1}}2=\widetilde X((j+1)h)+O(h^2).
+\end{equation}
+At the start the predicted node differs from the actual input by
+$O(h^2)$ since $G_1/2+Z=D/2$ there. The midpoints of approximate
+nodes, without their remainder terms, satisfy the displayed estimate
+by centered differences and Lipschitz continuity. Away from the two
+switches the increment between approximate nodes is
+$h(G-2(-1)^j Z)$ evaluated at the central time up to $O(h^3)$,
+where $G$ is the averaged field. This is precisely the midpoint
+step to that order. On a bounded number of intervals within $O(h)$
+of a switch, Lipschitz continuity alone gives residual $O(h^2)$.
+Summing using the $1+Ch$ stability factors proves \eqref{nodes}.
+All estimates can first be made on extended fields: a fixed
+tube about the central path avoids the origin and contains the
+approximate and hence the discrete trajectories for $h$ small.
+
+At the first even midpoint the vertical component is
+$hW(y-1)+O(h^2)$. At the last odd midpoint
+($j=q-2$) it is $-h W(1+Y)+O(h^2)$, using
+$\widetilde X(1)=-a-h(R\Xi,WY)+O(h^2)$. They lie strictly
+on the prescribed side of the chord ambiguity. Near the ends
+the remaining same-parity midpoints are farther inside by
+monotonicity of the angle, while the opposite parity uses the
+extended disk rule. Thus the iterates are genuine, including
+at the two interior joins. At time $q$ use
+$G_3/2-Z=D/2$ and the sign change to obtain $T_q b=L b+O(h)$.
+The stability factors give the asserted uniform partial bounds.
+
+\emph{Rounding.}
+In time order write $D,V,U_+$ also for the three steps.
+With even integers $N,M$, the possible words are
+\[
+\begin{array}{c|ccc}
+ &\text{first}&\text{middle}&\text{last}\\ \hline
+ \text{major}&(VD)^{N/2}&D^{q-N-M}&(U_+D)^{M/2}\\
+ \text{minor}&(VD)^{N/2}&(VU_+)^{(q-N-M-1)/2}D&(U_+D)^{M/2}.
+\end{array}
+\]
+For major caps $N,M$ are respectively the nearest even integers
+to $P,Q$; for minor caps they are the preceding even integers,
+except in both cases that either adjacent choice is possible
+within $Ch$ of a rounding tie. Indeed the even midpoint times
+are odd integers and odd midpoint times even integers in step
+units. In the major case the last $V$ occurs at time $N-1$
+and the first $U_+$ at time $q-M+1$; in the minor case the first
+$U_+$ is at $N+2$ and the last $V$ at $q-M-2$.
+The transverse crossing speed is bounded away from zero. Thus
+\eqref{nodes} gives the rules, including monotonicity of the
+sampled angles of each parity near each switch.
+
+\emph{The coefficient on a fixed word.}
+Write $\Phi_i^v$ for the flow of $G_i$ at time $v$ and $D^v$
+for the disk flow. For fixed bounded offsets $N-u q,M-u q$,
+the word map, ignoring its support restrictions, has an expansion
+\begin{equation}\label{expword}
+ T_{q,N,M} b=L b+h\,g_0(N-u q,M-u q,b)+O(h^2)
+\end{equation}
+also in one derivative in $b$, with $g_0$ a polynomial of
+degree at most two in all its arguments. Here are details to
+ensure that there is no unaccounted dependence on the integers.
+Conjugate the word in the scaled plane by $D^{h/2}$ (input)
+and $D^{-h/2}$ (output). Since $\D_h=D^h+O(h^3)$, the conjugated
+outside pairs are symmetric splittings up to $O(h^3)$, hence
+agree with $\Phi_i^{2h}$ through degree two in $h$, for $i=1,3$.
+This follows by expanding the composition
+$D^{h/2}\circ(\id+hV)\circ D^{h/2}$ and likewise with $U_+$.
+If their discrepancy from $\Phi_i^{2h}$ is $h^3 C_i+O(h^4)$,
+use instead the time-$2h$ flow of $G_i+h^2 C_i/2$:
+the remaining error is $O(h^4)$ per pair. The disk step
+similarly has a corrected flow at time $h$. In the minor case
+the conjugated middle is exactly
+\[
+ D^{-h/2}\circ\D_h\circ
+ \Phi_2^{\,1-(N+M)h-h}\circ D^{h/2},
+\]
+since the middle pairs are translations.
+These replacements cost $O(h^3)$ in scaled position over the
+whole word, also in one derivative: the fields are analytic
+on a fixed tube about each compact path piece off zero, all step
+derivatives are bounded by $1+Ch$, second derivatives by $Ch$,
+and the bounds sum by the chain rule. The tube is valid for the
+trial word even at an incorrect rounding, by the same estimates
+or by changing a bounded number of steps near the two switches.
+
+The resulting composition, including undoing the conjugation
+and negating the endpoint, is analytic in $h,Nh,Mh$ and the
+scaled input near $(0,u,u,a)$. At $h=0$ the two switching-time derivatives
+vanish there. For the minor middle the additional derivative in
+$h$ at fixed block times also vanishes on this path, since at
+the two switches $D$ takes the respective values $U_+$ and $V$,
+averaging to $G_2$. The input and output disk shifts give exactly
+the $-1$ in the section chart. Taylor expansion to second order,
+followed by division by $h$ in that chart, proves \eqref{expword}.
+
+\emph{Gluing.}
+Away from ties define $g(\alpha,b)$ by the word coefficient
+in \eqref{expword}, rounding \eqref{switch} with $u q$ replaced
+throughout by $2\alpha$. The definition is periodic since the
+offsets are unchanged by $\alpha\mapsto\alpha+1$. At each fixed
+phase the two families of tie lines cross transversely:
+the determinant of the map from $(y,Y)$ to $(P,Q)$ is
+$2u-1\ne0$. We show that the polynomial pieces have matching
+values, not necessarily matching derivatives. The functions
+$h^{-1}(T_q b-Lb)$ are uniformly locally Lipschitz in $b$.
+Indeed they are continuous selections from finitely many
+uniformly Lipschitz maps by \eqref{expword}; the assertion
+follows on line segments by using the pieces (along any segment
+each pair of analytic restrictions either agrees or has isolated
+intersections). Since $\{u q/2\}$ for odd $q$ is dense, take a
+sequence tending to the given phase and pass to the limit first
+at points off all the lines. This proves matching by approaching
+the lines from each chamber. It also proves joint local Lipschitz
+continuity: all pieces are polynomials on a locally finite affine
+partition of the phase--space variables. Points within $Ch$ of
+a tie can be moved $O(h)$ off all such strips at fixed phase,
+so the uniform Lipschitz bounds imply \eqref{exp} there as well.
+
+Finally the genuine word maps have determinant one.
+At every point off the tie lines, use the same dense phases and
+expand the determinant in \eqref{expword} to obtain
+$\tr(L^{-1}D_b g)=0$. By continuity and piecewise smoothness this
+is also the distributional divergence assertion throughout
+$\Omega$. This proves the lemma.
+\end{proof}
+
+\section{Three accelerators}
+
+The cylinder coordinates for the limiting map are
+\[
+ I=(q+1+\xi-\sigma y)/2,\qquad \varphi=(1-y)/2 .
+\]
+Using $L$ and $|Y|<1$ gives
+$\varphi'=\{\varphi-I\}$ and
+$I'=I+2\sigma(\varphi'-1/2)$. A change in the reference odd
+integer $q$ is compensated by the opposite change in $\xi$.
+For a periodic word of $m$ integers $k_i$ with $\sum_i k_i=1$,
+seek limiting section points $b_i=(\xi_i,y_i)$ such that
+\begin{equation}\label{chain}
+ L b_i=b_{i+1}+(2k_{i+1},0),\qquad |y_i|<1
+ \qquad(i\bmod m).
+\end{equation}
+These conditions ensure $b_i\in\Omega$. They are equivalent to
+\[
+ 2r y_i-y_{i-1}-y_{i+1}=2 k_i,\qquad
+ \xi_i=y_{i+1}-r y_i,\qquad |y_i|<1.
+\]
+Thus after $m$ turns the limiting cylinder coordinate $I$
+increases by one, not minus one.
+
+Here are explicit solutions.
+\begin{itemize}
+\item For $r<0$, take $k=(1)$ and $y_0=-1/(1-r)$.
+\item For $0<r<1/2$, take $k=(1,0,0)$ and
+$y=(1-2r,-1,-1)/[(1-r)(1+2r)]$.
+\item For $1/2<r<r_*$, take
+\[
+ k=(1,0,0,0,0,1,-1,1,-1),\qquad
+ y=(p,d,b,b,d,p,e,j,e)
+\]
+where
+\[
+\begin{split}
+ A&=4r^2-2r-1,\qquad C=8r^3-8r^2-2r+3,\qquad
+ D_0=(r-1)(2r+1)(8r^3-6r+1),\\
+ p&=A^2/D_0,\quad d=(2r-1)A/D_0,\quad b=A/D_0,\quad
+ j=(2r-1)C/D_0,\quad e=rj-1 .
+\end{split}
+\]
+Substitution gives the recurrence. On $(1/2,0.61)$ one has
+$-1<A<-0.73$, $0<C<1$, and $0<(2r-1)C<|A|$.
+Also
+\[
+ D_0+A=(2r-1)(8r^4-10r^2+r+2)>0
+\]
+up to the first root (the quartic strictly decreases here).
+Consequently all entries have absolute value less than one.
+\end{itemize}
+
+For completeness, $\sigma=4t B/(1+t^2)^2$ in the major case.
+It increases strictly up to $t=1/\sqrt3$, as both factors
+$t/(1+t^2)^2$ and $B$ do. For $1/\sqrt3\le t<1$ the lower
+bound from $B\ge f(t)$ gives $\sigma\ge 5/6$.
+The upper bound $\sigma<4/3$ for $0<t<1$ follows from
+$\pi/4-\arctan t\le(1-t)/(1+t)$ and $(1+t)^2>3t$.
+In the minor case $\sigma=(17t^2-1)/(12t^2)$.
+These formulas verify the asserted cutoff and $-1<r<1$.
+Indeed $r_*>3/5$ and at $t=7/50$ we have
+$\sigma\ge\pi t/(1+t^2)^2>2/5$, so $\beta_*<0.28<0.09\pi$.
+The two missing intermediate values $r=1/2,0$ are spectral
+resonances.
+
+\section{Uniform confinement}
+
+All norms in the displacement chart
+$z=(\xi-\xi_i,w(y-y_i))$ are Euclidean; in this section $z$
+denotes this displacement rather than a physical point.
+Write $A_0=\operatorname{diag}(1,w)$; $A_0 L A_0^{-1}$ is a
+rotation through $\theta$. Start at label $0$ with any sufficiently
+large odd $q_0$. From each label $i$ use its current odd count $q$
+for a turn, then replace it by $q+2 k_{i+1}$. At label $0$ after
+$n$ cycles the count is $q_n=q_0+2n$.
+The counts within the cycle differ from $q_n$ by fixed integers.
+For displacements in a small fixed disk about zero, the section
+points in a cycle stay in a compact subset of $\Omega$, by
+\eqref{chain} and Lemma~\ref{turn}. At the cycle level we have
+\begin{equation}\label{cycle}
+ z_{n+1}=\Rot z_n+q_n^{-1}G(\alpha_n,z_n)+O(q_n^{-2}),\qquad
+ \alpha_n=\{u q_n/2\},
+\end{equation}
+with $\Rot$ rotation by $m\theta$. Here $G$ is locally Lipschitz,
+periodic in phase, and $\Rot^{-1}G$ has zero spatial divergence
+at every phase. Indeed each correction in \eqref{exp} enters at a
+fixed phase offset, and pulling the sum back by the full linear
+part gives a sum of affine coordinate changes of $L^{-1}g$.
+Explicitly if $B_i=A_0^{-1}\operatorname{Rot}(i\theta)$ then
+that summand is
+$B_i^{-1}L^{-1}g(\alpha_n+\mathrm{const}_i,b_i+B_i z)$.
+The errors in the composition are uniform by Lipschitz continuity.
+
+Put $\Psi(\alpha,z)=z\cdot\Rot^{-1} G(\alpha,z)$. Then
+\begin{equation}\label{action}
+ \frac{|z_{n+1}|^2-|z_n|^2}{2}
+      =q_n^{-1}\Psi(\alpha_n,z_n)+O(q_n^{-2}),\qquad
+ \int_0^{2\pi}\Psi(\alpha,\rho e^{it})\,dt=0 .
+\end{equation}
+The last equality is the flux formula on each centered disk,
+valid also at switches since the field is Lipschitz. No averaging
+in $\alpha$ is needed for this cancellation.
+
+\begin{lemma}\label{freq}
+Outside a set of cuts of Hausdorff dimension zero we have, for
+all integers $(k,\ell)\ne(0,0)$,
+\[
+ \left\| k\frac{m\theta}{2\pi}+\ell u\right\|_{\R/\Z}
+   \ge c_\beta\exp\big(-(|k|+|\ell|)^{1/4}\big),\qquad c_\beta>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The curve $\beta\mapsto(m\theta/(2\pi),u)$ is real analytic
+on each open piece and does not lie in an affine line.
+On the major interval, with each fixed $m$, this follows by
+analytic continuation towards zero where $\theta$ has order
+$\sqrt\beta$ and $u$ order $\beta$. On the minor interval
+$u=2/\sigma-1$ with $\sigma=1-\cos\theta$. Thus the determinant
+of the first and second derivatives vanishes only at a countable
+set of parameters. Exhaust the remainder by countably many
+compact subintervals with the determinant bounded away from zero.
+On each interval and in each unit frequency direction the first or
+second projected derivative is bounded away from zero locally,
+with a uniform lower bound. Compactness and bounded third derivatives
+allow subdivision into a uniformly bounded number of pieces
+with one of the two bounds holding on each piece.
+For a frequency of size $N=|k|+|\ell|$ and one integer target,
+the set of errors less than $e^{-N^{1/4}}$ is covered by a bounded
+number of intervals of length $O(e^{-N^{1/4}/2})$:
+use monotonicity or split a strictly convex or concave function
+at its extremum and use the second derivative bound.
+There are $O(N^2)$ choices including the target. These covers
+are summable in every positive Hausdorff exponent.
+Remove also countably many exact resonances; decreasing $c_\beta$
+for the finitely many remaining small divisors proves the lemma.
+\end{proof}
+
+Fix a cut obeying Lemma~\ref{freq}. In particular $u$ is
+irrational, so all previous expansions apply.
+Take a fixed small disk of displacements on which \eqref{cycle}
+is valid. For $Q\le q_n<2Q$, partition any initial segment of
+these indices into blocks of length $M=\lfloor\sqrt Q\rfloor$
+with possibly a shorter last block. On a full block starting at
+$n$, iterating \eqref{cycle} gives
+$z_{n+j}=\Rot^j z_n+O(M/Q)$ by orthogonality as long as the
+orbit is in the disk. Replace $z_{n+j}$ by this rotation and
+$q_{n+j}^{-1}$ by $q_n^{-1}$ in \eqref{action}.
+The cost on all blocks is $O(M/Q)$, including the incomplete
+block estimated trivially and the second-order remainders.
+
+At any fixed radius in the disk the function
+$(\alpha,t)\mapsto\Psi(\alpha,\rho e^{2\pi it})$ has a uniform
+Lipschitz bound and zero mean. Approximate it by its product
+Fej\'er polynomial of degree $K=\lfloor(\log Q)^2\rfloor$ in
+each angle. The uniform error is $O(\log(K+1)/K)$ by integrating
+the distance against the Fej\'er kernel, bounded by
+$C\min(K,1/(K\|t\|^2))$. The constant term vanishes and the
+other coefficients are bounded. A geometric sum along the
+translation by $(u,m\theta/(2\pi))$ bounds the full block
+average in absolute value by
+\[
+ C_\beta\left(\frac{\log(K+1)}{K}
+       +\frac{K^2\exp((2K)^{1/4})}{M}\right).
+\]
+The same bound times a constant, plus $O(M/Q)$, therefore
+controls the total change of action on the segment. This estimate
+is summable over successive dyadic $Q$ with tail tending to zero.
+Starting within half the disk radius and taking $q_0$ large
+enough, a first exit would contradict the estimate through its
+last step. This confines the whole disk of starting displacements
+forever. In fact each action has a limit.
+
+\section{Escape, wandering and density}
+
+Return to physical coordinates and choose a small open Euclidean
+disk $U$ in the initial patch just proved to be confined.
+At every subsequent label $i$ the positions in the section are
+arbitrarily close, on choosing the original displacement disk
+small and then $q_0$ large, to
+\[
+ (R(q+\xi_i),-1+W y_i)
+\]
+in $J$-coordinates. These reference centers are uniformly
+separated. For the same label their first coordinates are
+spaced by $2R$. For distinct labels coincidence modulo this
+spacing would give a return before $m$ steps on the quotient
+$I\bmod1$, $\varphi\bmod1$ of the limiting map. The least
+period then divides $m$ properly; by integer translation
+equivariance the total drift $1$ would be divisible by
+the number of repeats of this least period, a contradiction.
+
+Intermediate iterates within a turn cannot lie in $U$. In fact
+they miss the whole strip
+\[
+ (Jz)_1>0,\qquad -1-W<(Jz)_2<-1+W .
+\]
+Otherwise, along a sequence of unbounded counts $q$ one must have
+$j$ bounded and even, or $q-j$ bounded and even, by the last
+estimate of Lemma~\ref{turn} and the angular speed bounded away
+from zero. For a fixed positive even $j$ the vertical coordinate
+changes from the starting one by $-jW+O(1/q)$, by the first
+pair rule. For a fixed positive even $q-j$ the vertical
+coordinate differs from the final one by $(q-j)W+O(1/q)$,
+by the last pair rule. Both alternatives are impossible since
+the ends stay a fixed positive distance inside the strip.
+All noninitial section visits also miss $U$ by separation.
+
+The forward orbits avoid ambiguous supports. From each image the
+incoming tangent, with reversed support convention, is unique
+since it is not the chord. Thus common iterates can be cancelled:
+the $F^k U$ are pairwise disjoint. Each has area $|U|$ by
+the physical step formulas, and their diameters are uniformly
+bounded by confinement at the sections and Lemma~\ref{turn}.
+Deleting every trajectory meeting a derivative boundary removes
+a null set, since each such curve is null and the maps are
+piecewise area preserving.
+
+During the $n$-th cycle the step index $k$ and width satisfy
+\[
+ k=m n^2+O_{q_0}(n+1),\qquad H(J F^k z)=E(q_0+2n)+O(1).
+\]
+Indeed cycle lengths sum the $m$ counts $q_n+O(1)$ per
+cycle, and Lemma~\ref{turn} together with the Lipschitz,
+even, homogeneous norm $H$ gives the second estimate.
+This proves the escape rate and shows directly its sign.
+
+To count the images, use the wedge $0\le v\le p$ and the
+two maps
+\[
+ (p,v)\longmapsto \pm p X(v/p).
+\]
+They send the wedge bijectively onto the respective closed
+half-planes (with the vertex sent to zero), with absolute
+Jacobian $|\det(X,X')|=E$. They are bi-Lipschitz: the
+derivatives off the vertex are bounded, as are their inverses,
+and we can integrate along line segments on either convex side.
+For each label the counts $p=q$ form a progression of step two.
+For each parity of $v=j$, $0\le j<q$, the image of the resulting
+grid under the corresponding sign is within bounded distance
+of the physical positions in $J$-coordinates. The grid has a
+fundamental rectangle of area four. Omitting the bounded initial
+triangle and one edge of the wedge costs $O(L+1)$ points inside
+any disk of radius $L$. The preimage of the disk intersected
+with a half-plane has boundary length $O(L)$ by the inverse
+Lipschitz bound. Thus boundary rectangles and the bounded
+position errors also cost $O(L+1)$, by covering a fixed-width
+neighborhood of this boundary. Adding both parities and the
+$m$ labels gives $m\pi L^2/(4E)+O(L+1)$ images counted by
+one representative each. Their bounded diameters give the
+same estimate for images contained in, or meeting, the disk.
+Multiplication by $|U|$ proves Theorem~\ref{thm}.
+
+\section{Size and asymptotic shape of the accelerating patches}
+
+Put $\delta_0=\min_i(1-|y_i|)$, $\rho_* = w\delta_0$. Write $\mathrm{dens}_*(A)$ for
+$\liminf_{L\to\infty}\inf_x |A\cap B(x,L)|/(\pi L^2)$.
+
+\begin{theorem}\label{scatter}
+Under the hypotheses of Theorem~\ref{thm}, the set escaping at
+its width speed has
+\[
+  \mathrm{dens}_*\ \ge \frac{m\pi w\delta_0^2}{4}.
+\]
+
+In section displacements, start as in \eqref{cycle} on the closed
+disk $|z_0|\le\rho<\rho_*$, with $q_0$ sufficiently large depending
+on this disk and the cut. There is an area-preserving bi-Lipschitz
+embedding $S_{q_0}$ of the disk into the plane such that
+\[
+   z_n=\Rot^n S_{q_0}(z_0)+o(1)\qquad(n\to\infty)
+\]
+in the Lipschitz norm (supremum plus Lipschitz seminorm).
+Moreover $S_{q_0}\to\id$ in this norm as $q_0\to\infty$.
+\end{theorem}
+
+\begin{proof}
+\emph{The density bound.}
+Every displacement disk of radius $\rho<\rho_*$ at a label
+is carried by the limiting map to that at the next label and is
+strictly admissible at every step. These disks in physical section
+coordinates, at arbitrary labels and odd counts, are disjoint unless
+both labels and counts coincide. At a putative intersection we have
+$Y-Y'=q'-q\in 2\Z$ and $|Y|,|Y'|<1$, so $q=q'$. The next limiting
+section point is then the same in both descriptions, since the
+translation of the new $\xi$ compensates for the relabelling of $q$.
+Iterating recovers identical future counts and hence identical
+cyclic shifts of the word $k$. A proper period is impossible
+since the sum of the integer entries is one. Now choose
+$\rho<\rho'<\rho_*$. Lemma~\ref{turn} and \eqref{cycle} apply on the larger disk
+by compact containment at each of the finitely many labels.
+The same first-exit proof, with the fixed
+gap between $\rho,\rho'$ in place of the half-radius convention,
+confines the smaller disk inside the larger from every sufficiently
+large starting count. The strip argument and the density calculation
+therefore apply to the entire physical starting ellipse of area
+$\pi E\rho^2/w$. Let $\rho$ increase to $\rho_*$.
+
+\paragraph{The phase average is a coboundary up to a constant.}
+With $e_1=(1,0)^t$, put $d=W/(2R^2)$ and
+$\chi(b)=d e_1(y-1)^2$. We claim
+\begin{equation}\label{avgchi}
+ \int_{\T} g(\alpha,b)\,d\alpha=C+L\chi(b)-\chi(Lb)
+\end{equation}
+for a constant vector $C$. Here are details of the second-order
+expansion. Put $S=\mathrm{diag}(R,W)$ and
+\[
+ \Phi(s_1,s_3,x)=-\Phi_3^{s_3}\Phi_2^{1-s_1-s_3}\Phi_1^{s_1}(x).
+\]
+At the true continuous switching times $s_1(x),s_3(x)$
+the two time derivatives vanish, and their mixed derivative
+vanishes as well: the derivative in $s_1$ contains the factor
+$G_1-G_2$ at the first join, zero independently of $s_3$.
+For the conjugated word in Lemma~\ref{turn}, the first-order
+term in $h$ at fixed times is zero in the major case. In the minor
+case its middle contribution before the last flow is
+$D(x_1)/2+D(x_2)/2-G_2$ with $x_1,x_2$ the two joins;
+it vanishes for the true times of every nearby input, because
+the joining rays are fixed and $G_2$ is constant.
+Thus expansion about the true times, with the disk shifts kept
+outside, adds to the chart coefficient only a constant plus
+\[
+ A_1 a_1^2+B_1 a_1 + A_3 a_3^2+B_3 a_3 ,
+ \qquad a_1=N-P,\quad a_3=M-Q .
+\]
+Indeed the time errors are $h a_i+O(h^2)$; the displayed
+quadratic and linear coefficients are respectively the pure
+time Hessians of the leading term (with factor $1/2$) and the
+time gradients of its order-$h$ correction at the reference point,
+after scaling by $S^{-1}$. Terms already of order $h^2$
+in scaled position contribute constants at this order.
+Off ties, with $uq$ replaced by $2\alpha$, the two $a_i$
+separately are uniform on an interval of length two
+under uniform switch phase, so the mean of this expression is
+constant. Independence is not being assumed.
+
+For clarity, the continuously switched part on input $a+hSb$,
+without the endpoint disk shifts, has chart expansion
+\[
+ Lb+h d\big(Le_1 y^2-e_1 Y^2\big)+O(h^2).
+\]
+Indeed the energy divided by $E$ is
+$\lambda=1+h(\xi-\sigma y)+h^2 d y^2+O(h^3)$.
+The point is at signed time $-h y+O(h^3)$ from $\lambda a$
+on the first flow: vertical velocity there is $-W$ and
+vertical acceleration is zero. Its time-one endpoint is
+therefore at signed time $-hY-h^2d y^2+O(h^3)$ from
+$-\lambda a$ on the last flow, by homogeneity. The velocity
+and acceleration there are $(-s,W)$ and $(W/(\lambda R),0)$;
+Taylor expansion and negation yield the formula.
+Undoing the disk conjugation at input takes
+$a+hSb-h(0,1)$ to $a+hSb+h^2 e_1(1/2-Wy)/R+O(h^3)$.
+At the negated output the opposite disk shift adds
+$-h(0,1)+h^2e_1(WY-1/2)/R+O(h^3)$.
+Consequently the nonconstant terms added to the coefficient
+are $-2d Le_1 y+2d e_1Y$. This proves \eqref{avgchi}.
+
+Since $\chi$ is invariant under the integer chart translations,
+summing \eqref{avgchi} along the cycle gives
+\[
+ \int_{\T}G(\alpha,z)\,d\alpha
+   =C'+\Rot K(z)-K(\Rot z),
+ \qquad K(z)=A_0\chi(b_0+A_0^{-1}z).
+\]
+With $R_t$ rotation by $2\pi t$, the rotating-frame field
+\[
+ \mathcal F(\alpha,t,v)=R_{-t}\Rot^{-1}G(\alpha,R_t v)
+\]
+has zero vector average over $\T^2$: the constant averages
+away and the other terms cancel under translation of $t$ by
+$m\theta/(2\pi)$. Thus $v_n=\Rot^{-n}z_n$ evolves by
+\[
+ v_{n+1}=v_n+q_n^{-1}\mathcal F(\alpha_n,nm\theta/(2\pi),v_n)
+          +O(q_n^{-2}).
+\]
+The same dyadic block estimates as for the action, now
+applied componentwise to this bounded Lipschitz field, show
+uniform convergence of $v_n$ and the asserted uniform closeness
+to the identity.
+
+\paragraph{Control in Lipschitz norm.}
+The switching tests during a cycle in the rotating frame are
+finitely many ties
+$2\alpha+c_i+\ell_i(R_t v)=0\bmod 2$ for affine-linear
+data (the constants may absorb the parity of the tie).
+Denote the distance of the closest test to its tie by $D_*$.
+At fixed $v,t$, the set $D_*<\eta$ has phase measure $O(\eta)$,
+uniformly. The single-step rotating-frame maps have derivative
+$\id+O(1/q_n)$ a.e., and the last displayed recurrence
+holds also in one derivative except where $D_*\le C/q_n$.
+These facts follow from the fixed-word expansion with its
+derivative and the rounding error bound: the preceding labels
+change the limiting input by $O(1/q_n)$; outside the stated
+strips every rounded label is locally the prescribed one.
+On the strips we still have the derivative bound on each piece.
+
+On a dyadic block at scale $Q$ use $M=\lfloor\sqrt Q\rfloor$,
+$\eta=(\log Q)^{-3/2}$ and degree $K_1=\lfloor(\log Q)^3\rfloor$.
+The derivative $D_v\mathcal F$ has zero mean at each $v$ by
+differentiation under the integral, since ties have measure zero.
+Multiply it by a piecewise linear cutoff in $D_*$ equal to zero
+up to $\eta$ and one beyond $2\eta$. The resulting matrix is
+bounded and Lipschitz in the angles with bound $O(1/\eta)$,
+by the finite polynomial pieces, and its mean is $O(\eta)$.
+Majorize the indicator of $D_*\le\eta$ by the complementary
+cutoff. The same Fej\'er estimate bounds both the proportion of
+bad steps and the norm of the mean derivative at fixed $v$
+over any full block by
+\[
+ B_Q=O_\beta\left(
+  \eta+\frac{\log(K_1+1)}{\eta K_1}
+     +K_1^2 e^{(2K_1)^{1/4}}/M\right).
+\]
+The uncut derivative may be assigned arbitrary bounded values
+at ties. This bound is summable over dyadic $Q$.
+
+During the block the argument moves by $O(M/Q)=o(\eta)$.
+Off the bad steps the derivative follows the same limiting
+pieces as at the frozen argument, at cost $O(M/Q)$ inside
+the first-order term. On bad steps use the uniform $O(1/Q)$
+bound for the perturbation of the identity derivative.
+Expanding the product of the $M$ derivatives and replacing
+the denominators by the first one costs $O((M/Q)^2)$.
+It follows that the block map differs from the identity
+in Lipschitz seminorm by $O((M/Q)(B_Q+M/Q))$. Here one may
+work on a slightly larger closed disk strictly inside
+$\rho_*$, take $Q$ large, and integrate the essential derivative
+bound on the convex disk: each partial map is locally bi-Lipschitz
+and hence the chain rule holds a.e. An incomplete block costs
+$O(M/Q)$. The same bounds hold in sup norm by the vector estimate.
+Summing over dyadic scales, the block maps are summable
+perturbations of the identity in Lipschitz norm, with tail
+tending to zero. Their compositions stay uniformly Lipschitz
+by the product bound and converge in that norm, since
+$\operatorname{Lip}((T-\id)\circ P)\le
+\operatorname{Lip}(T-\id)\operatorname{Lip}(P)$.
+The limiting map differs from the identity in Lipschitz seminorm
+by less than one for sufficiently large $q_0$, and so is
+bi-Lipschitz. Its determinant is one a.e. by convergence
+in this norm and the determinant-one property of each iterate;
+the area formula finishes the claim.
+
+\end{proof}
+
+\section{A sharp upper speed for every orbit}\label{secsharp}
+
+The constants in Theorem~\ref{thm} are optimal, not only
+for the three words used there. For each cut in those three
+open ranges ($\beta\ne\pi/2$) and every forward orbit,
+\begin{equation}\label{fastbound}
+ H(JF^j z)\ \le\ 2E\sqrt{j/m}+O_\beta(1+|z|)
+ \qquad(j\ge0).
+\end{equation}
+The upper bound requires no arithmetic assumption.
+In Theorem~\ref{thm} there is equality up to $O(1)$ on the
+escaping disk by the estimates for time and width.
+We prove the bound for all orbits defined for all positive times.
+
+\paragraph{Sections on arbitrary excursions.}
+In $J$-coordinates $(X,Y_0)$ let
+\[
+  \mathcal S=\{X>0,\quad c-2W\le Y_0<c\}.
+\]
+In a sufficiently small fixed cone about the positive horizontal
+axis, at large distance the two successive contacts are first
+a vertex with first coordinate $c$, then a point on the circle
+near $(-1,0)$. Indeed the first supporting normal is within
+$O(1/|z|)$ of $Jz/|z|$, the second near its negative. The first
+vertex is the lower one if $Y_0<c$, the upper one if $Y_0>c$;
+the equality case at large $X$ is the excluded chord.
+Consequently the two-step change in height belongs to
+$[-2W,-W]$ on shrinking the cone. In particular crossing below
+$c$ in such a pair lands in $\mathcal S$.
+
+Every sufficiently long excursion at large radius enters
+$\mathcal S$ promptly. More precisely, start at radius $D$
+and continue while above a large fixed threshold. With
+$v=Jz$, $\hat v=v/|v|$, the two-step angular change is
+\[
+  -2H(\hat v)/|v|+O(|v|^{-2}).
+\]
+In fact the two-step vector change is $2J(p_2-p_1)$
+for successive contacts $p_1,p_2$; the projections onto
+$\hat v$ of these contacts differ by $H(\hat v)+O(1/|v|)$,
+by the normal approximation and Lipschitz continuity of
+the support function. Since the radius after $2j$ steps
+is at most $D+4j$, within $O_\beta(D+1)$ iterates the
+even subsequence has traversed a full cone from above to
+below (or the excursion has ended). This follows by summing
+the lower bound for angular decrease until it exceeds $4\pi$;
+individual angle changes are small. The cone crossing gives
+the stated entrance, with radius still $O_\beta(D+1)$.
+
+From any sufficiently large point of $\mathcal S$ we can
+pass to another in an odd number $q=X/R+O(1)$ of steps,
+with
+\begin{equation}\label{anyturn}
+  JF^j z=(-1)^j q X_{\rm path}(j/q)+O(1),\quad 0\le j\le q,
+  \qquad T_q b=Lb+O(1/q).
+\end{equation}
+Here $X_{\rm path}$ is the reference path called $X$ in
+Lemma~\ref{turn}; $b$ is the chart for this same $q$.
+We explain why this use of the leading estimates does not
+assume a fixed margin at the chord. First put $h=R/X$ without
+rounding, and use the signed variables $(-1)^j hJF^j z$.
+Use the extended parity fields of Lemma~\ref{turn} on a
+tube about the reference path slightly beyond time one.
+The extended steps stay within $O(h)$ of this path up to
+that time: on each pair their displacement equals twice
+$h$ times the average field at the input up to $O(h^2)$
+by Lipschitz continuity, and the starting error is $O(h)$.
+At the start the even steps in the cone keep the prescribed
+vertex by the two-step decrease of height. In the interior
+there are no chord ambiguities. Near the end the odd indices
+again give physical points in the positive cone; they use
+the upper vertex until the first odd index $q$ with height
+below $c$. The extended path reaches this crossing within
+$O(1)$ steps of $1/h$, since $X_{\rm path}(1)=-a$ and its
+vertical velocity there is $W>0$. Thus the true and extended
+orbits agree through the crossing point, which is in
+$\mathcal S$. This proves the position estimate after the
+bounded change of clock. Now repeat the node estimate
+\eqref{nodes} for $h=1/q$ on the extended fields. Both
+$\xi$ and $y$ are bounded. The proof of the leading map
+estimate on those fields requires no margin at either
+end, and we already know the true steps agree with them.
+This proves \eqref{anyturn}. We need only this
+specific odd return, not that it is the first visit of either
+parity; near a strip boundary early even visits are harmless.
+
+\paragraph{Forbidden short words.}
+Use these successive sections at large radii, with odd counts
+$q_i$, coordinates $(\xi_i,y_i)$ and $k_i=(q_i-q_{i-1})/2$.
+In particular $|y_i|\le1$. Eliminating the $\xi_i$ from
+\eqref{anyturn} gives
+\[
+  2k_i=2r y_i-y_{i-1}-y_{i+1}
+     +O(q_i^{-1}+q_{i-1}^{-1}).
+\]
+Thus $k_i\in\{-1,0,1\}$ above a sufficiently high threshold,
+since $|r|<1$. We write $+,-$ for $1,-1$. To forbid a fixed
+word uniformly at large counts, it suffices to rule it out for
+the exact recurrence with $|y_i|\le1$, by compactness.
+
+For $0<r<1$, the words $++$ and $+0+$ are impossible.
+Multiply the recurrence on those positions by the respective
+lists $(1,1)$ and $(1,2r,1)$ and sum. The left side is four,
+whereas the right side is bounded by the sum of absolute
+coefficients of the $y_i$, respectively
+$2+2|2r-1|$ and $2+|4r^2-2|$, both strictly smaller.
+For $1/2<r<r_*$ the words $+00+$ and $+000+$ are similarly
+impossible: use lists $(1,2r,2r,1)$ and
+$(1,2r,4r^2-1,2r,1)$ giving bounds
+$2+2|4r^2-2r-1|$ and $2+|8r^3-6r|$, both below four.
+The word $0+0$ gives two against $2r+2|2r^2-1|<2$
+by the list $(r,1,r)$. For $0{+}{-}{+}0$ use again
+$(1,2r,4r^2-1,2r,1)$: the left side is $2+8r(1-r)$
+and exceeds the right-side bound $2+|8r^3-6r|$
+by $2r(2r-1)^2>0$.
+Sign reversal gives the opposite prohibitions.
+
+For every block of $N$ such integers it follows that
+\[
+  \sum k_i\le N/m+O(1).
+\]
+For $m=1$ this is immediate. Otherwise split into maximal
+nonzero runs, which alternate, hence have sum at most one.
+For $m=3$ any two positive-sum runs are separated by at least
+two symbols by the first prohibitions. For $m=9$ an interior
+positive-sum run has length at least five, since lengths one
+and three are forbidden. Between successive positive-sum runs
+are at least four symbols: either at least four zeros, or a
+nonzero run of length at least two between two nonempty zero
+gaps. End effects cost only a constant.
+
+\paragraph{Time accounting.}
+For a target time $j$ consider the last excursion above a
+sufficiently large fixed threshold, ending at that time.
+Its starting radius is $O_\beta(1+|z|)$ since a physical
+step changes the radius by at most two, by $Fz=2p-z$ and $|p|\le1$. If the target precedes the
+first entrance found above the desired bound is immediate.
+Otherwise let $q_n$ be the count of the turn containing
+the target, starting the counts at $q_0$ on that entrance.
+All counts from their starts through the target are large.
+The block bound gives
+$q_{n-\ell}\ge q_n-2\ell/m-C$ for $0\le\ell\le n$,
+with $C$ depending only on the cut. In particular
+$n\ge m(q_n-q_0-C)/2$. Summing the positive part of the
+linear lower bound backwards therefore yields
+\[
+ j\ \ge\ \sum_{i<n}q_i\ \ge\
+ \frac m4 q_n^2-O_\beta(q_n+1+q_0^2).
+\]
+Since $q_0=O_\beta(1+|z|)$ and the target width equals
+$E q_n+O(1)$ by \eqref{anyturn}, this proves \eqref{fastbound}.
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{DSD}
+J.~de Simoi and D.~Dolgopyat, Dynamics of some piecewise
+smooth Fermi--Ulam models, Chaos \textbf{22} (2012), 026124;
+\href{https://arxiv.org/abs/1112.2400}{arXiv:1112.2400}.
+\bibitem{D}
+D.~Dolgopyat, \href{https://www.math.umd.edu/~dolgop/BBNotes2.pdf}
+{Lectures on bouncing balls}, \S2.4.
+\bibitem{DF}
+D.~Dolgopyat and B.~Fayad, Unbounded orbits for semicircular
+outer billiard, Ann. Henri Poincar\'e \textbf{10} (2009), 357--375;
+\href{https://math.umd.edu/~dolgop/outer15.pdf}{author preprint}.
+\bibitem{Li}
+Z.~Li, Elliptic islands and zero measure escaping orbit in a
+class of outer billiards, Discrete Contin. Dyn. Syst.
+\textbf{47} (2026), 144--189;
+\href{https://doi.org/10.3934/dcds.2025115}{doi:10.3934/dcds.2025115}.
+Unless otherwise specified, numbering refers to
+\href{https://arxiv.org/abs/2506.18433}{arXiv:2506.18433}.
+\end{thebibliography}
+\end{document}
