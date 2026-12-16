@@ -1,0 +1,1903 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=29mm,right=29mm,top=25mm,bottom=28mm]{geometry}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Derandomized sunflowers and a square-root lower bound for monotone real circuits},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\NC}{\mathrm{NC}^2}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\bb}[1]{\bigl[#1\bigr]}
+\setlength{\emergencystretch}{1em}
+\setlength{\parskip}{1.2pt}
+\widowpenalty=9000
+\clubpenalty=9000
+\allowdisplaybreaks[1]
+\title{\vspace*{-13mm}\bfseries Derandomized sunflowers and a square-root\\ lower bound for monotone real circuits}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-7mm}
+\begin{abstract}
+We prove that $2\max\{w,\lceil\log(1/\delta)\rceil\}$-wise independence
+suffices for a sunflower bound of $(Cq^{-1}\log(4w/\delta))^w$
+at marginal $q$. This answers Question~1 of Cavalar, Fabris,
+Mukhopadhyay, Srinivasan and Yehudayoff for exact independence.
+When $q\le1/2$ and $e^{-w}\le\delta\le1-q$, the exact minimum
+is $2w$, even allowing any finite family-size threshold.
+
+We give an explicit monotone Boolean function of $N$ bits in
+logspace-uniform $\NC$ requiring $2^{\Omega(\sqrt N)}$ fan-in-two
+monotone real gates. This exponent persists even at fan-in
+$c\sqrt N$ for a constant $c>0$. The function asks whether selected binary vectors,
+one per bit, span a fixed target. The lower bound holds even for
+bounded-error randomized circuits. A simultaneous approximation of
+all the weighted terms of a gate avoids a loss in the exponent.
+
+The common device is to select a witness at an accepted input
+and truncate frequencies only outside its coordinates. A smooth
+version gives relative error $\epsilon$ for the probability of any
+union of width-$w$ cylinders under
+$O(w\log^2(2w)\log^2(2/\epsilon))$-wise independence, on arbitrary
+finite product spaces.
+\end{abstract}
+
+\section{Three uses of a witness}
+
+Suppose a random set $X\subseteq[n]$ hits a family $\T$ in the sense
+that $T\subseteq X$ for some $T\in\T$. If this happens with high
+probability under independent sampling, how much independence suffices
+to retain the conclusion? For a union of many overlapping events,
+counting all witnesses can be misleading: a small exceptional set can
+contribute disproportionately to every high moment of the count.
+We will select a witness at each successful input and keep its
+coordinates intact in a low-degree approximation.
+
+\paragraph{Sunflowers.}
+For $0<q<1$, let $\mu_q$ denote independent Bernoulli-$q$ bits.
+A $t$-wise independent law of marginal $q$ agrees with $\mu_q$ on
+all sets of at most $t$ coordinates. We insist on \emph{exact}
+agreement throughout. A family of sets is a $(\nu,\delta)$-sunflower
+if after deleting its common intersection it is hit with probability
+greater than $1-\delta$ under $\nu$ \cite[Definition 2.10]{CFMrad}.
+The common coordinates are deleted, not conditioned upon.
+
+\begin{theorem}\label{thm:sun}
+There is a universal $C$ with the following property. For $w\ge1$ and
+$0<q,\delta<1$, any family of at least
+\[
+ \left(\frac{C\log(4w/\delta)}q\right)^w
+\]
+distinct subsets of $[n]$ of size at most $w$ contains a subfamily of
+at least two sets which is a $(\nu,\delta)$-sunflower simultaneously
+for every $t$-wise independent law $\nu$ of marginal $q$, where
+\[
+ t=2\bigl(5w+\lceil\log_2(16/\delta)\rceil\bigr).
+\]
+\end{theorem}
+
+This is the scale asked for in \cite[\S1.3, Question~1]{CFMrad}
+with no additional logarithmic factors in $t$. The 4 inside the
+logarithm keeps the expression nondegenerate at $w=1,\delta\uparrow1$.
+Section~\ref{sec:sun} also gives a spread-distribution version and a
+matching worst-case order for $t$ at $q=1/2$.
+At the cost of a larger absolute family constant,
+Proposition~\ref{prop:sharp} reduces the independence order to
+$2\max\{w,\lceil\log(1/\delta)\rceil\}$. Thus $2w$ suffices down
+to error $e^{-w}$. For $0<q\le1/2$ and $\delta\le1-q$ even
+arbitrarily large families can require $2w$.
+The result does not cover the local mixtures of product distributions called
+pseudo-independence in \cite[Definition 2.2]{CFMrad}. It is not a
+resolution of the classical Erd\H{o}s--Rado sunflower conjecture.
+
+\paragraph{Monotone computation.}
+A binary span program here consists of a target vector and $N$ vectors
+over $\F_2$, each independently selectable by one input bit. It accepts
+exactly when the selected vectors span the target. A monotone real circuit
+has Boolean input wires, arbitrary real constants and real gates,
+each computing an arbitrary function $\R^a\to\R$ of its $a$ inputs,
+nondecreasing in each
+argument \cite{HP}. Size counts internal gates.
+
+\begin{theorem}\label{thm:main}
+There is a logspace-constructible family of binary span programs as
+above, of dimension $O(N)$, whose total monotone functions $f_N$ lie in
+logspace-uniform $\NC$. There is a constant $c>0$ with the following property. For all
+large $N$ and every integer fan-in bound $2\le t\le N$ there are
+polynomial-time samplable distributions $P_{N,t}^+,P_{N,t}^-$
+supported respectively on true and false inputs such that every
+size-$S$ monotone real circuit $\mathcal C$ of fan-in at most $t$
+and every threshold $\tau\in\R$ satisfy
+\[
+ \Pr_{P_{N,t}^+}[\mathcal C\ge\tau]-\Pr_{P_{N,t}^-}[\mathcal C\ge\tau]
+       \le (S+1)2^{-c\min\{\sqrt N,N/t\}}.
+\]
+In particular, even randomized monotone real circuits of fan-in at most
+$\sqrt N$ with two-sided error at most $1/3$ require
+$2^{\Omega(\sqrt N)}$ gates.
+\end{theorem}
+
+This is a \emph{one-sided} advantage bound; it does not speak to
+distinguishing in the reverse orientation. Randomness in the circuit
+and threshold is independent of the input. The function is independent of $t$. The inputs outside the
+supports of the samplers are genuine inputs, not a promise. In
+particular the theorem applies to nonuniform monotone Boolean circuits.
+
+Cavalar et al.\ \cite[Theorem 1.5]{CFMdepth} obtain a uniform
+$\NC$ example with monotone Boolean size
+$2^{N^{1/3-o(1)}}$. They use the zero sets of linear codewords and a
+full-rank test. We retain the zero sets but use a target sum, so the
+positive witnesses can be much shorter than the row dimension.
+The circuit argument needs more than Theorem~\ref{thm:sun} applied
+repeatedly. At each gate we control the cost of \emph{all} replacements
+at once, even when witnesses carry real weights. The count comes from
+an integrated miss probability; a second, dual truncation controls
+the error under local independence.
+
+For Boolean outputs, Hrube\v{s} and Pudl\'ak \cite[Theorem 1]{HP}
+simulate size $S$ and arity $t$ in binary size $O(SN^{t-2})$. That bound
+would not preserve the claimed exponent for $t$ of order $\sqrt N$.
+
+There are also earlier exponential monotone Boolean bounds for
+span-type problems. G\"o\"os, Kamath, Robere and Sokolov
+\cite[Theorem~1]{GKRS} treat monotone $3$-Xor-Sat, computed by
+a linear-size binary span program. The odd-factor function of
+Cavalar et al.\ \cite[Theorem~2]{CGRSS} is another example:
+the selected edge-incidence vectors must span the all-ones vector
+over $\F_2$.
+
+For context, Cavalar, Kumar and Rossman
+\cite[Theorem 2.19]{CKR} give a monotone Boolean lower bound of
+$2^{\Omega(\sqrt N/\log N)}$ for the Harnik--Raz construction
+\cite{HR}. For weighted real-gate approximants and threshold
+advantage on that family see also \cite{Cslib}. Rao
+\cite[\S5, Lemma 16]{Rao} uses a two-layer product sample to
+charge a gate, rather than each individual replacement. Our second
+layer will be independent in a reference space only. Our parameter
+$N$ counts Boolean input bits; graph bounds stated in terms of
+vertices, such as the matching lower bound of \cite[Theorem 1]{Rao},
+use a different parameter.
+
+\paragraph{Why increasing arity is possible.}
+A gate with $t$ children might seem to need $t$ times the width of
+one child's witness. For each partial set already chosen, we close
+the next child's \emph{restricted} list anew. At width $b$ we then have at most
+$(C_0b)^j$ possible extensions of length $j$, regardless of how much
+of the witness the earlier children have supplied. Counting the
+possible lengths by weak compositions replaces a power of $t$ by a
+binomial coefficient. This is the role of Section~\ref{sec:menu}.
+
+\paragraph{Relative fooling.}
+A cylinder of width $w$ is an event decided by at most $w$ specified
+coordinates. Different cylinders can use different coordinates.
+The following conclusion concerns the probability of the union,
+even if it is exponentially small.
+
+\begin{theorem}\label{thm:rel}
+Let $U$ be a union of width-$w$ cylinders on a finite product space
+with product law $\mu$, $w\ge1$. Let $\nu$ agree with $\mu$ on all
+sets of at most $k$ coordinates. Write
+\[
+ H_w=\sum_{i=1}^w\frac1i,\qquad K=\lceil512wH_w^2\rceil,\qquad
+ d_m=K\binom{m+1}{2}+2mw.
+\]
+For each positive integer $m$ with $2d_m\le k$,
+\[
+ (1+4^{-m})^{-1}\mu(U)\le\nu(U)\le(1+4^{-m})\mu(U).
+\]
+In particular $O(w\log^2(2w)\log^2(2/\epsilon))$-wise independence
+suffices for relative error $\epsilon$ whenever $0<\epsilon<1$.
+\end{theorem}
+
+The statement allows all signs of Boolean literals, all product biases
+and any number of terms. It does not give a relative estimate on rare
+rejection. For fair bits it also gives an additive estimate nearly linear
+in the logarithm of the number of terms at fixed error
+(Corollary~\ref{cor:terms}).
+
+\paragraph{How the proofs fit together.}
+Support-preserving low-degree approximation is central to Bazzi's
+zero-energy method \cite{Bazzi,Raz} and its developments
+\cite[Lemmas 4.3--4.4]{DETT}, \cite[\S4.2]{Tal}. The issue here is
+to bound many different support-preserving projections \emph{jointly}
+without a factor for the number of witnesses. Section~\ref{sec:mask}
+gives the common estimate. Section~\ref{sec:sun} uses product thinning;
+Section~\ref{sec:rel} uses a smooth cutoff instead. These two
+applications can be read independently. Sections~\ref{sec:closure}
+and~\ref{sec:span} prove Theorem~\ref{thm:main}. We use natural
+logarithms unless a base is specified; a marginal condition of order
+exceeding the dimension means equality of laws.
+
+\section{A cutoff outside each witness}\label{sec:mask}
+
+Let $\mu$ be a product law on $n$ finite alphabets. We can remove
+zero-mass symbols, since every measure considered on this space
+agrees with the one-coordinate marginals. In each coordinate choose
+a real orthonormal basis starting with $1$. For a resulting product
+basis element $\chi_\alpha$ write $S(\alpha)$ for the set of
+coordinates where its factor is nonconstant. The degree is
+$|S(\alpha)|$, and the degree of a sum is the largest degree in its
+expansion. If $\sigma$ agrees with $\mu$ on every set of at most $2D$ coordinates,
+the degree-$\le D$ elements are still orthonormal under $\sigma$:
+each product of two such elements depends on at most $2D$ coordinates.
+
+Let a real function $g$ be partitioned into pieces $g_T$ with
+disjoint supports, where $|T|\le w$. On $\sigma$-null points take
+zero representatives. For $h:\mathbb Z\to\R$ and real multipliers
+$\rho_s$, define
+\[
+ \mathcal M g=\sum_\alpha\chi_\alpha\,\rho_s
+      \sum_T h(s-|S(\alpha)\cap T|)\langle g_T,\chi_\alpha\rangle_\sigma,
+       \qquad s=|S(\alpha)|.
+\]
+The shift by $|S(\alpha)\cap T|$ is what leaves the coordinates in
+$T$ out of the cutoff.
+
+\begin{lemma}\label{lem:mask}
+Let $\Delta h(s)=h(s-1)-h(s)$. Suppose $\sigma$ matches $\mu$
+through $2D$ and $\rho_s\Delta^a h(s)=0$ when $D<s\le n$ and
+$0\le a\le\min(w,s)$. Then $\mathcal M g$ has degree at most $D$,
+and
+\begin{equation}\label{eq:mask}
+ \|\mathcal M g\|_{2,\mu}
+ \le \|g\|_{2,\sigma}
+ \sum_{a=0}^w\sqrt{\binom wa}
+   \sup_{a\le s\le \min(D,n)}
+   \left(|\rho_s\Delta^a h(s)|\sqrt{\binom sa}\right)
+\end{equation}
+with an empty supremum taken to be zero.
+When $\rho_s=1$ throughout, $\mathcal M g$ vanishes off $U$
+provided that, for every $x$ with $g_T(x)\ne0$, the entire cylinder
+agreeing with $x$ on $T$ lies in $U$.
+\end{lemma}
+
+\begin{proof}
+Write $S=S(\alpha)$. Expanding the shift $I+\Delta$ gives
+\[
+ h(s-|S\cap T|)=\sum_{A\subseteq S\cap T}\Delta^{|A|}h(s).
+\]
+For a fixed $a=|A|$ the contribution to the coefficient at $\alpha$ is
+\[
+ \rho_s\Delta^a h(s)\sum_{\substack{A\subseteq S\\|A|=a}}
+    \langle g^{(A)},\chi_\alpha\rangle_\sigma,
+ \qquad g^{(A)}=\sum_{T\supseteq A}g_T.
+\]
+It vanishes if $s>D$. Apply Cauchy--Schwarz to the sum over the
+$\binom sa$ subsets, then sum squares over $\alpha$ and apply Bessel
+under $\sigma$ for each fixed $A$. After taking out the squared
+supremum in \eqref{eq:mask}, the remaining sum is bounded by
+\[
+ \sum_{|A|=a}\|g^{(A)}\|_{2,\sigma}^2
+   =\sum_T\binom{|T|}{a}\|g_T\|_{2,\sigma}^2
+   \le\binom wa\|g\|_{2,\sigma}^2.
+\]
+Take square roots and sum over $a$.
+
+For the support claim, fix a piece $T$ and a point $x$ integrated in
+its coefficient. Since the multiplier when $\rho_s=1$ depends only
+on basis indices off $T$, the kernel evaluated at $y$ contains the factor
+\[
+ \prod_{i\in T}\sum_{\alpha_i}
+ \chi_{i,\alpha_i}(x_i)\chi_{i,\alpha_i}(y_i)
+  =\prod_{i\in T}\frac{\one_{x_i=y_i}}{\mu_i(x_i)}.
+\]
+This uses the full basis on each coordinate in $T$. If $g_T(x)\ne0$,
+the factor vanishes for every $y\notin U$. In particular the conclusion
+holds pointwise, even where $\sigma$ has no mass.
+\end{proof}
+
+\section{Transfer from a thinner product set}\label{sec:sun}
+
+Identify a bit string with its set of ones. Suppose $U$ is the union
+of the events $T\subseteq X$ for $T\in\T$, $|T|\le w$.
+
+\begin{lemma}\label{lem:transfer}
+Let $0<q<1$ and $p=q/4$. For any integer $R\ge0$, if $\nu$ agrees
+with $\mu_q$ through $2(R+w)$ coordinates, then
+\begin{equation}\label{eq:thin}
+ \sqrt{\nu(U^c)}\le\sqrt{\mu_p(U^c)}+3^w2^{-(R+1)/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $X\sim\mu_q$ and retain each present bit independently with
+probability $1/4$, giving $Y\sim\mu_p$. Then $Lf(x)=\E[f(Y)\mid X=x]$
+is a contraction from $L^2(\mu_p)$ into $L^2(\mu_q)$ and preserves
+constants. In the biased Walsh bases we have
+\[
+ \chi_{S,b}(x)=\prod_{i\in S}\frac{x_i-b}{\sqrt{b(1-b)}},
+ \quad L\chi_{S,p}=\rho^{|S|}\chi_{S,q},\quad
+ \rho=\tfrac14\sqrt{\frac{q(1-q)}{p(1-p)}}=\sqrt{\frac{1-q}{4-q}}\le\tfrac12.
+\]
+Partition $f=\one_U$ by assigning each accepted input to its first
+true term in a fixed order. In the expansion of each $f_T$ retain
+only frequencies with $|S\setminus T|\le R$, then apply $L$ and
+sum to obtain $P$. It has degree at most $R+w$. The cutoff preserves
+support on $U$ before thinning by Lemma~\ref{lem:mask} with all $\rho_s=1$, and thinning
+preserves it too since $Y\subseteq X$ and $U$ is increasing.
+
+The norm $\|Lf-P\|_{2,\mu_q}$ is the norm in \eqref{eq:mask} with
+$\sigma=\mu=\mu_p$, $D=n$, $\rho_s=\rho^s$ and
+$h(s)=\one_{s>R}$: the change of orthonormal basis from $p$ to $q$
+does not change the sum of squared coefficients. Since
+$|\Delta^a h(s)|\le 2^a\one_{s>R}$ and $\binom sa\le2^s$,
+\[
+ \|Lf-P\|_{2,\mu_q}\le2^{-(R+1)/2}\sum_{a=0}^w2^a\sqrt{\binom wa}
+ \le3^w2^{-(R+1)/2}.
+\]
+Pointwise $(1-P)^2\ge\one_{U^c}$. Its expectations under $\nu$
+and $\mu_q$ agree by the degree bound, while
+$\|1-P\|_{2,\mu_q}\le\|1-f\|_{2,\mu_p}+\|Lf-P\|_{2,\mu_q}$.
+\end{proof}
+
+\paragraph{The product input.}
+We use the product spread lemma following Alweiss, Lovett, Wu and
+Zhang \cite{ALWZ}. In its distribution form
+\cite[Lemma 3]{Rao}, let $Z$ be a random set of size at most $s\ge1$
+with
+\[
+ \Pr[J\subseteq Z]\le r^{-|J|}\quad\text{for every }J.
+\]
+There is an absolute $B\ge1$ such that for $0<p,\eta\le1/2$ and
+$r\ge Bp^{-1}\log(s/\eta)$, a $\mu_p$-sample contains some member of
+the support of $Z$ with probability greater than $1-\eta$.
+For the uniform-level extraction below one can equivalently use
+Bell, Chueluecha and Warnke \cite[Theorem 3]{BCW} when $s\ge2$:
+they assume an $s$-uniform family of size at least $r^s$ in which
+each nonempty $J$ belongs to at most $r^{s-|J|}$ members.
+For singletons in that extraction, $(1-p)^r\le e^{-pr}$ suffices.
+
+\begin{corollary}\label{cor:spread}
+If $Z$ has size at most $w$ and satisfies the displayed spread
+condition for $r\ge4Bq^{-1}\log(4w/\delta)$, a sample from every
+law $\nu$ of Theorem~\ref{thm:sun} hits its support with probability
+greater than $1-\delta$.
+\end{corollary}
+\begin{proof}
+Use $p=q/4$ and $\eta=\delta/4$ in the product lemma. Take
+$R=4w+\lceil\log_2(16/\delta)\rceil$ in \eqref{eq:thin}. The second
+term is at most $\sqrt\delta/4$, so the miss probability is at most
+$9\delta/16$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sun}]
+Put $r=4Bq^{-1}\log(4w/\delta)$ and take $C=8B$. Some level
+$\ell\ge1$ has at least $(2r)^w/(w+1)\ge r^w>1$ members. Choose
+an inclusion-maximal set $K$ of size strictly below $\ell$ lying in
+at least $r^{\ell-|K|}$ members of the level; the empty set qualifies.
+Delete $K$ from these members. Their residual sets have size $s=\ell-|K|$.
+Each nonempty proper subset $J$ of a residual set has degree less than
+$r^{s-|J|}$ by maximality, and each entire residual set has degree one.
+Thus the residual sets have empty common intersection, and the uniform
+law on them satisfies Corollary~\ref{cor:spread}. Their number is at
+least $r^s>1$.
+\end{proof}
+
+\subsection{When exactly twice the width suffices}
+\label{sec:sharp}
+
+The short proof above uses considerably more than $2w$ coordinates.
+To reach $2w$ we will approximate a hit on several thinner sets at
+once. Here \emph{$r$-spread} means the containment bound in the product
+input, allowing unequal masses and sets of different sizes.
+
+\begin{proposition}\label{prop:sharp}
+Let $e^{-w}\le\delta<1$ and let $\lambda$ be an $r$-spread law
+on sets of size at most $w$. For each $2w$-wise independent law of
+marginal $q$, a sample hits $\supp\lambda$ with probability greater
+than $1-\delta$ provided
+\[
+ rq\ge 2^{2054}B\log(16w/\delta).
+\]
+Consequently in Theorem~\ref{thm:sun}, for \emph{all} $0<\delta<1$,
+one may use
+\[
+ t=2\max\{w,\lceil\log(1/\delta)\rceil\},
+ \qquad C=2^{2057} B .
+\]
+For $0<q\le1/2$, $\delta\le1-q$, order $2w-1$ cannot suffice for
+any finite family-size threshold.
+\end{proposition}
+
+\paragraph{Plan.}
+The problem with the first proof is that it needs degree $w$
+just to certify a witness, leaving no room to describe how that
+witness is selected. We relax the support requirement: on a miss,
+the polynomial need not vanish, but even in the presence of a
+low-degree multiplier it must contribute very little. We group
+terms by a common core. Large cores pay for high degrees by
+conditioning, and small cores leave a residual count that
+concentrates. This first gives a polynomial for one thin sample.
+Its high frequencies decay fast enough to combine many such
+polynomials while still staying at degree $w$.
+
+In product orthonormal coordinates let $\Pi$ denote projection,
+using $S$ for the active set of a frequency. Write $\mathcal D$ for
+the operator multiplying each coefficient of degree $s$ by $2^{16s}$.
+For the next lemma, think of $U$ as one column of a matrix of bits,
+with $V$ the other columns. The reference law has all entries
+independent Bernoulli-$z$. The norm $\|\cdot\|_2$ refers to this
+reference law unless otherwise specified.
+
+\begin{lemma}\label{lem:oneblock}
+Let $w\ge1024$, $u=\lfloor w/4\rfloor$, $v=w-u$,
+$\ell=\log(16w)$, and let $0<z<1$ satisfy
+$rz\ge2^{2048}B\ell$. Suppose $\mathcal F$ is the support of an
+$r$-spread law $\lambda$ on sets of size at most $w$ in $[n]$.
+There is a polynomial $P(U)$ of degree at most $v$ with
+\begin{equation}\label{eq:dilated}
+ \|\mathcal D(1-P)\|_2\le w^{-1/2}.
+\end{equation}
+Suppose the actual joint law of $U,V$ matches the reference law on
+every set of at most $2w$ rows, with any finite number of columns.
+For every event $E$ implying that $U$ misses $\mathcal F$, and
+every polynomial $Q(V)$ of degree at most $u$ with $\|Q\|_2\le1$,
+the actual expectation satisfies
+\begin{equation}\label{eq:aux}
+ \big|\E[\one_E Q(V)P(U)]\big|\le 2^{-60w}.
+\end{equation}
+The event may use additional randomness. Degrees count individual bits.
+\end{lemma}
+
+\begin{proof}
+Set $p=2^{-512}z$, $b=\lceil w/\ell\rceil\le w/8$ and
+$R=\lfloor b/2\rfloor$. Two observations will be used repeatedly.
+
+First, fixing any pattern of $U$ on a set $I$ of at most $2w$ rows
+leaves exact product agreement on any $2w-|I|$ further rows,
+including also the auxiliary bits on $I$. Indeed adjoin $I$ before
+conditioning. We will not condition on $E$ when using this fact.
+
+Second, in the product case the proof of Lemma~\ref{lem:mask}
+just before disjointness gives the following estimate for
+\emph{arbitrary} pieces $g_T$, $|T|\le d$. The norm after multiplying
+each piece's coefficients by $\rho_s h(|S\setminus T|)$, $s=|S|$,
+and adding is at most
+\begin{equation}\label{eq:joint}
+ \sum_{a=0}^{d}
+ \left(\sum_{|I|=a}\|g^{(I)}\|_2^2\right)^{1/2}
+ \sup_{a\le s\le n}\left(|\rho_s\Delta^a h(s)|\sqrt{\binom sa}\right),
+ \qquad g^{(I)}=\sum_{T\supseteq I}g_T.
+\end{equation}
+The first factor is at most $\sqrt{\binom da}\|\sum_Tg_T\|_2$ for
+disjoint pieces, and also for nonnegative ones by expanding the square
+and counting $I\subseteq T\cap T'$ in each pair. For a low cutoff
+$h(s)=\one_{s\le j}$ we have $|\Delta^a h(s)|\le2^a\one_{s\le j+a}$.
+When applied to a piece indexed by $T$, the projection onto
+$|S\setminus T|\le j$ leaves the coordinates in $T$ intact.
+
+\paragraph{Grouping the terms.}
+A restriction to terms containing a given core can spoil spread.
+We choose the cores so that a short one forces good residual
+concentration, without paying too much for the number of long
+cores. Put $A=2^{530}$ and for $0\le a\le w$ define
+\[
+ B_a=\begin{cases}
+ a\log(Aw^2) & a\le b,\\
+ b\log(Aw^2)+(a-b)\log(Aw/(a-b))+\log w & a>b .
+ \end{cases}
+\]
+Then $B_a\le a\log A+4w$, since $2b\log w\le2w+2\log w$ and
+$x\log(w/x)\le w/e$. Moreover
+\begin{equation}\label{eq:budget}
+ B_{a+j}-B_a\ge j\log(Aw/j)+\log w
+ \qquad(0\le a\le b,\ 1\le j\le w-a).
+\end{equation}
+Indeed if $a+j\le b$ use $j\log w\ge\log w$. Otherwise both pieces
+of the increment pay at least $\log(Aw/j)$ per step before the final
+$\log w$.
+
+While at least half the original $\lambda$-mass remains, choose
+a set $K$ maximizing
+\[
+ z^{-|K|}e^{B_{|K|}}\lambda_{\rm rem}\{T:T\supseteq K\}
+ \qquad (|K|\le w),
+\]
+where the remaining mass is not renormalized. Put all remaining
+supersets of $K$ in one group with core $K$ and remove them.
+Writing $a=|K|$ and $m_K$ for its group mass, comparison with the
+empty choice and initial spread give
+\[
+ \tfrac12 z^a e^{-B_a}\le m_K\le r^{-a}.
+\]
+Thus $1518(\log2)a\le4w+\log2$, so $a<w/8$. The number of groups
+with size-$a$ core is at most $2z^{-a}e^{B_a}$. In particular
+\begin{equation}\label{eq:corecount}
+ \sum_K(3z)^{|K|}
+ \le 2\sum_{a<w/8}3^a e^{B_a}\le 2^{80w}.
+\end{equation}
+The total grouped mass exceeds $1/2$. Either large cores ($a>b$)
+or small cores ($a\le b$) have total mass at least $1/4$. Normalize
+on that class. Both the resulting law on terms and its image on cores
+are $r/4$-spread, since $K\subseteq T$ in a group.
+
+\paragraph{Large cores: finding a term in stages.}
+Suppose first that the large class wins. We randomize the choice of a
+witness within this class, aiming for small overlap of two choices made
+on the same input. Set
+\[
+ J=\lceil\log_2\ell\rceil,\qquad
+ h_i=\lceil w/2^i\rceil\quad(0\le i\le J),\qquad \pi=p/(16\ell).
+\]
+Then $J\le\ell$ and $w/(2\ell)\le h_J\le b$. Take $J$ independent
+product layers $W_i$ of bias $\pi$. Add a last independent product
+layer so that their union $Y$ has bias $p$. This last bias is in
+$[3p/4,p]$ since $J\pi\le p/16$.
+
+We use the minimum fragments of Park and Pham
+\cite[pp.~5--6, especially Step~2]{PP}.
+Each term in the large class starts as its own residual. Keep the
+initial masses from the normalized law on this class. At stage $i\le J$
+let $\mathcal H$ be the current residuals of surviving terms.
+For each such term choose a smallest subset $A'$ of its residual
+such that $W_i\cup A'$ contains a member of $\mathcal H$.
+The current residual itself qualifies. Make all choices before updating.
+Delete the term if $|A'|>h_i$; otherwise use $A'$ as its next
+residual. Fix tie breaks throughout.
+
+Condition on the earlier layers. For $W'=W_i\cup A'$, the first
+member of $\mathcal H$ contained in $W'$ must contain all of $A'$:
+otherwise a smaller subset would work. Also $A'\cap W_i=\emptyset$.
+Thus given $W'$ there are at most $\binom{h_{i-1}}j$ possibilities
+for $A'$ of size $j$. Recovering $W_i$ by deleting $A'$ costs a
+factor at most $\pi^{-j}$ in product probability. The initial mass
+allowing this $A'$ is at most $(r/4)^{-j}$, since $A'$ is contained
+in every such initial term. Hence the expected mass deleted at this
+stage is at most
+\[
+ \sum_{j>h_i}\binom{h_{i-1}}j(\pi r/4)^{-j}\le2^{-1000 h_i},
+\]
+since $h_{i-1}\le2h_i$ and $\pi r/4\ge2^{1530}$. We have not assumed
+spread after conditioning on survival.
+
+The probability of losing over half the mass is bounded by
+$2J2^{-1000w/(2\ell)}<w^{-8}$. Otherwise the normalized law on
+final residuals is $r/8$-spread since each residual is a subset
+of its initial term. The product spread lemma gives a hit by
+the last layer except with probability at most $w^{-8}$, since
+$r/8\ge B(3p/4)^{-1}9\log w$.
+From a hit trace backwards: a residual at step $i$ together with
+$W_i$ contains some residual from step $i-1$, possibly from a
+different original term. This recovers an initial term $T$ in $Y$ with
+\[
+ |T\setminus(W_1\cup\cdots\cup W_i)|\le h_i
+ \qquad (0\le i\le J).
+\]
+Declare failure if too much mass was lost or there was no hit.
+The failure probability is at most $2w^{-8}$.
+
+\paragraph{Two choices on the same union.}
+Conditional on $Y$, draw two independent copies of the layers and
+their selections. Write $T,T'$ for the results and $F,F'$ for the
+success events. Let $j_x,j'_x$ denote the first layer numbers of
+$x\in Y$, using $J+1$ for the last layer. On $F$ count
+$D=\#\{x\in T:j'_x\le j_x\}$; off $F$ put $D=0$.
+Conditional on $Y$ and the first copy, the first-occurrence labels
+of distinct points in the second copy are independent:
+conditioning on $Y$ is a separate union condition at each point.
+For $i\le J$ we have $\Pr[j'_x\le i\mid Y]\le i\pi/p=i/(16\ell)$.
+We do \emph{not} condition on $F'$.
+
+Consequently $D$ is a sum of independent indicators of total mean
+at most
+\[
+ h_J+\frac1{16\ell}\sum_{i=0}^{J-1}h_i
+ \le b+\frac{2w+J}{16\ell}\le2b .
+\]
+At most $h_J$ points are terminal, and the sum of the nonterminal
+indices is bounded by the sum of the tail counts. Hence
+$\E25^D\le e^{48b}$. Define the reverse count $D'$ the same way.
+On joint success $|T\cap T'|\le D+D'$, ties included. Let $g_T(y)$
+be the conditional probability of success with term $T$ given $Y=y$,
+and $g=\sum_T g_T$. By conditioning, expanding by subsets, and using
+Cauchy--Schwarz,
+\[
+ \sum_I4^{|I|}\|g^{(I)}\|_{2,\mu_p}^2
+ =\E\big[5^{|T\cap T'|}\one_{F\cap F'}\big]
+ \le e^{48b},\qquad
+ \|1-g\|_{2,\mu_p}\le w^{-3}.
+\]
+
+\paragraph{A fractional cutoff and its dilation.}
+Let $\mathcal L$ be conditional expectation after thinning $U$ to
+bias $p$ as in Lemma~\ref{lem:transfer}, now retaining ones with
+probability $p/z$. It acts by $\rho^s$ on degree $s$, with
+$\rho^2=p(1-z)/(z(1-p))\le2^{-512}$. Set
+\[
+ P^*=\mathcal L\sum_T\Pi_{|S\setminus T|\le R}g_T,\qquad
+ P=\Pi_{\le v}P^* .
+\]
+The first polynomial vanishes on misses because each projection
+retains the witness and thinning only deletes points.
+The dilated map $\mathcal D\mathcal L$ still contracts by at most
+$2^{-240}$ per active coordinate. Using \eqref{eq:joint} for
+the complementary cutoff as in Lemma~\ref{lem:transfer} gives
+\[
+ \begin{aligned}
+ \|\mathcal D(P^*-\mathcal Lg)\|_2
+ &\le2^{-479(R+1)/2}
+       \sum_{j=0}^{w}2^j\left(\sum_{|I|=j}\|g^{(I)}\|_{2,\mu_p}^2\right)^{1/2}\\
+ &\le2^{-479b/4}\sqrt{w+1}\,e^{24b}\le w^{-3}.
+ \end{aligned}
+\]
+Here we used Cauchy--Schwarz, $R+1>b/2$ and $b\ge\log w$.
+Projection commutes with dilation, so $\|\mathcal D(1-P)\|_2
+\le 2w^{-3}$, proving \eqref{eq:dilated}.
+
+\paragraph{Conditioning pays for the excess degree.}
+The contribution $P^*_K$ of one group to $P^*$ factors as
+\[
+ P^*_K(U)=(p/z)^a\one_{K\subseteq U}\,H_K(U_{\bar K}),
+ \qquad \deg H_K\le w-a+R .
+\]
+Indeed fix $Y_K=1$ in the pieces, cut off outside each residual
+witness, and thin the remaining variables. For every $j\ge v-a$,
+\begin{equation}\label{eq:high}
+ \|\Pi_{>j}H_K\|_{2,\mu_z}
+ \le 2^{-256(3w/4-a)}3^w 2^{w/2}\le2^{-150w}.
+\end{equation}
+To see this, apply \eqref{eq:joint} before thinning with $\rho_s=1$
+to the nonnegative restricted pieces of sum at most one. In the
+low cutoff only $s\le w-a+R\le w$ contribute since $a>b\ge2R$.
+Thus the norm is at most
+$\sum_{i=0}^w2^i 2^{w/2}\sqrt{\binom wi}\le3^w 2^{w/2}$.
+Thinning supplies the remaining factor since $v-a\ge3w/4-a>5w/8$.
+
+Expand $\one_{K\subseteq U}=\sum_{I\subseteq K}
+ z^{a-|I|}\prod_{i\in I}(U_i-z)$. For the part of total degree
+above $v$, the factor $H_K$ in each summand is projected to degrees
+$>v-|I|$. Given any pattern on $U_I$, the projected factor and
+$Q(V)$ still have exactly their \emph{separate} product second
+moments:
+\[
+ 2(w-a+R)\le2w-a\le 2w-|I|,\qquad 2u\le 2w-|I|.
+\]
+Thus by Cauchy--Schwarz the conditional first absolute moment
+of their product is at most $2^{-150w}$ even with $\one_E$ inserted.
+Since $\E\prod_{i\in I}|U_i-z|\le(2z)^{|I|}$, summing gives
+\[
+ |\E[\one_E Q(V)\Pi_{>v}P^*_K(U)]|\le(3z)^a 2^{-150w}.
+\]
+Summing by \eqref{eq:corecount} and using $P^*=0$ on $E$ gives
+\eqref{eq:aux} with $2^{-70w}$.
+
+\paragraph{Small cores: a residual count on a second layer.}
+Suppose now the small class wins. For a probability law $\alpha$ on
+sets of size at most $w$ define the normalized count
+\[
+ Z_\alpha(Y)=\E_{T\sim\alpha}p^{-|T|}\one_{T\subseteq Y}.
+\]
+Its $\mu_p$ mean is one. Expanding each product of $Y_i/p$, for
+$j\ge1$ we have
+\begin{equation}\label{eq:rescnt}
+ \|\Pi_{=j} Z_\alpha\|_{2,\mu_p}^2
+ =\left(\frac{1-p}p\right)^j\sum_{|I|=j}
+    \Pr_\alpha[T\supseteq I]^2
+ \le p^{-j}\binom wj\max_{|I|=j}\Pr_\alpha[T\supseteq I].
+\end{equation}
+For a group in this class let $\alpha_K$ be the law of
+$T\setminus K$ within the group. For $I$ disjoint from $K$,
+$1\le j=|I|\le w-a$, maximality at selection and initial spread give
+\[
+ \Pr_{D\sim\alpha_K}[D\supseteq I]\le
+ \min\{z^j e^{B_a-B_{a+j}},\ 2e^{B_a}(rz)^{-a}r^{-j}\}.
+\]
+Indeed compare to $K\cup I$ for the first bound and divide the
+original mass bound $r^{-a-j}$ by $m_K$ for the second. Larger $I$
+are impossible. For $Z_K=Z_{\alpha_K}$, the first bound with
+\eqref{eq:budget} and \eqref{eq:rescnt} gives
+\[
+ \operatorname{Var}_{\mu_p} Z_K
+ \le \frac1w\sum_{j\ge1}(ez/(pA))^j <\frac1{10000w}.
+\]
+With $h=\lfloor w/2\rfloor$, the second bound gives
+\begin{equation}\label{eq:counthigh}
+ \|\Pi_{>h}Z_K\|_{2,\mu_p}^2\le
+ 2e^{B_a}2^w(rp)^{-w/2}\le2^{-600w}
+\end{equation}
+since $a\le w/8$ and $rp\ge2^{1536}$.
+
+Take independent $\mu_p$ sets $Y,Z$ in a reference space.
+Let $f_K(Y)$ indicate that $K$ is the first core contained in $Y$;
+at most one is selected. The probability of none is at most
+$w^{-6}$ by the product spread lemma on cores, or zero if the
+empty core occurs. Set $f=\sum_K f_K(Y)Z_K(Z)$. By disjointness
+and independence,
+\[
+ \|1-f\|_2^2\le w^{-6}+1/(10000w).
+\]
+Define $\mathcal L_2$ by averaging over $Y,Z$ given $U$. With
+fresh randomness independent of all other variables, draw each
+coordinate pair independently given its bit: take the zero pair
+if $U_i=0$, and if $U_i=1$ take the law
+\[
+ \bigl(\mu_p^{\otimes2}-(1-z)\delta_{00}\bigr)/z
+\]
+on that pair, using one-bit measures. This is valid since
+$1-(1-p)^2\le z$. Always $Y,Z\subseteq U$, and for product input
+we obtain exactly the reference law. On each nonconstant pair
+basis element the conditional mean is a multiple of the normalized
+input character. The Euclidean norm of the three multipliers is
+\[
+ \gamma=\sqrt{\frac{1-z}{z}\left((1-p)^{-2}-1\right)}\le2^{-250}.
+\]
+Indeed evaluate the centered basis functions at $00$ and use the
+mean-zero condition. The sum of their squares there is the reciprocal
+of the mass at $00$, less one.
+
+Let $u_0=\lfloor w/8\rfloor$, $Q_K=\Pi_{|S\setminus K|\le u_0}f_K$
+using only $Y$ frequencies, and put
+\[
+ P^*=\mathcal L_2\sum_K Q_K(Y)Z_K(Z),\qquad
+ P=\mathcal L_2\sum_K Q_K(Y)(\Pi_{\le h}Z_K)(Z).
+\]
+Then $P^*=0$ on $E$: $Q_K$ still requires $K$ and any residual counted
+in $Z$ completes a term in $U$. Moreover $\deg P\le b+u_0+h\le v$.
+
+To bound the reference error, group frequencies by the union of
+their active $Y$ and $Z$ coordinates. Distinct unions have orthogonal
+images. For a union of size $j$, Cauchy--Schwarz against the tensor
+of multiplier vectors gives contraction by $(2^{16}\gamma)^j$
+after applying $\mathcal D\mathcal L_2$. Thus to bound the squared
+norm after this map it suffices to weight squared $Y$ coefficients
+at level $s$ by $(2^{16}\gamma)^{2s}$ before integrating over $Z$,
+since $2^{16}\gamma\le2^{-234}$ and $j\ge s$.
+
+Apply \eqref{eq:joint} to $\sum_K f_K(Y)c_K(Z)$ with $Z$ fixed.
+The $Y$ pieces are disjoint. For the tail cutoff take the multipliers
+$(2^{16}\gamma)^s$ as above. For the low cutoff just use contraction;
+the $Y$ degrees are at most $b+u_0$. We obtain
+\[
+ \begin{aligned}
+ \|\mathcal D(\mathcal L_2 f-P^*)\|_2
+ &\le 2^{-467(u_0+1)/2}3^b\|f\|_2,\\
+ \|\mathcal D(P^*-P)\|_2
+ &\le 3^b2^{(b+u_0)/2}
+ \left\|\sum_K f_K(Y)(\Pi_{>h}Z_K)(Z)\right\|_2\\
+ &\le3^b2^{(b+u_0)/2}2^{-300w}.
+ \end{aligned}
+\]
+The last bound uses disjointness, independence and
+\eqref{eq:counthigh}. Together with the estimate on $\|1-f\|_2$
+and contraction of $\mathcal D\mathcal L_2$, this gives
+\eqref{eq:dilated}.
+
+For the actual law, condition on $U_K=1$ at cost $z^a$;
+otherwise $Q_K(Y)=0$. This factor still requires $Y_K=1$, and
+its restriction $Q_K(1,Y_{\bar K})$ has product norm at most one,
+being the outside projection of a $[0,1]$ function. By the first
+observation of the proof, agreement on $2w-a$ further rows passes
+through the fresh pair kernels. The two factors
+\[
+ Q(V)Q_K(1,Y_{\bar K}),\qquad (\Pi_{>h}Z_K)(Z_{\bar K})
+\]
+have degrees at most $u+u_0$ and $w-a$, respectively. Twice either
+bound is at most $2w-a$, so their \emph{separate} conditional second
+moments match product. The first factor has second moment at most one
+because $V$ and $Y_{\bar K}$ are independent in the reference law,
+including the auxiliary bits on $K$. Cauchy--Schwarz bounds the
+absolute expectation of the displayed product by $2^{-300w}$ even
+with $\one_E$ and $\one_{Y_K=1}$ inserted. Thus by \eqref{eq:corecount}
+\[
+ \big|\E[\one_E Q(V)(P^*-P)]\big|\le2^{-220w}.
+\]
+This proves \eqref{eq:aux} also in the small class.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+First suppose $e^{-w}\le\delta<1$ and put $L=\log(16w/\delta)$.
+For $w<1024$, take the normalized count from \eqref{eq:rescnt} at
+bias $q$ with the original $r$-spread law. By exactness through $2w$
+its variance is at most
+$(1+1/(rq))^w-1\le2w/(rq)<e^{-w}$. This proves the spread assertion
+since the count vanishes on misses.
+
+\paragraph{Several thin samples on the same input.}
+For $w\ge1024$ set
+\[
+ M=\lceil4L/\log w\rceil,\qquad z=q/(2M).
+\]
+Then $M\le5L/\log w\le w$ and $32L/M\ge\ell=\log(16w)$,
+so $rz\ge2^{2048}B\ell$. Take the actual $2w$-wise independent
+input $X$ of bias $q$. Generate $M$ columns
+$U^{(1)},\ldots,U^{(M)}$ by fresh independent randomness on each
+row given $X$. For $X_i=0$ use the all-zero row. For $X_i=1$
+take the row law
+\[
+ \left(\mu_z^{\otimes M}-(1-q)\delta_{0^M}\right)/q .
+\]
+It is nonnegative since $Mz\le q$. Each column is contained in $X$
+pointwise, and the entries on every set of at most $2w$ rows have
+the joint reference product law, with no restriction on the number
+of columns used on these rows. Write $E$ for the event that $X$
+misses the original family. This implies that every column misses.
+
+\paragraph{Truncating the prefix products.}
+In the reference product space on all entries let
+$P_i=P(U^{(i)})$ from Lemma~\ref{lem:oneblock} and $R_i=1-P_i$.
+Set
+\[
+ G_i=\prod_{j<i}R_j,\qquad Q_i=\Pi_{\le u}G_i,\qquad
+ S=\sum_{i=1}^M Q_iP_i .
+\]
+Both the projection and the dilation $\mathcal D$ here count
+\emph{individual bits}, not the union of the active rows. Thus
+\eqref{eq:dilated} gives
+\[
+ \|\mathcal D G_i\|_2=\prod_{j<i}\|\mathcal D R_j\|_2
+ \le w^{-(i-1)/2},\qquad
+ \|Q_i\|_2\le1,\qquad
+ \|G_i-Q_i\|_2\le2^{-16(u+1)}\le2^{-4w}.
+\]
+Use $\sum_iG_iP_i=1-\prod_iR_i$. In the reference law $P_i$ is
+independent of $G_i-Q_i$ and has norm at most two. Therefore
+\[
+ \|1-S\|_2\le w^{-M/2}+2M2^{-4w}\le e^{-2L}+2M2^{-4w}.
+\]
+Only the second moment of $1-S$ is transferred to the actual law.
+Indeed $\deg S\le u+v=w$, so each term of its square uses at most
+$2w$ rows. For each $i$, the other columns are admissible auxiliary
+bits for $Q_i$ in \eqref{eq:aux}. Hence under the actual law
+\[
+ \Pr[E]\le\|1-S\|_2+|\E[\one_E S]|
+ \le e^{-2L}+2M2^{-4w}+M2^{-60w}<\delta,
+\]
+since $M\le w$ and $\delta\ge e^{-w}$. This proves the spread assertion.
+
+\paragraph{All errors at the original family exponent.}
+For arbitrary $0<\delta<1$ put $W=\max\{w,\lceil\log(1/\delta)\rceil\}$.
+Then $\delta\ge e^{-W}$ and
+$\log(16W/\delta)\le2\log(16w/\delta)$, using
+$W/w\le1+\log(1/\delta)$. Extract a proper core as in
+Theorem~\ref{thm:sun} at the \emph{original} width $w$ with
+$r=2^{2055}Bq^{-1}\log(16w/\delta)$. The family constant stated
+in the proposition suffices since $\log(16w/\delta)\le2\log(4w/\delta)$.
+View the residual spread law as supported on sets of size at most $W$.
+The spread assertion applies with this width and independence order
+$2W$. The extracted subfamily does not depend on the input law.
+
+\paragraph{A matching obstruction.}
+Take arbitrarily many disjoint blocks of size $w$, one term per
+block. This is a Tribes function. Benjamini, Gurel-Gurevich and
+Peled \cite[\S4.2, Theorem~11]{BGP} study its threshold under limited
+independence with $2^w$ blocks. Here the number of blocks is
+unrestricted. The single-block parity perturbation below is standard:
+for $w\ge2$ see Natarajan, Ramachandra and Tan
+\cite[\S2, Corollary~4 and Theorem~9]{NRT} for the characterization
+with given marginals. The point here is to couple all blocks by a
+single latent bit while keeping every $2w-1$ coordinates independent.
+
+For $q=1/2$, sample a common fair parity and then the blocks independently
+and uniformly subject to that parity. Every $2w-1$ bits see at most
+one complete block. All proper subblocks are uniform regardless of
+the common parity, whereas one value of that parity forbids every
+all-ones block.
+
+In general let $0<q\le1/2$ and $v(x)=(-1)^{w-|x|}$ on one block.
+Use a shared Bernoulli-$q$ bit, and conditionally independent blocks
+with mass functions respectively
+\[
+ \mu_q(x)-q^w v(x)\quad\text{or}\quad
+ \mu_q(x)+(1-q)q^{w-1}v(x)
+\]
+for shared values zero and one. Nonnegativity follows by minimizing
+$\mu_q$ separately for an even or odd number of missing ones.
+The perturbation vanishes on each proper marginal and on averaging,
+so again the law is $(2w-1)$-wise independent. With probability
+at least $1-q$ no term occurs. Every subfamily of size at least two
+has empty common intersection, proving the obstruction.
+\end{proof}
+
+\subsection{The logarithmic lower bound}
+
+For the other scale let $u=\log_2(1/\delta)$ be large, $w\le u$.
+Fix $C'\ge1$, let $r=\lceil C'\log_2(4w/\delta)\rceil$ and use the
+$r^w$ transversals of $w$ disjoint blocks of $r$ bits. Put
+$d=\lfloor u/2\rfloor$, $t'=\lfloor c_{C'}u\rfloor$. For sufficiently
+small fixed $c_{C'}>0$ there is a binary $d\times r$ matrix whose
+every $t'$ columns are independent. Indeed the union bound for a
+uniform matrix gives failure probability at most
+\[
+ 2^{-d}\sum_{j=1}^{t'}\binom rj\le 2^{-d}(er/t')^{t'}<1
+\]
+since $r=O_{C'}(u)$. In each block take the product of a fresh uniform
+row vector with this matrix. These bits are $t'$-wise independent but
+the block is all zero with probability at least $2^{-d}>\delta$.
+Every subfamily of two or more transversals varies in some block.
+Each term after deletion still uses a bit in that block, so the
+all-zero event forces a miss.
+
+These examples give worst-case necessity of order $w+\log(1/\delta)$
+at the asserted family scale. Eriksson \cite[Theorem 2.2,
+Corollary 5.3 and \S7]{Eriksson} studies raw central moments on
+transversal families and the coding problem for block-product sources.
+Our proofs bypass witness-count moments by approximating a selector
+after thinning. We do not
+determine the sharp coding constants in the block-product problem.
+
+\section{Relative error without a term count}\label{sec:rel}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rel}]
+Fix either $\sigma=\mu$ or $\sigma=\nu$. We first construct an
+extension operator for one stage $1\le j\le m$. Write
+\[
+ r=d_{j-1},\qquad R=Kj,\qquad D=d_j=r+R+2w.
+\]
+For every $g\in L^2(\sigma)$ supported on $U$ we seek a function
+$Gg$ of degree at most $D$ supported on $U$ \emph{pointwise}, with
+\begin{equation}\label{eq:mom}
+ \begin{split}
+ \langle Gg,\chi_\alpha\rangle_\sigma
+   &=\langle g,\chi_\alpha\rangle_\sigma\qquad(|S(\alpha)|\le r),\\
+ \|Gg\|_{2,\sigma}^2&\le \tfrac54\|g\|_{2,\sigma}^2.
+ \end{split}
+\end{equation}
+
+\paragraph{Smoothing the cutoff.}
+Take independent $V_i$ uniform on $\{1,\ldots,M_i\}$, with
+$M_i=\lceil R/(iH_w)\rceil$, $1\le i\le w$. For integers $s$ let
+\[
+ h(s)=\Pr\left[s\le r+\sum_{i=1}^w V_i\right].
+\]
+Then $h=1$ up through $r$ and $h=0$ above $r+R+w=D-w$. For each
+$0\le a\le w$,
+\[
+ \|\Delta^a h\|_\infty\le\prod_{i=1}^a\frac2{M_i}
+    \le a!(2H_w/R)^a.
+\]
+Indeed $h$ is a convolution of a step with the $w$ probability
+masses. Put one difference on each of the first $a$ masses; the
+$\ell^1$ norm of the differentiated $i$-th mass is $2/M_i$.
+
+Assign each accepted input to one witnessing cylinder, grouping by
+its coordinate set $T$. Apply Lemma~\ref{lem:mask} to the corresponding
+pieces of $g$, using this $h$ and $\rho_s=1$, to obtain $Gg$.
+The vanishing condition on differences follows from $a\le w$.
+The support assertion follows from the witnessing cylinders. Through
+degree $r$ the multiplier is identically one, giving the moment
+identity in \eqref{eq:mom} by orthonormality under $\sigma$. As
+$2D\le k$, both laws give the same norm to $Gg$. Thus
+\[
+ \|Gg\|_{2,\sigma}\le\|g\|_{2,\sigma}
+   \sum_{a=0}^w a!(2H_w/R)^a\sqrt{\binom Da\binom wa}
+ \le\|g\|_{2,\sigma}\sum_{a=0}^w
+    \left(\frac{2H_w\sqrt{Dw}}R\right)^a.
+\]
+Since $D\le(K+2w)j^2$, the ratio is at most
+$2H_w\sqrt{(K+2w)w}/K<0.09$, and the square of the sum is below
+$5/4$. This proves \eqref{eq:mom}.
+
+\paragraph{Reducing the residual.}
+Put $f=\one_U$, $\beta=\E_\sigma f$. Start with $P_0=0$.
+At stage $j$ take $g=f-P_{j-1}$ and set $P_j=P_{j-1}+Gg$,
+using the operator for this stage. Each $P_j$ vanishes everywhere
+off $U$ and has degree at most $d_j$. The residual $g'=f-P_j$
+is orthogonal in $L^2(\sigma)$ to every function of degree at most
+$d_{j-1}$, in particular to $P_{j-1}$ and to constants. Since it
+is supported on $U$, $\langle g',f\rangle_\sigma=\E_\sigma g'=0$
+as well. Hence $\langle g',g\rangle_\sigma=0$, and
+\[
+ \|g'\|_{2,\sigma}^2=\|Gg\|_{2,\sigma}^2-\|g\|_{2,\sigma}^2
+       \le \tfrac14\|g\|_{2,\sigma}^2.
+\]
+This yields $\E_\sigma P_m=\beta$ and
+$\E_\sigma P_m^2\le(1+4^{-m})\beta$, using the same orthogonality to $f$.
+
+Let $\sigma'$ be the other law. Both moments of this fixed $P_m$
+agree under the two laws by degree. The pointwise support now gives
+\[
+ \beta^2=(\E_{\sigma'}P_m\one_U)^2
+ \le\sigma'(U)(1+4^{-m})\beta.
+\]
+Thus $\beta\le(1+4^{-m})\sigma'(U)$, also if $\beta=0$. Interchanging
+the measures proves the other direction. The two constructions of
+$P_m$ need not coincide.
+\end{proof}
+
+\begin{corollary}\label{cor:terms}
+For a DNF with $M\ge1$ terms on fair bits and $0<\epsilon<1$, put
+$s=\lceil\log_2(2M/\epsilon)\rceil$. Additive error at most $\epsilon$
+is guaranteed by $O(s\log^2(2s)\log^2(2/\epsilon))$-wise independence.
+\end{corollary}
+\begin{proof}
+Remove contradictions and duplicate literals, then discard terms wider
+than $s$. Under either law each such term has probability at most
+$2^{-s}$ by considering just $s$ of its literals. Each loss is in
+$[0,\epsilon/2]$, so the difference of the losses has absolute value
+at most $\epsilon/2$. Apply Theorem~\ref{thm:rel} with relative error
+$\epsilon/2$ to the remaining DNF.
+\end{proof}
+At fixed accuracy the bound is $O(\log M\,(\log\log M)^2)$ as $M$ tends to infinity.
+Tal \cite[\S4.2]{Tal} gives $O(\log M\log(M/\epsilon))$; our estimate
+need not improve it for small $\epsilon$.
+
+\paragraph{Limits.}
+Take $t$ disjoint blocks of $w_0$ fair bits and let $U$ mean some
+block has odd parity. This is a width-$w_0$ DNF, by listing the odd
+assignments in each block. Under the product law $\mu$ and its
+conditioning $\nu$ on even total parity,
+\[
+ \mu(U)=1-2^{-t},\qquad \nu(U)=1-2^{1-t}.
+\]
+Every proper subset remains uniform, but relative error $2^{-t}$ fails.
+Put $w_0=\lceil w/2\rceil$ and require in addition that a fresh block
+of $\lfloor w/2\rfloor$ independent bits are all one. The resulting
+width-$w$ event has the same relative discrepancy and exponentially
+small acceptance in $w$. This gives a worst-case necessary order
+$\Omega(w\log(1/\epsilon))$ for small $\epsilon$. In the other
+direction, relative error on \emph{rejection} cannot follow from
+a bound in the width and error alone: conditioning on even total
+parity doubles the rejection probability of the OR of $n$ fair bits
+despite $(n-1)$-wise independence.
+
+\section{Simultaneous approximation of a weighted gate}\label{sec:closure}
+
+A \emph{list} on $m$ bits gives a weighted maximum
+\[
+ F(X)=\max\{v_T:T\in\T,\ T\subseteq X\},\qquad \emptyset\in\T,
+ \quad v_T\in\R .
+\]
+Its width is $\max_{T\in\T}|T|$. Merge repeated terms by taking
+the largest weight. Write $\V=\{v_T:T\in\T\}$ for the distinct weights.
+
+\begin{lemma}[Simultaneous closure]\label{lem:closure}
+For an absolute constant $C_0$, any list $F$ of width at most
+$b\ge1$ has a replacement $H\ge F$ of width at most $b$ with
+weights in $\V$, having fewer than $(C_0 b)^j$ terms of size $j$
+for every $1\le j\le b$. Each term $K$ of $H$, of weight $h_K$,
+has the following completion property:
+\begin{equation}\label{eq:qualify}
+ \Pr_{Z\sim\mu_{1/64}}[F(K\cup Z)<h_K]\le 2^{-24b}=:\eta .
+\end{equation}
+For \emph{any} width-at-most-$b$ list $H$ satisfying
+\eqref{eq:qualify} with $M$ distinct weights, and every unbiased
+$42b$-wise independent law $\nu$,
+\begin{equation}\label{eq:closure}
+ \nu(H>F)\le\ell_*^2\,2^{-10b},\qquad
+ \ell_*=1+\lceil\log_2(M+1)\rceil .
+\end{equation}
+\end{lemma}
+
+A union bound over every replacement, or over every value of the
+real gate, could cost much more than the allowed error. We first
+define the entire new list relative to the one original list, then
+compare their values by grouping the ordered pairs of labels.
+
+\subsection{An integrated miss probability}
+
+Set
+\[
+ p_*=\tfrac1{64},\qquad\lambda=4096b,\qquad
+ T_j=e^{b+1+4(b-j)},\qquad r=C_0 b=20480Bb,
+\]
+where $B$ is the product spread constant of Section~\ref{sec:sun}.
+For every $K\subseteq[m]$ and $a\in\V$ put
+\[
+ B_{K,a}(p)=\Pr_{X\sim\mu_p}[F(K\cup X)<a],\qquad
+ \Phi_a(K)=\int_0^{p_*}\lambda e^{\lambda p} B_{K,a}(p)\,dp.
+\]
+For $|K|\le b$ assign $h_K=\max\{a\in\V:\Phi_a(K)\le T_{|K|}\}$; at least the minimum
+of $\V$ qualifies. Retain $K$ at weight $h_K$ if every proper subset
+has strictly smaller assigned weight. Removing the dominated terms
+does not affect the maximum, denoted by $H$. Each original $T$
+satisfies $h_T\ge v_T$, hence $H\ge F$. Since the miss probability
+is nonincreasing in $p$, for every such $K$ we have
+\[
+ \Pr_{Z\sim\mu_{p_*}}[F(K\cup Z)<h_K]\le
+ \frac{T_0}{e^{64b}-1}\le\eta .
+\]
+
+Suppose at least $r^\ell$ sets of size $\ell\ge1$ are retained.
+As in the proof of Theorem~\ref{thm:sun}, take a maximal proper core
+$K_0$ with at least $r^{\ell-|K_0|}$ such extensions. The uniform
+distribution on their residual sets of size $j=\ell-|K_0|$ is
+$r$-spread. Take $a$ to be the \emph{least} retained weight of
+these extensions. Each extension $K$ then satisfies
+$\Phi_a(K)\le T_\ell$.
+
+Put $\theta=j/\lambda$ and draw $V\sim\mu_\theta$. The product
+spread lemma shows that $V$ contains a residual set except with
+probability at most $e^{-4j}$, since
+$B\theta^{-1}\log(je^{4j})\le r$. Choose an extension $K$ witnessing
+success, using only $V$, or take $K=K_0$ on failure. For
+$\theta\le p\le p_*$ take an independent $X'\sim\mu_{p-\theta}$.
+The coordinates of $V\cup X'$ are independent with biases at most $p$.
+As $K\subseteq K_0\cup V$ even on failure, we obtain
+\[
+ B_{K_0,a}(p)\le \E_V B_{K,a}(p-\theta).
+\]
+The selected extension does not depend on $p$. Integration, bounding
+the initial interval trivially and translating by $\theta$, gives
+\[
+ \Phi_a(K_0)
+ \le e^j-1+e^{-3j}\Phi_a(K_0)+e^j T_\ell .
+\]
+In particular $\Phi_a(K_0)\le e^{4j}T_\ell=T_{|K_0|}$ since
+$T_\ell\ge1$ and $j\ge1$. Thus $h_{K_0}\ge a$, contradicting
+retention of an extension attaining $a$. This proves the count.
+
+\subsection{A dual cutoff for the exceptional inputs}
+
+Here $H$ is any list as in the second part of
+Lemma~\ref{lem:closure}. To compare values we need only its $M$
+distinct labels and a bottom sentinel below all labels of $H$ and $F$.
+Round each term weight of $F$ down to the largest label of $H$ not
+exceeding it, or to the sentinel if there is none. This rounds the
+maximum in the same way. For every label $a$ of $H$, the event $F<a$
+is unchanged, so \eqref{eq:qualify} and the event $H>F$ are unchanged.
+For the rest of this section write $F$ for the rounded list and
+$\V$ for the $M+1$ comparison labels.
+
+Let $E=\{X:H(X)>F(X)\}$, $\beta=\nu(E)$. Split $E$ into disjoint
+pieces $E_K$ by choosing a maximizing $K\subseteq X$ of $H$.
+The label of the piece is $a=h_K$. We will compare that label to a
+value of $F$ in a two-layer reference space. As in Rao's product-law
+argument \cite[Lemma 16]{Rao}, an independent second layer can
+complete a selected term. Here the actual input need only be locally
+independent. The next construction transfers low-degree tests to a
+space where the second layer is independent, without conditioning
+the original law on a selected witness and presuming any independence
+remains.
+
+Take $R=20b$, $D=R+b$. Let $\mu$ be the reference law on pairs
+$(Y_i,Z_i)$ of independent Bernoulli-$p_*$ bits, all pairs independent.
+Set $W=Y\cup Z$. Each pair counts as one coordinate. Use the
+orthonormal basis $1,\chi_1,\chi_2,\chi_3$ on a pair, with
+\[
+ \chi_1=\frac{Y_i-p_*}{\sqrt{p_*(1-p_*)}},\quad
+ \chi_2=\frac{Z_i-p_*}{\sqrt{p_*(1-p_*)}},\quad
+ \chi_3=\chi_1\chi_2.
+\]
+Index products of nonconstant characters by their active set $S$
+and labels $\alpha\in\{1,2,3\}^S$.
+
+Transport the unnormalized measure $\nu|_{E_K}$ to a measure
+$\sigma_K$ on pairs, independently across coordinates given $X,K$:
+\begin{itemize}
+\item On $K$ set $Y_i=1$ and sample $Z_i$ with its reference law.
+\item Off $K$, take the zero pair if $X_i=0$, and the law
+$2\mu_i-\delta_{00}$ if $X_i=1$, where $\mu_i$ is the reference
+pair law. This is a probability law since $2(1-p_*)^2>1$.
+\end{itemize}
+In every case $K\subseteq Y$ and $W\subseteq X$, so
+$H(Y)\ge h_K$ and $F(W)\le F(X)<h_K$.
+
+For any nonempty interval $I$ of ordered labels let
+$\sigma_I=\sum_{K:h_K\in I}\sigma_K$, of mass $\beta_I$. We use
+the following signed density relative to $\mu$:
+\begin{equation}\label{eq:dual}
+ \widehat G_I(S,\alpha)
+ =\sum_{K:h_K\in I}\one_{|S\setminus K|\le R}
+                      \int\chi_{S,\alpha}\,d\sigma_K .
+\end{equation}
+It is additive over disjoint intervals, has degree at most $D$, and
+\begin{equation}\label{eq:dualprop}
+ \begin{split}
+ G_I=0\quad&\text{unless } H(Y)\ge\min I,\\
+ \langle G_I,P\rangle_\mu&=\int P\,d\sigma_I\qquad(\deg P\le R).
+ \end{split}
+\end{equation}
+Indeed on the pairs in $K$ the measure has a fixed factor with
+density $\prod_{i\in K}\one_{Y_i=1}/p_*$, independent of its other
+coordinates. The projection in \eqref{eq:dual} leaves that factor
+intact. Through degree $R$ all coefficients are retained.
+
+\begin{lemma}\label{lem:dual}
+For every integer $h\ge0$, the degree-at-least-$h$ portion satisfies
+\[
+ \|(G_I)_{\ge h}\|_{2,\mu}\le 37^b\,2^{-3h/2}\sqrt{\beta_I}.
+\]
+\end{lemma}
+\begin{proof}
+Write $\psi_i(X)=2X_i-1$, $\psi_S=\prod_{i\in S}\psi_i$.
+Off $K$ the vector of conditional means of the three nonconstant
+characters equals $v\psi_i(X)$, where
+\[
+ v=(1/\sqrt{63},1/\sqrt{63},-1/63),\qquad \|v\|_2<1/4 .
+\]
+On $K$ the vector is $u=(\sqrt{63},0,0)$, also $u\psi_i(X)$ since
+$K\subseteq X$ on $E_K$. At fixed $S$, $s=|S|$, group all $3^s$
+coefficients as a single tensor. For $J\subseteq S$ define
+\[
+ L_S(J)=\one_{s-|J|\le R}
+      \bigotimes_{i\in S}
+           \begin{cases}u&i\in J,\\v&i\notin J.\end{cases}
+\]
+The contribution of $K$ to \eqref{eq:dual} is then
+$L_S(S\cap K)\langle\one_{E_K},\psi_S\rangle_\nu$.
+Expand $L_S(J)=\sum_{A\subseteq J}V_{S,A}$ by inversion. For
+$a=|A|$,
+\begin{align*}
+ V_{S,A}&=\sum_{J'\subseteq A}(-1)^{a-|J'|}L_S(J'),\\
+ \|V_{S,A}\|_2&\le\|v\|_2^{s-a}(\|u\|_2+\|v\|_2)^a
+ \le 4^{a-s}9^a.
+\end{align*}
+With $g_A=\sum_{K\supseteq A:\,h_K\in I}\one_{E_K}$, the level-$a$
+contribution is
+$\sum_{A\subseteq S,\,|A|=a}V_{S,A}\langle g_A,\psi_S\rangle_\nu$.
+Each active pair costs only one original bit character. Thus the
+$\psi_S$ with $s\le D$ are orthonormal under $\nu$ by $2D$-wise
+independence. As in Lemma~\ref{lem:mask}, Cauchy--Schwarz over $A$,
+Bessel over $S$, and disjointness over $E_K$ bound the squared norm
+of this level restricted to $s\ge h$ by
+\[
+ 9^{2a}\!\!\!\sup_{\max(h,a)\le s\le D}
+     \left(\binom sa4^{2a-2s}\right)
+       \sum_{|A|=a}\|g_A\|_{2,\nu}^2
+ \le36^{2a}2^{-3h}\binom ba\,\beta_I .
+\]
+Here $\binom sa\le2^s$. Take square roots and sum over $a\le b$.
+\end{proof}
+
+\subsection{Comparing all the weights}
+
+For an interval $J$ let $f_J=\one_{F(W)\in J}$. Partition it by
+a maximizing term $T$ for $F(W)$, so that $T\subseteq W$ and
+$v_T\in J$. Apply the cutoff of Lemma~\ref{lem:mask} to these pieces
+on the reference pairs, with $\sigma=\mu$, all $\rho_s=1$ and
+$h(s)=\one_{s\le R-b}$. This gives $P_J$ satisfying
+\begin{equation}\label{eq:primal}
+ \begin{split}
+ &\deg P_J\le R,\qquad (f_J-P_J)_{\le R-b}=0,\qquad
+   \|P_J\|_{2,\mu}\le3^b2^{R/2}\sqrt{\mu(f_J=1)},\\
+ &P_J=0\qquad\text{if }F(W)<\min J .
+ \end{split}
+\end{equation}
+For the norm use $|\Delta^a h|\le2^a$ and $\binom sa\le2^R$ on
+$s\le R$. The support claim uses only $F(W)\ge v_T\ge\min J$
+when $T\subseteq W$. We do \emph{not} need $P_J$ to vanish above
+the upper endpoint of $J$.
+
+Pad the ordered labels $\V$ with dummy positions at the end to a
+power of two, then recursively bisect the list. Partition ordered pairs
+of labels into rectangles $I\times J$ as follows: take the two children
+of each internal node in both orders, and singleton diagonal pairs at
+the leaves. Discard dummy labels and empty rectangles. Each pair of
+distinct labels is accounted for at its first separation. At fixed
+depth and in each direction the $I$'s are disjoint, as are the $J$'s.
+There are at most $\ell_*$ such groups per direction, counting
+the diagonal with the direction $\max I\le\min J$.
+
+By additivity in the first label and the partition of values of
+$F(W)$ in the second,
+\[
+ \beta=\sum_{I\times J}\langle G_I,f_J\rangle_\mu .
+\]
+When $\min I>\max J$, the support in \eqref{eq:dualprop} lets
+us insert $\one_{H(Y)>F(W)}$ in the inner product.
+Under $\mu$ that event has probability at most $\eta$: condition on
+$Y$, choose a maximizing term $K\subseteq Y$, and apply
+\eqref{eq:qualify} to the independent $Z$. By Lemma~\ref{lem:dual}
+and Cauchy--Schwarz, the sum of absolute inner products for a group
+in this direction is at most
+\[
+ 37^b\sum_{I\times J\ \mathrm{in\ group}}
+ \sqrt{\beta_I\,\mu(f_J=1,\ H(Y)>F(W))}
+ \le 37^b\sqrt{\beta\eta}.
+\]
+
+When $\max I\le\min J$, $P_J$ vanishes on $\sigma_I$ since each
+generating label $a\in I$ has $F(W)<a$. Thus
+\[
+ \langle G_I,f_J\rangle_\mu
+ =\langle(G_I)_{>R-b}, f_J-P_J\rangle_\mu
+\]
+by \eqref{eq:dualprop} and \eqref{eq:primal}. Since
+$\sum_I\beta_I\le\beta$ and $\sum_J\mu(f_J=1)\le1$ within a group,
+Cauchy--Schwarz now bounds the group's absolute sum by
+\[
+ 37^b\,2^{-3(R-b)/2}(1+3^b2^{R/2})\sqrt\beta .
+\]
+Combining the two directions and using $R=20b$, $\eta=2^{-24b}$,
+$37<2^6$ and $3<2^2$ gives
+\[
+ \beta\le\ell_*37^b\left(\sqrt\eta+
+  2^{-3(R-b)/2}(1+3^b2^{R/2})\right)\sqrt\beta
+ \le\ell_*2^{-5b}\sqrt\beta.
+\]
+This proves Lemma~\ref{lem:closure}, including the case $\beta=0$.
+
+\subsection{Closing a restriction instead of counting all residual terms}
+\label{sec:menu}
+
+Here we return to the original unrounded weights. The new point
+for high fan-in is that a collection of witnesses may share many
+coordinates. We keep a bound in terms of the number of \emph{new}
+coordinates, even after earlier children have supplied a partial
+witness.
+
+Keep the same width budget $b$ and $r=C_0 b$ as above. Write
+$\overline F$ for the particular retained list constructed in the
+first part of Lemma~\ref{lem:closure}. Using the potential for $F$,
+now define for \emph{any} $S\subseteq[m]$
+\begin{equation}\label{eq:lift}
+ h^F(S)=\max\{a\in\V_F:\Phi_a(S)\le T_0\},
+ \qquad
+ \widehat F(X)=\max_{\substack{S\subseteq X\\|S|\le b}}h^F(S).
+\end{equation}
+Here $\V_F$ denotes the labels of $F$. In contrast to the ordinary
+closure this uses the \emph{same} budget $T_0$ at every size.
+Consequently $h^F(S)$ is nondecreasing in $S$ and is at least $F(S)$.
+For $|S|\le b$, the term $(S,h^F(S))$ satisfies \eqref{eq:qualify}
+by the same estimate $T_0/(e^{64b}-1)\le\eta$.
+
+\begin{lemma}\label{lem:menu}
+For each fixed $S$ there is a list of extensions $R\subseteq[m]\setminus S$
+containing the empty set and fewer than $r^j$ sets of each size
+$1\le j\le b$, with no larger sets, such that
+\[
+ \forall X\supseteq S\quad \exists R\text{ on this list},\quad
+ R\subseteq X\setminus S,\qquad h^F(S\cup R)\ge F(X).
+\]
+\end{lemma}
+\begin{proof}
+Form $F_S(Y)=F(S\cup Y)$ on the remaining coordinates by replacing
+$T$ by $T\setminus S$ and merging duplicates. Take the ordinary
+closure $\overline{F_S}$ with the \emph{original} width budget $b$,
+even if the actual width has dropped. Use its terms as the extension
+list. A retained $R$ of weight $a$ satisfies
+\[
+ \Phi^{F}_a(S\cup R)=\Phi^{F_S}_a(R)\le T_{|R|}\le T_0.
+\]
+The equality uses the product law defining the potential. The weight
+$a$ belongs to $\V_F$, so $h^F(S\cup R)\ge a$. Now use
+$\overline{F_S}(X\setminus S)\ge F_S(X\setminus S)=F(X)$.
+\end{proof}
+
+No input law is conditioned on the event that $S$ was selected.
+The extension list can be fixed in advance for every $S$. Counting
+the unmodified residual terms would not work: many of them could
+share a new compulsory coordinate.
+
+Both $\overline F$ and $\widehat{\overline F}$ have at most
+$U_b=1+\sum_{j=1}^b\lceil r^j\rceil$ different labels. For the latter
+this is a bound on labels, not on terms. Applying
+\eqref{eq:closure} twice, for every unbiased $42b$-wise independent
+$\nu$ we obtain
+\begin{equation}\label{eq:wire}
+ \begin{split}
+ &\nu(\overline F>F)\le e_b,\qquad
+   \nu(\widehat{\overline F}>\overline F)\le e_b,\\
+ &e_b=(1+\lceil\log_2(U_b+1)\rceil)^2\,2^{-10b}\le2^{-9b}
+   \quad\text{for all sufficiently large }b .
+ \end{split}
+\end{equation}
+The last inequality uses $\log U_b=O(b\log(2b))$.
+
+\section{A hard target-span problem}\label{sec:span}
+
+The aim is to realize many different linear systems by restrictions
+of \emph{one} small span program. We need a linear hash $M_s$ with a
+short seed $s$ such that $M_s v$ is uniform for each nonzero $v$.
+In addition each seed bit must affect the matrix by rank at most one,
+so we can implement it by choosing one of two fixed vectors. An
+intersecting code provides both properties.
+
+\subsection{A binary intersecting code}
+
+\begin{lemma}\label{lem:code}
+For each $m\ge1$ there is a logspace-constructible binary matrix $C$
+with $m$ columns and $n=O(m)$ rows such that
+$\supp(Cv)\cap\supp(Cv')\ne\emptyset$ for any nonzero $v,v'\in\F_2^m$,
+including $v=v'$.
+\end{lemma}
+\begin{proof}
+We give the elementary construction for clarity about uniformity.
+It uses a Justesen-type inner ensemble \cite{Justesen} followed by a
+fixed binary simplex code. Let $q=256$, $Q=q^h$ with $h\ge2$, and
+$a=\lfloor Q/100\rfloor$. Identify $8ha^3$ bits with the coefficients
+of a polynomial in three variables over $\F_Q$ of degree $<a$ in
+each variable. For every $\alpha\in\F_Q^3$ evaluate the polynomial to
+$x$ and append the block
+\[
+  (x,\alpha_1x,\alpha_2x,\alpha_3x)
+\]
+expanded in a fixed $\F_q$-basis into $4h$ symbols.
+
+For a nonzero polynomial the zero fraction on the grid is at most
+$3(a-1)/Q\le3/100$ by the polynomial root bound. Call $\alpha$ bad if
+some nonzero $x$ gives a block with at most $9h/4$ nonzero symbols.
+Each such block determines $\alpha$ by division by $x$. Thus there
+are at most $2^{4h}q^{9h/4}=Q^{11/4}$ bad choices of $\alpha$.
+Every nonzero message has relative symbol weight at least
+\[
+ \frac9{16}(0.97-Q^{-1/4})>\frac12.
+\]
+Now replace each symbol by the values of all 255 nonzero binary
+linear forms on its eight bits. Two nonzero symbols admit a form
+taking value one on both, whether they agree or are independent.
+The preceding half-distance bound gives a common nonzero symbol
+position for every pair of nonzero messages. This proves intersection
+for the resulting binary linear map.
+
+Take the least $h\ge2$ with $8ha^3\ge m$ and pad messages with zeroes.
+The length $n=4\cdot255\,hQ^3$ is $O(m)$ since $a\ge Q/200$
+and successive capacities have bounded ratio. Entries of $C$ are
+obtained by encoding basis messages. For $\F_Q$ take the
+lexicographically first monic irreducible polynomial of degree $h$
+over the fixed field $\F_{256}$, testing by division by monic polynomials
+of degrees 1 through $\lfloor h/2\rfloor$. Field arithmetic, enumeration
+and evaluation all take $O(h)=O(\log(2m))$ work space and polynomial
+time, without advice.
+\end{proof}
+
+\subsection{One vector per input bit}
+
+For large $m$ put
+\[
+ k_0=\lfloor\sqrt m\rfloor,\qquad J_m=\lceil\log_2m\rceil,\qquad
+ d_0=2k_0 J_m,\qquad d_0,10k_0\le m.
+\]
+Let $E_0$ be the first $d_0$ columns of $C$. For a seed $s\in\F_2^n$
+and $1\le d\le d_0$ write $E$ for the first $d$ columns of $E_0$
+and let $M_s=(E)^\top\diag(s)C$, suppressing $d$ in the notation.
+For every nonzero $v\in\F_2^m$, the vector $M_s v$ is uniform in
+$\F_2^d$ under uniform $s$. Indeed for each nonzero $u\in\F_2^d$ the
+functional $u^\top M_s v$ has nonzero coefficient vector
+$(Eu)\odot(Cv)$ by Lemma~\ref{lem:code}, where $\odot$ denotes
+entrywise product. Thus the image of the linear map on $s$ has no
+nonzero annihilator.
+
+In the direct sum $\F_2^n\oplus\F_2^{d_0}\oplus\F_2^{d_0}$, use target
+$\tau_0=(0,0,\one_{d_0})$, with $\one_{d_0}$ the all-ones vector.
+Write $e_i$ for a standard basis vector in the block indicated by the
+formula. The input vectors, each separately selectable by one Boolean
+bit, are
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Role & Index & Vectors\\ \hline
+Ordinary & $1\le i\le m$ & $(Ce_i,0,0)$\\
+Seed & $1\le i\le n$ & $(e_i,0,0)$,\quad $(e_i,(E_0)^\top e_i,0)$\\
+Target & $1\le j\le d_0$ & $(0,0,e_j)$,\quad $(0,e_j,e_j)$\\
+Free equation & $1\le j\le d_0$ & $(0,e_j,0)$\\ \hline
+\end{tabular}
+\end{center}
+On \emph{all} inputs accept iff the selected vectors span $\tau_0$.
+This gives a total monotone function, without any convention for
+malformed pairs.
+
+Consider a restriction picking exactly one vector of each seed and
+target pair. Label the two choices 0 and 1 from left to right.
+For a given $s$ and $b'\in\F_2^d$, pick the seed labels $s$ and target
+labels $b'$ padded by zeroes. Select exactly the free vectors indexed
+by $j>d$. On the ordinary selected set $X\subseteq[m]$, acceptance
+means precisely
+\begin{equation}\label{eq:span}
+ b'\in\Span_{\F_2}\{(M_s)_i:i\in X\},
+\end{equation}
+where $(M_s)_i$ is the $i$-th column. Indeed, all chosen target
+vectors must have coefficient one. With ordinary coefficients $v$
+supported on $X$, cancellation in the first block forces the chosen
+seed coefficients to be $Cv$. The first $d$ middle coordinates now
+cancel iff $M_s v=b'$. The remaining middle coordinates can be
+cancelled by the free vectors. These conditions suffice as well.
+
+For length $N$ use the largest $m\ge2$ with $d_0,10k_0\le m$ and
+$m+2n+3d_0\le N$, padding with zero vectors. If none exists use $x_1$
+with its evident span program. Since $n=O(m)$ and $d_0=o(m)$, we have
+$m=\Theta(N)$ eventually. This search and the column construction
+are logspace uniform. Section~\ref{sec:rank} gives the general
+circuit upper bound.
+
+\subsection{Good restrictions}
+
+Fix any $1\le k\le k_0$ and set $d=2kJ_m$, $L=10k$. The choice of
+$k$ will depend on the fan-in, but the physical span program does not.
+
+First take $s,b'$ independently uniform. For $J\subseteq[m]$, $a=|J|\le k$,
+write
+\[
+ Z_J=\#\{S\subseteq[m]:\,|S|=L,\ J\subseteq S,\ M_s\one_S=b'\},
+ \qquad \lambda_J=2^{-d}\binom{m-a}{L-a}.
+\]
+Call a restriction good if the following both hold:
+\begin{enumerate}
+\item Every set of at most $k$ columns is linearly independent and
+none spans $b'$, including the empty set.
+\item For every $J$ as above, $|Z_J-\lambda_J|\le\lambda_J/2$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:seed}
+The probability of a bad restriction is $m^{-\Omega(k)}$ or smaller.
+\end{lemma}
+\begin{proof}
+The union bound for the first requirement is $2(k+1)m^k2^{-d}$,
+using uniformity of $M_s v$ for nonzero $v$ of weight at most $k$
+and independent $b'$ for the target condition (also for $v=0$).
+For the second, indicators for different $L$-sets are pairwise
+independent. The hashes agree with probability $2^{-d}$ by uniformity
+on the symmetric difference, and independent $b'$ hits their common
+value with probability $2^{-d}$. Consequently $\E Z_J=\lambda_J$
+and $\operatorname{Var} Z_J\le\lambda_J$. For large $m$,
+\[
+ \lambda_J\ge(2m)^{-2k}(m/L)^{9k}
+        \ge(2m)^{-2k}m^{18k/5}.
+\]
+Here $\binom uv\ge(u/v)^v$, $(m-a)/(L-a)\ge m/L$ and
+$m/L\ge m^{2/5}$ eventually. Chebyshev's inequality and a union
+bound give at most $4(k+1)m^k/\min_J\lambda_J=m^{-\Omega(k)}$ for
+failure of the second requirement.
+\end{proof}
+
+On a good restriction let $D_1$ be uniform on all $L$-sets summing
+to $b'$, all accepted by \eqref{eq:span}. For $1\le a=|J|\le k$,
+\begin{equation}\label{eq:yes}
+ \Pr_{D_1}[J\subseteq X]=\frac{Z_J}{Z_\emptyset}
+ \le 3(L/m)^a\le Q_1^{-a},\qquad Q_1=\frac{m}{3L}\ge\frac{k}{30}.
+\end{equation}
+Let $D_0$ be the zero set of $u^\top M_s$ where $u$ is uniform
+conditional on $u^\top b'=1$. These inputs are all rejected by
+\eqref{eq:span}. Any at most $k$ columns together with $b'$ are
+linearly independent. Their dot products with an unconditioned
+uniform $u$ are independent fair bits. Thus the zero-set bits are
+still unbiased and $k$-wise independent after conditioning.
+
+\subsection{Approximating gates of growing fan-in}
+
+For fan-in at most $t\ge2$ put
+\[
+ A=\lceil4096(C_0+1)\rceil,\qquad
+ k=\left\lfloor\min\{\sqrt m,m/(At)\}\right\rfloor,\qquad
+ b=\lfloor k/A\rfloor,\qquad r=C_0 b .
+\]
+We first treat $k$ above a sufficiently large absolute constant so
+that \eqref{eq:wire} applies and $b\ge1$. We have $42b\le k$ and
+\begin{equation}\label{eq:fan}
+ \frac{e C_0(b+t)}{Q_1}
+       =\frac{30 e C_0(kb+kt)}m\le\frac{60e C_0}A<\frac18 .
+\end{equation}
+
+Fix a good restriction and evaluate the circuit with the indicated
+vectors fixed and padding bits zero. Each gate $i$ will produce a
+width-$b$ list $H_i$ having fewer than $r^j$ terms of each positive
+size $j$. Primary inputs and constants have exact such lists.
+For a real gate $g$ of arity $a\le t$, relabel its predecessors
+locally as $1,\ldots,a$, and use its nondecreasing function $\varphi$
+to define
+\begin{equation}\label{eq:sim}
+ F_g(X)=\max_{\substack{S'\subseteq X\\ |S'|\le b}}
+       \varphi\big(h^{H_1}(S'),\ldots,h^{H_a}(S')\big),
+       \qquad H_g=\overline{F_g}.
+\end{equation}
+These are finite lists; their size as written is irrelevant to the
+size of the circuit being lower bounded. The same partial support
+$S'$ is used for every child. Nullary gates can be absorbed into
+constants.
+
+\paragraph{Upward error.}
+For each gate charge the two events $H_g>F_g$ and
+$\widehat{H_g}>H_g$ \emph{once}, even if the output of $g$ is used
+many times. By \eqref{eq:wire} the cost under $D_0$ is at most
+$2e_b$ per gate. Primary bits and constants need no charge:
+for a missing bit the miss probability at $p_*$ would be $63/64$,
+ruling out promotion to one by \eqref{eq:qualify}, and constants
+have just one value. Off all charged events, each
+$h^{H_i}(S')\le H_i(X)$ whenever $S'\subseteq X$, $|S'|\le b$.
+Induction in circuit order and monotonicity in \eqref{eq:sim}
+give $H_{\rm out}(X)\le\mathcal C(X)$ there.
+
+\paragraph{Downward error.}
+For each gate start at $S_0=\emptyset$ and visit its children in
+order. At child $i$ use Lemma~\ref{lem:menu} on $H_i$ with
+$S=S_{i-1}$. Select a listed extension $R_i\subseteq X\setminus S_{i-1}$
+with
+\[
+   S_i=S_{i-1}\cup R_i,\qquad h^{H_i}(S_i)\ge H_i(X).
+\]
+Stop at the first overflow $|S_i|>b$. Without overflow the
+monotonicity of the fixed-budget scores $h^{H_i}$ makes $S_a$
+a witness that $F_g(X)\ge\varphi(H_1(X),\ldots,H_a(X))$.
+The closure $H_g$ can only improve this inequality.
+
+An overflow has union size $j$ with $b<j\le2b$. Pad the remaining
+increments by zeroes. Their sizes give a weak composition of $j$
+into $a$ parts, and those sizes determine the stopping step.
+For any one composition, the number of possible paths is at most
+$r^j$: at each node the predetermined extension list gives at most
+$r^{|R_i|}$ choices, including the unique empty choice.
+Every path fixes a set of $j$ distinct required coordinates.
+By \eqref{eq:yes} and \eqref{eq:fan} the overflow probability
+under $D_1$ is at most
+\begin{align*}
+ \sum_{j=b+1}^{2b}\binom{j+t-1}{j}(r/Q_1)^j
+ &\le \sum_{j=b+1}^{2b}\left(\frac{e C_0(b+t)}{Q_1}\right)^j
+ \le 8^{-b}/7.
+\end{align*}
+In the first inequality use $\binom{j+t-1}{j}\le(e(j+t-1)/j)^j$
+and $b\le j$. The union bound is on \emph{unconditional} probabilities
+for fixed paths, never on the distribution of an extension after
+earlier choices. Outside all overflows induction gives
+$H_{\rm out}(X)\ge\mathcal C(X)$.
+
+\paragraph{The output threshold.}
+The final list itself has nonpositive advantage. This holds if
+either the empty term qualifies or no term does. Otherwise let
+$j_0\ge1$ be the shortest qualifying length. By \eqref{eq:fan},
+$r/Q_1\le1/8$, so the probability of reaching the threshold on
+$D_1$ is at most $\sum_{j\ge j_0}8^{-j}\le2^{-j_0}$.
+On $D_0$ one shortest term alone has probability $2^{-j_0}$.
+Thus for each good restriction
+\begin{align}
+ &\Pr_{D_1}[\mathcal C\ge\tau]-\Pr_{D_0}[\mathcal C\ge\tau]\notag\\
+ &\qquad\le S(2e_b+8^{-b}/7)\le S4^{-b}.
+ \label{eq:hard}
+\end{align}
+Here $S$ counts gates, not wires.
+
+\subsection{Samplers}
+
+Both samplers choose uniform $s$ and an independent uniform
+$L$-subset $S_0\subseteq[m]$, and set $b'=M_s\one_{S_0}$.
+For $P_{N,t}^+$ use the corresponding restriction and the ordinary
+set $S_0$. For $P_{N,t}^-$, if $b'\ne0$, draw $u$ uniformly with
+$u^\top b'=1$ by solving for one bit. Use the same restriction and
+the zero set of $u^\top M_s$. If $b'=0$, return the all-zero
+input for $P_{N,t}^-$. All padding bits are zero. These acceptance
+and rejection guarantees hold even on bad restrictions.
+
+The preliminary common law of $(s,b')$ has density
+$Z_\emptyset/\lambda_\emptyset$ relative to the independent uniform law.
+Thus its probability of a bad restriction is at most
+\[
+ m^{-\Omega(k)}+\E\left|Z_\emptyset/\lambda_\emptyset-1\right|
+ \le m^{-\Omega(k)}+\lambda_\emptyset^{-1/2}
+ =m^{-\Omega(k)}
+\]
+by Lemma~\ref{lem:seed} and its variance bound. On each good
+restriction the conditional laws are precisely $D_1,D_0$. On bad
+ones bound the advantage by one. One can use fixed polynomial time
+with fair random bits: order $m$ independent uniform $m$-bit keys
+and use the $L$ least when all keys are distinct, otherwise take a
+fixed $L$-set. The tie probability is at most $m^2 2^{-m}$ and the
+fallback still gives true and false samples.
+
+All estimates are uniform in $k$. For large $m$ the bad-seed and tie
+errors together are below $4^{-b}$. Averaging \eqref{eq:hard} gives
+advantage at most $(S+1)4^{-b}$. In the range being treated,
+$b\ge c_1\min\{\sqrt N,N/t\}$ for an absolute $c_1>0$ since
+$m=\Theta(N)$.
+
+If $k$ is below the fixed cutoff, $\min\{\sqrt N,N/t\}$ is bounded
+by an absolute constant. Use the distributions for fan-in two,
+already constructed for large $N$. For $S=0$ the same bound for
+fan-in two applies since the output is a terminal. For $S\ge1$ the
+trivial bound one suffices after reducing $c$ uniformly. This proves
+the threshold estimate for all $t$. It persists under mixtures by
+linearity. A randomized decision procedure with worst-case error
+at most $1/3$ has advantage at least $1/3$, proving the claimed size
+bound. More generally the size is superpolynomial for
+$t=o(N/\log N)$.
+
+\subsection{The general circuit upper bound}\label{sec:rank}
+
+To complete the proof, zero the unselected columns in the physical
+vector list and compare its rank with the rank after adjoining
+$\tau_0$. We recall a uniform implementation of the standard
+parallel rank bound \cite{Mulmuley,CFMdepth}. For either binary matrix
+$A$, expansion in principal minors and Cauchy--Binet give
+\begin{equation}\label{eq:rank}
+ \begin{split}
+ &\det(I+y\diag(v^i) A\diag(z^j) A^\top)\\
+ &\quad=\sum_{|I'|=|J|} y^{|I'|}v^{\sum_{i\in I'}i}
+           z^{\sum_{j\in J}j}(\det A_{I',J})^2 .
+ \end{split}
+\end{equation}
+The degree in $y$ equals the rank $a$ over $\F_2$. Indeed a
+nonvanishing $a$-minor is exactly a choice of a row basis and a column
+basis: projection to any row basis is injective on the column space.
+Each basis type has a unique minimum sum of indices, obtained by
+scanning in increasing order and retaining an index when rank
+increases. For every prefix the greedy basis has as many entries
+there as possible, so its sorted entries are componentwise minimal.
+The pair of minima therefore survives cancellation in characteristic two.
+
+Use the division-free Berkowitz recursion \cite{Berkowitz}. For each
+trailing square block $\left(\begin{smallmatrix}a_0&r\\c&D'\end{smallmatrix}\right)$
+the characteristic polynomial is the nonnegative-power part in $t$ of
+\[
+ \det(tI-D')\left(t-a_0-\sum_{j\ge0} r(D')^j c\,t^{-j-1}\right)
+\]
+by the Schur complement at infinity. Only $j$ below the block size
+are needed. Compute all powers by balanced products in parallel.
+For each block this supplies a linear map on the characteristic
+coefficient vector of the next block. Compose these maps on the
+constant~1 by another balanced product. The constant coefficient
+gives the determinant. Work throughout modulo individual powers
+of $y,v,z$ exceeding $4N^2$, which is larger than the needed degree
+bounds. As no negative powers in those variables occur, this preserves
+all relevant coefficients.
+
+Each matrix product over the resulting polynomial ring uses polynomially
+many ANDs and balanced XOR trees of depth $O(\log N)$, including
+coefficient convolution. Both balanced-product stages take
+$O(\log^2 N)$ depth. Reading the largest present $y$-degree is within
+this bound. The array indices and wiring of these polynomial-size
+circuits are computed by arithmetic on $O(\log N)$ bits in logspace.
+Together with the uniformity of Lemma~\ref{lem:code}, this proves
+the stated $\NC$ upper bound.
+
+\paragraph{A further class inclusion.}
+The same test is in $\oplus\mathrm L$, as is standard for binary
+linear feasibility (see \cite[Proposition 2]{deB}). In the preceding
+calculation a desired coefficient is the parity of paths through the
+successive coefficient maps. In order, guess the next matrix index,
+and for a term $r(D')^j c$ also guess its walk one index at a time.
+For each matrix entry on that walk, choose the identity summand or one
+summand of the matrix product in \eqref{eq:rank} and test its binary
+entries. Signs are immaterial. Keep only the requested totals of the
+three exponents; all counters and indices fit in logarithmic space.
+This counts the coefficient modulo two. To test rank at least $a$,
+take the OR over coefficients with $y$-degree at least $a$; compare
+the two matrices' answers for every $a$ by an AND of equalities.
+These bounded-nesting Boolean operations preserve parity logspace:
+addition of parities is nondeterministic branching, multiplication
+is sequential composition along accepting paths, and
+$\operatorname{OR}_i u_i=1+\prod_i(1+u_i)$ over $\F_2$.
+The loops have polynomial length and constant nesting, so this uses
+polynomial time and logarithmic space.
+
+\section*{Scope and open directions}
+
+The first theorem has the worst-case independence order up to
+constants. Whether the same estimate can be extended to local
+mixtures of nearby product laws is a separate question. The relative
+estimate has a gap between $w\log(1/\epsilon)$ and
+$w\log^2(2w)\log^2(2/\epsilon)$. Our circuit lower bound concerns the
+monotone real model with a Boolean input of length $N$. The construction
+does not separate unrestricted circuit classes.
+
+\paragraph{AI disclosure.}
+OpenAI models were used extensively to develop the arguments, search
+the literature, write the manuscript and perform independent checks
+of proofs and finite examples. These checks are not formal verification
+or human peer review.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{ALWZ}
+R.~Alweiss, S.~Lovett, K.~Wu and J.~Zhang.
+Improved bounds for the sunflower lemma.
+\emph{Annals of Mathematics} 194 (2021), 795--815.
+\doi{10.4007/annals.2021.194.3.5}.
+
+\bibitem{Bazzi}
+L.~M.~J. Bazzi.
+Polylogarithmic independence can fool DNF formulas.
+\emph{SIAM Journal on Computing} 38 (2009), 2220--2272.
+
+\bibitem{BCW}
+T.~Bell, S.~Chueluecha and L.~Warnke.
+Note on sunflowers.
+\emph{Discrete Mathematics} 344 (2021), 112367.
+\doi{10.1016/j.disc.2021.112367}; \arxiv{2009.09327v2}.
+
+\bibitem{BGP}
+I.~Benjamini, O.~Gurel-Gurevich and R.~Peled.
+On $k$-wise independent distributions and Boolean functions.
+\arxiv{1201.3261}, 2012.
+
+\bibitem{Berkowitz}
+S.~J. Berkowitz.
+On computing the determinant in small parallel time using a small
+number of processors. \emph{Information Processing Letters} 18
+(1984), 147--150. \doi{10.1016/0020-0190(84)90018-8}.
+
+\bibitem{CFMrad}
+B.~Cavalar, T.~B. Fabris, P.~Mukhopadhyay, S.~Srinivasan and
+A.~Yehudayoff. Derandomized sunflowers and radical lower bounds.
+\arxiv{2611.23109v1}, 2026.
+
+\bibitem{CFMdepth}
+B.~Cavalar, T.~B. Fabris, P.~Mukhopadhyay, S.~Srinivasan and
+A.~Yehudayoff. Negations are powerful even in small depth.
+\arxiv{2512.19515}.
+
+\bibitem{CGRSS}
+B.~Cavalar, M.~G\"o\"os, A.~Riazanov, A.~Sofronova and D.~Sokolov.
+Monotone circuit complexity of matching.
+\arxiv{2507.16105}, 2025.
+
+\bibitem{CKR}
+B.~P. Cavalar, M.~Kumar and B.~Rossman.
+Monotone circuit lower bounds from robust sunflowers.
+\arxiv{2012.03883v2}, 2022.
+
+\bibitem{Cslib}
+CslibFrontier.
+RealWPluck: weighted-max spread plucking and Harnik--Raz bounds.
+Online Lean documentation,
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Circuit/Monotone/RealWPluck/WPluck.html}{\texttt{WPluck}},
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Circuit/Monotone/RealWPluck/HarnikRazLowerBound.html}{\texttt{HarnikRazLowerBound}},
+\href{https://www.cslib.io/cslib-frontier/CslibFrontier/Computability/Circuit/Monotone/RealWPluck/HarnikRazAsymptotics.html}{\texttt{HarnikRazAsymptotics}},
+accessed 16 December 2026.
+
+\bibitem{deB}
+N.~de Beaudrap.
+On the complexity of solving linear congruences and computing
+nullspaces modulo a constant. \arxiv{1202.3949}.
+
+\bibitem{DETT}
+A.~De, O.~Etesami, L.~Trevisan and M.~Tulsiani.
+\href{https://www.ias.edu/sites/default/files/math/De_Etesami_Trevisan_Tulsiani.pdf}{Improved pseudorandom generators for depth 2 circuits}.
+Manuscript dated 20 April 2010.
+
+\bibitem{Eriksson}
+L.~Eriksson.
+Method-of-moments impossibility barriers, multinomial-Cayley partition
+bounds, dual-code lower bounds, and unified even/odd pure-Q Krawtchouk
+dual-LP for derandomized sunflowers.
+\href{https://airr.science/papers/ARR-2026-4AFZZAA4FM8DCR4W/versions/v2/}{AIRR ARR-2026-4AFZZAA4FM8DCR4W, v2}, 6 December 2026.
+
+\bibitem{GKRS}
+M.~G\"o\"os, P.~Kamath, R.~Robere and D.~Sokolov.
+Adventures in monotone complexity and TFNP.
+\href{https://eccc.weizmann.ac.il/report/2018/163/download/}{ECCC TR18-163}, 2018.
+
+\bibitem{HR}
+D.~Harnik and R.~Raz.
+Higher lower bounds on monotone size.
+\emph{STOC 2000}, 378--387. \doi{10.1145/335305.335349}.
+
+\bibitem{HP}
+P.~Hrube\v{s} and P.~Pudl\'ak.
+A note on monotone real circuits.
+\emph{Information Processing Letters} 131 (2018), 15--19.
+\doi{10.1016/j.ipl.2017.11.002}.
+
+\bibitem{Justesen}
+J.~Justesen.
+Class of constructive asymptotically good algebraic codes.
+\emph{IEEE Transactions on Information Theory} 18 (1972), 652--656.
+\doi{10.1109/TIT.1972.1054893}.
+
+\bibitem{Mulmuley}
+K.~Mulmuley.
+A fast parallel algorithm to compute the rank of a matrix over
+an arbitrary field. \emph{Combinatorica} 7 (1987), 101--104.
+\doi{10.1007/BF02579205}.
+
+\bibitem{NRT}
+K.~Natarajan, A.~K.~Ramachandra and C.~Tan.
+Probability bounds for $n$ random events under $(n-1)$-wise independence.
+\arxiv{2211.01596}, 2022.
+
+\bibitem{PP}
+J.~Park and H.~T.~Pham.
+A proof of the Kahn--Kalai conjecture.
+\arxiv{2203.17207v2}, 2023.
+
+\bibitem{Rao}
+A.~Rao.
+Monotone circuit lower bounds from spread matchings.
+\href{https://eccc.weizmann.ac.il/report/2026/129/revision/5/download/}{ECCC TR26-129, revision 5}, 2026.
+
+\bibitem{Raz}
+A.~A. Razborov.
+\href{https://homepage.mi-ras.ru/~razborov/bazzi.pdf}{A simple proof
+of Bazzi's theorem}. Manuscript dated 10 September 2008.
+
+\bibitem{Tal}
+A.~Tal.
+Tight bounds on the Fourier spectrum of $\mathrm{AC}^0$.
+\emph{CCC 2017}, article 15.
+\doi{10.4230/LIPIcs.CCC.2017.15}.
+
+\end{thebibliography}
+\end{document}
