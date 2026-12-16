@@ -1,0 +1,1557 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Ergodicity and Bernoulli returns in dispersing Fermi--Ulam models}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\title{Ergodicity and Bernoulli returns in dispersing Fermi--Ulam models}
+\author{Jaime Nistal}
+\date{}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\hh}{h_{\rm top}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\umat}{\overline{\mathrm{mdim}}_{\mathrm M}}
+\newcommand{\lmat}{\underline{\mathrm{mdim}}_{\mathrm M}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\newcommand{\aQ}{\mathcal Q}
+\newcommand{\aS}{\mathcal S}
+\newcommand{\aE}{\mathcal E}
+\newcommand{\aA}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Leb}{\mathrm{Leb}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the regularity-at-infinity assumption from the
+ergodicity theorem for dispersing Fermi--Ulam models.
+The gap may have arbitrarily many velocity jumps of
+either sign in a finite subdivision, with no commensurability assumption. We require
+positive acceleration with a Dini modulus between jumps.
+A compact group of optical phases gives recurrence. We work
+at integer times, count smooth strokes containing
+a hit, and estimate the phase volume lost to short
+stable and unstable arcs rather than the number of branches.
+A near-grazing cut costs only linearly in arc length because
+the wall acceleration controls the variation of collision
+time along a stable arc. The first volume estimate gives
+bounded variation of invariant ratios. A transverse detour
+shows that their variation vanishes even on one-sided cuts.
+The same proof yields weak mixing in the sense of products
+with ergodic probability systems, and local correlations
+vanish. More strongly, the return of the collision map to
+any nonnull bounded speed window is Bernoulli with infinite
+entropy. This holds also if first keeping only the first
+hit per occupied period, as in Dolgopyat's Conjecture~17,
+or the first hit per occupied stroke.
+\end{abstract}
+
+\section{Result and outline}
+
+A particle moves freely in $[0,\ell(t)]$, with elastic reflection
+in the rest frame of each endpoint. The function $\ell$ is positive,
+continuous and one-periodic. Fix any subdivision
+\[
+          0=t_0<t_1<\cdots<t_m=1,\qquad t_{i+m}=t_i+1 .
+\]
+We call the subintervals strokes and assume on each closed
+stroke with its one-sided derivatives that
+\begin{equation}\label{cond}
+ \ell\in C^2,\qquad \ddot\ell\ge c_*>0,\qquad
+ \int_0^1\omega(t)\,\frac{dt}{t}<\infty ,
+\end{equation}
+where $\omega$ is the maximum of the moduli of continuity
+of $\ddot\ell$ within the individual strokes. In particular
+any positive H\"older exponent suffices. Jumps of $\dot\ell$
+at knots are unrestricted, including zero.
+
+\begin{theorem}\label{main}
+Under \eqref{cond} the time-one map at phase zero is
+conservative and ergodic for phase area. The moving-wall
+collision map is conservative and ergodic for its flux
+measure, as are the maps keeping the first collision per
+occupied period or per occupied stroke. The conclusions
+pass to returns to any positive-measure region. Almost
+surely the collision speeds have finite liminf and infinite
+limsup.
+\end{theorem}
+
+For $m=1$ this answers Dolgopyat's Conjecture~17
+\cite[\S2.7]{D} under his piecewise smooth dispersing
+hypothesis: in his Definition~1 one takes the first
+moving-wall hit per occupied period, then in the conjecture
+induces on a low-velocity region. De Simoi and Dolgopyat
+\cite[Main Theorem and Corollary~1.2, p.~457]{AHL}
+proved the collision and oscillation conclusions in the
+one-stroke $C^5$ case under a condition called regularity at
+infinity. Their condition holds outside at most countably
+many values of a parameter $\Delta$, in particular for
+$|\Delta|>1/2$. They explicitly raise the issue of removing
+it. We do not prove that the condition always holds. We avoid
+estimating virtual complexity and do not claim their global
+growth lemma for arbitrary parameters. The many-stroke
+statement also treats the extension raised in
+\cite[\S9(I)]{AHL}, allowing even jumps of mixed signs.
+
+The infinite-measure maps themselves also have vanishing
+local correlations (Theorem~\ref{zt}). For speed
+windows the marked crossing argument gives a Bernoulli
+theorem, including for the specific return asked about
+in Conjecture~17 (Theorem~\ref{bernspeed}). To show that
+its entropy is infinite, we use exact secants across a
+common itinerary, including between distinct components
+of an atom. We do not claim mixing or the Bernoulli property
+for arbitrary induced maps.
+
+The dispersing structure and Hopf strategy owe much to
+\cite{AHL}. The recurrence at large velocities is also known in
+one-stroke smooth case \cite{DD,AHL}. To handle arbitrary
+subdivisions we average the flux of a wandering tower
+on a torus of optical phases, proving ergodicity of the
+limiting map even when it has neutral directions.
+Our other issue is the local Hopf argument. To illustrate
+it, two nearby points can be linked using one forward
+contracting and one backward contracting arc unless one of
+these arcs is short. The exceptional area is $O(\eps)$ for
+scale $\eps$, just enough to permit a jump on a curve. But the
+loss, up to arbitrarily small relative error, lies in finitely
+many thin tubes of known orientations. Near a forward cut the
+backward contracting arcs can be followed across the cut for
+many multiples of $\eps$, with coherent direction. Failure to
+connect would then force \emph{many} short forward arcs
+distributed transversely to the original tube. An averaging
+argument rules out a jump. We use finite-time arcs, proving
+the absolute continuity needed in this argument directly.
+
+\section{The reset section and its shears}
+
+Unfold the fixed endpoint. On the signed section
+\[
+       \aS=(-L,L)\times\R,\quad L=\ell(0),
+\]
+use position $Q$ and velocity $V$, with walls $\sigma\ell(t)$
+for $\sigma=\pm1$. The physical system identifies $(Q,V)$
+and $(-Q,-V)$. Write $F$ for the signed time-one map,
+$\mu=dQ\,dV$. Exclude impacts at knots, tangencies and
+their iterates. On any stroke successive hits are at opposite
+walls: the reflected line cannot meet the same strictly convex
+right wall or strictly concave left wall again on the stroke.
+
+Write $w=Q/\ell$, $J=\int_0^1\ell^{-2}\,dt$ and
+$s(t)=J^{-1}\int_0^t\ell^{-2}\,dt$, extended by
+$s(t+1)=s(t)+1$. Primes on $w$ denote $s$ derivatives.
+Within one stroke,
+\begin{equation}\label{w}
+ w'=J(\ell V-\dot\ell Q),\qquad
+ w''=-K(s)w,\qquad K(s)=J^2\ell^3\ddot\ell .
+\end{equation}
+At impacts $w'$ reverses, and at $t_i$ it changes by
+$-\delta_i w$, where
+\[
+       \delta_i=J\ell(t_i)(\dot\ell(t_i^+)-\dot\ell(t_i^-)).
+\]
+For one stroke $\delta_1=\Delta<0$ in the notation of \cite{DD}.
+Thus $|w'|$ varies by a bounded amount per stroke.
+In particular the number of impacts in one stroke is
+$O(1+|V_0|)$, where $V_0$ is its initial velocity, by
+the positive minimum distance between opposite walls.
+For $|V_0|$ large the speed stays comparable to $|V_0|$
+throughout, and the number of hits is comparable to $|V_0|$.
+At knots after $k$ occupied strokes (strokes containing
+at least one hit), for bounded initial data we have
+\begin{equation}\label{speed}
+             |V|\le C(1+k) .
+\end{equation}
+Indeed at the end of any empty stroke $|V|\le
+2\max\ell/h_*$ with $h_*=\min_i(t_i-t_{i-1})>0$.
+Start at the last such end or at the initial section,
+and use the bounded changes in $|w'|$.
+
+Smooth branches of the flow are obtained by fixing the ordered
+wall labels on each stroke. Here and below smooth for branches
+means at least $C^1$. The discarded sets are null: after any
+regular finite history an endpoint collision is a line condition
+on the next free flight, and a grazing line has the one-parameter
+data $(\sigma\ell(t),\sigma\dot\ell(t))$ at the grazing time.
+Equivalently, extrapolate this line back a short way to a
+rational time before the event and use the regular flow to
+that time. At a knot contact use the incident line.
+The same argument works backwards. The flow between fixed
+times preserves area and is invertible modulo null sets, as
+also follows from the following derivative formulas.
+
+Use the sum norm. Free flight of duration $a$ and a regular hit
+with incoming relative speed $u=\sigma V^- -\dot\ell(t)>0$
+give respectively the matrices
+\[
+ U_a=\begin{pmatrix}1&a\\0&1\end{pmatrix},\qquad
+ -L_b=-\begin{pmatrix}1&0\\ b&1\end{pmatrix},
+ \qquad b=2\ddot\ell(t)/u.
+\]
+At a hit use the incident and reflected free lines evaluated
+at the same time, before differentiating in the initial data.
+Indeed the variations satisfy
+\begin{equation}\label{hit}
+ dt=-\sigma\,dQ^-/u,\qquad dQ^+=-dQ^-,
+ \qquad dV^++dV^-=2\sigma\ddot\ell(t)\,dt .
+\end{equation}
+In particular the variation of hit time is controlled by the
+two velocity variations, even at arbitrarily small $u$.
+
+The cone $dQ\,dV\ge0$ is preserved forwards and $dQ\,dV\le0$
+backwards. Both relevant derivative products are up to signs
+products of nonnegative shears (reverse velocity for backwards
+time). There is a $\lambda>1$ such that each occupied stroke
+expands its respective cone by at least $\lambda$. In fact
+$\sum a\ge h_*$ and $\sum b\ge c>0$: this last bound is immediate
+at bounded speed and follows from the hit count at high speed.
+The product without its overall sign dominates entrywise
+$\left(\begin{smallmatrix}1&h_*\\c&1\end{smallmatrix}\right)$.
+All partial strokes are noncontracting on the appropriate
+cone.
+
+\section{Conservativity by a flux argument}
+
+We include this part to make the proof independent of
+high-energy statistical estimates. On the physical quotient
+use $x=\frac12\operatorname{sgn}(w')w$ and $p=|w'|/2$ after
+each knot. These give a half-cylinder with area a constant
+multiple of $dx\,dp$. Write $[\,\cdot\,]$ for reduction to
+$[-1/2,1/2)$. Across a high stroke $x'=p,\ p'=-K(s)x$,
+with $x$ wrapping at hits. Put $\tau_i=s(t_i)-s(t_{i-1})$
+and $\tau=(\tau_1,\ldots,\tau_m)$. Then
+at high speed the $i$th stroke has
+$x_i=[x_{i-1}+\tau_i p_{i-1}+o(1)]$,
+$p_i=p_{i-1}-\delta_i x_i+o(1)$.
+Indeed the integral of $Kx$ over any part of a high
+stroke tends uniformly to zero: first replace $K$ by a smooth
+uniform approximation, then integrate using $(x^2/2)'=px$,
+with $x^2$ continuous at wraps and $p'=O(1)$. These errors are uniform in
+the initial point; globally the speed variable $p$ has bounded
+increments per stroke. Project
+\[
+ (x,p)\longmapsto (x,p\tau\bmod 1)\in G=\T\times H,\qquad
+ H=\overline{\{r\tau\bmod 1:r\in\R\}}\subseteq\T^m,
+\]
+where $\tau=(\tau_1,\ldots,\tau_m)$.
+This is a compact connected torus, with normalized Haar measure
+$dg$. On $G$ define
+\[
+ S_i(x,y)=(x',y-\delta_i\tau x'),\qquad x'=[x+y_i],
+ \quad S=S_m\cdots S_1 .
+\]
+Each $S_i$ is invertible modulo null sets and preserves Haar,
+being a composition of two translations along fibers. Uniformly
+off fixed neighborhoods of the finite-period cuts, the projection
+of the true dynamics is $o(1)$ from $S$ and its true $p$ increment
+is $o(1)$ from the bounded observable
+\[
+         b(x,y)=-\sum_{i=1}^m\delta_i x_i
+\]
+where $x_i$ now denotes the centered first coordinate after step
+$i$ of the limiting dynamics. In particular $\int_G b\,dg=0$.
+
+\paragraph{The distinguished plane.}
+The linear parts preserve the constant plane
+$E=\operatorname{span}\{\partial_x,\tau\cdot\partial_y\}$
+and in this basis act as $L_{-\delta_i}U_{\tau_i}$.
+Despite the signs of the $\delta_i$, the period product on
+this plane is hyperbolic. Indeed use the auxiliary equation
+\[
+    \ddot q=(\ddot\ell/\ell)q,\qquad
+    B_t(q,\dot q)=(q/\ell,\ J(\ell\dot q-\dot\ell q)),
+\]
+continuing $q,\dot q$ continuously at each knot. In these
+coordinates the second component is constant inside a stroke
+and is the $s$-derivative of the first component. Its change
+at the knot is exactly $-\delta_i q(t_i)/\ell(t_i)$.
+Consequently the restriction to $E$ is conjugate by $B_{0^+}$
+to the physical monodromy of this equation. Its determinant
+is one and its two diagonal entries in physical coordinates
+are strictly above one, by propagation of $(1,0)$ and $(0,1)$
+with positive coefficient. Write $\rho>1$ and $\rho^{-1}$
+for the multipliers and $e_u,e_s\in E$ for the eigenvectors.
+
+The seam at step $j$ is the test $x_j=1/2\bmod 1$, viewed on
+each affine history branch in the initial coordinates. For
+forward cuts take $j>0$, for backward cuts $j\le0$, as the inverse
+first undoes the kick. Its normal restricted to $E$ is precisely
+the linear functional $q(t_j)/\ell(t_j)$ on the corresponding
+initial data. Normals at distinct steps are independent even on
+$E$: a solution with two zeros vanishes identically by integrating
+$q\ddot q$ between the zeros. Neither eigenvector pairs to zero
+with any normal. Indeed a nonzero solution vanishing at a point
+would be unbounded in both time directions by positivity of the
+coefficient, contrary to its decay in one direction.
+
+\paragraph{Haar ergodicity.}
+For $m=1$ the limiting torus map is ergodic by
+\cite[Theorem~2]{DD}; we give a direct argument for all $m$. Let $f$ be bounded and invariant. Translate by $h e_s$.
+Until the first cut the displacement after $k$ whole periods
+is $h\rho^{-k} e_s$, and at intermediate steps its norm is
+at most $C|h|\rho^{-k}$. Thus the first cut in period $k+1$
+requires an unshifted intermediate point within $C|h|\rho^{-k}$
+of its seam, of measure at most $C'|h|\rho^{-k}$.
+On the set avoiding cuts forever the integral of the absolute
+translation difference vanishes by invariance, the change of
+variables by $S^n$, and $L^1$ continuity of translations.
+Hence $\partial_s f$ is a finite measure. Its variation beyond
+the first $K$ periods of seam bounds is at most $C\rho^{-K}$:
+more precisely it is dominated by finite surface measures
+absolutely continuous on those finitely many hyperplane patches,
+plus a measure of mass at most $C\rho^{-K}$. To see this, take
+weak limits of the absolute difference quotients split at
+the first $K$ periods. The early terms are bounded by $C/|h|$
+on width-$O_K(|h|)$ tubes in finitely many affine charts, so
+their limits have the stated domination (extending each patch
+to its full local hyperplane). The tail has the geometric mass
+bound. Letting $K\to\infty$ shows concentration on the countable
+forward family and zero mass on every backward plane, since
+their intersections are codimension two. The same holds for
+$\partial_u f$ with the two families exchanged.
+
+Test $\partial_u(\partial_s f)=\partial_s(\partial_u f)$
+near any forward plane using $\eps\psi(y')\chi(z'/\eps)$ in
+tangential and normal coordinates, with $\chi'(0)=1$. Dominated
+convergence leaves only its $\partial_s f$ restriction times
+the nonzero normal component of $e_u$. It thus vanishes; likewise
+for the backward planes. Vanishing of both directional derivatives
+implies invariance under translation by $E$ (e.g.\ by convolution).
+This subgroup is dense by definition of $H$, so $f$ is constant.
+
+\paragraph{Averaging a last-exit tower.}
+Suppose a positive-area set escapes to infinity. For some
+$R$ the set $A$ of last visits of escaping trajectories
+to $p\le R$ has positive area. Its forward tower
+$W=\bigcup_{n\ge0}F^n A$ on the quotient is disjoint level
+by level. At every $r>R$ the signed flux satisfies
+\[
+   \int_W(\mathbf1_{p_m>r}-\mathbf1_{p>r})\,dx\,dp=|A|.
+\]
+Indeed the integrand vanishes outside a bounded-width strip,
+and the level sums telescope upon integrating over $A$.
+On $G$ form the measures
+\[
+ \nu_N(\varphi)=\frac{1}{N}\int_{0<p<N}
+    \mathbf1_W(x,p)\,\varphi(x,p\tau)\,dx\,dp .
+\]
+Without $\mathbf1_W$ these converge weakly to Haar by testing
+characters: a character of $H$ trivial on the line is trivial
+on its closure. Hence any weak limit of $\nu_N$ is dominated
+by Haar. It is $S$-invariant: one can replace the projected
+actual period by $S$ inside continuous tests with $o(1)$ error
+by the approximation off seam neighborhoods and the unweighted
+convergence, then change variables by the true map. The tower
+changes by $A$, and the truncation by strips of bounded width,
+each negligible after division by $N$. Thus any limit is a
+constant multiple of Haar. Integrate the signed flux identity
+in $R<r<N$, divide by $N$, and use the bounded increment of $p$:
+\[
+ (1-R/N)|A|=\frac1N\int_{0<p<N}\mathbf1_W(x,p)(p_m-p)\,dx\,dp
+                  +O_R(1/N)=\nu_N(b)+o(1).
+\]
+Here the same cut-neighborhood estimate applies and $b$ is
+continuous off Haar-null cuts. The right side tends to zero,
+a contradiction. This proves conservativity.
+
+The signed section is therefore conservative: almost every point
+visits some finite-speed strip infinitely often. A wandering
+set would have finite total occupation integral for each such
+strip by disjointness, an impossibility.
+
+\section{Short arcs: the volume estimate}
+
+Work on a compact rectangle $D$ inside
+$\aS_+=(-L,L)\times(0,\infty)$, allowing enlargement by
+a fixed small margin. All constants below may depend on it.
+For $j\ge0$ let $Z_j$ denote the state at $t_j$ and
+$k_j$ the count of occupied strokes in $[0,t_j]$.
+Thus $Z_{mn}=F^n$. For fixed $k$ the sets
+$Z_j\{z\in D:k_j(z)=k\}$ have bounded overlap, uniformly
+in $k$. Indeed group them by $j\bmod m$; two starting
+times for the same terminal state in the same phase must
+have only empty strokes between them. The length of any
+such initial flight from $D$ is bounded by $2L/\inf_D V$.
+
+By \eqref{speed} it follows that
+\begin{equation}\label{summable}
+ \int_D\#\{j:k_j(z)=k\}\,d\mu(z)\le C(1+k),\qquad
+       \sum_{j\ge0}\lambda^{-k_j(z)}<\infty
+       \quad\text{for a.e. }z\in D .
+\end{equation}
+All arguments have backward versions by reversing velocity
+and the periodic schedule, with the same expansion lower bound.
+
+\paragraph{Danger sets.}
+At a given stroke use the following two tests at tolerance
+$r$, measured on the orbit itself:
+\begin{itemize}
+\item at either endpoint the position has distance $\le r$
+from either wall;
+\item somewhere in the stroke, for some $\sigma=\pm1$,
+\[
+    |Q(t)-\sigma\ell(t)|\le r,\qquad
+    |V(t)-\sigma\dot\ell(t)|\le r .
+\]
+Either incident or outgoing velocity can be used at a hit.
+\end{itemize}
+Write $\aE^+((r_k))$ for the starting points of $D$
+passing at least one test in some stroke $[t_j,t_{j+1}]$ at tolerance
+$r_{k_j}$. For small positive tolerances,
+\begin{equation}\label{danger}
+           \mu(\aE^+((r_k)))\le C\sum_{k\ge0}(1+k)r_k .
+\end{equation}
+For the endpoint tests use bounded overlap, \eqref{speed}
+and preservation of area, including to the end of the stroke.
+For the second test, restrict the event time to any interval
+of length $l$ within one stroke. On a time grid of mesh $r$
+we need only $O(1+l/r)$ tests with tolerance $Cr$: bounded
+velocity at the event prevents an opposite-wall crossing
+nearby, and a collision with the indicated wall within
+time $r$ changes velocity by only $O(r)$, using bounded
+acceleration. There is at most one such collision nearby.
+Thus in the phase section for this stroke the event costs
+at most $C(l+r)r$ in area. This proves \eqref{danger}.
+
+Fix a large constant $A$ depending only on $D$ and the wall,
+and write
+\[
+ E^+_\eps=\aE^+((A\eps\lambda^{-k})_{k\ge0}).
+\]
+Define $E^-_\eps$ backwards. Null irregular orbits may
+always be included.
+
+\begin{lemma}[Finite-time arcs]\label{arcs}
+For $z\in D\setminus E^+_\eps$, for every sufficiently large
+integer $n$ there is through $z$ a graph $W^s_n(z)$ over
+$[Q(z)-\eps,Q(z)+\eps]$, staying on the same regular
+itinerary through time $n$, with terminal position $Q_n$
+constant. Its slopes are in $[-C,-c]$ for fixed $C,c>0$.
+The corresponding graphs $W^u_n(z)$ outside $E^-_\eps$
+have slopes in $[c,C]$ and $Q_{-n}$ constant. The lower
+bound on $n$ can be uniform on $D$.
+\end{lemma}
+
+\begin{proof}
+Start with the local inverse image of a terminal vertical
+line, continuing on the same itinerary. Its tangent belongs
+to the backwards invariant cone. In the starting rectangle,
+the first hit must occur by a bounded time, bounded away
+from zero. At this hit $b\ge c>0$. Applying the hit shear
+backwards and then the initial free flight gives the claimed
+slope bounds. The projection is thus one-to-one along a
+connected arc. Continue up to horizontal length $\eps$ in
+each direction. Before any obstruction, its length in the
+starting coordinates is at most $C\eps$.
+
+Along the arc, variations at stroke $[t_j,t_{j+1}]$, at any point of
+each free segment evaluated at fixed time, are bounded in
+length by $C\eps\lambda^{-k_j}$ by the cone estimate.
+This includes one-sided variations at hits, using the
+free lines there. By \eqref{hit} the variation of each
+hit time within this stroke is also at most
+$C\eps\lambda^{-k_j}$. Here and below variation is the
+integral of absolute variations along the arc; for a
+hit position these free-line estimates are at the instant
+of the hit, not derivatives of the moving point of impact.
+
+An early endpoint of continuation therefore forces a danger
+test at the center. In detail, the initial states, hit times
+and velocities have limits at such an endpoint; for fixed
+$n$ all speeds and counts are bounded. As long as the
+limiting itinerary is regular with no extra grazings,
+the implicit function theorem continues the graph. Contacts
+at stroke endpoints give the position test by the position
+variation at that fixed time (if a hit tends to the endpoint,
+the limiting position there is on the wall). No other
+collapse of consecutive hits inside a stroke is possible.
+If a listed hit becomes tangent, the corresponding central
+hit passes the second test by the velocity and hit-time
+estimates. A new tangency on a free segment of the limit
+does likewise: extrapolate the central free line to the
+tangency time. At that time its position and velocity
+differ from the limiting ones by $O(\eps\lambda^{-k_j})$.
+For the position estimate, when integrating along the arc
+use the fixed-time free variation at a time of the
+corresponding segment and extrapolate by at most one time
+unit. If the comparison time is outside the central segment,
+clamp it to the nearest endpoint, moving by at most
+$C\eps\lambda^{-k_j}$ by the hit-time bounds. The velocity
+on this segment is bounded since it is near a wall velocity.
+Thus this also passes the test. These contradictions for
+$A$ sufficiently large prove continuation. Backwards the
+proof is identical.
+\end{proof}
+
+\begin{lemma}[Orientation of the loss]\label{tubes}
+For any $\eta>0$, up to sets of area at most $\eta\eps$
+for sufficiently small $\eps$, $E^+_\eps$ is contained
+in $C_\eta\eps$-neighborhoods of finitely many compact
+$C^1$ graphs of strictly negative slope. Similarly $E^-_\eps$
+uses strictly positive slope. The graphs can be taken on
+a slightly enlarged rectangle, or in finitely many nearby
+charts inside the same open half-section.
+\end{lemma}
+\begin{proof}
+First truncate $k$ by \eqref{danger}. For each remaining
+$k$, we work at the tested stroke in terminal coordinates,
+then go backwards. Write $r=A\eps\lambda^{-k}$. In these
+coordinates the tests lie near the following curves.
+
+For an endpoint test use the section at that endpoint.
+For each wall we have an $r$-tube of a bounded vertical
+segment at $Q=\sigma\ell(t_i)$ at the knot $t_i$. To go back, split the velocity
+parameter at $\sigma V=\dot\ell(t_i^-)$. Above this value
+of $\sigma V$ use the incident limiting velocities.
+Below it, first undo the collision, using the reflected
+limiting velocities. This second branch accounts for a
+backwards hit at time $O(r)$ from the endpoint, on any
+compact part away from equality. Its limiting incident
+velocity is $2\sigma\dot\ell(t_i^-)-V$. Thus, at a slightly
+earlier fixed time both limiting families are regular
+curves with opposite coordinate variations, and the actual
+initial tube goes back into $O(r)$-tubes there. More
+explicitly, the first backwards free flight from the wall
+with strictly inward backwards velocity, and, on the second
+branch, the transverse collision near the endpoint, depend
+smoothly on these data on each compact parameter piece.
+The endpoint at time zero itself cannot pass the test on $D$.
+
+For the second test first omit time intervals of arbitrarily
+small total length at the stroke ends, with the loss
+controlled by the grid estimate. Split the remaining times
+into finitely many short intervals, and for each use a fixed
+time $b$ slightly before it, in the same stroke. The test
+lies at time $b$ in an $O(r)$-tube of
+\[
+ t\longmapsto
+ \big(\sigma(\ell(t)+(b-t)\dot\ell(t)),\ \sigma\dot\ell(t)\big).
+\]
+Indeed the time difference is chosen too short for an
+opposite-wall impact, using the speed bound at the event.
+A hit of the same wall between $b$ and the event can
+change velocity by only $O(r)$: the outgoing relative
+speed there, plus the subsequent increase in $\dot\ell$,
+is at most $r$, by the second test. At an incident event
+one may go backwards on the incident line. These curves
+have strictly opposite coordinate variations by
+$\ddot\ell>0$.
+
+For clarity, almost every parameter on each of the
+limiting families has a regular backwards history, from
+the indicated earlier time, containing arbitrarily many
+occupied strokes. Indeed, strict opposite variations
+persist under regular backwards flight and reflection,
+up to simultaneous sign changes. On each smooth history
+piece, reaching a wall at a knot is an isolated
+condition by the nonzero position derivative of the
+extrapolated incident line. Grazing is likewise isolated
+in the parameter-time plane: the free-line gap has nonzero
+parameter derivative and zero time derivative there,
+with nonzero second time derivative. Apply this on the
+countably many smooth pieces up to the first failure,
+including the free segment on which it occurs. A
+zero velocity at a regular knot is also an isolated
+condition by the nonzero velocity derivative. Thus the
+excluded parameters are at most countable. Permanent
+free flight requires zero velocity.
+
+Consequently, apart from parameter sets of arbitrarily
+small length, we can work on finitely many compact
+subintervals with regular backward continuation through
+more than $k+2$ occupied strokes, in bounded physical
+time. To see this, use the open neighborhoods given by
+transversality for each such finite history and exhaust
+their union by finite unions of closed subintervals in
+the neighborhoods. The discarded pieces within the
+parameter ranges are now a finite union of intervals.
+Their area cost in the tested coordinates is bounded by
+a constant times $r$ times the discarded length, plus
+$O(r^2)$ per interval, by the endpoint or grid estimates.
+One may take fixed compact velocity ranges initially by
+\eqref{speed}. The bounded overlap observation also
+applies after flowing to the fixed test sections, at a
+common offset within a given phase of the schedule. Thus these losses can be
+made arbitrarily small in units of $\eps$.
+
+For the retained pieces history stability gives the same
+bounded time restriction for nearby points. There are
+only finitely many possible starting sections at integer
+times with $k$ previous occupied strokes. Pulling back to
+them sends $O(r)$-tubes into $O(r)$-tubes by bounded
+derivatives on the compact pieces. The images have strictly
+negative slope by the backwards cone calculation. Pieces
+may be shortened or subdivided to cover the part near $D$.
+This proves the assertion. Reverse time for the other sign.
+\end{proof}
+
+\section{The crossing rule}
+
+Let $g$ be a Lipschitz function compactly supported on the
+section, invariant under the sign identification.
+Let $\chi=(1+V^2)^{-1}$ and assume $|g|\le\chi$.
+Almost everywhere the forward and backward ratios of
+sums of $g$ to sums of $\chi$ exist and agree; denote
+their value by $H$. We recall an argument. Induce on
+increasing finite-speed strips. On each strip, by
+conservativity, the induced transformation is invertible
+and measure preserving modulo null sets. Sums of an
+integrable function up to but not including the next
+return are integrable there by disjointness of tower
+levels, with integral that of the function on the
+saturation. Birkhoff's theorem on the strip gives the
+same forward and backward averages of these tour sums.
+The average for $\chi$ is strictly positive. The last
+incomplete tour contributes $o(m)$ through $m$ returns
+by integrability, invariance and Borel--Cantelli, also
+backwards. This proves the assertion on exhausting the
+section. The ratio $H$ is bounded, invariant and even.
+
+\begin{lemma}\label{cross}
+For fixed sufficiently small $a,b>0$, for almost all pairs
+$x\in D\setminus E^+_a$, $y\in D\setminus E^-_b$, one
+has $H(x)=H(y)$ if $W^s_n(x)$ and $W^u_n(y)$ intersect
+in their relative interiors for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+For the forward center $x$ also exclude
+$\aE^+((d\lambda^{-k/3})_{k\ge0})$, and similarly backwards
+for $y$, with $d>0$ fixed small. By \eqref{danger} these
+additional losses go to zero as $d\to0$. Work first with
+these restrictions, increasing the starting $n$ of the
+intersection requirement if necessary, and denote the
+unique intersection by $z_n$.
+
+We show that under product area on the restricted pairs,
+the distribution of $z_n$ has density bounded independently
+of $n$. There is no assertion of uniformity as $d\to0$.
+We first bound distortion of
+$\partial_V Q_n$, the velocity derivative of terminal
+position, on $W^s_n(x)$. At any knot on
+the arc the distance from the walls is at least
+$c d\lambda^{-k/3}$ for the incident stroke with index
+$k=k_j(x)$. The same lower bound holds for relative
+speeds of impacts in that stroke. Indeed the center avoids
+both tests at the larger of the two tolerances
+$Aa\lambda^{-k}$ and $d\lambda^{-k/3}$, while variations
+are at most $Ca\lambda^{-k}$ by the arc proof, with
+$A$ chosen sufficiently large. For relative speed use
+\eqref{hit} and bounded acceleration.
+
+Compare the unsigned products of shears along the arc.
+For each empty stroke the factor is unchanged. For an
+occupied stroke write $r_k=a\lambda^{-k}$. At bounded
+initial speed the number of hits is bounded, and all
+free durations between consecutive hits are bounded
+below. At the two stroke ends the free durations are
+at least $cd\lambda^{-k/3}$ by the position estimate.
+Their variations, and those of relative speeds, are
+$O(r_k)$ by \eqref{hit}. Consequently the absolute log
+ratios of all positive entries in the individual factors
+are at most
+\[
+       C\big(\omega(Cr_k)+r_k\lambda^{k/3}/d\big).
+\]
+These bounds add under multiplication of nonnegative
+matrices, by expansion of the entries in products.
+
+At large initial speed $v=|V_j(x)|$ all speeds and
+relative speeds on the stroke and arc are comparable
+to $v$. The product and every subproduct are bounded
+since $\sum b=O(1)$ and $\sum a_{\rm flight}\le1$.
+The sum of changes of the free durations is $O(v r_k)$
+by \eqref{hit}, and that of the $b$'s is
+$O(\omega(Cr_k)+r_k)$ by the relative speed bound.
+Telescoping products therefore bounds their entrywise
+changes by $C(\omega(Cr_k)+v r_k)$. Since all entries
+of the full occupied product are bounded below, the
+same estimate holds for absolute log ratios. By
+\eqref{speed}, $v\le C(1+k)$. Each $k$ occurs for only
+one occupied stroke. The total of the bounds is finite
+by \eqref{cond}. This gives the claimed distortion
+for every positive entry, including $|\partial_V Q_n|$,
+and likewise backwards.
+
+Now fix the two center positions $Q(x),Q(y)$ and vary
+their velocities. In local smooth charts the map to $z_n$
+is a local diffeomorphism: its defining equations are
+$Q_n(z_n)=Q_n(x)$, $Q_{-n}(z_n)=Q_{-n}(y)$.
+Its inverse Jacobian in absolute value is
+\[
+ \frac{|\det(\nabla Q_n(z_n),\nabla Q_{-n}(z_n))|}
+      {|\partial_V Q_n(x)\,\partial_V Q_{-n}(y)|}\le C_d
+\]
+by distortion and the slope bounds. For the fixed center
+positions there is no multiplicity. Each center must be
+on the connected inverse image through $z_n$ of the
+corresponding vertical line, on regular history pieces
+with the indicated itinerary. Along it the position
+projection is strictly monotone: the inverse products
+send a vertical vector into the appropriate cone with
+nonzero position component, since the total free time
+is positive. Equivalently continue the level graph through
+$z_n$ to the given center position; local uniqueness and
+the graph property leave only one possibility. Applying
+change of variables on countably many charts and integrating
+the two center positions proves the density bound.
+These events and maps are measurable: the finite histories
+use open regular charts, and continuation over compact
+graph intervals is locally stable there.
+
+Take a weak subsequential limit of the joint finite measures
+of $(x,y,z_n)$ on the pairs with the crossings required for
+all $n\ge n_0$, in a fixed compact rectangle. The center
+marginals and, by the density bound, the intersection marginal
+are absolutely continuous. For almost all limiting triples
+$(x,y,z)$ each fixed finite forward history of $z$ has
+the same itinerary as that of $x$, and
+\[
+        |F^jz-F^jx|\le Ca\lambda^{-k_{mj}(x)},\qquad j\ge0 .
+\]
+Indeed the finite-time assertions pass to the limit off
+the null singularities by local continuity, taking the
+countable intersection. The same holds for $z,y$ backwards.
+By \eqref{summable}, Lipschitz sums for $g$ and $\chi$
+differ by bounded amounts in the indicated directions.
+Both denominators diverge, so the forward ratio gives
+$H(x)=H(z)$ and the backward ratio $H(z)=H(y)$.
+The center-pair marginal did not change in the limit.
+Exhausting over $n_0$ and removing the auxiliary restrictions
+finishes the proof.
+\end{proof}
+
+\section{Detours around a one-sided cut}
+
+We show for any compact rectangle $D_0$ in the interior of
+$D$ that
+\begin{equation}\label{osc}
+ \int_{D_0}\frac{1}{\eps^2}
+    \int_{|y-x|<\eps}|H(x)-H(y)|\,dy\,dx=o(\eps).
+\end{equation}
+Here use Euclidean distance. All length multiples of
+$\eps$ below refer to horizontal lengths in Lemma~\ref{arcs}.
+Only countably many $\eps$ decreasing to zero would be
+needed. By transversality and the slope bounds there is
+a fixed $R$ so that for $|x-y|<\eps$, forward and backward
+arcs of respective centers of horizontal half-length
+$R\eps$ meet in their interiors. By Lemma~\ref{cross}
+a mismatch outside a null set therefore requires
+$x$ or $y$ to belong to $E^+_{R\eps}\cup E^-_{R\eps}$.
+By symmetry take it to be $x$, enlarging $D_0$ slightly
+for the bound if the centers were exchanged. This gives
+$O(\eps)$ already.
+
+Fix an arbitrarily small $\eta>0$. By Lemma~\ref{tubes}
+it suffices, at cost $O(\eta\eps)$, to consider $x$
+in a $B\eps$-tube $U_\eps$ about a fixed finite family
+of decreasing graphs, and then the time reverse for the
+increasing graphs. Here $B$ and the family depend on
+$\eta$ but not on subsequent choices. Pick a large integer
+$M$ and let $R_0$ be a large fixed constant depending only
+on the slope bounds. We may assume both $x,y$ have backward
+arcs of half-length $(M+R_0)\eps$, with loss $o(\eps)$
+in \eqref{osc} for fixed $M$. Indeed for any fixed multiplier
+$A_0$,
+\[
+  \mu\big((U_\eps)^{+\eps}\cap E^-_{A_0\eps}\big)=o(\eps),
+\]
+where the superscript enlarges by $\eps$. Apply
+Lemma~\ref{tubes} with arbitrarily small loss: intersections
+of fixed decreasing and increasing tubes cost $O(\eps^2)$
+by transversality. This handles either center by Fubini.
+
+\paragraph{Coherent directions.}
+On the fixed decreasing graphs almost every point has
+regular backward histories with arbitrarily many occupied
+strokes, by the same opposite-variation argument as in
+Lemma~\ref{tubes}. At each such point, in some open
+neighborhood the slopes of all sufficiently long backward
+arcs, evaluated there, are within $1/M$ of a single
+$u\in[c,C]$. Indeed take a finite regular past with $k$
+occupied strokes. Tangents transported forward from its
+beginning belong to the image of the nonnegative cone.
+Its projective diameter is $O(\lambda^{-2k})$ by the
+determinant-one formula and cone expansion: take the
+two coordinate unit vectors, apply the product and
+divide by their sum norms. Conversion to slopes is uniform
+by the previously proved bounds (or by including the last
+bounded-time collision). Use continuity for this fixed
+history, then allow any longer regular past.
+
+Discard pieces of the fixed graphs of arbitrarily small
+total length so the rest is covered by finitely many such
+neighborhoods. As before one can retain finitely many
+compact subintervals so the extra tube cost is at most
+$\eta\eps$ for small $\eps$. Use a sufficiently fine fixed
+square grid of side $s_M$ on $D$ so each cell meeting
+the remaining tubes has a triple enlargement in one
+such neighborhood, for all small $\eps$ near $D_0$.
+For each cell $C_0$ choose its slope $u=u(C_0)$ accordingly.
+The cells are disjoint up to boundaries and their
+enlargements have bounded overlap, independent of $M$.
+
+\paragraph{Crossing away from the tube.}
+For $x$ in such a cell, the two backward arcs through
+$x,y$ stay in its triple enlargement for small enough
+$\eps$ and sufficiently large $n$, since $M$ is fixed.
+At horizontal displacement $j\eps$ from $x$, $1\le j\le M$,
+both pass within $C_1\eps$ vertically of
+\[
+                 x+j\eps(1,u),
+\]
+where $C_1$ is independent of $M$, by integrating the
+slope error. Choose fixed $L_0$ sufficiently large, then
+$R_0$ sufficiently large, both independently of $M$.
+For every $z$ in the ball of radius $\eps$ about this
+translated point, its forward arc of half-length $L_0\eps$,
+when available, meets both backward arcs in their interiors:
+the slope difference is at least $2c$ and the initial
+vertical gaps are $O(\eps)$. All these assertions hold for
+all sufficiently large $n$.
+
+By Lemma~\ref{cross} and Fubini, for almost every mismatched
+pair still under consideration, \emph{each} of those $M$
+balls must lie up to a null set in $E^+_{L_0\eps}$.
+Indeed otherwise almost every available center $z$ in
+one of the balls gives $H(x)=H(z)=H(y)$. Denote the set
+of $x$ with the stated $M$-ball property in the retained
+tubes by $Z$. Integrating in $x$ gives
+\begin{equation}\label{detour}
+ \pi M\eps^2\mu(Z)
+ \le\int_{E^+_{L_0\eps}}
+ \sum_{C_0}\sum_{j=1}^M
+ \mu\left(U_\eps\cap C_0\cap
+       B\big(z-j\eps(1,u(C_0)),\eps\big)\right)\,dz .
+\end{equation}
+For any $z$ only boundedly many cells contribute, by
+the triple enlargements. In each such cell a fixed
+decreasing graph can contribute for only boundedly many
+$j$, independently of $M$: two translated centers
+separated by many steps are strictly ordered in both
+coordinates even after allowing errors $(1+B)\eps$,
+which points on the graph cannot be. Here it is the
+\emph{original} finite family that is counted, not the
+subdivision for the grid. Thus by \eqref{danger} the
+right side of \eqref{detour} is $O_\eta(\eps^3)$ with
+constant independent of $M$. We get
+$\mu(Z)\le C_\eta\eps/M$. The reverse argument for
+the other family is identical, using the negative-slope
+direction for the detour. Let $\eps\downarrow0$, then
+$M\to\infty$, then $\eta\downarrow0$. This proves
+\eqref{osc}.
+
+Convolving $H$ locally with a smooth approximate identity
+of radius $\eps$, the integral of the absolute gradient
+on $D_0$ is bounded by a constant times the left side
+of \eqref{osc} divided by $\eps$, using the zero integral
+of each derivative of the kernel. Thus the distributional
+gradient vanishes on $\aS_+$. By connectedness $H$ is
+constant there, hence almost everywhere by evenness.
+
+\section{Back to the collision map}
+
+For any even invariant set $A$, the tour argument giving
+$H$ yields
+\[
+        \int_A g\,d\mu=H\int_A\chi\,d\mu
+\]
+with the constant value just obtained. Indeed on each
+finite strip the Birkhoff averages of the two induced
+sums are in this constant ratio. Integrate over the
+invariant part of the strip in $A$, use the tower formula,
+then exhaust. Taking $A$ also to be the whole section,
+and varying the even test $g$ (rescaling any compactly
+supported Lipschitz test to fit), proves that $\mathbf1_A$
+is constant almost everywhere. This is ergodicity on
+the physical quotient.
+
+The return to occupied periods corresponds to keeping
+the first moving-wall collision in each such period, by
+following the flight to that hit. On the physical quotient
+this is bijective modulo null sets, with smooth local
+changes of coordinates of area to flux
+$u\,dt\,dv$, where $v$ is incident velocity toward the
+right wall with its sign and $u=v-\dot\ell(t)>0$.
+Indeed, in the unfolding the incoming line extrapolates
+to $Q(0)=\ell(t)-tv$ after choosing the right wall.
+Almost every moving-wall state reaches such a first
+collision forward and backward: finite strokes contain
+finitely many hits and a final free flight forever
+requires exactly zero velocity, a null event. The
+collision map is invertible and preserves this flux
+by the same free-line change of variables and elastic
+reflection. Thus the first-hit section sweeps out the
+collision space, and conservativity and ergodicity pass
+to it and its positive-measure returns. Visits to a fixed
+bounded speed region and to every higher speed threshold
+now give the oscillation assertion. For first hits per occupied
+stroke, include the phase $i\bmod m$ in the section at knots.
+The cyclic one-stroke map has return $F$ on phase zero and
+thus inherits conservativity and ergodicity; induce on occupied
+strokes and use the same flight argument with the appropriate
+time origin.
+
+
+\section{A product consequence}
+
+\begin{corollary}
+Each of the four physical maps of Theorem~\ref{main}
+(before arbitrary induction)
+stays conservative and ergodic in direct product with any
+invertible ergodic probability-preserving transformation.
+\end{corollary}
+
+\begin{proof}
+Let $U$ act on the probability space $(Y,\nu)$. On the
+signed section times $Y$ consider
+\[
+      (z,\xi)\longmapsto(Fz,U^{N(z)}\xi),
+\]
+where $N$ is respectively one, the indicator of an occupied
+period, the number of occupied strokes in a period, or the
+total number of hits in a period. These maps preserve product
+measure and are conservative by the very same visit argument,
+using finite strips times $Y$. The first two counts equal
+one on a positive-area set. Each of the other two takes
+two consecutive values on positive-area sets, as follows.
+
+For total hits use the terminal wall $Q=\ell(1)$ with a large transverse
+incident velocity. A generic such velocity has a regular
+history back to the initial section by the opposite-variation
+argument for an endpoint in Lemma~\ref{tubes}. Nearby initial
+states on opposite sides have the same strict earlier hits
+and differ by just this last hit.
+
+For the occupied-stroke count, use a tangent line in the last
+stroke, positive on that entire stroke. Such tangencies form
+an open interval of times: take a tangency near the left end
+if the initial slope is nonnegative, near the right end if
+the terminal slope is nonpositive, or near the interior
+minimum otherwise. Strict convexity puts the line strictly
+below the wall everywhere else. A generic such line has
+regular earlier history as in Lemma~\ref{tubes}. A small
+vertical perturbation in the line data at the beginning of
+the stroke gives open sets with no hit and with one near-tangent
+hit; the latter cannot reach the opposite wall by continuity,
+nor return to the same wall by strict convexity. All previous
+hits persist. Thus this count too takes consecutive values.
+
+Repeat the ratio argument with numerator $g(z)\varphi(\xi)$,
+where $|\varphi|\le1$ is measurable, and denominator $\chi(z)$.
+For almost every fixed $\xi$ all the required full-measure
+conditions on the section still hold, by Fubini. The crossing
+proof and the detour then give that the ratio $H(z,\xi)$
+for this $\xi$ is independent of $z$ almost everywhere.
+To spell out the only change: the limiting intersection
+in Lemma~\ref{cross} has absolutely continuous section
+marginal, so we can use the ratios based at the same $\xi$
+for each point of the limiting triple. The $Y$-coordinates
+along the forward pair agree at every nonnegative time
+because their forward itineraries coincide, and similarly
+for the backward pair at negative times. Thus the bounded
+difference of sums follows from precisely the same
+Lipschitz estimate in the section variables.
+
+Invariance of this ratio makes it a $U$-invariant function
+of $\xi$: for either of the last two counts, invariance
+under $U^n$ and $U^{n+1}$ suffices. Thus it is constant.
+Testing against even invariant sets and exhausting by
+towers as above, with simple tensors in place of section
+tests, proves ergodicity on the quotient product.
+
+For the second count induce on occupied periods times $Y$:
+this gives the first-hit-per-period map times $U$. For
+the third count take the cyclic section of all knot phases,
+updating the fiber by $U$ on each occupied stroke and by
+the identity otherwise. Its return to phase zero is the
+period skew product with this count; inducing on occupied
+strokes gives the first-hit-per-stroke map times $U$.
+For the fourth count induction on occupied periods gives
+exactly the return of the full moving-wall map times $U$
+to the first hits per period times $Y$, since the return time
+in collisions is the number of hits in the current occupied
+period. This section sweeps out in both directions.
+\end{proof}
+
+\section{Vanishing of local correlations}
+
+\begin{theorem}\label{zt}
+For each of the four physical maps $T$ of Theorem~\ref{main},
+before arbitrary induction, with its indicated infinite measure $m_T$,
+\[
+              \int (g\circ T^n)f\dd m_T\longrightarrow0
+                   \quad(f,g\in L^2(m_T),\quad |n|\to\infty).
+\]
+\end{theorem}
+This is zero type, not a local limit theorem or a claim about
+local--global mixing. For distinct notions of mixing in this
+setting see Dolgopyat--N\'andori \cite[\S6.7]{DN}.
+
+\begin{proof}
+We use the weak-limit argument of Babillot \cite[Lemma~1]{Ba};
+see also Coud\`ene--Hasselblatt--Troubetzkoy \cite{CHT}.
+If the assertion fails, there is a bounded compactly supported
+Lipschitz $g$ such that some positive-time subsequence of its
+translates has a nonzero weak $L^2$ limit. Use ordinary collision
+coordinates $(t,u)$, and even signed-section tests for the reset
+map. There exists a common nonzero weak limit $h$ in both time
+directions. Indeed for $U g=g\circ T$, take a further subsequence
+with $U^{n_j}\to V$ weakly as operators by separability. The
+commuting weak closure gives $V^*V=VV^*$; both are iterated weak
+limits of $U^{n_j-n_i}$ by sending one index, then the other, to
+infinity. Diagonal sequences give the two limits on $g$, and
+$\langle V^*Vg,g\rangle=\|Vg\|^2>0$. Also
+$\|h\|_\infty\le\|g\|_\infty$.
+
+From the signed reset section let $\pi$ project to the physical
+point for the reset map, or to the first future event of the
+appropriate kind for each event map. Write $\pi_s=T^s\pi$ for
+fixed $s\in\Z$. These maps push absolutely continuous finite
+measures to absolutely continuous measures by regular flight
+charts and countable subdivision. In the limiting triples
+$(x,y,z)$ of Lemma~\ref{cross}, the future event lists of $x,z$
+match exactly in stroke and order, and likewise the past lists of
+$y,z$. Indeed a common itinerary gives the same list of first
+hits of occupied periods or strokes too. Index zero is the first
+future event, so index $-1$ is the last event of the past. Along
+the matching lists the coordinate differences tend to zero:
+at each fixed hit this follows from the uniform arc estimates for
+velocity and hit time, passed to the limit off the singularities,
+and the occupied-stroke count tends to infinity along either
+infinite list. For the reset map use the knot estimates directly.
+The fixed shift $s$ changes neither assertion in the tail.
+
+Thus $h(\pi_s x)=h(\pi_s z)$ almost surely on a limiting triple
+law, by taking the positive-time weak limit. Precisely, integrate
+the difference of the two translated tests against any bounded
+measurable function of the triple. Its integral tends to zero
+by convergence along the list. The weighted marginals pushed
+through $\pi_s$ have $L^1$ densities; truncation permits testing
+weak $L^2$ convergence against these densities by the common
+supremum bound. The negative-time limit gives
+$h(\pi_s y)=h(\pi_s z)$ similarly. Hence the crossing rule and
+the detour give constancy of the even function $h\circ\pi_s$
+for every $s$. This argument uses no invariance of $h$.
+The range of $\pi$ contains an infinite-measure section onto
+which it projects with equivalent measure class: in the event
+case take the first event in each occupied period, since every
+sufficiently high-speed period is occupied. These sections and
+their translates cover almost all states. Each constant must
+therefore vanish by square integrability, a contradiction.
+\end{proof}
+
+\section{Bernoulli speed returns, with infinite entropy}
+
+Use any of these three lists of physical events: all moving-wall
+hits, the first per occupied period, or the first per occupied
+stroke. At a listed hit of the unfolded wall $\sigma$ at time $t$ set
+\[
+             v_\beta=\sigma V^- -\beta\dot\ell(t),
+                         \qquad 0\le\beta\le2.
+\]
+Thus $\beta=0$ gives incident velocity towards the moving wall,
+$\beta=1$ relative speed and $\beta=2$ post-collision velocity
+towards the fixed wall, the convention of \cite[\S2]{DD}.
+Use a \emph{fixed} $\beta$ and select the listed hits with
+$v_\beta\in I$, a finite union of intervals bounded above,
+allowing an infinite lower endpoint. Endpoints themselves
+do not matter. Use normalized flux, assuming positive measure.
+
+\begin{theorem}\label{bernspeed}
+Under \eqref{cond} the selected-hit return $T$ is Bernoulli
+with infinite Kolmogorov--Sinai entropy. In
+particular this holds for the specific $v_2<C$ return
+of \cite[Conjecture~17]{D}.
+\end{theorem}
+The geometry of this selection matters; this is not a statement
+about arbitrary induced maps. We prove it in steps.
+
+\paragraph{Selection and the two directions of approach.}
+The selection has finite flux since
+$u=v_\beta+(\beta-1)\dot\ell(t)$ is bounded. A period containing
+one selected hit has uniformly bounded speeds everywhere on it,
+by \eqref{w} and the bounded changes at knots, hence contains
+at most $H_*$ hits for a fixed integer $H_*$. Record in each
+period the ordered wall labels in each stroke, marking selected
+hits. Selection as first in a period or stroke always refers to
+the list \emph{before} filtering by velocity.
+
+Use the same arcs and estimates as in Lemmas~\ref{arcs}--\ref{cross},
+adding the following tests to the danger sets. For each finite
+boundary $C$ of $I$, test $|v_\beta-C|\le r_k$ at each hit.
+At a tested stroke the area cost for $t$ in a set of length $l$
+is at most $O_C(l r_k)$ by flux $u\dd t\dd v_\beta$: count
+the two possible signs and pull regular hit states back to the
+start of the stroke, or forward to its end. These changes of
+variables apply to \emph{every} hit, not just first hits, by
+regular flight charts and reversibility. At the event the
+backward and forward trajectories are determined uniquely,
+so summing over the regular histories does not multiply this
+flux bound. The bounded-overlap estimate still applies.
+Equivalently the reversed coordinate is $v_{2-\beta}$ in the
+reversed schedule. Along each available arc variations of the
+tested quantity are $O(\eps\lambda^{-k})$ by \eqref{hit} and
+bounded acceleration. Enlarge the tolerance constant to
+preserve all marks, without changing the distortion proof.
+
+For completeness consider the extra tubes in Lemma~\ref{tubes}.
+At $v_\beta=C$, $u=C+(\beta-1)\dot\ell(t)>0$, the derivatives
+in $t$ of the incident line evaluated at a fixed clock time
+$b<t$, and the outgoing line at a fixed $b>t$, respectively, are
+\[
+ \sigma\big(-u-\beta(t-b)\ddot\ell(t),\ \beta\ddot\ell(t)\big),
+ \qquad
+ \sigma\big(u+(2-\beta)(b-t)\ddot\ell(t),\ (2-\beta)\ddot\ell(t)\big).
+\]
+They retain nonzero position derivative and opposite or like
+signs respectively under regular continuation in the appropriate
+directions, up to simultaneous sign changes. Thus the same
+isolated-contact argument and compact exhaustion apply. A
+horizontal limiting family has nonzero constant velocity, or
+is stationary at $|Q|=\ell(t)>\min\ell$: in the latter case
+$\beta=0,C=0,\dot\ell(t)<0$ on the incident side or
+$\beta=2,C=0,\dot\ell(t)>0$ on the outgoing side. It cannot
+stay free forever; its next regular reflection gives strict
+cone signs. The boundary $u=0$ is at most one time per stroke
+unless $\beta=1,C=0$, when the entire test has area $O(r_k^2)$
+by flux. Excising small intervals at exceptional endpoints
+costs the stated length estimate. On the retained compact
+pieces the tubes follow by varying $v_\beta$ at fixed $t$.
+
+Horizontal graphs occur on at most one side, so the two finite
+opposing families are still transverse. The coherent-direction
+argument on horizontal graphs holds by the same continuation
+just explained, and the detour counting argument needs only
+nonincreasing or nondecreasing graphs. The actual finite-time
+arcs always have the original strict slope bounds. We can
+therefore use the crossing triples and detour of
+\S\S5--6 also with these marks: any bounded even function on
+the reset section equal on the two legs of the resulting
+limiting triples is constant almost everywhere.
+
+\paragraph{Tower and span.}
+Let $r(z)$ count the selected events in the period beginning at
+the reset point $z$. On the physical reset section
+$B=\{r>0\}$, let $R$ be first return to $B$. The physical
+system $T$ is the tower over $R$ with states $(z,j)$,
+$0\le j<r(z)\le H_*$: advance $j$ until returning to level
+zero at $Rz$. This identification follows a period to its
+$j$th selected hit, numbering from zero; it is bijective modulo
+null sets by flight backwards to the preceding reset. The
+measure $m$ on the tower is area times counting divided by
+$\int_B r\dd\mu$ using one sign representative, for example
+$V>0$. Each level, and the pieces with a given regular marked
+period history, are open modulo null boundaries. Almost every
+reset has infinitely many selected periods in both directions
+by Theorem~\ref{main}.
+
+The essential positive values of $r$ have greatest common
+divisor one. For the period list $r$ is binary. For the
+other two lists there is a threshold $v_\beta=C$ attainable
+in an open arc of the relevant hit states, with selected
+and unselected sides. For all hits this follows by increasing
+the incoming velocity at a fixed regular time until leaving
+a selected interval. For the first-hit-per-stroke list, the
+domain of possible first-hit data in any stroke $(a,b)$ is
+connected, and its $v_\beta$-range unbounded above. Indeed put
+$v=\sigma V^-$ and require
+\[
+ \dot\ell(t)<v<D(t):=\min_{a\le s<t}
+                    \frac{\ell(s)+\ell(t)}{t-s}.
+\]
+The lower inequality and strict convexity keep the incident
+line below its own wall in oriented coordinates, and the
+upper bound excludes the opposite wall. The minimum is
+continuous for $a<t<b$ and tends to infinity as $t\downarrow a$.
+The admissible times form an initial interval: for each
+fixed $s<t$ the quantity
+$\ell(s)+\ell(t)-(t-s)\dot\ell(t)$ decreases strictly in $t$.
+Thus in a stroke contributing positive measure one can reach
+a right boundary of a selected interval inside the open data
+domain. Here adjacent intervals can first be merged, ignoring
+isolated points.
+
+For generic $t$ on such a threshold arc the rest of the
+period is regular, as in the tube argument, and no other hit
+is on any threshold. For the last assertion compare two
+threshold families at an intermediate regular free time:
+propagate the earlier outgoing and the later incoming line
+to that time. The displayed derivatives give transverse curves,
+since at most one can be horizontal. Coincidences are isolated
+on each of the countably many charts. Perturbing through the
+threshold now changes $r$ by exactly one on open sets. This
+proves the span assertion, including the case of counts zero
+and one.
+
+\paragraph{Every zero-entropy event is trivial.}
+Let $A$ be a set whose binary partition has entropy rate zero.
+For a finite partition $P$ let $P_i$ denote the label at time
+$i$ under $T$. Then $f_P=\mathbb E(\mathbf1_A\mid(P_i)_{i\in\Z})$
+is measurable with respect to both remote tails of the $P$-process.
+Here is a short justification. For $\mathcal A$ generated
+by all translates of $A$, its strictly positive times already
+generate $\mathcal A$ modulo null sets: the single-symbol
+conditional entropy given the future is zero, and one iterates.
+The conditional entropy chain rule therefore gives
+\[
+ h(P)\le h(P\vee\{A,A^c\})
+    = H(P_0\mid (P_i)_{i>0},\mathcal A)
+    \le H(P_0\mid (P_i)_{i>0})=h(P).
+\]
+Thus adjoining $P_0$ to its future does not change the
+conditional expectation of $\mathbf1_A$. Shift this assertion,
+using the conditional independence from the whole $\mathcal A$,
+and pass to all coordinates by martingale convergence.
+Reverse time for the other tail.
+
+Let $\pi(z)$ be the tower point at level zero of the first
+selected period at or after reset $z$, with signs identified.
+Each $\pi_s=T^s\pi$, $s\in\Z$, takes absolutely continuous
+finite measures to absolutely continuous measures, by
+countable subdivision over waiting times. Use finite nested
+dyadic grids $P$ in the bounded reset coordinates and the
+discrete level $j$, generating the tower. Use symmetric grids
+on the signed lift, including the line $V=0$, and identify
+opposite cells. In a limiting crossing triple the future
+lists for $x,z$ agree in marks and levels, and so do the past
+lists for $y,z$. The first negative event is precisely the
+last selected hit of a strictly earlier period. In the
+matching tails the signed reset coordinates for the
+corresponding events are exponentially close in the event
+index: by the arc estimate each completed selected period
+contributes at least one occupied stroke, and at most $H_*$
+events. A fixed shift $s$ is immaterial. The grid edges have
+$O_P(\delta)$-neighborhood measure at scale $\delta$.
+By invariance on the tower and Borel--Cantelli, for each
+fixed $s$ the two $P$-names after $\pi_s$ consequently agree
+eventually in the indicated time direction, almost surely
+for the triple law. Absolute continuity of the projected
+marginals suffices here.
+
+For a remote-tail function, eventual agreement gives equality
+almost surely: outside one null set it is represented in
+every tail beginning at an integer. The marked crossing and
+detour therefore make $f_P\circ\pi_s$ constant, say $c_s$.
+The range of $\pi$ is level zero with equivalent measure
+class, since one can start already in $B$. For every essential
+positive value $q$ of $r$, $c_s=c_{s+q}$ for every $s$, by
+moving from a level-zero point of height $q$ to the next
+level-zero point. The span assertion and the cover by the
+levels make $f_P$ constant. Let the grids increase to conclude
+that $\mathbf1_A$ is constant.
+
+In particular each finite partition $P$ has trivial remote
+past. Indeed if a finite partition $D'$ is measurable in the
+remote past, every length-$n$ block of $D'$ is measurable in
+the strictly negative $P$-times. The joint length-$n$ entropy
+is at least the $D'$-block entropy plus $nh(P)$ by conditioning.
+But $h(P\vee D')=h(P)$ by approximation of $D'$ with finite
+$P$-blocks, so $h(D')=0$. This argument assumes no finite
+entropy for the system itself.
+
+
+\paragraph{Weak Bernoulli grids.}
+For each of the above grids $P$ we show that the joint law of
+the labels at $[-k-n,-k]$ and $[0,n]$ differs in total variation
+from the product law by $o(1)$ as $k\to\infty$, uniformly in $n$.
+This will prove Bernoullicity by the increasing-partitions
+criterion of Ornstein and Friedman--Ornstein (see
+Sarig \cite[immediately after Definition~3.5]{Sa}).
+
+Fix a small $\eta>0$. Work in finitely many compact reset
+rectangles inside the positive representative chart, away
+from the boundary and $V=0$, losing tower measure $<\eta$.
+Enlarge them slightly for all estimates. First choose $d$
+small so the auxiliary restrictions $d\lambda^{-l/3}$ in
+Lemma~\ref{cross}, with $l$ counting occupied strokes, cost
+less than $\eta$ in tower measure. For half-length $a\to0$
+and fixed $d$, the distortion factors of that lemma tend
+uniformly to one. Indeed the bounded-speed errors sum to at most
+\[
+       C\sum_{l\ge0}\big(\omega(Ca\lambda^{-l})
+                                   +(a/d)\lambda^{-2l/3}\big)
+                   =o_d(1)
+\]
+by Dini convergence, and the large-speed errors satisfy the
+same conclusion with $C(1+l)a\lambda^{-l}$ replacing the
+last summand. Choose a maximum scale $\delta>0$ small
+enough for distortion $\le1+\eta$ for arcs of half-length
+$K\delta$, where $K$ is a fixed large geometric constant
+on these rectangles. Reduce $\delta$ further so the marked
+arc exclusions at that length cost $<\eta$ in tower measure.
+
+Use finitely many disjoint open parallelograms $C$ in individual
+levels with fixed $r$, up to an additional loss $<\eta$.
+Each has coordinates
+\[
+   z=z_0+a'(1,s)+b'(1,u),\qquad 0<a',b'<l_C\le\delta,
+                  \qquad s<0<u.
+\]
+Throughout the cell and a fixed multiple enlargement, sufficiently
+long forward and backward arcs have slopes as close as desired
+to $s$ and $u$, respectively. To see the covering assertion,
+at almost every point take sufficiently long finite regular
+histories both ways, as in the coherent-direction argument
+of \S6. Their cone images on a neighborhood lie in the two
+chosen slope windows. Arbitrarily small centered parallelograms
+in that neighborhood with enlargements still inside it form
+a Vitali cover of bounded eccentricity. Keep a finite disjoint
+subfamily up to the stated error; the required time bound can
+now be uniform. The centers lost on the boundary of the original
+compact rectangles are null.
+
+Draw two independent points $x,y$ with the normalized tower
+measure in the same cell, weighting each cell by $m(C)$.
+Use only good pairs: omit $x$ failing a backward arc restriction
+or $y$ failing a forward one. Take the intersection $z$ of
+the backward arc through $x$ and forward arc through $y$ at
+a common long finite horizon $N$, with the given tower level.
+Half-length $K l_C$ suffices by transversality. We give details
+that its law is close to $m$, not just absolutely continuous.
+
+Write $u_N$ for the backward-arc slope and $s_N$ for the
+forward-arc slope at the indicated point. Hold $b'_x,a'_y$
+fixed, varying $a'_x,b'_y$. As in Lemma~\ref{cross} the
+inverse Jacobian for $(a'_z,b'_z)$ is
+\[
+  \frac{|(\partial_VQ_{-N})(z)(\partial_VQ_N)(z)|}
+       {|(\partial_VQ_{-N})(x)(\partial_VQ_N)(y)|}
+  \frac{|u_N(z)-s_N(z)|\,|u-s|}
+       {|u_N(x)-s|\,|u-s_N(y)|}.
+\]
+It is at most $1+O(\eta)$ by distortion and sufficiently
+small slope windows. The inverse remains single valued:
+varying $a'_x$ moves along a negative-slope line transverse
+to the increasing level graph, and similarly for $b'_y$.
+The crossing lies in the cell with its coordinate intervals
+enlarged by at most $\eta l_C$ at each end, by taking the
+slope windows sufficiently narrow: along the first arc $a'$
+changes by at most $\eta l_C$, along the second $b'$ does.
+The enlargement and the required accuracies can be chosen
+after the compact rectangles, before taking the cover.
+Integrating the two held coordinates over lengths $l_C$
+shows that the pair law $dm(x)dm(y)/m(C)$ on good pairs
+gives density at most $1+O(\eta)$ relative to $m$ on the
+enlarged cell. Here the linear area factor is the same at
+each of $x,y,z$ and $m(C)$ includes $l_C^2$. The mass
+outside the original cell is at most $O(\eta)m(C)$ and can
+be discarded. The constants in these last two bounds can
+be absolute by using slope windows relative to $u-s$.
+After summing, since both center marginals are bounded by
+$m$ and the discarded mass is $O(\eta)$, the resulting
+intersection subprobability differs from $m$ in total
+variation by $O(\eta)$.
+
+For any $k,n$, choose $N$ so large that except on mass
+$<\eta$ the two centers provide as many past and future
+events as needed through those blocks. This is possible
+by recurrence, without a uniform bound on return time.
+The tower level at the crossing is the common starting
+level. The future marked history of $z$ agrees with that
+of $y$ and the strictly earlier periods with those of $x$;
+events of the present period before the starting level
+still have the common reset coordinate of that period for
+each orbit. Thus the relevant reset coordinates of $z$
+differ from those of the corresponding center, on the signed
+lift, by at most
+$C_0\delta\lambda^{-|i|/H_*}$ at event index $i$.
+The cost of a possible grid crossing is $O_P(C_0\delta)$
+in total, uniformly in the block lengths, by summing
+the grid-edge bounds using invariance and domination of
+the center marginals. We took $\delta$ small enough also
+to make this $<\eta$. The joint block law is consequently
+within $O(\eta)$ of that obtained using the past of $x$
+and future of $y$ under the original independent-in-cell
+sampling.
+
+Finally, by triviality of the remote past and the reverse
+martingale theorem, the conditional probabilities of the
+finitely many cells given all $P$-labels at times $\le-k$
+converge in $L^1$ to the cell masses. The same holds
+uniformly for sub-blocks by conditional expectation.
+Consequently in the independent-in-cell law one can replace
+the conditional past by its marginal at total variation cost
+$o_k(1)$ after weighting and summing over cells. The missing
+cells cost $O(\eta)$. Sending $k$ to infinity and then $\eta$
+to zero proves the desired weak Bernoulli property.
+
+
+\paragraph{Exact secants across a common itinerary.}
+To price the entropy we need a global ordering statement
+even between different regular components of a word.
+For two corresponding hits at $t,t'$ in a common stroke,
+compare the free lines at the time
+\[
+  t_*=\frac{\int_t^{t'} s\ddot\ell(s)\dd s}
+                {\int_t^{t'} \ddot\ell(s)\dd s},\qquad
+  \theta=\frac{t_*-t}{t'-t}.
+\]
+Use continuous limits at equality. These comparison times
+are strictly ordered from hit to hit, even if the two
+lists interleave: a centroid of a positive density is
+strictly increasing in each endpoint. With relative
+speeds $u,u'$ put $u_*=(1-\theta)u'+\theta u$. Since
+\[
+     \frac{\ell(t')-\ell(t)}{t'-t}
+      =(1-\theta)\dot\ell(t')+\theta\dot\ell(t),
+\]
+the difference of the incoming lines at the comparison
+time has position $-\sigma u_*(t'-t)$, and the outgoing
+position difference is its negative. Subtracting the
+velocity reflection laws now gives precisely the negative
+lower shear with coefficient
+\[
+           b_*=\frac{2(\dot\ell(t')-\dot\ell(t))}
+                           {(t'-t)u_*}>0.
+\]
+At equal times the input position difference is zero and
+the limiting formula works also. Between comparison times
+use ordinary free shears, extrapolating the corresponding
+free lines. Thus actual differences, not just tangents,
+are acted on by ordered nonnegative shears up to sign.
+On an occupied stroke with $p$ hits the speeds are
+$O(1+p)$ for both orbits by the high-speed hit bound, so
+$\sum b_*$ has a uniform positive lower bound. After
+reducing $\lambda>1$ if necessary, the same cone expansion
+as before holds for these differences.
+
+\paragraph{Infinite entropy.}
+Pass temporarily to the signed double cover $\widehat B$
+with its normalized area $\widehat m$ and return $\widehat R$
+from the signed reset map. Let $\mathcal L$ be the
+$\sigma$-field of all strictly past period labels including
+marks, and $P_N^-$ the countable partition of just the last
+$N$ such periods. Let $W$ be the countable word partition
+recording the current period through the last period before
+the next return. Then
+\[
+   \widehat R^{-1}\mathcal L=\mathcal L\vee W,
+\]
+because the previous selected period can be read from
+the marks. Let $W_n$ be the concatenation of the next
+$n$ such words beginning now, and $\kappa_n$ the total
+number of occupied strokes in it.
+
+Fix a positive-measure compact set $G$ of good centers
+in a small interior rectangle of $\widehat B$ on which
+the backward arcs have a common horizontal half-length
+$a>0$, a common distortion bound and stay in $\widehat B$
+at their initial section, for all large finite horizons.
+This is possible by removing the marked backward and
+auxiliary exclusions at small $a,d$ in an interior
+rectangle with margin. For each word $w$ of $W_n$ we claim
+\[
+  \widehat m(G\cap\{W_n=w\}\mid\mathcal L)
+                    \le C_G\lambda^{-\kappa_n(w)}.
+\]
+First condition on a past atom of $P_N^-$ for $N$ large,
+and within it fix $\xi=Q_{-N}$. The fiber is a single
+graph over a subset of the current $Q$-axis: differences
+at time $-N$ are vertical, hence are carried into the
+nonnegative cone with nonzero position difference by
+the secant calculation. The area density in $(Q,\xi)$
+is $|\partial_VQ_{-N}|^{-1}$ by change of variables
+on the regular charts, with no multiplicity.
+Among points of this fiber in the word $w$, current
+$Q$-diameter is at most
+$\operatorname{diam}(\widehat B)\lambda^{-\kappa_n(w)}$:
+the common forward word expands their differences, and
+both terminal states lie in the bounded set $\widehat B$.
+At every point in $G$ the fiber also contains a graph
+interval of length $2a$ in the same past atom with density
+comparable to that at the point, by backward-arc distortion.
+So the density at each such point is at most a fixed
+multiple of total fiber mass. Integrating over the stated
+diameter and then over $\xi$ proves the conditional bound
+for $P_N^-$. Martingale convergence proves the claim.
+
+The conditional entropy chain rule gives
+\[
+ \log 2+nH(W\mid\mathcal L)
+ \ \ge\ H(W_n\vee\{G,G^c\}\mid\mathcal L)
+ \ \ge\ \log\lambda\int_G\kappa_n\dd\widehat m-O_G(1).
+\]
+The mean of $\kappa_1$ is infinite: the return tower
+sweeps out the reset section and all sufficiently
+high-speed periods are occupied. Since $\kappa_1$ is
+even and the physical $R$ ergodic, Birkhoff on truncations
+gives $\kappa_n/n\to\infty$ almost everywhere. Fatou's
+lemma proves $H(W\mid\mathcal L)=\infty$.
+
+For any finite coarsening $D'$ of $W$ its strictly past
+return labels are measurable in $\mathcal L$, so
+$h_{\widehat R}(D')\ge H(D'\mid\mathcal L)$.
+Increasing finite coarsenings prove infinite entropy for
+$\widehat R$. Passing down to $R$ loses no entropy: the
+extension is a sign flip determined by the base, and the
+name of any finite partition upstairs is determined by
+the initial sign and a base name recording both possible
+labels and the flip. Finally the bounded tower has infinite
+entropy as well: code any finite base partition at level
+zero with a separate nonbase symbol. Conditional on starting
+at level zero, a length $nH_*$ tower name determines the
+first $n$ base labels. The entropy rate is at least the
+base partition rate times the positive level-zero mass
+divided by $H_*$. This completes the proof.
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{DD}
+J.~De Simoi and D.~Dolgopyat,
+Dynamics of some piecewise smooth Fermi--Ulam models,
+Chaos \textbf{22} (2012), 026124,
+\href{https://doi.org/10.1063/1.3695379}{doi:10.1063/1.3695379};
+\href{https://arxiv.org/abs/1112.2400}{arXiv:1112.2400}.
+
+\bibitem{D}
+D.~Dolgopyat,
+\href{https://math.umd.edu/~dolgop/PWSmoothrev.pdf}{Piecewise
+smooth perturbations of integrable systems},
+in XVIIth International Congress on Mathematical Physics, pp.~52--66,
+\href{https://doi.org/10.1142/9789814449243_0002}{doi:10.1142/9789814449243\_0002}.
+
+\bibitem{AHL}
+J.~De Simoi and D.~Dolgopyat,
+Dispersing Fermi--Ulam models,
+Annales Henri Lebesgue \textbf{8} (2025),
+\href{https://doi.org/10.5802/ahl.240}{doi:10.5802/ahl.240};
+\href{https://arxiv.org/abs/2003.00053}{arXiv:2003.00053}.
+
+\bibitem{Ba}
+M.~Babillot, On the mixing property for hyperbolic systems,
+Israel J.\ Math.\ \textbf{129} (2002), 61--76,
+\href{https://doi.org/10.1007/BF02773153}{doi:10.1007/BF02773153}.
+
+\bibitem{CHT}
+Y.~Coud\`ene, B.~Hasselblatt and S.~Troubetzkoy,
+Multiple mixing from weak hyperbolicity by the Hopf argument,
+\href{https://arxiv.org/abs/1406.4015}{arXiv:1406.4015}.
+
+\bibitem{DN}
+D.~Dolgopyat and P.~N\'andori,
+Infinite measure mixing for some mechanical systems,
+\href{https://arxiv.org/abs/1812.01174}{arXiv:1812.01174}.
+
+\bibitem{Sa}
+O.~Sarig, Bernoulli equilibrium states for surface diffeomorphisms,
+\href{https://arxiv.org/abs/1107.3711}{arXiv:1107.3711}.
+\end{thebibliography}
+\end{document}
