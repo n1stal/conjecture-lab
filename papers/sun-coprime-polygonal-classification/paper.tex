@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Almost universal sums of three equally spaced polygonal orders}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sun conjectured that every sum of three consecutive generalized polygonal orders is almost universal. We give an exact classification for three orders in an arithmetic progression, assuming its step is coprime to the initial order minus two. It is the same for integer and for nonnegative indices: the sum fails precisely when an endpoint order is \(2\bmod32\) and every prime divisor of the middle order minus two is \(1\) or \(3\bmod8\). An earlier Lean proof refuted Sun's consecutive-order conjecture at \(34,35,36\). The classification shows that this is the first failing triple and that every odd step has infinitely many failures. We extend the earlier norm obstruction to the full exceptional family and prove almost universality in its complement using local spinor norms and angular equidistribution.
+\end{abstract}
+
+For \(m\ge3\) and \(x\in\mathbb Z\), let
+\[
+\begin{aligned}
+ P_m(x)&=\frac{(m-2)x^2-(m-4)x}{2},\\
+ F_{m,h}(x,y,z)&=P_m(x)+P_{m+h}(y)+P_{m+2h}(z).
+\end{aligned}
+\]
+Call a sum almost universal if it represents all sufficiently large integers. Sun \cite[Remark~1.6]{Sun} conjectured eventual representation with nonnegative indices. Wu and Pan \cite[Conjecture~1.1]{WP} record the related conjecture that \(F_{m,1}\) is almost universal over \(\mathbb Z\) for every \(m\ge3\), and its stronger counterpart with nonnegative indices. Their main theorem confines infinite exceptions to finitely many square classes. For consecutive orders, their Corollary~1.2(1) proves almost universality if \(m\equiv1\bmod4\) or if \(m-1\) has a prime divisor \(5\) or \(7\bmod8\): in the notation \(a=m-2,b=m-1,c=m\), twice the product of the other two is \(4\bmod p\) at \(p\mid a\) or \(p\mid c\), and \(-2\bmod p\) at \(p\mid b\). Their Corollary~1.2(2) leaves only one square class to consider for consecutive orders. A public Lean proof by \texttt{cjchaffin} \cite{LTS} already gives infinitely many exceptions at \((34,35,36)\), starting at \(18\), using the norm factorization used below. Its obstruction also works for signed indices. Our result classifies all failing triples with coprime spacing and identifies the least consecutive failure.
+
+\begin{theorem}\label{main}
+Let \(m\ge3\) and \(h\) be a positive integer with \(\gcd(h,m-2)=1\). Then \(F_{m,h}\) fails to be almost universal, whether the indices range over \(\mathbb Z\) or over \(\mathbb Z_{\ge0}\), if and only if both of the following hold:
+\[
+ \begin{gathered}
+ m\equiv2\pmod{32}\quad\text{or}\quad m+2h\equiv2\pmod{32},\\
+ \text{every prime divisor of \(m+h-2\) is \(1\) or \(3\bmod8\).}
+ \end{gathered}                                                    \tag{1}
+\]
+In each failing order, there are \(\gg_{m,h}\sqrt{X}/\log X\) unrepresented integers up to \(X\). For each fixed positive odd \(h\), infinitely many orders \(m\) satisfy (1) and the coprimality hypothesis. For \(h=1\), the least failure is at \(m=34\), with the following explicit family of exceptions (compare the earlier progression in \cite{LTS}):
+\[
+ \frac{1019^2\,1121^{2k}-392089}{35904}\qquad(k=0,1,2,\ldots).
+\]
+\end{theorem}
+
+\section*{1. Nonrepresentation when (1) holds}
+The two positive even numbers \(m-2,m+2h-2\) cannot both be divisible by \(4\). Write the one divisible by \(32\) as \(2D\) and the other as \(2A\). Thus
+\[
+ A=D+\delta,\qquad \delta\in\{h,-h\},\qquad B=A+D=m+h-2,\qquad M=4ABD.
+\]
+We have \(16\mid D\) and \(A,B,D\) are pairwise coprime by hypothesis. Also \(B\equiv\delta\bmod8\); since all prime factors of \(B\) are \(1\) or \(3\bmod8\), the odd unit \(\delta\) is \(1\) or \(3\bmod8\), even if it is negative.
+
+Reorder the three indices if needed, so that \(x\) belongs to order \(2D+2\), \(y\) to \(B+2\), and \(z\) to \(2A+2\). Completing squares with
+\[
+ u=2Dx+1-D,\qquad v=2By+2-B,\qquad w=Az+(1-A)/2
+\]
+gives the target equation
+\[
+\begin{aligned}
+ M F_{m,h}+C&=ABu^2+\frac{AD}{2}v^2+4BDw^2,\\
+ C&=AB(1-D)^2+\frac{AD}{2}(2-B)^2+BD(1-A)^2.
+\end{aligned}\tag{2}
+\]
+Define \(R=Au+2Dw=B-2AD+2AD(x+z)\), so \(R\equiv\delta\pmod{2D}\).
+If the right-hand side of (2) is \(t^2\), then
+\[
+ (t-R)(t+R)=\frac{AD}{2}\big(v^2+2(u-2w)^2\big).          \tag{3}
+\]
+For \(t>0\), both \(t-R\) and \(t+R\) are positive because \(v\) is odd.
+
+We choose a unit class \(t_0\bmod M\) with \(t_0^2\equiv C\pmod M\), and a sign \(\sigma\in\{1,-1\}\). Let \(s=v_2(D)\ge4\), \(d=D/2^s\), and \(d'=\delta^{-1}d\bmod4\). Substituting \(x=y=z=0\) in (2)--(3), using \(u-2w=\delta\) there, gives
+\(C\delta^{-2}\equiv1+3\delta^{-1}D/2\pmod{32}\).
+In particular \(C\) is a square in \(\mathbb Z_2^\times\). Choose its root with \(T=t_0\delta^{-1}\bmod16\) as in the table and fix that root modulo \(2^{s+2}\), the exact power of \(2\) dividing \(M\):
+\[
+\begin{array}{c|c|c|c|c}
+\text{case}&C\delta^{-2}\bmod32&T\bmod16&\sigma&(T+\sigma)/2\bmod8\\ \hline
+s=4,\ d'\equiv1\bmod4&25&11&-1&5\\
+s=4,\ d'\equiv3\bmod4&9 &13&+1&7\\
+s=5&17&9&+1&5\\
+s\ge6&1&15&-1&7
+\end{array}                                                    \tag{4}
+\]
+The two possible residues modulo \(16\) of the scaled \(2\)-adic root are opposite.
+
+For odd primes dividing \(M\), the constant \(C\) is \(\delta^2\bmod p\) for \(p\mid AD\), and \(-\delta^2/2\bmod p\) for \(p\mid B\). These residues are nonzero squares by (1) and \(\gcd(\delta,ABD)=1\). For each prime \(p\equiv5,7\bmod8\) dividing \(AD\), put \(r_p=\delta\) when \(p\mid D\), and \(r_p=-\delta\) when \(p\mid A\). Since \(R\equiv r_p\bmod p\), choose the root \(t_0\equiv\sigma r_p\bmod p\), ensuring \(p\nmid t_0+\sigma R\). For all other odd primes dividing \(M\) either root suffices. The roots are units, so they lift to the full prime powers dividing \(M\). The Chinese remainder theorem now gives \(t_0\) coprime to \(M\).
+
+Take any prime \(t\equiv t_0\pmod M\) and suppose (2) represents
+\(t^2\). Put \(G=t+\sigma R\). By (4) and \(R\equiv\delta\pmod{16}\), \(G/2\) is a positive odd integer with residue \(\delta(T+\sigma)/2\bmod8\). Hence its quadratic character \(\left(\frac{-2}{G/2}\right)\) is \(-1\), since \(\left(\frac{-2}{\delta}\right)=1\) as a character modulo \(8\).
+
+For every prime \(p\equiv5,7\bmod8\), a nonzero norm \(r^2+2q^2\) has even \(p\)-adic valuation. Indeed, \(-2\) is a nonresidue modulo \(p\), so divisibility forces both \(r\) and \(q\) to be divisible by \(p\), and one then divides out \(p^2\) repeatedly. Since (3) gives \(|R|<t\), we have \(0<G/2<t\). If \(p\mid G\), then \(p\ne t\) (as \(p\) is odd), so \(p\nmid AD\) by our choice of residues, and \(p\) cannot divide the other factor in (3) because \(p\nmid2t\). Hence \(p\) has even valuation in \(G\). Thus every prime \(5\) or \(7\bmod8\) has even valuation in \(G/2\), a contradiction.
+
+The prime number theorem for \(t_0\bmod M\) supplies \(\gg_{m,h}\sqrt{X}/\log X\) distinct exceptions \((t^2-C)/M\) up to \(X\). For each positive odd \(h\), take a positive prime \(B>h\) in the class \(\delta\bmod32\), where \(\delta\in\{h,-h\}\) is \(1\) or \(3\bmod8\), and set \(m=B-h+2\). This gives an endpoint order \(2\bmod32\), and \(\gcd(h,m-2)=1\) since \(B>h\). Infinitely many such \(B\) exist by Dirichlet's theorem.
+
+For \(h=1\), the upper-endpoint condition gives \(m\equiv0\pmod{32}\), hence \(m-1\equiv7\pmod8\), which is impossible under (1). The lower-endpoint condition first holds at \(m=34\), where \(m-1=3\cdot11\). For \(m=34,h=1\), \(C=392089\) and \(M=35904\). The odd numbers \(1019=21^2+2\cdot17^2\) and \(1121=33^2+2\cdot4^2\) are primitive norms, hence neither has a prime divisor \(5\) or \(7\bmod8\). We have \(1019^2-C=18M\) and \(1121^2-1=35M\). Every \(t=1019\cdot1121^k\) is \(11\bmod16\); since \(AD=17\cdot16\) has no inert prime divisor and neither does \(t\), the same contradiction with \(G=t-R\) applies directly. The initial orders \(m=32j^2+2\) for every \(j\ge1\) also satisfy (1) with \(h=1\), since \(m-1=1+2(4j)^2\) is a primitive norm.
+
+\section*{2. Almost universality in every other case}
+Write \(a=m-2,\ b=m+h-2,\ c=m+2h-2\). The completed form is \(Q=\langle bc,ac,ab\rangle\) with coordinates \(X_d\equiv2-d\pmod{2d}\) for \(d=a,b,c\). Its target is \(N=8abc\,n+\sum_{d=a,b,c}(abc/d)(2-d)^2\). At every odd prime dividing \(abc\), exactly one of \(a,b,c\) is divisible by that prime, and the target \(N\) is a unit. The orders include an odd order: this is automatic if the step is odd, and if the step is even the coprimality condition makes all three orders odd. The local representation and bounded-divisibility lemmas of Wu and Pan \cite[Lemmas~2.1, 2.3 and 2.4]{WP} apply.
+
+Write the coset theta series as \(E+U+f\), for the Eisenstein, unary theta and orthogonal cusp parts. The support description in \cite[(2.9)--(2.10) and Section~3]{WP}, or the square-class support theorem in \cite[Theorem~5.6]{KK}, permits only unary squarefree parameters dividing \(2abc\), so only \(1\) and \(2\) can occur on our progression. The local-density formula \cite[Section~2]{WP} gives \(a_E(N)\gg_{m,h,\epsilon}N^{1/2-\epsilon}\). Indeed, at each odd \(p\mid abc\), choose the \(d\) divisible by \(p\). The polynomial \(P_{d+2}(x)=x+dx(x-1)/2\) is bijective on \(\mathbb Z_p\) by its linear reduction and unit derivative. At \(2\), choose odd \(d\); the polynomial \(P_{d+2}(2u)\) has linear reduction of odd slope and odd derivative. These parametrizations give a uniform positive lower bound for each of the finitely many bad local densities. At any odd \(p\nmid abc\), the unimodular ternary count modulo \(p\), using nonsingular zeros when \(p\mid N\), gives density at least \((1-p^{-2})/(1-(-N/p)/p)\), where the symbol is Legendre's. Multiplication and Siegel's lower bound for the quadratic \(L(1,\chi)\) give the assertion, allowing \(N^\epsilon\) for the Euler factors at primes dividing \(N\) omitted from the primitive character. We will show that \(a_U(N)=0\) when (1) fails. For the integral-lattice convention of \cite[Section~2.1]{KK}, write \(L_0=\bigoplus_{d=a,b,c}2d\mathbb Z e_d\), \(\nu=(2-d)_d\), and let \(c_0\) be the order of \(\nu\) modulo \(L_0\). Use \(L=L_0/c_0\), the coset \(c_0L+\nu\), and the quadratic form \(c_0^2Q\) at target \(c_0^2N\). This fixed square scaling makes \(L\) integral and preserves the square classes, local isometries, spinor norms and square determinant. In this application all coefficients of \(E,U,f\) are taken at \(c_0^2N\); we use \(N\) as shorthand for the index before this fixed scaling. By \cite[Theorems~1.2 and 5.6]{KK}, it suffices to find, for a given parameter \(t=1\) or \(2\), a proper local coset isometry whose spinor norm is not a local norm from \(\mathbb Q(\sqrt{-t\det Q})=\mathbb Q(\sqrt{-t})\), since the determinant is a square. At \(2\), the odd unit norms from \(\mathbb Q_2(i)\) are \(1\bmod4\), and those from \(\mathbb Q_2(\sqrt{-2})\) are \(1\) and \(3\bmod8\). The spinor norm of a product of two reflections is the product of the norms of their directions modulo squares.
+
+If \(h\) is even, then \(a,b,c\) are all odd and every completed coordinate is odd. Thus \(N\) is odd and is not in square class \(2\). The three odd coefficients of \(Q\) have square product, so their sum is \(3\bmod4\) and at least one coefficient is \(1\bmod4\). Reflection in \((1,1,1)\) has odd denominator and changes each coordinate by an even \(2\)-adic integer. It and the coordinate sign reflection belonging to a coefficient \(1\bmod4\) therefore preserve the parity coset. Their product has spinor norm \(3\bmod4\), eliminating square class \(1\).
+
+Henceforth \(h\) is odd. Suppose first that \(m\) is odd. The \(a,c\) coordinates are odd in the local coset at \(2\). The reflections in \(e_a\) and \(e_a+2e_c\) fix the other coordinate and preserve the parity of both \(a,c\) coordinates: in the reflection formula the common factor \(b\) cancels from the binary plane, leaving an odd denominator and a factor \(2\) in the correction. Their product therefore stabilizes the coset and has spinor norm \(c(c+4a)\equiv5\bmod8\) up to a square. This eliminates the unary contribution in square class \(2\).
+
+For square class \(1\), if \(4\mid b\), the two coordinate sign reflections in \(e_a,e_c\) preserve the coset and their product has spinor norm \(ac=b^2-h^2\equiv7\bmod8\), not a norm from \(\mathbb Q_2(i)\). If \(v_2(b)=1\), then
+\[
+ N=b(cX_a^2+aX_c^2)+acX_b^2\equiv 8\pmod{16},
+\]
+since \(X_a,X_c\) are odd, \(X_b\equiv0\bmod4\), and \(a+c=2b\equiv4\bmod8\). Hence \(N\) cannot be a square.
+
+Now let \(m\) be even. Let \(e\) be the one of \(a,c\) divisible by \(4\), \(f_0\) the other, and \(s=v_2(e)\). In the \(e,b,f_0\) coordinates write \(X_e=2U,\ X_b=V,\ X_{f_0}=4Z\), so the form divided by \(8\) is
+\[
+ \alpha U^2+\beta V^2+\gamma Z^2,\qquad
+ \alpha=bf_0/2,\quad \beta=ef_0/8,\quad \gamma=2eb,
+\]
+with \(U\equiv1-e/2\pmod{2^s}\), \(V\) odd, and \(Z\) arbitrary over \(\mathbb Z_2\). If \(s\ge3\), then \(N/8\) is odd, ruling out square class \(1\). If \(s=2\), the \(V,Z\) sign reflections preserve the coset, and their product has spinor norm \(\beta\gamma\), whose odd unit part is \(bf_0/2\equiv3\bmod4\). Indeed, writing \(e=4e_0,\ b=e+\varepsilon h,\ f_0=e+2\varepsilon h\), with \(e_0\) odd and \(\varepsilon=\pm1\), gives \(bf_0/2\equiv(\varepsilon h)(2e_0+\varepsilon h)\equiv3\bmod4\). This eliminates square class \(1\) also in this case.
+
+If \(s=2\), both \(\alpha,\beta\) are odd. The product of reflections in \(e_V\) and \(e_V+2e_U\) preserves the coset: the correction to \(U\) is divisible by \(4\), and the correction to \(V\) is even. Its spinor norm is \(\beta(\beta+4\alpha)\equiv5\bmod8\) up to a square, eliminating square class \(2\). The change of scale by \(8\) does not affect a product of two reflection norms modulo squares.
+
+If \(s=3\) or \(4\), use \(e=2^s e_0,\ b=e+\varepsilon h,\ f_0=e+2\varepsilon h\). Since \(U,V\) are odd, \(N/8\equiv\alpha+\beta\bmod8\). For \(s=3\) this is \(5+2\varepsilon h e_0\), which is \(3\) or \(7\bmod8\); for \(s=4\) it is \(5\bmod8\). Hence \(N/8\) cannot be a square and \(N\) cannot be \(2r^2\).
+
+Finally, if \(s\ge5\), an endpoint order is \(2\bmod32\). Any norm \(N=2r^2\) forces \(r^2\equiv-2h^2\pmod p\) for every odd \(p\mid b\), since \(N\equiv-4h^2\pmod p\). Since \(p\nmid h\), every prime dividing \(b\) must then be \(1\) or \(3\bmod8\). This is exactly (1). Thus \(a_U(N)\) vanishes on the target progression whenever (1) fails.
+
+\section*{3. Nonnegative indices and the coefficient bound}
+Fix \(m,h\) not satisfying (1). We give explicitly the all-index coefficient estimate needed both for \(f\) above and for harmonic theta series. Let \(g=\sum_{n\ge1}a_g(n)q^n\) be a fixed cusp form of weight \(j+3/2\) for a congruence group, with \(j\ge0\), and if \(j=0\) suppose it is orthogonal to unary theta functions. In this application the forms are on some \(\Gamma_1\) and may be split into finitely many Dirichlet character components. For all \(n\ge1\),
+\[
+ |a_g(n)|\ll_{g,\epsilon}n^{\,j/2+1/2-1/28+\epsilon}.       \tag{5}
+\]
+To see this also when the square part of \(n\) contains powers of primes dividing the level, write \(n=t r^2\) with \(t\) squarefree. The \(t\)-th Shimura lift is a cusp form of weight \(2j+2\) in a level independent of \(t\), and its \(u\)-th coefficient has the form
+\[
+ A_t(u)=\sum_{d\mid u}\psi_t(d)\,d^j\,a_g\big(t(u/d)^2\big),
+\]
+where \(\psi_t\) is the Shimura character. These are the standard Shimura--Niwa lifting properties, with the cuspidality assertion in weight \(3/2\) on the orthogonal complement of the unary subspace \cite{Shimura,Niwa,Cipra}. For each fixed \(u\), Duke and Schulze-Pillot's coefficient estimate \cite[Lemma~2]{DSP} bounds every term by \(O_{g,u,\epsilon}(t^{j/2+1/2-1/28+\epsilon})\); its allowed bounded square part is sufficient here. The first fixed finite number of coefficients determine a form in the fixed-level cusp space, so in any fixed basis the coordinates of the lift have the same bound. Deligne's bound, applied to this fixed basis, gives
+\[
+ |A_t(r)|\ll_{g,\epsilon} t^{j/2+1/2-1/28+\epsilon}\,
+                          r^{j+1/2+\epsilon}.
+\]
+Möbius inversion of the displayed Shimura formula gives the same bound for \(a_g(tr^2)\), after absorbing the divisor count in \(\epsilon\). This is (5).
+
+Since \(U\) has zero coefficient on the progression by Section~2, (5) with \(j=0\) gives the representation count \(r_Q(N)\gg_{m,h,\epsilon}N^{1/2-\epsilon}\), where only vectors in the completed coset are counted. Let \(H\) be a homogeneous harmonic polynomial of degree \(j\ge1\) in the Euclidean coordinates \(\sqrt{bc}\,X_a,\sqrt{ac}\,X_b,\sqrt{ab}\,X_c\). The theta series formed by weighting each vector in the coset by \(H\) in these coordinates is a cusp form of weight \(j+3/2\) \cite[proof of Lemma~3]{DSP}. By (5), its \(N\)-th coefficient, divided by \(N^{j/2}r_Q(N)\), tends to zero. It follows by the spherical harmonic criterion that the rescaled representing vectors tend to uniform distribution on the unit sphere. In particular, eventually there is a representing vector in any fixed spherical cap lying strictly inside the positive octant. Its three coordinates \(X_d\) are positive and tend to infinity, so the corresponding indices \((X_d+d-2)/(2d)\) are nonnegative. This completes the proof in both domains.
+
+\begin{thebibliography}{9}
+\bibitem{Sun} Z.-W. Sun, On universal sums of polygonal numbers, \emph{Sci. China Math.} \textbf{58} (2015), 1367--1396; \href{https://arxiv.org/abs/0905.0635v22}{arXiv:0905.0635v22}.
+\bibitem{LTS} \texttt{cjchaffin}, Disproof of OEIS A160324 conjecture 5, Lean proof, Nov.\ 28, 2026, \href{https://github.com/lefttosolve2/open-math-agents/pull/15250/files}{Left to Solve PR \#15250}; \href{https://github.com/lefttosolve2/open-math-agents/blob/d2d952e1d96019daddc300d09a49b8da6a1f42d4/proofs/OeisA160324.conjecture5.lean\#L173-L246}{pinned proof, lines 173--246}.
+\bibitem{WP} H.-L. Wu and H. Pan, \emph{On the sums of three generalized polygonal numbers}, \href{https://arxiv.org/abs/1806.02105}{arXiv:1806.02105v3}.
+\bibitem{KK} B. Kane and D. Kim, \emph{Theta series of ternary quadratic lattice cosets}, \emph{Selecta Math. (N.S.)} \textbf{32} (2026), article 5, \href{https://doi.org/10.1007/s00029-025-01110-0}{doi:10.1007/s00029-025-01110-0}.
+\bibitem{DSP} W. Duke and R. Schulze-Pillot, Representation of integers by positive ternary quadratic forms and equidistribution of lattice points on ellipsoids, \emph{Invent. Math.} \textbf{99} (1990), 49--57.
+\bibitem{Shimura} G. Shimura, On modular forms of half integral weight, \emph{Ann. of Math.} \textbf{97} (1973), 440--481.
+\bibitem{Niwa} S. Niwa, Modular forms of half integral weight and the integral of certain theta-functions, \emph{Nagoya Math. J.} \textbf{56} (1975), 147--161.
+\bibitem{Cipra} B. A. Cipra, On the Niwa--Shintani theta-kernel lifting of modular forms, \emph{Nagoya Math. J.} \textbf{91} (1983), 49--117.
+\end{thebibliography}
+
+\paragraph{AI assistance.}
+This manuscript was developed with AI assistance, including the discovery and checking of the proofs. The author is responsible for the final manuscript.
+\end{document}
