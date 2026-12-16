@@ -1,0 +1,1362 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+ pdftitle={A unique best ellipsoid for every convex body}]{hyperref}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=5000
+\widowpenalty=5000
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,d}
+\newcommand{\nS}{\nabla_{\!S}}
+\newcommand{\id}{\mathrm{Id}}
+\title{A unique best ellipsoid for every convex body}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every convex body has a unique closest ellipsoid in symmetric
+difference, whether the volume is matched or left free. The same
+holds for symmetric difference normalized by the volume of the union. No
+central symmetry or smoothness is required, and translations are
+allowed. More generally, maximal intersection ellipsoids are unique
+precisely in the closed range between the John and L\"owner volumes.
+The optimum overlap is strictly concave in the interior of this range,
+and strongly log-concave in log volume on each compact subinterval.
+At every fixed volume, all positive-overlap
+local maxima are global; a balance condition for surface measure
+with fractional weights on shared boundary pieces is necessary
+and sufficient. The key analytic result is a strong $(B)$ inequality for the ball
+against an arbitrary log-concave density after optimizing the translation.
+For indicator densities we classify all affine intervals of the
+optimized log mass. The proof combines a weighted Steklov inequality
+with a Neumann problem on the ball. A compactness argument at nearly critical ellipsoids
+gives strictness through approximation of the body, including when
+the two boundaries share a set of positive surface area.
+\end{abstract}
+
+\section{Introduction}
+
+Let $K$ be a compact convex set with nonempty interior in $\R^n$.
+Ellipsoids are filled, of positive volume, and free to translate.
+Write $J,L$ for the maximum-volume ellipsoid in $K$ and the
+minimum-volume ellipsoid containing $K$, respectively. Set
+\[
+ I_K(\lambda)=\max_{|E|=\lambda}|K\cap E|\qquad(0<\lambda<\infty),
+\]
+where $E$ runs over ellipsoids and $|\cdot|$ denotes volume.
+
+\begin{theorem}\label{main}
+The maximizing ellipsoid is unique if and only if
+$|J|\le\lambda\le|L|$. In the open range the loss has at least
+quadratic growth about the maximizer in smooth local coordinates,
+with a constant depending on $K$ and $\lambda$.
+The function $I_K$ is concave on $(0,\infty)$ and strictly concave
+between $|J|$ and $|L|$ when these are distinct.
+For every $0<t<1$ there is a unique maximizing ellipsoid for
+\[
+ |K\cap E|-t|E|
+\]
+without a volume constraint.
+\end{theorem}
+
+\paragraph{The approximation questions.}
+Kuperberg \cite{Ku} asked in 2016 whether a convex disk of
+area one has a unique closest ellipse of area one in symmetric
+difference, and whether the same is true in higher dimensions.
+Bochi \cite[Theorem 1.2]{B} proved prescribed-area uniqueness for
+centrally symmetric planar bodies in the stated range.
+Taking $\lambda=|K|$ in Theorem~\ref{main} answers both parts
+of Kuperberg's question. The full prescribed-volume assertion
+and the free-volume result at $t=1/2$ respectively answer
+Questions 6.1 and 6.2 in \cite[\S6]{B}, in all dimensions.
+
+\begin{cor}\label{normal}
+There is also a unique minimizer, at free volume, of
+$|K\triangle E|/|K\cup E|$.
+\end{cor}
+\begin{proof}
+The distance is $(1-2r)/(1-r)$, decreasing in
+$r=|K\cap E|/(|K|+|E|)$. The maximum ratio $r_*\in(0,1/2]$
+is attained since $I_K(\lambda)/(|K|+\lambda)$ is continuous
+and tends to zero at both ends. The maximizers are exactly
+those of $|K\cap E|-r_*|E|$; apply Theorem~\ref{main}.
+\end{proof}
+This settles Question 6.3 in \cite{B}. The normalized distance
+is the one in \cite[(1.1)]{B}, not normalization by the sum of
+the volumes.
+
+\paragraph{The role of strictness.}
+Artstein-Avidan and Katzin \cite[\S4]{AK} posed the
+intermediate-volume uniqueness question for origin-symmetric
+bodies and proposed deducing it from a strict form of the strong
+$(B)$ property. Artstein-Avidan and Putterman
+\cite[discussion after (6.47)]{AP} also discuss this deduction,
+stating uniqueness while explicitly noting the difficulty of
+the equality cases in the approximation argument.
+Herscovici, Livshyts, Rotem and Volberg \cite[p.~4]{HLRV}
+prove the analogous origin-symmetric Gaussian position result
+(up to rotations) and leave the uniform-ball question open.
+Nonstrict
+log-concavity alone does not rule out a constant interval. In
+fact even for equal volumes and an origin-symmetric box, the
+literal equality clause of \cite[Conjecture 4.1]{AK} fails. We
+classify all affine intervals in Theorem~\ref{cyl} below and
+explain why they cannot cause nonuniqueness at an intermediate
+optimum. For first variations in more general intersection
+problems see \cite{AP}. Here a fractional weight on shared
+boundary patches gives a necessary \emph{and sufficient} criterion,
+even without transversality (Theorems~\ref{balance} and~\ref{slope}). We also characterize
+when the loss grows at least linearly at the optimum and give exact
+polynomial certificates of degree at most three
+(Theorem~\ref{corners}).
+
+For our analytic statement $B$ denotes the Euclidean unit ball and
+$S=\partial B$. We use the following recentered version of the strong
+$(B)$ property.
+
+\begin{theorem}\label{strong}
+Let $w$ be a log-concave density of positive finite mass on $\R^n$, let
+$H$ be a real symmetric matrix and $A$ any invertible real matrix.
+The function
+\begin{equation}\label{strongformula}
+ s\longmapsto
+ \log\left(\sup_{y\in\R^n}\int_{y+A\exp(sH)B} w(x)\dd x\right)
+\end{equation}
+is concave.
+\end{theorem}
+
+For even $w$ the center zero works at every $s$ by log-concavity
+and symmetry. In that setting the inequality follows from the
+functional strong $(B)$ theorem of Cordero-Erausquin and Rotem
+\cite[Theorem 1 and (4)]{CR} by a change of variables, using the
+uniform measure on the ball. In particular the nonstrict
+log-concavity asked for in Question 6.4 of \cite{B}, on the
+origin-symmetric planar family defined there, is already known.
+Our theorem does not assume symmetry; maximizing over translations
+is essential. For indicator weights we prove a full equality
+statement and obtain strong concavity of the optimized log-volume
+profile on compact subintervals of the intermediate range.
+
+For comparison, the logarithmic Brunn--Minkowski result
+\cite{OAI} concerns, among other consequences, the scalar
+$(B)$ inequality for even log-concave measures. The
+translation-optimized \emph{scalar} assertion for log-concave
+densities would also follow from the centered logarithmic
+Brunn--Minkowski inequality stated in \cite[Theorem 1.1]{LSX}.
+Indeed, after rescaling the density, write it up to null sets as
+$e^{-V}$ with $V\ge0$ closed convex. For large integers $m$
+let $K_m=\{(x,z)\in\R^n\times\R^m:V(x)/m+|z|\le1\}$,
+a convex body by integrability. Intersect $K_m$ with the
+cylinders $(y_j+r_jB)\times\R^m$, $j=0,1$, at optimizing
+centers and subtract the respective centroids of the intersections.
+Their logarithmic Wulff combination at $t$ has supporting
+upper bounds $h_0^{1-t}h_1^t$ in terms of their centered support
+functions. By the arithmetic-geometric mean inequality this
+body lies in a translate of $K_m$. Applying the same inequality
+to $h_j/r_j$ in horizontal directions puts it in a translate
+of $(r_0^{1-t}r_1^t B)\times\R^m$. The stated centered volume
+inequality would give the scalar result for the marginals
+$(1-V/m)_+^m$, obtained by dividing fiber volumes by the
+unit $m$-ball volume. They tend to $e^{-V}$ in $L^1$. This
+observation does not supply the anisotropic argument or the
+strictness needed here. We use neither logarithmic
+Brunn--Minkowski result in the proofs.
+
+For $n=1$, an interval of the prescribed length is unique as an optimizer
+exactly at equal lengths, when it coincides with $K$; the open range
+in Theorem~\ref{main} is empty. The proof below
+works for $n\ge2$; Theorem~\ref{strong} in dimension one also follows
+from the higher-dimensional statement by taking a product density
+$w(x)\ind_{[-\epsilon,\epsilon]}(y)/(2\epsilon)$ in dimension two
+and $\exp(sH)=\operatorname{diag}(e^{sh},1)$, then letting
+$\epsilon$ decrease to zero. Indeed each horizontal section has
+length at most $2e^{sh}$, while centering the vertical coordinate
+at zero approaches this length uniformly on the strip.
+
+\section{A weighted trace inequality with no symmetry}
+
+Suppose first that $w=e^{-V}$ with $V$ smooth convex on a neighborhood
+of $B$. Write $d\mu=w\dd x$ on $B$, $d\nu=w\dd\sigma$ on $S$, where
+$\sigma$ is ordinary surface measure, $M=\mu(B)$, $m=\nu(S)$, and
+$\bar h=m^{-1}\int_S h\dd\nu$. Matrix norms are Hilbert--Schmidt norms
+unless otherwise specified.
+
+\begin{lemma}\label{trace}
+For any smooth scalar or vector valued $h$ on $B$,
+\begin{equation}\label{Stek}
+ \int_S |h-\bar h|^2\dd\nu\le\int_B |Dh|^2\dd\mu.
+\end{equation}
+\end{lemma}
+
+We give the details, including the form of Reilly's identity that
+will be needed later. The sphere estimate below is Proposition 6 of
+Cordero-Erausquin and Rotem \cite{CR}, from the boundary inequality of
+Kolesnikov and Milman \cite{KM}. The change in the radial argument is
+to center on each sphere \emph{before} differentiating the variance.
+There is then no term from differentiating the moving mean.
+
+\begin{proof}
+Let $\mathcal L=\Delta-\nabla V\cdot\nabla$. For smooth Neumann data
+$f$ on $S$ solve
+\begin{equation}\label{neumann}
+ \mathcal L U=k\quad\text{in }B,\qquad
+ \partial_\nu^{\rm out}U=f\quad\text{on }S,\qquad
+ k=M^{-1}\int_S f\dd\nu ,
+\end{equation}
+where the normal derivative is the ordinary Euclidean one. Existence
+and smoothness up to the boundary follow from the usual uniformly
+elliptic Neumann theory: write the equation as
+$\operatorname{div}(w\nabla U)=kw$, use the displayed compatibility
+condition and solve modulo constants. Write $G=\nabla U$,
+$G_T=G-fx$ on $S$, and $RV=x\cdot\nabla V$. Then
+\begin{align}
+ k^2M={}&\int_B \left(|DG|^2+
+              \langle D^2V G,G\rangle\right)\dd\mu\notag\\
+ &+\int_S\left[(n-1-RV)f^2-2\nS f\cdot G_T+|G_T|^2\right]\dd\nu .
+ \label{Reilly}
+\end{align}
+Indeed integrate $\mathcal L(|G|^2/2)=
+|DG|^2+\langle D^2V G,G\rangle$ and use on $S$
+\[
+ D^2U(x,x)=k-(n-1-RV)f-
+   \big(\Delta_S U-\nS V\cdot\nS U\big),\qquad
+ (D^2U\,x)_T=\nS f-G_T .
+\]
+Tangential integration by parts gives \eqref{Reilly}. In particular,
+if $\bar f=0$, completing the boundary square and using convexity yields
+\begin{equation}\label{sphere}
+ \int_S(n-1-RV)f^2\dd\nu\le\int_S|\nS f|^2\dd\nu .
+\end{equation}
+
+For scalar $h$ let $c(r)$ be the average of $h(r\theta)$ with respect
+to $w(r\theta)\dd\sigma(\theta)$, and put
+\[
+ N(r)=\int_S (h(r\theta)-c(r))^2 w(r\theta)\dd\sigma(\theta).
+\]
+Writing $g=h(r\theta)-c(r)$, differentiation gives
+\begin{align*}
+ (r^{n-2}N(r))'
+ &=r^{n-3}\int_S
+  \left((n-2-RV(r\theta))g^2+2rg\,\partial_r h\right)
+                                   w(r\theta)\dd\sigma\\
+ &\le r^{n-3}\int_S
+  \left(|\nS g|^2+r^2|\partial_r h|^2\right)w(r\theta)\dd\sigma .
+\end{align*}
+We used $2rg\,\partial_r h\le g^2+r^2|\partial_r h|^2$ and
+\eqref{sphere} for the potential $\theta\mapsto V(r\theta)$.
+Since $N(r)=O(r^2)$ at zero, integration proves \eqref{Stek}.
+Sum over components for vector fields.
+\end{proof}
+
+\paragraph{Equality for smooth weights.}
+For scalar $h$ equality holds in \eqref{Stek} precisely when
+$h(x)=a+d\cdot x$ and $d\cdot\nabla V=0$ throughout $B$.
+Indeed the nonnegative defects in the radial argument must vanish
+at $r=1$ by continuity. Equality in \eqref{sphere} for
+$f=h-\bar h$ on $S$ forces $DG=0$ by \eqref{Reilly}, so $G=d$ is
+constant, $d\cdot\nabla V=0$ by \eqref{neumann}, and $f=d\cdot x$.
+This linear function is $\mathcal L$-harmonic and has both boundary
+value and normal derivative $f$. Its Dirichlet energy is therefore
+$\int_S f^2\dd\nu$, and the energy of $h-\bar h-d\cdot x$ vanishes
+by orthogonality. The converse follows by the same integration by
+parts. For example, on the unit disk with $V(x)=\epsilon x_1$ the
+first nonzero weighted Steklov eigenvalue is exactly $1$ (use $x_2$).
+Compare Danilov \cite[Theorem 8 and Example 9]{D}, whose more general
+surface estimate gives $1-\epsilon$ as a lower bound for $0<\epsilon<1$.
+
+\section{The affine second variation}
+
+Take an affine vector field $Z(x)=Hx+b$, with $H$ symmetric, and let
+$\Phi_s$ be its flow. Set
+\[
+ F(s)=\int_{\Phi_s B} w(x)\dd x,\quad f=x\cdot Z\ \text{on }S,\quad
+ j=\int_S f\dd\nu,\quad z=\int_S x\dd\nu.
+\]
+Thus $F(0)=M$ and $F'(0)=j$. In the next lemma use the solution
+of \eqref{neumann} for this $f$, so $k=j/M$.
+
+\begin{lemma}\label{second}
+Define
+\[
+ \mathcal D(G)=\int_B\left(|DG|^2+\langle D^2V G,G\rangle\right)\dd\mu
+                         -\int_S|G-\bar G|^2\dd\nu\ \ge0 .
+\]
+One has
+\begin{equation}\label{key}
+ F''(0)-\frac{j^2}{M}
+ =-\mathcal D(G)-2\int_S|G-Z|^2\dd\nu
+         +m|\bar G-b|^2+b\cdot Hz .
+\end{equation}
+In particular, when $z=0$, the right side is at most
+$-\mathcal D(G)-\int_S|G-Z|^2\dd\nu$.
+\end{lemma}
+
+\begin{proof}
+The flow law or the change of variables under $\Phi_s$ gives
+\[
+ F'(s)=e^{s\tr H}\int_S f(x) w(\Phi_s x)\dd\sigma(x).
+\]
+Differentiate at zero and integrate the tangential term by parts.
+With $p=x\cdot Hx$ we have
+\[
+ \operatorname{div}_S Z_T=\tr H-(n-1)f-p,\qquad
+ \nS f=2Hx+b-(f+p)x .
+\]
+The trace terms cancel and the result is
+\[
+ F''(0)=\int_S\left[-RV f^2+n f^2+2pf-(2Hx+b)\cdot Z\right]\dd\nu.
+\]
+Subtract \eqref{Reilly}, noting $G\cdot x=f$. The remaining boundary
+integrand is
+\[
+ -|G|^2+2(2Hx+b)\cdot G-(2Hx+b)\cdot Z
+ =|G-b|^2-2|G-Z|^2+b\cdot Hx.
+\]
+Splitting off the boundary mean gives \eqref{key}. The last assertion
+uses Jensen's inequality and $\bar Z=b$ when $z=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{strong}]
+First assume that $V$ is smooth with positive definite Hessian on
+$\R^n$ and $w=e^{-V}$ is integrable. At fixed shape there is a
+maximizing translation by continuity and decay. The mass is
+log-concave as a function of the translation by Pr\'ekopa's theorem.
+At a critical translation $z=0$ after normalizing the ellipsoid to
+the ball. By Lemma~\ref{second} its translation Hessian is strictly
+negative definite: for $H=0$ and $b\ne0$ the Neumann gradient cannot
+vanish identically and $\int_B\langle D^2V G,G\rangle\dd\mu>0$.
+Thus the maximizing translation is unique and varies smoothly with the
+parameter by the implicit function theorem.
+
+At any parameter $s_0$ normalize by the optimal translation and the
+linear map $A\exp(s_0H)$. In these coordinates the optimal path is
+$y(s)+\exp(sH)B$ near $s=0$, with $y(0)=0$ and the weight changed by
+an affine map and a constant Jacobian. Use $b=y'(0)$ in
+Lemma~\ref{second}. The affine flow has the same linear part and the
+same first-order translation; the different second-order translation
+has no effect because the translation derivative vanishes. Hence
+the second derivative of the optimized log mass is nonpositive.
+In fact it is strictly negative for $H\ne0$, since $x\cdot(Hx+b)$
+cannot vanish identically on $S$ in this case.
+
+For general $w$, take its convolution with a narrow centered Gaussian
+and multiply by $e^{-\epsilon|x|^2}$ with $\epsilon\downarrow0$.
+These are smooth positive weights with strongly convex negative
+logarithms by Pr\'ekopa's theorem, converging in $L^1$ to $w$.
+The optimized masses converge since the difference is bounded by the
+$L^1$ error, independently of the ellipsoid. A pointwise limit gives
+the result.
+\end{proof}
+
+\section{The volume profile}
+
+A positive superlevel of $E\mapsto |E\cap K|$ at fixed volume is
+compact. Indeed the smallest semiaxis is bounded below by the overlap
+and the diameter of $K$, by enclosing the overlap in a strip. Fixed
+volume bounds the largest semiaxis above, and intersection with $K$
+then bounds the center. A maximum therefore exists.
+
+Write $P(\lambda)=I_K(\lambda)$. By Theorem~\ref{strong},
+$x\mapsto\log P(e^x)$ is concave. In fact, given two optimal
+ellipsoids, write their shapes as $AB$ and $A\exp(H)B$ by polar
+decomposition. The volumes on the intervening path interpolate
+geometrically, and the optimized mass along it is log-concave.
+Moreover $P$ is nondecreasing and $P(\lambda)/\lambda$ is
+nonincreasing: enlarge an ellipsoid about its center, or shrink it
+about a point in $K$, respectively. Thus every supergradient $\xi$
+of $\log P(e^x)$ belongs to $[0,1]$, giving at $\lambda=e^x$
+\[
+ P(\mu)\le P(\lambda)(\mu/\lambda)^\xi
+       \le P(\lambda)\big[1+\xi(\mu/\lambda-1)\big].
+\]
+This proves ordinary concavity. For $|J|<\lambda<|L|$ we have
+$P(\lambda)<\min(\lambda,|K|)$. Comparing with $P(|J|)=|J|$
+and $P(|L|)=|K|$ excludes $\xi=1,0$, respectively. Thus the second
+inequality is strict when $\mu\ne\lambda$ in this case.
+
+\section{Strictness under approximation}
+
+Log-concavity alone need not give uniqueness. This section deals with
+passing from positive smooth weights to an indicator. In particular,
+we do not assume transversality, or even that the coincidence set of the
+two boundaries is null.
+
+Fix $\lambda>0$, and let
+$\mathcal M$ be the manifold of ellipsoids of volume $\lambda$.
+One may use as global coordinates the center and the logarithm of
+the positive definite shape matrix, the latter with fixed trace.
+Write
+\[
+ W_i=(\ind_K*\gamma_{\epsilon_i})e^{-\epsilon_i |x|^2},\qquad
+ F_i(E)=\int_E W_i,\qquad F(E)=|E\cap K|,
+\]
+where $\gamma_\epsilon$ is a centered Gaussian density of covariance
+$\epsilon^2\id$ and $\epsilon_i\downarrow0$.
+We have $0<W_i\le1$ and $F_i\to F$ uniformly.
+On compact subsets of $\Int K$ the weights tend smoothly to one;
+outside $K$ they tend locally uniformly to zero.
+
+\begin{lemma}\label{uniform}
+Let $E_i\to E$ in $\mathcal M$ with $F(E)>0$,
+$E\not\subset K$, $K\not\subset E$, and
+$dF_i(E_i)\to0$. Then
+\[
+ \limsup_{i\to\infty}\lambda_{\max}(D^2F_i(E_i))<0
+\]
+in the indicated coordinates.
+\end{lemma}
+
+\begin{proof}
+Write $E_i=y_i+A_i B$, with the positive definite shape matrices
+$A_i$ converging to $A$, and $y_i\to y$.
+Work on $B$ with the weights
+$w_i(x)=W_i(y_i+A_i x)$; the constant Jacobian is immaterial.
+Use the notation of the previous sections with subscript $i$.
+Passing to a subsequence, the boundary weights converge weak-star
+in $L^\infty(S)$ to a function $\omega$, $0\le\omega\le1$. With
+\[
+ C=A^{-1}(K-y),\qquad D=\Int C\cap\Int B,\qquad
+ M=|D|,\qquad m=\int_S\omega\dd\sigma ,
+\]
+we have $M_i\to M>0$, $m_i\to m$ and
+$\ind_{\Int C}\le \omega\le \ind_C$ almost everywhere on $S$.
+There is a nonempty relatively open patch $S\cap\Int C$: the
+ellipsoid does not contain $K$ and there is interior overlap. Thus
+$m>0$. Likewise $S\setminus C$ contains an open patch since
+$E$ is not contained in $K$.
+
+Taking first variations by translations and traceless symmetric
+matrices gives
+\begin{equation}\label{isotr}
+ \int_S x\omega\dd\sigma=0,\qquad
+ \int_S xx^{\mathsf T}\omega\dd\sigma=\frac mn\id .
+\end{equation}
+The first identity forces $0\in\Int C$; otherwise the positive mass
+would be supported in a closed hemisphere. It follows in particular
+that
+\begin{equation}\label{strictM}
+ M>m/n .
+\end{equation}
+Indeed the full radii in directions meeting $C$ on $S$ already
+contribute at least $m/n$ by polar integration, and there is also
+positive radial extent in the open patch outside $C$.
+
+Suppose the conclusion fails. We may use flows on the normalized ball
+with traceless symmetric matrices $H_i$ and vectors $b_i$,
+$|H_i|^2+|b_i|^2=1$, for which the second derivatives of mass in
+Lemma~\ref{second} are at least $-o(1)$. This change of charts is
+legitimate: the map from $(b_i,H_i)$ to the tangent vectors of the
+ellipsoids $y_i+A_i\Phi_s B$ is an isomorphism varying smoothly
+with the base point (at the ball it gives the translation and
+symmetric shape derivative). Its distortion stays bounded, and
+second-derivative chart corrections involve $dF_i(E_i)=o(1)$.
+Take $(H_i,b_i)\to(H,b)$ and write $Z_i=H_i x+b_i$.
+
+Now $z_i=o(1)$ and $j_i=o(1)$. By Jensen,
+\[
+ m_i|\bar G_i-b_i|^2\le
+ \tfrac32\int_S|G_i-Z_i|^2\dd\nu_i+3|H_i z_i|^2/m_i .
+\]
+Equation \eqref{key} implies
+\begin{equation}\label{saturation}
+ \int_S|G_i-Z_i|^2\dd\nu_i\to0,\qquad
+ \mathcal D_i(G_i)\to0 .
+\end{equation}
+In particular
+\begin{equation}\label{cost}
+ \limsup_i\int_B |DG_i|^2\dd\mu_i
+ \le \lim_i\int_S |G_i-\bar G_i|^2\dd\nu_i
+ =\frac mn|H|^2,
+\end{equation}
+by \eqref{isotr}. Here $G_i=\nabla U_i$ solves the Neumann problem
+arising from \eqref{neumann}, with $k_i=j_i/M_i\to0$.
+
+\paragraph{Recovering the limiting field.}
+On a small open cap of $S$ whose closure is in $\Int C$, and in a
+collar inside $B$, the weights $w_i$ tend smoothly to one.
+The traces of $G_i$ on this cap converge in $L^2$ to $Hx+b$ by
+\eqref{saturation}. The derivative bound \eqref{cost} now gives
+local $H^1$ bounds in $D$, and up to a smaller such cap. To see this,
+first bound the $L^2$ norms in the collar by the boundary norms and
+the radial derivative, then use ordinary Poincar\'e on finite chains
+of overlapping balls in the connected set $D$, on each of which
+$w_i$ stays bounded below. After passage to a subsequence let $G$
+be the local weak $H^1$ limit, with trace $Hx+b$ on the smaller cap
+by continuity of the trace map. The equations
+\[
+ \partial_j(G_i)_k=\partial_k(G_i)_j,\qquad
+ \operatorname{div}G_i-\nabla(-\log w_i)\cdot G_i=k_i
+\]
+show that $G$ has symmetric derivative and zero divergence in $D$.
+The same is true of $G-(Hx+b)$ because $H$ is symmetric traceless.
+This difference vanishes identically: near the cap extend it by zero
+across $S$. Its trace is zero, so the extension still has symmetric
+derivative and zero divergence in distributions. Each component is
+therefore harmonic, since
+$\Delta g_j=\partial_j\operatorname{div}g$ for a field $g$ with
+symmetric derivative. Vanishing on the exterior patch and then
+unique continuation in $D$ give the assertion.
+
+Weak lower semicontinuity on compact subdomains followed by exhaustion
+now yields
+\[
+ M|H|^2\le\liminf_i\int_B|DG_i|^2\dd\mu_i.
+\]
+By \eqref{strictM} and \eqref{cost} this forces $H=0$.
+
+\paragraph{Excluding a pure translation.}
+We have $G=b$ and $\int_B|DG_i|^2\dd\mu_i\to0$.
+Then $G_i\to b$ also in $L^2(B,d\mu_i)$. Here is a direct verification.
+Fix $0<r_0<1$ so that $r_0 B\subset D$; on this ball the convergence
+holds by local compactness. For $r_0\le r\le1$,
+$r_0/2\le s\le r_0$, and $s\le u\le r$, log-concavity and
+$w_i(0)\to1$, $w_i\le1$ give $w_i(u\theta)\ge w_i(r\theta)/2$
+for large $i$. Thus
+\[
+ |G_i(r\theta)-b|^2w_i(r\theta)\le
+ 2|G_i(s\theta)-b|^2+
+ 4\int_s^r |DG_i(u\theta)|^2w_i(u\theta)\dd u .
+\]
+Average in $s$ and integrate in polar coordinates to obtain the
+claimed convergence.
+
+Testing \eqref{neumann} against $b\cdot x$ gives
+\[
+ \int_B b\cdot G_i\dd\mu_i=
+ \int_S (b\cdot x)(x\cdot Z_i)\dd\nu_i
+             - k_i\int_B b\cdot x\dd\mu_i .
+\]
+The limit is $M|b|^2=(m/n)|b|^2$ by \eqref{isotr}.
+Again by \eqref{strictM}, $b=0$, a contradiction.
+\end{proof}
+
+\section{From strictness to uniqueness}
+
+Continue to write $F_i,F$ for the smooth and limiting objectives in
+the global Euclidean coordinates of $\mathcal M$.
+
+\begin{lemma}\label{flow}
+Each $F_i$ has exactly one critical point $X_i^*$, its global maximum.
+If $X$ represents an ellipsoid having positive overlap with $K$ but
+neither containing nor contained in $K$, there exist a neighborhood
+$U$ of $X$ and constants $c,\delta>0$ such that for all large $i$,
+\begin{equation}\label{flowestimate}
+ Y\in U,\quad |\nabla F_i(Y)|\le\delta
+ \qquad\Longrightarrow\qquad
+ |Y-X_i^*|\le c^{-1}|\nabla F_i(Y)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Positive superlevels of $F_i$ are compact for fixed $i$, by discarding
+an arbitrarily small tail of $W_i$ outside a large ball and using
+$W_i\le1$ and the strip argument above. A critical point must optimize
+over translations. Along the path of shapes joining its shape to any
+distinct shape as in the volume profile argument, the optimized log
+mass has zero initial derivative and strictly negative second derivative,
+by the smooth proof of Theorem~\ref{strong}. The optimal center at the
+initial shape is unique. This proves the first assertion.
+
+By Lemma~\ref{uniform} there are $r,c,\delta>0$ such that
+$D^2 F_i(Y)\le-c\id$ whenever $|Y-X|\le 2r$ and $|\nabla F_i(Y)|\le
+2\delta$, for all sufficiently large $i$. Otherwise one could take
+a sequence converging to $X$ with gradients tending to zero
+and largest Hessian eigenvalue at least $-o(1)$.
+Decrease $\delta$ to ensure $\delta/c<r$. From a point $Y$ with
+$|Y-X|<r$ and $|\nabla F_i(Y)|\le\delta$, run the gradient ascent
+flow of $F_i$. While in the indicated bounds its squared speed has
+derivative at most $-2c$ times itself. Thus its speed is at most
+$e^{-ct}|\nabla F_i(Y)|$ at time $t$; the length bound
+$|\nabla F_i(Y)|/c<r$ prevents exit, so this holds for all time.
+It must converge to $X_i^*$, which proves \eqref{flowestimate}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Let $X$ maximize $F$ in the open range $|J|<\lambda<|L|$.
+Neither containment is possible, so Lemma~\ref{flow} applies.
+For any $X'$ sufficiently close to $X$ put
+$a_i=F_i(X_i^*)-F_i(X')$. Maximize
+\[
+ F_i(Y)-\tfrac c2|Y-X'|^2
+\]
+over all $Y$, and denote a maximizer by $Y_i$. Comparison with $X'$
+gives
+\[
+ |Y_i-X'|\le\sqrt{2a_i/c},\qquad
+ |\nabla F_i(Y_i)|=c|Y_i-X'|\le\sqrt{2ca_i}.
+\]
+By uniform convergence, $a_i\to F(X)-F(X')$. Hence for $X'$ close
+enough to $X$ and $i$ large, \eqref{flowestimate} applies and
+\[
+ |X'-X_i^*|\le 2\sqrt{2a_i/c}.
+\]
+Taking $X'=X$ proves that $X_i^*\to X$, and thus uniqueness, since
+this works for every maximizer. Letting $i\to\infty$ for general $X'$
+gives the claimed quadratic growth.
+
+At the two endpoints use the classical uniqueness of $J,L$.
+Below $|J|$ or above $|L|$, translating a strictly shrunk $J$ or a
+strictly enlarged $L$ slightly gives nonuniqueness.
+Finally, $P(\lambda)-t\lambda$ is strictly increasing below $|J|$ and
+strictly decreasing above $|L|$, and strictly concave in between.
+Thus it has a unique maximizing volume, in the closed range, where
+the optimizing ellipsoid is unique. If $K$ is an ellipsoid the same
+follows directly from $P(\lambda)=\min(\lambda,|K|)$.
+\end{proof}
+
+\begin{cor}
+At any fixed volume in the open range, the maximizing ellipsoid has
+a pointwise $1/2$-H\"older estimate in the symmetric difference metric
+as $K$ varies.
+\end{cor}
+\begin{proof}
+The objective changes uniformly by at most $|K'\triangle K|$, so any
+maximizer for $K'$ has loss at most $2|K'\triangle K|$ for $K$.
+By compactness of the positive superlevels and uniqueness for $K$ it
+lies in the quadratic-growth chart when the difference is small.
+The volume of the symmetric difference of nearby ellipsoids is bounded
+by a constant times their coordinate distance, by the smooth radial
+parametrization after an affine change. This proves the estimate.
+\end{proof}
+
+\section{A complete first-order criterion}
+
+For an ellipsoid $E=y+AB$ let $C=A^{-1}(K-y)$. Say that a measurable
+function $\omega$ on $S$ is \emph{admissible} if
+\[
+ \ind_{\Int C}\le\omega\le\ind_C\quad\text{almost everywhere on }S .
+\]
+Thus the choice concerns only the common boundary. Call $\omega$
+\emph{balanced} if additionally
+\begin{equation}\label{bal}
+ \int_S x\omega\dd\sigma=0,\qquad
+ \int_S xx^{\mathsf T}\omega\dd\sigma
+ =\frac1n\Big(\int_S\omega\dd\sigma\Big)\id.
+\end{equation}
+
+\begin{theorem}\label{balance}
+Let $|K\cap E|>0$. At fixed volume $\lambda=|E|$, the following
+are equivalent:
+\begin{enumerate}
+\item $E$ is a local maximum of the overlap;
+\item a balanced weight exists;
+\item $E$ is a global maximum.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Normalize to $E=B$, replacing $K$ by $C$. Given a vector $b$ and a
+symmetric matrix $H$, write $f_{b,H}(x)=x\cdot b+x\cdot Hx$ on $S$.
+The radial function $\rho$ of $sb+\exp(sH)B$ satisfies, uniformly,
+\[
+ \frac{\rho(x)^n-1}{n}=s f_{b,H}(x)+O(s^2)
+\]
+by differentiating $|\exp(-sH)(\rho x-sb)|^2=1$. For $s\downarrow0$
+the lower first variation of overlap with $C$ is at least
+\begin{equation}\label{lowervar}
+ \min_{\omega\ \mathrm{admissible}}
+     \int_S f_{b,H}\omega\dd\sigma .
+\end{equation}
+Indeed on each ray the signed change integrates
+$\ind_C(rx) r^{n-1}\dd r$ from $1$ to $\rho(x)$. After division by
+$s$ the limit is $f_{b,H}$ on $S\cap\Int C$ and zero on $S\setminus C$,
+while the lower limit on $S\cap\partial C$ is at least
+$\min(f_{b,H},0)$. Uniform boundedness and Fatou's lemma give
+\eqref{lowervar}; the minimum is attained by choosing weight one
+exactly on the part of the common boundary where $f_{b,H}<0$.
+This calculation does not presuppose $0\in C$.
+
+For traceless $H$ these are volume-preserving variations.
+The linear forms $(b,H)\mapsto\int_S f_{b,H}\omega\dd\sigma$ on
+this space form a compact convex set as $\omega$ varies over
+admissible weights, by weak-star compactness in $L^\infty(S)$.
+If zero did not belong to it, strict separation would give a
+direction with \eqref{lowervar} positive, impossible at a local
+maximum. Vanishing of the form is exactly \eqref{bal}.
+
+For sufficiency either containment already gives a global maximum.
+Otherwise $S\cap\Int C$ contains an open patch, as in
+Lemma~\ref{uniform}. Consequently any balanced $\omega$ has positive
+mass, and $0\in\Int C$ by the first moment condition. With $\rho_C$
+the radial function of $C$, write $\rho'$ for the radial function
+of any nearby ellipsoid $E'$ in normalized coordinates. The pointwise
+concavity of $u\mapsto\min(u,\rho_C^n)$ on each ray yields
+\begin{equation}\label{support}
+ |C\cap E'|-|C\cap B|\le
+ \int_S\frac{(\rho')^n-1}{n}\,\omega\dd\sigma .
+\end{equation}
+At $\rho_C=1$ every weight in $[0,1]$ works. In local coordinates
+$E'=b+\exp(H)B$ at fixed volume, the preceding radial expansion
+has linear part $f_{b,H}$ and uniform remainder
+$O(|b|^2+|H|^2)$. Thus the right side of \eqref{support} is at most
+quadratic by balance. Returning to the original coordinates and the
+notation of Lemma~\ref{flow}, we have for some $D>0$,
+\[
+ F(Y)\le F(X)+D|Y-X|^2
+\]
+on a small closed coordinate ball about the given ellipsoid $X$.
+Maximizers $Y_i$ of $F_i(Y)-(D+1)|Y-X|^2$ on this ball converge to
+$X$ by uniform convergence. Thus eventually they are interior and
+$\nabla F_i(Y_i)=2(D+1)(Y_i-X)\to0$. Lemma~\ref{flow} implies
+$X_i^*\to X$, proving global optimality. The remaining implication
+is immediate.
+\end{proof}
+
+\begin{theorem}\label{slope}
+For $|J|<\lambda<|L|$ let $E$ be the maximizing ellipsoid. The
+supergradients of the concave function $I_K$ at $\lambda$ are
+exactly
+\[
+ t=\frac{1}{\sigma(S)}\int_S\omega\dd\sigma
+ \quad\text{for balanced weights at }E.
+\]
+In particular, a balanced weight of mean $1/2$ certifies the
+best free-volume approximation in symmetric difference.
+\end{theorem}
+\begin{proof}
+Normalize as before to $E=B$, so $\lambda=|B|$. The slopes are
+unchanged because both volumes scale by the same factor. If $t$
+is a supergradient, $B$ maximizes overlap minus $t$ times volume
+without a volume constraint. Apply the separation argument for
+\eqref{lowervar} to \emph{all} symmetric $H$, subtracting
+$t|B|\tr H$ from the linear form. This yields a balanced weight,
+now with $\int_S\omega\dd\sigma=nt|B|$.
+
+Conversely let $\omega$ be balanced with this mass. As before
+$0\in\Int C$, and with $M=|C\cap B|$ we have
+$0<t|B|<M$ by the radial argument in \eqref{strictM}. Fix a symmetric
+matrix $H$ and for each $s$ choose a translating vector $b(s)$
+maximizing $|C\cap(b+\exp(sH)B)|$, denoting this optimized mass by
+$Q(s)$. Uniformly in $b$, the difference from $|C\cap(b+B)|$ is
+$O(|s|)$ by symmetric difference. Hence $b(s)\to0$ by compactness
+and uniqueness at zero, and $|b(s)|=O(|s|^{1/2})$ by quadratic growth
+at fixed volume. The radial expansion, now retaining the translation
+quadratic term, is
+\[
+ \frac{\rho^n-1}{n}
+ =b\cdot x+s x\cdot Hx+
+ \frac{n(b\cdot x)^2-|b|^2}{2}
+ +O(|s|^2+|s|\,|b|+|b|^3).
+\]
+Indeed at $s=0$ one has
+$\rho=b\cdot x+\sqrt{1-|b|^2+(b\cdot x)^2}$, and the combined
+radial parametrization is smooth. By \eqref{bal} both displayed
+translation terms integrate to zero. Apply \eqref{support} with
+$b=b(s)$ to get
+\[
+ Q(s)\le M+s t|B|\tr H+o(|s|).
+\]
+Log-concavity of $Q$ from Theorem~\ref{strong}, followed by the
+weighted arithmetic-geometric mean inequality with exponent
+$\xi=t|B|/M\in(0,1)$, gives
+\[
+ Q(1)\le M e^{\xi\tr H}\le M+t|B|(e^{\tr H}-1).
+\]
+As $\exp(H)B$ runs over all shapes, this is the required global
+support inequality.
+\end{proof}
+
+\paragraph{Shared arcs where both extreme conventions fail.}
+Take unit vectors $u_1,u_2,u_3$ in the plane at mutual angles
+$2\pi/3$. Put $p=(11/10,21/20,21/20)$ and $q=(9/10,19/20,19/20)$.
+Consider the nonsymmetric body
+\[
+ C=\operatorname{conv}\left(
+ \{x\in B:-u_i\cdot x\le q_i\ \text{for all }i\}
+ \ \cup\ \{p_1u_1,p_2u_2,p_3u_3\}\right).
+\]
+On $S$ the exterior consists of the three open arcs about $-u_i$
+of half-widths $\delta_i=\arccos q_i$. Indeed the added vertices
+satisfy all three half-space inequalities. The interior on $S$
+consists of the open arcs about $u_i$ of half-widths
+$\alpha_i=\arccos(1/p_i)$. All six half-widths are strictly less
+than $\pi/6$. Thus the two points of tangency from each added vertex
+survive the cuts, and the open arc between them lies inside the
+triangle they form with that vertex. Elsewhere the supporting line
+to the disk still supports or separates $C$. In particular, $C$ has
+exactly three vertices outside the disk and the only nontrivial
+straight pieces on its boundary are the three cuts and the six
+tangents; the number of such segments is odd, ruling out central
+symmetry.
+
+The disk has area $\lambda=\pi$, strictly between the
+two critical volumes: $C$ lies inside the equilateral triangle
+of inradius $\max_i q_i$ with the given face normals and contains
+the equilateral triangle with vertices $(\min_i p_i)u_j$.
+Use uniqueness and symmetry for the John and L\"owner ellipsoids
+of these triangles.
+Neither $\ind_{\Int C}$ nor $\ind_C$ on $S$ has zero first moment:
+an arc of half-width $a$ contributes $2\sin(a)$ times its central
+direction. But the union of three equal arcs about the $u_i$, of
+any common half-width
+\[
+ \max_i\alpha_i\le\beta\le \pi/3-\max_i\delta_i,
+\]
+gives an admissible, balanced indicator by threefold symmetry.
+Therefore $B$ is the unique optimum and the interval of slopes
+contains all $3\beta/\pi$ in this range, with $1/2$ strictly inside.
+Thus $B$ also gives the unique optimum at free volume, and the
+strictly concave part of the profile need not be differentiable.
+
+\section{Endpoint slopes, sharp loss, and polynomial certificates}
+
+\begin{prop}\label{endpoints}
+The slope characterization of Theorem~\ref{slope} holds at \emph{every}
+positive volume, for any maximizing ellipsoid. For $0<t<1$, any
+positive-overlap local maximizer of $|K\cap E|-t|E|$ is its unique global
+maximizer.
+\end{prop}
+\begin{proof}
+For $n=1$ the result follows directly from interval lengths:
+the two endpoint weights must be equal, and at equal lengths
+the coincident intervals permit any common value in $[0,1]$.
+For $n\ge2$ normalize a maximizing ellipsoid to $B$ as in
+Theorem~\ref{slope}.
+Necessity there used no restriction on the volume; it also applies at any
+local maximizer of the free objective. For sufficiency, any given balanced
+weight yields fixed-volume optimality by Theorem~\ref{balance}. A balanced
+weight of mean zero forces $C\subset B$: otherwise the positive overlap
+and convexity give an open patch of $S\cap\Int C$. Mean one forces
+$B\subset C$ by closedness and convexity. These yield the desired
+supergradients $0,1$ respectively. For $C=B$ every constant weight
+$t\in[0,1]$ works, in agreement with $I_B(\lambda)=\min(\lambda,|B|)$.
+
+Assume $0<t<1$. Since the open range was handled in
+Theorem~\ref{slope}, only containment remains. We have $0\in\Int C$
+by positive mass and balance. Put $\eta=1-\omega$ for $B\subset C$
+and $\eta=\omega$ for $C\subset B$. In either case $\eta$ satisfies the moment identities
+\eqref{bal}, has positive mass $m_\eta$, and is supported on
+$T=S\cap\partial C$.
+Writing $u_+=\max(u,0)$, we have
+\[
+ |B\cap C|-|(b+B)\cap C|
+ \ge \int_T (\pm b\cdot x)_+\eta\dd\sigma-O(|b|^2)
+ \ge \frac{m_\eta}{2n}|b|-O(|b|^2).
+\]
+Indeed, in the first case count the part of $b+B$ outside $C$ in
+the common directions; in the second count the part of $C$ missed by
+$b+B$ there. In the first integral use respectively the plus and minus
+signs. The radial expansion gives the first bound, and the second follows
+from balance since the integral equals
+$\tfrac12\int_T |b\cdot x|\eta\dd\sigma$ and
+$(b\cdot x)^2\le |b|\,|b\cdot x|$.
+The maximizing center at this shape is therefore isolated, hence unique by
+log-concavity in the center. In the notation of Theorem~\ref{slope},
+$b(s)\to0$ by compactness, and now $|b(s)|=O(|s|)$ by the displayed
+estimate and the uniform $O(|s|)$ perturbation of mass with shape. The
+support argument of that theorem applies unchanged, with
+$0<t|B|/M\le1$ by polar integration. Thus $t$ is a supergradient.
+Fixed-volume optimality and this support inequality imply global free
+optimality, with uniqueness for $0<t<1$ by Theorem~\ref{main}.
+\end{proof}
+
+Call a local maximum \emph{sharp} if the loss is bounded below by a
+positive constant times local coordinate distance. Throughout the next
+result suppose $n\ge2$ and let $E$ be a maximizing ellipsoid of prescribed
+volume $\lambda$. Write $D_\lambda=\partial^+ I_K(\lambda)$ for the
+closed interval of supergradients. As usual normalize to the ball.
+A polynomial selector of degree at most $d$ is an admissible weight of
+the form $\ind_{\{p>0\}}$ on $T=S\cap\partial C$, for a polynomial $p$
+of degree at most $d$ whose restriction to $S$ is not identically zero.
+
+\begin{theorem}\label{corners}
+Every $t\in D_\lambda$ admits a balanced polynomial selector of degree
+at most three and mean $t$. At either endpoint (including a singleton)
+the balanced weight of that mean is unique up to null sets and degree
+two suffices. For interior $t$ degree three is necessary.
+
+The free objective with parameter $t\in D_\lambda$ has a sharp maximum
+at $E$ exactly for $t\in\Int D_\lambda$. The fixed-volume maximum is
+sharp exactly when $I_K$ is not differentiable at $\lambda$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal V$ consist of pairs $v=(b,H)$ with $H$ symmetric
+traceless. Let $p_v(x)=b\cdot x+x\cdot Hx$. Use the compact convex
+moment body
+\[
+ \mathcal R=\left\{\left(\int_S\omega\dd\sigma,\
+    v\mapsto\int_S p_v\omega\dd\sigma\right):
+       \omega\ \text{admissible}\right\}\subset\R\times\mathcal V^* .
+\]
+Its intersection with the mass axis is
+$\sigma(S)D_\lambda\times\{0\}$ by Proposition~\ref{endpoints}.
+We use the classical supporting-plane argument for the
+bounded-density moment problem due to M.~G.~Krein; compare
+Putinar \cite[\S2]{P}, here with surface measure and
+polynomial restrictions to a sphere.
+
+First suppose $\sigma(T)>0$. Every nonzero linear functional on these
+moment coordinates corresponds to a nonzero restriction $a+p_v$ on $S$:
+use odd and even parts and the trace condition. The restriction
+vanishes on a surface-null set by real analyticity on the connected
+sphere. Thus its integral against $\omega$ has positive range width
+$\int_T|a+p_v|\dd\sigma$, so $\mathcal R$ is full dimensional.
+Any supporting functional has a unique optimizing weight, selecting its
+positive set on $T$. In particular every nondegenerate open segment
+between two points of $\mathcal R$ lies in its interior, since a
+supporting plane through an inner point would contain both endpoints.
+The same reasoning applies to the projection onto $\mathcal V^*$.
+
+The endpoints on the mass axis are boundary points and hence have
+unique quadratic selectors. Interior points of that chord are interior
+to $\mathcal R$ and cannot have quadratic selectors, since every such
+selector optimizes a nonzero linear functional. Append the coordinate
+$\int_S h\omega\dd\sigma$ with $h=x_1^3-3x_1x_2^2$. The new coordinate
+is independent on $S$ of the preceding ones (restrict to the first
+coordinate circle). The same width argument gives a full-dimensional
+lifted body. At a prescribed interior point of $\mathcal R$ maximize
+the new coordinate. The lifted point is on the boundary, so some
+nonzero supporting functional gives a selector by the sign of a
+polynomial of degree at most three, as claimed.
+
+We justify the exact one-sided derivative used to interpret these
+moment bodies. At almost every $x\in T$, a short inward radial segment
+lies inside $C$ and the outward ray outside. In fact at a point of
+surface density one of $T$, every outward supporting unit normal of
+$C$ must be parallel to $x$: a nonzero tangential component would
+exclude asymptotically half of a spherical neighborhood. The normal
+$-x$ is impossible by positive overlap. If $(1-\epsilon)x$ failed to
+be interior for arbitrarily small $\epsilon>0$, separating unit normals
+there would have scalar product with $x$ at most zero, contradicting
+the unique limiting normal $x$ by compactness. This proves the radial
+assertion without assuming the origin belongs to $C$.
+
+For $s\downarrow0$, evaluate overlap minus $t$ times volume at
+$sb+\exp(s(H+a\id))B$. Its derivative is exactly
+\[
+ \min_{(m,\ell)\in\mathcal R}
+    \{a(m-t\sigma(S))+\ell(v)\}.
+\]
+Indeed the calculation in \eqref{lowervar} now gives the actual limit
+on $T$, namely $\min(a+p_v,0)$, and dominated convergence applies.
+The convergence of difference quotients is uniform on the unit sphere
+of $(a,v)$: the radial expansion is uniformly smooth there and overlap
+and volume change by at most the symmetric difference, giving a
+uniform Lipschitz bound in the directions after division by $s$.
+
+Consequently sharp free optimality is equivalent to
+$(t\sigma(S),0)\in\Int\mathcal R$: an interior ball gives strictly
+negative derivative uniformly, while at a boundary point a supporting
+direction has zero derivative. Similarly sharp fixed-volume optimality
+is equivalent to $0$ being interior to the projection onto
+$\mathcal V^*$, by setting $a=0$. This last condition is equivalent to a
+nontrivial mass chord. Indeed an interior chord point projects to an
+interior point. Conversely, from an interior point of $\mathcal R$ with
+nonzero projection one can interpolate with a point whose projection
+lies a little beyond zero on the opposite ray; this gives an interior
+point on the axis. If $\sigma(T)=0$, the weight is already unique and
+every selector agrees almost everywhere, both moment bodies are
+singletons, and both sharpness conclusions follow from the same
+derivative formula.
+\end{proof}
+
+\paragraph{Back to the shared arcs.}
+In the example above, the displayed slope interval is exact.
+Write $c=x\cdot u_1$, $\alpha=\alpha_1$ and $\delta=\delta_1$.
+For $\beta=\alpha$, the selector on $T$ is the positivity set of
+$-(c-a_-)(c-a_+)$ with $a_\pm=\cos(2\pi/3\pm\alpha)$.
+Indeed it fills just the missing parts of the two arcs about
+$u_2,u_3$. For $\beta=\pi/3-\delta$, the selector on $T$ is the
+positivity set of $(c-d_-)(c-d_+)$ with
+$d_\pm=\cos(\pi/3\pm\delta)$, excluding the corresponding parts about
+$-u_2,-u_3$. For a balanced weight the integral of each polynomial
+equals its spherical average times the mass. These averages are
+$1/4-p_1^{-2}<0$ and $q_1^2-1/4>0$, respectively, so their maximizers
+have respectively minimal and maximal balanced mass. At $t=1/2$ one
+may use $4c^3-3c$, and no quadratic suffices.
+
+\begin{theorem}[Sharp endpoint losses]\label{sharpends}
+At either endpoint of the prescribed-volume problem a dimension-dependent
+power bound survives. Normalize the maximizing ellipsoid to $B$ and set
+$E=b+e^H B$, with $H$ symmetric traceless and $d^2=|b|^2+|H|^2$.
+For $n\ge2$ and $d$ sufficiently small one has
+\[
+ |K\cap B|-|K\cap E|\ \ge\ c_n
+ \begin{cases}
+ d^{n+1}&\text{if }B=J,\\
+ d^{2n}&\text{if }B=L .
+ \end{cases}
+\]
+Neither exponent can be lowered in general, even under central symmetry.
+
+\end{theorem}
+
+\begin{proof}
+In either normalized position the classical contact theorem
+\cite[Theorem 1]{BH} provides $u_i\in S\cap\partial K$ and positive weights $c_i$ with
+$\sum_i c_i u_i=0$ and $\sum_i c_i u_i u_i^{\mathsf T}=\id$.
+In particular $\sum_i c_i=n$ and for every unit vector $v$,
+\[
+ n\max_i v\cdot u_i\ge\sum_i c_i(v\cdot u_i)_+
+ =\tfrac12\sum_i c_i|v\cdot u_i|\ge\tfrac12.
+\]
+At the John endpoint $K\subset\{x:x\cdot u_i\le1\}$ for every $i$.
+The largest violation by $E$ satisfies
+\[
+ \delta=\max_i (b\cdot u_i+|e^H u_i|-1)
+ \ \ge\ n^{-1}\tr(e^H-\id)\ \gtrsim_n\ |H|^2 ,
+\]
+using $|e^H u_i|\ge u_i\cdot e^H u_i$ and $\tr H=0$.
+Also $\delta\ge |b|/(2n)-O(|H|)$, so $\delta\gtrsim_n d^2$
+by distinguishing $|b|\gg_n |H|$ from its complement.
+Pulling the violating half-space back to $B$ yields an excluded
+cap of height $h=\delta/|e^H u_i|$ at a maximizing index. Its volume is comparable,
+up to dimension constants, to $\int_0^h(2s-s^2)^{(n-1)/2}\dd s
+\asymp_n h^{(n+1)/2}$, giving the first bound since $|E|=|B|$.
+
+At the L\"owner endpoint $K$ contains $(2n)^{-1}B$ by the contact
+estimate. We have
+\[
+ \sum_i c_i\big(|e^{-H}(u_i-b)|^2-1\big)
+ =\tr(e^{-2H})-n+n|e^{-H}b|^2\gtrsim_n d^2.
+\]
+Hence some $u_i$ has distance at least $c'_n d^2$ from $E$,
+by the uniform Lipschitz bound on $x\mapsto |e^{-H}(x-b)|$.
+For $t=c'_n d^2/3$, the ball
+$(1-t)u_i+t(2n)^{-1}B$ lies in $K\setminus E$. This proves the
+second estimate.
+
+For sharpness take $b=0$ and $H$ with only two nonzero entries
+$H_{12}=H_{21}=s$. The cube and crosspolytope below have the stated positions by
+symmetry and uniqueness. For $[-1,1]^n$ in John position only four
+facets cut the ellipsoid; each pulled-back cap has height
+$1-(\cosh(2s))^{-1/2}=O(s^2)$. For the crosspolytope
+$\operatorname{conv}\{\pm e_i\}$ in L\"owner position set
+$A=e^{-H}$, $r=\|x\|_\infty$.
+Express $x$ as the mean of a random vector $X$
+with probabilities $|x_i|$ at $\operatorname{sign}(x_i)e_i$ and
+remaining probability at $0$. Then
+\[
+ |Ax|^2=\mathbb E|AX|^2-\mathbb E|A(X-x)|^2
+ \le (1+O(s^2))\|x\|_1-\tfrac12(\|x\|_1-|x|^2)
+ \le 1+O(s^2)-\tfrac12(1-r).
+\]
+Here $|x|^2\le r\|x\|_1\le r$. Thus every lost point has
+$r\ge1-O(s^2)$ and lies within $O(s^2)$ of a vertex, giving the
+matching $O_n(s^{2n})$ bound.
+\end{proof}
+
+\section{Rigidity of the recentered inequality for indicators}
+
+This section is independent of the first-order criterion. The
+projection cylinder of $K$ along a linear subspace $U$ is
+$K+U=\pi^{-1}(\pi K)$, where $\pi$ denotes orthogonal projection
+onto $U^\perp$. A preliminary affine change of variables absorbs
+$A$ in Theorem~\ref{strong} into $K$.
+
+\begin{theorem}\label{cyl}
+Let $H$ be symmetric and nonzero, $U=\operatorname{im}H$, and set
+\[
+ Q(s)=\max_y |K\cap (y+\exp(sH)B)|,\qquad
+ R=\max_y |(K+U)\cap(y+B)|.
+\]
+On any nondegenerate interval $\log Q$ is affine if and only if
+throughout the interval one of the following holds:
+\[
+ Q(s)=|K|
+ \qquad\text{or}\qquad
+ Q(s)=e^{s\tr H}R .
+\]
+\end{theorem}
+
+Here both right sides are upper bounds, since $\exp(sH)$ is the
+identity on $U^\perp$ and maps $U$ onto itself. The maximum defining
+$R$ exists upon restricting the centers to $U^\perp$. In particular
+for invertible $H$ the only affine intervals come from one
+containment or the other. For rank-deficient $H$, the second equality
+means that for an optimally placed projection cylinder all of the
+portion of the moving ellipsoid in the cylinder actually lies in $K$,
+up to null sets.
+
+\paragraph{The two issues in the strong $(B)$ formulation.}
+For $K=-K$, let $\Lambda$ be diagonal and let
+$\phi(s)=|\exp(s\Lambda)K\cap B|$. By changing variables,
+\[
+ \phi(s)=e^{s\tr\Lambda} Q(s)\qquad (H=-\Lambda).
+\]
+Thus Theorem~\ref{cyl} gives precisely the equality cases for
+the midpoint inequality of \cite[(4.1)]{AK} on a nondegenerate
+interval: for a concave logarithm, a midpoint equality forces
+affinity on the entire interval. The case $\Lambda=0$ is
+constant. For example in dimension two, for Bochi's family
+\cite[(1.3)]{B} with $|J|<\pi<|L|$, the matrix is invertible
+and neither containment is possible at any parameter, so the
+log-concavity is strict.
+
+The proposed equality criterion in \cite[Conjecture 4.1]{AK}
+omits genuine cylinder plateaux. In dimension three take
+\[
+ K=[-2,2]^2\times[-\pi/24,\pi/24],\qquad
+ \Lambda=\operatorname{diag}(1,-1,0).
+\]
+Here $|K|=|B|=4\pi/3$ and neither contains the other,
+but for $|s|\le\log2$ the intersection is the same fixed
+slab of the ball. This gives equality with nonscalar traceless
+$\Lambda$ even at equal volumes. It is not a plateau of
+maximizers among \emph{all} shapes.
+
+The surrounding discussion of \cite[\S4]{AK} concerns
+origin-symmetric bodies. If instead the inequality in
+Conjecture 4.1 is read literally for arbitrary convex bodies
+without optimizing translations, even log-concavity can fail.
+Take
+\[
+ K=\big([-1/8,2]\times[-2,2]\big)\cap\{x_1+x_2\le3\},
+ \qquad \Lambda=\operatorname{diag}(1,-1).
+\]
+For $0\le s\le\log2$ the only constraint cutting the unit disk
+is $x_1\ge-z$, $z=e^s/8$: the top and bottom have distance
+$2e^{-s}\ge1$, and the oblique normal has length
+$\sqrt{e^{-2s}+e^{2s}}\le\sqrt{17}/2<3$. Hence
+\[
+ \phi=\pi/2+\int_0^z2\sqrt{1-u^2}\dd u,\qquad
+ \phi'=2z\sqrt{1-z^2},\qquad
+ \phi''=2z(1-2z^2)/\sqrt{1-z^2}.
+\]
+Since $0<z\le1/4$ we have $\phi''\ge7z/4$ and
+$(\phi')^2\le4z^2\le z$, so the logarithm is strictly convex.
+
+\begin{theorem}\label{logprofile}
+The function $\psi(x)=\log I_K(e^x)$ is strongly concave on each compact
+interval in $(\log |J|,\log |L|)$. That is, for each such interval
+there exists $c>0$ for which $\psi(x)+cx^2$ is concave there.
+\end{theorem}
+
+We prove both statements using the following refinement of the cap
+argument. As above take $n\ge2$; for $n=1$ the assertions follow
+immediately from interval lengths.
+
+\begin{lemma}\label{flat}
+Let $A_i\to A$ be invertible matrices with invertible limit,
+$H_i\to H$ symmetric with $H\ne 0$, and let $W_i$ be the
+smooth approximations to $\ind_K$ used above. Write
+\[
+ q_i(s)=\max_y \int_{y+A_i\exp(sH_i)B} W_i,\qquad
+ y_i=\text{maximizing center at }s=0.
+\]
+Suppose $y_i\to y$, $0<|K\cap(y+AB)|<|K|$ and
+$(\log q_i)''(0)\to0$. Use the limiting objects
+$C=A^{-1}(K-y)$, $D=\Int C\cap\Int B$, $M=|D|$ and any weak-star
+limit $\omega$ of $W_i(y_i+A_i x)$ on $S$.
+Then for $U=\operatorname{im}H$,
+\begin{align}
+ \int_S (a\cdot x)^2\omega\dd\sigma &= M|a|^2 &&(a\in U),
+ \label{flateq}\\
+ |B\cap C| &= \max_b |(b+B)\cap(C+U)|.
+ \label{fill}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Work along the subsequence defining $\omega$. As in the proof of
+Lemma~\ref{uniform}, write $w_i(x)=W_i(y_i+A_i x)=e^{-V_i(x)}$.
+Here translation optimality gives $z_i=0$; no stationarity of the
+shape is assumed. The open patch $S\cap\Int C$ exists because the
+ellipsoid does not contain $K$. Consequently $\int_S\omega>0$
+and $0\in\Int C$ as before.
+
+Take $b_i$ to be the derivative at zero of the optimizing center
+in the coordinates of the ball, and use $Z_i(x)=H_i x+b_i$ in
+Lemma~\ref{second}. We do not assume the $b_i$ are bounded. Since
+$z_i=0$, the numbers
+$k_i=M_i^{-1}\int_S(x\cdot H_i x)\dd\nu_i$ are independent of
+$b_i$ and converge to some $k$. The second derivative hypothesis
+and \eqref{key} imply \eqref{saturation}. Set $P_i=G_i-b_i$. Then
+\begin{align}
+ \int_S |P_i-H_i x|^2\dd\nu_i&\to0,\qquad
+ \epsilon_i\int_B |G_i|^2\dd\mu_i\to0,\label{flatbounds}\\
+ \limsup_i\int_B |DP_i|^2\dd\mu_i
+ &\le\int_S|Hx|^2\omega\dd\sigma.\label{flate}
+\end{align}
+Indeed $D^2 V_i\ge 2\epsilon_i A_i^{\mathsf T}A_i$, and the
+boundary variance does not see the subtracted constant.
+
+The collar and Poincar\'e argument of Lemma~\ref{uniform} applies
+to $P_i$, giving a local weak $H^1$ limit $P$ on $D$, with trace
+$Hx$ on a smaller open cap. We have $DP$ symmetric and
+$\operatorname{div}P=k$: the drift term $\nabla V_i\cdot G_i$
+goes to zero locally in $L^2$ by \eqref{flatbounds}, since
+$\nabla V_i=O(\epsilon_i)$ on compact subsets of $D$ by the
+Gaussian tail bound.
+
+Put $a_0=k-\tr H$. The particular field
+\[
+ p(x)=\frac{a_0}{n}(1-|x|^{-n})x
+\]
+has symmetric derivative, divergence $a_0$ off zero and zero trace
+on $S$. Thus $P-Hx-p$ has symmetric derivative and zero divergence
+on $D\setminus\{0\}$, and zero trace on the cap. Extending by
+zero there and using harmonicity as in Lemma~\ref{uniform}, it
+vanishes on the connected punctured domain. Since $P$ is locally
+harmonic on $D$ (its divergence is constant) and $0\in D$, the
+singularity is impossible, so $a_0=0$ and $P=Hx$.
+
+By weak lower semicontinuity and \eqref{flate},
+$M|H|^2\le\int_S|Hx|^2\omega\dd\sigma$. The reverse follows by
+applying the limiting trace inequality \eqref{Stek} to each row
+of $Hx$; all their means vanish. Equality therefore holds row by
+row. The null space of the nonnegative quadratic form
+\[
+ h\ \longmapsto\
+ \int_D|\nabla h|^2-\int_S|h-\bar h|^2\omega\dd\sigma,\qquad
+ \bar h=\frac{\int_S h\omega\dd\sigma}{\int_S\omega\dd\sigma},
+\]
+on smooth functions on $B$ contains every linear form $a\cdot x$
+with $a\in U$, by symmetry of $H$. This proves \eqref{flateq}.
+Polarizing gives for every such $a$ and every smooth $h$
+\begin{equation}\label{polar}
+ \int_D a\cdot\nabla h\dd x
+ =\int_S (a\cdot x)h\omega\dd\sigma .
+\end{equation}
+
+In the open ball, $\ind_D$ therefore has zero distributional
+derivatives in $U$. It follows that every nonempty $U$-fiber of $D$
+fills the corresponding fiber of the open ball. Indeed, along a
+compact segment parallel to $U$ inside the ball, mollifications of
+$\ind_D$ with sufficiently small support are constant. If the initial
+point is interior to $D$, this constant is one, forcing the endpoint
+to be interior too by convexity and a supporting plane.
+Thus $D=\Int B\cap(\pi D+U)$.
+
+In fact $\pi D=\pi(\Int C)\cap\Int B$. If $v$ belonged to the
+right side but not the left, then extending $v$ a little if needed
+would give $v+u\in\Int C$ with $u\in U$, $|v|<1$, and
+$\tau=\sup\{t\in[0,1]:tv\in\pi D\}<1$. For $s<\tau$ close to
+$\tau$ one has $sv\in D$ by the fiber property. The point
+$(1-t)sv+t(v+u)$ for fixed sufficiently small $t>0$ is interior
+to $C$ and has norm less than one, yet its projection is past
+$\tau v$, a contradiction. Consequently $D=\Int B\cap\Int(C+U)$.
+
+The set $S\cap\partial(C+U)$ has zero surface measure, since
+$\pi$ sends surface measure to an absolutely continuous measure on
+$U^\perp$ when $0<\dim U<n$ (for $U=\R^n$ there is no boundary).
+Integrating first in the $U$-fibers, or by the divergence theorem,
+\[
+ \int_D a\cdot\nabla h\dd x
+ =\int_S(a\cdot x)h\ind_{C+U}\dd\sigma,\qquad a\in U .
+\]
+Together with \eqref{polar} for one nonzero $a\in U$, this gives
+$\omega=\ind_{C+U}$ almost everywhere on $S$. The function
+$b\mapsto |(b+B)\cap(C+U)|$ has derivative zero at $b=0$ by its
+boundary first moment (the common boundary is null). It is
+log-concave by Pr\'ekopa's theorem, hence maximized there.
+This proves \eqref{fill}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cyl}]
+Only necessity requires proof. Unless $Q=|K|$ throughout the interval,
+take an interior point $s_0$ where $Q(s_0)<|K|$. For the smooth
+approximations $Q_i$ obtained by using $W_i$ in place of $\ind_K$,
+there exist $s_i\to s_0$ with $(\log Q_i)''(s_i)\to0$, after passage
+to a subsequence. Indeed the smooth concave logarithms converge to
+an affine function there, so the integrals of the negatives of
+their second derivatives tend to zero on any compact subinterval
+(by convergence of derivatives at interior endpoints). Shrink
+the subintervals diagonally. The maximizing centers are bounded
+by positive overlap and uniform approximation, and we may pass
+to a convergent subsequence. Apply Lemma~\ref{flat} to
+$A_i=\exp(s_i H)$ and $H_i=H$. As $\exp(s_0H)$ acts trivially on
+$U^\perp$, \eqref{fill} yields $Q(s_0)=e^{s_0\tr H}R$. The affine
+upper bound on $\log Q$ is thus attained at an interior point,
+hence throughout.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{logprofile}]
+Let $\psi_i(x)$ be the logarithm of the maximum $W_i$-mass at
+volume $e^x$. The optimizing shapes and centers stay in a common
+compact set for $x$ in the given compact interval and all large $i$,
+by uniform approximation and the strip bound. For each $i$ they
+depend smoothly on $x$: after translation optimization the log mass
+is smooth and has negative definite Hessian in the fixed-volume
+shape variables at its maximum (use the paths $A\exp(sH)B$,
+$\tr H=0$, and stationarity). Apply the implicit function theorem.
+
+At all these maximizing shapes $A$ and all large $i$ there is a
+uniform $\eta>0$ such that
+\[
+ \left.\frac{d^2}{ds^2}\right|_{s=0}
+ \log\max_y\int_{y+A\exp(sH)B} W_i\le-\eta |H|^2
+\]
+for every symmetric $H$, not just the traceless ones.
+Otherwise pass to a convergent sequence of maximizing ellipsoids
+and unit matrices $H_i$. The limit is an optimum at an intermediate
+volume, so neither containment is possible. By stationarity at
+fixed volume the limiting boundary weight obeys \eqref{isotr} and
+\eqref{strictM}. These contradict \eqref{flateq}.
+
+Now match the first derivative of the optimizing shape at $x$ by
+the path $A\exp(sH)B$. Necessarily $\tr H=1$, so $|H|^2\ge1/n$.
+The shape paths have identical log-volume $x+s$ as well as identical
+first derivatives, hence their second derivatives in log-shape
+coordinates differ only by a fixed-volume tangent vector. This
+difference makes no contribution by stationarity. It follows that
+$\psi_i''(x)\le-\eta/n$. Passing to the pointwise limit proves
+the assertion.
+\end{proof}
+
+\paragraph{AI disclosure.} The arguments and text were developed by
+OpenAI models under Jaime Nistal's direction. Independent AI checks
+are not human peer review or formal verification.
+
+\begin{thebibliography}{99}
+\bibitem{AK} S. Artstein-Avidan and D. Katzin,
+Isotropic measures and maximizing ellipsoids: between John and Loewner,
+\href{https://doi.org/10.1090/proc/14180}{Proc. Amer. Math. Soc.
+\textbf{146} (2018), 5379--5390};
+\href{https://arxiv.org/abs/1612.01128}{arXiv:1612.01128}.
+\bibitem{AP} S. Artstein-Avidan and E. Putterman,
+Some new positions of maximal volume of convex bodies,
+\href{https://doi.org/10.1007/s44007-022-00031-0}{La Matematica \textbf{1}
+(2022), 765--808}; \href{https://arxiv.org/abs/2112.02525}{arXiv:2112.02525}.
+\bibitem{B} J. Bochi, On the approximation of convex bodies by ellipses
+with respect to the symmetric difference metric,
+\href{https://doi.org/10.1007/s00454-018-0015-z}{Discrete Comput. Geom.
+\textbf{60} (2018), 938--966};
+\href{https://arxiv.org/abs/1702.03808}{arXiv:1702.03808}.
+\bibitem{BH} F. M. Ba\^eta and J. Haddad,
+On explicit representations of isotropic measures in John and
+L\"owner positions, \href{https://arxiv.org/abs/2111.03624}{arXiv:2111.03624}
+(2021); \href{https://doi.org/10.1093/imrn/rnac269}{doi:10.1093/imrn/rnac269}.
+\bibitem{CR} D. Cordero-Erausquin and L. Rotem,
+Improved log-concavity for rotationally invariant measures of symmetric
+convex sets, \href{https://doi.org/10.1214/22-AOP1604}{Ann. Probab.
+\textbf{51} (2023), 987--1003}.
+\bibitem{D} A. M. Danilov, A sharp lower bound for the first nonzero
+Steklov eigenvalue of the Witten Laplacian on weighted surfaces with
+nonnegative Bakry-Emery-Ricci tensor,
+\href{https://arxiv.org/abs/2611.31702}{arXiv:2611.31702} (2026).
+\bibitem{HLRV} O. Herscovici, G. V. Livshyts, L. Rotem and A. Volberg,
+Stability and the equality case in the B-theorem,
+\href{https://arxiv.org/abs/2305.17794}{arXiv:2305.17794} (2023).
+\bibitem{KM} A. V. Kolesnikov and E. Milman,
+Poincar\'e and Brunn--Minkowski inequalities on the boundary of weighted
+Riemannian manifolds, \href{https://doi.org/10.1353/ajm.2018.0027}{Amer.
+J. Math. \textbf{140} (2018), 1147--1185}.
+\bibitem{Ku} W. Kuperberg,
+\href{https://mathoverflow.net/questions/257862/approximating-a-convex-disk-by-an-ellipse}{Approximating a convex disk by an ellipse},
+MathOverflow, question 257862, 22 December 2016.
+\bibitem{LSX} Y. Liu, Q. Sun and G. Xiong,
+The centered logarithmic Brunn--Minkowski inequality,
+\href{https://arxiv.org/abs/2610.10152v2}{arXiv:2610.10152v2} (2026).
+\bibitem{OAI} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-logarithmic-Brunn-Minkowski-conjecture-September-23-2026/paper.pdf}{The logarithmic Brunn--Minkowski conjecture},
+preprint, 23 September 2026.
+\bibitem{P} M. Putinar, Extremal solutions of the two-dimensional
+$L$-problem of moments, II,
+\href{https://arxiv.org/abs/math/9512222}{arXiv:math/9512222} (1995).
+\end{thebibliography}
+\end{document}
