@@ -1,0 +1,1094 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Fermi acceleration with continuous wall velocity}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Fermi acceleration with continuous wall velocity}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A particle bounces between a fixed wall and a periodically
+moving one. If the velocity of the wall is continuous but
+its acceleration has a single jump, with $C^4$ motion
+on the closed stroke, there are escaping and oscillating
+orbits entirely at arbitrarily high speeds. This holds
+for every such wall, however small the jump. It also
+holds for breathing balls at every fixed angular
+momentum and, under a weighted jump condition, for
+two moving walls with several breaks. A discrete
+Wronskian of three ordered trajectories rules out
+all high invariant graphs. A variational construction
+then prescribes successive speed bands even though
+the time-one map need only be Lipschitz. The escaping set
+is null and compact invariant sets of positive
+topological entropy exist arbitrarily high.
+Piecewise $C^3$ suffices, even with a smooth
+time-periodic potential (radial for balls).
+\end{abstract}
+
+\section{The jump condition}
+The motion is free between collisions. The normal velocity relative to
+a wall reverses on impact, and any tangential velocity is unchanged.
+Use time period one. We consider either
+\begin{itemize}
+\item two endpoints $a(t)<b(t)$ in one dimension, with
+$\ell=b-a$, or
+\item a ball of radius $\ell(t)>0$ with fixed centre, at any
+fixed magnitude of the angular momentum about this centre.
+\end{itemize}
+All wall functions are $C^1$ and $C^4$ on the closed pieces of a
+finite partition, allowing different one-sided derivatives of
+order two or higher. At the partition points $t_j$ modulo one, require
+\begin{equation}\label{jump}
+ \J=\sum_j \ell(t_j)^3\bigl(\ddot\ell(t_j+)-\ddot\ell(t_j-)\bigr)
+ \ne0.
+\end{equation}
+For a fixed end and one acceleration jump this is automatic.
+For example take $a=0$, $b=1+\epsilon t(1-t)(1-2t)$ on $[0,1]$,
+extended periodically, for $0<|\epsilon|<1$.
+Write $v(t)$ for the absolute speed; limits and lower bounds
+at collisions apply to either one-sided value.
+
+\begin{theorem}\label{main}
+For every $H>0$ there are complete orbits with $v(t)>H$
+for all $t$, exhibiting either of the following behaviours:
+\begin{enumerate}
+\item $v(t)\to\infty$;
+\item $\limsup v(t)=\infty$ and $\liminf v(t)<\infty$.
+\end{enumerate}
+These choices can be prescribed independently at $t\to+\infty$
+and $t\to-\infty$. Furthermore there are compact invariant sets
+above $H$ with positive topological entropy for the time-one map.
+For the ball the latter assertion holds already in the radial reduction.
+\end{theorem}
+The escaping set has zero area in the reduced section, while
+there is no invariant continuous graph sufficiently high in the
+coordinates below. We give speed bounds in
+Section~\ref{rate} and extend the theorem to lower regularity
+and smooth background forces in Section~\ref{rough}.
+The statements concern regular trajectories: in measuring initial
+conditions we only use those with finitely many transverse impacts
+in each bounded time interval in the relevant time direction.
+All the constructed motions are regular. Positions at an impact
+are taken with the two velocities identified by reflection.
+
+Dolgopyat \cite[Question~18]{D} asked what happens if the wall velocity
+is continuous but acceleration jumps. De Simoi and Dolgopyat
+\cite[\S9(IV)]{AHL} single this out as a difficult regime because
+energy changes much more slowly. The theorem addresses the
+existence question, not the typical statistics. For sufficiently
+smooth periodic motion there are confining invariant curves
+\cite{LL,OK}; for lower regularity see Zharnitsky's examples
+\cite{Z} and the velocity-jump dynamics of \cite{DD,AHL}.
+Mar\`o's small-$C^1$ example \cite{Maro} treats a different model,
+a bouncing ball in gravity. Lamas and Mar\`o \cite{LM} exclude
+invariant graphs for selected rotations and obtain entropy
+for breathing circles under hypotheses including small angular
+momentum. Here the breaks exclude graphs at \emph{all} sufficiently
+high momenta, without a smallness condition on the fixed angular
+momentum.
+
+There are two main steps. First, the jumps give a definite sign
+in a comparison of three ordered orbits, away from cuts in their
+common itinerary. Even singular invariant graphs would then force
+an absolutely continuous change to rotation coordinates, in which
+the same comparison gives a contradiction. Second, in the spirit of
+Mather's connecting orbits \cite{M91,M93}, we join nearby cohomologies
+at a variable time using a gap in the set of calibrated orbits.
+We give the details since our map need not be $C^1$ and we want
+the entire trajectory, including the connections, to stay high.
+For the dynamical role of instability regions, including unbounded
+ones, see also Le Calvez \cite[\S4]{LC}.
+
+\section{A stroke between two prescribed phases}
+Put
+\[
+ J=\int_0^1 \ell^{-2}\,dt,\qquad
+ s=J^{-1}\int_0^t\ell^{-2}\,dt,\qquad
+ K=J^2\ell^3\ddot\ell,\qquad B=J^2\ell^3\ddot a
+\]
+and use $B=0$ for a ball. Primes on trajectories denote $s$-derivatives.
+Take time zero at a partition point. There are $m$ optical strokes in
+a period, with nodes $\theta_j$ starting at $\theta_0=0$, ending at
+$\theta_m=1$, and lengths $\tau_j=\theta_{j+1}-\theta_j>0$.
+Repeat periodically. Write $[x]$ for reduction to $[-1/2,1/2)$ and set
+\[
+ W(x)=\tfrac12[x]^2-\tfrac1{24},\qquad
+ G(x)=\tfrac12|[x]|-\tfrac18,\qquad U(s,x)=K(s)W(x)+B(s)G(x).
+\]
+Both periodic functions have zero mean. The seams are $1/2$ and $0$
+modulo one, the latter unnecessary for $B=0$.
+
+\paragraph{Interval.}
+With physical position $Q$ put $Y=(Q-a)/\ell$, $V=Y'$.
+Between collisions $V'=-K Y-B$, and at a collision $V$ changes
+sign. On the high cylinder
+\[
+                 x=\tfrac12Y\operatorname{sgn}V\pmod1,\qquad
+                 p=\tfrac12|V|,
+\]
+the motion has Hamiltonian $p^2/2+U(s,x)$. Indeed
+$x'=p$, $p'=-U_x$ between crossings, and both cylinder
+coordinates continue through the seams.
+
+\paragraph{Ball.}
+Use $Y=Q/\ell$, $V=Y'$, $V'=-K Y$ and the conserved
+$A=|Y\wedge V|=J|Q\wedge\dot Q|$. The case $A=0$ reduces
+to a diameter, or equivalently to the interval $[0,\ell]$ by folding.
+For $A>0$ put $R=|Y|$, $w=R'$, $\rho=|V|=(w^2+A^2/R^2)^{1/2}$,
+$\kappa=(1-A^2/\rho^2)^{1/2}$. At high speeds take
+\[
+ x=\frac{Rw}{2\rho\kappa}\pmod1,\qquad
+ p=\tfrac12\left(\sqrt{\rho^2-A^2}+A\arcsin(A/\rho)\right).
+\]
+Now $R^2=4\kappa^2[x]^2+A^2/\rho^2$. Since $\{Rw/\rho,\rho\}=1$
+in $(R,w)$ and $dp/d\rho=\kappa/2$, we have
+$dx\wedge dp=dR\wedge dw/4$. Thus the Hamiltonian is
+$(\rho^2+KR^2)/8$, or, up to a function of time,
+\[
+                p^2/2+U(s,x)+D(s,x,p).
+\]
+Here $D=O(p^{-2})$ since $\rho=2p-A^2/(4p)+O(p^{-3})$.
+On closed smooth pieces the bound persists under two $s$
+derivatives, arbitrary $x$ derivatives, and each $p$ derivative
+gains a power. The identity for $x$ glues the two velocities
+at impact. In either geometry, at all times
+\begin{equation}\label{speed}
+                 v(t)=\frac{2p}{J\ell(t)}+O(1).
+\end{equation}
+There is no momentum kick at the nodes since the wall velocities
+are continuous.
+
+\begin{lemma}\label{stroke}
+Use the unwrapped position on a stroke $[s_0,s_1]$ of length $\tau$,
+with endpoints $x,y$ and $d=(y-x)/\tau$ large positive. There is
+exactly one high trajectory. Its momenta are
+\begin{equation}\label{eq}
+ p=d-\frac{U(s_0+,x)}d+O_{C^2}(d^{-2}),\qquad
+ q=d-\frac{U(s_1-,y)}d+O_{C^2}(d^{-2}).
+\end{equation}
+The errors have the stated bounds on closed endpoint rectangles
+between seams, including one-sided derivatives there. There is
+a diagonally periodic generating function $h_j(x,y)$ with
+$(h_{j,x},h_{j,y})=(-p,q)$, $C^{1,1}$ and piecewise $C^3$.
+After subtracting a constant,
+$h_j=(y-x)^2/(2\tau)+O(1/d)$.
+\end{lemma}
+\begin{proof}
+Use unwrapped position $z$ as independent variable, since
+$x'=p+O(p^{-3})$. Write the running momentum as $P$,
+$P^2=p^2+2e$. Then
+\[
+ s_z=P^{-1}+O(P^{-5}),\qquad
+ e_z=-U_x(s,z)+O(P^{-2}),\qquad s(x)=s_0,\quad e(x)=0 .
+\]
+The remainders have symbol bounds as above in $s,z,P$ away from
+seams, with one-sided bounds up to them. Extend the smooth stroke
+coefficients slightly. On lengths $O(p)$, first $e=O(p)$, hence
+$P\asymp p$. In fact
+\begin{equation}\label{e}
+ e(z)=U(s_0+,x)-U(s(z),z)+O_{C^2}(p^{-1}).
+\end{equation}
+For the value, integrate once, leaving
+$\int_x^z U_s(s,\xi)s_\xi\,d\xi$ plus the integrated remainder.
+The integral is $O(p^{-1})$ by another integration by parts:
+$U_s$ has a bounded periodic primitive in position with bounded
+$s$ derivative, $s_\xi=O(p^{-1})$, $s_{\xi\xi}=O(p^{-3})$
+piecewise, and $s_\xi$ is continuous across the seams.
+
+Here are details for the endpoint derivatives in \eqref{e}.
+At fixed $z$, variations in the starting variables $x,p$ up to
+order two are $O(1)$ for $e$ and $O(p^{-1})$ for $s$. Indeed,
+in the integral equations for $(e,ps)$ the linearized coefficients
+in these variables are $O(p^{-1})$ or smaller over length $O(p)$;
+equivalently differentiate in $(e,s)$ with the second component
+of a variation multiplied by the base value of $p$. Explicit
+$p$ derivatives of the integrands cost $O(p^{-1})$ or less
+after this scaling. Lower-limit terms up to order two are bounded.
+Gronwall first for one and then for two variations gives the claim.
+Inserting these bounds in the equation for $s_z$ gives first and
+second variations of $s_z$ of orders $O(p^{-2}),O(p^{-3})$,
+respectively, and second variations of $s$ of order $O(p^{-2})$
+including the lower limit. For one variation in \eqref{e} use
+the once-integrated expression. For two, differentiate the
+original $e_z$ equation: the bulk terms involving
+first variations squared or second variations of $s$
+are $O(p^{-2})$ pointwise. Lower-limit terms give exactly
+the second variation of $U(s_0+,x)$ up to $O(p^{-1})$.
+Upper endpoint derivatives in $z$ follow directly from the equations,
+using one-sided values throughout. This gives \eqref{e} without
+requiring a third $s$ derivative of $U$.
+
+Now $\int_x^y U(s(z),z)\,dz=O_{C^2}(1)$ by zero mean,
+one integration by parts for the value and the preceding bounds
+for derivatives. Thus
+\[
+ s(y)-s_0=\frac{y-x}{p}-\frac{(y-x)U(s_0+,x)}{p^3}
+                    +O_{C^2}(p^{-3}).
+\]
+Solving $s(y)=s_1$ proves the first assertion of \eqref{eq};
+indeed $p=d+O(1/d)$ is necessary and the derivative of
+$p(s(y)-s_1)$ with respect to $p$ is $-\tau+O(p^{-1})$ there.
+The other assertion follows from \eqref{e}. All high initial
+conditions give such branches: $P$ stays large for the stroke
+by the bounded force.
+
+Take as $h_j$ the action $\int(Px'-\mathcal H)\,ds$
+of the Hamiltonian just given, with time-only terms suppressed.
+Endpoint variation gives $(-p,q)$, since internal crossing terms
+cancel by continuity of $P$ and $\mathcal H$. The formulas extend
+continuously across the endpoint seams, and the one-sided
+derivative bounds give the stated regularity. In the action,
+$x'=d+O(1/d)$ with average $d$, and
+$Px'-P^2/2=(x')^2/2+O(d^{-6})$. The potential contributes
+$O(1/d)$ by the preceding integral estimate. This proves the lemma.
+\end{proof}
+
+We make a harmless extension at low momenta. Use a smooth cutoff
+in $d/D_0$ on each difference $h_j-(y-x)^2/(2\tau_j)$, zero
+for $d\le D_0$ and one for $d\ge2D_0$. The extended perturbation
+is small in $C^{1,1}$ for $D_0$ large, by Lemma~\ref{stroke}.
+In particular $-h_{j,xy}$ stays uniformly positive on smooth
+pieces. Each stroke gives an exact area-preserving bi-Lipschitz
+twist homeomorphism: solving $p=-h_{j,x}$ and $q=h_{j,y}$
+works uniquely in either direction by the strict secant bounds.
+Area preservation follows on each piece by differentiation,
+the seams having measure zero.
+
+The full-period generator $h(x,y)$ is the minimum of the sum
+over strokes at fixed real endpoints, uniquely attained.
+Indeed the kinetic sum has positive definite Hessian in the
+internal nodes, and the perturbation is small in $C^{1,1}$.
+The minimizer is Lipschitz in the endpoints by uniform strong
+convexity. Its internal node positions differ from linear
+interpolation by a function with Lipschitz constant $O(1/D_0)$,
+by subtracting the linear system for the unperturbed minimum.
+Thus $h$ is $C^{1,1}$ and
+\begin{equation}\label{ext}
+ h(x,y)=\tfrac12(y-x)^2+e_0(x,y),\qquad
+ \|e_0\|_{C^{1,1}}\ll1.
+\end{equation}
+The first derivatives follow by stationarity at the internal
+nodes. In particular $h_x$ is strictly decreasing in $y$ and
+$h_y$ strictly decreasing in $x$. We use only orbits high
+enough to be unaffected by this extension.
+
+\section{The ordered-gap obstruction}
+A configuration is the lifted sequence of positions at the
+nodes of a complete orbit. Its equation, indexing strokes
+periodically modulo $m$, is
+\begin{equation}\label{EL}
+ F_i(X)= h_{i-1,y}(X_{i-1},X_i)+h_{i,x}(X_i,X_{i+1})=0.
+\end{equation}
+An ordered family will mean a compact family modulo integer
+translation, closed under integer translation and the forward
+and backward period shifts, with distinct configurations
+strictly ordered at all nodes. In particular the period
+map on positions of such a family is the restriction of
+an increasing circle homeomorphism, filled linearly across
+gaps. For an invariant graph the order at period nodes is
+automatic: the induced map has degree one and is invertible.
+The interpolation estimate above gives order at internal
+nodes too. The same applies to any family ordered just at
+period nodes.
+
+\begin{lemma}\label{ob}
+No ordered family lying sufficiently high can project onto
+the whole circle. Nor can its projection contain an interval
+whose images under all integer period shifts have pairwise
+disjoint interiors.
+\end{lemma}
+
+\begin{proof}
+In one such family all momenta lie in $[P-C,P+C]$ for some
+large $P$, with $C$ independent of the family: displacements
+in one period differ by at most one by order and periodicity,
+and we have \eqref{eq}. Take three configurations
+$X^-<X<X^+$, with
+\[
+ u_i=X_i-X_i^-,\qquad v_i=X_i^+-X_i,\qquad d_i=u_i+v_i .
+\]
+We use triples with $d_i\le1$. All consecutive gap ratios
+are bounded above and below by fixed positive constants.
+In fact subtract \eqref{EL} and use uniform strict off-diagonal
+secant bounds and a bounded middle coefficient. More precisely,
+for $z=u$ or $v$ we have
+\[
+ \left|\frac{z_{i+1}-z_i}{\tau_i}
+          -\frac{z_i-z_{i-1}}{\tau_{i-1}}\right|
+                   \le C z_i/P .
+\]
+This uses the $O(1/P)$ Lipschitz perturbation, valid also
+across seams. Consequently
+\begin{equation}\label{slow}
+                      z_{i+1}/z_i=1+O(P^{-1/2}).
+\end{equation}
+Indeed let $D_i=(z_{i+1}-z_i)/\tau_i$ and start with
+$(z_i,\sqrt P D_i)$. In either direction its norm grows
+by a factor at most $1+C/\sqrt P$ per step.
+For $|k|\le c\sqrt P$, $c$ small fixed,
+$|D_{i+k}-D_i|\le Cc(z_i/\sqrt P+|D_i|)$.
+If $|D_i|$ exceeded a sufficiently large constant times
+$z_i/\sqrt P$, summing in the decreasing direction would
+contradict positivity. This proves \eqref{slow}.
+
+On a block where no open interval $(X_i^-,X_i^+)$
+contains a seam, take one-sided derivatives from the common
+rectangle. The linearization at the middle configuration is
+\[
+ L_i(z)=-b_{i-1}z_{i-1}+A_i z_i-b_i z_{i+1},
+ \qquad b_i=-h_{i,xy}(X_i,X_{i+1})\asymp1 .
+\]
+Set $\delta_i=K(\theta_i+)-K(\theta_i-)$.
+By \eqref{eq} the second differential of $F_i$ on the
+rectangle applied twice to a vector $z$ is
+\[
+            \delta_i z_i^2/P
+             +O\big((z_{i-1}^2+z_i^2+z_{i+1}^2)/P^2\big).
+\]
+Indeed only $W$ has nonzero second derivative in the
+leading corrections, and variations of the denominators
+cost $O(P^{-2})$. The estimate holds on both segments
+from the middle to the outer triples. Taylor expansion and
+\eqref{EL} therefore give
+\[
+ L_i(u)=\left(\frac{\delta_i}{2P}+O(P^{-2})\right)u_i^2,\qquad
+ L_i(v)=-\left(\frac{\delta_i}{2P}+O(P^{-2})\right)v_i^2 .
+\]
+Write $\lambda_i=u_i/d_i$. The discrete Wronskian
+\[
+ S_i=b_i(u_i v_{i+1}-v_i u_{i+1})
+     =b_i d_i d_{i+1}(\lambda_i-\lambda_{i+1})
+\]
+satisfies
+\begin{equation}\label{wr}
+ S_i-S_{i-1}=v_i L_i(u)-u_i L_i(v)
+        =\left(\frac{\delta_i}{2P}+O(P^{-2})\right)u_i v_i d_i .
+\end{equation}
+Summing over any $m$ consecutive nodes and using \eqref{slow}
+shows that
+\begin{equation}\label{block}
+ S_{i+m-1}-S_{i-1}
+  =\frac{J^2\J+O(P^{-1/2})}{2P}\,u_i v_i d_i.
+\end{equation}
+
+Here are two consequences. Fix $P$ large and change the sign
+of all $S_i$ for this argument if necessary. Suppose the
+triple comes from the endpoints and midpoint at node zero
+of a position interval $I$ in the family, seam-free on its
+images through nodes $|i|\le m(N+2)$. Then
+\begin{equation}\label{Jensen}
+ |I|^{3/2} \le C_P N^{-3/2}
+                   \sum_{|i|\le m(N+2)} d_i
+ \qquad(N\ \text{large}).
+\end{equation}
+To see this, by \eqref{block} either $S_{m-1}\ge c_P |I|^3$
+or $S_{-1}\le-c_P |I|^3$. In the first case the lower bound
+persists at every subsequent block end. After discarding a
+fixed number of blocks it persists, with half the constant,
+at \emph{all} nodes: a partial block changes $S$ by at most
+$C u_i v_i d_i/P$ at block start $i$, while the preceding
+$M$ full blocks contribute at least $c M u_i v_i d_i/P$
+by \eqref{block} and \eqref{slow}, taking $M$ fixed large
+then $P$ large. In the second case argue backwards.
+Telescoping $\lambda$ over the resulting consecutive nodes
+gives $1\ge c_P' |I|^3\sum (d_i d_{i+1})^{-1}$.
+There are $\gg N$ summands, so Jensen's inequality gives
+\eqref{Jensen}.
+
+This immediately excludes a wandering interval in the
+projection. At each of the $m$ phases its successive
+images have disjoint interiors by order; thus a fixed
+nonempty subinterval can be chosen to avoid seams in
+their interiors at \emph{all} times. In \eqref{Jensen}
+one can simply bound $d_i\le1$ and send $N\to\infty$.
+
+Suppose now that the family projects onto the entire circle.
+Transitions between nodes are increasing homeomorphisms, and
+are bi-Lipschitz by the gap estimates. Denote the period
+map on positions by $f$. Partition the initial circle by
+pulling back all seams for $|i|\le m(N+2)$; this gives
+$O(N)$ intervals. Sum \eqref{Jensen} over them; at each
+$i$ the image lengths sum to one. Hence
+\begin{equation}\label{sumJ}
+                       \sum_I |I|^{3/2}\le C_P'/\sqrt N .
+\end{equation}
+In particular $f$ has irrational rotation number. Indeed if
+$f^q$ has a fixed point, any component of the complement
+of its fixed set either produces a wandering interval
+(take a small fundamental interval within it and account
+for its finitely many translates), or the whole circle
+is fixed by $f^q$, contradicting vanishing mesh in \eqref{sumJ}.
+Equivalently, a point moved by $f^q$ has a discrete two-sided
+orbit off the fixed set of $f^q$, and sufficiently short
+intervals about it wander. With no wandering intervals,
+$f$ is conjugate to an irrational rotation by the elementary
+classification of circle homeomorphisms.
+
+Let $\mu$ be its unique invariant probability, nonatomic
+and ergodic. Lebesgue measure is absolutely continuous with
+respect to $\mu$. In fact for a finite union $D$ of arcs,
+the number of partition intervals meeting it is at most
+$C N\mu(D)+o_D(N)$: the cuts are taken from finitely many
+orbits under $f$, using equidistribution in both directions
+and adding a constant for endpoints. H\"older's inequality
+in \eqref{sumJ} gives $|D|^{3/2}\le C_P''\mu(D)^{1/2}$.
+Approximation proves the claim. As $f$ is bi-Lipschitz,
+the absolutely continuous and singular parts of $\mu$
+are separately invariant. Ergodicity therefore gives
+equivalence of the two measures.
+
+Write $X_i=\phi_i(t)$ in rotation coordinates, so
+$\phi_{km+j}(t)=\phi_j(t+k\omega)$ modulo integers,
+$0\le j<m$, with $\omega$ the rotation number. The
+$\phi_j$ are increasing lifts with finite, strictly
+positive derivative almost everywhere: both the
+conjugacy and its inverse are absolutely continuous by
+the measure equivalence, and internal transitions are
+bi-Lipschitz. Take $t$ uniform and use $t-h,t,t+h$
+for the triple, where $h=c/N$ for a small fixed $c>0$.
+With probability at least $9/10$ there is no seam
+in the image interiors from node $-1$ to node $Nm$,
+by a union bound in the rotation coordinate. With
+probability at least $9/10$, on at least $N/2$ block
+starts $i=km$ in $0\le k<N$ both gaps are at least
+$\eta h$, for some fixed $\eta>0$ and all large $N$.
+Indeed this follows by difference quotients at $t+k\omega$
+and Markov's inequality for the number of failures.
+Thus \eqref{block} forces
+\[
+          |S_{Nm-1}-S_{-1}|/h^2\ \ge\ c_P'' Nh
+\]
+on an event of probability at least $4/5$, with $c_P''>0$.
+Yet at either end $S_i/h^2\to0$ in probability:
+the forward and backward difference quotients at each
+of the two nodes converge in probability to the same
+finite derivative there, with a stationary distribution
+for each phase, and $b_i$ is bounded. This contradiction
+proves the lemma.
+\end{proof}
+
+\section{A missing position for all calibrations}
+Here is the precise gap needed for connecting trajectories.
+Use the period generator \eqref{ext}. At cohomology $c$ let
+\[
+ L_c(x,y)=h(x,y)-c(y-x)+c^2/2-\gamma_c,
+ \qquad A_c(\bar x,\bar y)=\min_{y\bmod1=\bar y}L_c(x,y),
+\]
+where $\bar x=x\bmod1$ and the minimum does not depend
+on the lift $x$. In any minimizing one-step choice,
+\begin{equation}\label{band}
+                   |y-x-c|\le C,\qquad |p-c|\le C ,
+\end{equation}
+also for all intermediate momenta, with a constant
+independent of $c$. Indeed compare the kinetic term
+$(y-x-c)^2/2$ with that at a lift differing from
+$x+c$ by at most $1/2$; then use \eqref{ext} and the
+internal interpolation estimates. Take $c$ sufficiently
+high for Lemma~\ref{ob} to apply throughout this band.
+
+For completeness normalize $\gamma_c$ so that
+\[
+              u(y)=\min_{x\in\T}(u(x)+A_c(x,y))
+\]
+has a continuous solution on $\T=\R/\Z$. Start with
+$\gamma_c=0$, apply the right side and subtract its
+value at a base point. This continuous operator preserves
+a compact convex class of normalized Lipschitz functions
+by the uniform Lipschitz bound of the kernel. A Schauder
+fixed point gives the required additive constant, unique
+by iteration and comparison. Call $w$ dominated if
+$w(y)-w(x)\le A_c(x,y)$ for all $x,y$, and a sequence
+calibrated by $w$ if equality holds on every edge, with
+the minimizing lifts. We use the dominated
+functions with Lipschitz constant at most the larger of the
+two endpoint Lipschitz constants of the kernel. This suffices
+below and gives a compact family after normalization.
+
+For a fixed $w$, its bi-infinite calibrated sequences
+form an ordered family if nonempty. They solve the
+Euler equation by local minimization. Through each
+projected position there is at most one such orbit:
+the two adjacent edges bound $w$ from above and below
+by differentiable functions touching there, so $w'$
+exists and is the momentum minus $c$. Strict twist fixes
+both neighbouring positions given that momentum. Moreover
+distinct configurations cannot cross in a step: switching
+the right endpoints at a crossing strictly lowers the
+sum of the actions by strict decrease of $h_x$ in $y$,
+contrary to domination. Lifts separated by an integer
+are included. This proves order, also at internal nodes.
+
+Suppress $c$ and denote by $A^n$ the minimum summed
+cost over $n$ steps on the circle. Define the Peierls
+kernel
+\[
+                b(x,y)=\liminf_{n\to\infty} A^n(x,y).
+\]
+The kernels are uniformly Lipschitz in their endpoints
+with the same bounds as $A$, and uniformly bounded by
+domination and the iterated fixed point identity above.
+The triangle inequalities obtained by concatenation
+give $b(x,y)\le b(x,z)+b(z,y)$ and allow either summand
+on the right to be replaced by any fixed $A^k$.
+Moreover
+\begin{equation}\label{split}
+ b(x,y)=\min_z\bigl(b(x,z)+b(z,y)\bigr)
+       =\min_z\bigl(b(x,z)+A(z,y)\bigr)
+       =\min_z\bigl(A(x,z)+b(z,y)\bigr).
+\end{equation}
+For the reverse inequalities split a sequence realizing
+the liminf at its middle or one step from an end, taking
+a convergent subsequence of the intermediate points.
+In particular $w=b(x,\cdot)$ is dominated. Every minimizer
+$z$ in the first split lies on a bi-infinite sequence
+calibrated by this $w$: build its past by the second
+identity and its future by the third applied to $b(z,y)$.
+Equality at each future step is forced by the triangle
+inequalities and equality in the split.
+
+\begin{lemma}\label{gap}
+The compact set $\E$ of projected positions lying on
+bi-infinite calibrated sequences, allowing the indicated
+family of $w$, omits a nonempty open interval.
+\end{lemma}
+\begin{proof}
+Compactness follows from the lift bounds and compactness
+of the normalized functions. Put $\A=\{x:b(x,x)=0\}$.
+Any limit point of a calibrated sequence in either time
+direction lies in $\A$: take segments with both endpoints
+tending to it and lengths tending to infinity, and use
+equicontinuity and nonnegativity of loop costs. Hence
+$\A$ is nonempty. Each point of $\A$ lies on a sequence
+calibrated by \emph{every} $w$. Indeed take increasingly
+long loops of cost tending to zero and take a limit
+about their base point, repeating each loop if necessary.
+Every edge defect $A(x,y)-w(y)+w(x)$ is nonnegative
+and their sum on the loop tends to zero. Cyclically
+shifting the same loops gives membership of every limiting
+position in $\A$. Thus $\A$ carries one common ordered
+family, and is not the entire circle by Lemma~\ref{ob}.
+
+Choose a gap $(a,b)$ in its lift. The endpoint sequences
+transport this to gaps at every positive or negative
+time. Any calibrated sequence starting in the gap stays
+between those sequences by order. If the gap wanders,
+all such sequences are calibrated by the same $w$, in
+fact by every $w$. For if $X$ is calibrated by $u$, then
+the defect for $w$ summed over any segment from $i$ to $j$
+is
+\begin{equation}\label{defect}
+             (u-w)(X_j)-(u-w)(X_i)
+\end{equation}
+(numbering here by periods). At both ends of a growing
+two-sided segment the distances to the corresponding
+endpoint sequence tend to zero by disjointness of gaps.
+But $u-w$ is constant along that endpoint sequence,
+so all defects vanish. Hence the gap cannot be filled,
+by the wandering-interval clause of Lemma~\ref{ob}.
+
+If the gap returns after $q$ periods with integer shift
+$k$, compare $X_{i+q}-k$ with $X_i$. The sign of their
+difference is fixed and nonzero, by order for the same
+$u$ and since periodic calibrated points belong to
+$\A$. Thus $X_{nq}-nk$ moves strictly monotonically from
+one endpoint to the other as $n$ runs from $-\infty$
+to $+\infty$, its limits lying in $\A$. All sequences
+of one sign can again use one common calibration:
+\eqref{defect} with $i=-nq,j=nq$ shows that $u$ maximizes
+the difference of endpoint values in that direction
+among dominated functions. Therefore a calibration $w$
+from another sequence of that sign has the same difference,
+and all its defects on $X$ vanish. The two sign classes
+of starting points are relatively closed in the gap by
+compactness, since equality would mean periodicity.
+If they cover the gap, one contains an interval. In its
+common ordered family the return after $q$ periods moves
+each point there. A small interval between a point and
+its next return then has disjoint iterates, since other
+phases lie in distinct gaps (take $q$ least).
+This again contradicts Lemma~\ref{ob}.
+\end{proof}
+
+\section{Sewing the levels}
+Fix a sufficiently large $c$, and let $D$ be a closed interval
+of positive length inside the omission in Lemma~\ref{gap}.
+Uniformly for $x,y\in\T$ and $z\in D$,
+\[
+          b_c(x,z)+b_c(z,y)-b_c(x,y)\ge\eta_c>0
+\]
+by compactness and \eqref{split}. There are integers
+$1\le N\le M$ such that
+$B_c=\min_{N\le n\le M} A_c^n$ approximates $b_c$
+uniformly within $\eta_c/16$. Indeed the tail infima
+increase uniformly to $b_c$ by equicontinuity, and each
+is a uniform limit of finite minima. Choose a smooth periodic
+$\chi$ with $\chi'=1$ off $D$ by subtracting from $1$
+a bump of integral one in its interior and integrating.
+
+For all $c_-,c_+$ close enough to $c$, every minimizer
+in $z$ of
+\begin{equation}\label{sew}
+    B_{c_-}(x,z)+(c_- -c_+)\chi(z)+B_{c_+}(z,y)
+\end{equation}
+avoids $D$. Here use the same $N,M$ as at $c$; the claim
+follows by uniform continuity from the strict gap and
+\eqref{split}. In fact $\gamma_c$ is continuous, by the
+normalized fixed point equation and uniform continuity
+of the unnormalized kernel on compact parameter intervals.
+Thus each sufficiently high $c$ has an open neighbourhood
+on which any two levels can be joined by this rule.
+
+To see the effect of the rule, expand the two finite
+minima and keep the chosen durations and windings fixed.
+At the switch point $z$, variation gives
+\[
+      (q_{\rm in}-c_-)+ (c_--c_+)\chi'(z)
+                        +(-p_{\rm out}+c_+)=0 .
+\]
+Hence $q_{\rm in}=p_{\rm out}$. No action or force is
+added to the \emph{actual} dynamics. All other internal
+minimizing points satisfy the same momentum matching
+since the cohomology is unchanged.
+
+Take any finite chain of such switches in succession,
+minimizing also over their common ends. Keep both
+half-blocks at every switch, so the end of a switch
+and beginning of the next use the same level, but may
+use different duration ranges. The left and right endpoints
+of the chain can be prescribed, or identified and varied
+for a periodic orbit on the cylinder. These are compact
+finite minimizations and the argument applies at each
+switch with its outer endpoints fixed. The projected
+paths lift successively, since integer shifts of a whole
+edge preserve cost. All steps stay within the fixed
+band \eqref{band} about the current level. For a
+bi-infinite chain take finite truncations and a diagonal
+limit about a designated switch. All local durations
+range over finite sets and the cylinder states in any
+fixed window stay in compact sets. We get one genuine
+orbit with all the stated band controls.
+
+Any prescribed bi-infinite sequence of sufficiently
+high levels can be joined with finitely many intermediate
+levels between each consecutive pair, monotone between
+the two, by compactness of each intervening cohomology
+interval. Use a trivial switch for a repeated level.
+Taking levels tending to infinity or alternating between
+a fixed high value and values tending to infinity proves
+both assertions on trajectories by \eqref{speed}.
+
+For entropy take three fixed levels $l<r<s$, all high
+and spaced by more than $10(C+1)$ in \eqref{band}.
+Use fixed finite monotone chains from $l$ up to $r$ or
+$s$ and back down to $l$. For each binary word of length
+$n$ minimize cyclically for the corresponding $n$ excursions,
+marking the initial state at $l$. All these periodic
+orbits are in one compact invariant band in the sense
+that the closure of their union, including all shifts,
+is compact and invariant. Each marked piece has duration
+at most $Ln$ periods for a fixed $L$. To make explicit
+why the variable times do not lose separation, extend
+each word periodically. If two marked orbits stay
+within one in momentum for $0\le i\le Ln$ (increase
+$L$ by a fixed factor if needed), match each peak of
+the first orbit to the excursion of the second containing
+that time. Two successive peaks must match different
+excursions: between them lies a trough near $l$ and
+the second orbit cannot drop that low between two
+values $\ge r-C-1$ in a single excursion, by monotonicity
+of the prescribed levels up and down. Conversely each
+matched excursion must have its peak in the corresponding
+first excursion: the troughs of the first surrounding
+its peak are too low for the second to pass through
+between the matched high point and its own peak.
+Nor can there be an unmatched peak of the second
+between consecutive matches or before the first, by
+the same trough argument with roles interchanged.
+Thus the first $n$ excursions match in order and their
+peak types agree, as a low excursion never reaches
+$s-C-1$. This gives $2^n$ separated starting points
+and strictly positive topological entropy. For the
+ball one may also lift the compact set by all rotations;
+the reduced dynamics is a factor.
+
+Finally, escape is null. By \eqref{eq}, a crossing from
+below a large $R$ to above it in one period has its
+initial momentum in $[R-C/R,R]$. In any bounded starting
+strip take the forward escaping set and partition by
+the time of its last such upcrossing. Transport each
+piece to that crossing by an area preserving iterate.
+These images need not be disjoint for general starting
+points, so first restrict to points making their \emph{last}
+visit to the starting strip at time zero. Then they are
+disjoint by invertibility and the last-visit condition;
+the total area is $O(1/R)$ and hence zero. A countable
+union of inverse images suffices. This proves the claim
+for the extended map and thus on the high tail. Any
+finite regular physical history preceding that tail
+preserves null sets in both directions: free flights
+and transverse reflections are locally invertible,
+piecewise bi-Lipschitz, by solving the transverse hit
+equations, with the same property in radial variables
+(or by the diameter reduction). Endpoint hits on
+section cuts give null curves. The reverse-time
+argument is identical.
+
+\section{A bound on acceleration}\label{rate}
+Although no high graph survives, approximate graphs
+restrict the speed. The following bounds need no jump condition.
+
+\begin{proposition}\label{growth}
+On a regular forward trajectory the speed at time $t$
+is $O(1+(t\log^2(2+t))^{1/3})$, and at impact number $j$
+it is $O(1+(j\log^2(2+j))^{1/4})$, with constants
+allowed to depend on the start.
+\end{proposition}
+
+\begin{proof}
+In the strip $H/2\le p\le 3H$ the period map has the form
+\[
+ X=x+p+O(H^{-1}),\qquad
+ P=p+p^{-1}F(x,p)+O(H^{-2}),
+\]
+\[
+ F(x,p)=\sum_{j=0}^{m-1}
+ \big[U(\theta_j+,x+\theta_j p)-U(\theta_{j+1}-,x+\theta_{j+1}p)\big] .
+\]
+This follows from \eqref{eq} and the uniform Lipschitz
+bounds of the potentials. Thus $F$ is Lipschitz, its
+zeroth Fourier coefficient in $x$ vanishes, and its
+other coefficients satisfy
+$|F_k|\le C/k^2$, $|F'_k|\le C/|k|$.
+
+Take $K_*=\lfloor c H\rfloor$ for a small fixed constant
+$c>0$. Write $D_k(r)=\dist(kr,\Z)$. In
+$H+1\le r\le 2H-1$ there is a set of length $\gg H$ on which
+\[
+ \sum_{k=1}^{K_*}\frac1{k^2D_k(r)}\le C_0,\qquad
+ \sum_{k=1}^{K_*}\frac1{kD_k(r)}
+                  \le C_0\log^2 H,\qquad
+ \sum_{k=1}^{K_*}\frac1{kD_k(r)^2}\le C_0 K_* .
+\]
+Indeed discard $D_k<\eta\max(k^{-2},(kK_*)^{-1/2})$,
+costing $O(\eta)$ per unit interval in total. Integrate
+the three truncated sums on a unit interval and apply
+Markov's inequality, with $\eta$ fixed small; for the
+first use $\sum k^{-2}\log(2k)<\infty$.
+The constants are independent of $c$.
+For these $r$ put
+\[
+ u_r(x)=\sum_{0<|k|\le K_*}
+ \frac{F_k(r)e^{2\pi ikx}}{e^{2\pi ikr}-1},
+ \qquad g_r(x)=r+r^{-1}u_r(x).
+\]
+We have $\|u_r\|_\infty\le C$, $\|u'_r\|_\infty\le C\log^2 H$
+where the prime here denotes the $x$ derivative.
+For any two selected $r,t$,
+$\|u_r-u_t\|_\infty\le C(K_*+\log^2 H)|r-t|$:
+in differencing denominators use Cauchy--Schwarz with
+the last sums at the two levels. Therefore, choosing $c$
+small enough, $|g_r(x)-g_t(x)|\ge |r-t|/2$ for each $x$,
+with the correct order.
+
+A point on the graph $p=g_r(x)$ is sent to within
+$O(H^{-2}\log^2 H)$ vertically of the same graph. Indeed
+the cohomological equation
+$u_r(x+r)-u_r(x)=F(x,r)+O(1/K_*)$
+cancels the leading drift, and the angle error is
+$O(H^{-1})$.
+At fixed input $x$, $P-g_r(X)$ increases with $p$
+with lower secant bound $1/2$ for large $H$, by the
+piecewise derivative bounds of \eqref{eq}. Consequently
+all graphs crossed in one step have their value at $x$
+within $O(H^{-2}\log^2 H)$ of the input $p$, and their
+parameters occupy length at most $O(H^{-2}\log^2 H)$.
+A passage from below $H$ to above $2H$ requires
+$\gg H^3/\log^2 H$ periods in the enlarged strip,
+and hence $\gg H^4/\log^2 H$ impacts there.
+
+Indeed each sufficiently high segment lies on the high
+chart also backwards for one period after a fixed
+enlargement of constants, by the bounded force in that
+chart. Thus there is no direct jump from low motion
+over the strip. Each high period has $\asymp H$
+impacts there by the angular advance. Applying the
+passage bound to the last full scale below any high
+value attained and using \eqref{speed} proves the result.
+\end{proof}
+
+\section{Smooth forces and a third-derivative criterion}\label{rough}
+The result is robust in two different directions. In particular,
+a conservative background force need not be small or autonomous,
+and the walls need not have four derivatives on their strokes.
+
+\begin{proposition}\label{roughprop}
+In Theorem~\ref{main} and the assertions on null escape and high
+graphs one may, simultaneously:
+\begin{enumerate}
+\item add a smooth time-periodic potential $\Phi(t,Q)$ of period one
+between impacts, in the ball of the form $\Phi(t,Q)=\Psi(t,|Q|^2)$;
+\item replace piecewise $C^4$ by piecewise $C^3$. More generally it
+suffices that on each closed piece each wall's acceleration is an
+indefinite integral, up to a constant, of a bounded Riemann-integrable
+function.
+\end{enumerate}
+The walls are still globally $C^1$, with the same jump condition.
+Without that condition, the speed bounds in Proposition~\ref{growth}
+continue to hold for this class if each such integrand is of bounded
+variation. For $C^{3,\alpha}$ pieces, $0<\alpha<1$, the bounds become
+$O(1+t^{1/(2+\alpha)})$ and $O(1+j^{1/(3+\alpha)})$.
+For merely Riemann-integrable bounded integrands one has
+$o(t^{1/2})$ and $o(j^{1/3})$.
+\end{proposition}
+\begin{proof}
+Use unit mass and the force $-\nabla_Q\Phi$. In the interval add to $U$
+the following function, centred to have spatial mean zero:
+\[
+             \frac{J^2\ell^2}{4}\Phi(t,a+2\ell|[x]|).
+\]
+Indeed the extra term in $V'$ is $-J^2\ell^3\Phi_Q(t,a+\ell Y)$.
+Keep both spatial seams even when $B=0$. In the ball the angular
+momentum is still conserved. The radial Hamiltonian in $(x,p)$ acquires
+$J^2\ell^2\Psi(t,\ell^2 R^2)/4$. Use $4[x]^2$ in place of $R^2$
+in this term and subtract the spatial mean of the replacement to obtain
+the addition to $U$. The difference before centring is a symbol of order
+$-2$ absorbed into $D$, since
+$R^2-4[x]^2=(1-4[x]^2)A^2/\rho^2$. Both additions to $U$ are continuous
+across spatial seams and have no temporal jumps in their second spatial
+derivatives in either open cell. In particular they contribute nothing
+to the leading discontinuity in the Euler equation.
+
+Here are the changes in the stroke estimates. Suppress the stroke
+index and put $k=(K,B)$ in optical time. On that closed stroke
+$k$ is Lipschitz, with derivative represented almost everywhere by a
+bounded Riemann-integrable function $g$: use the chain and product
+rules and the smoothness of the optical time change up to order two.
+Extend $g$ by constants and $k$ by integration, smoothly approximate
+$k$ by convolution, and write $g_n$ for the convolutions of $g$.
+Only the coefficient $k$ is smoothed; keep the smooth-force terms,
+which already have the required two time derivatives on each piece.
+Extend their coefficients slightly within their regularity class.
+For the estimates below constants are uniform under this smoothing.
+Use a fixed bounded time interval $I$ containing all the times in the
+estimates with room to spare, and write
+\[
+  \omega(h)=h+\int_I\sup_{|u-s|,\,|v-s|<h}|g(u)-g(v)|\,ds,\qquad
+  \epsilon_p=\omega(C/p)
+\]
+for a sufficiently large fixed $C$, enlarged as needed. This tends
+to zero by almost-everywhere continuity. It is $O(p^{-\alpha})$
+in the H\"older case and $O(p^{-1})$ in the bounded-variation case,
+the latter by integrating local total variations.
+
+We shall only use second derivatives of \eqref{e} with the final time
+\emph{prescribed}. In fact the term $U(s(z),z)$ can have large
+second variations at free final time. For the smoothed equations
+write
+\[
+  e_z=M=-U_x+O(P^{-2}),\qquad s_z=\nu=P^{-1}+O(P^{-5})
+\]
+as functions of $(s,z,P,k)$ with $k$ here treated as an independent
+argument, so their two partial time derivatives at fixed $k$ are
+bounded with the respective symbol estimates. The same holds for
+partial derivatives in $k$. The original value and first variation
+estimates first give
+\[
+ e=O(1),\quad e_\beta=O(1),\quad s_\beta=O(p^{-1}),\quad
+ \nu_\beta=O(p^{-2}),\quad \nu_z=O(p^{-3})
+\]
+for starting variables $\beta=x,p$, with total derivatives along the
+solution and the last bound taken between seams. Indeed the integral
+of $U_s s_z$ is bounded even without cancellation, and the scaled
+first variational system requires only a uniform bound on $g_n$.
+
+Partition the unwrapped space interval into full unit cells and
+at most two end fragments. Let $I_b$ be the time image of each
+cell or fragment under $s(z)$. A full cell has time length
+$\asymp p^{-1}$. Thus, uniformly in $n$ and for any partial run,
+\begin{equation}\label{riemannosc}
+    \frac1p\sum_b \operatorname{osc}_{I_b}g_n
+                    \le C'\epsilon_p .
+\end{equation}
+In fact for $g$ itself one integrates the local oscillation on each
+disjoint full image; the two fragments cost $O(1/p)$. The estimate
+also holds on translated images for all sufficiently small
+translations, so averaging proves it for $g_n$.
+
+In the identity for $e$ the integral of $U_s\nu$ is now
+$O(\epsilon_p)$: freeze time, $g_n$, and $\nu$ once on each full cell,
+use spatial mean zero there, and bound the errors by
+$O(p^{-2}+p^{-1}\operatorname{osc}_{I_b}g_n)$.
+Likewise for the first variation use the original equation for $e_z$.
+The potentially large integral of $U_{xs}s_\beta$ has the same
+estimate since $U_s$ is spatially continuous and periodic and
+$(s_\beta)_z=O(p^{-2})$. End fragments cost $O(1/p)$.
+
+For second variations in $\beta,\gamma\in\{x,p\}$ the only
+nonuniform bulk terms are
+\[
+       \int F_k\,g_n'(s)\,s_\beta s_\gamma\,dz,\qquad
+             (F,r)=(M,0)\ \text{or}\ (\nu,5).
+\]
+On each cell $F_k$ has supremum and total variation $O(p^{-r})$,
+including its finitely many spatial jumps, by the symbol bounds,
+$P_z=O(p^{-1})$ and the uniform bound on $g_n$.
+Therefore $F_k s_\beta s_\gamma/\nu$ has supremum and total
+variation $O(p^{-r-1})$. Integrate it against $d(g_n(s(z)))$,
+subtracting a constant from $g_n$ separately on each cell.
+By \eqref{riemannosc} the whole integral, also up to any intermediate
+point, is $O(p^{-r}\epsilon_p)$. This is the step that avoids a
+bound on a fourth wall derivative.
+
+For clarity, if $E_2,S_2$ are the suprema of the second variations
+of $e,s$ along the run, the remaining terms give
+\[
+ E_2\le C'(1+pS_2+p^{-3}E_2),\qquad
+ S_2\le C'\bigl(p^{-2}(1+E_2)+p^{-4}S_2\bigr).
+\]
+Here $P_{\beta\gamma}=O((1+E_2)/p)$, $M_P=O(p^{-3})$,
+$\nu_P=O(p^{-2})$, and the lower-limit terms are $O(1)$ and
+$O(p^{-2})$ respectively. Hence $E_2=O(1)$ and $S_2=O(p^{-2})$.
+All the regular second-variation bulk terms for $e$ now integrate
+to $O(p^{-1})$. Its lower-limit terms give the second variation
+of $U(s_0+,x)$ to that precision. Thus, writing $e_*=e-U(s_0+,x)$,
+we have uniformly
+\[
+  e_*=-U(s(z),z)+O(\epsilon_p),\qquad
+  (e_*)_\beta,\ (e_*)_{\beta\gamma}=O(\epsilon_p)
+\]
+at fixed $z$. For the first estimate on derivatives use
+$U_s s_\beta=O(p^{-1})$. Also directly from the equations
+\[
+ (e_*)_z=-U_x+O(p^{-2}),\quad (e_*)_{z\beta}=O(p^{-1}),\quad
+ (e_*)_{zz}=-U_{xx}+O(p^{-1})
+\]
+at $(s(z),z)$, one-sided at seams. Consequently
+$\int_x^y e_*\,dz=O_{C^2}(p\epsilon_p)$: the value uses zero
+mean on frozen cells, and moving-limit terms cost only $O(1)$.
+For the clock write
+\[
+ s_z=p^{-1}-ep^{-3}+R,\qquad
+ R=(P^{-1}-p^{-1}+ep^{-3})+(\nu-P^{-1}).
+\]
+We use only
+\[
+ R=O(p^{-5}),\qquad
+             \int_x^y R\,dz=O_{C^2}(p^{-4}).
+\]
+Indeed the first parenthesis is $O(p^{-5})$ also through two
+starting variations at fixed $z$, by Taylor expansion and the
+bounds on $e$. The second obeys the same bounds except for the
+second-variation term $\nu_k g_n'(s)s_\beta s_\gamma$, whose
+\emph{integral} was just bounded by $O(p^{-5}\epsilon_p)$.
+Moving-limit terms use only $R,R_\beta,R_z=O(p^{-5})$, with
+one-sided derivatives. Thus no pointwise bound for the second
+variations of $\nu$ is needed. Integrating shows that the
+flight-time error after the term in $p^{-3}$ in
+Lemma~\ref{stroke} is $O_{C^2}(\epsilon_p/p^2)$. As there, solve for
+$p=d-U(s_0+,x)/d+O_{C^2}(\epsilon_d/d)$. The chain rule now gives
+$e_*(x,p(x,y);y)=-U(s_1-,y)+O_{C^2}(\epsilon_d)$ by the displayed
+bounds, since the endpoint time is fixed and both derivatives of
+$p(x,y)$ are bounded. Thus both errors in \eqref{eq}
+are $O_{C^2}(\epsilon_d/d)$. Passing to the limit gives these
+last estimates in $C^{1,1}$ on closed endpoint rectangles: the
+shooting equations converge by continuous dependence at fixed
+spatial seams, the shooting derivative stays separated from zero
+in the normalized equation, and uniformly Lipschitz first derivatives
+pass to the limit by compactness. This is enough for the Taylor
+remainders of the Euler equation on those rectangles. Globally
+the actions are still $C^{1,1}$; their value bounds follow from
+$x'=d+O(1/d)$ and the same zero-mean estimate as before.
+
+In \eqref{wr} the remainder coefficient becomes $o(P^{-1})$.
+The sum in \eqref{block} still has the same strict sign for $P$
+large; the subsequent obstruction and sewing arguments do not
+change. The nullity proof needs only an $O(P^{-1})$ momentum
+increment and local transverse-hit regularity. Finally the force
+$F$ in Section~\ref{rate} still has the required Fourier bounds
+because the spatial potentials are continuous and piecewise smooth.
+The graph-crossing width there becomes
+$O(H^{-1}\epsilon_H+H^{-2}\log^2 H)$.
+The good parameter set has length $\gg H$ as before; divide this
+length by the crossing width, and multiply by $H$ for the impact
+bound. This yields exactly the rates stated above.
+\end{proof}
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{AHL}
+J.~De Simoi and D.~Dolgopyat,
+Dispersing Fermi--Ulam models,
+Annales Henri Lebesgue \textbf{8} (2025),
+\href{https://doi.org/10.5802/ahl.240}{doi:10.5802/ahl.240}.
+
+\bibitem{DD}
+J.~De Simoi and D.~Dolgopyat,
+Dynamics of some piecewise smooth Fermi--Ulam models,
+Chaos \textbf{22} (2012), 026124,
+\href{https://doi.org/10.1063/1.3695379}{doi:10.1063/1.3695379}.
+
+\bibitem{D}
+D.~Dolgopyat,
+\href{https://math.umd.edu/~dolgop/PWSmoothrev.pdf}{Piecewise
+smooth perturbations of integrable systems},
+in XVIIth International Congress on Mathematical Physics, pp.~52--66,
+\href{https://doi.org/10.1142/9789814449243_0002}{doi:10.1142/9789814449243\_0002}.
+
+\bibitem{LL}
+S.~Laederich and M.~Levi, Invariant curves and time-dependent
+potentials, Ergodic Theory Dynam. Systems \textbf{11} (1991), 365--378.
+
+\bibitem{LM}
+J.~Lamas and S.~Mar\`o,
+Breaking of invariant curves: from the Fermi--Ulam map to
+the breathing circle billiard,
+\href{https://arxiv.org/abs/2605.19493}{arXiv:2605.19493}.
+
+\bibitem{LC}
+P.~Le Calvez,
+Propri\'et\'es dynamiques des r\'egions d'instabilit\'e,
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{20} (1987), 443--464.
+
+\bibitem{Maro}
+S.~Mar\`o, A mechanical counterexample to KAM theory with low
+regularity, Physica D \textbf{283} (2014), 10--14.
+
+\bibitem{M91}
+J.~N.~Mather, Variational construction of orbits of twist
+diffeomorphisms, J. Amer. Math. Soc. \textbf{4} (1991), 207--263.
+
+\bibitem{M93}
+J.~N.~Mather, Variational construction of connecting orbits,
+Ann. Inst. Fourier \textbf{43} (1993), 1349--1386.
+
+\bibitem{OK}
+S.~Oliffson Kamphorst and S.~Pinto de Carvalho, Bounded gain
+of energy on the breathing circle billiard,
+Nonlinearity \textbf{12} (1999), 1363--1371.
+
+\bibitem{Z}
+V.~Zharnitsky, Instability in Fermi--Ulam ping-pong problem,
+Nonlinearity \textbf{11} (1998), 1481--1487.
+\end{thebibliography}
+\end{document}
