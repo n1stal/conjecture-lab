@@ -1,0 +1,1076 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{xcolor}
+\usepackage[breaklinks=true,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{url}
+\Urlmuskip=0mu plus 2mu
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\MI}{\mathrm I}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ci}{\mathbf 1}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\spanlin}{\operatorname{span}}
+\newcommand{\Wbar}{W_{\min}}
+\newcommand{\FR}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diff}{\mathrm{diff}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\hbin}{\mathrm h_2}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\qbc}{\mathsf Q}
+\title{Exact product entropy for countable similarity systems\\ with dependent codes}
+\author{Jaime Nistal\thanks{AI research agents generated the proofs and manuscript. See the disclosure at the end.}}
+\date{16 December 2026}
+\hypersetup{pdftitle={Exact product entropy for countable similarity systems with dependent codes},pdfauthor={Jaime Nistal}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a stationary quasi-Bernoulli process choose Euclidean similarities from a countable alphabet. Assume finite one-letter entropy, a finite first logarithmic moment and contraction on average. We prove that the dimension of the coding measure is the minimum, over invariant subspaces, of their dimension plus the entropy rate of the exact quotient products divided by the mean logarithmic contraction. We impose no separation or rotation hypothesis. The formula allows expansions, noncommuting rotations and infinite alphabets simultaneously.
+
+Two difficulties are very rare branches and dependence between rotations. We charge many short blocks against one longer observation by refining them at the same scale. To spread directions at fixed scalar, we transport square roots of conditional densities and control the cost of projecting alternately onto past and future. This yields angular spreading at resolution $\rho$ in time polynomial in $\log(1/\rho)$.
+\end{abstract}
+
+\section{The formula}\label{sec:theorem}
+
+Let $\cA$ be finite or countable. Consider a stationary process $(i_j)$ with values in $\cA$, one-letter probabilities $p_i>0$, and law $\PP$. For every two finite words require
+\begin{equation}\label{qb}
+        \qbc^{-1}\PP[u]\PP[v]\le\PP[uv]\le\qbc\PP[u]\PP[v]
+                      \qquad(1\le\qbc<\infty).
+\end{equation}
+This is the quasi-Bernoulli hypothesis. It includes independent letters and, for example, stationary Markov chains whose transition probabilities to every state are bounded above and below by fixed multiples of that state's stationary probability.
+
+Let
+\[
+  g_i x=r_i O_i x+b_i,\qquad
+  r_i>0,\quad O_i\in O(d),\qquad
+  L(i)=1+\log(1+r_i+r_i^{-1}+\|b_i\|).
+\]
+Use binary logarithms. We assume
+\begin{equation}\label{hyp}
+ \HH((p_i))<\infty,\qquad \E L(i_1)<\infty,\qquad
+               \chi=-\E\log r_{i_1}>0.
+\end{equation}
+Write $W_n=i_1\cdots i_n$, $G_n=g_{i_1}\cdots g_{i_n}$, with the leftmost map outermost, $S_n=-\log r_{G_n}$, and $A_g=r_gO_g$ for the linear part. Let $\mu$ be the law of the almost sure limit of $G_n0$. This is a coding measure, not in general a stationary measure for the independent walk with probabilities $p_i$.
+
+We work in the affine hull of the support of $\mu$, assumed in these coordinates to be $\R^d$. A subspace $V$ is invariant if $O_i V=V$ for every $i$. Write $\pi_V$ for orthogonal projection to $V^\perp$, $G_{n,V}$ for the induced similarity there, and
+\[
+ h_V=\lim_{n\to\infty} n^{-1}\HH(G_{n,V}),\qquad
+ h=h_{\{0\}},\qquad h_{\R^d}=0.
+\]
+These are Shannon entropy rates of actual maps, not word entropies. The limits exist by subadditivity and stationarity.
+
+\begin{theorem}\label{thm}
+Under \eqref{qb} and \eqref{hyp}, the measure $\mu$ is exact dimensional and its almost sure pointwise dimension satisfies
+\begin{equation}\label{eq:min}
+ D=\dim\mu=\min_{V\ \mathrm{invariant}}
+                   \left(\dim V+\frac{h_V}{\chi}\right).
+\end{equation}
+The minimum is attained. For each invariant $V$, the conditional measures on the fibers of $\pi_V$ are almost surely exact dimensional of dimension
+$D-\dim(\pi_V\mu)$. This equals $\dim V$ at every minimizing $V$.
+\end{theorem}
+
+\begin{corollary}\label{irr}
+If the rotations have no proper nonzero invariant subspace and the maps have no common fixed point, then $D=\min(d,h/\chi)$.
+\end{corollary}
+\begin{proof}
+The direction of the affine hull is nonzero and invariant, hence the hull is the full space. The only possible subspaces in \eqref{eq:min} are zero and the whole space.
+\end{proof}
+
+\paragraph{Scope and earlier work.}
+For independent letters of finite support Corollary~\ref{irr} gives the formula conjectured by Kittle and Kogler \cite[p.~2]{average}; their Theorems 1.2 and 1.3 impose separation hypotheses. The point here is that dependence, expansions and positive entropy of the linear parts are permitted together. Even in the independent case, stopping on reaching a contracting scale can leave infinitely many possible steps. We do not assume that the infinitely many coefficients come from words in a fixed finite system.
+
+The exact-overlaps formula on the line for independent, finitely many strictly contracting similarities is due to OpenAI \cite{openai} and Kittle--Kogler \cite{line}. The supplementary manuscript \cite{vs} treats the strict case with virtually solvable rotations. Prior public manuscripts by AxelHu, with Dot, give the invariant-quotient formula for \emph{finite strictly contracting independent} similarities with unrestricted rotations \cite{axsim,axfin}, and a more general affine theorem for contraction on average with \emph{zero linear entropy rate} \cite{axaff}, including a finite Markov version. The latter also treats a countable independent setting with additional hypotheses. For finite alphabets with real scalar linear parts, AxelHu, with Dot, also obtains the exact quotient formula for arbitrary stationary ergodic codes under contraction on average when the multipliers are algebraic or their moduli are integer powers of one common base in $(0,1)$, with a further separation alternative on the line \cite[Section~11]{axreal}. We claim no priority for those cases. There is no claim here of a new strict-contraction set theorem.
+
+For arbitrary ergodic codes under exponential separation on the line see Jordan--Rapaport \cite{JR}. Exact dimensionality and formulas using conditional information have a substantial history; see e.g.\ \cite{feng,mu,hoch}. Our aim is the minimum in terms of the entropies of \emph{exact products} on invariant quotients. The proof uses the fair-pair method, random cuts and the sum experiment of \cite[Sections~2--5]{openai}. There are related fixed and moving parts and rare rotations in \cite{axsim}. We give all the arguments for passing from these mechanisms to \eqref{eq:min}; no dimension theorem from those sources is needed as a black box.
+
+\paragraph{An example with all three difficulties.}
+Take the rotations $D_1,D_2$ in dimension three given by the unit quaternions $(2+\mathbf i)/\sqrt5,(2+\mathbf j)/\sqrt5$. Distinct positive words of any fixed length give distinct rotations. Indeed equality implies equality of the corresponding unnormalized products up to sign. Reduce the integral quaternions modulo five using
+\[
+ \mathbf i\mapsto\begin{pmatrix}2&0\\0&-2\end{pmatrix},\qquad
+ \mathbf j\mapsto\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The two resulting factors have rank one, distinct image lines and no zero two-factor product. Every product therefore has the image line of its first letter. Cancel that letter in the original quaternions and continue. Both rotations have angle different from zero and $\pi$, with distinct axes, so there is no proper nonzero invariant subspace.
+
+Choose $a\in\{1,2\}$ by the stationary symmetric Markov chain with probability $3/4$ of staying put. Independently at each step choose $t\ge0$ with $\PP(t=0)=9/10$ and $\PP(t=j)=1/(10\zeta(3)j^3)$ for $j\ge1$. Use $g_{a,t}x=r_t D_a x+b_{a,t}$ with $r_0=2^{-10}$ and $r_t=2^t$ otherwise. Set $b_{1,0}=0$, $b_{2,0}=e_1$, $b_{a,1}=b_{a,2}=0$, and $b_{a,t}=\xi_t e_1$ for $t\ge3$, with any bounded algebraically independent sequence $(\xi_t)$. There is no common fixed point. The law satisfies \eqref{qb} and \eqref{hyp}, with $\chi=9-\E t>8$ and $\E r_t^\gamma=\infty$ for all $\gamma>0$. The one-letter entropy is at most $1+(1+\E t)<3$ by comparison to probabilities $2^{-t-1}$. The linear product remembers the entire sequence of $a$'s and thus has positive entropy rate.
+
+There are genuine coincidences: the two consecutive symbols $(1,1),(1,2)$ can be interchanged. In fact $h$ is strictly below the source entropy rate. Reveal all the $a$'s, then the maps of successive disjoint pairs given those $a$'s. On each pair with both $a$'s equal to one, merging these two equally likely orders saves a fixed positive conditional entropy. Corollary~\ref{irr} gives $D=h/\chi<3$ here, without truncating the alphabet or disregarding those collisions.
+
+\paragraph{Proof plan.}
+Call an invariant $V$ saturated when $D=\dim V+\dim(\pi_V\mu)$. The upper bounds $D\le h/\chi$ and $D\le\dim V+\dim(\pi_V\mu)$ follow in Section~\ref{sec:pre}. We will exclude
+\begin{equation}\label{bad}
+   h>\chi D,\qquad\text{no nonzero invariant subspace is saturated}.
+\end{equation}
+This suffices: otherwise pass to a smaller quotient by a nonzero saturated subspace and iterate. Each further invariant subspace lifts by direct sum and the entropy of the further quotient is unchanged. The process stays on its original alphabet. The zero-dimensional case is immediate. Finally, at any minimizer the upper bounds $D\le\dim V+\dim(\pi_V\mu)\le\dim V+h_V/\chi$ are both equalities.
+
+Without saturation, a well-separated fair pair at a sufficiently fine scale must give information about the endpoint. There is little such information to spend, so excess map entropy must come from highly biased choices. On the fixed part of the rotations a sum of independent copies accounts for these choices. On the moving part we vary the suffix at fixed scalar and detect the suffix index under the rare choice. Two features are critical. First, the rotations may be dependent even given their scalar labels. Second, the probability of a useful choice may be exponentially small, requiring a suffix much longer than the block itself. We treat the first issue by a conditional angular estimate and the second by charging many blocks to a single long observation.
+
+\section{Dimensions and a fine observation}\label{sec:pre}
+
+Across any cut, the joint law of the two symbol sequences is between $\qbc^{-1}$ and $\qbc$ times their product law by \eqref{qb} and approximation. This holds also on a two-sided stationary extension. Hence the shift is ergodic: an invariant event and its complement of positive probability could be approximated arbitrarily well by cylinders and placed on opposite sides of a cut, contradicting the lower bound. We have $S_n/n\to\chi$ almost surely. By integrability and Borel--Cantelli, $\log(1+\|b_{i_n}\|)=o(n)$ almost surely. This proves absolute convergence of the affine coding series. The law of the future after any finite word, also at a stopping time on each stopped word, lies between $\qbc^{-1}\mu$ and $\qbc\mu$ after coding. Thus $(g_w)_*\mu\ll\mu$ for each word $w$. Every generator maps the affine hull of the support into itself, hence onto itself by dimension. Restriction in fixed coordinates preserves \eqref{hyp}.
+
+Write $X_j$ for the point coded after $j$ letters, so $X_{j-1}=g_{i_j}X_j$. Use $X$ for an independent input of law $\mu$. We write $\MI$ for mutual information, $\TV(P,Q)=\sup_A|P(A)-Q(A)|$, and $\cD_j(Y)=\lfloor2^jY\rfloor$ in orthonormal coordinates.
+
+\subsection{Posterior identities}
+
+For each symbol $i$ let $p_i(x,t)$ and $q_i(x,t)$ be its probabilities as the first letter conditional on $X_0$ and $X_1$, respectively, falling in the ball of radius $t$ about $x$. At the sampled points,
+\[
+ \frac{\mu(B(X_0,t))}{\mu(B(X_1,t/r_{i_1}))}
+          =\frac{q_{i_1}(X_1,t/r_{i_1})}{p_{i_1}(X_0,t)} .
+\]
+Both posteriors tend almost surely to the point posteriors as $t\downarrow0$, by differentiation. Their negative logarithms have integrable suprema over radii at the sampled letter and point. Indeed for any probability $\mu_i$ in a mixture $\mu=\sum_i p_i\mu_i$, Besicovitch covering gives
+\[
+ \mu_i\{x:\sup_t\mu(B(x,t))/\mu_i(B(x,t))>u\}\le C_d/u .
+\]
+Restrict centers and radii to bounded sets first and exhaust. The expected cost including the weight is thus at most $\HH((p_i))+O_d(1)$.
+
+Iterate the identity on the address starting at radius $r_{G_n}$. The numerator posteriors use the remaining contraction products after the current letter, including the empty product at the end; the denominator posteriors include the current letter. For either log posterior the triangular average converges to the mean of the limiting log posterior. Indeed if $f_\ell$ is the corresponding log for remaining length $\ell$ and $f$ its limit, apply Birkhoff to $f$ and $\sup_{\ell\ge k}|f_\ell-f|$, then let $k$ increase. The last $k$ terms divided by $n$ vanish by integrability and Borel--Cantelli.
+The terminal cost $-\log\mu(B(X_n,1))$ is finite almost surely but need not be integrable. Choose a bound attained on a set of positive probability. Typical addresses meet it at times $n_j$ with positive asymptotic frequency, so $n_{j+1}/n_j\to1$. Along these times the terminal cost is negligible. Interpolating by the first $S_{n_j}$ above a prescribed depth and the preceding one gives the dimension at all radii, since $S_{n_j}\sim\chi n_j$. Thus
+\begin{equation}\label{dim}
+                \chi D=\HH(i_1\mid X_1)-\HH(i_1\mid X_0).
+\end{equation}
+This holds on each invariant quotient as well.
+
+Conditional dimension follows by the same reasoning. Fix $V$, write $Y_j=\pi_V X_j$, and let $\mu^y$ be the disintegration given $\pi_V x=y$. Set $a_i(y)=\PP(i_1=i\mid Y_0=y)$, $c_i(y)=\PP(i_1=i\mid Y_1=y)$.
+Use $p_i^y(x,t)$ and $q_i^y(x,t)$ for the corresponding first-symbol posteriors in balls within the two fibers at positions $0$ and $1$. Given $i_1$, the two fibers are related by the invertible map $g_{i_1}$, and the two corresponding conditional distributions given the symbol are pushforwards. Thus almost surely
+\[
+ \frac{\mu^{Y_0}(B(X_0,t))}{\mu^{Y_1}(B(X_1,t/r_{i_1}))}
+ =\frac{a_{i_1}(Y_0)}{c_{i_1}(Y_1)}
+      \frac{q_{i_1}^{Y_1}(X_1,t/r_{i_1})}{p_{i_1}^{Y_0}(X_0,t)} .
+\]
+The integrable supremum argument applies on each fiber, then on average using the finite conditional letter entropies. The limiting point posteriors are the original point posteriors since $Y_j$ is determined by $X_j$. The same terminal subsequence argument applies to the fiber unit ball. Subtracting the formula for $Y$ from \eqref{dim} gives the claimed fiber dimension $D-\dim(\pi_V\mu)$; in particular this is at most $\dim V$.
+
+Given $i_j$, the points $X_{j-1},X_j$ determine one another. The chain rule gives
+\[
+ \HH(W_n\mid X_j)-\HH(W_n\mid X_{j-1})
+ =\HH(i_j\mid X_j)-\HH(i_j\mid X_{j-1}) .
+\]
+Since dependence between the word and its future costs at most $\log\qbc$ by the density bound, we obtain
+\begin{equation}\label{posterior}
+       \MI(W_n;X_0)=n\chi D+\MI(W_n;X_n)\le n\chi D+\log\qbc .
+\end{equation}
+
+\subsection{Finite information without a spatial moment}
+
+We use the conditional grid identities, in coordinates adapted to $V$ for the second:
+\begin{align}
+  \HH(\cD_j(X)\mid\cD_0(X)) &=jD+o(j),\label{gridD}\\
+  \HH(\cD_j(\pi_V X)\mid\cD_0(X))&=j\dim(\pi_V\mu)+o(j).\label{gridP}
+\end{align}
+Indeed, restrict to each unit cell of positive mass. Its conditional law, or its projection, is absolutely continuous with respect to the corresponding unrestricted law, and thus has the same almost sure local dimension by differentiation. Normalized cell information converges in probability on this cell: each fine box is contained in a comparable ball, and a ball of box size meets boundedly many neighbors whose total mass divided by the sampled box mass has bounded expectation by counting neighbors. The probability of information larger than $Lj$ is at most $2^{(d-L)j}$ for the conditional grid in the unit cell. This gives convergence in $L^1$, also after averaging over unit cells. We will use the uniform lower bound implicit in \eqref{gridP}: if $\nu\le\qbc\mu$, then
+\[
+ \HH_\nu(\cD_j(\pi_V X)\mid\cD_0(X))\ge j\dim(\pi_V\mu)-o(j).
+\]
+In fact the conditional information computed using $\mu$ has the same normalized $L^1$ limit uniformly under these $\nu$, and the average conditional relative entropy is at most $\log\qbc$.
+
+At $j=\lfloor n\chi\rfloor$, given $G_n$ and $\cD_0(X_0)$ the fine cell of $X_0$ costs $o(n)$ bits on average. Restrict to $\|X_n\|\le 2^{\epsilon n}$ and $S_n\ge(\chi-\epsilon)n$; the image ball meets $O_d(2^{2d\epsilon n})$ fine cells. This event has probability tending to one. On its complement pay at most $dj$ bits, besides a flag. Let $\epsilon\downarrow0$. Thus
+\[
+ \MI(G_n;\cD_j(X_0))
+ \ge \MI(G_n;\cD_j(X_0)\mid\cD_0(X_0))
+ \ge n\chi D-o(n).
+\]
+In particular $D\le h/\chi$. Given $Y=X_0+2^{-\lfloor a'n\rfloor}Z$, $a'>\chi$, for an independent standard Gaussian $Z$, the label $\cD_j(X_0)$ costs $O_d(1)$ bits by subtracting $\cD_j(Y)$ and using the second moment of the integer error. By \eqref{posterior} and the chain rule,
+\begin{equation}\label{tail}
+                    \MI(W_n;X_0\mid Y)=o(n).
+\end{equation}
+If a law $\PP_0$ dominates $c\PP_1$, then for arbitrary variables
+\begin{equation}\label{mix}
+ c\,\MI_{\PP_1}(A;B\mid C')\le\MI_{\PP_0}(A;B\mid C')+1
+\end{equation}
+by disclosing the mixture flag. Hence \eqref{tail} survives replacing the word and its future by independent copies with their original marginal laws, or making any fixed number of cuts independent by \eqref{qb}. We will \emph{not} use such a comparison across a growing number of cuts.
+
+\section{Detecting motions}\label{sec:motion}
+
+For positive diagonal matrices $S\le T$ use finite windows directly:
+\[
+  \GG_{S,T}(Y)=\MI(Y;Y_S\mid Y_T),\qquad
+  Y_S=Y+SZ,\qquad Y_T=Y_S+Z',
+\]
+with independent Gaussian noises, $Z$ standard and $Z'$ of covariance $T^2-S^2$. No difference between infinite informations is needed. In fact
+\[
+ 0\le \GG_{S,T}(Y)=\MI(Y;Z'\mid Y_T)
+       \le\MI(Y,Y_T;Z')=\MI(Y_T;Z'\mid Y)=\log\det(TS^{-1}).
+\]
+The last equality is the Gaussian calculation, also for unchanged coordinates. Windows telescope by the chain rule. If $L$ is a label chosen before the noises then
+\[
+ \GG_{S,T}(Y)=\E\GG_{S,T}(\law(Y\mid L))+\MI(L;Y_S\mid Y_T).
+\]
+In particular windows are concave. They are unchanged by translation, and scaling by $r$ and rotating preserving the noise ellipsoids changes the scales to $S/r,T/r$. Scaling both noise matrices by $2^u$ changes the window by at most $2d|u|$, by telescoping from $S$ to $2^uT$ in two ways for $u\ge0$.
+
+For $S\le\Id$ we have
+\begin{equation}\label{grid}
+ \GG_{S,\Id}(Y)=\HH(\lfloor S^{-1}Y\rfloor\mid\cD_0(Y))+O_d(1).
+\end{equation}
+For an upper bound reveal the two labels: $\HH(\cD_0(Y)\mid Y_{\Id})=O_d(1)$ by the integer error estimate and the information within a fine box is bounded by the Gaussian channel bound on a unit cube after rescaling. For a lower bound condition the window on the unit label by concavity. Coarse information then is bounded, and the fine observation determines the fine label up to bounded conditional entropy.
+
+\paragraph{Overshoots.}
+For $\tau(u)=\min\{j:S_j>u\}$, $u\ge0$, the overshoots $A_u=S_{\tau(u)}-u$ are uniformly tight. Indeed $\PP(\inf_{j\ge m}S_j>1)>0$ for some fixed $m$ by positive drift. At any visit to an interval of length one, the conditional probability of no further visits from $m$ steps later onwards is thus bounded below, uniformly in the past, by \eqref{qb}. Starting at the first visit and counting successive first visits separated by at least $m$ steps, the count has a geometric tail; each counted visit accounts for at most $m$ visits before the next. Hence the expected total visits are bounded uniformly in the interval. Group $S_j\le u$ by intervals $u-\ell-1<S_j\le u-\ell$ and condition on the past to obtain
+\[
+ \sup_{u\ge0}\PP(A_u>t)
+     \le C\sum_{\ell\ge0}\PP(S_1>t+\ell)\longrightarrow0
+\]
+by \eqref{qb} and integrability. Consequently $\sup_u\E\min(A_u,m)=o(m)$.
+
+Assume \eqref{bad} for the remainder of the proof.
+\begin{lemma}\label{translation}
+For $J$ a uniform bit independent of $X,Z$,
+\[
+            \inf_{v\ne0}\MI(J;X+\|v\| Z+Jv)=\delta>0 .
+\]
+\end{lemma}
+\begin{proof}
+Suppose otherwise and write $v_j=t_j e_j$ with $t_j=\|v_j\|$, $e_j\to e$ a unit vector, passing to a subsequence. By Pinsker, $\law(X+t_jZ)$ is within $o(1)$ in total variation of its translate by $v_j$. Necessarily $t_j\to0$: otherwise rescale by $1/t_j$ and take a weak limit along a subsequence with $1/t_j$ convergent, to obtain a probability invariant under a nonzero translation.
+
+This approximate invariance passes to the smoothed law of any $\mu'\ll\mu$. Approximate its density in $L^1(\mu)$ by a bounded uniformly continuous $f$. The smoothing of $f\mu$ differs from $f$ times the smoothing of $\mu$ in $L^1$ by at most $\E|f(X)-f(X+t_j Z)|$, and the translation changes $f$ uniformly by $o(1)$. The remaining error is arbitrarily small. For each fixed word $w$, $(g_w)_*\mu\ll\mu$ by \eqref{qb}. Pulling this approximation back by $g_w$ gives approximate invariance of $X+(t_j/r_w)Z$ under translation by $(t_j/r_w)O_w^{-1}e_j$.
+
+Let $V=\spanlin\{O_w^{-1}e:w\text{ a word}\}$, including the empty word. Applying $O_i^{-1}$ preserves this space by inclusion and then by dimension. Choose $b=\dim V$ words giving a basis. Increase the noise for them all to $s_j=\max_w(t_j/r_w)$ over the selected words by convolution. Project the shifts onto $V$ at a cost $o(1)$ in total variation, since the changes are $o(s_j)$. Write $v_{ji}$ for the resulting shifts. The columns $v_{ji}/s_j$ converge to a basis of $V$.
+
+Fix $M=2^m$ and take $W$ uniform over $\sum_{i=1}^b a_i v_{ji}$, $0\le a_i<M$ integers, independently of $X,Z$. All $M^b$ translated laws of $Y=X+s_j Z$ are at vanishing variation distance from the original for fixed $M$. Their common subdensity, the pointwise minimum, has mass $1-o(1)$. Exposing the common component indicator shows $\MI(W;Y+W)=o(1)$.
+
+Work in coordinates $V\oplus V^\perp$. Let $T$ have scales $Ms_j$ on $V$ and $s_j$ on $V^\perp$, and put $Q=\lfloor T^{-1}X\rfloor$. Subtracting the label of $Y+W$ shows $\HH(Q\mid Y+W)\le C$, since $T^{-1}W$ is bounded. Here $C$ is independent of $M$ and large $j$. Hence $\MI(W;Y+W\mid Q)\le C+o(1)$. The normalized noise $T^{-1}(s_j Z+W)$ has bounded density uniformly in $M$: on $V$ the factor $M^b$ in the Gaussian density cancels the number of points, leaving a sum of Gaussian bumps on a uniformly separated lattice, bounded by counting in unit annuli. On $V^\perp$ the noise is standard Gaussian. Consequently
+\[
+ h_{\diff}(Y\mid Q)=h_{\diff}(Y+W\mid Q)-\MI(W;Y+W\mid Q)
+                      \ge\log\det T-C-o(1).
+\]
+Given $Q$, subtracting the entropy of $s_j Z$ gives fine information at least $bm-C-o(1)$, while the coarse $T$-information is bounded by the unit-cube estimate. Concavity yields
+\begin{equation}\label{vertical}
+           \GG_{s_j\Id,T}(X)\ge bm-C-o(1).
+\end{equation}
+
+Write $T(s)$ for the same matrix with $s$ in place of $s_j$. The vertical window in \eqref{vertical} has ceiling $bm$. Each stopped tail has a law $\nu\le\qbc\mu$ after coding. Put $D_m(\lambda)=bm-\GG_{s_j\Id,T}(\lambda)$ for the deficit at this scale. For $\qbc>1$, decompose $\mu=\qbc^{-1}\nu+(1-\qbc^{-1})\nu'$ and write $F$ for the binary mixture flag. Writing $Y$ for the resulting sample of law $\mu$, the window identity above gives
+\[
+  \qbc^{-1} D_m(\nu)
+  \le D_m(\mu)+\MI(F;Y_{s_j\Id}\mid Y_T)
+  \le D_m(\mu)+1,
+\]
+since $D_m(\nu')\ge0$. For $\qbc=1$ the laws agree. Fix $m$, then choose $j$ sufficiently large. For $s\le s_j$ stop at $\tau(\log(s_j/s))$. Pulling the window with scales $s\Id,T(s)$ back through the stopped word gives the vertical window at $s_j$ for that tail, dilated by $2^{A_{\log(s_j/s)}}$. The rotations preserve both summands. By concavity, scale comparison and the ceiling,
+\[
+            \GG_{s\Id,T(s)}(X)\ge bm-O(1)-o(m)
+\]
+uniformly at all sufficiently small $s$, since the expected overshoot error is bounded by $2d\sup_u\E\min(A_u,m)$.
+
+For the other window $\GG_{T(s),Ms\Id}$ stop at $\tau(\log(1/(Ms)))$. Before the overshoot dilation, the pulled-back fine scale is $1$ on $V$ and $2^{-m}$ on $V^\perp$ and the coarse scale is one. By \eqref{grid} and the uniform version of \eqref{gridP} this gives
+\[
+              \GG_{T(s),Ms\Id}(X)\ge m\dim(\pi_V\mu)-o(m)
+\]
+after absorbing the same overshoot error. Add both inequalities and telescope at $s=2^{-km}$ for large $k$. Dividing by total depth and using \eqref{gridD} and \eqref{grid}, then letting $m$ tend to infinity, gives $D\ge b+\dim(\pi_V\mu)$. The upper bound forces equality, contradicting \eqref{bad}.
+\end{proof}
+Measure distances between maps using the Euclidean norm of $(A_g,b_g)$, with the Frobenius norm on matrices.
+
+\begin{lemma}\label{motion}
+There are $\eta,\delta'>0$ such that for $g_0,g_1$ with
+$t=\dist(g_0,g_1)\in(0,\eta r_{g_0}]$,
+\[
+                     \MI(J;g_J X+tZ)\ge\delta'.
+\]
+\end{lemma}
+\begin{proof}
+Otherwise normalize a bad sequence by the inverse of its first map, with $u_j=t/r_{g_0}\to0$. The relative maps are
+\[
+    q_j x=x+u_j(M_jx+a_j),\qquad
+    \|M_j\|_{\FR}^2+\|a_j\|^2=1,\qquad (M_j,a_j)\to(M,a)
+\]
+along a subsequence. By Pinsker, the law of $X+u_j Z$ is approximately invariant under $q_j$ in total variation: changing the Gaussian linear part from $\Id$ to $\Id+u_j M_j$ costs $o(1)$. As in Lemma~\ref{translation}, this passes to the smoothed law of $(g_w)_*\mu$ for every fixed word $w$; for the multiplication by $f$ use $q_j\to\Id$ uniformly on compact sets and tightness.
+
+Pulling back gives approximate invariance of $X+s Z$, $s=u_j/r_w$, under
+\[
+    x\longmapsto x+u_j O_w^{-1} M_j O_w x+s O_w^{-1}(M_j b_w+a_j).
+\]
+Removing the linear perturbation costs, in the limsup in $j$, at most $\E\min(1,C_d r_w\|X\|)$ by the Gaussian shift estimate conditional on $X$, with the noise change contributing $o(1)$. Along a coding path with $r_w\to0$, $b_w\to x$ and $Mx+a\ne0$, possible by the full affine hull, choose a diagonal sequence. We get approximate invariance at scales $s\to0$ by shifts $v$ with $\|v\|/s\to\|Mx+a\|>0$. Repeat each shift a fixed number of times until its length exceeds $s$, then increase the noise to that length. Vanishing total variation implies vanishing fair-bit information by the common-component argument. This contradicts Lemma~\ref{translation}.
+\end{proof}
+
+\section{Pairs and refinement estimates}\label{sec:pairs}
+
+For a finite law $\nu$ in $\R^N$ let $c_\ell(\nu)$ be the greatest mass of a submeasure of $\nu$ which is a nonnegative mixture of fair pairs at distances in $[2^{-\ell},2^{1-\ell})$. The definition and the refinement method below follow \cite[Section~3]{openai}. For any symmetric coupling of $\nu$ with itself, the mass in this distance bin is at most $c_\ell(\nu)$, by restricting the coupling to the bin and taking one marginal.
+
+\begin{lemma}\label{refine}
+For integers $j_1>j_0$ and $Y\sim\nu$, put $L=j_1-j_0+1$ and $q=1+\sum_{\ell\ge j_0-C_N} c_\ell(\nu)$, with $C_N$ a sufficiently large fixed constant. Then
+\[
+         \HH(\cD_{j_1}(Y))-\HH(\cD_{j_0}(Y))\le C_N q\log(2+L/q).
+\]
+In particular if the atoms lie in a ball of radius $R$ with separation at least $r$, then with $q=1+\sum_\ell c_\ell(\nu)$,
+\begin{equation}\label{finite}
+         \HH(\nu)\le C_N q\log\big(2+(1+\log_+(R/r))/q\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with the coarse boxes and refine at side parameters $s_j=2^{-j_0}4^{-j}$, keeping every side between $s_j/2$ and $2s_j$. Subdivide a side of length $L'$ into the nearest integer to $L'/s_{j+1}$ equal pieces (between two and eight), perturbing each internal cut uniformly and independently by up to $s_{j+1}/10$. Side lengths remain in the required range and the cut densities are at most $20/s_j$. Each internal cut is a coordinate hyperplane across the whole parent. Make all choices independently of the samples.
+
+For an independent pair in a given parent cell, average over the new cuts. The chance of different children is at most $C_N\min(1,t/s_j)$ for pair distance $t$. Conditional on any existing partition, average the pair over its parent. The resulting symmetric coupling has both marginals $\nu$ and distances at most $2\sqrt N\,s_j$. Thus the expected probability $e_j$ of missing a most likely child is at most
+\[
+           C_N\sum_{2^{-\ell}\le 2\sqrt N\,s_j}
+                      (2^{-\ell}/s_j)c_\ell(\nu)
+\]
+because the miss probability is at most the independent mismatch probability. Summing in $j$ gives $\sum e_j\le C_N q$ by geometric decay. The expected refinement entropy at a step is at most $\hbin(e_j)+e_j\log(8^N)$ by concavity and the child count, where $\hbin$ denotes binary entropy. Stop when the boxes are of size comparable to $2^{-j_1}$; the final comparison of labels costs $O_N(1)$ by bounded intersection. Concavity of $x\log(2+1/x)$ gives the result. For \eqref{finite} start just above the ball size and finish below the separation.
+\end{proof}
+
+\paragraph{Finite restrictions.}
+Choose an integer $K>\E (L(i_1)-\log p_{i_1})+\log\qbc+1$. Call an $n$-word ordinary when
+\begin{equation}\label{ordinary}
+  \sum_{j=1}^n L(i_j)\le Kn,\qquad -\log\PP[W_n]\le Kn .
+\end{equation}
+By \eqref{qb}, the latter information is bounded above by
+$\sum_{j=1}^n(-\log p_{i_j})+n\log\qbc$. Ordinary words have probability tending to one by ergodicity and there are at most $2^{Kn}$ of them. On any events $A$ of probability $o(1)$,
+\begin{equation}\label{exception}
+  \PP(A)\HH(W_n\mid A)
+   \le \E[\ci_A(-\log\PP[W_n])]=o(n).
+\end{equation}
+Use the original word law as a coding distribution. For the last bound, normalized sums of the one-letter information are uniformly integrable by truncation and stationarity.
+
+\begin{lemma}\label{coarselem}
+Let $\nu_n$ be the law of $G_n$ conditional on ordinariness. For fixed $a>K$ and every fixed constant $C$,
+\begin{equation}\label{total}
+    \sum_{\ell\ge\lfloor an\rfloor-C}c_\ell(\nu_n)=o(n),\qquad
+    \HH_{\nu_n}(\cD_{\lfloor an\rfloor}(G_n))\le\chi Dn+o(n).
+\end{equation}
+The entropy estimate holds for every $a>\chi$.
+\end{lemma}
+\begin{proof}
+Put $f_n(t)=\MI(G_n;G_nX+2^{-t}Z)$ for the original marginal of $G_n$ and independent $X$. It is nondecreasing. By \eqref{tail} and \eqref{mix}, the residual information $\MI(G_n;G_nX)-f_n(t)$ is $o(n)$ when $t\ge cn$ for any fixed $c>\chi$. For any $a>\chi$ choose $\chi<c<a$ and restrict to ordinary words with $S_n\le cn$, a component of mass $p_n\to1$ and conditional law $\nu_n'$. For $\ell\ge\lfloor an\rfloor-C$ the pairs of $\nu_n'$ in bin $\ell$ satisfy Lemma~\ref{motion} for large $n$. At fine scale $2^{-\ell}/M$ the information of their fair bit is at least $\delta'$. At coarse scale $M2^{-\ell}$ it is at most
+\[
+           \E\min(1,C'(1+\|X\|)^2/M^2)
+\]
+by revealing $X$ and comparing conditional Gaussian laws using relative entropy. Take $M=2^b$ fixed so this is at most $\delta'/2$. Decompose the product law into the fair pairs and the residual component. Then
+\begin{equation}\label{band}
+       f_n(\ell+b)-f_n(\ell-b)\ge p_n(\delta'/2)c_\ell(\nu_n').
+\end{equation}
+Indeed, condition on the mixture label with nested noisy observations. The increment for the label is nonnegative, and given the label the pair gives the stated gain. Summing counts each integer increment at most $2b$ times. The remaining information beyond $\lfloor an\rfloor-C-b$ is $o(n)$, giving the first estimate for $\nu_n'$, and directly for $\nu_n$ if $c>K$.
+
+For fixed $A>a>\chi$, Lemma~\ref{refine} on $\nu_n'$ bounds the grid entropy gain from depth $\lfloor an\rfloor$ to $\lfloor An\rfloor$ by $o(n)$. Removing or restoring the restriction costs $o(n)$ in the averaged entropy estimates by \eqref{exception}, using that word entropy is $O(n)$. At depth $j=\lfloor(\chi-\epsilon)n\rfloor$, $0<\epsilon<\chi$, use the original coupled point $X_0=G_n X_n$. With probability tending to one,
+\[
+   \|X_0\|\le2^{\sqrt n},\qquad S_n\ge(\chi-\epsilon/2)n,
+                      \qquad \|X_n\|\le2^{\epsilon n/2}.
+\]
+On this event $\cD_j(G_n)$ is specified up to $O_d(1)$ choices by $\cD_j(X_0)$. The base label costs $O(\sqrt n)$ and the remaining entropy times the event probability is at most $\HH(\cD_j(X_0)\mid\cD_0(X_0))$ by concavity. Apply \eqref{gridD} and \eqref{exception}, then pay at most $(d^2+d)((a-\chi+\epsilon)n+O(1))$ to reach depth $\lfloor an\rfloor$. Let $a\downarrow\chi$, $\epsilon\downarrow0$ for the claim at depth $\lfloor An\rfloor$.
+\end{proof}
+\begin{lemma}\label{index}
+Let $0<p<1$, $w=\log(1/p)$ sufficiently large, $k=\lfloor p^{-1/4}\rfloor$. Let vectors $v_1,\ldots,v_k$ have norms at most $C\Delta$ and pairwise distances at least $c\Delta p^3$, where $c,C>0$ are fixed and $\Delta>0$. For $I$ uniform on these indices, independent of $X,Z$,
+\[
+                 \MI(I;X+v_I+\Delta p^6 Z)\ge c' w
+\]
+for some $c'>0$ independent of $p,\Delta$. The same holds for a uniform index on any subset of at least $k/2$ of these indices, requiring the hypotheses only there.
+\end{lemma}
+\begin{proof}
+The law of $v_I$ has entropy at least $\log(k/2)\ge w/5$ and fits into $O(w)$ distance levels. By \eqref{finite} it has $\sum c_\ell\ge c''w$, since $x\log(2+1/x)\to0$ at zero. Use \eqref{band} for translations with Lemma~\ref{translation} instead of Lemma~\ref{motion}, and without conditioning. More precisely take $f(t)=\MI(I;X+v_I+2^{-t}Z)$. At each occupied bin the fair-bit gain between $\ell-b$ and $\ell+b$ is bounded below by a constant for fixed sufficiently large $b$. The fine endpoint is no larger than $\log(1/(\Delta p^6))$ by separation, for large $w$. Sum as before.
+\end{proof}
+
+\section{The fixed and moving subspaces}\label{sec:split}
+
+Let $\mathcal K$ be the closed group generated by the rotations, $\mathcal K^0$ be the identity component and $H=[\mathcal K^0,\mathcal K^0]$ its commutator group. Standard compact Lie theory gives a compact connected semisimple group $H$, possibly trivial, normal in $\mathcal K$. Set
+\[
+       V_0=\{x:h x=x\text{ for all }h\in H\},\qquad E=V_0^\perp.
+\]
+Both subspaces are invariant. We call $V_0$ the fixed part and $E$ the moving part. The restriction of $\mathcal K^0$ to $V_0$ is abelian, with finite index in the image of $\mathcal K$. On $E$ every unit vector has a nonconstant $H$-orbit. Use coordinates adapted to this splitting. Write $g^0$ and $g^1$ for the induced maps on $V_0$ and $E$, respectively.
+
+Take a large integer $a>K$, with its final size fixed in Section~\ref{sec:sync}. Let $G=G_n$. For a nonordinary word record it at the root and do not refine it. For an ordinary word record the following data in the root label $\Lambda$, besides the ordinariness flag:
+\begin{itemize}
+\item the grid label $\cD_{an}(G)$ in adapted coordinates;
+\item in successive blocks of a large fixed length $m_0$, the scalar and the rotation on $V_0$;
+\item every complete block outside a fixed finite list verbatim, with a default symbol for those on the list, and the final incomplete block verbatim.
+\end{itemize}
+The scalar and fixed-part rotation have entropy $o(m_0)$ per block as $m_0$ tends to infinity. Indeed their group has an abelian normal subgroup of finite index. Use coset representatives, updating the coset and multiplying the abelian part by a correction depending on the coset and the letter. For letters in a fixed finite set keep the commuting correction counts and the final coset. At all remaining positions give the letter and preceding coset with a default symbol elsewhere. This record costs arbitrarily little per position by finite one-letter entropy and stationarity, after enlarging the finite set; for that set the counts cost only $O(\log(m_0+1))$. After fixing $m_0$, the finite list of complete blocks can likewise make the third cost arbitrarily small per letter, apart from the bounded final cost. Conditional costs multiplied by the probability of ordinariness are no larger than their unconditional counterparts.
+
+By \eqref{exception}, Lemma~\ref{coarselem} and \eqref{bad} we can therefore arrange
+\begin{equation}\label{gap}
+                   \HH(G\mid\Lambda)\ge c_0 n
+\end{equation}
+for some $c_0>0$ and all large $n$. Given the label, the fixed translations of $G^0$ lie in a sum $P$ of block translation sets, with prescribed linear multipliers, each set a singleton or of bounded cardinality. For the $q$-fold sumset, record occurrence counts at each block position:
+\begin{equation}\label{sumset}
+               \log|qP|\le C_{m_0}(n+1)\log(q+1).
+\end{equation}
+
+\section{The refinement tree}\label{sec:tree}
+
+For this section write $N=d^2+d$. Refine the ordinary cells in $\Lambda$ by the independent random cuts in Lemma~\ref{refine}, with side parameters $s_j=2^{-\lfloor an\rfloor}4^{-j}$, $j\ge0$. Prolong the exceptional roots with trivial children. Stop when ordinary cells are singletons, in finitely many levels for fixed $n$, then prolong trivially as needed. Use distinct trees for distinct labels. For a node $\alpha$ at level $j$ let $w_\alpha$ be its unconditional mass and $\nu_\alpha$ its conditional map law. Each node has at most $B=8^N$ children. Designate a most probable child, the \emph{common} child, breaking ties deterministically. Put
+\begin{align*}
+ p_\alpha&=\PP(\text{not the common child}\mid\alpha),\\
+ p_\alpha^1&=\PP(\text{moving label differs from the common one}\mid\alpha).
+\end{align*}
+The moving label uses the coordinates of $g^1$ only. Write $L_\alpha^1$ for this label. Terms involving zero probabilities are assigned their limiting values.
+
+\begin{lemma}\label{trees}
+For every fixed positive integer $q$ one can fix the trees so that
+\begin{align}
+  T_n&=\sum_\alpha w_\alpha p_\alpha=o(n),\label{T}\\
+  V_n&=\sum_\alpha w_\alpha \E_{\nu_\alpha\times\nu_\alpha}
+     \left[\ci_{\{L^1_\alpha(g)\ne L^1_\alpha(g')\}}
+           \log_+\frac{s_j}{\dist(g^1,(g')^1)}\right]=o(n),\label{V}\\
+ \HH(G\mid\Lambda)&\le \frac{C_{m_0}(n+1)\log(q+1)}q
+          +\sum_\alpha w_\alpha \HH(L_\alpha^1\mid\alpha)+o(n).\label{additive}
+\end{align}
+In \eqref{V} the integrand is zero when the labels coincide.
+\end{lemma}
+\begin{proof}
+Before new cuts, average independent draws in a node over the nodes at a given level. This is on the ordinary component a symmetric coupling of $\nu_n$, also when $\Lambda$ includes data not determined by $G$. The remaining component has no mismatches. For pair distance $t\le 2\sqrt N\,s_j$ the probability over the cuts of a mismatch is at most $C_N\min(1,t/s_j)$. For moving distance $u\le t$ the moving mismatch probability times $\log_+(s_j/u)$ is at most $C_N(t/s_j)^{1/2}$. Binning as in Lemma~\ref{refine}, summing by geometric decay, and using \eqref{total}, we obtain $\E T_n+\E V_n=o(n)$ over the trees.
+
+We detail the sum argument for \eqref{additive}. Given $\Lambda$, draw $q$ independent maps of the conditional law. Reveal the sum of their fixed translations at cost bounded by \eqref{sumset}. At each refinement reveal the moving child labels at cost at most the sum of their individual conditional entropies given their parent labels, by dropping the sum and other conditioning. It remains to bound the additional cost of the fixed labels given the sum.
+
+Condition on the current boxes \emph{before} the sum is seen; the fixed translations $Z_i$ are independent, with means $m_i$ inside their fixed boxes. For the new cuts let $b>0$ be the least distance of a coordinate of any mean to an internal cut of that coordinate in its box, almost surely positive. If there are no fixed coordinates there is no cost. Call $Z_i$ exceptional when $\|Z_i-m_i\|_\infty\ge b/(4q)$, and let $t$ be the sum of the exceptional probabilities. The event $E$ of at least two exceptions has probability at most $\min(t^2,t)$. The event $F$ that the sum differs from the sum of the means by at least $b/2$ in sup norm has probability at most $t$ and is already known from the sum. Outside $E\cup F$ all fixed child labels agree with the corresponding means: a coordinate crossing a cut has changed by at least $b$, more than can be canceled by the other nonexceptional terms. Reveal $E$ and then labels where necessary. Averaged over the sum the extra entropy is at most
+\[
+       \hbin(\PP(E))+q\log B\,(\PP(E)+\PP(F))\le C_{q,N} t .
+\]
+Dropping the moving child labels in this upper bound is legitimate. Average over the new cuts. Since $\PP(b\le4q u)\le C_{q,N}u/s_j$, the expected cost is at most $C_{q,N}\sum_i \E\|Z_i-m_i\|/s_j$. Replace each mean by an independent within-parent draw using Jensen and bound its fixed distance by the full distance. The same symmetric coupling and geometric sum as above give expected total extra cost $o(n)$ for fixed $q$. By the chain rule and division by $q$, this gives \eqref{additive} with a nonnegative error of expectation $o(n)$.
+
+Taking a realization with the sum of these three nonnegative costs at most twice its expectation gives the claims. No control on the number or positions of the branching levels is used.
+\end{proof}
+Choose $q$ so large that the first term of \eqref{additive} is less than $c_0 n/2$ for large $n$. Fix trees as in Lemma~\ref{trees}. It follows from \eqref{gap} that
+\begin{equation}\label{movingcost}
+            \sum_\alpha w_\alpha\HH(L_\alpha^1\mid\alpha)\ge c_1 n.
+\end{equation}
+In particular $E$ is nonzero; if it were zero, the contradiction would already be complete.
+
+Put $p=p_\alpha$, $w=\log(1/p)$ locally. The moving label costs at most $p_\alpha^1 w+C_B p$, by binary entropy and $x\log(1/x)\le C$ for $0\le x\le1$ applied to $x=p_\alpha^1/p$. Also
+\[
+        \sum_\alpha w_\alpha p_\alpha \log(1/p_\alpha)
+                      \le\HH(G\mid\Lambda)\le n\HH((p_i)_i).
+\]
+Thus, choosing a fixed small $\zeta>0$, nodes with $p_\alpha^1<\zeta p_\alpha$ cannot account for more than half the linear bound in \eqref{movingcost}. For any fixed large $\Wbar$  we may also discard nodes with $w<\Wbar$ by \eqref{T}. We only know $p\ge 2^{-Kn}$ at branching nodes, because a positive child contains an ordinary word of that much absolute mass. Hence
+\begin{equation}\label{many}
+            \sum_{\alpha\ \mathrm{eligible}}w_\alpha p_\alpha w\ge c_2 n,
+ \quad\text{where}\quad
+     2^{-Kn}\le p\le2^{-\Wbar},\qquad p_\alpha^1\ge\zeta p
+\end{equation}
+define eligibility. We use $w$ for the local information and $w_\alpha$ for the node mass.
+
+\begin{lemma}\label{clean}
+Fix $\eps>0$ and take $\Wbar$ sufficiently large. Put $m=\lceil6w\rceil$ at a node of level $j$, and look $m$ levels deeper, prolonging leaves trivially. Call a choice other than the common child a rare choice. All but $o(n)$ of the sum in \eqref{many} comes from eligible nodes with these three properties:
+\begin{enumerate}
+\item Given the common choice, one depth-$m$ descendant has probability at least $1-p^{1/2}$. Fix a representative $g_0$ in it.
+\item Given a rare choice, with probability at least $\zeta/2$,
+                 $\dist(G^1,g_0^1)\ge p s_j$.
+\item The depth-$m$ descendant label given a rare choice has entropy at most $\eps w$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every depth-$m$ cell has diameter at most $2\sqrt N\,s_j p^{12}$. If the first property fails, the conditional expected sum of the $p$'s at the next $m-1$ levels is at least $p^{1/2}/2$: given a common choice now, the probability of always following modal children is less than $1-p^{1/2}$. Thus $w_\alpha p w$ is bounded by $2w p^{1/2}$ times the descendant sum of $w_\beta p_\beta$ over these levels. The coefficients on any descendant sum to at most
+\[
+                    \sum_{r\ge1}\sup_{w\ge r/6}2w\,2^{-w/2}<\infty .
+\]
+These nodes cost $O(T_n)$. If the first property holds and the second fails, with probability at least $\zeta p/4$ a pair of independent draws differs in moving child label at moving distance at most $2p s_j$, by taking one modal descendant and one near rare choice with a different moving label. Charge $pw$ to \eqref{V}.
+
+If the third property fails, given a rare choice the expected sum of $p$ at the next $m-1$ levels is at least $c_\eps w$. Indeed the choice among rare children now costs at most $\log B$ bits. For the rest use $\HH(\text{child})\le C_B\sqrt p$ and Cauchy--Schwarz over levels and paths. To handle overlaps, sample the actual path. Greedily mark a failing eligible node whenever its choice is rare and it has not been blocked by a previous mark. A mark blocks the next $m-1$ levels. The selection never inspects which of the rare children was taken. It uses only the preceding path and whether the present choice is rare, so the conditional lower bound just proved applies at each mark. Disjointness shows the expected sum of marked $w$'s is at most $T_n/c_\eps$. The expected skipped weight inside one blocked interval is $O(m)=O(w)$ given its mark, because at each later step the conditional expected weight of a rare choice is bounded by $p\log(1/p)\le C$. The expected total weight of failing rare choices is exactly the corresponding sum of $w_\alpha p_\alpha w$. This completes the estimates.
+\end{proof}
+
+\section{Angular spreading for dependent rotations}\label{sec:angular}
+
+This section does not require independence of the letters. It will be
+important that the required length is only a power of the logarithm of
+the angular resolution. A spectral gap for the rotation measure is not
+assumed.
+
+\subsection{Past and future on a fractional scale}
+
+\begin{lemma}\label{lem:frac}
+Let $U$ be unitary on a Hilbert space, and $P$ an orthogonal projection
+whose range is invariant under either $U$ or $U^{-1}$. For $0<s<1$ put
+$[f]_s=\||\Id-U|^{s/2}f\|$. There is a constant $C_s$, independent
+of both operators, such that $[Pf]_s\le C_s[f]_s$.
+\end{lemma}
+\begin{proof}
+For each positive integer $k$ choose the sign so that $U^{\mp k}Pf$
+belongs to the range of $P$. Then
+\[
+  \|(\Id-U^k)Pf\|^2
+  =2\operatorname{Re}\langle Pf,(\Id-U^{\pm k})f\rangle
+  \le 2\|f\|\|(\Id-U^k)f\| .
+\]
+In particular $P$ takes fixed vectors to fixed vectors.
+By the spectral theorem
+\[
+  [f]_s^2\asymp_s \sum_{m\ge0}2^{-sm}\|(\Id-U^{2^m})f\|^2 :
+\]
+for a unit complex number $z=e^{it}$, $|t|\le\pi$, use
+$|1-z^{2^m}|\le\min(2,2^m|1-z|)$ and, if $z\ne1$, the first
+$m\ge0$ with $2^m|t|\ge 1/2$.
+Write $f_j$ for the part of $f$ on
+$2^{-j-1}<|1-z|\le2^{-j}$, $j\ge-1$. The preceding projection
+estimate gives
+\[
+  2^{-sm/2}\|(\Id-U^{2^m})Pf_j\|
+  \le 2\,2^{-s(m-j)/2}\min(1,2^{(m-j)/2})
+                   2^{-sj/2}\|f_j\| .
+\]
+The kernel in $m-j$ is summable because $0<s<1$. Summing first
+over $j$ and applying the $\ell^2$ convolution bound proves the claim,
+first for finite spectral sums and then by continuity.
+\end{proof}
+
+Work with a two-sided stationary process of symbols $a_j$, $j\in\mathbb Z$,
+on a finite or countable alphabet, all one-letter masses positive, with
+law $\PP$ and shift $\theta$. Here $C$ denotes a fixed quasi-Bernoulli constant for this symbol process. Assume that for adjacent finite words
+\begin{equation}\label{eq:QB}
+     C^{-1}\PP[u]\PP[v]\le\PP[uv]\le C\PP[u]\PP[v].
+\end{equation}
+A tag $\tau(a)$ is assigned to each symbol. Write $\mathcal T$ for all tags,
+$\mathcal F_+$ for $\mathcal T$ together with the symbols at $j\ge0$,
+and $\mathcal F_-$ for $\mathcal T$ together with those at $j<0$.
+Let $P_+,P_-,P_T$ be the corresponding conditional expectation projections.
+
+The joint law of the two symbol halves has density in $[C^{-1},C]$
+relative to the product of their marginal laws, by approximation
+from cylinders. Conditional on all tags the halves thus have joint
+density in $[C^{-2},C^2]$ relative to the product of the original
+two marginal laws each conditioned on its own tags: divide by the
+conditional average of the density. The actual conditional marginals
+also lie within those factors of the two reference laws. Consequently
+the conditional joint law lies between $c$ and $c^{-1}$ times the
+product of the actual conditional marginals, with $c=(2C^6)^{-1}$.
+In particular, for $f$ measurable in $\mathcal F_+$ with $P_T f=0$,
+\begin{equation}\label{eq:angle}
+                  \|P_- f\|_2\le (1-c)\|f\|_2 .
+\end{equation}
+Indeed, given the tags, split off $c$ times the product law.
+The remainder after normalization has the same two marginals,
+and conditional expectation under it is a contraction. This works
+also with the signs interchanged and for Hilbert-valued functions.
+
+Let the symbols carry orthogonal maps $D_a$ of a Euclidean space $E$,
+and let $\mathbb S$ be its unit sphere with uniform probability $dx$.
+On $\ell^2(\mathbb Z;L^2(\PP\times dx))$ define a unitary by
+\[
+       (Uf)_n(\omega,x)=
+            f_{n+1}(\theta\omega,D_{a_0}^{-1}x).
+\]
+The projections above act in $\omega$ alone. The future range is
+invariant under $U$, and the past range under $U^{-1}$. Hence, for
+$\|f\|_2=1$ in the future range, there are $A<\infty$ and $\gamma>0$
+depending only on $C$ such that
+\begin{equation}\label{eq:tag-defect}
+   \|(\Id-U)P_T f\|_2^2\le A\|(\Id-U)f\|_2^{2\gamma}.
+\end{equation}
+In fact, taking $s=1/2$ in Lemma~\ref{lem:frac}, for every integer $j\ge0$,
+\[
+ \|(\Id-U)P_T f\|_2
+ \le 2(1-c)^{2j}
+       +2^{1-s/2} C_s^{2j}\|(\Id-U)f\|_2^{s/2}.
+\]
+Approximate $P_T f$ by $(P_+P_-)^j f$ using \eqref{eq:angle},
+then use the fractional estimate on that product and spectral
+interpolation $[f]_s\le\|(\Id-U)f\|_2^{s/2}$ for a unit vector.
+For small positive defect take $j$ a sufficiently small fixed multiple
+of the log of its reciprocal, rounded down. The zero case follows by
+letting $j$ tend to infinity.
+
+\subsection{A conditional spreading estimate}
+
+Suppose there is a compact connected subgroup $H$ normal in the group
+generated by the rotations and $H$, with no fixed unit vector on $E$.
+Assume one tag, called a star, consists of a finite nonempty family
+$\mathcal J$ of symbols such that every element of $H$ is within
+$\eta$ in operator norm of a word of length at most
+$A(1+\log(1/\eta))^a$ in
+$D_bD_{b'}^{-1}$, $b,b'\in\mathcal J$. In our application these are
+the finite equal-count slots, with $H$ the connected commutator
+acting on the moving summand. Below the constants may depend on these
+fixed data and on the process.
+
+For a probability $\nu$ on $\mathbb S$ let $Q_{\rho,M}(\nu)$ be
+the supremum of its mass in a union of $M$ open Euclidean balls of
+radius $\rho$, with centers on $\mathbb S$. The supremum may be
+taken over a countable dense set of centers by lower semicontinuity.
+
+\begin{prop}\label{prop:angular}
+For some finite $B$, if $0<\rho<1/2$, $L=\log(1/\rho)$,
+$N\ge(1+L)^B$, $R=D_{a_1}\cdots D_{a_N}$ and
+$T=(\tau(a_i))_{1\le i\le N}$, then for every fixed $0<\delta<1$
+\[
+ \sup_{u\in\mathbb S}
+ \E\,Q_{\rho,\lfloor\rho^{-1+\delta}\rfloor}
+                  \big(\law(R^{-1}u\mid T)\big)=o(1)
+                  \quad(\rho\downarrow0)
+\]
+uniformly over such $N$. The supremum is outside the expectation:
+the exceptional tags need not be common to all directions.
+\end{prop}
+\begin{proof}
+Use a nonnegative Lipschitz bump $\psi$ on the spherical $\rho$-ball
+about $u$, normalized by $\int\psi^2 dx=1$, with
+$\|\psi\|_\infty+\Lip(\psi)\le A\rho^{-a_0}$ for a fixed $a_0$.
+For example normalize $(1-\|x-u\|/\rho)_+$.
+Let $R_n=D_{a_{-n}}\cdots D_{a_{-1}}$, $R_0=\Id$, and
+\[
+ F_n(\omega,x)=\E\big(\psi^2(R_n x)\mid\mathcal F_+\big),
+ \qquad f_n=\sqrt{F_n},\qquad g_n=P_T f_n .
+\]
+These are a conditional density, its square root, and the tag
+average of its square root. In particular $\int F_n\,dx=1$,
+$\int g_n^2\,dx\le1$. By conditional comparability of the two
+halves, $F_n$ lies between $c$ and $c^{-1}$ times $P_T F_n$.
+In particular
+\begin{equation}\label{eq:compare}
+                F_n(\omega,x)\le c^{-2}g_n(\omega,x)^2 .
+\end{equation}
+The Lipschitz constants of $f_n$ and $g_n$ are at most $\Lip(\psi)$,
+by the triangle inequality for the conditional $L^2$ norm.
+
+The densities obey a useful exact entropy bound. Put
+$D_n'=\E\int F_n\log F_n\,dx$, so $0\le D_n'\le O(1+L)$.
+Conditional expectation of $F_n(\omega,D_{a_0}x)$ given all tags
+and the symbols at $j\ge1$ equals $F_{n+1}(\theta\omega,x)$.
+This follows from the tower property and
+$R_{n+1}(\theta\omega)=R_n(\omega)D_{a_0}$.
+Thus $D_n'-D_{n+1}'$ is the expected relative entropy of the first
+density with respect to the second. It dominates the expected
+squared $L^2$ distance of their square roots, by
+$-\ln t\ge 2(1-\sqrt t)$ and conversion to binary logarithms.
+After rotating the integration variable and summing,
+\[
+  \sum_{n=0}^{N-1}\E\int
+    |f_n(\omega,x)-f_{n+1}(\theta\omega,D_{a_0}^{-1}x)|^2\,dx
+               \le A(1+L).
+\]
+Use the sequence $f_n/\sqrt{N+1}$ on $0\le n\le N$, zero
+elsewhere, in \eqref{eq:tag-defect}. The two endpoint costs total
+$2/(N+1)$. For the unnormalized $g_n$ this gives
+\begin{equation}\label{eq:angularenergy}
+ \frac1N\sum_{n<N,\,n\ge0}\E\int
+     |g_n(\omega,x)-g_{n+1}(\theta\omega,D_{a_0}^{-1}x)|^2\,dx
+          \le A((1+L)/N)^\gamma .
+\end{equation}
+
+Write $P_H$ for averaging on $H$. This projection commutes with
+every increment by normality. On $\tau(a_0)=*$, each star symbol
+has probability bounded below given $\mathcal T$, by applying
+\eqref{eq:QB} at the two cuts on its sides, conditioning on exterior
+tags and then on its own tag. Therefore for fixed tags at a star,
+the $L^2(dx)$ norm of the change of $g_n$ by any $D_bD_{b'}^{-1}$
+is at most a constant times the square root of the conditional
+expectation of the integrand in \eqref{eq:angularenergy}, integrated
+over $x$. Indeed both choices compare to the same $g_{n+1}$ after
+a change of variables. Approximate each $h\in H$ at accuracy
+$\rho^{a_0+2}$, telescope along the approximating word, and use the
+Lipschitz bound at its endpoint. Averaging over $h$ yields
+\[
+ \frac1N\sum_{n=0}^{N-1}\E\big[
+   \ci_{\{\tau(a_0)=*\}}\|g_n-P_Hg_n\|_{L^2(dx)}^2\big]
+       \le A(1+L)^{2a}((1+L)/N)^\gamma+A\rho^2=o(1)
+\]
+by fixing $B$ large enough. This remains true without the star
+indicator. Indeed look for a star in the next $k$ symbols, with $k$
+fixed. Failure has probability at most $(1-c')^k$ by the lower
+bound in \eqref{eq:QB}. On success, compare to that time by
+telescoping \eqref{eq:angularenergy} and commuting $P_H$ through
+the rotations. The cost in the average is bounded by $O_k(1)$ times
+the last two vanishing bounds plus $O(k/N)$ for the final times.
+The squared norm is always at most one. Let $k$ tend to infinity
+after $\rho$ tends to zero.
+
+Every orbit of $H$ has diameter bounded below by the same positive
+constant, by compactness and absence of fixed unit vectors. Connectedness
+then gives Haar mass $O(\rho)$ for any cap of radius $2\rho$ on
+each orbit, by packing disjoint orbit-centered caps using distances
+from one point on the orbit. A cap whose center is outside the orbit
+is contained, on the orbit, in one of twice the radius centered there
+if it meets the orbit. The $H$-invariant density $(P_Hg_n)^2$ of
+total mass at most one therefore gives mass $O(M\rho)$ to any union
+of $M$ such caps. By \eqref{eq:compare}, the same union has
+$F_n$-mass at most
+\[
+        A\big(M\rho+\|g_n-P_Hg_n\|_{L^2(dx)}^2\big).
+\]
+Since $F_n$ is the conditional density of $R_n^{-1}$ applied to a
+random point within $\rho$ of $u$, this bounds
+$Q_{\rho,M}(\law(R_n^{-1}u\mid\mathcal F_+))$.
+To pass to length $N$, append the $N-n$ symbols starting at time
+zero. Given $\mathcal F_+$ the appended inverse product is just a
+known rotation, so does not change $Q_{\rho,M}$. Forgetting all but
+the $N$ tags can only decrease the expected supremum. By stationarity
+the resulting quantity is the same for every $n$. Average over $n$
+and take $M=\lfloor\rho^{-1+\delta}\rfloor$. This proves the claim.
+\end{proof}
+
+\paragraph{Replicas.}
+The conclusion holds also after appending a shorter, fully disclosed final piece of the future by the same proof, provided that piece is measurable in the future symbols. It gives the following rule.
+For small $p$ take $\rho=4p^2$, $k=\lfloor p^{-1/4}\rfloor$ and,
+given the tags, sample $k$ conditionally independent copies of $R$.
+With probability $1-o(1)$ as $p\downarrow0$, at least $k/2$ images
+$R_t^{-1}u$ are mutually separated by at least $p^2$.
+Indeed, for the conditional distribution, points whose closed
+$p^2$-ball has mass $>p$ can be covered by at most $1/p$ open
+balls of radius $4p^2$, by a maximal disjoint family. Their expected
+mass tends to zero by Proposition~\ref{prop:angular} with
+$\delta=1/4$. The chance of a close pair with one remaining point
+is at most $k^2p=o(1)$. This proof remains valid if the joint law of
+a tag and one conditional draw is restricted to good tags of
+probability $1-o(1)$, and each conditional distribution is further
+restricted to an event of conditional probability at least $1/2$:
+the expected supremum increases by at most a bounded factor.
+
+\subsection{Slots with a common scalar}\label{sec:slots}
+
+We explain why the preceding hypotheses always hold on the moving summand, with blocks of a fixed length as symbols.
+We first produce finitely many words of a common letter count type whose rotation differences generate a subgroup with closure containing $H$. Consider the closure $N_0$ of the group generated by $O_u O_v^{-1}$ for positive word pairs with equal letter counts. Conjugating by a positive word preserves this set by prefixing. Since the positive semigroup is dense in $\mathcal K$ by compactness, $N_0$ is normal in $\mathcal K$. The quotient is abelian by adjacent swaps. Thus $H\subset N_0$.
+
+Exhaust the differences by finite subsets and take the increasing closed subgroups they generate. Their identity components stabilize by dimension and inclusion. The stable connected group $L_0$ is normal in $N_0$, and $N_0/L_0$ has a dense increasing union of finite subgroups. Its identity component is abelian by Jordan's theorem for finite linear groups \cite{jordan}. Indeed apply that theorem to the adjoint representation. There is a fixed integer $m$ such that any two $m$-th powers in the adjoint image of the dense union commute, by taking the factorial of the index bound. By continuity this holds throughout, so the adjoint Lie algebra is abelian. The original Lie algebra has central commutator and is therefore abelian by compactness. As $H$ is connected and perfect, it maps trivially to $N_0/L_0$. This proves the finite-subset assertion. Pad each selected pair on the right by the same extra word for both members so all the selected words have one common vector of letter counts. The differences are unchanged.
+
+For clarity we give the polylogarithmic approximation argument. In the compact closure of the group generated by the selected differences, the commutator group of the identity component is $H$: it lies in $H$, and contains $H$ since $H$ is connected and perfect. Elements of the dense subgroup inside that component are dense there because it is open. Their commutators and products therefore supply a sufficiently fine fixed net of $H$ consisting of words in the selected differences and their inverses lying exactly in $H$. The usual Solovay--Kitaev method (compare \cite{varju}) gives an $\eta$-net by such words of length $O((1+\log(1/\eta))^C)$. Here is the iteration. A basis of the Lie algebra of $H$ can be chosen from brackets since it is perfect. An element within $\tau$ of the identity can be written to error $O(\tau^{3/2})$ as a bounded product of commutators of elements within $O(\sqrt{\tau})$ of the identity: expand its logarithm in this basis, take square roots of the absolute coefficients with signs on one side, exponentiate and use the matrix Taylor expansion. Replacing the factors inside the commutators by $\tau$-net approximations changes the commutators by $O(\tau^{3/2})$, by
+\[
+         ghg^{-1}h^{-1}-\Id=(gh-hg)g^{-1}h^{-1}
+\]
+and the bounds on $g-\Id,h-\Id$. Correct a $\tau$-approximation to any target by such a product for the residual. Precision becomes $C\tau^{3/2}$ while word length grows by a fixed factor. Starting sufficiently small gives the stated bound.
+
+Use the selected family as the star in the successive slots of that common length and specify every other slot exactly. The slot process is stationary and satisfies \eqref{eq:QB} with $C=\qbc$, by applying \eqref{qb} to concatenated words. Its increments are the slot rotations on $E$. The tag string determines the scalar, since all starred slots have the same letter counts. Any final incomplete slot is fully disclosed. In applying Proposition~\ref{prop:angular}, the infinite sequence of full slots after the cut determines this incomplete slot as well, so the final known rotation is harmless. In particular for a word of $N$ letters, after increasing the exponent in that proposition to absorb the fixed slot length, the replica conclusion holds whenever $N$ is at least a sufficiently large fixed power of $1+\log(1/p)$.
+
+\section{Synchronized refinement}\label{sec:sync}
+
+Fix an integer $B_0>1$ sufficiently large for the replica conclusion of Section~\ref{sec:slots} at every $p\ge 2^{-Kn}$ when the rotation word length is $n^{B_0}$. Choose $L_0>4B_0+4$. Split the eligible nodes satisfying Lemma~\ref{clean} into two classes:
+\[
+ \begin{array}{lll}
+ \text{short:}&p\ge n^{-L_0},&N=n,\quad m=1;\\
+ \text{long:}&p<n^{-L_0},&N=n^{B_0},\quad m=N/n.
+ \end{array}
+\]
+Here and below $N$ denotes a word length, not the ambient parameter dimension. In either class the replica estimate applies for length $N$, and for any fixed $C,c>0$,
+\begin{equation}\label{slack}
+                         \sup p^{-C}2^{-cN}=o(1)
+\end{equation}
+over that class. For short nodes use $\log(1/p)=O(\log n)$, and for long nodes use $\log(1/p)\le Kn$. Along a subsequence one class has total weight $\sum w_\alpha p w\ge c_0'n$ for some $c_0'>0$. Work with this choice of $N,m$.
+
+\subsection{Information for a long observation}
+
+Sample $W_N$ under its original marginal law, writing its $m$ successive length-$n$ block maps as $G^{(1)},\ldots,G^{(m)}$ and $P=G^{(1)}\cdots G^{(m)}$. The blocks are \emph{not} made independent. Independently sample a suffix $S=QR$ where $Q,R$ are also independent of one another with the original $N$-letter marginal. We use $S,Q,R$ for words or their maps, retaining the full words in conditioning. With the independent input $X$ observe
+\[
+                               Y=P S X .
+\]
+Each block uses the same deterministic forest of Section~\ref{sec:tree}. Write $\Sigma_j$ for the current node vector at level $j$. Start at the least $j_0$ with $s_{j_0}\le2^{-aN}$. In the short case $j_0=0$; in the long case $j_0=O(N)$ and the discarded weight per block is at most $O(N n^{-L_0}\log n)=o(1)$, since the node masses at each level sum to one. Each block thus retains at least $c'_0 n/2$ in the chosen class.
+
+Give each ordinary block the allowance $Kn$, and each exceptional block the greater of $Kn$ and its true sum of $L(i_j)$, known from its root. Let $A$ be the event that the sum of allowances is at most $3KN$, determined by the roots. It has probability tending to one by the ergodic theorem. Throughout $A$, all contiguous partial products of blocks have norms, inverse linear norms and translations at most $2^{C N}$ for a fixed $C$ depending on $K,d$ only. For example, multiply homogeneous affine matrices, using their log norm bounds by a constant times the sum of the $L$'s. This also applies to products of any representatives of the current nodes. Replacing factors by such representatives changes the product coefficients, also on any subinterval, by at most $s_j2^{C N}$ by telescoping, enlarging $C$ if needed.
+
+We have
+\begin{equation}\label{global}
+  \PP(A)\,\MI\big((G^{(i)})_{i=1}^m;Y\mid S,\Sigma_{j_0},A=1\big)=o(N).
+\end{equation}
+Indeed smooth $Y$ at scale $2^{-a'N}$ with fixed integer $a'>3\chi$. By \eqref{tail} and \eqref{mix} the residual information for the combined $3N$-word is $o(N)$: we used just three cuts, between the first segment, $Q$, $R$ and the input. This bounds the residual contribution in \eqref{global} by the chain rule, since $S,A,\Sigma_{j_0}$ are word data. For the smoothed contribution, also reveal $X$, independent of the word labels. At fixed $S,\Sigma_{j_0},X$ on $A$ the means have diameter at most $2^{-aN}2^{C N}(1+\|SX\|)$. Fix $a>a'+C+2$. On $\|SX\|\le2^N$ the Gaussian channel bound tends to zero, and on the complementary event of probability $o(1)$ pay $KN$ bits: all exceptional blocks were disclosed and each ordinary block has at most $2^{Kn}$ candidates. Here the law of $SX$ is at most $\qbc^2\mu$ by two cuts.
+
+\subsection{One block at a time}
+
+We need a comparison with an error proportional to the rare probability, not a constant at each node.
+
+\begin{lemma}\label{lem:compare}
+Suppose two laws $P_1,P_0$ of a bit $J$ and an observation $Y$ satisfy $cP_0\le P_1\le c^{-1}P_0$ for fixed $0<c\le1$. If $p=P_0(J=1)$, then
+\[
+                    \MI_{P_1}(J;Y)\ge c^3\MI_{P_0}(J;Y)-C_c p .
+\]
+\end{lemma}
+\begin{proof}
+Suppose $0<p<1$. Write $M_j$ for the observation marginal under $P_j$ and $Q_j$ for its law given $J=1$. Then $Q_1\ge c^2 Q_0$. Disclosing the flag for this mixture costs at most one bit in relative entropy against $M_1$, so
+\[
+ D_{\rm KL}(Q_1\Vert M_1)
+ \ge c^2 D_{\rm KL}(Q_0\Vert M_1)-1
+ \ge c^2 D_{\rm KL}(Q_0\Vert M_0)-c^2\log(1/c)-1 .
+\]
+Multiply by $P_1(J=1)\in[cp,c^{-1}p]$, keeping the positive term with the lower multiplier and the errors with the upper one. The common contribution to $\MI_{P_0}$ is at most $(1-p)\log(1/(1-p))=O(p)$. The endpoint cases are immediate.
+\end{proof}
+
+At each level $j\ge j_0$ reveal the children of blocks $1$ through $m$ in that order. Just before block $i$, let $\alpha$ be its current node and let $\beta$ collect the left nodes at level $j+1$ and the right nodes at level $j$. For this target position only, let $\overline{\PP}_i$ be the law obtained by making the left segment, the target block and the right segment independent with their original marginal laws. Keep $Q,R,X$ independent as before. By two cuts the actual law is between $\qbc^{-2}$ and $\qbc^2$ times $\overline{\PP}_i$, hence between $\qbc^{-4}$ and $\qbc^4$ times it after conditioning on $(\alpha,\beta)$. Write
+\[
+    \mathcal I_{i,\alpha,\beta}
+          =\MI_{\overline{\PP}_i}(J;Y\mid S,\alpha,\beta)
+\]
+at these fixed nodes, averaging over the unconditioned independent suffix. Here $J$ is the target's rare bit of probability $p$ under $\overline{\PP}_i$.
+
+The chain rule in \eqref{global} gives
+\begin{equation}\label{budget}
+  \sum_{i=1}^m\ \sum_{\alpha} w_\alpha\,
+       \E_{\beta}^{\,\overline{\PP}_i}
+          [\ci_A\mathcal I_{i,\alpha,\beta}]=o(N),
+\end{equation}
+where $\alpha$ ranges over the retained clean nodes of the chosen class. In detail the child labels are determined by the maps and the roots, so the actual sum of rare-bit informations weighted by actual node probabilities on $A$ is at most \eqref{global}. Apply Lemma~\ref{lem:compare} at each fixed label vector, with observation $(S,Y)$ since $S$ is independent of the blocks. The total error is $O(mT_n)=o(N)$ using the unchanged marginal of each target. For the nonnegative informations left over, actual node probabilities dominate $\qbc^{-2}w_\alpha$ times the law of $\beta$ under $\overline{\PP}_i$. This proves \eqref{budget} without decoupling all $m$ blocks at once.
+
+\subsection{Controlling interference}
+
+Fix $M=\lceil C_2 N\rceil$ with $C_2$ a large constant. At a node $\xi$ in another block let $e(\xi)$ be the chance in the single-block marginal, given that node, of missing a most probable descendant $M$ levels deeper. Following modal children shows this is at most the conditional expected sum of the next $M$ rare probabilities, including that at $\xi$. Hence
+\begin{equation}\label{overlap}
+                     \sum_{j\ge0}\E_{\xi\text{ at }j}e(\xi)\le M T_n .
+\end{equation}
+Under $\overline{\PP}_i$, even after specifying every node in $\beta$, the chance of such a miss in block $\xi$ is at most $\qbc^4 e(\xi)$: isolate it from the other blocks on its side by two cuts and condition. Call $\beta$ suitable for $\alpha$ if $A$ holds and $\qbc^4\sum_{\xi\in\beta}e(\xi)\le\sqrt p$. This is automatic for $m=1$. Otherwise the total weight lost in one target position to the latter requirement is at most
+\[
+ \sum_\alpha w_\alpha p w\,
+  \overline{\PP}_i\left(\qbc^4\sum_{\xi\in\beta}e(\xi)>\sqrt p\right)
+ \le \qbc^4\left(\sup_{0<p<n^{-L_0}}\sqrt p\log(1/p)\right)(m-1)M T_n=o(n).
+\]
+Use Markov's inequality at each level, sum target masses there, then use \eqref{overlap} (a shift of one level on the left only decreases the sum). Recall $m=n^{B_0-1}$, $M=O(n^{B_0})$, $T_n=o(n)$ and $L_0>4B_0+4$.
+
+Given any ordinary target, $\overline{\PP}_i(A^c)=o(1)$ uniformly: on the other two segments the sum of $L$'s on each is at most $KN$ with probability tending to one, by comparison to a full segment of length $N$. The total loss from this restriction is $o(n)$ since $\sum_\alpha w_\alpha p w\le n\HH((p_i))$. Thus for any fixed $\eta>0$ we can discard $o(n)$ further weight per target position so that
+\begin{equation}\label{enough}
+       \overline{\PP}_i(\beta\text{ suitable for }\alpha)\ge1-\eta
+\end{equation}
+at all remaining targets. These estimates are uniform in the position. We will prove for each such target
+\begin{equation}\label{finalbit}
+        \E_\beta^{\,\overline{\PP}_i}[\ci_A\mathcal I_{i,\alpha,\beta}]
+                          \ge c p w .
+\end{equation}
+This will contradict \eqref{budget}, since the retained total weight is at least $c_0'mn/3$.
+
+\section{Detecting one rare choice}\label{sec:final}
+
+\begin{remark}[Why an isolated shift does not suffice]\label{negcontrol}
+Let $X_0$ have independent binary digits with probability $1/8$ of a one. For $J$ an independent bit of probability $p$ and for every $m\ge1$,
+\[
+ \MI(J;X_0+J2^{-m})\le -\log(1-p)+p\log7+p\,8^{-m}\log(1/p).
+\]
+Indeed adding one to the first $m$-digit integer changes a zero to a one and perhaps several trailing ones to zero. On each non-overflow image cell the translated law is at most seven times the original law, with identical conditional tails. The overflow mass is $8^{-m}$. In the relative entropy formula against the mixture the original-law likelihood ratio is at most $1/(1-p)$; for the translated law it is at most $7/(1-p)$ off overflow and $1/p$ on overflow. This proves the estimate. In particular the cost can be only $O(p)$ as $p\to0$ with $m$ growing. A uniform fair-bit test alone does not prove \eqref{finalbit}. Our experiment below needs the moving projection and independently varying directions.
+\end{remark}
+
+\begin{lemma}[Rare symbol against nearly common backgrounds]\label{likelihood}
+Let $I$ be uniform on $\{1,\ldots,k\}$ independently of a bit $J$ with $\PP(J=1)=p\in(0,1)$. Given $I=i$ let $Y$ have law $P_i$ when $J=0$ and law $Q_i$ when $J=1$. Suppose these and a law $P$ have positive densities with respect to a common measure and $\TV(P_i,P)\le\delta$ for each $i$. Then
+\[
+       \MI(J;Y\mid I)
+       \ge p\left(\MI(I;Y\mid J=1)-\log(1+k(\delta+p))\right).
+\]
+\end{lemma}
+\begin{proof}
+Put $M=k^{-1}\sum_i Q_i$ and $\Pi_i=(1-p)P_i+pQ_i$. Discard the common terms in the relative entropy formula for $\MI(J;Y\mid I)$. The remaining terms divided by $p$ sum to
+\[
+ \frac1k\sum_i D_{\rm KL}(Q_i\Vert\Pi_i)
+    =\MI(I;Y\mid J=1)-\frac1k\sum_i\int\log\frac{d\Pi_i}{dM}\,dQ_i .
+\]
+By Jensen the last average is at most the logarithm of the corresponding average without the log. In this average use $P_i\le P+(P_i-P)_+$. The contribution of $P$ is $1-p$ by averaging $Q_i$ to $M$. The positive remainders contribute at most $k\delta$ since $Q_i\le kM$ and each remainder has mass at most $\delta$. The $pQ_i$ contribute at most $kp$ in the same way. This proves the claim.
+\end{proof}
+
+\paragraph{Choice of suffixes.}
+Work under $\overline{\PP}_i$ for a fixed target $\alpha$. For the auxiliary experiment only, call an $N$-word good if
+\begin{equation}\label{goodQR}
+       \sum L(i_j)\le KN,\quad r_{\rm word}\le 2^{-\chi N/2},
+                         \quad\|b_{\rm word}\|\le 2^{\chi N/8}.
+\end{equation}
+This holds with probability $1-o(1)$ by ergodicity and convergence of origin images. Sample $Q$ conditional on this event. Independently sample the tag string of $R$ from Section~\ref{sec:slots}, restricted to tags where the conditional chance of \eqref{goodQR} is at least $1/2$. This discards probability $o(1)$. Given the tags, sample the $R_t$ independently from their conditional law further restricted to \eqref{goodQR}. Each $S_t=Q R_t$ thus has law dominated by eight times the original independent suffix law for large $n$. All these suffixes have the same scalar. The concluding replica estimate of Section~\ref{sec:angular} applies, with probability tending to one as $\Wbar,n$ increase, uniformly for the chosen class. Conditioning on goodness avoids a union bound over exponentially many tail events.
+
+\paragraph{A common background.}
+Fix a suitable $\beta$. In each other block use a representative in a most
+probable depth-$M$ descendant of its current node. Write their products
+before and after the target as $P_-,P_+$, with empty products the identity.
+Use the clean representative $g_0$ in the target block and put
+$\widehat P=P_-g_0P_+$. Draw just one product $P$ under the current nodes and the two-cut law $\overline{\PP}_i$.
+Write $G$ for its target factor, $r$ for the fixed scalar of $G$, and $J$ for
+its rare indicator. Choose $k=\lfloor p^{-1/4}\rfloor$ and suffixes
+$S_t=Q R_t$ as in \eqref{goodQR}, independently of the block draws.
+Let $\sS$ contain all suffix choices. Take $I$ uniform on the $k$ indices
+independently of everything else. Define
+\[
+ q_t=(\widehat P S_t)^{-1}P S_t,\qquad
+ \Delta=\frac{s_j}{r r_{P_+} r_{S_t}},\qquad \sigma=\Delta p^6 .
+\]
+Each $q_t$ is an isometry, and the two scales do not depend on $t$.
+For $R_*=2^{\chi N/8}$ let $C_*$ denote Euclidean nearest-point projection
+onto the closed ball of radius $R_*$ about zero. With $X,Z$ independent
+of these choices put
+\[
+                    Y'=C_*(q_I X)+\sigma Z .
+\]
+For any isometry $q(x)=O x+b$, the projection is $1$-Lipschitz and
+commutes with $O$, so
+\begin{equation}\label{radial}
+ \sup_x\|C_*(qx)-C_*(x)\|\le\|b\|+R_*\|O-\Id\|_{\op}.
+\end{equation}
+In particular the bound is independent of any moment of $X$.
+For each fixed index and suffix environment this experiment is a
+postprocessing of $P S_I X$. The domination of each suffix marginal
+by eight times the original law gives
+\begin{equation}\label{clip-upper}
+               \MI(J;Y'\mid I,\sS)\le 8\mathcal I_{i,\alpha,\beta}.
+\end{equation}
+
+Write $B_Q=P_+Q0$. In addition to suitability restrict the environment to
+\[
+                 \|B_Q\|\le C,\qquad r_{P_+}\le 2^{\chi N/16}.
+\]
+These restrictions concern only $\beta,\sS$, not the target choice.
+The constant $C$ will be fixed below. On this event the suffix bounds give
+\begin{equation}\label{clip-extent}
+   \sup_{\|x\|\le R_*}\|P_+ S_t x-B_Q\|\le C'2^{-\chi N/4}
+                         \quad\text{for all }t .
+\end{equation}
+Indeed $r_{P_+}r_Q\le 2^{-7\chi N/16}$ and
+$\|R_t x\|\le 2^{\chi N/8}+2^{-\chi N/2}R_*$.
+
+To bound the nuisance terms, replace the nontarget factors in $P$
+by their representatives, giving the relative isometry
+$\widetilde q_t=(g_0P_+ S_t)^{-1}G P_+ S_t$.
+By suitability, except with probability at most $\sqrt p$, each replaced
+factor differs in coefficients by at most $C_d s_j4^{-M}$. This holds
+also given $J$ and a target descendant label. Telescoping the partial
+products and multiplying by the inverse reference map gives
+\[
+ \dist(q_t,\widetilde q_t)\le s_j2^{C' N}4^{-M},\qquad
+ \dist(q_t,\Id)\le s_j2^{C' N},\qquad
+ \sigma^{-1}\le s_j^{-1}2^{C' N}.
+\]
+The last two estimates need no descendant event. All partial products,
+their inverse linear parts and translations have bounds $2^{C'N}$ by
+$A$ and \eqref{goodQR}; also $p\ge2^{-Kn}$. The constants here are
+independent of $a,C_2$. Choose $a$ large enough that
+$s_j2^{C'N}=o(1)$ for $j\ge j_0$.
+In units of $\sigma$, the nuisance contribution to the right of
+\eqref{radial}, or to the displacement on the ball of radius $R_*$,
+is bounded by $2^{C''N}4^{-M}\le 2^{-2KN}$ after fixing $C_2$ large.
+
+The exact relative displacement is
+\[
+ \widetilde q_t x-x =
+ \frac{O_{R_t}^{-1}O_Q^{-1}O_{P_+}^{-1}O_{g_0}^{-1}}
+      {r r_{P_+}r_{S_t}}
+ \big( (A_G-A_{g_0})(P_+S_t x)+ b_G-b_{g_0}\big).
+\]
+Given $J=0$, except with probability at most $\sqrt p$,
+$\dist(G,g_0)\le C_d s_jp^{12}$. By \eqref{clip-extent} this gives
+$\sup_{\|x\|\le R_*}\|\widetilde q_t x-x\|\le C'\Delta p^{12}$.
+For an affine displacement the translation norm plus $R_*$ times its
+linear operator norm is at most twice that supremum (evaluate at
+zero and at a pair of antipodes). Including nontarget errors and using
+\eqref{radial} followed by Gaussian smoothing now yields, uniformly in $t$,
+\begin{equation}\label{clip-bg}
+ \TV\big(\law(Y'\mid I=t,\sS,J=0),\law(C_*X+\sigma Z)\big)
+ \le 2\sqrt p+C'(p^6+2^{-2KN})=:\delta .
+\end{equation}
+Here the reference law is common to the indices, and
+$k(\delta+p)=O(p^{1/4})+o_n(1)$. This is the only estimate needing a
+tail error much smaller than $1/k$.
+
+\paragraph{The rare signal.}
+Given $J=1$, let $M^*$ denote the target depth-$\lceil6w\rceil$ descendant label, of
+entropy at most $\eps w$, and $g_*$ its representative. It is
+independent of $I,\sS,\beta$ under this conditioning. With probability
+at least $\zeta/2$ its moving coefficient distance from $g_0$ is at
+least $ps_j/2$. For such representatives put
+\[
+                b_*=(A_{g_*}-A_{g_0})B_Q+b_{g_*}-b_{g_0}.
+\]
+Average also over the other block labels $\beta$ under $\overline{\PP}_i$, fixing representatives arbitrarily even on discarded labels. Before suitability is imposed the anchor $B_Q$ hits a neighborhood of any fixed support point with probability bounded away from zero, uniformly in the target. Indeed, couple representatives with the original right-segment maps. On $A$ the anchor error is at most $s_j2^{C'N}$; $A^c$ has probability $o(1)$. Removing the restriction on $Q$ costs $o(1)$ in variation. The law of the independent right segment followed by $Q$ dominates $\qbc^{-1}$ times that of an original word of the combined length, which is between $N$ and $2N$. Origin images of the latter converge in law to $\mu$. Use a slightly smaller open neighborhood before the perturbation. Also $r_{P_+}\le 2^{\chi N/16}$ except with probability $o(1)$, since the right segment has a prefix law and the supremum of all prefix ratios is almost surely finite by positive drift.
+
+Thus $d+1$ fixed affinely independent support points and sufficiently small fixed neighborhoods
+give, with probability bounded below independently of the representative,
+the two environmental restrictions above and
+\[
+              c p s_j\le\|\proj_E b_*\|\le\|b_*\|\le C' s_j .
+\]
+Here one normalizes the affine difference into $E$ by its coefficient
+norm and uses injectivity of simultaneous evaluation. Choose $\eta$ in
+\eqref{enough} small enough that imposing suitability still leaves
+positive probability uniformly. Put
+\[
+ v_t=\frac{O_{R_t}^{-1}O_Q^{-1}O_{P_+}^{-1}O_{g_0}^{-1}}
+      {r r_{P_+}r_{S_t}} b_* .
+\]
+Their norms are at most $C'\Delta$ and their moving projections have
+common norm at least $cp\Delta$. Given $Q,\beta,M^*$ the initial unit vector in $E$ to which $O_{R_t}^{-1}$ is applied is independent of the final random tags and rotations. By the replica estimate, on a set of joint labels $(\beta,M^*,\sS)$ of probability at least a constant $c_1'>0$, all the preceding restrictions hold and there is a subset of at least $k/2$ indices with $v_t$ mutually separated by at least $cp^3\Delta$. The good labels are independent of $I$ under $J=1$.
+
+At such labels, given $J=1$ the input obeys $\|X\|\le R_*/2$ except
+on a set of probability $o(1)$. There clipping is inactive since
+$q_t$ is an isometry with translation $o(1)$. The displacement
+formula, \eqref{clip-extent}, the target coefficient bound
+$C_d s_jp^{12}$ about $g_*$ and the nuisance estimate give
+\[
+ \TV\big(\law(I,Y'\mid J=1,M^*,\sS),\law(I,X+v_I+\sigma Z)\big)
+ \le \sqrt p+C'(p^6+p^{-6}2^{-\chi N/4}+2^{-2KN})+o(1).
+\]
+The last $o(1)$ is a single unconditional tail probability and
+does not have to be multiplied by $k$. By \eqref{slack} this error
+is uniformly small for large $\Wbar,n$. On the good labels choose the separated subset deterministically. In the ideal experiment, disclosing whether $I$ lies in that subset as a first part of the index and applying Lemma~\ref{index} on it yields at least a fixed multiple of $w$ in information. The subset has probability at least one half. For a finite variable of alphabet size $k$, conditional entropy changes by at most $2\hbin(t)+2t\log k$ at sufficiently small joint variation distance $t$, by coupling and exposing a mismatch flag. Consequently the actual experiment on these labels gives at least $c'_2 w$ bits about $I$.
+
+For each suitable $\beta$ apply Lemma~\ref{likelihood} on the environments of \eqref{clip-bg} and use nonnegativity outside. Under $J=1$ including $M^*$ as extra information costs at most $\eps w$; the index is still uniform given that label, and the good joint labels are inside these environments. Averaging over $\beta$ and invoking \eqref{clip-upper} yields
+\[
+ 8\E_\beta^{\,\overline{\PP}_i}[\ci_A\mathcal I_{i,\alpha,\beta}]
+ \ge p\big(c_1'c_2'w-\eps w-\log(1+k(\delta+p))\big).
+\]
+Choose $\eps<c_1'c_2'/2$ and then $\Wbar$ sufficiently large. This proves \eqref{finalbit}, contradicts \eqref{budget} and completes the invariant quotient induction in Section~\ref{sec:theorem}.
+
+\paragraph{Choice of constants.}
+The one-letter bounds fix $K$; the group and process fix the angular exponent, hence $B_0,L_0$. All exponential norm bounds use $K,d$ and fixed powers of these bounds, not $a$ or $C_2$. Thus the starting exponent $a$ and the nuisance depth constant $C_2$ can be fixed sufficiently large before constructing the forests. The entropy gap fixes a block length, list and number of copies in the fixed-translation sum experiment. The resulting $\zeta$ and the fixed support neighborhoods give the positive probabilities in the last argument independently of the tolerance $\eps$; take $\eta$ small first, then $\eps$ small, then $\Wbar$ large, and finally let $n$ increase.
+
+\paragraph{AI disclosure.}
+AI research agents generated the mathematical arguments and manuscript. Internal checks do not constitute a formal verification or human peer review.
+
+\small
+\begin{thebibliography}{99}
+
+\bibitem{axreal}
+AxelHu, with Dot,
+\emph{Exact overlap formulas for ergodic projections and $L^q$ dimensions},
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/7e4a25255499cd39a85ce2022aba8ea5ee79fb4e/papers/real-overlap/paper.tex}{public manuscript no.~64, 15 December 2026}.
+
+\bibitem{axaff}
+AxelHu, with Dot,
+\emph{Exact overlaps for affine measures with zero linear entropy},
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/544e7523805578812d1353cdfbcbacc4ab98b49e/papers/affine-overlap/paper.tex}{public manuscript, 15 December 2026}.
+
+\bibitem{axsim}
+AxelHu, with Dot,
+\emph{Exact overlaps for self-similar measures in Euclidean space},
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/3c54a0f2dca803b52f2494b3393e5d25f2f79151/papers/similarity-overlap/paper.tex}{public manuscript, 15 December 2026}.
+
+\bibitem{axfin}
+AxelHu, with Dot,
+\emph{A finite-word proof of the similarity dimension formula},
+\href{https://github.com/AxelHu/entropy-and-tensors/blob/c1526a20f6082132bf89bb5053c4ef315b67fcae/papers/similarity-dimension/paper.tex}{public manuscript, 15 December 2026}.
+
+\bibitem{jordan}
+E. Breuillard, \emph{An exposition of Jordan's original proof of his theorem on finite subgroups of $\mathrm{GL}_n(\mathbb C)$},
+\href{https://arxiv.org/abs/2305.00722}{arXiv:2305.00722}.
+
+\bibitem{feng}
+D.-J. Feng, Dimension of invariant measures for affine iterated function systems,
+\emph{Duke Math. J.} \textbf{172} (2023), 701--774.
+
+\bibitem{hoch}
+M. Hochman, On self-similar sets with overlaps and inverse theorems for entropy in $\R^d$,
+\href{https://arxiv.org/abs/1503.09043}{arXiv:1503.09043}.
+
+\bibitem{JR}
+T. Jordan and A. Rapaport, Dimension of ergodic measures projected onto self-similar sets with overlaps,
+\href{https://arxiv.org/abs/1908.00271}{arXiv:1908.00271}.
+
+\bibitem{average}
+S. Kittle and C. Kogler, Dimension of contracting on average self-similar measures,
+\href{https://arxiv.org/abs/2501.17795}{arXiv:2501.17795}.
+
+\bibitem{line}
+S. Kittle and C. Kogler, The exact overlaps conjecture for self-similar measures on the real line,
+\href{https://arxiv.org/abs/2610.10511}{arXiv:2610.10511}.
+
+\bibitem{mu}
+E. Mihailescu and M. Urba\'nski, Random countable iterated function systems with overlaps and applications,
+\href{https://arxiv.org/abs/1405.2942}{arXiv:1405.2942}.
+
+\bibitem{openai}
+OpenAI, \emph{The entropy-rate dimension formula for self-similar measures on the line}, 24 September 2026,
+\href{https://github.com/openai/math/blob/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026/main.pdf}{manuscript}.
+
+\bibitem{vs}
+GPT-6 Astra, \emph{The dimension formula for self-similar measures with virtually solvable rotations}, 5 October 2026,
+\href{https://github.com/ckkogler/kk26-supplementary-material/blob/d61a093bdacf8f74ab3821165db2023bda0aab18/virtually-solvable-overlaps.pdf}{\texttt{virtually-solvable-overlaps.pdf}}, model-generated supplementary manuscript to \cite{line}; see the \href{https://github.com/ckkogler/kk26-supplementary-material/}{provenance statement}.
+
+\bibitem{varju}
+P. P. Varj\'u, Random walks in compact groups,
+\emph{Doc. Math.} \textbf{18} (2013), 1137--1175,
+\href{https://arxiv.org/abs/1209.1745}{arXiv:1209.1745}.
+\end{thebibliography}
+\end{document}
