@@ -1,0 +1,899 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Infinite entropy in a smooth outer billiard with one flat point}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\title{Infinite entropy in a smooth outer billiard with one flat point}
+\author{Jaime Nistal}
+\date{}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\hh}{h_{\rm top}}
+\newcommand{\sig}{\sigma}
+\begin{document}
+\maketitle
+\begin{abstract}
+A strictly convex planar table with $C^\infty$ boundary and just one
+point of vanishing curvature can have infinite outer billiard entropy
+in every neighborhood of a four-periodic orbit. In fact there are
+compact invariant sets in these neighborhoods supporting ergodic
+probabilities of infinite entropy. Almost every trajectory for each
+such probability avoids the flat contact altogether, the largest and smallest
+singular values of the derivative grow and decay respectively
+at superexponential rates, and a set of Hausdorff
+dimension zero carries full mass. The construction
+also gives uniformly hyperbolic sets of arbitrarily large entropy, and
+entropy tending to infinity along positive-curvature analytic
+approximations. We can implant the example at prescribed periodic
+orbits. For Hausdorff-generic strictly convex tables with $C^1$
+boundary, every neighborhood of every periodic orbit contains a
+compact invariant set of infinite topological entropy. For each
+$m\ge3$, infinitely many primitive cycles shadow $m$ laps of the
+prescribed orbit. The main device is to prescribe a scalar reflection
+error on a regular arc: after eliminating the intervening contacts,
+the interaction between successive errors is much flatter than the
+errors themselves.
+\end{abstract}
+
+\section{Statement}
+For a compact strictly convex body $K\subset\R^2$ with smooth boundary,
+the outer billiard $F$ is the homeomorphism of the exterior obtained
+by reflecting a point in its oriented tangency point; the convention
+is fixed below. Strict convexity here means absence of boundary
+segments, and a flat point means one of zero curvature. Entropies
+will only be taken on compact sets away from the boundary. If $U$ is
+open, put
+\[
+ \mathfrak h(K;U)=
+ \sup\{\hh(F|_X):X\subset U\setminus K\ \text{compact},\ F X=X\}
+\]
+with the empty supremum taken to be zero. Use natural logarithms.
+
+\begin{theorem}\label{thm}
+For every integer $p\ge1$ there is a strictly convex $K$ with
+$C^\infty$ boundary, invariant under rotation by $2\pi/p$, with
+positive curvature except at precisely $p$ points. Its outer billiard
+has a periodic orbit $\mathcal O$ of least period $4p$ with the
+following properties in every open neighborhood $U$ of $\mathcal O$.
+\begin{enumerate}
+\item There is a compact invariant set in $U$ carrying an ergodic
+invariant probability of infinite entropy. Almost every orbit for
+this probability has no flat contact, in either time direction,
+and satisfies
+\[
+    \lim_{m\to\pm\infty} |m|^{-1}\log\|D F^m(z)\|=+\infty .
+\]
+A set of Hausdorff dimension zero has full probability.
+\item On compact uniformly hyperbolic invariant sets in $U$,
+the entropy is unbounded. In fact the $4p$-step return near
+one point of $\mathcal O$ contains full shifts of arbitrarily large
+finite size, and these can be chosen to shadow $\mathcal O$ at every
+time to any prescribed accuracy.
+\item As smooth strictly convex bodies $K'$ tend to $K$ in Hausdorff
+distance,
+$\mathfrak h(K';U)\to\infty$. This applies in particular along
+real-analytic positive-curvature approximations converging in
+$C^\infty$.
+\end{enumerate}
+\end{theorem}
+
+The cases $p=1$ and $p=2$ give respectively one flat point and
+a centrally symmetric example. For a smooth table of positive
+curvature the map is smooth on the exterior, so on each compact
+invariant set it is Lipschitz and has finite entropy. We recall
+in Section~6 why in this case even $\mathfrak h(K;\R^2)$ is finite.
+Thus one flat point is both sufficient and minimal. In
+Section~\ref{sec:marked} we remove the need for a specially
+chosen cycle: one may start with any once-winding cycle of length
+at least four and preserve its vertices and contacts exactly.
+Section~\ref{split:sec} uses a complex variation through multiple
+laps to extend the generic result to \emph{every} periodic orbit,
+including those with repeated contacts and those of period three.
+The generic conclusion concerns topological entropy, not the
+existence of an infinite-entropy probability. Compare generic
+infinite entropy in ambient map spaces \cite{Y,FHT}, which
+does not give genericity among outer billiards, and Sorrentino's
+unbounded-orbit theorem for generic centrally symmetric tables
+\cite{S}, which concerns a different phenomenon.
+
+Genin \cite{G} proved nonzero Lyapunov exponents almost everywhere
+in a positive-area invariant region of an outer billiard built from
+hyperbolic arcs and corners. Our measures are constructed symbolically;
+we make no assertion on the entropy of area. Here the table itself
+is smooth, not necessarily the exterior map at tangencies of zero
+curvature. Our method is related to the anti-integrable limit
+\cite[\S4]{BT}: a weakly coupled system of equations is solved close
+to chosen zeros at each site. A difficulty here is that the
+one-site zeros accumulate and their slopes vanish rapidly, so
+that the uniform local inverse bounds used in the standard
+infinite-graph setup are not available in the original coordinates. A flat
+contact, two circular arcs and an inverse problem for one regular
+arc will produce a single table on which the coupling is small
+enough at \emph{all} the required scales.
+
+\section{Reflection equations}
+Write $n_\theta=(\cos\theta,\sin\theta)$ and
+$\tau_\theta=(-\sin\theta,\cos\theta)$. In terms of the support
+function $h$ and support point $P$, we use
+\[
+ P(\theta)=h(\theta)n_\theta+h'(\theta)\tau_\theta,\qquad
+ F(P(\theta)+s\tau_\theta)=P(\theta)-s\tau_\theta\quad(s>0).
+\]
+The support function is $C^1$ even at flat contacts, by uniqueness
+and continuity of the support point. The two tangent rays from each
+exterior point determine the forward and inverse maps continuously.
+
+Consider a sequence of lifted contact angles $\theta_i$ with
+$d_i=\pi+\theta_{i+1}-\theta_i\in(0,\pi)$. Write
+$h_i=h(\theta_i)$ and similarly for $h'_i$. The consecutive tangent
+intersections $z_i,z_{i+1}$ are on either side of $P(\theta_i)$,
+at the following distances, as is seen by taking scalar products
+with the neighboring normals:
+\[
+ s_i^-=h_{i-1}\csc d_{i-1}+h_i\cot d_{i-1}-h'_i,\qquad
+ s_i^+=h_{i+1}\csc d_i+h_i\cot d_i+h'_i.
+\]
+Here $z_i=P(\theta_i)+s_i^-\tau_{\theta_i}$ and
+$z_{i+1}=P(\theta_i)-s_i^+\tau_{\theta_i}$. The distances are
+positive by strict support at distinct normals. Thus the necessary
+and sufficient equations for an orbit are
+\begin{equation}\label{E}
+ E_i=2h'_i+h_{i+1}\csc d_i-h_{i-1}\csc d_{i-1}
+             +h_i(\cot d_i-\cot d_{i-1})=0 .
+\end{equation}
+Crucially, $h'$ occurs only at the current site.
+
+Fix
+\[
+ a=\frac{\pi}{2p},\qquad D=\pi-a,\qquad
+ c=\frac{1}{1-\cos D}\in(1/2,1].
+\]
+The reference angles are $\theta_i^0=-ia$. At each,
+$h_i=1,\ h'_i=0$, giving the orbit $\mathcal O$ at the successive
+vertices of the regular circumscribed $4p$-gon. Its distance from
+$K$ is positive, since the vertices lie on two different supports.
+The types at indices $4l,4l+1,4l+2,4l+3$ are respectively
+$A,C,B,C$. Neighboring sites are distinct, even when $p=1$.
+In angular deviations from this solution the partial derivatives
+of $E_i$ with respect to either neighboring deviation are $-c$,
+using $\csc D\cot D+\csc^2 D=c$. The central derivative at a regular
+site is $2h''_i+2c$. At site $A$ a different coordinate is needed.
+
+\section{The four arcs}
+At every $C$ prescribe $h=1$ on a neighborhood. At $A$ use signed
+arclength $s$ and the local arc
+\[
+ \theta(s)=\theta_A^0+\psi(s),\qquad
+ \psi(s)=\operatorname{sgn}(s)e^{-1/|s|^{\nu_\pm}},\qquad
+ P(s)=n_{\theta_A^0}+\int_0^s\tau_{\theta(t)}\,dt ,
+\]
+where $\psi(0)=0$ and the powers $\nu_+$ for $s>0$ and $\nu_-$
+for $s<0$ can be chosen independently in $\{4,8\}$, using the
+same pair at every rotational copy. This arc is smooth with
+curvature $\psi'(s)$
+positive except at $s=0$. Write
+\[
+ H(s)=P(s)\cdot n_{\theta(s)},\qquad
+ Q(s)=P(s)\cdot\tau_{\theta(s)} .
+\]
+These are the support and its angular derivative. Indeed
+$H'=Q\psi'$, $Q'=1-H\psi'$; the angular derivative extends across
+zero by continuity. In particular $Q'(0)=1$, whereas for some
+$C_0,b>0$ and all sufficiently small nonzero $s$,
+\begin{equation}\label{flat}
+ |\psi|+|\psi'|+|H-1|+|H'|\le C_0 e^{-b/|s|^4}.
+\end{equation}
+Indeed on either side the factor from differentiating the
+exponential is at most $8|s|^{-9}$ for $|s|<1$, absorbed by
+halving the constant in the exponent, and $H'=Q\psi'$ with
+bounded $Q$. Thus the same bounds work for the four choices.
+
+We prescribe $B$ by solving for a support $h_B(x)$, with $x$ the
+angular deviation. First consider a $B$ site with adjacent $A$
+sites at arclengths $s,t$ (two indices away on either side). Set
+$h_B(x)=u$ temporarily. The two intervening $C$ equations solve
+separately for their angular deviations
+\[
+ v_-=V_-(s,x,u),\qquad v_+=V_+(t,x,u).
+\]
+Indeed \eqref{E} at each $C$ is analytic in its central deviation,
+$x,u$ and the neighboring $A$ data $(\psi,H)$, with derivative
+$2c$ in the central deviation at the reference configuration.
+The implicit solutions are analytic in $(\psi,H,x,u)$ and smooth
+as functions of $(s,x,u)$ or $(t,x,u)$. They vanish at $(0,0,1)$
+and have $x$ derivative $1/2$ there, at fixed $u$. Moreover their
+partial derivative in the arclength argument $s$ is
+\begin{equation}\label{vder}
+ \psi'(s)(1/2+o(1))
+\end{equation}
+as the data tend to the reference values, since $H'=Q\psi'$,
+$Q(0)=0$ and the partial in $\psi$ is $1/2$ at the reference.
+The same holds for $t$.
+
+With $s=t=0$, the remaining equation at $B$ has left side
+$2h'_B(x)+L(x,h_B(x))$, where
+\begin{align*}
+ L(x,u)={}&\csc(D+v_+-x)-\csc(D+x-v_-)\\
+         &+u\{\cot(D+v_+-x)-\cot(D+x-v_-)\},\qquad
+ v_\pm=V_\pm(0,x,u).
+\end{align*}
+Thus $L(0,1)=0$ and $L_x(0,1)=2c-2c/2=c$. Solve the smooth
+initial value problem
+\begin{equation}\label{ode}
+ 2h'_B(x)+L(x,h_B(x))=g(x),\quad h_B(0)=1,\qquad
+ g(x)=
+ \begin{cases}e^{-1/x^2}\sin(1/x)&x\ne0,\\0&x=0.\end{cases}
+\end{equation}
+Then $h'_B(0)=0$ and $h_B(0)+h''_B(0)=1-c/2>0$. Consequently
+$h_B$ is the support of a smooth positive-curvature arc: use
+$P=h_B n+h'_B\tau$, with derivative $(h_B+h_B'')\tau$.
+
+\paragraph{Completion.}
+These local arcs extend to a closed smooth strictly convex curve.
+Here are details to avoid any assumption on global supports.
+Keep sufficiently short pieces and join their endpoints in
+increasing angular order. On each remaining angular gap prescribe
+$P'(\theta)=\rho(\theta)\tau_\theta$ with $\rho$ positive and smooth.
+The required displacement lies strictly inside the cone of the
+gap tangents: in the limit of vanishing pieces this displacement
+is the integral of $\tau_\theta$ between the two central angles,
+whose difference is $a<\pi$. Take a positive preliminary $\rho$
+agreeing with the given radii near the two endpoints of the gap,
+but with arbitrarily small integral (use short cutoffs and a small
+positive background). The endpoint radii are finite on the retained
+ends, not at the middle flat point. Two nonnegative smooth bumps
+supported in the open gap, with integrals against $\tau_\theta$
+strictly bracketing the remaining displacement in direction,
+can now be added with positive coefficients to realize it exactly.
+Repeat the joins by rotation. This gives a closed smooth regular
+curve in arclength with tangent angle strictly increasing through
+one full turn. Projection onto each normal increases and then
+decreases up to cyclic choice of starting point, with unique
+maximum at its prescribed contact. This proves strict convexity
+and verifies the supports. The points $n_{\theta_i^0}$ ensure
+that the origin is interior.
+
+\section{Elimination and coding}
+Denote the $B$ deviations by $x_l$ at indices $4l+2$, and the
+$A$ arclengths by $s_l$ at indices $4l$. Substitute the solutions
+at $C$ above with $u=h_B(x_l)$. Then $E_{4l}$ depends only on
+$(x_{l-1},s_l,x_l)$. Its three partials at zero are
+$(-c/2,2,-c/2)$ by \eqref{E}, \eqref{flat}, $Q'(0)=1$
+and $h'_B(0)=0$. In particular,
+\[
+ s_l=S(x_{l-1},x_l),\qquad
+ S(0,0)=0,\qquad DS(0,0)=(c/4,c/4)
+\]
+is the unique small smooth solution. It is positive for small
+positive arguments. All the $C$ and $A$ equations are now satisfied.
+The $B$ equations become exactly
+\begin{equation}\label{red}
+ g(x_l)+R(x_{l-1},x_l,x_{l+1})=0,\qquad
+ |R|+\|DR\|\le C_1\exp(-b_1/r^4)
+\end{equation}
+for small $r=\max(|x_{l-1}|,|x_l|,|x_{l+1}|)>0$ and some
+$C_1,b_1>0$. In fact $R$ is the change in the $B$ equation from
+the choice $s_l=s_{l+1}=0$ in \eqref{ode}; through $V_\pm$
+it depends on these two arclengths only via $(\psi,H)$.
+Use $|S|\le C r$, bounded first derivatives of $S$, \eqref{flat}
+and smooth dependence before substitution. There is no unsuppressed
+term from $Q$ in $R$.
+
+For integers $j$ large put
+\[
+ a_j=(\pi j)^{-1},\qquad I_j=[a_j-\epsilon a_j^3,a_j+\epsilon a_j^3],
+ \qquad \epsilon=1/100,\qquad n(j)=\lfloor\log_2 j\rfloor .
+\]
+The $I_j$ are disjoint. On $I_j$ the derivative
+\[
+ g'(x)=e^{-1/x^2}x^{-2}\big(2\sin(1/x)/x-\cos(1/x)\big)
+\]
+has constant sign and magnitude at least
+$c_0 a_j^{-2} e^{-1/a_j^2}$ with $c_0>0$ uniform. Indeed
+$|1/x-j\pi|\le 2\epsilon a_j$ and
+$|1/x^2-1/a_j^2|\le 5\epsilon$ there for large $j$.
+The values of $g$ at the two ends have opposite signs and
+magnitude at least $c_0\epsilon a_j e^{-1/a_j^2}$.
+
+Fix a sufficiently large integer $N$. Take bi-infinite words in the
+alphabet $j\ge 2^N$ subject only to
+\begin{equation}\label{adj}
+ |n(j_{l+1})-n(j_l)|\le1 .
+\end{equation}
+On $\prod_l I_{j_l}$, with the sup metric, use the map
+\[
+ (\mathcal T x)_l=
+ (g|_{I_{j_l}})^{-1}\big(-R(x_{l-1},x_l,x_{l+1})\big).
+\]
+For the triple at $l$, $r\le5a_{j_l}$ by \eqref{adj}. Hence the
+bounds in \eqref{red} are smaller than half the endpoint bound
+and smaller than an arbitrarily small fixed fraction of the
+derivative lower bound by increasing $N$; this uses the power
+four versus two in the exponentials. Thus the map takes each
+coordinate into the interior of its interval and is a contraction,
+say with constant $1/2$ (use the sum norm on the partials).
+Completeness gives a unique solution for every word. All estimates
+hold with the same $N$ for every word.
+
+Add a symbol $\infty$ by one-point compactification and allow only
+$\infty$ next to it. The resulting shift space $\Sigma_N$ is compact:
+any finite symbol has finitely many possible neighbors. The new
+constant word is assigned the zero solution. The map from words to
+solutions is continuous in the product topologies: in any coordinate
+tending to $\infty$ the whole interval tends to zero, and otherwise
+the label is eventually fixed. Coordinatewise subsequential limits
+solve the limiting equations and are unique.
+
+Take as initial orbit point $z_2$, the intersection of the first
+$C$ tangent with the following $B$ tangent. It is a continuous
+function of the word, by the substitutions and the transverse
+tangents. It determines the word because the entire oriented
+orbit, including the contact normals, is unique and the $I_j$
+are disjoint and avoid zero. This is therefore a homeomorphism
+onto a compact set $Y$. If $\mathcal R$ denotes rotation by
+$2\pi/p$, then
+\[
+           G=\mathcal R F^4\ \text{on }Y
+         \quad\text{is conjugate to the shift }\sig\text{ on }\Sigma_N .
+\]
+Indeed four reflections advance one block and rotation restores
+its chart, including its orientation. The return $F^{4p}=G^p$
+on $Y$ corresponds to $\sig^p$ since rotation commutes with $F$.
+The sets $F^iY$, $0\le i<4p$, lie in disjoint neighborhoods of
+the respective vertices and their union $X$ is compact invariant.
+Taking $N$ larger puts $X$ in any prescribed $U$. In fact every
+point of $Y$ follows the corresponding vertex of $\mathcal O$
+within an arbitrarily prescribed tolerance for all integer times.
+
+\section{Infinite entropy and hyperbolicity}
+We first produce one ergodic probability, not a mixture of
+finite-alphabet examples. On levels $n\ge N$ take the stationary
+Markov chain with probabilities $\pi_n=C/n^2$ and transitions
+\[
+ P(n,n+1)=\frac{\pi_{n+1}}{4\pi_n},\qquad
+ P(n,n-1)=\frac14\ (n>N),
+\]
+putting the remaining probability on $n$. Given the levels choose
+independently at each time a uniform symbol among the $2^n$ symbols
+of that level. This stationary process satisfies \eqref{adj} and
+is mixing. Indeed detailed balance holds, and the self-adjoint
+transition operator on $\ell^2(\pi)$ has spectrum in $[0,1]$
+by laziness ($2P-I$ is stochastic and contractive). Its only fixed
+functions are constants, by the sum of squared differences along
+edges. Thus $P^k$ converges strongly to projection onto constants
+by the spectral theorem, giving mixing first on cylinder events
+by the Markov property and then in general. Independent symbol
+choices preserve this mixing by conditioning on the level sequence.
+
+The entropy of a length-$m$ block for the finite partition keeping
+all labels of levels $\le L$ and lumping higher levels together
+is at least
+\[
+ m\sum_{n=N}^L \pi_n n\log 2 ,
+\]
+by conditioning on all levels. This proves infinite entropy,
+also for $\sig^p$, for which one can simply observe every $p$th
+symbol. Push the probability to $Y$ and average its translates
+over the $4p$ disjoint sheets of $X$. This gives an ergodic
+$F$-invariant probability since the return to $Y$ is ergodic
+and the sheets cycle. The same block estimates on the return,
+using the partition on $Y$ and a single extra atom off $Y$,
+give infinite entropy for $F$ as well (recording a return block
+of length $m$ takes at most $4pm$ original steps and the first
+sheet has mass $1/(4p)$). Almost surely all labels are finite,
+so all $A$ arclengths are positive and every contact is regular.
+
+On a fixed level $n$ the shift is full on $2^n$ symbols. Its $p$th
+power is a full shift on $2^{np}$ symbols by grouping consecutive
+$p$-tuples. Hence on the corresponding invariant union of sheets
+the entropy of $F$ is at least $n(\log 2)/4$.
+
+To check uniform hyperbolicity there, all contacts lie on smooth
+positive-curvature arcs away from their ends, by compactness at
+fixed $n$. Use $(x_{l-1},x_l)$ as local coordinates for the
+orbit point at the $B$ site $l$. Indeed the preceding $C$ angle
+has nonzero derivative in $x_{l-1}$ by \eqref{vder} and
+$S_1>0$, and the two consecutive tangent angles give smooth
+local coordinates at their intersection. For the latter assertion,
+the derivatives of the supporting-line equations in their angles
+are the nonzero signed tangent distances and the normals are
+independent. The coordinate changes are uniformly nonsingular
+on this fixed compact subsystem; the same local eliminations
+apply to neighboring finite orbit segments.
+
+The tangent vectors in these coordinates satisfy
+\[
+ \alpha_l\xi_{l-1}+\beta_l\xi_l+\gamma_l\xi_{l+1}=0
+\]
+by differentiating \eqref{red}. Both outer coefficients are nonzero:
+each is a product of a neighboring derivative in \eqref{E} at
+$B$ (near $-c$), an arclength derivative \eqref{vder} and a
+positive partial of $S$. Increasing $N$ at the outset gives
+$|\beta_l|\ge4(|\alpha_l|+|\gamma_l|)$ by the derivative bounds
+used for contraction. In the forward cone
+$|\xi_{l-1}|\le|\xi_l|$, the sup norm expands by at least four
+and the image lies in the interior cone for nonzero vectors.
+The slope $t=\xi_{l-1}/\xi_l$ maps to
+$-\gamma_l/(\beta_l+\alpha_l t)$, with derivative bounded by
+$1/9$ in absolute value. The inverse has the same properties in
+the opposite cone. Intersecting nested images from the past
+and future gives continuous transverse unstable and stable
+lines with uniform exponential estimates. This proves
+hyperbolicity for $G$, hence for $F^{4p}$ on the section and
+for $F$ on the invariant union by transporting through the
+finitely many intermediate steps.
+
+\paragraph{Regular trajectories and singular values.}
+We prove the claimed two-sided growth of the largest singular
+value, without assuming logarithmic integrability. Work first along
+a trajectory with finite labels and
+write $n_l=n(j_l)$. The same tangent recurrence applies on each
+finite segment. On the forward cone, \eqref{red} and the lower bound
+for $|g'|$ give, after increasing $N$,
+\[
+ \frac{|\xi_{l+1}|}{|\xi_l|}
+    \ge\frac{|\beta_l|-|\alpha_l|}{|\gamma_l|}
+    \ge \exp(c_2\,16^{n_l}) .
+\]
+Indeed $\log|\beta_l|\ge-C4^{n_l}$ and
+$\log|\gamma_l|\le-c_3\,16^{n_l}$ for some $c_2,c_3>0$.
+There is no loss from degenerating coordinates at the segment
+ends. At its first $B$ site choose $(\xi_{l-1},\xi_l)=(0,1)$,
+producing a physical vector of uniformly bounded norm since the
+forward chart from the two deviations to the tangent intersection
+is smooth even at zero. At its final $B$ site, the physical norm is
+at least a fixed multiple of the absolute angular component:
+differentiating $z\cdot n_\theta=h(\theta)$ gives
+$|\delta\theta|\le\|\delta z\|/s^-$ and $s^-$ is bounded away
+from zero. Thus on every segment between $B$ sites the logarithm
+of the forward derivative norm is at least
+$c_2\sum_l16^{n_l}-O(1)$ over the intervening blocks.
+The inverse norm on the same segment is identical, since each
+regular reflection has derivative
+$-\id-2(\rho/s^-)\tau_\theta\otimes n_\theta$,
+of determinant one, with $\rho$ the local radius of curvature.
+An arbitrary segment endpoint can be compared with a neighboring
+$B$ site using only bounded regular factors and their inverses.
+Use the preceding $B$ up to and including the point about to
+reflect at $A$, and the following $B$ after that reflection.
+Only the regular $B,C$ reflections are used in these shifts.
+Forward and backward ergodic
+averages of $16^{n_l}$ diverge almost surely by applying the
+ergodic theorem to its truncations, since each block takes four steps. The
+determinant-one property gives the reciprocal
+rate for the smaller singular value.
+
+\paragraph{A zero-dimensional carrier.}
+In fact the same measure gives full mass to a set of Hausdorff
+dimension zero. This statement concerns a full-measure set, not
+the dimension of the entire compact support.
+For the level chain, starting at $i<M$, the expected time to hit
+$M$ is at most
+\[
+  \sum_{j=N}^{M-1}
+  \frac{\sum_{k=N}^j\pi_k}{\pi_jP(j,j+1)}=O(M^3).
+\]
+Indeed the hitting time has finite mean by a fixed positive
+chance to reach $M$ in $M$ steps from any lower state;
+multiplying the first-step equations by $\pi_j$ and telescoping
+by reversibility gives the sum from $j=i$. Thus for almost every
+word, for all large $M$, $n_0<M$ and level $M$ occurs both to
+the left and right of zero within $M^5$ steps. Use reversibility,
+Markov's inequality and Borel--Cantelli on the events with $n_0<M$.
+
+There are at most $\exp(O(M^{10}))$ such central words on
+$[-M^5,M^5]$, since every level therein is at most $M+M^5$.
+For any two continuations of one such word the differences of
+the solutions at the two level-$M$ sites are bounded by
+$C\exp(-c_4\,16^M)$, by the coordinate contraction estimate
+of Section~4: at level $M$ the row Lipschitz constant is at most
+$C\exp(-c_5\,16^M+C'4^M)$ by \eqref{red} and the derivative
+bound for $g$. This bound applies also when a neighbor lies
+outside the word: along the segment between the two data triples
+the same $r\le5a_{j_l}$ holds. The maximum difference between
+these sites cannot be larger, since any positive interior
+maximum would be reduced by a factor at least two by the
+fixed point equations. This bounds the differences at $-1,0$,
+hence the diameter of the cylinder image in $Y$ by smoothness
+of the forward chart. The covers for these words have summable
+Hausdorff costs for every positive exponent, giving dimension
+zero to their limsup. Transporting the finite-label part through
+the finitely many sheets preserves this conclusion, since each
+such iterate is locally smooth at all the retained points.
+
+\section{Perturbations and the positive-curvature contrast}
+We prove the last assertion by signs, so no derivative control of
+the perturbation near the flat contacts is needed. Fix one level
+$n\ge N$, taking $N$ large as before. For any word of length
+$m$ in its labels, with $p\mid m$, take the equations periodically
+on $m$ blocks. The normal angles then close modulo $2\pi$.
+Use independent box variables
+\[
+ x_l\in I_{j_l},\qquad |u_l|\le\delta,\qquad
+ |w_l^-|,|w_l^+|\le\eta.
+\]
+Use the \emph{original} functions to set
+\[
+\begin{split}
+ s_l&=S(x_{l-1},x_l)+u_l,\\
+ v_l^-&=V_-(s_l,x_l,h_B(x_l))+w_l^-,\\
+ v_l^+&=V_+(s_{l+1},x_l,h_B(x_l))+w_l^+ .
+\end{split}
+\]
+Use the resulting normal angles, in particular $\theta^0_A+\psi(s_l)$,
+as the angular variables also for any perturbed table.
+
+With $u=w=0$, each $B$ equation has opposite strict signs
+on the two $x_l$ faces by \eqref{red}. Choose $\delta>0$ small
+enough to preserve these signs when $w=0$. At $w=0$ the $A$
+equation is strictly increasing in $u_l$ with zero at $u_l=0$,
+by its central derivative after eliminating $C$. Now choose
+$\eta>0$ small enough to preserve both sets of face signs. Each
+$C$ equation has opposite signs on its own $w$ faces by its
+positive central derivative. All margins are uniform in $m$
+and the word since the equations with these substitutions involve
+only bounded neighborhoods of each site, with finitely many labels
+and compact coordinate boxes.
+
+Hausdorff closeness of $K'$ gives $C^1$ closeness of its support
+function to $h$. Indeed the support points converge uniformly
+by compactness and uniqueness of limiting support points, and their
+tangential components give the derivatives. Thus the same opposite
+signs hold for \eqref{E} with $K'$ in place of $K$, all $m$ at once.
+The box has a simultaneous zero by the multidimensional intermediate
+value theorem: orient each component to point out on its two
+faces, subtract the resulting vector from the variable and project
+back to the box. A Brouwer fixed point is an interior zero.
+Each word therefore gives a genuine periodic orbit with that
+itinerary.
+
+The chosen boxes and perturbations may be taken small enough to
+keep all orbits uniformly away from the table and in a compact
+subset of $U$. For each fixed $K'$ the closure of the union of
+these orbits is compact invariant. Distinct length-$m$ words give
+points separated at some $B$ time among the $4m$ steps by a
+fixed positive distance independent of $m$: the finitely many
+disjoint angular intervals have disjoint compact preimages there
+under the continuous forward contact map in the respective chart.
+This gives entropy at least $n(\log 2)/4$ by separated sets.
+Since $n$ is arbitrary the asserted divergence follows.
+
+For existence of real-analytic approximations write the original
+curve in polar form $r(\theta)n_\theta$. Its reciprocal radius
+$f=1/r$ satisfies $f+f''\ge0$, since
+$r^2+2(r')^2-rr''=r^3(f+f'')$. Add a positive constant tending
+to zero to $f$ and approximate the results sufficiently closely
+in $C^2$ by trigonometric polynomials to keep the inequalities
+strict, taking the cutoffs high enough for $C^\infty$ convergence.
+The reciprocals give the claimed tables.
+
+Finally, for a smooth positive-curvature table the exterior map
+extends smoothly to a compact cylinder. Use coordinates
+$(\theta,s/(1+s))$ on incoming tangent rays. With the next angle
+$\theta+d-\pi$, $0<d<\pi$, the incoming and subsequent distances
+are
+\[
+ \begin{split}
+ s&=h(\theta+d-\pi)\csc d+h(\theta)\cot d+h'(\theta),\\
+ s'&=h(\theta)\csc d+h(\theta+d-\pi)\cot d-h'(\theta+d-\pi).
+ \end{split}
+\]
+Here $\partial_d s=-s'/\sin d<0$. Near $d=0$ both distances
+have a simple pole with the positive width as coefficient, and
+near $d=\pi$ both vanish smoothly with leading term
+$(h+h'')(\theta)(\pi-d)/2$. Hence $s/(1+s)$ is a smooth coordinate
+in place of $d$ up to both ends, and the map to
+$(\theta+d-\pi,s'/(1+s'))$ is smooth there. A Lipschitz map
+on the compact cylinder has finite entropy by the elementary
+covering bound, completing the proof of Theorem~\ref{thm}.
+
+\section{Prescribing a cycle and a generic consequence}
+\label{sec:marked}
+
+In this section let $\mathcal K$ be the space of strictly convex
+planar bodies with $C^1$ boundary, with Hausdorff distance. We retain
+the definition of $\mathfrak h$ for this class. For a $q$-cycle take
+clockwise normal increments $\theta^0_{i+1}-\theta^0_i\in(-\pi,0)$,
+and put $w=(\theta^0_0-\theta^0_q)/(2\pi)$. Call the cycle eligible if
+its contact normals are all distinct and $q-2w>1$. In particular
+all once-winding cycles with $q\ge4$ are eligible.
+
+\begin{theorem}\label{marked}
+Every $K\in\mathcal K$ with a specified eligible cycle can be
+approximated by $C^\infty$ strictly convex tables with just one
+flat point, preserving all the specified vertices and contacts.
+All three numbered conclusions of Theorem~\ref{thm} hold there
+for each approximating table, with $q$ in place of $4p$ and
+perturbations allowed in $\mathcal K$. In the local $A$ arc
+either of the two powers on each side in Section~3 may be used.
+For a residual set of $K\in\mathcal K$, every neighborhood $U$
+of every eligible cycle satisfies $\mathfrak h(K;U)=\infty$.
+In particular this holds at every four-cycle.
+\end{theorem}
+
+\begin{proof}
+Place $A$ at index $0$, choose $B$ at index $b$, $2\le b\le q-2$,
+and call all the remaining sites $C$. Keep each reference contact
+and normal. Write $d_i=\pi+\theta^0_{i+1}-\theta^0_i$ and let
+$\ell_i>0$ denote half the side length at contact $i$. At $A$ use
+the same flat arc translated to start at the specified contact.
+Write $\rho_i$ for the prospective radius at each regular contact.
+By \eqref{E} the angle Jacobian at the cycle has central entries
+$2\rho_i+\ell_i(\cot d_{i-1}+\cot d_i)$ at regular sites, and the
+derivative in a neighboring angle $j$ across a gap $d$ is
+$-\ell_j\csc d$. The latter formula only uses first derivatives of
+support and holds also for the formal angular contribution from $A$.
+
+Pin the endpoints $0,q$ and use variables $v_i=\ell_i\delta\theta_i$
+for $1\le i<q$. The resulting tridiagonal matrix (on these pinned variations) is
+\[
+  (Lv)_i=(L_0v)_i+2\rho_i v_i/\ell_i,\qquad
+  (L_0v)_i=\frac{v_i\cos d_{i-1}-v_{i-1}}{\sin d_{i-1}}
+          +\frac{v_i\cos d_i-v_{i+1}}{\sin d_i}.
+\]
+Put $k=q-2w>1$, $t_i=\sum_{j<i}d_j$ (starting at $j=0$), and
+$y_i=f(t_i)$, $f(t)=\sin(t/k)$. Then $t_q=k\pi$,
+$y_0=y_q=0$ and all interior $y_i>0$. We have $(L_0y)_i<0$:
+on either incident interval $f''+f>0$ in its interior, so
+\[
+ f(t\pm d)-f(t)\cos d\mp f'(t)\sin d
+   =\int_0^d\sin(d-u)(f''+f)(t\pm u)\,du>0
+\]
+since $0<d<\pi$. Set $\rho_i=-\ell_i(L_0y)_i/(2y_i)>0$,
+so that $Ly=0$.
+
+Give the $C$ sites circular arcs of these radii. The principal
+submatrix on $C$ has two invertible chain blocks with inverse
+strictly positive within each block. Indeed writing $v_i=y_i u_i$
+with $u_b=0$ gives, at $i\in C$, a sum of the differences $u_i-u_j$
+over adjacent interior indices, with positive coefficients
+$y_j/\sin d_{ij}$ for the incident gap $d_{ij}$. A negative
+minimum under a nonnegative right side would propagate to $b$;
+similarly a zero minimum forces zero throughout that block.
+Column scaling by $\ell_i>0$ gives the same inverse sign conclusion
+for the angular Jacobian $J_{CC}$.
+
+Thus the $C$ equations solve smoothly on each side of $B$ given
+the end data $(\theta_A,h_A)$ and $(\theta_B,h_B)$, as in
+Section~3. Every intermediate angle has positive derivative in
+either endpoint angle when its support is varied to first order
+by its tangential derivative: this follows by applying the chain
+inverse to the positive forcing at the adjacent end. For the
+$A$ endpoint in arclength the derivative is therefore
+$\psi'(s)(a_i+o(1))$ with $a_i>0$; here $H'=Q\psi'$ still holds
+even if $Q(0)\ne0$.
+
+As before solve the inverse $B$ equation by setting the residual
+with both $A$ endpoints fixed equal to $g(x)$. It is a scalar
+ODE with leading term $2h_B'$ and prescribed initial support;
+the initial derivative is the prescribed tangential component
+because the given cycle solves \eqref{E}. The resulting radius is
+exactly the one above. Indeed the derivative of the residual at
+zero is the scalar Schur complement after eliminating $C$; it
+vanishes for the chosen radii since $Ly=0$ and $y_b\ne0$, and
+depends with coefficient two on $\rho_b$. Also $g'(0)=0$.
+
+The $A$ equation after eliminating $C$ now has central arclength
+derivative two and both neighboring $B$ partials strictly negative.
+This gives the same smooth $S$ with both partials positive.
+The reduced error again satisfies \eqref{red}, since $A$ enters
+the chains only via $\psi,H$ and $H(s)-H(0)$ and its first
+derivative are exponentially flat. Both outer derivatives remain
+nonzero at positive small arguments by the strict transfer
+through each chain, as the $B$ equation differentiates with
+strictly negative sign in the adjacent angles. The forward
+chart has bounded first derivatives on this small neighborhood;
+the same endpoint comparison in Section~5 uses only boundedly
+many regular factors, since the cycle length is fixed. For
+clarity the block estimates there use $q$ steps instead of four
+and one copy rather than $p$: the shift itself models the
+return, and a fixed level $n$ gives entropy at least
+$n(\log 2)/q$ per step. Sections~4--5 therefore apply with one
+symbol per $q$ contacts, return $F^q$ without rotation, and the
+contact just before $B$ in the chart argument.
+
+For the signs of Section~6 allow independent deviations in the
+$C$ angles from the simultaneous implicit solutions, of widths
+$\eta r_i$, where $r=J_{CC}^{-1}{\bf1}>0$. The reference
+Jacobian has negative off-diagonal entries on adjacent sites,
+zero elsewhere, and row margins
+$J_{ii}r_i-\sum_{j\ne i}|J_{ij}|r_j=1$.
+These margins stay positive nearby, giving the required opposite
+signs on the two faces for each $C$ equation by integration from
+zero deviation. The $A,B$ signs persist for sufficiently small
+$\eta$ as before. Support convergence and separation only require
+$K'\in\mathcal K$.
+
+For completion, enlarge the prescribed normals to an arbitrarily fine
+mesh and add tiny circular arcs at the extra support points of $K$.
+Join in \emph{angular} order, not necessarily cycle order.
+For successive normals $\theta<\phi<\theta+\pi$ the displacement
+$v=P(\phi)-P(\theta)$ has $n_\theta\cdot v<0<n_\phi\cdot v$ by
+strict support and uniqueness of normals. Thus it is strictly inside
+the cone of the gap tangents and the completion in Section~3
+works for sufficiently short retained pieces. The resulting body
+lies between the hull of the mesh contacts and the intersection of
+their supporting half-planes, both converging to $K$. This preserves
+the specified cycle and introduces no other flat point.
+
+Finally $\mathcal K$ is Baire: it is a $G_\delta$ in the open
+subspace of sets with interior among nonempty compact convex sets
+in the Hausdorff metric. Indeed a boundary segment of length at
+least $1/m$, or two unit normals at distance at least $1/m$ at
+one point, is a closed obstruction for each $m$. Unique normals
+give a continuous normal field by compactness, hence $C^1$
+boundary via local convex graphs. For every finite union $V$
+of rational balls and integer $M>0$ let $G_{V,M}$ be the relative
+interior of $\{K:\mathfrak h(K;V)>M\}$. By the approximation and
+sign argument, any $K$ with an eligible cycle in $V$ belongs to
+$\overline{G_{V,M}}$. Intersect the open dense sets
+$G_{V,M}\cup(\mathcal K\setminus\overline{G_{V,M}})$ over $V,M$;
+shrinking $V$ about any given cycle proves the claim.
+
+Once-winding cycles exist for each $q\ge3$. Minimize area among
+circumscribed convex polygons with at most $q$ sides. An interior
+disk bounds vertex distances for bounded area, so compactness gives
+a minimizer. It uses all $q$ sides since a spare side can truncate
+an exterior vertex, and every side must support $K$. When one
+support rotates independently its first area variation is
+$\int_{\rm side}(h'(\theta)-z\cdot\tau_\theta)\,d\ell$:
+this is the integrated normal velocity of its line, with only
+second-order corner errors. Thus all contacts are midpoints and
+the polygon gives a once-winding $q$-cycle.
+\end{proof}
+
+\section{Every periodic orbit}\label{split:sec}
+The restriction to eligible cycles is unnecessary for the
+generic assertion. The price is a change of period for the
+nearby examples, not any change in the prescribed cycle.
+
+\begin{theorem}\label{allcyc}
+For a residual set of $K\in\mathcal K$, every neighborhood $U$
+of \emph{every} periodic orbit contains a compact invariant set
+of infinite topological entropy. In fact, for every orbit of
+least period $q$ and each integer $m\ge3$, there are infinitely
+many distinct orbits of least period $mq$ shadowing $m$ laps
+of it to any given accuracy, with pairwise distinct contacts
+within each such new orbit.
+\end{theorem}
+
+\begin{proof}
+Fix a cycle of least period $q$ and the notation
+$d_i,\theta_i^0,\ell_i,w$ of Section~\ref{sec:marked}.
+Now $k=q-2w\ge1$ and the contact normals may repeat. Here $q\ge3$ since $0<2w<q$ and $w$ is integral.
+Write $P_i=P(\theta_i^0)$. We split the cycle into a nearby
+one of winding $mw$ with $mq$ distinct normals, while retaining
+the original contacts and vertices. Set $\alpha=2\pi/m$.
+Use the operator $L_0$ from Section~\ref{sec:marked} on complex
+vectors with $v_{i+q}=e^{\mathrm i\alpha}v_i$ and put
+$D_*=\mathrm{diag}(1/\ell_i)$. Its Hermitian form is
+\[
+  \sum_{i=0}^{q-1}\frac{
+   (|v_i|^2+|v_{i+1}|^2)\cos d_i
+              -2\operatorname{Re}(\overline v_i v_{i+1})}{\sin d_i}.
+\]
+It is negative on $v_i=\exp(\mathrm i\alpha t_i/(k\pi))$, since
+$0<\alpha/(k\pi)<1$. Minimize the form with
+$\sum |v_i|^2/\ell_i=1$; a minimizer satisfies
+$(L_0+2\rho D_*)v=0$ for some $\rho>0$.
+No component vanishes: the real recurrence with a zero would
+make all components real up to a common factor, contrary to
+the nonreal multiplier.
+
+After a common phase change take $\arg v_0=0$.
+The successive principal phase increments are strictly positive
+and sum to $\alpha$. Indeed the sum of their absolute values is
+at least $\alpha$. Were it larger, replacing them by their
+absolute values scaled down to have sum $\alpha$ would strictly
+decrease the form, without changing the moduli. Thus they are
+nonnegative with sum $\alpha$, and none can vanish since two
+adjacent components on the same line again force the whole
+solution onto that line. Consequently the $mq$ complex numbers
+$e^{\mathrm i r\alpha}v_i/\ell_i$, $0\le i<q$, $0\le r<m$,
+have distinct arguments modulo $2\pi$. For a common generic
+$\varphi$ their projections
+\[
+        b_{i,r}=\operatorname{Re}
+           (e^{\mathrm i(\varphi+r\alpha)}v_i)/\ell_i
+\]
+are all distinct and nonzero.
+
+Use normal angles
+$\omega_{i,r}=\theta_i^0-2\pi rw+\epsilon b_{i,r}$
+in their orbit order, with $\epsilon>0$ small. Prescribe
+at each the support and angular derivative of the circle of
+radius $\rho$ through $P_i$ with outer normal $n_{\theta_i^0}$
+there. Thus its contact at $\omega$ is
+$P_i+\rho(n_\omega-n_{\theta_i^0})$. The residuals in
+\eqref{E} are $O(\epsilon^2)$: their first variation vanishes
+by the Jacobian of Section~\ref{sec:marked} and the equation for
+$v$, including across laps. Subtract half the residual at each
+site from its own angular derivative. This solves all the equations
+exactly, as these derivatives enter only in their own rows. The
+new contacts have the form
+\[
+     P_i+\rho(n_\omega-n_{\theta_i^0})+e_\omega\tau_\omega,
+                  \qquad e_\omega=O(\epsilon^2).
+\]
+Keep the old data as well, with $e=0$ there. For two distinct
+angles issuing from the same old contact the strict support gap,
+tested on the first normal, is
+\[
+   \rho(1-\cos(\omega-\widetilde\omega))
+        +O(\epsilon^2)|\sin(\omega-\widetilde\omega)|>0,
+\]
+because their angular separation modulo $2\pi$ is a fixed
+nonzero multiple of $\epsilon$. For different old contacts strict
+support persists by continuity. The same holds for any fixed
+finite mesh of other original contacts.
+
+Thus the angular completion of Section~\ref{sec:marked} realizes
+both cycles, the new one being eligible since $mk>1$. The vertices
+of the new one converge to those on the old laps by transversality;
+its least period is $mq$ by distinctness of its normals. We can
+implant Theorem~\ref{marked} at this new cycle, keeping the old
+data among the extra mesh contacts. Taking the mesh fine first
+and then $\epsilon$ small gives arbitrarily close one-flat tables
+with the conclusions of Theorem~\ref{marked} near the new cycle.
+
+For precision, take disjoint rational balls, one about each old
+vertex, and fix $m\ge3$ and an integer $M>0$. On a relative open
+neighborhood of the implanted example, the union of the balls
+has $\mathfrak h>M$, and at least $M$ orbits of least period
+$mq$ follow the ordered balls for $m$ laps, each with distinct
+normals. Indeed use Section~6 with a large finite level at the
+new cycle, taking disjoint vertex and normal neighborhoods
+throughout its $mq$ steps. The constant words with one return
+give distinct orbits since each visits the distinguished
+vertex neighborhood just once. The Baire argument of
+Section~\ref{sec:marked}, now with all these countably many
+choices of ordered balls, $m$ and $M$, gives both generic
+assertions, initially with $\mathfrak h(K;U)=\infty$.
+Take compact invariant sets of arbitrarily large entropy in
+shrinking neighborhoods of the old orbit inside $U$. Their
+union with the old orbit is compact invariant and has infinite
+topological entropy.
+\end{proof}
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{BT}
+S.~V.~Bolotin and D.~V.~Treschev,
+The anti-integrable limit, Russian Math. Surveys
+\textbf{70} (2015), 975--1030,
+\href{https://doi.org/10.1070/RM2015v070n06ABEH004972}{doi:10.1070/RM2015v070n06ABEH004972}.
+\bibitem{G}
+D.~Genin, Hyperbolic outer billiards: a first example,
+Nonlinearity \textbf{19} (2006),
+\href{https://doi.org/10.1088/0951-7715/19/6/010}{doi:10.1088/0951-7715/19/6/010};
+\href{https://arxiv.org/abs/math/0601338}{arXiv:math/0601338}.
+\bibitem{FHT}
+E.~de Faria, P.~Hazard and C.~Tresser,
+Infinite entropy is generic in H\"older and Sobolev spaces,
+C.~R. Math. Acad. Sci. Paris \textbf{355} (2017), 1185--1189,
+\href{https://doi.org/10.1016/j.crma.2017.10.016}{doi:10.1016/j.crma.2017.10.016}.
+\bibitem{S}
+A.~Sorrentino, Unbounded orbits in $C^1$-generic centrally
+symmetric strictly convex outer billiards,
+\href{https://arxiv.org/abs/2610.06418}{arXiv:2610.06418} (2026).
+\bibitem{Y}
+K.~Yano, A remark on the topological entropy of homeomorphisms,
+Invent. Math. \textbf{59} (1980), 215--220.
+\end{thebibliography}
+\end{document}
