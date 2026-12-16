@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A digit-sum obstruction to a critical base\\for simply normal expansions}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Baker and Kong ask whether, for a prescribed digit alphabet, there is
+a critical base separating those bases at which every interior point
+admits a simply normal expansion from those with exceptions. We show
+that no such threshold exists for the alphabets $\{0,\ldots,m\}$ with
+$m=9,10$, $16\le m\le22$, or $m\ge25$. At the base $\sqrt{m+1}$ every
+interior point admits a simply normal expansion. At almost all smaller
+integer bases, as $m$ grows, a digit-sum obstruction instead yields
+exceptions of full Hausdorff dimension in every open subinterval.
+The proof is elementary.
+\end{abstract}
+
+Fix $q=m+1\ge2$ and let $D=\{0,\ldots,q-1\}$. For $1<\beta\le q$, put
+$I_\beta=[0,(q-1)/(\beta-1)]$. A $\beta$-expansion of $x$ is a sequence
+$c_n\in D$ with $x=\sum_{n\ge1}c_n\beta^{-n}$, and it is simply normal
+if the limiting frequency of each digit is $1/q$. Let $N_\beta(m)$ be
+the set of interior points of $I_\beta$ with no simply normal expansion.
+Baker and Kong \cite[\S4, Question~4]{BK} ask for a critical base below
+which $N_\beta(m)$ is empty and above which it is nonempty, with no
+condition at the critical base itself. We use the same larger-alphabet
+convention as \cite[\S1.1]{Baker}. We do not classify the omitted
+alphabets or claim full word-normality.
+
+\begin{theorem}
+For $m\in\{9,10\}\cup\{16,\ldots,22\}\cup\{25,26,\ldots\}$ there is no
+critical base. In fact $N_{\sqrt q}(m)=\varnothing$ but
+$1\in N_k(m)$ for $k=\lfloor\sqrt{q-1}\rfloor<\sqrt q$.
+At these bad integer bases, $N_k(m)$ has Hausdorff dimension one in
+every nonempty open subinterval of $I_k$ and contains a dense
+$G_\delta$ subset of $I_k$. As $q\to\infty$, the bad-point and size
+conclusions hold for all but $o(\sqrt q)$ integers $2\le k<\sqrt q$.
+\end{theorem}
+
+\section*{1. The good base}
+At $\beta=\sqrt q$ we have $I_\beta=[0,\beta+1]$. Fix any interior
+point $x$. The set of $u\in(0,1)$ for which $v=x-\beta u\in(0,1)$
+is a nonempty open interval. Almost every ordinary base-$q$ number in
+$(0,1)$ has every digit with frequency $1/q$, by the strong law for
+independent uniform digits. The affine map $u\mapsto v$ is nonsingular,
+so both $u$ and $v$ have this property for almost every eligible $u$.
+Interleave their digits: the odd places contribute $\beta u$ and the
+even places $v$. Both subsequences have the required frequencies.
+This works for each interior $x$.
+
+\section*{2. The digit-sum obstruction}
+For $2\le k<q$ let $s_k(d)$ be the sum of the standard base-$k$ digits
+of $d\ge0$, and put
+\[
+ A_k(q)=\sum_{d=0}^{q-1}\bigl(s_k(d)-(k-1)\bigr).
+\]
+We claim that $A_k(q)<0$ implies $1\in N_k(m)$. Suppose $1$ had a simply
+normal coding and write $y_n=\sum_{r\ge1}c_{n+r}k^{-r}$ for its suffix
+values. These are bounded nonnegative integers, since $y_0=1$ and
+$y_n=ky_{n-1}-c_n$. They are positive: $y_n=0$ forces an all-zero
+tail. For a transition $i\to j$ with digit $d=ki-j$,
+\[
+ k(i-1)+(k-1)=d+(j-1).
+\]
+Carries can only decrease digit sums. The left side has digit sum
+$s_k(i-1)+k-1$, so
+\begin{equation}\label{obstruction}
+ s_k(i-1)-s_k(j-1)\le s_k(d)-(k-1).
+\end{equation}
+The left side telescopes and its average tends to zero by boundedness.
+The right side averages to $A_k(q)/q$, proving the claim.
+
+\section*{3. Alphabet sizes and asymptotic count}
+Take $k=\lfloor\sqrt{q-1}\rfloor\ge3$, so $q=k^2+s$ with
+$1\le s\le2k+1$. The first $k^2$ terms of $A_k(q)$ sum to zero,
+since both digits are uniform. The additional terms at $d=k^2+t$ for
+$0\le t<s$ are
+\[
+ (t\bmod k)+\lfloor t/k\rfloor+2-k.
+\]
+The partial sums as functions of $s$ are convex on each of
+$[1,k]$, $[k,2k]$, $[2k,2k+1]$, since the increments there are
+nondecreasing. Their values at $s=1,k,2k,2k+1$ are
+\[
+ 2-k,\qquad k(3-k)/2,\qquad k(4-k),\qquad (k+1)(4-k).
+\]
+All are negative for $k\ge5$. For $k=3$ the sums at $s=1,2$ are
+$-1,-1$. For $k=4$ the sums at $s=1,\ldots,7$ are
+$-2,-3,-3,-2,-3,-3,-2$. These give the stated sufficient ranges.
+Nonemptiness at $k$ requires a proposed critical base to be at most
+$k$, whereas emptiness at the larger $\sqrt q$ requires it to be at
+least $\sqrt q$. Thus no critical base exists.
+
+For the asymptotic assertion take $c\in(0,1)$ with $c^{-2}=T+\delta$,
+where $T$ is a positive integer and $0<\delta<1$. Set
+$k=\lfloor c\sqrt q\rfloor$. Then $q/k^2\to T+\delta$, so eventually
+$q=Tk^2+bk+r$ with $0\le b,r<k$, $b/k\to\delta$, and $k>T$.
+The $T$ complete blocks of $k^2$ terms contribute
+$k^2T(T-1)/2$: in block $j$ the high digit is $j$, and the lower two
+digits contribute zero after centering. The $b$ complete rows of
+length $k$ in the last block contribute
+\[
+ k\sum_{j=0}^{b-1}\bigl(T+j-(k-1)/2\bigr)
+   =kbT-kb(k-b)/2.
+\]
+The remaining $r$ terms contribute $O_T(k^2)$. Consequently
+$A_k(q)/k^3\to-\delta(1-\delta)/2<0$. For almost every $c$ the
+obstruction therefore holds eventually. The indicator of failure,
+including floor values $k<2$, tends to zero almost everywhere.
+Bounded convergence and the equal lengths $1/\sqrt q$ of the complete
+floor cells (apart from at most one partial cell) give the asserted
+count.
+
+\section*{4. Full dimension and category}
+Fix $2\le k<q$ with $A_k(q)<0$. For $z\in\operatorname{int}I_k$ let
+$e_n$ be its ordinary base-$k$ fractional digits, using the
+terminating-zero convention, and set $f_n=\{k^n z\}$. In any base-$k$
+coding of $z$, with suffix values $y_n$, the states
+$i_n=y_n-f_n=\lfloor y_n\rfloor$ are bounded nonnegative integers and
+\[
+ i_n=ki_{n-1}+e_n-c_n.
+\]
+On a run of ordinary digits $e_n=0$, if a state reaches zero, all
+subsequent coding digits in that run must be zero.
+
+Fix $\theta>0$ and let $v_j\to\infty$ increase so fast that
+$\sum_{i<j}v_i=o(v_j)$. Use disjoint windows of length
+$n_j=\lfloor\theta v_j\rfloor$ following positions $v_j$. Any point
+with all ordinary digits zero on infinitely many of these windows
+belongs to $N_k(m)$. Otherwise a simply normal coding would have
+uniform limiting digit proportions on each half of those windows:
+subtract two prefix counts, since each half has length comparable to
+$v_j$. The second half must then contain a nonzero coding digit.
+Every state through the first half, including its starting state, is
+therefore positive. Apply \eqref{obstruction} on the first half and
+average to obtain the same contradiction as before.
+
+In any chosen open subinterval, fix an initial ordinary cylinder in
+it and impose the zero windows for all sufficiently large $j$, leaving
+the other digits free. With independent uniform choices at free
+places, a length-$N$ cylinder has mass $k^{-F(N)}$, where $F(N)$
+counts free positions. The lower limiting proportion of free positions
+is at least $1/(1+\theta)$, by considering the window ends; earlier
+windows contribute $o(v_j)$. Intervals of length $k^{-N}$ meet only a
+bounded number of these cylinders, and $k$-adic endpoints have zero
+mass. The mass distribution bound gives dimension at least
+$1/(1+\theta)$. Let $\theta\downarrow0$.
+
+For fixed $\theta$, the limsup of the interiors of the ordinary
+cylinders realizing these windows is a dense $G_\delta$ in $I_k$:
+each tail union is open and dense by the arbitrarily long free
+prefixes. Removing all $k$-adic points and the endpoints of $I_k$
+leaves a dense $G_\delta$ contained in $N_k(m)$.
+
+\paragraph{AI contribution.}
+GPT-6.3 Astra developed and wrote the mathematical argument. Separate
+GPT-6.3 Astra Persistent reviews tested the proof, sought improvements
+and checked prior work. Jaime Nistal directed the work and takes
+responsibility for this manuscript. This is not human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BK} S. Baker and D. Kong, Numbers with simply normal
+$\beta$-expansions, \emph{Math. Proc. Cambridge Philos. Soc.}
+\textbf{167} (2019), 171--192.
+\href{https://doi.org/10.1017/S0305004118000270}{doi:10.1017/S0305004118000270};
+\href{https://arxiv.org/abs/1707.01013}{arXiv:1707.01013}.
+\bibitem{Baker} S. Baker, Exceptional digit frequencies and expansions
+in non-integer bases, \href{https://arxiv.org/abs/1711.10397}{arXiv:1711.10397}.
+\end{thebibliography}
+\end{document}
