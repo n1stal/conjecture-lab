@@ -1,6 +1,6 @@
 # Elliptic islands for every circular cap
 
-Jaime Nistal · [PDF](paper.pdf) · [LaTeX](paper.tex) · CC BY 4.0
+Jaime Nistal · [aiXiv:2612.05935](https://aixiv.online/abs/2612.05935) · [PDF](paper.pdf) · [LaTeX](paper.tex) · CC BY 4.0
 
 For ordinary outer billiards around every nontrivial circular cap, the paper constructs elliptic islands occupying positive spatial density. Every sufficiently large odd integer occurs as the least period of an elliptic center; this does not assert a uniform inradius for all such periods. The paper concerns bounded, quasiperiodic motion, not escape.
 

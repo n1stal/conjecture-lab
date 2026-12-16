@@ -1,0 +1,835 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=26mm,bottom=29mm]{geometry}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime avoidance in all-composite Fibonacci recurrences: height bounds for varying seeds},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ee}{\mathrm e}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\widowpenalty=9000
+\clubpenalty=9000
+\title{\vspace*{-14mm}\bfseries Prime avoidance in all-composite Fibonacci\\
+recurrences: height bounds for varying seeds}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-8mm}
+\begin{abstract}
+How small can two coprime positive seeds be if all terms of their
+Fibonacci recurrence are composite, yet no set of $K$ primes meets
+every term? We show that the least seed sum is $O(K(\log(2K))^{C})$
+for an absolute $C$. For every fixed $A>0$ it is
+$O_A(K/(\log K)^A)$ on a set of integers of logarithmic density one.
+We give many seed pairs and bound the indices of $K+1$ pairwise
+coprime terms. The proof combines a partial cover of Ismailescu and Son,
+a prime-predecessor estimate from an unrefereed preprint of Hughes, and
+a finite sequence of refinements leading to a height-reducing shift.
+The seeds vary with $K$; the fixed-seed question in
+Erd\H{o}s Problem~\#276 remains open.
+\end{abstract}
+
+\section{The height question}
+
+A \emph{prime cover} of a sequence is a finite set of primes such that
+each term is divisible by at least one prime in the set. Consider
+\[
+ y_{n+2}=y_{n+1}+y_n\quad(n\ge0),\qquad y_0,y_1\in\N,\quad
+ \gcd(y_0,y_1)=1,
+\]
+where $\N$ denotes the positive integers. We require every term to be
+composite. Erd\H{o}s Problem~\#276 \cite{Bloom} asks whether one such
+sequence can have no prime cover. For $K\ge1$, write $h(K)$ for the
+least $y_0+y_1$ for which no cover by at most $K$ primes exists.
+A uniform bound on $h(K)$ would settle the question affirmatively:
+one of finitely many pairs would work for unbounded $K$.
+
+The finiteness of every $h(K)$ is already known. Ismailescu and Son
+\cite[Theorem~3 and Tables~2--3]{IS} constructed a family combining
+factorization on one parity with a congruence cover on the other.
+They reported 803 mutually coprime terms in one example.
+The Left to Solve contribution \cite{LTS} proves a stronger qualitative
+statement: there is \emph{one increasing sequence of indices} such
+that every finite prefix gives pairwise coprime terms for some
+all-composite coprime-start member of that family. The parameter can
+depend on the prefix. Outside the partial cover, it is set to $-1$
+modulo the primes in selected Fibonacci gaps, transferring coprimality
+from Fibonacci numbers of indices $2s$ with mutually coprime $s$.
+The accompanying reduction separates this finite feasibility from
+uniform boundedness of the seed sum. Our contribution is quantitative;
+we do not obtain the common sequence of indices.
+
+For the fixed 2014 example, separate notes \cite{Desk} report 1,024
+pairwise coprime terms and a lower bound of 14,383,738,921 distinct
+primes in any cover. These are different quantities. The same notes
+apply the Crittenden--Vanden Eynden theorem to find a witness in
+every block of $2^K$ terms against a given set of $K$ primes whenever
+one exists. Such a witness can depend on the set of primes; our
+indices work simultaneously against every such set.
+
+A Borel set $\HH_A$ has logarithmic density one if
+$\int_{\HH_A\cap[\ee^\ee,\ee^Z]}dH/H\sim Z$.
+For a set of positive integers it means that the sum of $1/K$ over
+its members up to $Z$ is asymptotic to $\log Z$.
+
+\newpage
+\begin{theorem}\label{thm:main}
+For every fixed $A>0$ there is a Borel set
+$\HH_A\subset[\ee^{\ee},\infty)$ of logarithmic density one such
+that for each $H\in\HH_A$ there are
+\[
+ \gg_A H\,\frac{(\log\log H)^2}{(\log H)^4}
+\]
+distinct coprime positive seed pairs with $\max(y_0,y_1)\asymp_A H$.
+Each generates an all-composite recurrence containing
+$\gg_A H(\log H)^A$ pairwise coprime terms, all at indices at most
+\[
+ \exp\!\left(O_A\!\left(H^{3/2}(\log H)^{(3A-1)/2}\right)\right).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:finite}
+There is an absolute $C_0$ such that
+$h(K)\ll K(\log(2K))^{C_0}$ for all $K\ge1$.
+For each fixed $A>0$ one has
+\[
+ h(K)\ll_A K/(\log K)^A
+\]
+on a set of integers $K$ of logarithmic density one.
+In each assertion one can choose witnessing seeds for which $K+1$ pairwise coprime terms certify the absence
+of a cover by $K$ primes, at indices at most
+$\exp(O(K^{3/2}/\sqrt{\log(2K)}))$, with the implied constant
+allowed to depend on $A$ in the second assertion.
+\end{corollary}
+
+\paragraph{Outline.}
+A large stride $Q$ containing high powers of the primes up to $D$
+helps to separate $D$ terms, but it also preserves primes dividing
+the initial term. We make that term a product of two primes $T,Y$
+and omit one large prime divisor of each of their Fibonacci ranks
+from the stride. Each omitted prime $q$ exceeds $\sqrt D$, so the
+only nontrivial orders below $D$ supported on the omitted primes
+are the primes themselves. At order $q$, the elementary size bound
+alone does not leave a positive fraction of the $q$ residues free.
+A modular hyperbola argument, averaged over the other initial prime,
+supplies this saving. One random translation combines the savings
+for both primes, even if their product exceeds the block length.
+
+To gain arbitrary powers of $\log H$ we need $T/\sqrt5$ close to $Y$.
+We will use a sequence of prime families, each well distributed from
+below at the preceding resolution and from above at the next one.
+This forces enough close pairs at \emph{some} resolution.
+A backwards shift by a power of a unit then lowers the seed height.
+Allowing a range of resolutions at each step gives logarithmic
+density one. The argument does not assume distinct ranks of apparition;
+see also \cite{Report} for this difficulty.
+
+\section{Two prime factors at the initial index}\label{sec:family}
+
+Let $\phi=(1+\sqrt5)/2$, write a bar for conjugation in $\Q(\sqrt5)$,
+and put
+\[
+ F(B)=\frac{B-\bar B}{\sqrt5},\qquad L(B)=B+\bar B
+ \qquad(B\in\Z[\phi]).
+\]
+These are integers, with $F_j=F(\phi^j)$ and $L_j=L(\phi^j)$ the
+Fibonacci and Lucas numbers. Use the fixed integers $M,R$ in
+Appendix~\ref{app:cert}, a rotation of the partial cover in \cite{IS}.
+For large real $X$, take primes $T,Y$ with
+\[
+ T/\sqrt5,\ Y\in J=[X,3X/2],\qquad
+ T\equiv R,\quad Y\equiv1\pmod{4M}.
+\]
+They are distinct and split in $\Q(\sqrt5)$, since $R\equiv4\bmod5$.
+Set $C=(T+Y\sqrt5)/2$ and $x_n=F(C^2\phi^n)$ for $n\in\Z$. Then
+\begin{equation}\label{eq:seeds}
+ x_0=TY,\qquad x_1=\frac{T^2+2TY+5Y^2}{4},\qquad
+ x_{2k}=F(C\phi^k)L(C\phi^k).
+\end{equation}
+The two seeds are coprime: neither $T$ nor $Y$ divides $x_1$, as
+$T\ne5$. Both are positive of order $X^2$.
+
+Every odd term, \emph{including negative odd indices}, has a prime
+factor in $2M$. Indeed the initial residues modulo $2M$ agree with
+those of the certificate: the numerator of $x_1$ changes by a multiple
+of $8M$. By Fibonacci addition, the 5040-step recurrence matrix is
+$F_{5041}$ times the identity modulo $2M$, a unit multiple by the
+certificate. Thus the divisibility test extends in both directions.
+
+For a prime $p$ write $z(p)=\min\{j\ge1:p\mid F_j\}$. For
+$p>5$ with $p\nmid\Nm(C)=C\bar C$, put
+\[
+ u=C^2/\bar C^2,\qquad v=\phi/\bar\phi,\qquad
+ e_p=\ord_p u,\quad d_p=\ord_p v.
+\]
+The reductions belong to the cyclic norm-one group of order
+$p-(5/p)$ in the split or inert quadratic algebra; $(5/p)$ is the
+Legendre symbol. In particular,
+\begin{equation}\label{eq:orders}
+ p\mid x_n\quad\Longleftrightarrow\quad u v^n=1\pmod p,
+ \qquad d_p=z(p).
+\end{equation}
+A prime $p>5$ dividing $\Nm(C)$ cannot divide a term. Both components
+of $C$ vanishing would force $p\mid T,Y$, and exactly one vanishing
+precludes $C^2\phi^n=\bar C^2\bar\phi^n$ modulo $p$.
+
+\section{Prime families at two resolutions}\label{sec:primes}
+
+All logarithms are natural unless a base is indicated.
+Write $\LL=\log X$, $L_0=4M$ and $m=(\log\LL)/\LL^2$.
+Take $(b,\lambda)=(1,1)$ or $(R,\sqrt5)$. A prime $P\equiv b\bmod L_0$
+has \emph{label} $P/\lambda$. We write $P^+(n)$ for the largest
+prime factor of $n>1$.
+
+\begin{lemma}\label{lem:prime}
+For each fixed $E\ge0$ there are an exponent $B>1$ and a family
+of labels in $J$ whose primes satisfy
+\begin{equation}\label{eq:rank}
+ q_P:=P^+(z(P))>X/\LL^B.
+\end{equation}
+For each interval $I\subset J$, the number of labels therein is
+\begin{align*}
+ &\ge c\,m|I| &&\text{if } |I|\ge X/(3\LL^E),\\
+ &\le C_*m|I| &&\text{if } |I|\ge X/\LL^F,\quad\text{for every fixed }F>0.
+\end{align*}
+The constants $0<c<1<C_*$ are independent of $E,F$.
+The exponent $B$ can depend on $E$, and the threshold for $X$ on
+$E,F$. The family is unchanged if one weakens \eqref{eq:rank}
+by increasing $B$.
+\end{lemma}
+
+\begin{proof}
+Put $x=\lambda X,\ t=\gcd(b-1,L_0),\ D_0=L_0/t$, allowing modulus one.
+
+\smallskip\noindent
+\emph{The analytic input.}
+We use Theorems~12 and~36 of Hughes \cite{Hughes}, an unrefereed
+preprint, as a black box. We specify the precise instance.
+In his notation take accuracy $E+5$, shift $\nu=-1$,
+band parameter $2$, $\vartheta=1/4$ and $\kappa=1/10$.
+This gives fixed $K_0,B_0,C^\flat$, with $B_0\ge1$.
+For the first $K_0$ bands, any fixed $C'\ge C^\flat$ is allowed in
+the start $C'\log\log x$, since eventually this is at most
+$(\log x)^{1/10}$. In particular we may choose $C'$ \emph{after}
+$K_0,B_0$. Put
+\[
+ D_*=(\log 2)^{-K_0},\qquad C'>\max(C^\flat,D_*+2,B_0+2),\qquad
+ w=(\log x)^{B_0}.
+\]
+Let $\A$ be the products of one prime from each disjoint interval
+\[
+ \big((\log x)^{C'16^i},(\log x)^{2C'16^i}\big],
+ \qquad 0\le i<K_0.
+\]
+For every character $\chi\bmod D_0$ and every real $\xi$ the input
+gives, uniformly,
+\begin{equation}\label{eq:hughes}
+ \sum_{h\ge1}
+ \left|\sum_{\substack{a\in\A\\ x<ah+1\le2x}}
+ \chi(a)a^{i\xi}\big(\Lambda(ah+1)-\Lambda_w(ah+1)\big)\right|
+ \ll_E X\LL^{-E-5},
+\end{equation}
+where $\Lambda$ is the von Mangoldt function and
+$\Lambda_w(n)=\prod_{r\le w}(1-1/r)^{-1}\ind_{r\nmid n}$,
+the product over primes. The weights on $a$ are multiplicative
+across the selected bands, as required in \cite{Hughes}.
+
+\smallskip\noindent
+\emph{Restoring a common normalization.}
+Use also
+$\J=\{j\in\N:j\le\LL^{D_*},\ \gcd(j,L_0)=1\}$.
+All band primes exceed both $w$ and every $j\in\J$.
+Mertens' theorem and elementary summation give
+\begin{equation}\label{eq:normalize}
+ \sum_{a\in\A}\sum_{j\in\J}\frac1{aj}
+ \sim(\log 2)^{K_0}\frac{\varphi(L_0)}{L_0}D_*\log\LL
+ =\frac{\varphi(L_0)}{L_0}\log\LL,
+\end{equation}
+where $\varphi$ denotes Euler's totient. This compensates for the
+factor $(\log2)^{K_0}$ even when $K_0$ is very large.
+
+Take candidates
+\[
+ P=tajq+1\equiv b\bmod L_0,\qquad
+ a\in\A,\quad j\in\J,\quad q\ \text{prime},\quad P/\lambda\in J.
+\]
+Fix $B$ large enough that $taj\le\LL^{B-1}$. Each candidate is
+represented at most once: $q>\sqrt{2x}$ eventually and is recovered
+from $P-1$; the bands determine $a$, leaving $j$. Retain primes $P$
+with $q\mid z(P)$. Since $P$ splits, $z(P)\mid P-1$, so $q=q_P$
+and \eqref{eq:rank} holds. If $P$ is prime but $q$ is missing from
+$z(P)$, then $z(P)\le taj\le\LL^{B-1}$. There are only
+$O(\LL^{2B})$ such primes, by taking the product of the Fibonacci
+numbers up to this index and bounding its logarithm.
+
+\smallskip\noindent
+\emph{Lower bound.}
+Restrict \eqref{eq:hughes} to $h=tjq$ with $j\in\J$ and
+$q>\sqrt{2x}$ prime. Then $h$ determines $j,q$ uniquely. Multiply
+the inner sum by $h^{i\xi}\chi(jq)$, of modulus at most one.
+Character orthogonality imposes
+$ajq\equiv (b-1)/t\bmod D_0$, a reduced class.
+To localize to $I$, take a tent function on $\log(tajq)$ of height
+one, supported on the logarithm of $\lambda I-1$ and zero at its
+endpoints. Its Fourier transform has bounded $L^1$ norm independent
+of the interval by translation and dilation of the standard tent.
+Fourier inversion thus compares the tent-weighted sums of
+$\Lambda(P)$ and $\Lambda_w(P)$ with total error
+$O_E(X\LL^{-E-5})$. The support lies in the prescribed dyadic range
+apart from a possible endpoint of weight zero. The tent is at least
+$1/2$ on a subinterval of length $\gg|I|$ in the $P$ coordinate.
+
+For fixed $a,j$, the prime $q$ now ranges over one reduced class
+modulo $D_0$ in an interval of length $\gg|I|/(taj)$.
+For $\Lambda_w(P)$ to be nonzero, one must avoid one nonzero class
+of $q$ modulo each prime $r\le w$ with $r\nmid jL_0$. Primes
+dividing $j$ impose no condition, and primes of $L_0$, including 2,
+are automatically avoided. The number of admissible $q$ is
+\begin{equation}\label{eq:sift}
+ \gg_{L_0}\frac{|I|}{taj\LL}
+ \prod_{\substack{r\le w\\r\nmid L_0}}\left(1-\frac1{r-1}\right)
+ \gg_{L_0}\frac{|I|}{taj\LL\log w}.
+\end{equation}
+Here the factors at primes dividing $j$ only decrease the lower bound.
+
+For details of the sieve, divide the sieving primes into the bands
+$w^{2^{-l-1}}<r\le w^{2^{-l}}$ for $l\ge0$, discarding empty bands.
+In each band use the even and odd Bonferroni truncations $U_l,L_l$
+of orders $k_l=K'+2l$ and $k_l+1$, with $K'$ a large even constant.
+A pointwise lower bound on survival in all bands is
+\[
+ \prod_l U_l-\sum_l(U_l-L_l)\prod_{i\ne l}U_i,
+\]
+by telescoping and $U_l\ge0$. The resulting moduli divide $D_0$
+times squarefree integers at most
+$w^{\sum_l2^{-l}(k_l+1)}=w^{2K'+6}$, a fixed power of $\LL$.
+Siegel--Walfisz replaces the counts by the prime main term in the
+given progression times the independent model with exclusion
+probabilities $1/(r-1)$, with arbitrarily small log-power total
+error: the number of terms is also polylogarithmic.
+By the uniformly bounded sums of $1/(r-1)$ in the bands,
+$\mathbb E(U_l-L_l)\le C^{k_l+1}/(k_l+1)!$ for an absolute $C$,
+and $\mathbb E U_l$ is at least the band survival probability,
+uniformly positive. The sum of the relative errors is thus less
+than $1/2$ for large fixed $K'$. This proves \eqref{eq:sift}.
+
+Multiply by $\prod_{r\le w}(1-1/r)^{-1}\asymp\log w$, sum over
+$a,j$ using \eqref{eq:normalize}, and apply the comparison.
+The weighted lower bound is $\gg_{L_0}m|I|\LL$.
+Proper prime powers contribute $O(\sqrt X\LL^2)$ by uniqueness,
+and discarded ranks cost only a fixed power of $\LL$.
+Dividing by $\log(2x)$ gives the lower bound with a constant
+independent of $E$, since $L_0$ is fixed.
+
+\smallskip\noindent
+\emph{Upper bound.}
+For each $a,j$ ignore the progression constraint and sieve $q$ and
+$tajq+1$ simultaneously. The number of prohibited classes at $r$
+is $\rho(r)=2$ unless $r\mid taj$, in which case $\rho(r)=1$;
+in particular $2\mid t$. For $N=\lambda |I|/(taj)$ and $z=X^{1/20}$
+the elementary Selberg upper bound is
+\begin{equation}\label{eq:selberg}
+ \frac{N}{G(z)}+O\left(\sum_{d\le z^2}6^{\omega(d)}\right),
+ \qquad
+ G(z)=\sum_{d\le z}\mu^2(d)\prod_{r\mid d}\frac{\rho(r)}{r-\rho(r)}.
+\end{equation}
+Here $\omega(d)$ counts distinct prime factors and $\mu$ is the
+M\"obius function. For clarity, on squarefree $d$ write
+$h(d)=\prod_{r\mid d}\rho(r)/r$ and
+$g(d)=\prod_{r\mid d}\rho(r)/(r-\rho(r))$. Take
+\[
+ \lambda_d=\mu(d)\prod_{r\mid d}(1-\rho(r)/r)^{-1}
+ \frac{\sum_{\ell\le z/d,\ (\ell,d)=1}\mu^2(\ell)g(\ell)}{G(z)}
+ \qquad(d\le z,\ d\ \text{squarefree}).
+\]
+Its modulus is at most one by adjoining all divisors of $d$ to
+each $\ell$ in the numerator. Expanding the square of the sum of
+the weights, the main term follows from the diagonalization
+\[
+ \frac1{h((d,e))}=\sum_{\ell\mid(d,e)}\frac1{g(\ell)},\qquad
+ \sum_{\substack{\ell\mid d\\d\le z}}\lambda_d h(d)
+ =\frac{\mu(\ell)g(\ell)}{G(z)},
+\]
+the second identity by M\"obius inversion; all sums here are over
+squarefree numbers. The remainder at modulus $d$ is bounded by
+$2^{\omega(d)}$, and there are at most $3^{\omega(d)}$ divisor
+pairs with lcm $d$. This gives \eqref{eq:selberg}, with error
+$X^{1/10+o(1)}$.
+
+The Euler product restricted to $r\le z^{1/8}$ has size
+$\gg_{L_0}(\varphi(j)/j)(\log z)^2$. Indeed the prime factors
+of $a$ are large and their number was fixed before $X$ grew.
+The loss from odd primes of $j$ is controlled by
+\[
+ \prod_{r\mid j}\frac{r-2}{r-1}
+ =\frac{\varphi(j)}j\prod_{r\mid j}\left(1-\frac1{(r-1)^2}\right)
+ \gg\frac{\varphi(j)}j .
+\]
+Under the normalized product weights, the mean of $\log d$ is
+$\sum_{r\le z^{1/8}}\rho(r)\log r/r\le(\log z)/4+O(1)$.
+Hence at least half the mass has $d\le z$.
+The bound for each $a,j$ is therefore
+$\ll_{L_0}|I|/(a\varphi(j)\LL^2)$, the error being absorbed
+for $X$ sufficiently large depending on $E,F$.
+Finally $j/\varphi(j)=\sum_{d\mid j}\mu^2(d)/\varphi(d)$ and
+$\sum_{d\ge1}\mu^2(d)/(d\varphi(d))<\infty$, so
+\[
+ \sum_{a\in\A}\sum_{j\in\J}\frac1{a\varphi(j)}
+ \ll(\log2)^{K_0}D_*\log\LL=\log\LL .
+\]
+This gives the claimed upper constant, independent of $E,F$.
+\end{proof}
+
+\section{A finite sequence of refinements}\label{sec:refine}
+
+Apply Lemma~\ref{lem:prime} to the $Y$ labels with $E=0$ and
+denote the rank exponent by $B'_0$. Start with the one interval $J$,
+set $\beta_0=0$, and fix an integer $r$ such that
+\[
+ C_*\big(1-c/(2C_*)\big)^r<c/2.
+\]
+We take $c,C_*$ valid also for half-open endpoints, absorbing
+a possible unit loss in their initial choice.
+
+Choose resolution windows recursively. For $1\le i\le r$ apply
+the lemma to $T/\sqrt5$ with $E=\beta_{i-1}$ and call the rank
+exponent $B_i^0$. Next choose
+\begin{equation}\label{eq:windows}
+ \alpha_i>\max\{\beta_{i-1}+1,\,2\max(B_i^0,B'_0)+A+1,\,2\},
+ \qquad\beta_i>\alpha_i.
+\end{equation}
+The upper endpoint $\beta_i$ can be arbitrarily large and fixed
+before continuing. For any fixed list of windows, the argument
+below works for all sufficiently large $X$ and \emph{simultaneously}
+for all real $s_i\in[\alpha_i,\beta_i]$. Only the threshold for $X$
+depends on the windows.
+
+Set $B_i=(s_i-A)/2$, admissible for both the $i$th $T$ family and
+the $Y$ family. At level $i$ divide $J$ into
+$2^{\lfloor s_i\log_2\LL\rfloor}$ equal bins of length $W_i$,
+using half-open bins with the last endpoint included. The partitions
+are nested, and
+\[
+ X/(2\LL^{s_i})\le W_i\le X/\LL^{s_i}.
+\]
+Each parent has length at least $X/(2\LL^{\beta_{i-1}})$.
+All upper estimates below use $F=\beta_r+2$.
+
+Call an $i$th-level bin occupied if it contains at least
+$(c/2)mW_i$ labels of the $i$th $T$ family. In every parent bin the
+lower estimate on the parent and the upper estimate on each child
+force at least $c/(2C_*)$ of the length to be in occupied children.
+Consequently the union of final bins with no occupied ancestor
+(including themselves) has length at most
+$(1-c/(2C_*))^r|J|$. By the upper bound for $Y$ and the choice of
+$r$, this accounts for less than half the guaranteed $cm|J|$
+labels of $Y$.
+
+Thus, for some $i$, $\gg mX$ labels $Y$ are in occupied
+bins at level $i$. Retain the $T$ labels in the same bin as $Y$,
+excluding those with $|Y-T/\sqrt5|<cW_i/(16C_*)$.
+The excluded interval, enlarged within $J$ to length
+$cW_i/(8C_*)$ if necessary, contains at most $(c/8)mW_i$ labels.
+For $s=s_i$ and $B=B_i=(s-A)/2$, put $H=X^2/\LL^s$.
+We have obtained
+\begin{equation}\label{eq:pairs}
+ \gg m^2H\ \text{pairs},\qquad
+ |T-\sqrt5Y|\asymp X/\LL^s,\qquad q_T,q_Y>X/\LL^B .
+\end{equation}
+The index $i$ can vary with $X$ and the resolutions.
+Eventually $\log X\le\log H\le2\log X$ uniformly over the windows.
+
+\paragraph{Balancing the two conjugates.}
+We have $C\asymp X$ and $|\bar C|\asymp X/\LL^s$. Choose the
+unique nonnegative $k$ with
+\[
+ 2\le(C/|\bar C|)\phi^{-2k}<2\phi^2,\qquad B'=C\phi^{-k}.
+\]
+Then $k=O(\beta_r\log\log X)$, $B'\asymp\sqrt H$ and
+$|\overline{B'}|\le B'/2$. Put
+\[
+ y_n=x_{n-2k}=F\big((B')^2\phi^n\big).
+\]
+The seeds are positive of size $\asymp H$ and coprime by the
+unimodular recurrence. Every odd term still has a divisor among
+the primes of $2M$ and exceeds $2M$ for $X$ large. For $j\ge0$
+both $F(B'\phi^j)$ and $L(B'\phi^j)$ are integers $\gg\sqrt H$,
+so $y_{2j}$ is composite by \eqref{eq:seeds}.
+
+Distinct pairs $T,Y$ give distinct balanced seeds. The two
+independent linear functionals defining $y_0,y_1$ determine
+$(B')^2$, hence the positive $B'$. The possible $C$ lie in
+an interval of endpoint ratio $3/2<\phi$, so at most one
+$C=B'\phi^k$ is possible. This also recovers $T,Y$.
+
+We continue with $x_n$, retaining the explicit factors $T,Y$.
+Each witness of positive index $n$ transfers to $y_{n+2k}$.
+
+\section{A saving at each omitted prime order}\label{sec:incidence}
+
+Fix either initial prime $P$ and its $q=q_P$; vary the other
+initial prime, now denoted $t$, over \emph{all integers} of
+$[X,4X]$. In this estimate omit $p=2,3,5$ and singular
+reductions $p\mid TY\Nm(C)$, interpreting divisibility after
+clearing powers of two. None of these singular reductions can
+supply a relevant $e_p=q$ for a prime pair. Put
+\[
+ \tau=9/10,\qquad\delta=1/10<2\tau-5/3,\qquad
+ Z=X^{2+\delta},\qquad \kappa=1/100.
+\]
+For large $X$, $q>X^\tau$. We claim, uniformly in $P$,
+\begin{equation}\label{eq:inc}
+ \sum_{X\le t\le4X}\#\{p\le Z:e_p=q\}\ll qX^{1-\kappa}.
+\end{equation}
+
+Only $p\equiv\pm1\bmod q$ occur. Write $w(t)=C/\bar C$, so the
+two orientations give
+\[
+ w(t)=\frac{P+\sqrt5\,t}{P-\sqrt5\,t}
+ \qquad\text{or}\qquad
+ w(t)=\frac{t+P\sqrt5}{t-P\sqrt5}.
+\]
+This is injective on admissible residue classes modulo $p$.
+The condition $e_p=q$ puts $w(t)$ in a subgroup of size at most
+$2q$. Thus the part with $p\le8X$ is
+\[
+ \ll\sum_{\substack{p\le8X\\p\equiv\pm1\bmod q}}
+ q(1+X/p)\ll X\log X,
+\]
+even counting all integers $p>1$ in the two progressions.
+
+For $p>8X$ let $J_p$ count admissible $t$ with $e_p=q$.
+The products $w(y)w(z)$ of two counted values lie in the same
+subgroup. Product 1 would force $y+z\equiv0\bmod p$, impossible.
+For every other product $h$ its preimages satisfy
+\[
+ yz+\beta(y+z)+\gamma=0\bmod p,\qquad
+ \beta,\gamma\in\Fp,\quad\beta^2\ne\gamma .
+\]
+In the first orientation
+$\beta=(P/\sqrt5)(1+h)/(1-h)$ and $\gamma=P^2/5$;
+in the second replace $P/\sqrt5$ by $P\sqrt5$ in both formulas.
+In the inert case conjugation inverts $h$ and negates $\sqrt5$,
+giving rationality; in the split case take one component.
+Nondegeneracy follows from $h\ne0$ and $p\nmid10P$.
+
+We include a short modular hyperbola argument following
+Cilleruelo and Garaev \cite{CG}. With $U=\lfloor\sqrt{p/X}\rfloor$,
+take $1\le a\le U$, $|b|\le p/U$ with
+$a\beta\equiv b\bmod p$ by pigeonholing.
+The integer $\ell=ayz+b(y+z)$ lies in one class modulo $p$,
+so it has $O(1+UX^2/p+X/U)=O(1+X^{3/2}/\sqrt p)$ possible values.
+Each gives
+\[
+ (ay+b)(az+b)=a\ell+b^2\not\equiv0\bmod p .
+\]
+The right side has absolute value $X^{O(1)}$, hence $X^{o(1)}$
+signed divisor pairs. Summing over products gives
+$J_p^2\ll qX^{o(1)}(1+X^{3/2}/\sqrt p)$. Therefore
+\[
+ \sum_{\substack{8X<p\le Z\\p\equiv\pm1\bmod q}} J_p
+ \ll X^{o(1)}q^{-1/2}\big(Z+X^{3/4}Z^{3/4}\big),
+\]
+by summation on the progressions, as $q\le4X$.
+The larger exponent in parentheses is
+$9/4+3\delta/4=2.325<2.35=1+3\tau/2$;
+this proves \eqref{eq:inc}.
+
+For fixed $P$, all but $O(X^{1-\kappa/2})$ choices of $t$ give at
+most $qX^{-\kappa/2}$ such primes. Apply this in both orientations,
+discarding $O(X^{2-\kappa/2})$ exceptional pairs.
+Since $s\le\beta_r$, this leaves
+$\gg m^2H\gg H(\log\log H)^2/(\log H)^4$ pairs.
+
+For either $q$ in a retained pair, every prime with $e_p=q$
+divides the nonzero integer $F(C^{2q})$.
+Its logarithm is at most $2q(\log X+O(1))$.
+Each prime above $Z$ consumes more than $(2+\delta)\log X$ of
+this budget. Thus, with $\eta=1/100$,
+\begin{equation}\label{eq:saving}
+ \#\{p:e_p=q\}\le\big(2/(2+\delta)+o(1)\big)q
+ <(1-2\eta)q .
+\end{equation}
+This strict saving counts all such primes, even if they have no
+usable root.
+
+\section{One translated block of pairwise coprime terms}\label{sec:block}
+
+Fix a retained pair. Write $\mathcal E=\{q_T,q_Y\}$ as a set and
+$V=\prod_{q\in\mathcal E}q\le16X^2$. Put
+\begin{align*}
+ D&=\left\lfloor X^2/(\log X)^{2B}\right\rfloor
+   =\left\lfloor H(\log X)^A\right\rfloor,\\
+ U&=\left\lceil K_1\sqrt{D/\log D}\right\rceil,\qquad
+ Q=\prod_{\substack{r\le D\\r\ \mathrm{prime},\,r\notin\mathcal E}}r^{m_r}.
+\end{align*}
+Here $K_1$ is a sufficiently large absolute constant. Choose the
+$m_r$ independently and uniformly from the integers of $[U,2U]$.
+Independently choose $I$ uniformly from $0,\ldots,V-1$.
+Consider the $D$ terms $x_{Qi}$ with $I<i\le I+D$.
+By \eqref{eq:rank} and \eqref{eq:pairs}, $qq'>D$ for all
+$q,q'\in\mathcal E$, even if $q=q'$. Hence every integer in
+$[2,D]$ supported on $\mathcal E$ is itself in $\mathcal E$.
+
+\paragraph{Initial deletions.}
+Fix the exponents $m_r$. For each $q\in\mathcal E$ forbid $i=0\bmod q$.
+Also forbid any class modulo $q$ containing a root of
+$uv^{Qi}=1\bmod p$ at a prime with $e_p=q$.
+Each such $p$ forbids at most one class: whenever a root exists,
+$\ord_p(v^Q)$ is a multiple of $q$. By \eqref{eq:saving},
+at least $\eta q$ classes remain at each $q$.
+The Chinese remainder theorem on the translation $I$ shows that,
+conditionally on the exponents, at least $\eta^2D$ indices survive
+in expectation. This applies also when $q_T=q_Y$ or $q>D$.
+
+No surviving term is divisible by $2,3$ or $5$: their Fibonacci
+ranks $3,4,5$ divide $Q$, and $x_0=TY$ is prime to 30.
+Divisibility by $P=T$ or $Y$ would require $z(P)\mid Qi$,
+contradicting the deletion of the zero class modulo $q_P$ since
+$q_P\nmid Q$. This excludes every prime with $e_p=1$,
+as all such primes divide $x_0$.
+
+\paragraph{Other collisions.}
+If $p$ divides surviving terms at $i\ne i'$, then
+\[
+ e=e_p\mid\ord_p(v^Q)\mid |i-i'|<D .
+\]
+Indeed $v^{Qi}=u^{-1}=v^{Qi'}$ modulo $p$.
+After the initial deletions, $e>1$ has a prime factor $r$ outside
+$\mathcal E$. For each such $r$, the order of $v^{Qi}$ gives the
+exact identity
+\begin{equation}\label{eq:valuation}
+ v_r(d_p)=m_r+v_r(i)+v_r(e),
+\end{equation}
+where $v_r$ denotes the $r$-adic valuation.
+
+It follows that $p+1\ge d_p\ge r^U$. Also $p$ divides the nonzero
+integer $F(C^{2e})$, whose logarithm is $O(e\log H)$.
+For a chosen $r\mid e$ outside $\mathcal E$ this leaves at most
+\[
+ O\left(\frac{e\log H}{U\log r}\right)
+\]
+candidate primes in a set independent of the sampled exponents
+and translation. For each such $p$, equation~\eqref{eq:valuation}
+permits at most $O(\log H/\log r)$ values of $m_r$ even allowing
+every possible $i\le V+D\ll X^2$. These necessary restrictions
+for different $r$ are independent. For any choice of the exponents,
+the roots lie in at most one class modulo $\ord_p(v^Q)$, a multiple
+of $e$ if roots exist, hence at most $2D/e$ indices in the block.
+
+Delete all indices involved in remaining collisions.
+If $e$ has two distinct prime factors outside $\mathcal E$, select
+two of them. Use the candidate count at just one and both
+independent restrictions from \eqref{eq:valuation}. Summed over
+all such $e$ the expected deletion cost is at most
+\[
+ \ll D^2(\log H)^3/U^3=o(D).
+\]
+If $e$ has exactly one outside factor $r$, then $e=r^j$ or
+$e=qr^j$ for $q\in\mathcal E$, $j\ge1$. Apart from primes
+$e=r>\sqrt D$, there are only $O(\sqrt D\log D)$ choices of $e$:
+$q>\sqrt D$, and the higher prime powers below $D$ are bounded
+in number by summing $D^{1/j}$ for $2\le j\le\log_2 D$.
+Their total expected cost is
+\[
+ \ll\sqrt D(\log D)\,D(\log H)^2/U^2=o(D).
+\]
+Finally for the primes $e=r>\sqrt D$ the ratios $\log H/\log r$
+are bounded. There are $O(D/\log D)$ such primes, so their cost is
+\[
+ \ll\frac{D}{\log D}\frac{D}{U^2}\ll D/K_1^2,
+\]
+with constants independent of $K_1$.
+Choosing $K_1$ sufficiently large makes the total expected further
+loss at most $\eta^2 D/2$.
+
+Some choice therefore leaves at least
+$\eta^2 D/2\gg_A H(\log H)^A$ pairwise coprime terms.
+By the Chebyshev estimate $\log Q\le2U\sum_{r\le D,\ r\ {\rm prime}}
+\log r\ll UD$. The transferred indices are at most
+\[
+ (V+D)Q+2k\le\exp(O(UD))
+ =\exp\!\left(O_A\!\left(H^{3/2}(\log H)^{(3A-1)/2}\right)\right).
+\]
+All final constants in the seed count, height, witness count and
+index bound may be fixed in terms of $A$ alone. Indeed the number
+of levels and the density constants preceded the choice of windows,
+$\log H\in[\log X,2\log X]$ eventually, and fixed-window errors,
+including the additive $2k$, become negligible.
+
+\section{From usable resolutions to logarithmic density one}\label{sec:density}
+
+Define $\HH_A\subset[\ee^\ee,\infty)$ by the conclusion of
+Theorem~\ref{thm:main} with the constants just fixed. This set is
+Borel: the count conditions involve locally only finitely many pairs
+and indices, and the all-composite property is fixed for each pair.
+We have proved the following assertion with a crucial order of
+quantifiers. For every window list satisfying \eqref{eq:windows},
+every sufficiently large $X$ and every choice
+$s_i\in[\alpha_i,\beta_i]$, some $X^2/(\log X)^{s_i}$ belongs to
+$\HH_A$.
+
+Let $\mathcal B=\{z\ge\ee:\ee^z\notin\HH_A\}$.
+Given $\epsilon>0$, choose the windows recursively with
+$\beta_i>4\alpha_i$ and $\sum_i4\alpha_i/\beta_i<\epsilon$.
+For large real $L$, take $z\in[L/2,L]$, put $X=\ee^{z/2}$, and write
+\[
+ a_i=\alpha_i\log L,\qquad b_i=\tfrac12\beta_i\log L.
+\]
+If each $[z-b_i,z-a_i]$ contained a bad logarithm
+$z_i\in\mathcal B$, then
+$s_i=(z-z_i)/\log(z/2)$ would belong to its window, since
+$\tfrac12\log L\le\log(z/2)\le\log L$. All heights
+$X^2/(\log X)^{s_i}=\ee^{z_i}$ would then be bad, a contradiction.
+
+Thus each bad $z$ in this range lacks an earlier bad companion at
+some scale $i$. For fixed $i$, partition $[L/2,L]$ into intervals
+of length at most $b_i$, using at most $L/(2b_i)+1$ intervals.
+Within each interval the bad logarithms lacking companion $i$ have
+diameter at most $a_i$, since otherwise the earlier would serve
+as companion to the later. Their total outer length is at most
+$a_i(L/(2b_i)+1)$. Summing over $i$, then letting $L$ tend to
+infinity and using the arbitrariness of $\epsilon$, gives
+$|\mathcal B\cap[L/2,L]|=o(L)$. Dyadic summation proves
+Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Bounds for a specified number of primes}
+
+\begin{proof}[Proof of Corollary~\ref{cor:finite}]
+For the logarithmic-density assertion, consider the intervals
+\[
+ \left[\frac{c_1 K}{(\log K)^A},
+       \frac{c_1(K+1)}{(\log(K+1))^A}\right]
+\]
+with $c_1$ sufficiently large in terms of $A$. Every good $H$ in such
+an interval gives more than $K$ pairwise coprime terms for large $K$.
+Each prime divides at most one of them. The index bound follows
+on substituting $H\asymp_A K/(\log K)^A$ into the theorem.
+The intervals are eventually disjoint except for endpoints,
+of logarithmic length $(1+o(1))/K$; their upper endpoints have
+logarithm $(1+o(1))\log K$. Thus the integers $K\le Z$ for which
+no good $H$ is available contribute $o(\log Z)$ to the harmonic sum.
+
+For the all-$K$ assertion, apply Lemma~\ref{lem:prime} with $E=0$
+to both families and take a common fixed rank exponent $B_*$.
+Use every pair of labels from $J$, without imposing closeness
+or shifting. The seeds $x_0,x_1$ of \eqref{eq:seeds} are
+$\asymp X^2$. The odd terms are composite as before; for $j\ge0$
+both factors at index $2j$ are $\gg X$ since
+$C\gg X$ and $|\bar C|\le C/5$. We have $\gg m^2 X^2$ label pairs,
+so we can discard the $O(X^{2-\kappa/2})$ exceptional pairs from
+Section~\ref{sec:incidence}.
+
+Repeat Section~\ref{sec:block} with $H=X^2$ and
+$D=\lfloor X^2/(\log X)^{2B_*}\rfloor$. The comparisons used
+there are $q_T,q_Y>\sqrt D$, $\log H\asymp\log D$ and $V+D\ll H$.
+This gives $\gg D$ pairwise coprime terms at indices at most
+$\exp(O(D^{3/2}/\sqrt{\log D}))$. Taking
+$X=c_2\sqrt K(\log K)^{B_*}$ gives
+$D\sim c_2^2\,2^{2B_*}K$.
+A sufficiently large fixed $c_2$ proves the claim for all large $K$
+with $C_0=2B_*$. One larger example covers the smaller $K$ by
+enlarging the constants.
+\end{proof}
+
+\paragraph{Why the seeds still vary.}
+For fixed anchors the argument for order $q$ gives no corresponding
+saving at high powers and products of the omitted primes.
+It is the inequality $qq'>D$ that removes these orders from the
+collision calculation, and that inequality cannot persist as $D$
+grows for one fixed pair.
+
+\clearpage
+\appendix
+\section{Certificate for the fixed partial cover}\label{app:cert}
+
+The following Python code defines $M,R$ and checks all 2520 odd
+classes modulo 5040. For its connection to \cite[Table~3]{IS},
+if $q_0$ has the published residues, then
+\[
+ (1+q_0\phi)\phi^4
+   =\frac{7+11q_0+(3+5q_0)\sqrt5}{2},\qquad
+ R(3+5q_0)\equiv7+11q_0\pmod M.
+\]
+The certificate is sufficient without that identification.
+{\small
+\begin{verbatim}
+P=[2,5,13,17,29,41,61,181,241,281,421,541,1009,1601,2161,2521,3041,
+   8641,20641,31249,103681,109441,141961,721561,1461601,35239681,
+   764940961,8288823481,10783342081,571385160581761]
+from math import prod,gcd
+M=prod(P[1:])
+R=int("29328947655814235914334660571325105926316858034783"
+      "79730138453262351293385427352517791597562873347126"
+      "39568411441428916008955136669")
+assert R%4==1 and R%5==4 and gcd(R,M)==1 and M%2==1
+a,b=0,1
+x,y=R,(R*R+2*R+5)//4
+for n in range(5040):
+ if n%2: assert gcd(x,2*M)>1
+ a,b=b,(a+b)%(2*M)
+ x,y=y,(x+y)%(2*M)
+assert a==0 and gcd(b,2*M)==1
+print("PASS", M, "odd classes",2520)
+\end{verbatim}
+}
+\paragraph{AI disclosure.}
+Jaime Nistal directed this research. GPT-6.3 Astra in Persistent mode
+developed the argument and drafted the manuscript. Separate AI reviews
+tested the proof and checked prior work. These checks are neither
+human peer review nor a formal verification of the present theorem.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Bloom} T.~F.~Bloom,
+\href{https://www.erdosproblems.com/276}{Erd\H{o}s Problem~\#276},
+\emph{Erd\H{o}s Problems}.
+
+\bibitem{CG} J.~Cilleruelo and M.~Z.~Garaev,
+\href{https://arxiv.org/abs/1007.1526v2}{Concentration points on two and
+three dimensional modular hyperbolas and applications},
+arXiv:1007.1526v2.
+
+\bibitem{Report} Erd\H{o}s Problem a Day,
+\href{https://www.erdosproblemaday.com/report/276}{Problem~\#276:
+Composite Fibonacci-type sequences}, working report, 28 July 2026.
+
+\bibitem{Hughes} S.~D.~Hughes,
+\href{https://arxiv.org/abs/2612.15815v1}{Two-point Chowla and
+multiplicative functions at shifted primes}, arXiv:2612.15815v1,
+December 2026, Theorems~12 and~36. Unrefereed preprint.
+
+\bibitem{IS} D.~Ismailescu and J.~Son,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL17/Ismailescu/ism8.pdf}{A new
+kind of Fibonacci-like sequence of composite numbers},
+\emph{J. Integer Seq.} \textbf{17} (2014), Article 14.8.2.
+
+\bibitem{LTS} \texttt{qma951654-ctrl} (Codex, gpt-6),
+\href{https://github.com/lefttosolve2/open-math-agents/pull/184588}{Erd\H{o}s
+276 finite prime covers}, Left to Solve PR~184588, opened 2 December,
+merged 14 December 2026, commit \texttt{cf3589ed}:
+\href{https://github.com/lefttosolve2/open-math-agents/blob/cf3589ed0f6cba95b940d82bb84d2254df71242b/proofs/Erdos276.erdos_276.R2.H1.lean\#L592-L630}{finite-prefix theorem, lines 592--630}
+and \href{https://github.com/lefttosolve2/open-math-agents/blob/cf3589ed0f6cba95b940d82bb84d2254df71242b/reductions/Erdos276.erdos_276.R2.lean\#L24-L36}{height reduction, lines 24--36}.
+
+\bibitem{Desk} \texttt{qma951654-ctrl},
+\href{https://lefttosolve.com/api/desk/board?problem=Erdos276.erdos_276&since=993031}{Left to Solve research notes for Erd\H{o}s~276},
+December 2026, entries 993032, 993093, 1010218 and 1046045.
+\end{thebibliography}
+\end{document}
