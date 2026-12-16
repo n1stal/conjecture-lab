@@ -1,0 +1,479 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Escape for positively curved C2 outer billiards}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\id}{\mathrm{Id}}
+\title{Escape for positively curved $C^2$ outer billiards}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a residual set of planar $C^2$ tables of strictly positive
+curvature, the outer billiard has no continuous invariant tangent
+graph in the exterior and has orbits escaping to infinity.
+This also holds in the centrally symmetric class. No zero of the
+curvature or singularity of the curvature measure is needed.
+The examples can agree with the unit circle through second order
+at a set of common arclengths of measure arbitrarily close to $2\pi$.
+On an invariant graph a positive Jacobi field of polynomial growth
+yields a finite test of arbitrarily small Rayleigh quotient.
+We lower the radius of curvature on very short arcs so that
+\emph{every} candidate graph has some finite orbit segment carrying
+a strictly negative test. This can be done while controlling the
+$C^2$ norm and making the $C^1$ change arbitrarily small.
+\end{abstract}
+
+\section{Statement and background}
+Write $\T=\R/2\pi\Z$. We use the open set of support functions
+\[
+ \HH=\{h\in C^2(\T): h>0,\ R:=h+h''>0\}
+\]
+with the $C^2$ topology, or its subspace $\HH_{\rm sym}$ of
+$\pi$-periodic functions. These describe, respectively, positively
+curved $C^2$ ovals about the origin and those symmetric about the
+origin. Indeed the point of normal angle $\theta$ is
+\[
+ p(\theta)=h(\theta)n(\theta)+h'(\theta)\tau(\theta),\quad
+ n(\theta)=(\cos\theta,\sin\theta),\quad
+ \tau=n',\qquad p'=R\tau .
+\]
+Projection onto any fixed normal has a unique maximum in its
+direction. In arclength the curvature is $1/R$, so the boundary
+is $C^2$, not merely $C^1$ as the displayed parametrization
+might suggest. Conversely the formula follows by parametrizing a
+positively curved $C^2$ oval by its normal.
+
+The outer billiard $T$ acts on the exterior by
+\[
+         T\big(p(\theta)+s\tau(\theta)\big)
+             =p(\theta)-s\tau(\theta),\qquad s>0.
+\]
+There is exactly one such representation of each exterior point:
+of the two tangents exactly one has the indicated orientation.
+A tangent graph is the graph of a continuous height $s=a(\theta)$
+in these coordinates.
+
+\begin{theorem}\label{main}
+In each of $\HH$ and $\HH_{\rm sym}$ a dense $G_\delta$ of tables
+has the following properties:
+\begin{enumerate}
+\item There is no $T$-invariant tangent graph with $0<a<\infty$.
+\item There exists $z$ with $|T^k z|\to\infty$ as $k\to+\infty$,
+and there exists $z'$ with $|T^k z'|\to\infty$ as $k\to-\infty$.
+\end{enumerate}
+\end{theorem}
+
+This addresses the regularity of escape in the Moser--Neumann
+problem; see \cite{M,Sch,S} for background. For sufficiently smooth
+tables of positive curvature, invariant curves near infinity force
+boundedness \cite{M,D}. In the other direction Schwartz
+\cite{K} obtained unbounded orbits for the Penrose kite, and
+Sorrentino \cite{S} proved generic escape for centrally symmetric
+strictly convex $C^1$ tables. His proof exploits a purely singular
+radius-of-curvature measure. Our measures $R\,d\theta$ instead
+have continuous densities bounded above and away from zero. We do
+not claim any particular positive H\"older exponent for $R$.
+
+Positive Jacobi fields and minimization on invariant circles are
+classical in twist dynamics; see e.g.\ \cite{B} for outer
+billiards. We derive the needed form directly. The main step is
+to force a negative test by perturbations \emph{within the class
+of tables}. Making the perturbed region very short does not
+require a long orbit to hit it. Rather, the region can be chosen
+so that for each candidate graph an entire prescribed finite
+segment hits it, with the starting angle chosen after the graph.
+For the last step from graphs to escape we follow the topological
+argument of Sorrentino \cite[\S5]{S} using Le Calvez \cite{LC}.
+
+\section{The twist coordinates}\label{coords}
+Write $T:(\theta,s)\mapsto(\eta,\sigma)$ and take the lift
+$\theta-\pi<\eta<\theta$, putting $d=\eta-\theta+\pi$.
+Taking components in the tangent frames gives
+\begin{align}
+ s=s^+(\theta,\eta)&=
+       \frac{h(\eta)+h(\theta)\cos d}{\sin d}+h'(\theta),
+       \label{plus}\\
+ \sigma=s^-(\theta,\eta)&=
+       \frac{h(\theta)+h(\eta)\cos d}{\sin d}-h'(\eta).
+       \label{minus}
+\end{align}
+Indeed $s\sin d=h(\eta)-p(\theta)\cdot n(\eta)>0$,
+and likewise $\sigma\sin d=h(\theta)-p(\eta)\cdot n(\theta)>0$.
+Direct differentiation gives
+\[
+   \partial_\eta s^+=-s^-/\sin d,\qquad
+   \partial_\theta s^-=s^+/\sin d.
+\]
+For fixed $\theta$, $s^+$ goes from infinity to zero as $d$
+increases from zero to $\pi$. This follows from positive width
+and the first-order Taylor formula, respectively; there is a
+corresponding statement for $s^-$ at fixed $\eta$. This also
+verifies the lift and shows that the forward angle strictly
+decreases with height and the inverse angle strictly increases.
+The map preserves $s\,d\theta\,ds$ by the two derivative formulas.
+On compact height strips in the exterior, the map and inverse
+depend continuously on $h$ in $C^1$ at any $h\in\HH$, by the
+strictly monotone equations above.
+
+On an invariant graph the induced lifted angle $g$ is an
+increasing homeomorphism: it is a lift of a circle homeomorphism
+of degree one. Its iterates, including the negative ones, will
+always use the lifts just specified.
+
+\begin{lemma}\label{compact}
+On an invariant graph in $1/m\le s\le m$, $m\ge2$, the functions
+$a,g,g^{-1}$ are Lipschitz. Their Lipschitz constants are bounded
+in terms of $m$ and uniform bounds on $\|h\|_{C^2}$ and $1/\min h$.
+If $h_j\to h$ in $C^1$ within $\HH$, with a common $C^2$ bound,
+any such sequence of graphs has a uniformly convergent
+subsequence whose limit is an invariant graph for $h$, with
+uniform convergence also of the induced lifts on one period.
+\end{lemma}
+\begin{proof}
+All increments $d$ on these graphs are uniformly bounded away
+from $0,\pi$ by \eqref{plus}: at $d=0$ use positive width and
+at $d=\pi$ use the uniform second-order Taylor bound on the
+numerator $h(\eta)-p(\theta)\cdot n(\eta)$.
+For $\theta_1<\theta_2$ sufficiently close, compare
+$a(\theta_i)=s^+(\theta_i,g(\theta_i))$. Replacing $g(\theta_2)$
+by $g(\theta_1)$ only increases the second value. The remaining
+change is bounded by $C(\theta_2-\theta_1)$ by the bounded first
+partial on a slightly enlarged increment interval. This gives
+an upper bound on $a(\theta_2)-a(\theta_1)$. Using
+$a(\theta_i)=s^-(g^{-1}(\theta_i),\theta_i)$ gives the lower
+bound in the same way, since $s^-$ is increasing in its first
+argument. The partials for solving for $g,g^{-1}$ have absolute
+value at least $1/m$ on the graph; local implicit inversion
+therefore gives uniform local Lipschitz bounds (enlarging by a
+factor of two for small neighborhoods), hence global bounds.
+Now use compactness and continuity of the maps and inverses.
+\end{proof}
+
+\section{A neutral finite test}\label{test}
+For an orbit $Z_i=p(\theta_i)+s_i\tau(\theta_i)$, $i\in\Z$, write
+$d_i=\theta_{i+1}-\theta_i+\pi$, $c_i=1/\sin d_i$. For a real
+finitely supported sequence $u$ define
+\begin{equation}\label{q}
+ Q_R(u)=\sum_i\left(\cot d_{i-1}+\cot d_i+
+                  \frac{2R(\theta_i)}{s_i}\right)u_i^2
+                   -2\sum_i c_i u_i u_{i+1}.
+\end{equation}
+The subscript specifies the radius used in the diagonal; the
+orbit is understood separately. In particular $Q_{R-\delta}$
+on an orbit of $h$ is a test, not the form for the orbit of
+some other table.
+
+\begin{lemma}\label{neutral}
+On an invariant graph in $1/m\le s\le m$, $Q_R(u)\ge0$ at
+\emph{every} starting angle. For every $\delta>0$ there is a
+starting angle and a finite test $\sum u_i^2=1$ there with
+$Q_{R-\delta}(u)<-\delta/m$.
+\end{lemma}
+\begin{proof}
+For almost every initial angle $\theta$ the functions
+$\theta_i=g^i(\theta)$ and $s_i=a(\theta_i)$ are all
+differentiable with respect to $\theta$, with $\theta_i'>0$
+by bi-Lipschitz continuity. Define
+\[
+ v_i=(-1)^i Z_i',\quad N_i=(-1)^i n(\theta_i),\quad
+ U_i=(-1)^i\tau(\theta_i),\quad
+ w_i=-v_i\cdot N_i=s_i\theta_i'>0.
+\]
+The frame rotates by $d_i$. Since $Z_{i+1}=2p(\theta_i)-Z_i$,
+\[
+ v_{i+1}=v_i-2R(\theta_i)\theta_i' U_i .
+\]
+If $b_i=v_i\cdot U_i$, projection onto the adjacent normals yields
+\[
+ w_{i-1}=w_i\cos d_{i-1}+b_i\sin d_{i-1},\qquad
+ w_{i+1}=w_i\cos d_i-
+               \left(b_i-\frac{2R(\theta_i)}{s_i}w_i\right)\sin d_i.
+\]
+Elimination of $b_i$ gives the Jacobi equation: the diagonal
+coefficient in \eqref{q} times $w_i$ equals
+$c_{i-1}w_{i-1}+c_i w_{i+1}$. Thus
+\begin{equation}\label{ground}
+        Q_R(u)=\sum_i c_i w_i w_{i+1}
+               \left(\frac{u_i}{w_i}-\frac{u_{i+1}}{w_{i+1}}\right)^2.
+\end{equation}
+Continuity of each finite test in the starting angle proves
+nonnegativity everywhere.
+
+Also $\int_{\T} w_i\,d\theta\le2\pi m$ by degree one, so almost
+every initial angle has $\sum_i w_i/(1+i^2)<\infty$. Fix such a
+differentiability point. Write $S_N=\sum_{|i|\le N}w_i^2$;
+this is positive and grows at most polynomially.
+For $u=w\,{\bf1}_{[-N,N]}/\sqrt{S_N}$, \eqref{ground} gives
+\[
+ Q_R(u)\le\frac{\sup_i c_i}{2}\,
+              \frac{S_{N+1}-S_{N-1}}{S_N}\qquad (N\ge1).
+\]
+The fraction has liminf zero, since a positive lower bound
+would imply geometric growth every two steps. Choose $N$
+making $Q_R(u)<\delta/m$. Reducing the indicated radius by
+$\delta$ decreases the test by $2\delta\sum u_i^2/s_i\ge2\delta/m$.
+\end{proof}
+
+\section{One small perturbation for all graphs}\label{perturb}
+Fix $m\ge2$. The tables admitting an invariant graph in
+$1/m\le s\le m$ form a closed set by Lemma~\ref{compact}.
+We show this set has empty interior. Take a table $h$ in it and
+fix $\delta>0$ arbitrarily small, with $\delta<\min R/2$.
+We will keep the $C^2$ norm of the perturbed support function
+below $M=1+\|h\|_{C^2}$ and its minimum above $\min h/2$.
+
+For fixed $h$, the graphs in the strip are compact.
+For each, choose a finite test by Lemma~\ref{neutral}.
+The following precise consequence of continuity will be useful.
+There are finitely many triples
+\[
+              (I_j,N_j,u^j)
+\]
+of nonempty open intervals of starting angles, positive integers,
+and unit tests supported in $[-N_j,N_j]$, and a number $\rho>0$,
+such that the following holds. For \emph{every} table
+$\widetilde h$ within $\rho$ of $h$ in $C^1$ satisfying the
+two bounds just specified, and for \emph{every} invariant graph
+of that table in the strip, some $j$ satisfies
+\begin{equation}\label{still}
+ Q_{R-\delta}(u^j)<-\delta/(2m)
+       \qquad\text{for all starting angles in }I_j
+\end{equation}
+on this new graph. Here the angles and heights in \eqref{q} are
+those of the new orbit, but $R$ is still the fixed original
+continuous function, evaluated at the new angles.
+
+Indeed the strict test persists on a product of an open angle
+interval and a neighborhood of the pair (table, graph) in
+$C^1\times C^0$. Only finitely many iterates are involved, and
+no second derivative of the new table is used. Take a finite
+subcover at $h$. All pairs as above for sufficiently small
+$\rho$ lie in this union: otherwise a sequence with
+$\widetilde h\to h$ would contradict Lemma~\ref{compact}.
+
+Choose a $\pi$-periodic dense open subset $O$ of $\T$ of
+arbitrarily small length. We claim there is a compact
+$\pi$-periodic $E\subset O$ such that for every $j$ and
+\emph{every} possible induced angle map $g$ under the two
+bounds, there is $\theta\in I_j$ with
+\begin{equation}\label{all}
+        g^i(\theta)\in E,\qquad -N_j\le i\le N_j .
+\end{equation}
+Indeed use the compact family of all increasing circle
+homeomorphisms with a common bi-Lipschitz bound large enough
+by Lemma~\ref{compact}. This family is compact by uniform
+equicontinuity of maps and inverses. For each such $g$,
+\[
+              I_j\cap\bigcap_{i=-N_j}^{N_j}g^{-i}(O)
+\]
+is nonempty because this is a finite intersection with dense open
+sets. Pick a point there and closed intervals in $O$ containing
+its finitely many images in their interiors. The same point and
+intervals work in a neighborhood of $g$ by continuity of positive
+and negative iterates. Take a finite subcover, union the resulting
+intervals over it and over $j$, and add their antipodes. This
+proves the claim. In particular the finite tests and the length
+of $O$ can be chosen \emph{before} specifying $E$.
+
+Take a smooth $\pi$-periodic cutoff $\chi$ equal to one on $E$,
+supported in $O$, and between zero and one. A convenient support
+variation is
+\[
+ H(\theta)=\frac12\int_\theta^{\theta+\pi}
+                \chi(t)\sin(t-\theta)\,dt,\qquad
+ \widetilde h=h-\delta H.
+\]
+Directly $H''+H=\chi$, $\|H\|_\infty,\|H'\|_\infty\le |O|/2$
+and $\|H''\|_\infty\le 1+|O|/2$. Thus the two bounds hold and
+the perturbation is arbitrarily small in $C^2$ by taking $\delta$
+small first. Once $\delta$ and $\rho$ are fixed, take $|O|$ small
+enough for the $C^1$ distance to be less than $\rho$. The new
+radius is $\widetilde R=R-\delta\chi>0$ and the perturbation
+also respects central symmetry when required.
+
+If a new invariant graph in the strip existed, choose $j$ by
+\eqref{still} and then $\theta$ by \eqref{all}. At every index
+in the support of $u^j$, $\widetilde R(\theta_i)=R(\theta_i)-\delta$.
+So \eqref{still} is now a strictly negative \emph{actual} Jacobi
+test on the new graph, contradicting Lemma~\ref{neutral}. This
+proves empty interior. Baire's theorem over integer $m\ge2$ proves
+part~1 of Theorem~\ref{main}, since every continuous positive
+finite height on the circle fits in one strip.
+
+\subsection*{Localization at fixed arclength}
+
+\begin{theorem}\label{localized}
+Fix a reference table $h_0$ in either space of Theorem~\ref{main}
+and a nonempty closed nowhere dense set $F\subset\T$.
+Theorem~\ref{main} still holds in the relative topology on tables
+satisfying
+\[
+  (h,h',h'')=(h_0,h_0',h_0'')\ \text{on } F,\qquad
+  \int_J(h-h_0)=0\quad\text{for each component }J\text{ of }\T\setminus F.
+\]
+They have the same perimeter and agree through second order in
+arclength at the arclengths corresponding to $F$ for $h_0$,
+measured from a common normal in $F$.
+\end{theorem}
+
+\begin{proof}
+These are closed affine constraints, so the relative space is
+Baire. On every gap the integral of $R-R_0$ vanishes by the
+endpoint conditions on $h'$, and $R=R_0$ on $F$. Thus arclengths
+up to normals in $F$ agree, as do position, tangent and curvature.
+
+We adapt only the perturbation in Section~\ref{perturb}.
+Fix $m,h,\delta,\rho$ and the finite list as there.
+Apply the construction of \eqref{all} first to
+$O=\T\setminus(F\cup(F+\pi))$. It is open dense, and for every
+test and every eligible $g$ the starting angles placing the
+whole segment in $\operatorname{int} E$ form a nonempty open
+subset of $I_j$ by the construction. Fix a smooth $\pi$-periodic
+cutoff $0\le\lambda\le1$ equal to one near $E$ and supported
+compactly in $O$. Only finitely many components $J$ of $O$ meet
+its support. In each choose a smooth unit-integral bump $\psi_J$
+supported compactly in $J\setminus E$, choosing antipodal bumps
+by translation.
+
+Now choose a second $\pi$-periodic dense open set $O'$ of
+arbitrarily small length. Repeat the finite-cover argument:
+in the nonempty open set of starting angles just described for
+each $j,g$, also require all the finitely many images to lie
+in $O'$. This gives a compact $\pi$-periodic
+$E'\subset O'\cap\operatorname{int} E$ satisfying \eqref{all}
+in place of $E$. Use the preceding integral formula for $H$ with
+$\chi=1$ on $E'$, $0\le\chi\le1$ supported in
+$O'\cap\operatorname{int} E$, and put
+\[
+   H_*=\lambda H-\sum_J\left(\int_J\lambda H\right)\psi_J,
+                  \qquad \widetilde h=h-\delta H_* .
+\]
+This perturbation is supported away from $F$ and has zero
+integral on each gap of $F$, since the same holds on each gap
+of its antipodal enlargement. Moreover $H_*=H$ near $E'$.
+With the cutoff and bumps fixed, $\|H_*\|_{C^1}=O(|O'|)$ and
+$\|H_*''-\chi\|_\infty=O(|O'|)$ by the bounds on $H,H'$.
+Thus all size and positivity requirements hold for sufficiently
+small $\delta$ and then sufficiently small $|O'|$, with the
+cutoff and bumps chosen between them. On $E'$ the radius is
+still exactly $R-\delta$, so \eqref{still} gives the same
+contradiction. The escape argument below needs no changes.
+\end{proof}
+
+Taking $h_0=1$ and $F$ of length greater than $2\pi-\eta$ gives,
+for any $\eta>0$, tables arbitrarily $C^2$ close to the unit circle
+with its perimeter, identical to it outside a dense open set of
+arclength less than $\eta$, yet admitting escaping orbits.
+
+\section{Escape}\label{escape}
+We give the reduction for completeness, following
+\cite[\S5]{S}. Compactify the cylinder by $v=s/(1+s)$. By
+\eqref{plus}--\eqref{minus} the extension of $T$ fixes the bottom
+circle and acts by $\theta\mapsto\theta-\pi$ on the top.
+The limits of the angles are uniform; at infinity one can also
+use $|Z_{i+1}+Z_i|=2|p(\theta_i)|$ to control the height. The
+map is an annulus homeomorphism, and the strict forward and
+inverse twist orders include both endpoints of every vertical
+fiber.
+
+Suppose there is no invariant graph in the open cylinder.
+An invariant graph in the compactification that meets the top
+is entirely at the top. Indeed at such an angle
+$g^2(\theta)=\theta-2\pi$, so $g^k(u)+k\pi$ is bounded for every
+$u$ and $k\ge0$, by monotonicity and translation equivariance.
+But for a point of finite height these quantities increase by
+$d_i\ge c/(1+s_i)$ with $c>0$ from \eqref{plus} and positive
+width (take $d_i=\pi$ at the bottom). Also
+$s_i\le |Z_0|+(2i+1)\max |p|$. This contradicts divergence of
+the harmonic series.
+
+All remaining invariant graphs meet the bottom. They form a
+compact family in the uniform topology. To see this, take any
+Hausdorff limit of a subsequence of their graphs. It is invariant,
+meets the bottom and projects onto the angle circle. It is
+single-valued: if two distinct limit points in one fiber are
+approached along the same sequence of graphs, order the two
+approximating angles in a common lift, passing to a subsequence
+to fix that order. Both the forward and inverse lifted angles
+must have that same order along the graphs. In the limit the
+strict twist orders give opposite orders, a contradiction. Thus
+the limit is a continuous graph, and convergence to it is uniform.
+It cannot meet the top by the preceding paragraph.
+
+The pointwise highest such height $a$ therefore exists, is
+continuous, and is uniformly below one. Its graph is invariant:
+each closed lower region is invariant and their union is the
+closed region below $a$; its upper edge is taken onto itself.
+For clarity, one can use the relative frontier in the annulus
+together with the bottom contacts, which are fixed. Straighten
+the region above and including this graph by the height change
+\[
+                   v\longmapsto\frac{v-a(\theta)}{1-a(\theta)} .
+\]
+There is no invariant graph other than the two edges in this
+closed annulus, by maximality and the top-circle argument.
+
+If there is a wandering open set here, take a nonempty open
+subset $W$ with compact closure in the interior. For every $M$,
+the sum over $k\in\Z$ of the measures of
+$T^k W\cap\{s\le M\}$ in the original invariant measure
+$s\,ds\,d\theta$ is finite by disjointness. Hence almost every
+point of $W$ goes to infinity in both time directions.
+
+Otherwise apply Le Calvez's topological Mather theorem
+\cite[Theorem 4.1 in the preprint]{LC}. A nonwandering annulus
+homeomorphism isotopic to the identity and increasing in his
+sense for the vertical foliation, with no invariant essential
+transverse loops except its edges, has connecting orbits in both
+directions. Our map preserves the boundary components and their
+orientations and hence is isotopic to the identity. The required
+topological monotonicity follows exactly as in
+\cite[Proposition 5.9]{S}: for the inverse map the four order
+implications at the start of the proof of
+\cite[Proposition 2.4 in the preprint]{LC} say that for a pair
+ordered upwards on a lifted vertical, its forward angles strictly
+increase and its backward angles strictly decrease, and conversely
+for the reversed pair. The rest of that proof is topological.
+Thus the inverse is decreasing in the sense of \cite{LC} and the
+map is increasing. The fiberwise height change preserves both
+twist orders. Essential simple transverse loops are graphs, so the
+hypothesis on loops holds. Approaching the upper edge is precisely
+escape to infinity in the plane. This completes the proof.
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{B} M. Bialy, Integrable outer billiards and rigidity,
+J. Mod. Dyn. \textbf{20} (2024), 51--65;
+\href{https://arxiv.org/abs/2306.12494}{arXiv:2306.12494}.
+\bibitem{D} R. Douady, Applications du th\'eor\`eme des tores
+invariants, Th\`ese de 3\`eme cycle, Universit\'e Paris VII, 1982.
+\bibitem{LC} P. Le Calvez, Twist maps of the annulus:
+an abstract point of view, Regul. Chaotic Dyn. \textbf{28} (2023),
+343--363; \href{https://arxiv.org/abs/2210.11110}{arXiv:2210.11110}.
+\bibitem{M} J. Moser, Stable and Random Motions in Dynamical
+Systems, Annals of Mathematics Studies \textbf{77}, Princeton
+University Press, 1973.
+\bibitem{K} R. E. Schwartz, Unbounded orbits for outer billiards I,
+J. Mod. Dyn. \textbf{1} (2007), 371--424.
+\bibitem{Sch} R. E. Schwartz, Survey lecture on billiards,
+ICM 2022, Vol.~4, EMS Press, Berlin, 2023, pp.~2392--2429.
+\bibitem{S} A. Sorrentino, Unbounded orbits in $C^1$-generic centrally
+symmetric strictly convex outer billiards,
+\href{https://arxiv.org/abs/2610.06418v1}{arXiv:2610.06418v1} (2026).
+\end{thebibliography}
+\end{document}
