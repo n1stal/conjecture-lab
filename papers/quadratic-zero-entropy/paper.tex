@@ -1,0 +1,1015 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Infinite entropy with a single quadratic curvature zero}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\id}{\mathrm{Id}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\title{Infinite entropy with a single quadratic curvature zero}
+\author{Jaime Nistal}
+\date{}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\hh}{h_{\rm top}}
+\newcommand{\sig}{\sigma}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\dd}{\,d}
+\begin{document}
+\maketitle
+\begin{abstract}
+An outer billiard can have infinite entropy even when its table
+is smooth and strictly convex and the curvature vanishes just
+once, to order two. There is an ergodic probability of infinite
+entropy, carried by a set of packing dimension zero on which
+all contacts are regular. Both forward and backward derivative
+norms grow superexponentially almost surely. We give a sharp
+order bound for entropy at resolution $\epsilon$ under a
+derivative growth assumption: it is at most a constant times
+$\log(1/\epsilon)/\log\log(1/\epsilon)$, and the examples attain
+this order. A quadratic curvature zero by itself gives only
+cubic suppression of a perturbation. We pass repeatedly near
+one singular periodic orbit to make this suppression doubly
+exponential. An independently prescribed homoclinic excursion
+supplies the symbols. The singular orbit may be any prescribed
+outer cycle, with the flat point placed at any one of its
+contacts, even a multiply visited one.
+\end{abstract}
+
+\section{Results}
+Let $K$ be a compact strictly convex body in the plane.
+Here strict convexity excludes segments, not isolated
+vanishing of curvature. The outer billiard $F$ on
+$\R^2\setminus K$ reflects the point in one of its two
+tangencies, chosen consistently; the opposite convention
+gives $F^{-1}$. All entropy statements concern compact invariant
+sets in this open exterior. We use the Euclidean distance and
+natural logarithms. For such an $X$ write
+\[
+ h_\epsilon(X)=\limsup_{m\to\infty}\frac1m\log s_m(X,\epsilon),
+\]
+where distinct points in an optimal separated set of size
+$s_m$ are more than $\epsilon$ apart at some time among
+$0,\ldots,m-1$ depending on the pair.
+
+For $\nu>1$ write $\U_\nu$ for the class of smooth arclength
+parametrizations $P$ satisfying
+\begin{equation}\label{derbounds}
+            \|P^{(j)}\|_\infty\le \exp(C j^\nu),\qquad j\ge1
+\end{equation}
+with $C$ depending on the table. We use the same notation
+for functions on compact intervals with this derivative bound.
+
+\begin{theorem}\label{upper}
+If the curvature has only finite-order zeros and $P\in\U_\nu$
+for some $\nu>1$, then on every compact exterior invariant set
+\[
+ h_\epsilon(X)=O_{K,X}\left(\frac{\log(1/\epsilon)}
+                              {\log\log(1/\epsilon)}\right).
+\]
+\end{theorem}
+
+\begin{theorem}\label{main}
+For every $\nu>1$ and odd integer $p\ge3$ there is a table
+with $P\in\U_\nu$, strictly positive curvature except at
+one point and curvature $p s^{p-1}$ in signed arclength $s$
+about that point, with the following properties.
+There is a periodic orbit through a tangency at this point,
+and an orbit homoclinic to that periodic orbit. In every
+neighborhood of their union there is a compact invariant
+set $X$ with
+\begin{equation}\label{rate}
+       h_\epsilon(X)\asymp\frac{\log(1/\epsilon)}
+                                  {\log\log(1/\epsilon)}
+              \qquad (\epsilon\downarrow0).
+\end{equation}
+It contains uniformly hyperbolic compact invariant sets of
+unbounded entropy. It also carries an ergodic invariant
+probability of infinite entropy with support $X$ giving full
+mass to a set of packing dimension zero. Almost surely all tangencies are
+of positive curvature and
+\[
+       \lim_{|m|\to\infty}|m|^{-1}\log\|DF^m\|=+\infty .
+\]
+\end{theorem}
+
+The case $p=3$ is the title example. The measure is not
+area. The map is not smooth at the exceptional tangencies;
+for a positive-curvature smooth table the exterior map is
+smooth and entropy on every such $X$ is finite. In fact we have the following
+prescription and an exact constant for the sets constructed here.
+
+\begin{theorem}\label{prescribed}
+Let $K_0$ be strictly convex with $C^1$ boundary and mark any
+outer cycle of least period $q$. Choose any one physical
+contact $A$ of the cycle; say it occurs $m_*$ times per period.
+The table in Theorem~\ref{main} can be taken arbitrarily
+close to $K_0$ in Hausdorff distance, keeping all contacts,
+normals and vertices of this cycle, placing the curvature
+zero at $A$ and the homoclinic orbit in any preassigned
+neighborhood of the cycle. For the sets $X=X_N$ constructed
+below, with $a=\nu/(\nu-1)$,
+\[
+  \lim_{\epsilon\downarrow0}
+       \frac{h_\epsilon(X)\log\log(1/\epsilon)}{\log(1/\epsilon)}
+          = \frac{m_*\log p}{2qa}.
+\]
+\end{theorem}
+
+Take for instance an equilateral triangle circumscribed about
+a disk. We do not claim the stated dynamics in every
+neighborhood of just the periodic orbit of one fixed table,
+or a universally optimal prefactor in Theorem~\ref{upper}.
+
+The distinction from infinite-order flatness is essential to
+the proof. A construction with such flatness can assign a
+full symbol at one visit to an oscillatory arc, using the
+exceptional contact to absorb the resulting perturbation
+before the next symbol. Here the absorption must be iterated
+over a number of returns which grows with resolution. This
+produces a nonconstant return time, and forces us to check
+expansion even in the middle of a long return. Our argument
+shares the local reflection equation and arc prescription
+with separate work on infinite-order zeros and on metric
+mean dimension \cite{N1,N2}, but does not assume any result
+from either.
+It is related to the anti-integrable method \cite{BT}: after
+eliminating part of the itinerary, we solve weakly coupled
+equations near a sequence of zeros. For a different
+outer-billiard mechanism see Genin \cite{G}, who obtains
+nonzero Lyapunov exponents on a region of positive area for
+a table with corners.
+
+\section{Upper bound via fixed-accuracy coding}
+Write $M=\log(1/\epsilon)$. In counterclockwise arclength let
+$n(s)$ be the outer normal and $\tau(s)$ the unit tangent.
+Use the convention
+\[
+            F(P(s)+u\tau(s))=P(s)-u\tau(s)\quad(u>0).
+\]
+At forward contact the derivative in $s$ of
+$f(z,s)=(z-P(s))\cdot n(s)$ is
+$\kappa(s)(z-P(s))\cdot\tau(s)$, where $\kappa$ is curvature.
+Choose finitely many bounded input rectangles covering $X$
+with a buffer, each with a short closed arclength interval
+on which $(z-P(s))\cdot\tau(s)$ stays uniformly positive and
+$f$ has uniformly strict opposite endpoint signs. Thus $f$
+has a unique root there and its increase over any subinterval
+$I$ is at least $c|I|^r$ with a common $r\ge 2$.
+Indeed finite-order zeros are isolated, hence finite;
+$\int_I\kappa\dd s$ has this bound by the local powers and
+positivity elsewhere.
+
+Choose $L=\lfloor c_0\log M\rfloor$ and
+$V=10Mr^L$ with $c_0>0$ sufficiently small that
+\[
+       L V^{1-1/\nu}=o(M).
+\]
+Approximate $P,n$ on each interval by continuous piecewise
+polynomials of degree $d=\lceil V^{1/\nu}\rceil$ with
+error at most $e^{-V}$ on at most $\exp(C_1 V^{1-1/\nu})$
+pieces. Indeed $n$ is a rotation of $P'$, with the same
+type of derivative bound. On pieces of length at most
+$\exp(-C_2 V^{1-1/\nu})$, polynomial interpolation on
+$d+1$ nodes including the endpoints gives the estimate
+by the standard derivative remainder with $C_2$ large.
+Use the approximants in $f$ and in $z'=2P(s)-z$.
+
+Keep the exact starting point. At each step choose a common
+chart for the true and approximate inputs; the buffer allows
+this as long as they stay close. A root of the approximate
+equation exists by continuity. Choose any closed piece
+containing a root and use the \emph{least} root there.
+For input error $e$, the arclength error is
+$O((e+e^{-V})^{1/r})$ by the increase bound, and the output
+error obeys the same estimate. Consequently the errors
+up to time $L$ are $O(\exp(-V r^{-L}))$ by iteration
+(the accumulated constant is bounded by a geometric sum
+in logarithms). This justifies the buffer throughout.
+
+Fix the chart and piece labels. For the two initial coordinates,
+each test of one approximate coordinate through time $L$
+against a threshold is a formula over the real field with
+one existential block of $O(L)$ variables for the trajectory
+and roots, and one universal block of $O(L)$ variables to
+exclude any smaller root in the selected pieces. It suffices
+to use $O(L)$ polynomials of degree $O(d)$: keep all intermediate
+coordinates as variables. For these labels the rule is
+single-valued wherever defined. By real quantifier elimination
+\cite[Theorem~2.27]{Basu}, the test is equivalent to a
+Boolean combination of at most $(CLd)^{CL^2}$ polynomial
+sign conditions in two variables, with degrees at most
+$(CLd)^{CL^2}$. Constants are independent of the coefficients.
+
+Use coordinate meshes of step $\epsilon/4$ in a fixed
+bounded region containing the approximations. There are
+$O(Le^M)$ tests. Since $\log d=O(\log M)$, their total
+polynomial count and maximum degree are bounded by
+$\exp(M+O((\log M)^3))$. The number of sign patterns in
+the plane is therefore $\exp(O(M))$ by the polynomial
+bound in both quantities \cite[Theorem~5.1]{BPR},
+including zeros. Each pattern for these labels gives true
+$L$-blocks of diameter less than $\epsilon$ in maximum
+distance. There are only $\exp(O(L V^{1-1/\nu}))$
+label choices. Concatenating the resulting covers on
+successive blocks proves Theorem~\ref{upper}.
+
+\section{Normal equations and the ordinary block}
+Now fix $p,\nu$ as in Theorem~\ref{main} and a reference
+cycle as in Theorem~\ref{prescribed}. We use the support function
+$h$ and write $n_\theta=(\cos\theta,\sin\theta)$,
+$\tau_\theta=(-\sin\theta,\cos\theta)$.
+The support point $h n_\theta+h'\tau_\theta$ is unique and
+continuous, so $h\in C^1$ even where curvature vanishes.
+Successive contact angles satisfy
+\[
+    d_i=\pi+\theta_{i+1}-\theta_i\in(0,\pi).
+\]
+Indeed they decrease by the external angle between the two
+successive oriented tangents. Write $h_i=h(\theta_i)$.
+The intersections of the tangent at $i$ with the preceding
+and following tangents lie on opposite sides of the contact,
+at distances respectively
+\[
+ s_i^-=h_{i-1}\csc d_{i-1}+h_i\cot d_{i-1}-h'_i,\qquad
+ s_i^+=h_{i+1}\csc d_i+h_i\cot d_i+h'_i.
+\]
+This follows by scalar products with the neighboring normals.
+For nearby strings the equations for an orbit are precisely
+\begin{equation}\label{E}
+          E_i=s_i^+-s_i^-=0.
+\end{equation}
+The exterior point just before step $i$ is the intersection
+of the tangents $i-1,i$. On a solution put $\ell_i=s_i^-=s_i^+$.
+All distances are positive and remain uniformly so in our
+local neighborhoods; the $d_i$ stay away from $0,\pi$.
+
+Cut the cycle at all occurrences of $A$. A block runs from
+one such occurrence to the next. There are $m_*$ blocks,
+numbered cyclically. Each contains at least two interior
+sites, since the clockwise turning from $A$ to itself is
+a positive multiple of $2\pi$ with individual turns less
+than $\pi$. No unordered adjacent pair of contact normals
+repeats, since the intersection of the two corresponding
+support lines is a vertex and the $q$ vertices are distinct.
+Use superscript $0$ for reference data. We prescribe
+the same contact point and normal at each site, with new
+local arcs. At $A$ take the analytic arclength arc
+\[
+ \theta=\theta_A^0+s^p,\qquad
+ P(s)=P_A^0+\int_0^s\tau_{\theta_A^0+t^p}\dd t.
+\]
+Writing $H=P\cdot n_\theta$, $Q=P\cdot\tau_\theta$ gives
+$H'=p s^{p-1}Q$, $Q'=1-p s^{p-1}H$ in $s$, and $h'=Q$
+in angle. The data entering neighboring equations are
+only $(\theta,H)$, changing by $O(s^p)$; the central equation
+has the term $2Q$, with derivative two at zero.
+
+\paragraph{Choosing the regular radii.}
+At regular contacts put $\rho_i=h_i+h_i''$. On a solution
+the central angular derivative of $E_i$ is
+$2\rho_i+\ell_i(\cot d_{i-1}+\cot d_i)$, with derivative
+$-\ell_j\csc d$ at either neighbor $j$ across gap $d$.
+This latter formula needs only the support and its first
+derivative there. Thus on interior sites, pinning the endpoints
+and writing $v_i=\ell_i\Delta\theta_i$, the linearization is
+\begin{equation}\label{L}
+ \begin{split}
+ (Lv)_i&=(L_0v)_i+2\rho_i v_i/\ell_i,\\
+ (L_0v)_i&=(v_i\cos d_{i-1}-v_{i-1})/\sin d_{i-1}
+              +(v_i\cos d_i-v_{i+1})/\sin d_i .
+ \end{split}
+\end{equation}
+In this linear analysis use reference data. The issue is to
+choose \emph{one} radius per physical regular contact, even for
+repeated visits, leaving room for a second arc beside $A$.
+
+\begin{lemma}\label{asym}
+In a symmetric tridiagonal matrix $T$ of size $n\ge2$ with
+nearest off-diagonals $-b_i<0$, label the sites by letters
+$c_i$, adjacent letters distinct and no unordered adjacent
+pair repeated. Add $x_{c_i}$ to each diagonal. For the
+positive unit ground state $v$ of this matrix, the ratio
+$v_1/v_n$ is not constant on any open set of the potentials.
+\end{lemma}
+\begin{proof}
+The lowest eigenvalue is simple and the specified eigenvector
+is real analytic, by irreducibility and simplicity (apply
+Perron--Frobenius to a sufficiently large scalar matrix minus
+the tridiagonal one locally). A local identity would hold
+everywhere. For $n=2$ vary one potential. For $n\ge3$
+there are at least three letters.
+
+For each letter $U$ select an occurrence $i$ of smallest
+original diagonal among its occurrences. Use either neighbor
+$j$ with letter $V$. Put $x_U=0$, $x_V=C$ large fixed,
+and $x_W=t^{e_W}$ for all other letters, with arbitrary
+$e_W>0$. Among the sites of bounded diagonal the only bond
+is $\{i,j\}$. Its two-site lowest eigenvalue is strictly less
+than $T_{ii}$ and hence below all isolated bounded diagonals.
+As $t\to\infty$ the ground eigenpair converges to this one
+with the vector extended by zero. Indeed the Rayleigh bound
+from the two sites forces vanishing mass on the diverging
+sites; any limiting vector then realizes the isolated pair's
+minimum.
+
+Put $l=\min(i,j),\,r=\max(i,j)$ and write $B$ for the varied
+matrix, $\lambda$ for its ground eigenvalue. Solving on
+the flank gives
+\[
+ v_1=\frac{v_l\prod_{k=1}^{l-1}b_k}
+                {\det(B_{1:l-1}-\lambda I)}
+\]
+by the corner cofactor; similarly for $v_n$ from $r$, with
+empty products and determinants one. The determinant is
+asymptotic to a positive constant times $t$ raised to the sum
+of the exponents at the diverging sites on this flank:
+after taking all their diagonals the remaining sites are
+isolated with strictly positive limiting diagonal gaps.
+Thus a constant ratio forces each $W\ne U,V$ to occur
+equally often on both sides of $i$, by varying $e_W$.
+
+No selected $i$ can be an endpoint, by considering a third
+letter. Its two neighbors have distinct letters, so for
+each $W\ne U$ we can choose the neighbor with $V\ne W$.
+Consequently every other letter splits equally at $i$.
+Order three selected positions for three distinct letters.
+The middle letter cannot split equally at both outer
+positions, a contradiction.
+\end{proof}
+
+For block $h$, from occurrence $A_h$ to $A_{h+1}$, write
+$D_h=\operatorname{diag}(\ell_i)$ on the interior sites,
+$c_i$ for their contact labels, and $L_{0,h}$ for the
+Dirichlet matrix of \eqref{L}. Define
+\[
+ T_h(t)=D_h^{1/2}L_{0,h}D_h^{1/2}+2\operatorname{diag}(t_{c_i}),
+ \qquad
+ \lambda_h(t)=-\tfrac12\lambda_{\min}(T_h(t)),\qquad
+ \lambda_*=\max_h\lambda_h(t).
+\]
+At $t=0$ all $\lambda_h(0)\ge0$. Indeed the total $d$ in
+the block is $k\pi$ with $k$ a positive integer. Sample
+$f(z)=\sin(z/k)$ at cumulative $d$ from the left; the
+result $y$ is positive inside and zero at both ends.
+For either gap use
+\[
+ f(z\pm d)-f(z)\cos d\mp f'(z)\sin d
+      =\int_0^d\sin(d-v)(f''+f)(z\pm v)\dd v .
+\]
+Thus $L_{0,h}y$ is strictly negative if $k>1$, giving a
+strictly positive $\lambda_h(0)$, and zero if $k=1$,
+giving $\lambda_h(0)=0$ by positivity of the kernel vector.
+
+Let $\alpha_h,\beta_h$ be the cosecants of the first and last
+gaps of this block, and $u_h=D_h^{1/2}v_h$ with $v_h$ the
+positive unit ground state of $T_h(t)$. If some $k>1$, take
+$t$ so small that $\lambda_*+t_U>0$ for every regular
+label and
+\[
+       \alpha_h(u_h)_1\ne\beta_h(u_h)_{\rm last}
+             \quad\text{for every }h .
+\]
+This is possible by Lemma~\ref{asym}, avoiding finitely many
+proper analytic zero sets. If all $k=1$ take $t=0$.
+Use circular arcs at the regular sites of radii
+$\rho_U=t_U+\lambda_*+\eta$ with small fixed $\eta>0$.
+The interior inverse in \eqref{L} is
+\[
+ M_h=D_h^{1/2}(T_h(t)+2(\lambda_*+\eta)I)^{-1}D_h^{1/2}.
+\]
+It is positive entrywise by positive definiteness and
+negative nearest off-diagonals (expand the middle inverse
+in a geometric series after large scalar shifting).
+
+Put, using $l$ for the last interior site in each block,
+\[
+ a_h=\alpha_h^2(M_h)_{11}-\cot d_{\rm first},\qquad
+ z_h=\alpha_h\beta_h(M_h)_{1l},\qquad
+ c_h^*=\beta_h^2(M_h)_{ll}-\cot d_{\rm last}.
+\]
+For some occurrence $A_j$ and sufficiently small $\eta$,
+\begin{equation}\label{gapchoice}
+             c_{j-1}^*+a_j>\max(z_{j-1},z_j).
+\end{equation}
+Indeed call blocks attaining $\lambda_*$ active. They have
+$M_h=u_h u_h^T/(2\eta)+O(1)$ while the other inverses
+are bounded. In the asymmetric case choose an active
+block with largest leading coefficient of $z_h$.
+At the end with larger scaled component, its square
+strictly exceeds the product; the contribution of the
+other incident end has nonnegative leading coefficient.
+In the all-$k=1$ case every block is active, with $u_h$
+proportional to the sine vector. Its scaled endpoint
+components coincide and are positive. The left side then
+has leading coefficient the sum of both transmission
+coefficients, strictly greater than their maximum. This
+includes $m_*=1$, with the two ends of the same block.
+
+\paragraph{The switch.}
+In selected periods only, replace occurrence $A_j$
+by a switch, leaving the other occurrences ordinary.
+Reindex this chosen occurrence as $A_0$ modulo $m_*$.
+At the switch write
+\[
+ x=\theta-\theta_A^0,\qquad H=h_A^0+(h'_A)^0 x+v
+\]
+with $x,v$ temporarily independent; reserve the equation
+at the switch, the only one using its support derivative.
+All interior equations solve analytically in the two ends'
+$(\theta,H)$ by the positive inverse. Moving one end in
+angle with its tangential support derivative gives strictly
+positive derivatives of every interior angle at the base:
+the forcing at the adjacent site is its gap cosecant times
+the moving end's arm. This persists nearby; for an ordinary
+$A$ multiply by $p s^{p-1}$, allowing zero at $s=0$.
+
+Write $\ell$ for the chosen occurrence's arm. The linear
+arclength transfers from its switch angle at fixed $v$
+to the preceding and following ordinary $A$ sites are
+\[
+   b_-=\tfrac{\ell}2 z_{-1},\quad b_+=\tfrac{\ell}2 z_0,
+   \qquad b=\max(b_-,b_+).
+\]
+Indeed the forcing into block $0$ is $\ell\alpha_0 e_1$,
+transmitted by $M_0$ then multiplied by $\beta_0/2$,
+using the ordinary site's central derivative two.
+The left calculation is the reverse one with the same
+moving arm. With those ordinary ends pinned, the switch's
+remaining derivative for a hypothetical radius $\rho$
+is $2(\rho-R)$, where
+\[
+ R=\tfrac{\ell}2(c_{-1}^*+a_0)>b .
+\]
+This is the central derivative in \eqref{L} after
+subtracting the two diagonal responses
+$\ell\beta_{-1}^2(M_{-1})_{ll}$ and
+$\ell\alpha_0^2(M_0)_{11}$, by \eqref{gapchoice};
+the subscript $l$ here means the last site.
+
+\section{Elimination through long runs}
+Number the $A$ sites by $j\in\Z$, with cyclic block data
+repeated. Put switches at any subset of the selected
+occurrences with at least three periods between switches.
+For each ordinary $A_j$ solve $E_{A_j}=0$ for its arclength
+$s_j$ after the interior eliminations. The central derivative
+is two at the base. This gives analytic recursions
+\begin{equation}\label{local}
+ s_j=f_j(\text{left data},\text{right data}).
+\end{equation}
+On either side the data are the neighboring ordinary $s$
+or switch $(x,v)$. There are only finitely many cases.
+Each derivative in an ordinary neighboring
+$s$ is $O(|s|^{p-1})$ and strictly positive for small
+nonzero real $s$: the transfer through the interior is positive,
+the last neighboring partial of $E_{A_j}$ is negative,
+and implicit solution changes its sign. The derivative
+in a neighboring switch $x$ at fixed $v$ is strictly
+positive at the base by the transfers $b_-,b_+$.
+
+Here and below the recursions are used uniformly in the
+number and locations of switches. They extend holomorphically
+to a fixed complex neighborhood, where the same absolute
+derivative bounds hold. Take a small ball
+$\sup|s_j|\le r_0$ with Lipschitz constant below $1/2$
+for \eqref{local} in the sequence variables, then take
+the switch data small in a fixed polydisk so this ball
+maps into itself. Iteration from zero gives a unique solution
+there, analytic in any finite set of parameters by locally
+uniform convergence. Each run from switch to switch uses
+only its two end data. An isolated switch has two one-sided
+tails.
+
+\begin{lemma}\label{tail}
+For successive switches $L$ periods apart, the $A$ variable
+next to either end of the intervening run differs from the
+corresponding isolated-switch value by at most
+\[
+               C\exp(-c p^{m_*L/2}).
+\]
+This holds also for first derivatives in the two end data,
+on a smaller fixed polydisk. The isolated comparison on each
+side is independent of the far end.
+\end{lemma}
+\begin{proof}
+At sites with two ordinary neighbors \eqref{local} has
+absolute value at most $C\max(|s_{j-1}|,|s_{j+1}|)^p$.
+Thus at distance $l$ or more from the ordinary $A$ sites
+adjacent to a switch the supremum is at most
+$C'\exp(-c' p^l)$, by iterating from sufficiently small
+$r_0$. Between switches at $0$ and $m_*L$ the ordinary sites
+are $1,\ldots,m_*L-1$. At a middle site both the actual and
+isolated values obey the claimed estimate. Cut there,
+comparing the two solutions on the half nearer the common
+end. Their maximum difference cannot exceed the middle
+difference by the strict contraction at every other site.
+Use the opposite half for the other end, and Cauchy
+estimates on the fixed smaller polydisk for derivatives.
+\end{proof}
+
+\paragraph{The isolated residual.}
+At one switch between two semi-infinite ordinary tails
+the remaining equation is
+\[
+     2(Q-(h'_A)^0)+D(x,v)=0 ,
+\]
+where $D$ is analytic and $D(0,0)=0$. We have
+\begin{equation}\label{Dx}
+          D_x(0,0)=-2(R-h_A^0).
+\end{equation}
+Indeed motion of the adjacent ordinary $A$ sites has zero
+first-order effect at the base, since only $(\theta,H)$
+enter. Thus with a hypothetical support second derivative
+$\rho-h_A^0$, the full derivative
+$2(\rho-h_A^0)+D_x$ equals $2(\rho-R)$ as above.
+
+\section{Constructing the excursion}
+Put $a=\nu/(\nu-1)>1$ and
+\[
+ g(t)=\begin{cases}\exp(-t^{-a})\sin(\exp(1/t))&t>0,\\
+                     0&t\le0 .
+       \end{cases}
+\]
+Choose $b<b'<c<R$, then a sufficiently small $\delta>0$.
+On $|x-\delta|\le\delta^2$ solve
+\begin{equation}\label{ode}
+ 2v'(x)+D(x,v(x))=g(x-\delta),\qquad
+ v(\delta)=(c-h_A^0/2)\delta^2.
+\end{equation}
+This makes the isolated residual exactly $g(x-\delta)$.
+In particular the switch at $x=\delta$ solves it, giving
+a homoclinic orbit by Lemma~\ref{tail} and its proof:
+all ordinary contacts tend to the reference ones at both
+ends; the switch itself differs from the base.
+
+We verify that this prescription fits the table. By
+\eqref{Dx}, $v'(\delta)=(R-h_A^0)\delta+O(\delta^2)$
+and $v''(\delta)=R-h_A^0+O(\delta)$. Thus the actual
+radius is $R+O(\delta)>0$, and uniformly
+$v=O(\delta^2)$, $v'=O(\delta)$. The ordinary $s_j$ are
+$O(\delta)$ by contraction, hence $O(\delta^p)$ when
+not next to a switch. A neighbor of a switch has
+$s_j=b_\pm\delta+O(\delta^2)$ by the transfers and the
+gap condition excluding adjacency to two switches.
+For any nonempty switch pattern all ordinary $s_j>0$:
+iterate from zero using positive forcing next to the
+switches, monotonicity and strict transfer through ordinary
+sites. Thus the ordinary arc $|s|\le b'\delta$ suffices.
+
+Write $e$ for the positive endpoint of this arc and $*$
+for the switch center. By the support formula the
+displacement from $A$ to $*$ has normal and tangential
+components in the original frame
+$(c-R)\delta^2+O(\delta^3)$ and $R\delta+O(\delta^2)$,
+respectively; for $e$ they are $O(\delta^{p+1})$ and
+$b'\delta+O(\delta^{2p+1})$. Consequently
+\[
+ \begin{split}
+ n_e\cdot(P_*-P_e)&=(c-R)\delta^2+O(\delta^3)<0,\\
+ n_*\cdot(P_*-P_e)&=(c-b')\delta^2+O(\delta^3)>0 .
+ \end{split}
+\]
+This leaves a strict cone of joining tangents, retained
+on restricting the switch arc if necessary.
+
+For completeness we describe the joining and size estimates.
+Before the insertion take a sufficiently fine finite mesh
+of normals including the reference cycle and add short
+circular arcs at the other mesh contacts of $K_0$. Consecutive
+mesh normals $\theta,\phi$ with $0<\phi-\theta<\pi$ have
+contact displacement $v_*$ with
+$n_\theta\cdot v_*<0<n_\phi\cdot v_*$ by strict support
+and uniqueness of normals. Insert the switch contact for
+sufficiently small $\delta$, retaining these strict inequalities
+in the enlarged mesh. All regular interior
+angles change by $O(\delta)$, so their required ranges
+can be retained on the same short circular arcs even
+at multiply visited contacts, taking $\delta$ sufficiently
+small. The strict cone conditions then hold between
+prescribed ends: away from the new gap this follows by
+continuity, at it by the two strict estimates just proved.
+
+In each remaining gap prescribe a positive smooth radius
+as a function of angle, agreeing with the given radii near
+both ends. This can first be done with arbitrarily small
+total integral. Add positive multiples of two nonnegative
+bumps close to opposite ends so that the integral of
+radius times tangent gives the required displacement, possible
+by the strict cone condition. This yields a closed smooth
+curve, with strictly increasing normal angle around it, hence
+strictly convex by projection onto each normal. Its body
+lies between the hull of the original mesh contacts and the
+intersection of their supporting half-planes. Both approximate
+$K_0$, and the homoclinic orbit approaches the reference cycle
+uniformly as $\delta\to0$.
+
+\paragraph{Derivative class.}
+All these operations are possible in $\U_\nu$. For $g$,
+use a complex disk of radius $c t^2 e^{-1/t}$ at small
+$t>0$. There $e^{1/z}$ stays within bounded distance
+of $e^{1/t}$ and $\Re z^{-a}\ge t^{-a}/2$ on the local
+branch. Cauchy's estimate gives
+\[
+     |g^{(j)}(t)|\le C j! (C t^{-2}e^{1/t})^j e^{-t^{-a}/2}.
+\]
+This proves flatness and \eqref{derbounds}, maximizing
+$C j/t-t^{-a}/2$ and using $a/(a-1)=\nu$. Bumps and
+cutoffs may use $\exp(-1/t)$ extended by zero on $t\le0$;
+the same estimate on disks of radius $ct$ gives the class.
+
+Here are elementary closure details. One may bound normalized
+Taylor coefficients of positive order $j$ by $C^j W_j$
+uniformly at all centers, with
+$W_j=\exp(A(j^\nu-1))$ and $A$ large. Differentiation only
+changes constants, and integration preserves the class.
+For $r\ge1$, $k_i\ge1$, $\sum_{i=1}^r k_i=j$, one has
+\[
+       W_r\prod_{i=1}^r W_{k_i}\le W_j
+\]
+by convexity, first concentrating the $k_i$ at
+$j-r+1,1,\ldots,1$, then comparing $r,j-r+1$ with $1,j$.
+Thus composition after division of coefficients by their
+weights is majorized by ordinary analytic composition of
+the corresponding geometric series, and similarly for
+products. For an inverse with slope bounded away from zero,
+solve the Taylor identity by degree: the divided absolute
+coefficients are bounded by those of
+$w=Ct+\sum_{r\ge2}C^{r+1}w^r$ about $t=w=0$ with $C$
+large, an analytic majorant. For \eqref{ode} use instead
+$w'=C/(1-Ct)+C/(1-Ct-Cw)$ with $w(0)=0$,
+using analyticity of $D$ and $W_j\le W_{j+1}$.
+These majorizations use Taylor jets only, not convergence
+of the original Taylor series. Constants can be uniform on
+each compact local arc. This proves the required closure
+for \eqref{ode}, cutoffs and reparametrization by arclength
+on the positive-radius pieces. The $A$ arc is already
+analytic in arclength.
+
+\section{Coding with variable gaps}
+At level $n$ large, take all disjoint intervals $I_{n,l}$
+in the $x$ variable defined by
+\[
+ e^{1/(x-\delta)}\in[\pi l-1/4,\pi l+1/4]
+                  \subset [e^n,2e^n],\qquad l\in\Z .
+\]
+There are $b_n\asymp e^n$ intervals. Within one level they
+are separated by at least $c e^{-n}/n^2$; different levels
+are disjoint as well. The endpoint values of $g(x-\delta)$
+have opposite signs, with absolute values at least
+$\exp(-C n^a)$. On these intervals its derivative in $x$
+has constant sign and magnitude at least $\exp(-C n^a)$,
+since in variable $u=1/(x-\delta)$ the term $e^u\cos(e^u)$
+dominates $a u^{a-1}\sin(e^u)$.
+
+Use bi-infinite words in the alphabet of pairs $(n,l)$,
+$n\ge N$, with $N$ sufficiently large throughout. Index
+switches by $i\in\Z$ with labels $(n_i,l_i)$, and put
+\[
+ \Phi(n)=n^a(\log n)^2,\qquad
+ L_i=\left\lceil\frac{2}{m_*}\log_p\max\{\Phi(n_i),\Phi(n_{i+1})\}\right\rceil.
+\]
+Place switches $i,i+1$ precisely $L_i$ periods apart, at least three.
+After eliminating all other variables, the switch equations
+are
+\begin{equation}\label{res}
+ g(x_i-\delta)+
+ U_{L_{i-1}}(x_{i-1},x_i)+V_{L_i}(x_i,x_{i+1})=0 ,
+ \qquad
+ \|U_L\|_{C^1}+\|V_L\|_{C^1}\le C e^{-c p^{m_*L/2}} .
+\end{equation}
+Indeed the left and right chains enter \eqref{E} separately;
+at a switch compare each with its isolated value at the
+same central data. Lemma~\ref{tail} and smooth substitution
+of $v(x)$ give the bound. All suprema are taken on the
+fixed small switch interval.
+
+Inverting $g$ on the prescribed interval at each site
+with the two corrections evaluated at the old variables
+maps the product of intervals into itself. Its $i$-th row
+has Lipschitz constant at most $\exp(-c_1\Phi(n_i))$
+in sup norm by \eqref{res}. This is a contraction on the
+complete product in that norm. Thus every word yields an
+orbit. For the product topology its point at a given switch
+is continuous in the word by finite-neighbor iteration and
+uniform convergence. Different codes give different points:
+the tangent itinerary detects precisely the switch arc and
+the disjoint switch intervals, and the billiard is invertible.
+
+Let $X_N$ be the closure of all these trajectories. It is
+compact in the exterior and invariant, since all points
+stay in small fixed neighborhoods of the reference vertices.
+As $N\to\infty$ it lies in any given neighborhood of the
+homoclinic orbit together with the periodic cycle. Indeed in
+a converging subsequence with block phase fixed, every finite
+window eventually sees at most one switch since the minimum
+gap tends to infinity. Passing to a diagonal subsequence
+leaves either no switch or one at $x=\delta$. The contraction
+for \eqref{local} uniquely determines the limiting solutions,
+which are exactly the base cycle and the homoclinic orbit
+up to phase.
+
+At fixed level $n$ the time between switches is
+$\tau_n=q\lceil(2/m_*)\log_p\Phi(n)\rceil$. Thus the return on
+the corresponding switch set is conjugate to the full
+shift on $b_n$ symbols, by compactness and the preceding
+coding. Distinct intervals give physical separation
+at least $c e^{-n}/n^2$ at the switch, since the derivative
+in angle of the supporting-line equation there has absolute
+value $\ell$ bounded away from zero. With
+$\epsilon_n=c'e^{-n}/n^2$ for small $c'>0$, independent
+choices at consecutive returns give
+\[
+       h_{\epsilon_n}(X_N)\ge\frac{\log b_n}{\tau_n}
+         \sim\frac{m_*\log p}{2qa}\frac n{\log n}.
+\]
+For a matching upper bound on this core put $M=\log(1/\epsilon)$.
+For an observation of length $d$, record all switch times
+at cost at most $2^d$ possibilities. Leading and trailing
+stretches, including the no-switch case, need only
+$O_\epsilon(1)$ additional data independent of $d$: fix
+the cycle phase, and away from a bounded number of steps
+at the ends the orbit is within $\epsilon/8$ of the base
+cycle by the depth estimate of Lemma~\ref{tail}. Record the
+two remaining boundary regions by a fixed finite mesh.
+This also works when the nearest switches lie outside the
+window.
+
+Record the actual $x$ at the first and last observed switches
+to mesh $\gamma\epsilon$ for a small constant $\gamma>0$.
+At each other switch record its exact label if $n\le M$,
+and otherwise a bin of that same mesh for $x$, distinguishing
+the cases. Two codes with the same records have all observed
+$x$ within $\gamma\epsilon$: a larger maximal difference
+at a low label contradicts the row contraction. Indeed
+both incident gaps are fixed by the switch times and the
+inverse branch at the central label is fixed. The neighbor
+labels need not agree since the $C^1$ bounds in \eqref{res}
+are uniform over the entire switch interval. Between such
+switches all physical coordinates differ by $O(\gamma\epsilon)$
+uniformly by the sup-norm contraction in \eqref{local},
+bounded derivatives of the local reconstructions and
+transverse intersections. Thus for small $\gamma$ the
+records give orbit diameter at most $\epsilon/2$, and
+finite covers extend to the closure.
+
+Charge each internal label or bin to its outgoing gap
+$L$. With $B(t)=a\log t+2\log\log t$ put
+$t_L=B^{-1}((m_*L/2)\log p)$; then $n\le t_L$.
+There are at most $C\exp(\min(M,t_L))$ choices, by
+summing $b_n$ and noting that high bins are possible
+only if $t_L>M$. Since $t/B(t)$ eventually increases,
+\[
+ \frac{\min(M,t_L)}{qL}\le
+       \frac{m_*\log p}{2q}\frac M{B(M)} .
+\]
+Summing over disjoint charged gaps, dividing by $d$
+and taking a limsup gives the same upper bound for
+$h_\epsilon(X_N)$ up to additive $O(1)$. The preceding
+lower estimate with $n=\lfloor M-2\log M-C\rfloor$
+for sufficiently large $C$ gives the asserted limit.
+
+\section{An ergodic probability and a thin carrier}
+Choose independent labels with level probabilities
+$\pi_n=c_N/n^2$ and uniform conditional choice among the
+$b_n$ intervals. Write $\sigma$ for the shift on these
+words, $\mu$ for their product law. The integer tower
+of height $qL_0$ over each word has finite mean height
+$\bar\tau$, since $\log n$ is integrable. Give each
+admissible floor the law $\mu/\bar\tau$ restricted to
+that floor. Increment the floor, moving to the next word
+at the top. This preserves the resulting probability and
+is ergodic by ergodicity of the base. Send each word on
+the bottom to the billiard point just before its switch
+zero, and each floor to its corresponding forward iterate.
+The pushforward is an ergodic probability on $X_N$.
+All its coded trajectories avoid flat tangencies by strict
+positivity of the $A$ variables.
+
+For clarity we verify infinite entropy directly. Use the
+finite observable that detects switch contacts and gives
+their labels up to level $B$, recording a distinct overflow
+symbol for higher levels. On the bottom floor the first $m$
+such truncated labels have entropy $mH_B$, with
+$H_B\ge\sum_{n=N}^B\pi_n\log b_n\to\infty$. From
+$\lceil 2\bar\tau m\rceil$ billiard observations one
+recovers these labels on that floor with failure probability
+$o(1)$ as $m\to\infty$, by the ergodic theorem. Hence
+their conditional entropy given the observations on
+that floor is $o(m)$ for fixed $B$: allow one bit for
+failure, then at most $m$ times the log alphabet size
+on failure. The unconditional observation entropy is at
+least $(mH_B-o(m))/\bar\tau$ by conditioning on bottom
+floor membership. Taking $m\to\infty$ then $B\to\infty$
+proves infinite entropy.
+
+For a dimension bound choose a small $\eta>0$ with
+$1+\eta<a(1-\eta)$. Almost surely for all large dyadic $M$,
+\[
+ \sum_{|i|\le M}n_i\le M^{1+\eta},\qquad
+ \max_{2\le i<M}n_i,\ \max_{-M<i\le-2}n_i\ \ge M^{1-\eta}.
+\]
+For the first estimate the chance of any level above
+$M^{1+\eta}$ is $O(M^{-\eta})$ and the expected truncated
+sum is $O(M\log M)$; apply Markov and Borel--Cantelli.
+Each failure of the second has probability at most
+$\exp(-c M^\eta)$ by independence.
+
+There are at most $\exp(O(M^{1+\eta}))$ such central
+words: the individual level labels cost $O(\log M)$
+per position and the remaining choices cost $O(n_i)$
+in logarithms. Among all continuations of one word,
+the maximum variation in $x_i$ at the two indicated
+high-level sites is at most
+$C\exp(-c M^{a(1-\eta)})$ by the row contraction, since
+their neighbors are specified. Between these sites no
+larger variation is possible, by the same contraction at
+a maximum. The physical point at switch zero depends
+uniformly Lipschitzly on $x_{-1},x_0$ for this fixed pair
+of labels: this follows from the analytic elimination
+with uniform bounds before substituting $v(x)$, and from
+intersection of the adjacent tangents. For each fixed $J$, restrict
+to words satisfying the two estimates for all dyadic
+$M\ge 2^J$. They form a compact set since the sum bounds
+restrict each coordinate to a finite set and the tests
+are closed cylinder conditions. Their bottom image has
+upper box dimension zero: the covers just exhibited cost
+$\exp(O(M^{1+\eta}))$ at radius
+$C\exp(-cM^{a(1-\eta)})$, with bounded ratio of successive
+log inverse radii. The union over $J$ and its countably
+many iterates therefore give a Borel carrier of packing
+dimension zero, since fixed iterates are smooth near all
+coded points. Every word cylinder has positive probability,
+and the coding is continuous, so the support contains
+all bottom images and by invariance their iterates. It
+is exactly $X_N$.
+
+\section{Hyperbolicity and growth between switches}
+Use $i$ for switch indices and $j$ for physical contact
+indices in this section. Write $b(i)$ for the physical
+index of switch $i$. Every coded finite segment is regular.
+In angular variations $\xi_i$ of the switch contacts the
+tangent relation is obtained by differentiating \eqref{res}:
+\begin{equation}\label{tangent}
+      A_i\xi_{i-1}+B_i\xi_i+C_i\xi_{i+1}=0 .
+\end{equation}
+All eliminations over a given gap apply on an open
+neighborhood for finite segments by the same implicit
+function and contraction arguments. In particular the
+outer coefficients are nonzero. To see this explicitly,
+vary one switch angle keeping the other fixed. At the
+adjacent $A$ its forcing in \eqref{local} has strictly
+positive derivative, since $v'(x)=O(\delta)$. The
+linearized fixed point on the run has nonnegative
+couplings, strictly positive along the ordinary links
+since all $s_j$ there are nonzero. The convergent inverse
+series thus gives strictly positive response at the other
+end of the run. Transfer along the final regular chain to
+the last contact before the pinned switch is strictly
+positive as well. At the pinned
+switch the off-diagonal derivative of \eqref{E} is strictly
+negative. This proves the assertion from either side.
+
+Equivalently $(x_{i-1},x_i)$ give local coordinates for the
+physical point at switch $i$. Indeed the preceding angle
+has nonzero partial in the first of these variables,
+and two successive tangent angles are local coordinates
+for their intersection: the supporting-line equations have
+nonzero signed tangent distances as angular derivatives
+and the normals are independent. Conversely a finite
+segment with nearby endpoint data is uniquely reconstructed
+near this itinerary by elimination. The coordinates
+$(x_i,x_{i+1})$ work as well, using the next intersection
+and the regular reflection at the switch.
+
+For sufficiently large $N$ the estimates give
+\[
+ \begin{split}
+  |B_i|&\ge \exp(-C n_i^a),\\
+  |A_i|&\le C\exp(-c p^{m_*L_{i-1}/2}),\qquad
+  |C_i|\le C\exp(-c p^{m_*L_i/2}),\\
+  |B_i|&\ge 4(|A_i|+|C_i|).
+ \end{split}
+\]
+In the forward cone $|\xi_{i-1}|\le|\xi_i|$ this yields
+\begin{equation}\label{growth}
+             |\xi_{i+1}|\ge \exp(c_2 p^{m_*L_i/2})|\xi_i|
+\end{equation}
+with $c_2>0$, and similarly backwards in the reverse
+cone. In particular the compact system at any fixed level
+is uniformly hyperbolic. Indeed the slope
+$t=\xi_{i-1}/\xi_i$ maps to $-C_i/(B_i+A_i t)$,
+with absolute value at most $1/3$ and derivative bounded
+by $1/9$ on $[-1,1]$; the reverse slope has the same
+properties backwards. Nested images from the two ends
+give continuous transverse lines with uniform expansion
+or contraction. At fixed level the charts have bounded
+derivatives and inverses on the compact section. Its
+intermediate images up to the fixed return time are
+disjoint by recognition of switch times, so transport
+through the finitely many steps gives hyperbolicity
+for $F$.
+
+\paragraph{No loss at intermediate times.}
+For varying levels the gaps and chart inverses are no
+longer uniformly bounded. Consider in a forward gap
+from $b(i)$ to $b(i+1)$ the angular variations $u_j$
+of an actual tangent vector and the comparison variations
+$w_j$ obtained by varying the left switch by one and the
+right by zero, with all interior equations satisfied.
+Thus $u_{b(i)}=\xi_i$. All $w_j$ are uniformly bounded by
+the chain solutions and the uniform inverse in
+\eqref{local}. For $b(i)\le j<b(i+1)$ the quantity
+\[
+  \mathcal W_j=\ell_j\ell_{j+1}\csc d_j
+                      (w_j u_{j+1}-u_j w_{j+1})
+\]
+is constant: this follows by subtracting the two cross
+products of the linearized interior equations in \eqref{L}.
+On the first link it is exactly
+\[
+                  -\ell_{b(i)} C_i\xi_{i+1} .
+\]
+Indeed $u_{b(i)+1}-\xi_i w_{b(i)+1}$ is the partial in the
+right endpoint times $\xi_{i+1}$, and the neighboring
+derivative in \eqref{E} on this link is
+$-\ell_{b(i)+1}\csc d_{b(i)}$. Therefore by \eqref{tangent}
+its magnitude in the forward cone is at least
+$c\exp(-C n_i^a)|\xi_i|$. On every link it is at most
+a constant times the physical variation at the intersection:
+both angular variations $u_j,u_{j+1}$ satisfy this upper
+bound by differentiation of the two supporting-line equations
+and the uniform positive lower bound on tangent distances.
+This proves a lower bound for the physical norm throughout
+the gap. Reversing ends gives the analogous bound on
+every link going backwards.
+
+Start at switch zero with $(\xi_{-1},\xi_0)=(0,1)$.
+By \eqref{growth} and this link bound, at every observation
+after switch $i\ge1$ through the point at switch $i+1$,
+the logarithm of the physical norm is at least
+\[
+             c_2\sum_{l=0}^{i-1}p^{m_*L_l/2}
+                      -C n_i^a-O(1).
+\]
+The last summand of the sum dominates the loss for large
+$N$, since $p^{m_*L_{i-1}/2}\ge\Phi(n_i)$. The mean elapsed
+time per return converges to $\bar\tau$, while the averages
+of $p^{m_*L_l/2}$ diverge almost surely by applying the ergodic
+theorem to truncations. The reverse argument starts with
+$(\xi_0,\xi_1)=(1,0)$; the link bound in that direction
+covers the points from the starting switch back to just
+after the preceding one, with the switch itself also
+controlled by its angular variation. Normalizing the
+initial vector and moving the start through any fixed number
+of regular steps costs only finite orbit-dependent factors.
+This proves the two-sided derivative assertion and completes
+Theorems~\ref{main} and~\ref{prescribed}.
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{Basu}
+S.~Basu, Algorithms in real algebraic geometry: a survey,
+\href{https://arxiv.org/abs/1409.1534}{arXiv:1409.1534}.
+\bibitem{BPR}
+S.~Basu, R.~Pollack and M.-F.~Roy, An asymptotically tight
+bound on the number of semi-algebraically connected components
+of realizable sign conditions,
+\href{https://arxiv.org/abs/math/0603256}{arXiv:math/0603256}.
+\bibitem{BT}
+S.~V.~Bolotin and D.~V.~Treschev,
+The anti-integrable limit, Russian Math. Surveys
+\textbf{70} (2015), 975--1030,
+\href{https://doi.org/10.1070/RM2015v070n06ABEH004972}{doi:10.1070/RM2015v070n06ABEH004972}.
+
+\bibitem{G}
+D.~Genin, Hyperbolic outer billiards: a first example,
+Nonlinearity \textbf{19} (2006),
+\href{https://doi.org/10.1088/0951-7715/19/6/010}{doi:10.1088/0951-7715/19/6/010};
+\href{https://arxiv.org/abs/math/0601338}{arXiv:math/0601338}.
+\bibitem{N1}
+J.~Nistal, Infinite entropy in a smooth outer billiard with
+one flat point, companion manuscript, December 2026.
+\bibitem{N2}
+J.~Nistal, Sharp metric mean dimension bounds for outer
+billiards, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}
