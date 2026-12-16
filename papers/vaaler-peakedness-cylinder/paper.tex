@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{B_2}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{A cylinder obstruction to Vaaler's peakedness conjecture\\
+and sharp central sections in isotropic position}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Vaaler asked whether the indicator of every symmetric convex body of
+volume one is more peaked than each of its convolution powers rescaled
+to have height one. We give an elementary counterexample for the third
+power in dimension three. The same circular cylinder works for every
+power at least three. We characterize the obstruction for Cartesian
+products and disprove the proposed section bound in every codimension
+at least two, for every positive section dimension. For each codimension we
+compute the sharp dimension-free section infimum in terms of the
+maximal symmetric isotropic constant. For hyperplanes the proposed
+bound is equivalent to the symmetric strong slicing conjecture.
+In fixed dimension we determine the sharp lower bound for
+parallelepiped sections, in particular all central chords, and prove
+a stability estimate with optimal exponent in codimension at least two.
+\end{abstract}
+
+\section{Two assertions and one cylinder}
+
+All bodies below are origin-symmetric convex bodies with nonempty
+interior. We write $|A|$ for volume in the ambient space under discussion
+and $\kappa_d=|\B^d|$ for the volume of the Euclidean unit ball in $\R^d$.
+A probability density $f$ is \emph{more peaked} than $g$ if
+$\int_U f\ge\int_U g$ for every closed symmetric convex set $U$.
+For $|K|=1$ in $\R^n$, set
+\[
+ f_{K,m}=\ind_K^{*m},\qquad
+ c_m(K)=f_{K,m}(0)^{1/n},\qquad
+ P_{K,m}(x)=c_m(K)^{-n} f_{K,m}(x/c_m(K)).
+\]
+Here $m$ is a positive integer. With Vaaler's notation
+$D_\lambda f(x)=\lambda^n f(\lambda x)$, we have
+$\lambda_m=1/c_m(K)$ and $P_{K,m}(0)=1$.
+Vaaler \cite[Conjecture 6, p.~551]{V} proposed
+\begin{equation}\label{peak}
+ \ind_K\text{ is more peaked than }P_{K,m}.
+\end{equation}
+
+A second assertion, conditional in \cite[Theorem 7, p.~552]{V}
+and stated separately in \cite[Conjecture 3]{NT}, is that
+if the uniform law on $K$ has covariance $L_K^2 I_n$, then
+\begin{equation}\label{sect}
+ |K\cap H|\ge 1\qquad
+ \text{for all linear subspaces }H,\quad 1\le\dim H\le n.
+\end{equation}
+We call this normalization ($|K|=1$ and scalar covariance)
+\emph{isotropic position}. These questions concern general symmetric
+bodies. Vaaler's proved theorem and its corollary
+\cite[Theorem~1 and Corollary, pp.~543--544]{V} give the section bound
+for products of individually volume-one Euclidean balls, including the
+cube. The interval--disk product used below satisfies that section
+bound before isotropization. After covariance matching it no longer
+has individually volume-one factors, and the conditional isotropic
+bound fails. Thus there is no contradiction to the proved theorem.
+Neither this counterexample nor the convolution counterexample refutes
+the slicing conjecture.
+
+Here is the obstruction to \eqref{sect} in its shortest form.
+The interval $[-\sqrt3,\sqrt3]$ and the disk $2\B^2$ have identity
+covariance. Their product has volume $8\pi\sqrt3$. After homothetic
+normalization to volume one, its axial chord has length
+\[
+ \frac{2\sqrt3}{(8\pi\sqrt3)^{1/3}}=(3/\pi)^{1/3}<1.
+\]
+This family of isotropic cylinders also appears in
+Hmadi--Liakopoulos \cite[p.~15]{HL} in connection with a different
+question about random projections. We next show directly that this same cylinder violates \eqref{peak};
+no limiting argument is needed.
+
+\begin{theorem}\label{main}
+The product of a unit interval and a disk of area one violates
+\eqref{peak} for every $m\ge3$. Counterexamples exist for every
+$n\ge3$ and $m\ge3$. For $m=1,2$ the assertion holds in all dimensions.
+\end{theorem}
+
+\begin{proof}[Elementary proof for the third power]
+Take $I=[-1/2,1/2]$, a centered disk $D$ of area one,
+and $K=I\times D$. Scaling one factor and inversely rescaling the
+other to preserve total volume carries $K$ to the isotropic cylinder
+above. Both sides of \eqref{peak} transform by the same change of
+variables under any linear map of determinant one.
+
+For symmetric $A$ of volume one, $f_{A,3}(0)$ equals the probability
+that the sum of two independent uniform points of $A$ lies in $A$.
+Hence
+\[
+ a=f_{I,3}(0)=\tfrac34,\qquad
+ b=f_{D,3}(0)=1-\frac{3\sqrt3}{4\pi}>\frac9{16}=a^2.
+\]
+Indeed, on rescaling the disk to radius one, two disks at separation
+$r\in[0,1]$ overlap in area
+$2\arccos(r/2)-\frac r2\sqrt{4-r^2}$. Thus
+\[
+ b=\frac2\pi\int_0^1 r
+ \left(2\arccos(r/2)-\frac r2\sqrt{4-r^2}\right)\,dr
+ =\frac2\pi\left(\frac{\pi}2-\frac{3\sqrt3}8\right).
+\]
+The strict inequality follows from $7\pi>12\sqrt3$.
+Now $c_3(K)=(ab)^{1/3}$. Project $P_{K,3}$ onto the disk factor.
+Its marginal density at zero is
+\[
+ b(ab)^{-2/3}=(b/a^2)^{1/3}>1.
+\]
+The marginal of $\ind_K$ is identically one near zero. Continuity
+therefore reverses the required inequality on
+$\R\times\varepsilon\B^2$ for all sufficiently small $\varepsilon>0$.
+One can intersect this cylinder with a sufficiently large box if a
+bounded test set is desired.
+\end{proof}
+
+\section{Products and convolution powers}
+
+The normalization at the origin compares the factors with a common
+scale. This forces a compatibility condition.
+
+\begin{lemma}\label{prod}
+Let $K=\prod_{j=1}^q K_j$ with each $K_j$ of volume one in
+dimension $n_j$. For any fixed $m$, \eqref{peak} holds for $K$ if
+and only if it holds for every $K_j$ and all $c_m(K_j)$ are equal.
+\end{lemma}
+\begin{proof}
+The number $c=c_m(K)$ is the weighted geometric mean of
+$c_j=c_m(K_j)$ with weights $n_j/\sum_i n_i$.
+The $j$th marginal of $P_{K,m}$ has height $(c_j/c)^{n_j}$ at zero.
+A test on the inverse image of a small centered ball forces this
+number to be at most one. Thus $c_j=c$ for every $j$, and the
+marginal tests give \eqref{peak} for each factor.
+
+Conversely, if the scales agree, $P_{K,m}=\prod_j P_{K_j,m}$.
+Replace one factor at a time. With the other densities fixed, the
+test function on this factor obtained by integrating $\ind_U$ against
+them is even and log-concave by Pr\'ekopa's theorem, since all the
+densities are even and log-concave. Its positive superlevel sets are
+symmetric convex sets. Layer cake proves the comparison, as in the
+product rule for peakedness in \cite[Lemma 4]{V}. Taking closures
+does not affect the integrals of full-dimensional level sets and
+lower-dimensional sets have zero mass.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Let $C=I^2$. We show
+\begin{equation}\label{strict}
+ f_{D,m}(0)>f_{C,m}(0)=f_{I,m}(0)^2 \qquad(m\ge3).
+\end{equation}
+Write $u^*$ for symmetric decreasing rearrangement. The Riesz
+rearrangement inequality gives
+\[
+ \int_A f_{C,j}\le\int_{A^*} f_{D,j}\qquad (j\ge1)
+\]
+for every measurable set $A$ of finite measure. Indeed the case $j=1$
+is immediate. At the induction step rearrange the three functions
+$\ind_A,\ind_C,f_{C,j-1}$, then replace $f_{C,j-1}^*$ by
+$f_{D,j-1}$ against the radial decreasing function
+$\ind_{A^*}*\ind_D$ using layer cake and the induction hypothesis
+(the integral of a rearrangement over a ball is the supremum over
+sets of that volume).
+
+Apply the same argument to
+\[
+ f_{C,m}(0)=\int f_{C,2}\,f_{C,m-2}
+ \le \int f_{D,2}\, f_{C,m-2}^*
+ \le \int f_{D,2}\, f_{D,m-2}=f_{D,m}(0).
+\]
+The first inequality is strict. In the layer-cake decomposition of
+$f_{C,m-2}$ there is a positive measure set of levels whose
+superlevel sets have area in $(0,4)$. This is clear for $m=3$;
+for $m\ge4$, $f_{C,m-2}$ is a product of continuous interval splines
+with a strict maximum at zero. For the latter observation start with
+$f_{I,2}(t)=(1-|t|)_+$ and note that convolution with $\ind_I$
+preserves strict decrease on the positive interior of the support,
+by differentiating the moving integral.
+At these levels the three radii corresponding to the square, square,
+and superlevel set satisfy the strict triangle inequalities. Equality
+would require the square to agree almost everywhere with an ellipse
+by Burchard's equality theorem \cite[Theorem 1]{B}, which is impossible.
+This proves \eqref{strict}. The strict extremality of the ball
+also follows from the more general equality theory of Christ and
+O'Neill \cite[Theorems~1.1 and~2.1]{CO}; we gave a short proof of
+the special case needed here.
+
+Thus $c_m(D)>c_m(I)$, and Lemma~\ref{prod} excludes
+$I^{n-2}\times D$ for all $n\ge3$. Finally $m=1$ gives equality;
+for $m=2$ the scale is one, and
+$|K\cap(U-x)|\le |K\cap U|$ by evenness and log-concavity in $x$.
+Integrating over $x\in K$ proves \eqref{peak}.
+\end{proof}
+
+\section{Sharp constants for fixed codimension}
+
+For $d\ge1$ let $\ell_d=\kappa_d^{-1/d}/\sqrt{d+2}$ be the isotropic
+constant of a ball in dimension $d$. Write $L_*$ for the supremum of
+$L_K$ over symmetric bodies in isotropic position in all dimensions.
+The formula below is valid also with the convention $1/\infty=0$.
+
+\begin{theorem}\label{codim}
+Fix $d\ge1$. Over all $n>d$, symmetric isotropic $K\subset\R^n$ and
+codimension-$d$ linear subspaces $H$,
+\[
+ \inf |K\cap H|=\left(\frac{\ell_d}{L_*}\right)^d .
+\]
+For $d=1$ the proposed bound \eqref{sect} over all dimensions is
+equivalent to the symmetric strong slicing conjecture
+$L_*=1/\sqrt{12}$. For every $n\ge3$ there is a single isotropic
+symmetric body in $\R^n$ for which \eqref{sect} fails simultaneously
+in all section dimensions $1\le k\le n-2$.
+\end{theorem}
+
+\begin{proof}
+Put $k=n-d$ and $V=|K\cap H|$. Write a point as $(x,y)\in
+H\oplus H^\perp$. The density $g(y)=|\{x:(x,y)\in K\}|$ of the
+orthogonal projection of the uniform law onto $H^\perp$ has maximum
+$V$ at zero by Brunn--Minkowski. Its second moment is at least that
+of uniform mass of density $V$ on the centered $d$-ball of radius
+$R=(V\kappa_d)^{-1/d}$: moving mass from outside to inside this ball
+can only decrease the second moment. Consequently
+\begin{equation}\label{moment}
+ d L_K^2\ge \frac d{d+2}R^2,\qquad
+ V\ge(\ell_d/L_K)^d.
+\end{equation}
+This ball-moment comparison is due to Hensley \cite{H}; see
+\cite[Theorem~3 and following discussion]{NT} for the all-codimension
+form, and \cite[Theorem~3 and Corollaries~1 and~3]{F} for the classical
+sharp hyperplane result. The reverse construction below gives the
+exact infimum over ambient dimensions.
+
+Conversely, let $A$ have volume one in dimension $p$ and covariance
+$L_A^2 I_p$. Take $q$ copies of $A$ and one $d$-ball of radius
+$\sqrt{d+2}\,L_A$. Their product has scalar covariance and volume
+$(L_A/\ell_d)^d$. Normalize homothetically to volume one. The
+central section along the first $pq$ coordinates has volume
+\[
+ (\ell_d/L_A)^{dpq/(pq+d)} .
+\]
+Let $q\to\infty$ and take the supremum of the possible $L_A$.
+
+The hyperplane assertion follows since $\ell_1=1/\sqrt{12}$ and
+equality in $L_*\ge1/\sqrt{12}$ is the symmetric strong slicing
+conjecture \cite[p.~10]{K}. We do not decide that conjecture.
+For the simultaneous counterexample, the product
+$[-\sqrt3,\sqrt3]^{n-2}\times 2\B^2$ has covariance the identity
+and volume $(2\sqrt3)^n\pi/3$.
+After volume normalization a section in any $k$ of the first
+$n-2$ coordinate directions has volume $(3/\pi)^{k/n}<1$.
+More generally, replacing $2r$ coordinates by $r$ planar disk factors
+gives sectional volume $(3/\pi)^{kr/n}$ for $k\le n-2r$.
+\end{proof}
+
+\section{Sharp bounds in fixed dimension}
+
+The following result includes all central chords. A parallelepiped
+need not initially be rectangular, and its central section need not
+coincide with the projection of $K$.
+
+\begin{theorem}\label{parallel}
+Suppose $k,d\ge1$, $n=k+d$, $K\subset\R^n$ is symmetric and in
+isotropic position, and $H$ is a $k$-dimensional linear subspace.
+If $K\cap H$ is a parallelepiped, then
+\begin{equation}\label{psharp}
+ V=|K\cap H|\ge V_{k,d}:=
+ \big(\sqrt{12}\,\ell_d\big)^{kd/n}.
+\end{equation}
+Equality holds precisely for the isotropic product of a cube in
+$H$ and a ball in $H^\perp$. For fixed $k,d$ there is such an
+extremizer $K_0$ with
+\begin{equation}\label{pstability}
+ |K\triangle K_0|\le C_{k,d}\sqrt{V/V_{k,d}-1}.
+\end{equation}
+For $d\ge2$ the exponent $1/2$ cannot be increased.
+\end{theorem}
+
+\begin{proof}
+Use the notation of \eqref{moment}. Choose orthonormal coordinates
+in both subspaces and write
+\[
+ K\cap H=\{x:|\langle v_i,x\rangle|\le1,\ 1\le i\le k\}.
+\]
+Each $v_i$ extends to a functional $(v_i,w_i)$ of norm one on the
+space with unit ball $K$, by Hahn--Banach. For a uniform random
+point of $K$, the value of this functional has an even density
+nonincreasing on $[0,1]$, by Brunn--Minkowski. Its second moment
+is therefore at most that of the uniform law on $[-1,1]$, so
+\[
+ L_K^2(|v_i|^2+|w_i|^2)\le 1/3.
+\]
+Write $a=V^{1/k}/2$, and let $A,B$ have rows $av_i^{\mathsf T}$,
+$aw_i^{\mathsf T}$, respectively. Then
+\[
+ |\det A|=1,\qquad
+ 1\le \frac{\|A\|_F^2+\|B\|_F^2}{k}
+ \le \frac{V^{2/k}}{12L_K^2}
+ \le t^2,\qquad
+ t=\left(\frac V{V_{k,d}}\right)^{n/(kd)},
+\]
+where the first inequality follows from the arithmetic-geometric
+mean inequality for the squared singular values, and the last from
+\eqref{moment}. This proves \eqref{psharp}.
+
+For an explicit intermediate stability estimate let
+\[
+ C=\{(x,y):\|Ax+By\|_\infty\le a,\quad |y|\le R\},\qquad
+ \delta=\tfrac12|K\triangle C|,\qquad \alpha=1+2/d.
+\]
+This sheared product has volume one, and all points of $K$ with
+$|y|\le R$ lie in it. Thus $\delta=\int_{|y|>R}g(y)\,dy$. We have
+\begin{equation}\label{stab}
+ 1+\alpha(\alpha-1)\delta^2
+ \le (1+\delta)^\alpha+(1-\delta)^\alpha-1
+ \le \frac{(d+2)L_K^2}{R^2}\le t^2 .
+\end{equation}
+Indeed, among functions bounded between zero and $V$ of integral
+$s$, the second moment is minimized by $V\ind_{s^{1/d}R\B^d}$,
+with value $\frac d{d+2}R^2s^\alpha$.
+Apply this to the pointwise minimum and maximum of $g$ and
+$V\ind_{R\B^d}$, of masses $1-\delta$ and $1+\delta$, and subtract
+the moment of the latter ball density. The first inequality follows
+by integrating the second derivative twice, since $u^{\alpha-2}$ is
+convex for $\alpha\in(1,2]\cup\{3\}$; the last uses
+$12L_K^2\le V^{2/k}$.
+
+Let $Q$ be the orthogonal factor in the polar decomposition of $A$.
+As the singular values $\sigma_i$ have product one,
+\[
+ \|A-Q\|_F^2+\|B\|_F^2
+ =\|A\|_F^2+\|B\|_F^2+k-2\sum_i\sigma_i
+ \le k(t^2-1).
+\]
+For $t=1$ this gives $A=Q$, $B=0$ and $\delta=0$, hence $K=C$.
+Conversely a cube of half-side $a_0=V_{k,d}^{1/k}/2$ times a ball
+of radius $R_0=(V_{k,d}\kappa_d)^{-1/d}$ has volume one and scalar
+covariance, since $a_0^2/3=R_0^2/(d+2)$.
+
+For completeness let
+$K_0=\{(x,y):\|Qx\|_\infty\le a_0,\ |y|\le R_0\}$.
+As $t\downarrow1$, the ratios $a/a_0,R/R_0$ are $1+O_{k,d}(t-1)$.
+On $C$, $|x|$ and $|y|$ remain bounded in terms of $k,d$ because
+$\|A^{-1}\|$ stays bounded. Thus $\|Qx\|_\infty\le
+a+O_{k,d}(\sqrt{t-1})$, and
+$C\subseteq(1+O_{k,d}(\sqrt{t-1}))K_0$. Both bodies have volume one,
+so $|C\triangle K_0|=O_{k,d}(\sqrt{t-1})$. Together with
+\eqref{stab} this proves \eqref{pstability} near equality; away
+from equality use $|K\triangle K_0|\le2$.
+\end{proof}
+
+\begin{proof}[Sharpness of the stability exponent]
+Fix $d\ge2$. For $s\ge0$ small let
+\[
+ D_s=\{y\in\R^d: |y|^2+s\textstyle\sum_{j=1}^d y_j^4\le1\}
+\]
+and rescale it homothetically to a body $B_s$ of volume $\kappa_d$.
+These convex bodies have covariance $\tau_s^2 I_d$ by sign and
+permutation symmetry. Put $q(\theta)=\sum_j\theta_j^4$ on the unit
+sphere and let $\bar q$ be its spherical mean. The radial function
+of $B_s$ has the uniform expansion
+\[
+ \rho_s(\theta)=1-\tfrac s2(q(\theta)-\bar q)+O_d(s^2),
+\]
+by solving the defining equation and imposing the volume constraint.
+Since $q$ is nonconstant, polar integration gives
+$|B_s\triangle\B^d|\asymp_d s$.
+The integral of $|y|^2$ over $B_s$ exceeds that over the ball by
+$O_d(s^2)$: their volumes agree and the exchanged points have
+$||y|^2-1|=O_d(s)$. Therefore
+$\tau_s^2=1/(d+2)+O_d(s^2)$.
+
+Normalize $[-\sqrt3\tau_s,\sqrt3\tau_s]^k\times B_s$ to volume one.
+This is isotropic and $V/V_{k,d}=1+O_{k,d}(s^2)$. The normalization
+factor differs from $R_0$ by $O_{k,d}(s^2)$. The $H^\perp$-marginal
+is uniform on this scaled copy of $B_s$, at $L^1$ distance of order
+$s$ from the uniform law on $R_0\B^d$: the $O_{k,d}(s^2)$ change of
+scale affects $L^1$ distance by at most $O_{k,d}(s^2)$.
+As taking marginals cannot increase $L^1$ distance, no exponent
+greater than $1/2$ is possible.
+\end{proof}
+
+\begin{corollary}
+Every central chord of a symmetric isotropic body in $\R^n$,
+$n=d+1\ge2$, has length at least
+\[
+ b_n=V_{1,d}=
+ \left(\frac{2^d}{\kappa_d}\left(\frac3{d+2}\right)^{d/2}
+ \right)^{1/n}.
+\]
+The bound is attained only by round cylinders in isotropic position
+along their axes. In particular $b_2=1$, $b_3=(3/\pi)^{1/3}$, and
+$\lim_{n\to\infty} b_n=\sqrt{6/(\pi e)}$ by Stirling's formula.
+\end{corollary}
+
+\paragraph{AI contribution.}
+GPT-6.3 Astra developed and wrote the mathematical argument. Separate
+GPT-6.3 Astra Persistent reviews tested the proof, sought improvements
+and checked prior work. Jaime Nistal directed the work and takes
+responsibility for this manuscript. This is not human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{B}
+A. Burchard, Cases of equality in the Riesz rearrangement inequality,
+\emph{Ann. of Math.} (2) \textbf{143} (1996), 499--527.
+\bibitem{CO}
+M. Christ and K. O'Neill, Maximizers of Rogers--Brascamp--Lieb--Luttinger
+functionals in higher dimensions,
+\href{https://arxiv.org/abs/1712.00109}{arXiv:1712.00109}.
+\bibitem{F}
+M. Fradelizi, Hyperplane sections of convex bodies in isotropic position,
+\emph{Beitr. Algebra Geom.} \textbf{40} (1999), 163--183.
+\bibitem{H}
+D. Hensley, Slicing convex bodies---bounds for slice area in terms of the
+body's covariance, \emph{Proc. Amer. Math. Soc.} \textbf{79} (1980),
+619--625.
+\bibitem{HL}
+A. Hmadi and D.-M. Liakopoulos, Negative moments of the support function
+and applications to isotropic convex bodies,
+\href{https://arxiv.org/abs/2609.27757}{arXiv:2609.27757} (2026).
+\bibitem{K}
+B. Klartag, Log-concave probability measures and isotropic constants,
+\href{https://www.weizmann.ac.il/math/klartag/sites/math.klartag/files/uploads/lecture6_031125.pdf}{Lecture 6},
+\emph{Isoperimetric inequalities in high-dimensional convex sets},
+ETH Z\"urich, 2025.
+\bibitem{NT}
+P. Nayar and T. Tkocz, Extremal sections and projections of certain
+convex bodies: a survey, \href{https://arxiv.org/abs/2210.00885v3}{arXiv:2210.00885v3} (2023).
+\bibitem{V}
+J. D. Vaaler, A geometric inequality with applications to linear forms,
+\emph{Pacific J. Math.} \textbf{83} (1979), 543--553.
+\end{thebibliography}
+\end{document}
