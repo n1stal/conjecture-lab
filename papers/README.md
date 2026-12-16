@@ -62,3 +62,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 - [An exact variational law for the maximum number of components of polynomial lemniscates](ghra-all-compact-variational/paper.pdf) · [LaTeX](ghra-all-compact-variational/paper.tex) · [Exact source and verification](../catalogue/ghra-all-compact-variational.md). Isolated fresh Lean replay; not registered or peer reviewed.
 
 - [An exact entropy law for the maximum number of lemniscate components in disks](ghra-disk-entropy/paper.pdf) · [LaTeX](ghra-disk-entropy/paper.tex) · [Exact source and verification](../catalogue/ghra-disk-entropy.md). Isolated fresh Lean replay; not registered or peer reviewed.
+
+## Independently reviewed preprints (not Lean-formalized)
+
+- [Almost universal sums of three equally spaced polygonal orders](sun-coprime-polygonal-classification/paper.pdf) · [LaTeX](sun-coprime-polygonal-classification/paper.tex) · [release and prior work](sun-coprime-polygonal-classification/README.md) · [aiXiv:2612.05540](https://aixiv.online/abs/2612.05540).
