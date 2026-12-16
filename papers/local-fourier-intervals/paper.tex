@@ -1,0 +1,669 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\dm}{\,d\mu}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\la}{\lambda}
+\title{Intervals locally maximize Fourier moments at every real exponent above two}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that intervals are strict local maximizers, modulo affine
+maps, of the normalized $L^p$ norm of the Fourier transform of an
+indicator in dimension one, for every real $p>2$. In terms of
+relative distance $d$ in symmetric difference, the optimal deficit
+orders are $d^{p-1}$ for $2<p<3$, $d^2\log(1/d)$ for $p=3$, and
+$d^2$ for $p>3$. We first establish separation across the boundary
+for the first-variation kernel at every exponent. Below three the
+nonlinear part has the same order as the first variation even on
+balanced perturbations. We reduce this case to a single deformed
+half-line. A causal prediction inequality, proved by spectral
+factorization and rearrangement in cumulative occupied time, gives
+the strict comparison for that model.
+\end{abstract}
+
+\section{Statement and outline}
+For measurable $E\subset\R$ with $0<|E|<\infty$, use the conventions
+\[
+ \widehat f(u)=\int_\R f(x)e^{-iux}\,dx,\qquad d\mu(u)=\frac{du}{2\pi},
+ \qquad
+ \mathcal F_p(E)=|E|^{1-p}\int_\R|\widehat{\ind_E}(u)|^p\dm(u).
+\]
+Set $I=[-1,1]$ and
+$d(E)=|E|^{-1}\inf_{|J|=|E|}|E\triangle J|$, where $J$ ranges
+over intervals. Both quantities are invariant under invertible
+affine maps. Define for $0<s<1/2$
+\[
+ \omega_p(s)=\begin{cases}
+ s^{p-1},&2<p<3,\\
+ s^2\log(1/s),&p=3,\\
+ s^2,&p>3.
+ \end{cases}
+\]
+\begin{theorem}\label{main}
+For each $p>2$ there are $c_p,\epsilon_p>0$ such that
+\[
+ \mathcal F_p(I)-\mathcal F_p(E)\ \ge\ c_p\,\omega_p(d(E))
+     \qquad(0<d(E)<\epsilon_p).
+\]
+Each of the three orders is optimal.
+\end{theorem}
+In Christ's notation \cite{Christ}, $\mathcal F_p=\Phi_p^p$.
+Theorem~\ref{main} answers the one-dimensional local question
+suggested by numerical work of Christ and Wilkening
+\cite[slide 49]{Slides}. Christ established stronger global
+estimates near the even integers, local estimates at large
+exponents, and a one-dimensional local result for $p>3$
+conditional on separation of the first-variation kernel
+\cite[Theorems 2.6, 2.7 and Proposition 2.8]{Christ}. He also
+reported the nonstrict first-variation condition (2.10) near $2$
+and at $3$, and a local result at $p=3$ in work in preparation with
+Wilkening \cite[after Propositions 2.4 and 2.8]{Christ}. We do not claim global
+optimality for general $p$.
+
+The first variation penalizes moving mass a distance $s$ across an
+endpoint roughly by $\omega_p(s)/s$ per unit mass. For $p\ge3$
+the error after balancing the two ends is of lower order on
+potentially competitive perturbations. For $2<p<3$ this fails:
+one must retain the full nonlinear Fourier moment of a rescaled
+endpoint profile. We prove the following estimate for such profiles,
+with a quantitative strictness statement below. If $f$ is an
+indicator differing from $\ind_{[0,\infty)}$ on a bounded set, put
+\[
+ F(u)=\frac{1}{iu}+\widehat{(f-\ind_{[0,\infty)})}(u),\qquad u\ne0.
+\]
+Then for $\la>0$
+\begin{equation}\label{logintro}
+ \int_\R\log(1+\la^2|F(u)|^2)\dm(u)\ \ge\ \la .
+\end{equation}
+The sharp right side is attained by the half-line. A positive integral
+representation turns this into the required \emph{upper} bound on
+the renormalized $p$-moment. Averaging out the relative phase of
+the endpoints then gives the theorem.
+
+\section{The interval kernel}
+Let $\beta=p-2$, $b(u)=\sinc u=\sin(u)/u$ with $b(0)=1$, and
+\[
+ K_p(t)=\int_0^\infty \cos(tu)b(u)|b(u)|^\beta\,du .
+\]
+Up to a positive factor this is the kernel in
+\cite[Proposition 2.4]{Christ}. Define $w_p(0)=0$,
+$w_p(s)=\omega_p(s)/s$ for $0<s\le 1/4$ and
+$w_p(s)=w_p(1/4)$ for $s\ge1/4$.
+
+\begin{lemma}\label{sep}
+For every $p>2$, $K_p(t)>K_p(1)$ for $|t|<1$, while $K_p(t)<K_p(1)$
+for $|t|>1$. Moreover
+\[
+ |K_p(t)-K_p(1)|\asymp_p w_p\big(\big||t|-1\big|\big)
+ \qquad (t\in\R).
+\]
+\end{lemma}
+
+\begin{proof}
+The kernel is continuous, even, and decays at infinity. Writing
+$(u|b(u)|^p)'=(1-p)|b(u)|^p+p\cos(u)b(u)|b(u)|^\beta$ gives
+\begin{equation}\label{boundary}
+ K_p(1)=\frac{p-1}{p}\int_0^\infty |b(u)|^p\,du>0 .
+\end{equation}
+
+\smallskip\noindent\emph{The central region.}
+In fact $K_p$ decreases strictly on $[0,2]$. Damp its integral by
+$e^{-\epsilon u}$, $\epsilon>0$. The negative of the derivative is
+\[
+ \int_0^\infty e^{-\epsilon u}\sin(tu)\sin u|\sin u|^\beta
+                                      u^{-\beta}\,du
+ =\frac1{\Gamma(\beta)}\int_\epsilon^\infty
+             (z-\epsilon)^{\beta-1} J_p(t,z)\,dz,
+\]
+where summing a geometric series over periods of length $\pi$ gives
+\begin{align*}
+ J_p(t,z)&=\int_0^\infty e^{-zu}\sin(tu)\sin u|\sin u|^\beta\,du\\
+ &=\frac{\int_0^\pi (e^{-zv}-e^{-z(2\pi-v)})
+                      \sin^{1+\beta}v\sin(tv)\,dv}
+            {|1+e^{(-z+it)\pi}|^2}.
+\end{align*}
+Indeed sum first with $e^{itu}$, multiply by the conjugate denominator,
+then reflect $v\mapsto\pi-v$ in the second term. Fubini is justified
+by absolute convergence with damping. For $z>0$ this expression is
+positive if $0<t\le1$. For $1<t\le2$, reflect
+$\pi/t<v<\pi$ to $v'=2\pi/t-v$. The sine of $tv$ reverses sign,
+$\sin v'\ge\sin v$, and the positive exponential difference strictly
+increases. This proves positivity in this range as well. Upon
+integrating the negative derivative on any nontrivial subinterval
+of $[0,2]$, the contribution from $1\le z\le2$ stays strictly
+positive as $\epsilon\downarrow0$, proving the assertion.
+
+\smallskip\noindent\emph{Outside, $0<\beta<2$.}
+Expand
+\[
+ \sin v|\sin v|^\beta=\sum_{a\ge1,\ a\ {\rm odd}} c_a\sin(av).
+\]
+The first coefficient is positive and
+\begin{equation}\label{coeff}
+ (a+3+\beta)c_{a+2}=(a-1-\beta)c_a .
+\end{equation}
+This follows by integrating the derivative of
+$\sin^{2+\beta}v\sin((a+1)v)$ from $0$ to $\pi$. Thus $c_a<0$
+for $a\ge3$, and the recurrence gives
+$|c_a|=O_\beta(a^{-2-\beta})$ by taking logarithms. The series and
+its first derivative converge absolutely, so $\sum_a a c_a=0$.
+
+For $\beta\ne1$ define
+\[
+ D_a(t)=(a+t)^\beta+\operatorname{sgn}(a-t)|a-t|^\beta,\quad
+ P_a(t)=D_a(t)-aD_1(t),\qquad t\ge1.
+\]
+Then
+\begin{equation}\label{sinex}
+ K_p(t)=\frac{C_\beta}{2}\sum_{a\ge3,\ a\ {\rm odd}} c_a P_a(t),
+ \quad C_\beta=\int_0^\infty
+       \frac{\sin v-\ind_{\{\beta>1\}}v}{v^{1+\beta}}\,dv .
+\end{equation}
+Indeed write $\sin(au)\cos(tu)$ as a sum of two sines. For
+$\beta>1$ subtract the linear terms, which cancel in the sum by
+$\sum a c_a=0$. Each scaled absolute integral is bounded by a
+constant times $(a+t)^\beta$, justifying the interchange.
+Here $C_\beta>0$ for $\beta<1$ by the alternating half-periods
+and $C_\beta<0$ for $\beta>1$.
+
+Let $a\ge3$. For $0<\beta<1$ we have
+\[
+ P_a(1)<0,\qquad P_a(t)\ge0\quad(t\ge a).
+\]
+The first inequality follows by comparing
+$((a+1)/2)^\beta+((a-1)/2)^\beta$ to $a$. For the second,
+$x\mapsto(t+x)^\beta-(t-x)^\beta$ is convex on $[0,t]$ and
+vanishes at zero. On $[1,a]$, $D_a$ is concave and $D_1$ is convex,
+so $P_a$ is concave. All signs and curvatures reverse for
+$1<\beta<2$, as is seen by differentiating twice in the open
+intervals. Thus in \eqref{sinex} each term decreases strictly
+\emph{relative to its value at $1$} for every $t>1$.
+In absolute value the change in $P_a$ is at least
+$\min(1,(t-1)/(a-1))|P_a(1)|$. This argument covers $\beta=1$
+by passage to the limit: $(1-\beta)C_\beta\to1$ by splitting the
+integral at $1$, and $P_3(1)=4^\beta-2^{1+\beta}$ has a simple
+zero there. The $a=3$ term alone therefore leaves a strictly
+positive gap, and $K_p(t)$ is continuous in $p>2$.
+
+\smallskip\noindent\emph{Outside, $p\ge4$.}
+It suffices to take $t\ge2$. For $4\le p\le8$, integration by parts
+against the decreasing function $b^{p-1}$ on $(0,\pi)$ yields
+\[
+ K_p(t)\le\frac12+\frac{\pi^{2-p}}{p-2}<0.56 .
+\]
+On the other hand, by \eqref{boundary} and $b(u)\ge1-u^2/6$,
+\[
+ K_p(1)\ge\frac{p-1}{p}\int_0^{\sqrt6}(1-u^2/6)^p\,du
+ \ge\frac{(p-1)\sqrt{6\pi}}{2p\sqrt{p+1}}>0.63 .
+\]
+The middle inequality uses
+$\Gamma(p+3/2)/\Gamma(p+1)\le\sqrt{p+1}$ by Cauchy--Schwarz;
+the last expression decreases on $[4,8]$.
+
+For $p\ge8$, put $g=b^{p-1}$ on $[0,\pi]$. The part of
+$K_p(1)-K_p(t)$ on this interval equals
+\[
+ \int_0^\pi (-g'(u))\big(\sin u-\sin(tu)/t\big)\,du .
+\]
+The bracket is nonnegative up to $5\pi/6$. Indeed on $[0,\pi/2]$
+use decrease of $b$ up to $\pi$ and $b(v)\le1/\pi$ beyond $\pi$;
+on $[\pi/2,5\pi/6]$ use $\sin u\ge1/2$. For
+$1/\sqrt p\le u\le2/\sqrt p$, the same argument starting at $2u$
+bounds the bracket below by
+$\sin u-\sin(2u)/2\ge u^3/3$. Also
+$g(1/\sqrt p)-g(2/\sqrt p)>1/5$, by
+$1-u^2/6\le b(u)\le1-13u^2/80$ for $0\le u\le1/\sqrt2$.
+Consequently
+\[
+ K_p(1)-K_p(t)\ge
+ \frac{1}{15p^{3/2}}-\frac12\left(\frac{3}{5\pi}\right)^{p-1}
+          -\frac{2\pi^{2-p}}{p-2}>0 .
+\]
+The final inequality holds at $8$ and both error terms decrease
+after multiplication by $p^{3/2}$.
+
+\smallskip\noindent\emph{Boundary order.}
+For $\beta>1$, differentiation under the integral gives
+$K_p'(1)=-\int_0^\infty |\sin u|^{2+\beta}u^{-\beta}\,du<0$.
+For $0<\beta\le1$ expand the difference at $1+x$ as
+\[
+ \int_0^\infty\frac{
+ -|\sin u|^{2+\beta}\sin(xu)
+ +\cos u\sin u|\sin u|^\beta(\cos(xu)-1)}{u^{1+\beta}}\,du .
+\]
+The integral over $[0,1]$ is $O(|x|)$. On $[1,\infty)$ both periodic
+coefficients may be replaced by their means at cost $O_\beta(|x|)$:
+the mean-zero parts have bounded primitives and the multipliers
+have initial values and total variation $O_\beta(|x|)$ by
+differentiating and using $|\sin v|,|1-\cos v|\le |v|$.
+The second mean is zero; the first is strictly negative. Finally
+$\int_1^\infty\sin(xu)u^{-1-\beta}du$ is
+$C_\beta\operatorname{sgn}(x)|x|^\beta+O_\beta(|x|)$ for
+$0<\beta<1$ and $x\log(1/|x|)+O(|x|)$ at $\beta=1$.
+Together with separation, continuity and decay this proves the lemma.
+\end{proof}
+
+\section{A spectral inequality for a deformed half-line}
+
+Let $f$ be as in the introduction, write $h=f-\ind_{[0,\infty)}$
+and $F(u)=1/(iu)+\widehat h(u)$ for $u\ne0$. The transform in this
+notation does not include a point mass at zero. A translation of
+$f$ by $a$ multiplies $F(u)$ by $e^{-iau}$, as follows by directly
+integrating the difference of translated steps. Set
+\[
+ \HH_\la(f)=\int_\R \log(1+\la^2 |F(u)|^2)\dm(u).
+\]
+This integral is finite since $\widehat h$ is bounded and square
+integrable. For an unperturbed step the value is $\la$, by scaling
+and integration by parts.
+
+\begin{lemma}[Causal representation]\label{causal}
+For every $\la>0$ there is a real kernel $k\in L^2(0,\infty)$
+such that
+\begin{equation}\label{causalcost}
+ \int_0^\infty k(s)^2\,ds+
+ \la^2\int_{\R}
+    \left(f(t)-\int_0^\infty k(s)f(t-s)\,ds\right)^2dt
+ \ \le\ \HH_\la(f).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After translation assume $f=0$ on $(-\infty,0)$. Approximate $f$
+by binary functions $f_\tau$ constant with value $f_j$ on
+$[j\tau,(j+1)\tau)$, $j\ge0$, zero on the negative half-line,
+and identically one beyond a common cutoff. We may take dyadic
+mesh sizes $\tau\downarrow0$ and round the cell averages, so that
+$f_\tau-f\to0$ in $L^1$ and $L^2$.
+Let
+\[
+ B(z)=\sum_{j\ge0}f_jz^j=\frac{P(z)}{1-z},
+\]
+where $P$ is a real polynomial and $P(1)=1$. Use the scalar
+Fej\'er--Riesz factorization
+\[
+ |1-z|^2+\la^2\tau^2|P(z)|^2=|A(z)|^2\quad(|z|=1),
+\]
+with $A$ a real polynomial nonvanishing on the closed disk,
+$A(0)>0$. This factoring is immediate by pairing the reciprocal
+conjugate roots of the strictly positive Laurent polynomial and
+keeping the outside roots.
+Let $G=A/(1-z)$ and $H=1-G(0)/G=\sum_{j\ge1}a_j z^j$.
+Both $H$ and $B(1-H)$ are analytic on a neighborhood of the
+closed disk. By Parseval,
+\begin{align}
+ &\sum_{j\ge1} a_j^2+
+ \la^2\tau^2\sum_{j\ge0}
+       \left(f_j-\sum_{\ell=1}^j a_\ell f_{j-\ell}\right)^2
+       =G(0)^2-1 .\label{discrete}
+\end{align}
+Indeed $|1-H|^2(1+\la^2\tau^2|B|^2)=G(0)^2$ on the circle
+almost everywhere, and the means of $|1-H|^2$ and $|H|^2$ differ
+by one. The mean of $\log|G|^2$ is $\log G(0)^2$ by the mean
+value property and the zero mean of $\log|1-e^{i\theta}|$.
+Consequently
+\[
+ \frac{\log G(0)^2}{\tau}
+   =\int_{|u|\le\pi/\tau}\log(1+\la^2|\tau B(e^{-i\tau u})|^2)
+                                                     \dm(u)
+   \ \longrightarrow\ \HH_\la(f).
+\]
+Here are details ensuring no high-frequency part is lost in this
+limit. Split $\tau B(e^{-i\tau u})$ into
+$\tau/(1-e^{-i\tau u})$ and the transform of the compact correction,
+$\tau\sum_{j\ge0}(f_j-1)e^{-ij\tau u}$. On the band the first term
+is bounded by $\pi/(2|u|)$ and converges to $1/(iu)$.
+The correction converges locally uniformly to $\widehat h$; its
+squared $L^2(d\mu)$ norm on the band is
+$\tau\sum_{j\ge0}|f_j-1|^2\to\int |h|^2$. Hence its tails are
+uniformly small in $L^2$ in the limit by Plancherel. Near zero the
+logarithm is bounded by an integrable multiple of
+$1+|\log|u||$; on the tails use $\log(1+y)\le y$.
+
+Divide \eqref{discrete} by $\tau$ and set
+$k_\tau(s)=a_\ell/\tau$ on $((\ell-1)\tau,\ell\tau]$, $\ell\ge1$.
+The right side tends to $\HH_\la(f)$, so a subsequence converges
+weakly in $L^2(0,\infty)$ to a real $k$. For
+$t\in[j\tau,(j+1)\tau)$ the discrete prediction equals
+$\int_0^\infty k_\tau(s) f_\tau(j\tau-s)\,ds$. For fixed $t\ge0$,
+$f_\tau(j\tau-\cdot)\to f(t-\cdot)$ in $L^2(0,\infty)$ by local
+translation continuity and the common lower support bound. Thus
+the predictions converge pointwise. The rounded cell averages $f_\tau$ converge
+locally in $L^2$, so we may pass to a further subsequence on which
+$f_\tau\to f$ almost everywhere. Fatou's lemma for the residuals
+and weak lower semicontinuity for the kernel norm give
+\eqref{causalcost}.
+\end{proof}
+
+\begin{proposition}[Step comparison]\label{step}
+One has $\HH_\la(f)\ge\la$. Moreover fix $R\ge1$, $\rho>0$ and
+suppose $\|h\|_1\le1$ and
+\begin{equation}\label{gaps}
+ |\{t\in[-R,0]: f(t)=1\}|\ge\rho,\qquad
+ |\{t\in[0,R]: f(t)=0\}|\ge\rho .
+\end{equation}
+Then $\HH_\la(f)\ge\la+c(R,\rho)$ for all $1\le\la\le2$ with a
+constant $c(R,\rho)>0$ independent of the support of $h$.
+\end{proposition}
+
+\begin{proof}
+Choose $k$ as in Lemma~\ref{causal}, let $g$ be the nonincreasing
+rearrangement of $|k|$ on $(0,\infty)$, and put
+\[
+ M(x)=\int_0^x g,\qquad V(x)=(1-M(x))_+,\qquad
+ A_t=\{s>0:f(t-s)=1\},\qquad x_t=|A_t|=\int_{-\infty}^t f .
+\]
+The prediction $\int_{A_t}k$ is at most $M(x_t)$.
+On the set $f(t)=1$ the squared residual is therefore at least
+$V(x_t)^2$. The measure $f(t)\,dt$ is sent by $t\mapsto x_t$ to
+Lebesgue measure on $(0,\infty)$, by absolute continuity of the
+primitive. Hence
+\begin{equation}\label{square}
+ \HH_\la(f)\ge\int_0^\infty(g^2+\la^2V^2)
+             =\la+\int_0^\infty(g-\la V)^2 .
+\end{equation}
+Indeed $V(0)=1$, $V(\infty)=0$ by integrability of $V^2$, and
+$(V^2)'=-2gV$ almost everywhere.
+
+For uniform strictness suppose by contradiction there is a sequence
+as in \eqref{gaps}, $1\le\la\le2$, with
+$\HH_\la(f)-\la\to0$; suppress the sequence index. By
+\eqref{square}, $g-\la V\to0$ in $L^2$, so for any fixed $T$,
+\begin{equation}\label{strictconcave}
+ M(x)=1-e^{-\la x}+o(1)\qquad(0\le x\le T)
+\end{equation}
+uniformly by integrating the differential equation with this error
+and using that $y\mapsto(1-y)_+$ is Lipschitz. In particular $V$
+is bounded below by a positive constant on this range.
+Write $D_t=M(x_t)-\int_{A_t}k\ge0$. On $f(t)=1$, $x_t\le T$,
+the squared residual exceeds $V(x_t)^2$ by at least
+$2V(x_t)D_t$. Thus
+\begin{equation}\label{Dvanish}
+ \int_{\{f(t)=1,\ x_t\le T\}}D_t\,dt=o(1).
+\end{equation}
+
+Here strict concavity in \eqref{strictconcave} forces approximate
+nesting of the delay sets. For $t<u$ with $x_t,x_u\le T$, put
+$q=|A_t\setminus A_u|$. Rearranging separately on the intersection
+and union gives
+\begin{align*}
+ D_t+D_u
+ &\ge M(x_t)+M(x_u)-M(x_t-q)-M(x_u+q)\\
+ &\ge c_T q^2-o(1).
+\end{align*}
+The last estimate uses \eqref{strictconcave} on $[0,2T]$ and
+the strictly negative second derivative of $1-e^{-\la x}$ bounded
+away from zero there, uniformly in $\la$.
+
+For $0<d<2R$, put
+\[
+ B(d)=|\{r\in[-R,0]: f(r)=1,\ r+d\in[0,R],\ f(r+d)=0\}|.
+\]
+By \eqref{gaps}, $\int_0^{2R}B(d)\,dd\ge\rho^2$. For any
+$R\le t\le R+3$ set $u=t+d$. Then
+$|A_t\setminus A_u|\ge B(d)$ by taking $s=t-r$.
+Both cumulative volumes are at most $T=3R+4$ by $\|h\|_1\le1$,
+and for each $d$ at least one unit of $t$-measure in this range
+has $f(t)=f(t+d)=1$, since at most one unit is missing on the
+whole positive ray. Integrating the last rearrangement estimate
+over these pairs and using \eqref{Dvanish} gives
+$\int_0^{2R}B(d)^2\,dd=o(1)$, contradicting Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}[Endpoint moment]\label{moment}
+For $2<p<3$ the absolutely convergent integral
+\[
+ \D_p(f)=\int_\R \left(|F(u)|^p-|u|^{-p}\right)\dm(u)
+\]
+is nonpositive, and under the extra hypotheses of
+Proposition~\ref{step} it is at most $-c_p(R,\rho)<0$.
+\end{lemma}
+\begin{proof}
+Write $Z=|F|^2$, $Z_0=|u|^{-2}$. At zero,
+$Z-Z_0=O_f(1)$ since $\widehat h(0)$ is real and
+$\widehat h$ is Lipschitz, so $Z^{p/2}-Z_0^{p/2}=O_f(|u|^{2-p})$.
+At infinity use boundedness and Plancherel. Also
+\begin{equation}\label{cancel}
+ \int_\R(Z-Z_0)\dm=\int_\R h^2+\int_\R\operatorname{sgn}(t)h(t)\,dt=0 .
+\end{equation}
+Indeed, the cross term is
+$2\int \sin(ut)h(t)\,dt/u$; integrating first over a symmetric
+frequency cutoff and using the uniformly bounded sine integral
+gives the formula. The last equality uses that $f$ is binary.
+
+For $r=p/2\in(1,3/2)$,
+\[
+ v^r=a_r\int_0^\infty (sv-\log(1+sv))s^{-1-r}\,ds,\qquad a_r>0,
+ \quad v\ge0,
+\]
+by scaling. Apply this identity to the difference. For fixed $u$
+the integrand of the difference has constant sign in $s$, so
+absolute convergence of the moment difference justifies Fubini.
+Using \eqref{cancel} and substituting $s=\la^2$ gives
+\[
+ \D_p(f)=-2a_r\int_0^\infty
+             \big(\HH_\la(f)-\la\big)\la^{-1-p}\,d\la .
+\]
+Both claims follow from Proposition~\ref{step}.
+\end{proof}
+
+\section{Balancing and localization}
+
+By dilation arrange $|E|=2$; by translation put a median of $E$
+at zero, so $|E\cap(0,\infty)|=|E\cap(-\infty,0)|=1$. Write
+\[
+ f=\ind_E-\ind_I,\quad \delta=\|f\|_1,\quad
+ b_I(u)=\widehat{\ind_I}(u)=2b(u),\qquad r(x)=\big||x|-1\big|.
+\]
+For $d(E)$ sufficiently small one has
+$2d(E)\le\delta\le 4d(E)$. Indeed if $J$ of length $2$ has small
+symmetric difference with $E$, it straddles zero and the absolute
+value of its center is at most $|E\triangle J|/2$, by matching the
+masses of the positive halves. Thus
+$|J\triangle I|\le|E\triangle J|$, and one may take an infimum.
+
+For any bounded integrable real perturbation $v$ considered below,
+let
+\begin{align*}
+ \mathcal J(v)
+ &=\int_\R\left(|b_I+\widehat v|^p-|b_I|^p\right)\dm
+      =\mathcal L(v)+\mathcal R(v),\\
+ \mathcal L(v)
+ &= p\int_\R |b_I|^{p-2}b_I\Re\widehat v\dm
+ = \frac{p2^{p-1}}\pi\int_\R K_p(x)v(x)\,dx .
+\end{align*}
+Since $\int f=0$ and $f$ is nonpositive inside $I$, nonnegative
+outside, Lemma~\ref{sep} gives
+\begin{equation}\label{linloss}
+ -\mathcal L(f)\asymp_p \int_\R w_p(r(x))|f(x)|\,dx
+                  \gtrsim_p \omega_p(\delta).
+\end{equation}
+The last inequality follows by ignoring $r(x)<\delta/8$, which
+accounts for at most half the mass. By convexity and Taylor's
+inequality on $\mathbb C$,
+\begin{equation}\label{rem}
+ 0\le\mathcal R(f)\le C_p\int_\R
+             ( |b_I|^{p-2}|\widehat f|^2+|\widehat f|^p )\dm .
+\end{equation}
+With $\|\widehat f\|_\infty\le\delta$ and
+$\int|\widehat f|^2\dm=\delta$, splitting the first integral at
+$|u|=1/\delta$ yields
+\begin{equation}\label{remorder}
+ \mathcal R(f)\lesssim_p
+ \begin{cases}
+  \omega_p(\delta),&2<p\le3,\\
+  \delta^2,&p>3.
+ \end{cases}
+\end{equation}
+
+Suppose the claimed lower bound fails. There is a sequence with
+$\delta\downarrow0$ and $\mathcal J(f)\ge-o(\omega_p(\delta))$.
+Then by \eqref{linloss}--\eqref{remorder}
+\begin{equation}\label{localized}
+ \int_\R w_p(r(x))|f(x)|\,dx\le C_p\omega_p(\delta).
+\end{equation}
+
+\smallskip\noindent\emph{The range $p\ge3$.}
+The separate zero integrals on the positive and negative half-lines
+allow subtraction of each endpoint's Fourier phase:
+\[
+ |\widehat f(u)|\le\int_\R\min(2,|u|r(x))|f(x)|\,dx
+       \lesssim_p (1+|u|)\omega_p(\delta).
+\]
+For $p>3$ the first integral in \eqref{rem} is $o(\delta^2)$ by
+dominated convergence after dividing by $\delta^2$, since
+$|b_I|^{p-2}$ is integrable. For $p=3$, write $\ell=\log(1/\delta)$.
+Using the last Fourier bound up to $|u|=1/(\delta\ell)$, the bound
+$\delta$ up to $1/\delta$, and Plancherel thereafter, the first
+integral is $O(\delta^2(1+\log\ell))$. The second integral in
+\eqref{rem} is at most $\delta^{p-1}$ in either case. Consequently
+$\mathcal R(f)=o(\omega_p(\delta))$, contradicting \eqref{linloss}.
+
+\section{The two endpoints below three}
+
+Suppose henceforth that $2<p<3$, so $\beta=p-2\in(0,1)$.
+By \eqref{localized} the mass of $|f|$ on $\{r>R\delta\}$ is at
+most $C_p R^{-\beta}\delta$ for fixed $R\ge1$ and small $\delta$.
+Delete this part. On each half-line delete enough additional mass
+of the more abundant sign to balance that end, choosing the excess
+from the part farthest from its endpoint. Equivalently, on each side
+of each endpoint retain the equal masses nearest the endpoint, up
+to radius $R\delta$. Call the retained perturbation $v$. Then
+\[
+ \int_0^\infty v=\int_{-\infty}^0v=0,\qquad
+ \|f-v\|_1\lesssim_p R^{-\beta}\delta,\qquad
+ \mathcal L(f-v)\le0 .
+\]
+The last assertion uses Lemma~\ref{sep} and preservation of the sign
+conditions. Also
+\begin{equation}\label{smallerror}
+ |\mathcal R(f)-\mathcal R(v)|\lesssim_p R^{-\beta/2}\delta^{p-1}.
+\end{equation}
+To verify this, put $w=f-v$ and $U=|\widehat f|+|\widehat v|$.
+The difference of the pointwise remainders is bounded in absolute
+value by
+$C_p (|b_I|^\beta U+U^{1+\beta})|\widehat w|$ by the mean value
+theorem. The integral of $|b_I|^\beta U^2$ is $O_p(\delta^{1+\beta})$
+as in \eqref{remorder}; with $|\widehat w|^2$ in place of $U^2$
+one obtains $O_p(R^{-\beta}\delta^{1+\beta})$ by splitting at
+$1/\delta$. Cauchy--Schwarz gives the first part of
+\eqref{smallerror}. The other follows from $U^\beta\le(2\delta)^\beta$
+and Plancherel.
+
+With inward-pointing coordinates at the two ends write
+\[
+ v(x)=h_1((x+1)/\delta)+h_2((1-x)/\delta)
+\]
+where each $h_j$ is supported on $[-R,R]$ and has integral zero,
+$\sum_j\|h_j\|_1\le1$, and
+$f_j=\ind_{[0,\infty)}+h_j$ is binary. Write
+$F_j(u)=1/(iu)+\widehat h_j(u)$ as above and $F_0(u)=1/(iu)$.
+Changing variables in frequency gives
+\begin{align}
+ \frac{\mathcal J(v)}{\delta^{p-1}}
+  =\int_\R \big(&|F_1(u)+e^{-2iu/\delta}F_2(-u)|^p\nonumber\\
+             &-|F_0(u)+e^{-2iu/\delta}F_0(-u)|^p\big)\dm(u).
+ \label{phase}
+\end{align}
+
+\begin{lemma}\label{averaging}
+For fixed $R$, the right side of \eqref{phase} differs by $o(1)$
+as $\delta\to0$ from the same expression with $e^{-2iu/\delta}$
+replaced by $e^{i\theta}$ and averaged uniformly over $\theta$.
+This holds uniformly for the stated class of $h_1,h_2$.
+\end{lemma}
+\begin{proof}
+Write the expression in parentheses with phase $e^{i\theta}$ as
+$Z(u,\theta)$. For $|u|\le1$ the balance at each end gives
+$|\widehat h_j(u)|\le R|u|$, so
+$|Z(u,\theta)|\le C_{R,p}|u|^{2-p}$, integrable since $p<3$.
+Remove $|u|<a$ with uniformly small cost. On $|u|\ge a$,
+$F_j,F_0$ and their first derivatives have bounded $L^2$ and
+$L^\infty$ norms uniformly in the profiles, by Plancherel and their
+bounded physical support for the correction terms. Thus
+\[
+ \int_{|u|\ge a}\sup_\theta (|Z(u,\theta)|
+                    +|\partial_u Z(u,\theta)|)\,du\le C_{R,p,a}.
+\]
+For the derivative use Cauchy--Schwarz on sums of products
+$|F_i|^{p-1}|F_j'|$, allowing reflected arguments. Partition the
+two rays into intervals of length $\pi\delta$ and freeze the
+$u$-argument at an endpoint in each interval. The total error is
+at most $\pi\delta C_{R,p,a}$ both before and after phase averaging.
+For the frozen terms the two integrals agree exactly on each interval.
+Let first $\delta\downarrow0$ and then $a\downarrow0$.
+\end{proof}
+
+Put $A_p=\int_0^{2\pi}|1+e^{i\theta}|^p d\theta/(2\pi)$. For all
+$a,b\ge0$,
+\begin{equation}\label{phasebound}
+ \int_0^{2\pi}|a+b e^{i\theta}|^p\,\frac{d\theta}{2\pi}
+ \le A_p\left(\frac{a^2+b^2}{2}\right)^{p/2}
+ \le\frac{A_p}{2}(a^p+b^p).
+\end{equation}
+Indeed the average of $(1+s\cos\theta)^{p/2}$ is even and convex in
+$s\in[-1,1]$, hence maximal at $1$. Apply this with
+$s=2ab/(a^2+b^2)$ when $a^2+b^2>0$; the last step is Jensen's
+inequality. The first bound is exact when $a=b$. Applied to
+\eqref{phase} after averaging, it follows that
+\[
+ \frac{\mathcal J(v)}{\delta^{p-1}}
+ \ \le\ \frac{A_p}{2}\big(\D_p(f_1)+\D_p(f_2)\big)+o_{R,p}(1).
+\]
+Crucially the baseline attains equality in \eqref{phasebound}, and
+the differences are integrable at the origin by
+Lemma~\ref{moment}.
+
+At least one of the two half-lines had mass at least $\delta/2$
+in $|f|$ before trimming, and so had at least $\delta/4$ of each
+sign. Fix $R_0\ge1$ using \eqref{localized} so that no more than
+$\delta/8$ in total lies beyond $R_0\delta$. For any fixed
+$R\ge R_0$ the corresponding endpoint retains at least $\delta/8$
+of each sign within $R_0\delta$, by the nearest-mass rule. Its
+profile satisfies \eqref{gaps} with $R_0,\rho=1/8$. By
+Lemma~\ref{moment} the sum of the two moment differences is bounded
+above by a strictly negative constant independent of $R\ge R_0$.
+Now choose $R$ large enough to absorb \eqref{smallerror}, and then
+let $\delta\to0$. Since $\mathcal L(f-v)\le0$, we obtain
+$\mathcal J(f)\le-c_p\delta^{p-1}$ for small $\delta$, the required
+contradiction.
+
+\smallskip\noindent\emph{Sharpness.}
+Take $E_s=[-1,1-s]\cup[1,1+s]$ for $0<s<1/4$. Every interval of
+length two either meets at most one component in positive measure,
+or includes the intervening gap. Thus $d(E_s)=s$. By
+Lemma~\ref{sep}, the linear loss for this perturbation is
+$O_p(s\,w_p(s))$, and the remainder is nonnegative. This proves the
+optimality assertion and completes the proof of Theorem~\ref{main}.
+\hfill$\square$
+
+\paragraph{AI contribution.}
+GPT-6.3 Astra developed and wrote the mathematical argument. Separate
+GPT-6.3 Astra Persistent reviews tested the proof, sought improvements
+and checked prior work. Jaime Nistal directed the work and takes
+responsibility for this manuscript. This is not human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Christ}
+M.~Christ, \emph{On an extremization problem concerning Fourier
+coefficients}, \href{https://arxiv.org/abs/1506.00153}
+{arXiv:1506.00153}, especially Sections 2.3 and 2.7.
+\bibitem{Slides}
+M.~Christ, \emph{Sets with largest Fourier transforms},
+\href{https://legacy.slmath.org/workshops/803/schedules/21811/documents/3001/assets/27992\#page=49}
+{lecture slides}, p.~49.
+\end{thebibliography}
+\end{document}
