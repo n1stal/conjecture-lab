@@ -1,0 +1,1132 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm,top=24mm,bottom=26mm]{geometry}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Distinct Hamming distances: the parity bound and a universal ternary array},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sgn}{\{\pm1\}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ds}{d_{\rm f}}
+\title{\vspace*{-12mm}\bfseries Distinct Hamming distances:\\ the parity bound and a universal ternary array}
+\author{Jaime Nistal}
+\date{}
+\allowdisplaybreaks[1]
+\begin{document}
+\maketitle
+\vspace*{-5mm}
+\begin{abstract}
+How short can $n$ words be if all $\binom n2$ pairwise Hamming
+distances are distinct? For binary words, the odd distances must
+form a cut of the complete graph. We prove that the resulting
+lower bound on the length is exact for all sufficiently large $n$.
+In particular, the complete graph $K_n$ is Hamming-graceful for
+all sufficiently large orders of the form $k^2$ or $k^2+2$,
+as conjectured by Shixin and Yu. We prescribe distances near a
+diagonal band of pairs using sign vectors on growing prefixes.
+Over a larger alphabet the counting bound is exact for every $n$.
+In fact a single infinite array, binary except for one entry, attains
+the maximum number of words simultaneously in every dimension.
+\end{abstract}
+
+\section{Introduction}
+
+Call a set of words \emph{rainbow} if the Hamming distances of
+its unordered pairs of distinct words are all different. Let
+$h_q(n)$ be the least length of a rainbow set of $n$ words
+over an alphabet of size $q\ge2$. Write
+\[
+ N=\binom n2,\qquad
+ g(n)=\frac{\min_{0\le k\le n,\ k\equiv n\bmod 2}|k^2-(n-1)|-1}{2}.
+\]
+The minimum is over integers. The difference inside the absolute value
+is odd, so $g(n)$ is a nonnegative integer. Choosing $k$ near
+$\sqrt{n-1}$ gives $g(n)=O(\sqrt n)$.
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large $n$, the minimum length in the binary
+case is $h_2(n)=N+g(n)$.
+\end{theorem}
+
+Counting gives $d\ge N$ for every rainbow set of $n$ words of
+length $d$. For binary words there is a further restriction: if $a$
+have even weight and $b$ odd weight then exactly $ab$ distances
+are odd. Counting the available odd and even positions gives
+\[
+ d\ge\max(2ab-1,2N-2ab)
+   = N+\frac{|(a-b)^2-(n-1)|-1}{2}.
+\]
+This proves $h_2(n)\ge N+g(n)$ for all $n$. Equality with $N$ itself
+is possible only when $n=k^2$ or $k^2+2$.
+
+\paragraph{Hamming-graceful labelings.}
+A graph with $N$ edges is \emph{Hamming-graceful} if one can label
+its vertices by distinct binary words of length $N$ so that the
+distances on the edges are all different. For a complete graph
+this asks for a rainbow set using every positive distance exactly once.
+Gallian's survey, already in 1998 \cite[\S3.8]{G98} and also in
+2026 \cite[\S3.11]{G26}, attributes the parity obstruction to
+Shixin and Yu \cite{SY}, lists examples for
+$n=2,3,4,6,9,11,16,18$, and reports their conjecture that the
+condition suffices. Thus Theorem~\ref{thm:main} gives:
+
+\begin{corollary}
+For all sufficiently large $n$, $K_n$ is Hamming-graceful if and
+only if $n=k^2$ or $n=k^2+2$ for some integer $k$.
+\end{corollary}
+
+We do not give a practical threshold or settle the conjecture for
+every order. Separate finite witnesses attain $N+g(n)$ for every
+$2\le n\le123$; see Section~\ref{sec:checks}.
+
+\paragraph{Related work.}
+Brukhim, Bruner and Raz \cite[Theorems 5 and 6]{BBR} construct large
+binary rainbow sets and study the different problem of forcing
+rainbow subsets inside prescribed sets. The general question whether
+$h_2(n)=N+g(n)$ for every $n$ appears explicitly in issue~170 of
+\texttt{ndesmo/leaning} and its accompanying note \cite{ND}.
+The note gives the parity bound, equality through $n=11$, and
+$h_2(n)=n^2/2+O(n^{1.525})$ via the embedding of a Sidon set
+on an even cycle into the cube. Theorem~\ref{thm:main} answers its
+equality question for all sufficiently large orders and its
+question on the existence of infinitely many perfect sets.
+
+\paragraph{Beyond the binary alphabet.}
+Our second result gives $h_q(n)=N$ for every $n$ when $q\ge3$,
+with a stronger nesting property.
+
+\begin{theorem}\label{thm:q3}
+There is an infinite array over $\{0,1,2\}$, with the only $2$ in
+row two, column one, with the following simultaneous property.
+For every $n\ge1$ and $d\ge N=\binom n2$, its first $n$ rows
+restricted to the first $d$ columns have pairwise distinct Hamming
+distances. For $d=N$ these are $1,\ldots,N$.
+Consequently, in every dimension $d\ge0$ and for every alphabet of
+size at least three, its first $\lfloor(1+\sqrt{1+8d})/2\rfloor$
+rows restricted to $d$ columns form a largest rainbow set.
+\end{theorem}
+
+The last assertion follows by counting. The one exceptional entry
+is necessary for a simultaneous construction: when $n=5$, $d=10$,
+binary weight parity would split five vertices into classes of sizes
+$a,b$ with $ab=5$, impossible.
+
+For comparison, put $u=\lfloor(1+\sqrt{1+8d})/2\rfloor$. In the
+binary cube of sufficiently large dimension $d$ the maximum is
+$u$ if $d\ge\binom u2+g(u)$ and $u-1$ otherwise. Indeed,
+$\binom{u-1}2+g(u-1)\le\binom u2$ for large $u$, and appending
+constant coordinates preserves distances.
+
+\paragraph{Plan of the binary construction.}
+Sections 2--5 prove Theorem~\ref{thm:main}.
+The proof of Theorem~\ref{thm:q3} in Section~\ref{sec:universal}
+can be read independently. Fix a minimizing $k$ in $g(n)$,
+so that $k=\sqrt n+O(1)$, and put $Q=N+g(n)$.
+
+Give each vertex a sign, and complement its word at the end if the sign
+is negative. We call distances before this operation \emph{folded}
+distances, denoted by $\ds$; we do not take a minimum with the complementary
+distance. A pair has actual distance $\ds$ for equal signs, $Q-\ds$ for
+opposite signs. Hence we can fill two copies of a short distance interval
+simultaneously. We use a large even constant $C$ and the following vertices:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+vertices & number & purpose\\\midrule
+anchors & $2$ & supply distance $Q$ and all word weights and complements\\
+ordinary & $m=n-2-4C$ & supply most distances in both intervals\\
+special & $4C$ & supply distances $1,\ldots,C$, their mirrors, and middle bands\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both anchors have folded word zero, with opposite signs. Write
+\[
+                    T_j=\frac{j(j+3)}4.
+\]
+There are $2T_j$ pairs involving the first $j$ ordinary vertices and the
+anchors, excluding the anchor pair. We choose signs and parities so
+that each sign class of pairs receives $T_j+O(\sqrt j)$ edges, with
+the same control on the division by parity.
+
+The ordinary word of index $j$ has weight close to $C+T_j$.
+For all but $O(\sqrt j)$ earlier ordinary vertices $i$, the folded
+distance to $j$ will be this weight minus an offset close to $i/2$.
+These offsets fill most of an interval of length about $j/2$ just below
+the weight, without repetitions in either sign class. We assign the
+unfilled positions to the remaining pairs by order, separately for each
+sign and parity. We complete the last row from the holes near the middle,
+respecting the exact parity counts. The geometric problem is to realize
+these assignments \emph{without any extra coordinates}. Our main tool
+is a lemma allowing arbitrary even integer inner products in a band
+of width $O(\sqrt j)$ for sign vectors on growing prefixes of lengths
+about $j^2/4$. We prove this tool first.
+
+\section{Prescribing inner products on prefixes}
+For a vector $y_i$ of length $M_i$, with $M_1<\cdots<M_m$, write
+$\ip{y_i}{y_j}$ for the dot product on their common prefix.
+
+\begin{lemma}[Prefix prescription]\label{lem:prefix}
+There is a power of two $D$ with the following property.
+Fix constants $A,K>0$. There is a constant $B=B(A,K)$ such that, for
+any other fixed $A_*,K_*>0$ and all sufficiently large $m$, the
+following holds. Let the positive integers $M_i$ satisfy
+\begin{equation}\label{eq:growth}
+ M_i\equiv-2\pmod{4D},\quad M_1\ge B,\quad
+ M_i-M_{i-1}\ge 8D+i/5\quad(2\le i\le m).
+\end{equation}
+Let $E_{ij}$, $1\le i<j\le m$, be even integers satisfying
+\begin{alignat*}{2}
+ |E_{ij}|&\le Aj,&\qquad E_{ij}&=0\quad\text{if }j-i>K\sqrt j
+                  \qquad (j<m),\\
+ |E_{im}|&\le A_*m,& E_{im}&=0\quad\text{if }m-i>K_*\sqrt m .
+\end{alignat*}
+There are $y_i\in\sgn^{M_i}$ with $\ip{y_i}{y_j}=E_{ij}$ for all $i<j$.
+\end{lemma}
+
+It matters that the lower bound on $M_1$ does \emph{not} depend on
+the constants for the last row. We will choose these only after $C$
+has been fixed. We give two elementary tools for the proof.
+
+\subsection{An orthogonal reserve}
+A \emph{cell} consists of four sign coordinates. A choice of a fixed
+sign vector on each cell, up to an independent overall sign on that
+cell, lets us use ordinary sign arrays on the cells: their inner
+products are simply multiplied by four. A reserve of size $r$ on a
+block of $L$ cells is a list of $r$ mutually orthogonal sign rows
+on those cells that are orthogonal to all previously used rows
+on the part of the block present when those rows were used.
+For a newly available block of dyadic length $L$, a full reserve
+of size $L$ is given by the Walsh matrix
+\[
+     H_1=(1),\qquad
+     H_{2L}=\begin{pmatrix}H_L&H_L\\H_L&-H_L\end{pmatrix}.
+\]
+If adjacent blocks of equal length have reserves $r,s$, pair the first
+$\min(r,s)$ rows and concatenate each pair both with and without a
+sign change on the second row. These are $2\min(r,s)$ mutually
+orthogonal rows on the union, and the new reserve fraction is the
+smaller of the previous two fractions. This also works with different
+fixed sign vectors on different cells.
+
+\begin{lemma}[Growing reserve]\label{lem:reserve}
+Fix $c>0$. Take a power of two $D$ sufficiently large in terms of $c$.
+Suppose the number $u_t$ of available cells is a positive multiple of $D$
+at each successive time $t$, and $u_{t+r}-u_t\ge cr^2$ whenever these
+times occur. At each time one can use a sign row on the first $u_t$
+cells, orthogonal on common prefixes to all previous rows, retaining
+a reserve fraction at least $3/4$ on every block in the maximal
+dyadic partition of that prefix.
+\end{lemma}
+
+\begin{proof}
+Use the usual aligned dyadic intervals, starting at position zero.
+Add fresh blocks of size $D$ and merge sibling blocks until the
+maximal dyadic partition of $[0,u_t)$ is reached. Use and remove
+one reserve row in each current block. Any block of length $L$
+that occurs in the partition is a left child, missing at least
+part of its right sibling. Within at most $1+\sqrt{L/c}$ time
+instants of its first appearance it has either merged or the
+process has ended. Indeed the endpoint of the prefix need advance by
+at most $L$ to force the merge. Thus along any ancestry the total
+loss of reserve fraction is at most
+\[
+        \sum_{L=D,2D,4D,\ldots} \frac{1+\sqrt{L/c}}{L}
+          \le \frac2D+\frac4{\sqrt{cD}}.
+\]
+Choose $D$ to make this less than $1/4$. The minimum rule at merges
+and this bound justify every removal inductively.
+\end{proof}
+
+\subsection{Exact corrections for a matching}
+Call a sign row on cells \emph{balanced} if each of its four-entry
+cells has sum zero. Such rows are automatically orthogonal to all
+rows constant within cells. We use
+\[
+   e_1=(1,1,-1,-1),\quad e_2=(1,-1,1,-1),\quad e_3=(1,-1,-1,1).
+\]
+
+\begin{lemma}\label{lem:matching}
+On a set of $v$ rows let a matching and a sign on each of its edges
+be specified. For any power of two $q$, on $O(v+q)$ cells one can
+place balanced sign rows whose off-diagonal dot products are
+$4q$ times the prescribed signs on the matching and zero elsewhere.
+\end{lemma}
+
+\begin{proof}
+For a power of two $a$ use a matrix $S_a$ with zero diagonal, all
+other entries $\pm1$, and $S_aS_a^{\mathsf T}=(a-1)I$. For example
+put $S_a=G_a-I$, where
+\[
+ G_1=(1),\qquad
+ G_{2a}=\begin{pmatrix}G_a&G_a\\-G_a^{\mathsf T}&G_a^{\mathsf T}\end{pmatrix}.
+\]
+Induction gives $G_a G_a^{\mathsf T}=aI$ and
+$G_a+G_a^{\mathsf T}=2I$.
+Take the least dyadic $a$ with $aq\ge v$. Complete the matching to
+$aq$ pairs by giving every unmatched vertex a dummy partner and adding
+dummy pairs as necessary. Give the extra pairs arbitrary signs.
+Index the pairs by $(g,k)\in[a]\times[q]$ and use $aq$ cells indexed
+by $(h,l)$ in the same set. In cell $(h,l)$ the two rows of pair
+$(g,k)$ of sign $\epsilon$ receive
+\[
+ \begin{cases}
+   ((H_q)_{kl}e_3,\ \epsilon(H_q)_{kl}e_3),&h=g,\\
+   ((S_a)_{gh}(H_q)_{kl}e_1,\ (S_a)_{gh}(H_q)_{kl}e_2),&h\ne g.
+ \end{cases}
+\]
+The two partners have dot product $4q\epsilon$. For different $k$
+all products sum to zero over $l$. For the same $k$ but different $g$,
+each special group $h=g$ of one pair contributes zero against the other
+pair, and the remaining sum vanishes by orthogonality of either
+$e_1,e_2$ or the two conference rows. Discard the dummies.
+\end{proof}
+
+Consequently, on $v$ rows any prescribed off-diagonal multiples of
+four of absolute value $\le 4b$, with nonzero entries forming a graph
+of maximum degree $\Delta$, can be realized on
+\begin{equation}\label{eq:price}
+                 O\bigl(\Delta(v\log(2+b)+b)\bigr)
+\end{equation}
+cells with balanced rows. Indeed, greedily split the edges into
+at most $2\Delta$ matchings and use Lemma~\ref{lem:matching} for
+the edges with each given binary digit of the absolute value divided
+by four. An unused dyadic block of $L\ge v$ cells can be filled
+with distinct orthogonal balanced rows, for instance by multiplying
+$e_1$ by the entries of distinct Walsh rows. If a power-of-two budget $R$ at least $v$ covers the
+sum of the above costs, every block actually used has dyadic length
+at least $v$. Thus the leftover size is a multiple of the least power
+of two at least $v$, and these padding blocks fill $R$ exactly.
+
+\subsection{Proof of Lemma~\ref{lem:prefix}}
+Fix $c=2^{-16}$ and take $D$ from Lemma~\ref{lem:reserve}.
+We divide the sign coordinates into groups of $D$ cells each. At
+time $i$ the last group, denoted by $Z_i$, is present except for
+its last two coordinates. At every later time this group is present
+in full. This is consistent with \eqref{eq:growth}. All other groups
+are either fully present or absent. In addition to finishing $Z_{i-1}$
+and starting $Z_i$, the number of newly available \emph{whole} cells
+in other groups at $i\ge2$ is
+\begin{equation}\label{eq:supply}
+       \frac{M_i-M_{i-1}}4-D\ \ge\ D+i/20,
+\end{equation}
+a multiple of $D$. At time one there are $(M_1+2)/4-D$ such cells.
+
+\paragraph{Step 1: residues modulo four.}
+For each $h$ make $Z_h$ active from time $h$ through the last time
+$j\ge h$ for which $j-h\le K\sqrt j$ or, if $j=m$,
+$j-h\le K_*\sqrt j$. Include all intervening times. In its first row
+put $e_2$ in the first $D-1$ cells and $(1,1)$ in the partial cell.
+In any later active row $j$ keep $e_2$ on the first $D-1$ cells,
+and use $e_2$ or $e_1$ in the last cell according as
+$E_{hj}\equiv0$ or $2\pmod4$. At every later, inactive time the
+group will use only $e_3$ up to independent cell signs. This makes
+all interactions between active and inactive rows zero, including
+on the partial cell.
+
+For $i<j$, on all $Z_h$ where both rows are active, the total
+contribution $P_{ij}$ is $E_{ij}$ modulo four: $Z_i$ gives the
+desired residue and every earlier common active group contributes
+a multiple of four. When $Z_i$ is inactive at $j$ the desired residue
+is zero. We will ensure that all interactions on cells inactive
+at both times sum to zero. Set $F_{ij}=E_{ij}-P_{ij}$. For
+$i$ in a dyadic interval $J\le i<2J$, and $J$ sufficiently large,
+nonzero $F_{ij}$ satisfy
+\begin{equation}\label{eq:band}
+       j-i=O(\sqrt J),\qquad j\le 4J,\qquad |F_{ij}|=O(J).
+\end{equation}
+In fact a common active $Z_h$ requires $h\le i$ and
+$j-h\le K\sqrt j$ unless $m-h\le K_*\sqrt m$.
+For the former, use that $(x-h)/\sqrt x$ is increasing for $x\ge h$;
+for the latter, $i,j$ both lie in the last $K_*\sqrt m$ positions.
+The number of such groups is $O(\sqrt J)$, each contributing at most
+$4D$. Away from those last positions the constants depend only on
+$A,K,D$. For the finitely many smaller indices we may also use the
+elementary implication $i<J_0\Rightarrow j\le 2J_0$ for
+$F_{ij}\ne0$, provided $J_0$ is sufficiently large in terms of $K$
+and $m$ is sufficiently large in terms of $K_*,J_0$.
+
+\paragraph{Step 2: assigning space for the corrections.}
+Take $\eta=2^{-12}$ and a sufficiently large power of two $J_0$,
+depending only on $A,K,D$. Write $R_J=\eta J^2$ for
+$J=J_0,2J_0,\ldots$. All sizes below can be taken divisible by $D$.
+We use the following blocks of cells from the supply
+\eqref{eq:supply} and the initial whole cells:
+\begin{itemize}
+\item An initial block of $R_{J_0}/4$ cells, all present at time one,
+is active on rows $1$ through $2J_0$. On it realize just the
+off-diagonal entries $F_{ij}$ with $i<J_0$, all others zero.
+\item For each $J=J_0,2J_0,\ldots$ with $J\le m$, set aside three
+blocks of $R_J/4$ cells each. All three grow during the $J/2$
+times $J/2,\ldots,J-1$, by $\eta J/2$ cells per block per time.
+This leaves at least $i/40$ new whole cells at every time $i\ge2$
+for other uses, since $J\le2i$ during this growth and the growth
+intervals are disjoint. Their union is active from time $J$ through
+$\min(4J,m)$. On it realize just the $F_{ij}$ with $J\le i<2J$,
+all others zero.
+\end{itemize}
+In both cases the prescription on the active rows uses balanced cells.
+Indeed \eqref{eq:band} on at most $4J$ vertices gives maximum degree
+$O(\sqrt J)$ and hence cost $O(J^{3/2}\log(2J))$ by
+\eqref{eq:price}, less than $R_J/4$ for $J$ sufficiently large.
+Use one of the three blocks and fill the other two by orthogonal
+balanced rows. For the initial block the same estimates with
+$J_0$ in place of $J$ follow by $j\le2J_0$ and the bound
+$K\sqrt{2J_0}$ for the separation and the number of common active
+markers, up to one. The larger constants involving $A_*,K_*$
+affect only scales $J\ge m/4$ for large $m$, where the estimate
+still fits for all sufficiently large $m$. Thus $J_0$, and then
+$B$ large enough to accommodate the initial block, need not depend
+on $A_*,K_*$.
+
+\paragraph{Step 3: filling the other rows of the correction blocks.}
+Before activation, during growth, apply Lemma~\ref{lem:reserve}
+separately to each of the three growing blocks, with a constant
+sign within each cell. Its growth rate $\eta J/2$ for $J/2$ times
+satisfies the lemma's quadratic lower bound. On completion each block
+retains at least a $3/4$ fraction of unused orthogonal rows, orthogonal
+also to all active rows by cell balance. The initial block similarly
+has its full constant-cell Walsh reserve.
+
+After the initial block has finished its active interval, use one
+reserve row there at each time until the first triple of blocks
+finishes. Then merge these four equally sized blocks in two binary
+rounds, giving one block of size $R_{J_0}$. Continue in this way:
+after time $4J$, the previously merged block and the new triple have
+the same component size $R_J/4$, so can be combined to size $R_J$.
+Stop at the horizon $m$. This is possible since the reserve fraction
+lost between successive merges, including the first, is at most
+\[
+        \frac{2J}{R_J/4}=\frac{8}{\eta J}
+\]
+for the interval ending at $4J$. The sum over all $J$ is at most
+$16/(\eta J_0)$, which we take smaller than $1/4$. The merge rule
+ensures orthogonality on the appropriate prefixes to every earlier
+row. In particular, using constant cells outside active times adds
+zero in total to every off-diagonal entry.
+
+\paragraph{Step 4: all remaining cells.}
+Place the unused whole cells, and the cells of every $Z_h$ when
+it becomes inactive, on a common list in order of availability.
+On unused cells use constant signs; on inactive marker cells use
+signs times $e_3$ as promised. The length of the list is a multiple
+of $D$ and grows at every time $i\ge2$ by at least $i/40$, so over
+$r$ steps it grows by at least $r^2/80$. Make $B$ large enough
+that the list starts nonempty. Lemma~\ref{lem:reserve} supplies
+the required signs. The dot product on cells on this list at both
+times is zero. Cells added to it between the two times either did
+not exist at the earlier time or were active markers then, with
+zero interaction against $e_3$. All four steps together give
+$P_{ij}+F_{ij}=E_{ij}$, proving Lemma~\ref{lem:prefix}.
+\hfill$\square$
+
+
+\section{The ordinary vertices}
+
+We now describe the data from which we shall construct the binary words.
+Throughout, an unqualified $O$-constant is absolute, independent in
+particular of the large even constant $C$. A subscript $C$ permits
+dependence on $C$. All estimates hold for $m$ sufficiently large
+depending on $C$. We specify the order of choices because $C$
+must provide the initial space in Lemma~\ref{lem:prefix}.
+
+\subsection{Four types and the parity requirement}
+Fix a large even integer $C$, to be chosen at the end. Let
+$m=n-2-4C$ and retain the choices of $k,Q$ from Section 1.
+For each ordinary vertex $i$, specify its sign $\sigma_i$ and
+folded weight parity $\tau_i$ (even is $+1$). Give the anchors
+types $(+1,+1),(-1,+1)$. We require the sum of actual weight
+parities of the ordinary vertices and anchors to equal $k$;
+the special vertices will have sum zero. Thus we require
+\begin{equation}\label{eq:net}
+    \sum_{i=1}^m\tau_i=k-2\quad(Q\ {\rm even}),\qquad
+    \sum_{i=1}^m\sigma_i\tau_i=k\quad(Q\ {\rm odd}).
+\end{equation}
+We also require all three prefix sums
+\begin{equation}\label{eq:balance}
+ \sum_{i\le j}\sigma_i,\qquad
+ \sum_{i\le j}\tau_i,\qquad
+ \sum_{i\le j}\sigma_i\tau_i
+ \quad\text{to be }\sqrt j+O(1).
+\end{equation}
+
+To see that this is possible, let the number of positive signs
+through $j$ be $\lfloor(j+\sqrt j)/2\rfloor$; these counts increase
+by zero or one. Alternate the parities in the negative-sign sequence.
+Within the positive-sign sequence let the number of even entries
+through rank $u$ be $\lfloor(u+\sqrt{2u})/2\rfloor$. Again the steps
+are zero or one, including the first step from zero. This gives
+\eqref{eq:balance}, since $2u=j+O(\sqrt j)$ at the end of a prefix.
+The discrepancy in \eqref{eq:net} is even and bounded by an absolute
+constant for $m$ sufficiently large, since $k-\sqrt n=O(1)$ and
+$\sqrt n-\sqrt m=O_C(m^{-1/2})$.
+Flip a bounded number of positive-sign parities to achieve
+\eqref{eq:net}. Both choices are plentiful, and the changes preserve
+\eqref{eq:balance}.
+
+Two counting consequences will be used throughout.
+First, each type occurs $j/4+O(\sqrt j)$ times in the first $j$
+positions. In a bin $(r-1)^2<i\le r^2$ each occurs $r/2+O(1)$
+times, by taking differences in \eqref{eq:balance}; in a truncated
+bin the same argument gives one quarter of its size plus $O(1)$.
+Second, put an edge in \emph{class} $(s,p)$ when its endpoint signs
+have product $s$ and its endpoint folded weight parities have product
+$p$. Thus $p$ is the parity of its folded distance.
+Let $P_j(s,p)$ count such edges on the two anchors and the first
+$j$ ordinary vertices, excluding the anchor pair. Then
+\begin{equation}\label{eq:class}
+              P_j(s,p)=T_j/2+O(\sqrt j).
+\end{equation}
+Indeed for $\chi=\sigma,\tau,\sigma\tau$ the sum of the products of
+$\chi$ over ordinary pairs is $((\sum_{i\le j}\chi_i)^2-j)/2
+=O(\sqrt j)$, and the anchors add at most $2|\sum_{i\le j}\chi_i|$.
+Expand the class indicator as $(1+s\sigma_i\sigma_h)
+(1+p\tau_i\tau_h)/4$.
+
+\subsection{The words and their fixed distances}
+Let $r_i$ be the rank of $i$ among ordinary vertices of its own type,
+starting at one, and set
+\[
+     a_i=2r_i-\mathbf1_{\{\tau_i=-1\}},\qquad
+     a_*=\max_{1\le i\le m}a_i.
+\]
+Then $a_i=i/2+O(\sqrt i)$ and $a_*=m/2+O(\sqrt m)$.
+The $a_i$ are distinct within either sign, since the two weight parities
+use disjoint values.
+
+Split the $Q$ binary coordinates into a chain of length $a_*$, a
+main region of $M_m$ \emph{duos} (pairs of coordinates), and a tail.
+The ordinary word $i$ has ones on the first $a_i$ chain coordinates
+and zeros on the rest. In each of the first $M_i$ duos it uses
+$10$ or $01$ according to the corresponding sign of
+$y_i\in\sgn^{M_i}$; all remaining bits are zero. Thus its folded
+weight and folded distances are
+\begin{equation}\label{eq:geometry}
+ w_i=M_i+a_i,\qquad
+ \ds(i,j)=w_j+a_i-2\min(a_i,a_j)-\ip{y_i}{y_j}\quad(i<j).
+\end{equation}
+
+Here is our choice of the lengths. Let $D$ be as in
+Lemma~\ref{lem:prefix}. For $j<m$ choose
+\begin{equation}\label{eq:w}
+    w_j=C+T_j+O(1),\qquad M_j=w_j-a_j\equiv-2\pmod{4D}.
+\end{equation}
+For the final row take
+\begin{equation}\label{eq:last}
+     w_m=C+T_m-H_C\sqrt m+O(1),\qquad
+     M_m=w_m-a_m\equiv-2\pmod{4D}.
+\end{equation}
+Here $H_C>0$ is a large constant depending on $C$ to be fixed in
+Section~\ref{sec:special}. All $w_j$ exceed $C$ and increase strictly.
+We require the growth bound \eqref{eq:growth} for $i\ge2$ and also
+\begin{equation}\label{eq:growth2}
+       M_i-M_{i-1}\ge L\sqrt i\qquad (i\ge2)
+\end{equation}
+for a sufficiently large absolute constant $L$ specified by the
+offset construction below. These requirements are consistent:
+before rounding $M_j$ upwards to its residue class, add
+$R\min(j,j_0)$ to the proposed $w_j$, with absolute constants
+$j_0,R$. For $j>j_0$ the step in $T_j$ is $(j+1)/2$ while the
+error from changing $a_j$ is $O(\sqrt j)$, so a large enough
+$j_0$ suffices, also at the final step for large $m$. For the
+remaining steps increase $R$. This modifies \eqref{eq:w} and
+\eqref{eq:last} by only an absolute $O(1)$.
+In particular $M_1=C+O(1)$ and all the $w_j$ have parity $\tau_j$.
+
+The number of tail coordinates is
+\begin{equation}\label{eq:tail}
+ Q-a_*-2M_m=4Cm+m/2+O_C(\sqrt m),
+ \qquad Q/2=C+T_m+2Cm+O_C(\sqrt m).
+\end{equation}
+These follow by substituting $n=m+2+4C$ and using $Q=N+O(\sqrt n)$; in particular the words
+fit in the cube.
+
+Fix a sufficiently large absolute constant $K\ge 40$ and, for row $m$, a
+sufficiently large constant $K_*$ depending on $C$. Declare an
+ordinary pair $i<j$ \emph{fixed} if $j-i>K\sqrt j$, using $K_*$
+instead for $j=m$. For such a pair put
+\[
+                       \ds(i,j)=w_j-a_i.
+\]
+Indeed $a_i<a_j$ and
+\begin{equation}\label{eq:interval}
+                 w_{j-1}<w_j-a_i<w_j:
+\end{equation}
+use $a_i=i/2+O(\sqrt i)$ and the step size in \eqref{eq:w},
+absorbing the additional $H_C\sqrt m$ at the last step in $K_*$.
+Equation \eqref{eq:geometry} then asks for zero dot product.
+Edges from $j$ to the two anchors have folded distance $w_j$,
+one in either sign class. The assigned distances in each sign
+class are distinct, since for a fixed $j$ the earlier indices in
+that class all have the same sign. By \eqref{eq:tail} we have
+$w_m<Q/2$, so the actual distances in the two sign classes
+cannot collide. We call the remaining ordinary pairs \emph{flexible}.
+
+We record extra separation before the fixed part of the last row.
+For any fixed absolute $G>0$ we may, by increasing $K_*$,
+ensure
+\begin{equation}\label{eq:guard}
+   w_m-a_i>w_{m-1}+\lfloor G\sqrt m\rfloor
+       \qquad\text{for all fixed pairs }i<m,\ j=m .
+\end{equation}
+Indeed $w_m-w_{m-1}=(m+1)/2-H_C\sqrt m+O(1)$, while for these
+pairs $a_i\le m/2-K_*\sqrt m/2+O(\sqrt m)$. This separation also
+holds for the last anchor distances $w_m$.
+
+
+\section{Supplying both ends and the middle}\label{sec:special}
+The special vertices are $2C$ pairs $X_\lambda,Y_\lambda$. For
+each $1\le t\le C$ use two pairs, one with signs $(+,+)$ and one
+with signs $(+,-)$. Write $t_\lambda=t$ and let
+$\ell_\lambda=1$ if $t$ is odd, $2$ otherwise. Within each pair
+we shall have folded distance $t$ and folded weights
+$W_\lambda,W_\lambda+\ell_\lambda$. This covers exactly the
+actual distances $1,\ldots,C$ and $Q-C,\ldots,Q-1$; the anchors
+supply $Q$. Choose the parities of $W_\lambda$ to give total
+actual parity sum zero among the special words. Indeed for
+even $Q$ precisely the pairs of even $t$ have equal actual weight
+parities, whereas for odd $Q$ precisely one pair for each $t$
+does. In either case there are $C$ such pairs; choose half even
+and half odd.
+
+\subsection{Offsets from ordinary words}
+For each pair choose integers $b_i=b_{i\lambda}$ such that
+\[
+ \begin{split}
+ b_i>\ell_\lambda,\quad (-1)^{b_i}=\tau_i,\quad b_i=i+O(\sqrt i),\\
+ \ds(i,X_\lambda)=W_\lambda-b_i,\qquad
+ \ds(i,Y_\lambda)=W_\lambda+\ell_\lambda-b_i.
+ \end{split}
+\]
+Here the two equalities specify distances we will realize.
+For a $(+,+)$ pair it suffices that within either ordinary sign
+the $b_i$ be distinct and no two differ by $\ell_\lambda$.
+For a $(+,-)$ pair require all $b_i$ distinct and no two from
+opposite ordinary signs to differ by $\ell_\lambda$.
+These conditions preclude collisions within either sign class of
+edges. The offsets also avoid collisions with the anchors, whose
+folded distances to the pair are $W_\lambda$ and
+$W_\lambda+\ell_\lambda$ in each sign class.
+
+Here are explicit allocation rules. Give each bin
+$(r-1)^2<i\le r^2$ a fresh interval of $2r+O(1)$ consecutive
+integers, in increasing order of bins, starting above two,
+leaving at least two unused positions between bins. The absolute
+constants can be chosen uniformly, by the type counts in
+Section 3. For a $(+,-)$ pair, use two disjoint subintervals,
+one per ordinary sign, of length $r+O(1)$ separated by at least
+two unused positions. Within each, assign distinct numbers of the
+required parities. For a $(+,+)$ pair use the same available interval
+independently for either ordinary sign. If $\ell_\lambda=1$, use
+separate subintervals of length $r+O(1)$ for the two parities,
+again separated by at least two unused positions, using only the
+required parity in each. If $\ell_\lambda=2$, use just the numbers
+$0,1\bmod4$, according to parity. These rules give the stated
+bounds since the total extra space up to bin $r$ is $O(r)$.
+In particular
+\[
+    |(b_i-a_i)-(b_{i-1}-a_{i-1})|=O(\sqrt i)
+\]
+with an absolute constant. Take $L$ in \eqref{eq:growth2}
+larger than that constant.
+
+\subsection{Placement of the bands}
+Choose a fixed integer $R_C$ sufficiently large for the central
+distances between \emph{different} special pairs; for example
+$R_C=100(C+1)^4$ will suffice. Just below $Q/2-R_C$, reserve
+$2C$ consecutive disjoint integer intervals, each of length
+$m+O(\sqrt m)$, one per pair. Use the same length for all pairs,
+at least $\max_{i,\lambda} b_{i\lambda}+6$ and at least $m+6$.
+Choose $W_\lambda$ of the prescribed parity within three positions
+of the upper end so that $W_\lambda+\ell_\lambda$ still belongs to
+the interval. It follows that all the folded distances of this
+pair to ordinary vertices and anchors lie in its interval.
+By \eqref{eq:tail} we can take $H_C$ in \eqref{eq:last} large
+enough that the bottom of the entire collection is more than
+$w_m+\sqrt m$. The total number of integer positions in the actual
+middle range
+\[
+                    w_m < d < Q-w_m
+\]
+not taken by these edges is $O_C(\sqrt m)$: the range has size
+$4Cm+O_C(\sqrt m)$ and there are $4C(m+2)$ distinct assigned labels.
+All these assignments concern actual distances, using the reflection
+$d=Q-\ds$ on opposite signs.
+
+\subsection{Realization and the special cross-distances}
+Give each $X_\lambda$ ones on the entire chain and either $00$ or
+$11$ on each main duo. Among its first $M_i$ duos prescribe exactly
+\begin{equation}\label{eq:duo}
+                 U_{i\lambda}=(M_i+b_{i\lambda}-a_i)/2
+\end{equation}
+duos of type $11$. These counts are integral. They lie between
+zero and $M_1$ at $i=1$ for $C$ large, and each successive
+increment lies between zero and the increment in $M_i$ by
+\eqref{eq:growth2}. Regardless of the signs $y_i$ used in the
+ordinary word, its intersection size with $X_\lambda$ is now
+$a_i+U_{i\lambda}$, giving exactly the required distance
+$W_\lambda-b_{i\lambda}$ if we realize the prescribed weight.
+
+In the tail, $X_\lambda$ needs
+\[
+   W_\lambda-a_*-2U_{m\lambda}
+   =W_\lambda-w_m-b_{m\lambda}+2a_m-a_*
+\]
+ones. Since the lowest band begins above $w_m+\sqrt m$ and its length
+is at least $m+6$, we have $W_\lambda-w_m\ge m+\sqrt m$.
+The displayed tail weight therefore lies between $m/2-O_C(\sqrt m)$ and
+$2Cm+O_C(m^{1/2})$ by the band placement, and hence is bounded
+away from both extremes of the tail by $\Omega(m)$, by
+\eqref{eq:tail}. Reserve disjoint sets of tail positions
+$F_\lambda$ of sizes $t_\lambda$. On each $F_\lambda$ put the
+same pattern in every $X_\mu$, having $(t_\lambda-\ell_\lambda)/2$
+ones. There are only $O_C(1)$ prescribed positions. Complete the
+tail weights arbitrarily, and obtain $Y_\lambda$ from $X_\lambda$
+by flipping every bit of $F_\lambda$ and no other bit. This gives
+all the claimed weights, distances to ordinary vertices and
+within-pair distances.
+
+It remains to choose the $11$ duos so that distances between
+different special pairs also have their own positions. Write
+$D_{\lambda\mu}=\ds(X_\lambda,X_\mu)$. For $\lambda\ne\mu$
+the four folded distances are
+\begin{equation}\label{eq:four}
+       D_{\lambda\mu}+\{0,t_\lambda,t_\mu,t_\lambda+t_\mu\},
+\end{equation}
+with repetitions counted. We shall put these in disjoint intervals
+in $(Q/2-R_C,Q/2)$, one per unordered pair of different indices,
+each of length $2C+5$. There is room by the choice of $R_C$. The
+only possible repetition in \eqref{eq:four} occurs for
+$t_\lambda=t_\mu$; the two repeated folded values then come from
+edges of opposite sign classes, since one pair has signs $(+,+)$
+and the other $(+,-)$. Thus there are no repeated actual distances.
+
+To justify our freedom to place these intervals, in the main region
+view a duo as carrying one pattern in $\{0,1\}^{2C}$, specifying
+which $X_\lambda$ have $11$. Set $M_0=U_{0\lambda}=0$. On each
+chunk of $M_i-M_{i-1}$ duos start with patterns approximately
+uniform, counts differing by at most one, then correct each pattern
+coordinate separately to the required increment in
+\eqref{eq:duo}. This changes only $O_C(\sqrt i)$ patterns per
+chunk, since the required marginal differs from half the chunk
+by at most this much. Hence each pattern occurs
+\[
+             2^{-2C}M_m+O_C(m^{3/2})
+\]
+times. In particular, for sufficiently large $m$ each pattern
+occurs $\Omega_C(m^2)$ times. The main contribution to every
+$D_{\lambda\mu}$ is $M_m+O_C(m^{3/2})$, and therefore
+$D_{\lambda\mu}=Q/2+O_C(m^{3/2})$ including chain and tail.
+
+For fixed $\lambda,\mu$ take two patterns identical outside these
+positions and \emph{opposite in both} of these positions, e.g.\
+$00,11$ or $01,10$ on the two positions. Exchange their $\lambda$
+bits. This preserves all marginal counts over the whole main region
+and changes just $D_{\lambda\mu}$, by $+4$ or $-4$ respectively.
+To preserve every prefix count in \eqref{eq:duo}, perform the
+exchange \emph{within a single chunk}. There are still
+$\Omega_C(m^2)$ disjoint opportunities of either kind: over
+$m/2<i\le m$ the chunk sizes are $\Omega(m)$, with every pattern
+occurring $\Omega_C(m)$ times in each for large $m$.
+Choose $D_{\lambda\mu}$ in the required interval, leaving room for
+the shifts in \eqref{eq:four}, and congruent to the current value
+modulo four. Only $O_C(m^{3/2})$ exchanges are needed over all pairs,
+so the opportunities cannot be exhausted, even if no duo is reused.
+This finishes the special words independently of the future choices
+of $y_i$.
+
+
+\section{Filling the remaining positions}
+
+\subsection{Nonterminal rows}
+By \emph{row} $j$ we mean the edges from the ordinary vertex $j$
+to its two anchors and to all earlier ordinary vertices. Put
+\[
+                     U=w_{m-1}+\lfloor G\sqrt m\rfloor
+\]
+as in \eqref{eq:guard}, with $G$ a sufficiently large absolute
+constant. Fix a class $(s,p)$, and for $j<m$ write $F_j$ for
+its number of flexible edges in rows through $j$. In increasing
+order list the integers of parity $p$ in $(C,U]$, omitting the
+folded distances already used by fixed pairs and anchor edges
+in this class. The list is for the sign $s$ only; different signs
+use opposite ends of the actual interval. No position in this list
+is taken by the special vertices, and fixed pairs and anchor edges
+in row $m$ lie beyond $U$ by \eqref{eq:guard}.
+
+Let $B_j$ be the number of entries at most $w_j$ for $j<m$, and
+put $B_m$ equal to the full list length. By
+\eqref{eq:interval}, \eqref{eq:class} and \eqref{eq:w},
+\begin{align}
+ B_j-F_j
+  &=\#\{d\in\Z:C<d\le w_j,\ (-1)^d=p\}-P_j(s,p)
+    =O(\sqrt j) \quad (j<m),\label{eq:discr}\\
+ B_m-B_{m-1}&=G\sqrt m/2+O(1).\notag
+\end{align}
+The constants are independent of $K,K_*,C,G$.
+Whenever the last $K\sqrt j$ predecessors fit, the number of flexible
+edges of this class in row $j<m$ is
+\[
+         F_j-F_{j-1}=K\sqrt j/4+O(\sqrt j)
+\]
+since the earlier endpoint must have one specific type. The error
+bound is uniform in $K$ by subtraction of the prefix type counts;
+integer rounding contributes $O(1)$. Therefore we may choose $K$
+and $G$ sufficiently large absolute constants that
+\begin{equation}\label{eq:allocation}
+       B_{j-2}\le F_{j-1}\le F_j\le B_{j+1}
+\end{equation}
+for all $j<m$ above an absolute cutoff. For the first inequality
+compare \eqref{eq:discr} at $j-2$ with the supply at $j-1$.
+For the last compare it at $j+1$ with that row's supply when
+$j+1<m$; at $j=m-1$ use the extra $G\sqrt m/2+O(1)$ positions.
+
+Assign the flexible edges of rows $j<m$ in row order from this list,
+in arbitrary order within each row. Its length suffices by
+$F_{m-1}\le B_m$. For $j$ above the absolute cutoff, the assigned
+distance lies in $(w_{j-2},w_{j+1}]$ if $j<m-1$, and in
+$(w_{j-2},U]$ if $j=m-1$. This gives
+\begin{equation}\label{eq:ordinary}
+                   \ds(i,j)=w_j+O(j),\qquad j<m,
+\end{equation}
+with an absolute constant. Indeed even for the bounded initial
+rows we may use the rightmost inequality at the first row above
+the cutoff: all their labels lie between $C$ and $C+O(1)$.
+Repeat in all four classes.
+Moreover $B_{m-2}\le F_{m-1}$ by \eqref{eq:discr} and the
+supply at $m-1$; hence every unused actual label is between
+$w_{m-2}$ and $Q-w_{m-2}$.
+
+\subsection{Binary completion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $Q=N+g(n)$. The only unassigned edges are flexible ordinary
+pairs in the last row. Assign them distinct unused actual labels
+in any order respecting \emph{actual parity}. Indeed the total
+actual weight-parity sum is $k$ by \eqref{eq:net} and the choice of
+special parities. Thus there are $(n^2-k^2)/4$ odd edges, and our
+choice of $Q$ ensures enough positions of both parities. Every
+previous assignment respected parity. We need not exhaust the labels
+if $g(n)>0$. Reflect the assigned labels back to folded distances
+when necessary. We obtain
+$\ds(i,m)=w_m+O_C(m)$ since $Q/2-w_{m-2}=O_C(m)$.
+
+Finally prescribe
+\begin{equation}\label{eq:e}
+       E_{ij}= w_j+a_i-2\min(a_i,a_j)-\ds(i,j)
+\end{equation}
+for each ordinary pair. These values are even by parity, zero on
+fixed pairs and of size $O(j)$ for $j<m$ by \eqref{eq:ordinary},
+or $O_C(m)$ for $j=m$. They therefore satisfy the hypotheses of
+Lemma~\ref{lem:prefix}. The supplied signs in \eqref{eq:geometry}
+realize every prescribed folded distance. All $N$ actual distances
+are distinct integers in $[1,Q]$, which also ensures that the words
+are distinct.
+\end{proof}
+
+For clarity, the order of constants is as follows. First fix $D$
+from the prefix lemma. The type and bin estimates have absolute
+constants, so choose $L$ and the absolute rounding adjustments in
+\eqref{eq:w}. Fix the ordinary bandwidth $K$ and $G$ by
+\eqref{eq:interval} and \eqref{eq:allocation}. The bound $A$ on
+$|E_{ij}|/j$ for $j<m$ is now absolute. Choose $C$ even and large enough
+for $M_1\ge B(A,K)$ and the first marginal counts in \eqref{eq:duo}.
+Then take $R_C,H_C,K_*$ and the last-row bound $A_*$, ensuring
+\eqref{eq:guard}. All remaining requirements hold for sufficiently
+large $n$.
+
+
+\section{A universal array with one nonbinary entry}\label{sec:universal}
+
+We prove Theorem~\ref{thm:q3}. We reset the notation: the construction
+below does not use the binary prefix lemma or its large constants.
+
+We use two anchors as rows one and two, with signs $+,-$ respectively.
+Vertex $i$ occupies row $i+2$, for $i=1,2,\ldots$, with signs
+\[
+               +,+,-,-,+,+,-,-,\ldots .
+\]
+Let $u_i,v_i$ count the two signs through index $i$, excluding
+anchors. Put $M_i=u_i v_i$. Let $r_i$ be the number of vertices of
+the same sign as $i$ through $i$ itself, and $s_i=i-r_i$ the
+opposite count. Put
+\[
+ z_i=\frac{(r_i-s_i)(r_i-s_i-1)}2.
+\]
+The four successive differences $r_i-s_i$ are $1,2,-1,0$ in
+each period, so $z_i$ follows the pattern $0,1,1,0$.
+
+We shall use the following set system, proved in Section~\ref{sec:bisect}.
+\begin{lemma}\label{lem:bisect}
+There is a sequence of finite subsets $A_1,A_2,\ldots$ of the
+nonnegative integers such that
+\[
+ |A_i|=M_i,\qquad |A_i\cap A_j|=M_i/2\qquad (1\le i<j),
+\]
+\[
+ \Big|\bigcup_{i\le m} A_i\Big|\le\binom{m+2}2-m-2\qquad(m\ge1).
+\]
+\end{lemma}
+
+Use disjoint infinite chains of coordinates, one for each sign, with
+a separate \emph{flag} $\omega_+$ and $\omega_-$ respectively. The
+main coordinates, indexed by $\bigcup_i A_i$, are disjoint from both
+chains and flags. Initially both anchors are zero. Vertex $i$
+has ones on $A_i$ and on the following $r_i$ positions of its own
+chain with flag, and zeros elsewhere:
+\[
+  \begin{cases}
+  \text{the first $r_i-1$ positions and its flag}, & z_i=0,\\
+  \text{the first $r_i$ positions}, & z_i=1.
+  \end{cases}
+\]
+Now complement the binary word of every negative vertex, including
+the negative anchor. Finally change the negative anchor's bit at
+$\omega_-$ from $1$ to $2$. This is the only use of $2$.
+
+\paragraph{A common column order.}
+Give $\omega_-$ deadline $2$ and $\omega_+$ deadline $3$. On either
+chain give slot $r$ the deadline $i+2$ at the vertex of that sign
+with rank $r_i=r$. Give main coordinate $x$ deadline
+$\min\{i+2:x\in A_i\}$. Order by increasing deadline, breaking ties
+by flag first, then chain slot, then main coordinates in increasing
+index order. These are all the coordinates: no unused main coordinate
+is inserted. This defines an enumeration, since each deadline is
+finite and each finite initial segment of deadlines contains only
+finitely many coordinates. In fact, for $n=m+2\ge3$ the number
+with deadline at most $n$ is
+\[
+       2+u_m+v_m+\Big|\bigcup_{i\le m} A_i\Big|\le \binom n2=N .
+\]
+The two flags and all the ones used before complementation in these
+$n$ rows are therefore among the first $N$ columns: each chain
+support lies within its first $r_i$ slots plus its flag. At $n=2$
+the negative flag alone suffices, giving $0,2$ in the first column;
+$n=1$ is vacuous. For $n\ge3$ work first with $d=N$. Any extra
+positions within the first $N$ are zero in all these rows before
+complementation.
+
+\paragraph{Counting the distances.}
+Let $h$ be earlier than $i$, allowing either anchor as rank zero.
+Before complementation the main sets have symmetric difference $M_i$
+by bisection. For opposite signs, the chains with flags are disjoint,
+so after complementation the distance is $N-(M_i+r_i+r_h)$.
+The final change is harmless since all positive vertices have zero
+at $\omega_-$. In particular the anchors have distance $N$.
+
+For the same sign put $r=r_i$ and $t=r_h$, so $t=0,\ldots,r-1$.
+If $z_i=0$, all earlier chain sets of this sign lie inside the
+current one and the distance is $M_i+r-t$. The final change is
+again harmless: a negative vertex with $z_i=0$ uses $\omega_-$,
+so even before the change it differs from its anchor in that bit.
+
+Suppose $z_i=1$. The distance starts at $M_i+r-t$ but increases by
+two if the earlier chain set uses the flag, since its intersection
+with the current one then has size $t-1$ instead of $t$. There are
+two cases.
+\begin{itemize}
+\item For a positive vertex $r$ is even and the increase occurs at
+odd $t$. Hence the distances in increasing $t$ are the list
+$M_i+r+1-t$ with the terms swapped in pairs
+$(0,1),(2,3),\ldots,(r-2,r-1)$.
+\item For a negative vertex $r$ is odd and the increase occurs at
+positive even $t$. At $t=0$ the anchor change adds one, since the
+vertex did not use its flag. This gives the same list, now with
+the initial term fixed and the swaps
+$(1,2),(3,4),\ldots,(r-2,r-1)$, none when $r=1$.
+\end{itemize}
+Thus for either sign the set of same-sign distances is exactly
+$\{M_i+r_i+z_i-t:0\le t<r_i\}$.
+
+Let $L_i,R_i$ count, respectively, same-sign and opposite-sign pairs
+through $i$ including edges to anchors but not the anchor pair:
+\[
+  L_i=\binom{u_i}2+\binom{v_i}2+i,\qquad
+  R_i=u_iv_i+i,\qquad L_0=R_0=0 .
+\]
+Then $M_i+r_i+z_i=L_i$ and $M_i+r_i=R_{i-1}+1$.
+The same-sign distances therefore fill $(L_{i-1},L_i]$, and the
+opposite-sign distances are $N-t$ for $t\in(R_{i-1},R_i]$.
+Since $L_m+R_m=N-1$, the two lists fit exactly and the anchors add $N$.
+For $d>N$, each extra column is zero in these rows before
+complementation and contains neither the changed entry nor any other
+exception. Hence same-sign distances remain $1,\ldots,L_m$ and
+opposite-sign distances, including that of the anchors, become
+$d-R_m,\ldots,d$. The two intervals are disjoint because
+$L_m+R_m=N-1$. The first two rows alone have distance $d$ for every
+$d\ge1$. This proves Theorem~\ref{thm:q3} subject to the lemma.
+
+\subsection{A succession of bisections}\label{sec:bisect}
+
+\paragraph{A finite seed.}
+Take $A_1=A_2=\varnothing$. For $i=3,\ldots,15$ use the following
+hexadecimal incidence masks on $128$ positions, in order.
+Number the bits from the right, starting at zero.
+\begin{center}\small
+\begin{tabular}{rcl}
+3&&\texttt{30000000000000000000000000000000}\\
+4&&\texttt{a3000000000000000000000000000000}\\
+5&&\texttt{a00a000000000000000c000000000000}\\
+6&&\texttt{a05c00000000000000000000000c0000}\\
+7&&\texttt{a00c00000500000000000005c0000005}\\
+8&&\texttt{ac0c0050000a00000a00000500000a00}\\
+9&&\texttt{ac0ca000c000a00000a000050ac00000}\\
+10&&\texttt{ac0c300a00a00000a0a00050c0500a00}\\
+11&&\texttt{a00c3050a3a005c0aca3000c0c000000}\\
+12&&\texttt{ac05300a03c003c000c5a50505aa0300}\\
+13&&\texttt{a030305c0005050305a5aa05fcca3a00}\\
+14&&\texttt{a0050f3a00050aa03caac5cf5cca0ca0}\\
+15&&\texttt{a035f0500c50c3f05cf55c5300533cfc}\\
+\end{tabular}
+\end{center}
+The sizes are $2,4,6,8,12,16,20,24,30,36,42,48,56$.
+Every later mask bisects each earlier one. These finite claims
+can be checked directly, or by the following pseudocode with
+$\nu$ denoting the number of set bits:
+\[
+\begin{array}{ll}
+\text{for }i=1,\ldots,15:
+ & \text{check }\nu(A_i)=u_iv_i;\\
+ & \text{for }h=1,\ldots,i-1:\
+       \text{check }2\nu(A_h\mathbin{\mathrm{AND}} A_i)=\nu(A_h).
+\end{array}
+\]
+The sizes of successive unions starting with $i=1$ are
+\[
+ 0,0,2,5,9,14,22,32,44,54,65,77,90,104,116.
+\]
+For $m\le15$ these meet the claimed union bound. Every digit of every seed mask is one of
+$0,3,5,\mathrm{a},\mathrm{c},\mathrm{f}$.
+Consequently, within each group of four the mask is bisected by
+either the outer two positions or the inner two.
+
+\paragraph{Growing the sets.}
+For $i\ge16$ define
+\[
+    \delta_i=M_i-M_{i-1},\qquad
+    b_i=2^{\lfloor\log_2\delta_i\rfloor},\qquad
+    p_i=b_i\lfloor M_i/b_i\rfloor .
+\]
+Here $\delta_i$ is the number of earlier vertices of the opposite
+sign. It is even, nondecreasing, and at least eight. All $M_i$
+are even, as the four values in a period starting at $4t+1$ are
+$2t(2t+1),2t(2t+2),(2t+1)(2t+2),(2t+2)^2$.
+We have $p_{16}=64$ and $M_{i-1}<p_i\le M_i$.
+
+Pair the ambient coordinates consecutively, so the seed occupies
+the first $64$ pairs. For $i\ge16$ select one position in each
+of the first $p_i$ pairs, according to a sign row $y_i$ of length
+$p_i$. Select both positions of the next $(M_i-p_i)/2$ pairs.
+Take no other positions. The whole pairs used in row $i$ lie
+among the first $p_{i+1}$ pairs and so are bisected by all later rows.
+It suffices to have the following properties of $y_i$:
+\begin{enumerate}
+\item on the first $64$ entries, consecutive disjoint pairs of signs
+are opposite, so the seed masks are bisected;
+\item $\ip{y_i}{y_j}=0$ on the first $p_i$ entries whenever
+$16\le i<j$. This gives agreement in exactly $p_i/2$ of the
+one-position choices.
+\end{enumerate}
+All sets through $m\ge16$ lie in the first $p_m+M_m\le 2M_m$
+coordinates by the strict prefix growth and $p_{16}=64$,
+and $2M_m=2u_mv_m\le m^2/2\le\binom{m+2}2-m-2$.
+
+\paragraph{Supplying the signs.}
+Partition the prefix $[0,p_i)$ of pair indices into its maximal
+aligned dyadic intervals. On each block keep a reserve of mutually
+orthogonal sign rows also orthogonal to previously used rows on the
+previously present part of the block. On the initial block of length
+$64$ take the $32$ rows obtained from Walsh rows of order $32$ by
+replacing each sign $s$ by $(s,-s)$. This enforces the seed
+condition, which is preserved by concatenation and sign change.
+On each new block of length eight take the full Walsh reserve,
+using $H_1=(1)$ and $H_{2r}=\left(\begin{smallmatrix}
+ H_r&H_r\\H_r&-H_r\end{smallmatrix}\right)$.
+
+At each step append the required new blocks of length eight and
+merge siblings to reach the maximal partition. To merge two equal
+blocks with $a,b$ rows left, pair off $\min(a,b)$ rows and concatenate
+each matched pair in both ways $(x,y),(x,-y)$. These are mutually
+orthogonal, and the reserve fraction on the union is the smaller
+of the two earlier fractions. At each time remove one row per
+current block and concatenate the removed rows to form $y_i$.
+The orthogonality conditions are now automatic provided the reserves
+never run out.
+
+For a block of length $L$ occurring in the partition, the endpoint
+$p_i$ lies in $[a,a+L)$ for some odd multiple $a$ of $L$, namely
+the right endpoint of the block. Because $p_i$ is a multiple of
+$b_i$ but not of $2L$, we have $b_i\le L$. Thus rounding down to
+form $p_i$ does not cross either boundary of this interval, so
+$M_i$ also belongs to $[a,a+L)$.
+For $L=8,16,32$ there are at most $L/8$ such times since
+successive increments of $M_i$ are at least eight. At larger
+scales use $M_i=(i^2-(u_i-v_i)^2)/4$ with $|u_i-v_i|\le2$.
+As $M_i$ is integral, these times satisfy
+\[
+     2\sqrt a\le i\le2\sqrt{a+L}.
+\]
+Their number is at most $1+2(\sqrt2-1)\sqrt L$, using $a\ge L$.
+
+Following a single ancestry, the lost fraction at scales $L\ge64$
+is at most
+\[
+ \sum_{L=64,128,\ldots}\frac{1+2(\sqrt2-1)\sqrt L}{L}
+   =\frac1{32}+\frac{\sqrt2}{4}.
+\]
+At earlier scales the loss is at most $3/8$ for a newly added
+block, or an initial $1/2$ for the seed block, never both.
+Even the larger total is strictly less than one. Since a merge
+takes the smaller reserve fraction, these ancestry bounds justify
+every removal inductively. The choices use only the present and
+earlier stages; in particular this constructs one infinite sequence,
+not an unrelated family for each final index. This proves Lemma~\ref{lem:bisect}.
+\hfill$\square$
+
+
+\section{Finite witnesses and verification}\label{sec:checks}
+The two theorems do not rely on any unreported computations. The
+finite seed for Lemma~\ref{lem:bisect} was found by integer optimization,
+but its verification uses only the displayed masks. The accompanying
+\texttt{rainbow-universal.py} implements the infinite construction.
+
+Separately, the file \texttt{binary.hex.gz} supplies explicit binary
+witnesses attaining the parity bound for each $n=2,\ldots,123$.
+Each block gives $n$ and the length, followed by $n$ hexadecimal words
+padded on the left. To check a block, compute the minimum of
+$\max(2a(n-a)-1,2N-2a(n-a))$ over $0\le a\le n$, check that this
+is the stated length and that the words fit, and sort the population
+counts of their pairwise exclusive ORs. The $N$ values must be
+positive and distinct. The script \texttt{verify-binary.py} implements
+these checks and can also compare the words bit by bit. These examples
+do not bound the threshold in Theorem~\ref{thm:main}.
+
+\paragraph{AI disclosure.}
+OpenAI models developed the constructions and proofs, carried out
+the computational searches and checks, and drafted this manuscript.
+The proofs are not machine-checked formalizations.
+
+\begin{thebibliography}{9}\small
+\bibitem{BBR} N.~Brukhim, A.~Bruner and O.~E.~Raz,
+\emph{A note on the distinct distances problem over finite fields},
+\href{https://arxiv.org/abs/2510.10869}{arXiv:2510.10869}, 2025.
+\bibitem{G98} J.~A.~Gallian, \emph{A dynamic survey of graph labeling},
+Electron. J. Combin., Dynamic Survey DS6,
+\href{https://www.combinatorics.org/files/Surveys/ds6/ds6v0-1998.pdf\#page=25}{original version (1998)}, \S3.8, p.~25.
+\bibitem{G26} J.~A.~Gallian, \emph{A dynamic survey of graph labeling},
+Electron. J. Combin., Dynamic Survey DS6,
+\href{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf\#page=123}{version 29 (2026)}, \S3.11, p.~123 and reference [3564], p.~769.
+\bibitem{ND} Claude (AI model),
+\href{https://github.com/ndesmo/leaning/blob/486f3e1292be1ae697fb18d7a3dbcd15b6a875f8/docs/distinct-distance-cube/index.html}{\emph{Distinct Hamming distances in the cube:
+$N(m)=L(m)$ for $m\le11$, and $N(m)\sim m^2/2$}},
+\texttt{ndesmo/leaning}, 30 November 2026, Theorems 1--3 and open questions;
+see also \href{https://github.com/ndesmo/leaning/issues/170}{issue~170}
+and \href{https://github.com/ndesmo/leaning/blob/486f3e1292be1ae697fb18d7a3dbcd15b6a875f8/search/distinct-distance-cube/FINDINGS.md}{\texttt{FINDINGS.md}, Claim 4}.
+\bibitem{SY} S.~Shixin and S.~Yu, \emph{On Hamming-graceful graphs},
+unpublished, cited via \cite{G98,G26}.
+\end{thebibliography}
+\end{document}
