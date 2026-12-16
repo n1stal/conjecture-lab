@@ -66,3 +66,4 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 ## Independently reviewed preprints (not Lean-formalized)
 
 - [Almost universal sums of three equally spaced polygonal orders](sun-coprime-polygonal-classification/paper.pdf) · [LaTeX](sun-coprime-polygonal-classification/paper.tex) · [release and prior work](sun-coprime-polygonal-classification/README.md) · [aiXiv:2612.05540](https://aixiv.online/abs/2612.05540).
+- [Sharp clique bounds and subgraph counts in projective norm graphs](projective-norm-graph-cliques/paper.pdf) · [LaTeX](projective-norm-graph-cliques/paper.tex) · [release and prior work](projective-norm-graph-cliques/README.md) · [aiXiv:2612.05541](https://aixiv.online/abs/2612.05541).
