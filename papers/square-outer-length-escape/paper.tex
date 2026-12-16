@@ -1,0 +1,726 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Jaime Nistal},
+pdftitle={Escaping islands for the outer length billiard on a square}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\area}{\operatorname{area}}
+\title{Escaping islands for the outer length billiard on a square}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The outer length billiard on a square has an open set of diverging
+orbits of positive lower planar density. The distance from the
+center grows like an explicit constant times the square root of
+the iteration number, with bounded additive error. The result
+persists for all sufficiently close rectangles. This answers
+Question~5.2 and proves Conjecture~5.4 of Edwards-Costa.
+The proof computes a strip return by an exact elliptic chord
+formula, and controls its nonsummable first correction by
+invariant area and a cubic polynomial. A second-order estimate
+also gives a singular arc on the square which is in no orbit
+closure, disproving the density clause of Conjecture~5.3. We make
+no claim about the Hausdorff dimension of the singularity set.
+\end{abstract}
+
+\section{Escape and the strip mechanism}
+
+The \emph{outer length} billiard is the circumscribed-perimeter
+system of Albers and Tabachnikov \cite{AT}, not the classical
+outer billiard defined by reflection in a point of tangency.
+Edwards-Costa \cite[Section~5]{EC} asked whether some polygon
+admits an unbounded orbit and conjectured an open ball of
+diverging orbits for the square. His experiments suggest
+six successive passages, in two triples, with long runs on
+ellipses, and point to the method of Dolgopyat and Fayad
+\cite{DF} for the classical outer billiard on a semicircle.
+The Formal Papers project \cite[README, Section~7]{FP} identifies
+two issues in the proposed square itinerary and gives composable
+repairs (see also \href{https://github.com/google-deepmind/formal-papers-2025/blob/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2510.11869/Papers/arxiv_2510_11869/SquareAndConjectures.lean\#L406-L459}{Lean, lines 406--459}
+and \href{https://github.com/google-deepmind/formal-papers-2025/blob/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2510.11869/Papers/arxiv_2510_11869/SquareAndConjectures.lean\#L645}{line 645}).
+For the square and odd $m=2n+1$, our six passages
+in Section~4 follow their \texttt{wordTRepaired}$(n)$ rotated
+clockwise by a quarter turn: the ellipse runs have lengths
+$m,m,m,m+1,m+1,m+1$, with successive strip changes by a positive
+quarter turn in the first triple and a negative one in the second.
+Composability alone does not imply that an orbit realizes the
+word. We prove persistence directly, also for even starting $m$.
+
+\begin{theorem}\label{main}
+Let $T$ be the outer length billiard on
+$[-A,A]\times[-B,B]$, $A,B>0$, and put
+\[
+ C=\sqrt{A^2+B^2},\qquad
+ \kappa=\frac{\arsinh(A/B)+\arsinh(B/A)}{2C}.
+\]
+There is $\delta>0$ such that whenever $|A/B-1|<\delta$,
+there is an open set $\mathcal U$ of regular forward orbits with
+\[
+  \liminf_{R\to\infty}
+  \frac{\area(\mathcal U\cap\{|x|\le R\})}{\pi R^2}>0,
+  \qquad
+  |T^j x|=\frac1\kappa\sqrt{\frac{2j}3}+O_x(1)
+   \quad (x\in\mathcal U).
+\]
+In particular for $A=B=1$ the leading coefficient is
+$2/(\sqrt3\log(1+\sqrt2))$.
+\end{theorem}
+
+A strip is a component of the exterior with just one coordinate
+outside its closed table interval and the other in the open
+interval. Normalize a strip to point right by a rotation, carrying
+the rectangle along. Near infinity we use a radial coordinate
+modulo an integer $m$ and a transverse coordinate $Y\in(-1,1)$.
+On one branch of the next-strip map the limiting dynamics is
+\[
+    Y'=Y+2u,\qquad u'=u-\kappa B\,Y'.
+\]
+Here $A,B$ interchange at each passage. For the square, three
+successive passages translate a particular point by $(1,0)$.
+The intervening transverse coordinates stay strictly between the
+singularities, and the linearized return is elliptic. The limiting map for the square, using the strip
+coordinates below and reducing $Y'$ to $(-1,1)$, is the
+sawtooth map of de Simoi and Dolgopyat \cite[arXiv version, Section~2]{DSD}
+in variables $\tau=(1+Y)/2$, $I=-(m+u)$, $\Delta=2\kappa B$.
+Their Table~1 reports the three-step accelerator regime
+numerically for the limiting map in a Fermi--Ulam model.
+In the displayed convention our three-step drift in $I$ is $-1$.
+Here we derive the map from outer length billiards and use
+the explicit orbit below. To make
+this a proof for the actual billiard one cannot simply discard
+the $O(1/m)$ errors. We show that these errors are quadratic
+polynomials at first order, with an area constraint removing the
+only resonant energy drift. Six passages then give the rectangle
+extension by continuation.
+
+\section{Regular branches and their area}
+
+Write $[v,w]$ for the signed planar determinant, and $J$ for
+counterclockwise rotation through $\pi/2$. The incoming supports
+at an exterior point $x$ are directed from $p$ to $x$ and from
+$x$ to $q$, leaving the table on their left. We work strictly
+inside vertex branches: the two contacts $p,q$ and each following
+contact are unique vertices. Let
+\[
+ D=|x-p|,\qquad \ell=|q-x|,\qquad \tau=(q-x)/\ell.
+\]
+If the angle of the left turn is $d\in(0,\pi)$, put
+\[
+  \rho=\ell\tan(d/2)
+       =\ell\,\frac{D-(x-p)\cdot\tau}{[x-p,\tau]}.
+\]
+The auxiliary circle in \cite[Definition~1.2]{EC} has center
+$q-\rho J\tau$ and radius $\rho$. Indeed the signed left
+distance of that center from the first support is
+$\ell\sin d-\rho\cos d=\rho$. The next exterior point
+$z=q+L\tau$, $L>0$, has outgoing contact $w$, and the
+corresponding turn $d'$ satisfies $L\tan(d'/2)=\rho$ by the
+same distance calculation. For a trial vertex $w\ne q$ write
+\[
+ h=(w-q)\cdot\tau,\qquad g=[\tau,w-q]>0 .
+\]
+As $\tan(d'/2)=(\sqrt{(L-h)^2+g^2}+L-h)/g$, the unique
+positive solution is
+\begin{equation}\label{root}
+ L=\frac{h+\sqrt{|w-q|^2+2\rho g}}{2+g/\rho}.
+\end{equation}
+Use it if $z$ has contacts $q,w$ in this order. The true turn
+is the minimum over the trial angles, each strictly increasing
+with $L$, so there is no ambiguity. The map is injective on
+regular branches together: the construction from $z$ with
+orientation reversed recovers the unique $x$ by the same rule.
+
+We record the area formula, cf.\ \cite{AET}. Let $\alpha,\beta$
+be the angles of the two outward normals, $d=\beta-\alpha$,
+and $h_0(\theta)$ the support function. Set
+\[
+ S(\alpha,\beta)=(h_0(\alpha)+h_0(\beta))\tan(d/2).
+\]
+On a vertex branch elementary differentiation gives
+\[
+ -S_1=h_0(\alpha)+D\tan(d/2),\qquad
+ S_2=h_0(\beta)+\ell\tan(d/2),\qquad
+ -S_{12}=\frac{D+\ell}{1+\cos d}.
+\]
+For example $D=(h_0(\beta)-h_0(\alpha)\cos d)/\sin d
+-h_0'(\alpha)$ and $\partial_\beta D=\ell/\sin d$.
+The equality of radii is $S_2(\alpha,\beta)+S_1(\beta,\gamma)=0$
+with $\gamma$ the next normal angle. Differentiating and wedging
+with $d\beta$ proves invariance of $-S_{12}\,d\alpha\,d\beta$.
+The Jacobian from the normals to $x$ in absolute value is
+$D\ell/\sin d$, by differentiating both support equations.
+Hence the invariant planar density is
+\begin{equation}\label{density}
+  \D(x)=(D^{-1}+\ell^{-1})\tan(d/2).
+\end{equation}
+It is bounded above and below by positive constants at infinity:
+$D,\ell=|x|+O(1)$ and $\pi-d$ is the angle subtended by
+the table, comparable to $1/|x|$ by inscribed and circumscribed
+disks. On the right strip, $x=(X,BY)$, $|Y|<1$, we have
+\begin{equation}\label{flat}
+  \D(X,BY)=2/B+O(X^{-2}),
+\end{equation}
+since $D,\ell=X-A+O(X^{-1})$ and
+$\tan(d/2)=(D\ell+(X-A)^2+B^2(Y^2-1))/(2B(X-A))$.
+
+\section{A sector in one calculation}
+
+For a positive integer $m$ define input coordinates on the right
+strip by
+\begin{equation}\label{coords}
+   Y=x_2/B,\qquad u=\kappa X-2-\tfrac12\kappa A(1+Y)-m,\qquad X=x_1.
+\end{equation}
+We allow overlapping charts. Branch selection will be enforced by
+strict transverse inequalities.
+
+\begin{lemma}\label{sector}
+On any compact subset of
+$\{(u,Y):|Y|<1,\ |Y+2u|<1\}$, for all sufficiently large $m$,
+the first visit to any strip after time zero occurs at time $m+2$.
+All steps are regular. Rotate the result by $(-1)^m J$ into
+the right strip of the rectangle with $A,B$ interchanged, and
+use \eqref{coords} with this same $m$. The resulting map has
+the form, for $z=(u,Y)^t$,
+\begin{equation}\label{sectorform}
+ F_m^{A,B}(z)=M_{\kappa B}z+\frac1m P^{A,B}(z)+O_{C^1}(m^{-2}),
+ \qquad
+ M_\mu=\begin{pmatrix}1-2\mu&-\mu\\2&1\end{pmatrix},
+\end{equation}
+where $P^{A,B}$ is a vector polynomial of degree at most two.
+All radii $|T^j x|$ during the passage are $m/\kappa+O(1)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Entry.} The contacts are $p=(A,-B)$ and $q=(A,B)$.
+Test $w=-q$ in \eqref{root}. With $t=X-A$ we get
+\[
+ \rho=t^2/B+O(1),\qquad h=2A+O(t^{-1}),\qquad
+ g=2B+2AB(1-Y)/t+O(t^{-2}).
+\]
+Thus $L=X+A(1-Y)/2+O(X^{-1})$ and
+\[
+     Z_0=T x=\big(-X+A(1+Y)/2,\ B(2-Y)\big)+O(X^{-1}).
+\]
+The result belongs to the cone
+$\mathcal C=\{(x_1,x_2):x_1<-A,\ x_2>B\}$.
+Its contacts are $q,-q$,
+confirming the choice.
+
+\emph{Elliptic run.} When the next contact after $q,-q$ is $q$
+again, the step is a chord through $-q$ on the ellipse with foci
+$\pm q$, as in \cite[Proposition~2.1]{EC}. Indeed the circle
+construction for the segment is identical whenever the chord
+endpoint has the required contacts for the rectangle. Equivalently
+one can check \eqref{root} with $w=p$ on that two-vertex branch:
+if $S_0=D+\ell$, the other segment length is
+$L=\ell(S_0+h)/(S_0-h)$, giving $L+|q+L\tau-p|=S_0$
+here with $p,q$ denoting the branch contacts.
+
+Put
+\[
+  a=\tfrac12(|Z_0-q|+|Z_0+q|)=X-A(1+Y)/2+O(X^{-1}),
+  \qquad e=q/C .
+\]
+Use the parametrization
+\[
+ Z(\phi)=a\cos\phi\, e+\sqrt{a^2-C^2}\sin\phi\, Je,
+ \quad Q=\tan(\phi/2),\quad 0<\phi<\pi .
+\]
+Follow each chord by the half-turn $-I$ to keep the same
+contacts. Dividing by the semiaxes takes the ellipse to the
+unit circle with the chosen chord through $(-C/a,0)$. In
+half-angle coordinates its endpoints have product
+$-(a+C)/(a-C)$ by the slope formula, and a half-turn sends
+$Q$ to $-1/Q$. Thus our candidate points $Z_i=Z(\phi_i)$ have
+\begin{equation}\label{chord}
+   \log Q_i=\log Q_0-i\log\frac{a+C}{a-C}.
+\end{equation}
+If $Z_0,\ldots,Z_m$ all lie in $\mathcal C$, then indeed
+$T^{1+i}x=(-1)^i Z_i$ for $0\le i\le m$.
+
+Write $\beta=\arg q\in(0,\pi/2)$. Since the argument of
+$Z(\phi)$ differs from $\beta+\phi$ by $O(a^{-2})$,
+\[
+ \phi_0=\pi-\beta-B(2-Y)/a+O(a^{-2}),
+ \qquad
+ \log Q_0=\arsinh(A/B)-C(2-Y)/a+O(a^{-2}).
+\]
+Here $(\log\tan(\phi/2))'=1/\sin\phi$. Using
+$m=\kappa a-2-u+O(a^{-1})$ and
+$\log((a+C)/(a-C))=2C/a+O(a^{-3})$ gives
+\[
+ \log Q_m=-\arsinh(B/A)+C(2+Y+2u)/a+O(a^{-2}).
+\]
+As $-\arsinh(B/A)=\log\tan((\pi/2-\beta)/2)$, this yields
+\[
+ \phi_m=\pi/2-\beta+A(2+Y+2u)/a+O(a^{-2}),
+ \qquad
+ JZ_m=(-a+O(a^{-1}),-A\sigma),\quad
+ \sigma=2+Y+2u+O(a^{-1}).
+\]
+In particular $1<\sigma<3$ with uniform margins. The endpoint
+$Z_m$ is in $\mathcal C$. So is the intervening ellipse arc:
+each defining inequality is of the form
+$c_1\cos\phi+c_2\sin\phi>c_3>0$, whose solutions within
+$(0,\pi)$ form an interval. This verifies every chord without
+accumulating errors in the individual steps.
+
+\emph{Exit.} Work in coordinates rotated by $(-1)^mJ$. The point
+is $JZ_m$, the rectangle has half-sides $B,A$, and the contacts
+are $p=(-B,A)$ and $q=(B,-A)$. For the trial vertex $w=(B,A)$,
+\[
+ \tau=(1+O(a^{-2}),A(\sigma-1)/a+O(a^{-2})),\qquad
+ [\tau,p-q]=2A+2AB(\sigma-1)/a+O(a^{-2}).
+\]
+In the formula for $\rho$ the numerator is $2a^2+O(1)$
+because $D=a-B+O(a^{-1})$ and $\ell=a+B+O(a^{-1})$.
+Consequently
+\[
+ \sqrt{A\rho}=a-B(\sigma-1)/2+O(a^{-1}).
+\]
+Now $g=2A+O(a^{-2})$, $h=O(a^{-1})$, so \eqref{root}
+gives $L=a-B(\sigma-1)/2+O(a^{-1})$. The output
+$(X',AY')$ satisfies
+\[
+ X'=a+B(3-\sigma)/2+O(a^{-1}),\qquad
+ Y'=\sigma-2+O(a^{-1})=Y+2u+O(a^{-1}).
+\]
+Thus it is in the right strip with precisely the desired contacts.
+This is the first return, since neither $\mathcal C$ nor its
+opposite meets a strip. Equations \eqref{coords} give
+$u'=u-\kappa B Y'+O(a^{-1})$, proving the leading matrix.
+The radius estimate follows from the two semiaxes and the entry
+and exit formulas.
+
+\emph{Order of the correction.} Put $s=1/m$ and rescale all
+exterior positions and both semiaxes by $s$. The rescaled output
+is analytic in the three variables $(s,su,sY)$ near the origin,
+on the formulas just verified. Indeed the initial scaled position
+is affine in these variables. In \eqref{root} use $s^2\rho$:
+the numerator uses the scaled lengths and position differences,
+while the denominator is $[\tau,p-q]$ with \emph{unscaled}
+vertices, nonzero at the limiting entry and exit. The scaled
+root is therefore regular. In \eqref{chord} use
+\[
+  \frac1s\log\frac{sa+sC}{sa-sC},
+\]
+which extends analytically for $sa$ near $\kappa^{-1}$.
+The initial and terminal angles stay away from $0,\pi$.
+Thus $s u'$ and $s Y'$ are analytic functions of those three
+variables vanishing at the origin. Taylor expansion through
+degree two, then division by $s$, gives \eqref{sectorform}
+including the derivative estimate.
+\end{proof}
+
+\section{An accelerating island}
+
+We first locate the limiting itinerary. For the square,
+$\mu=\kappa A=\kappa B=\arsinh(1)/\sqrt2$ satisfies
+$3/5<\mu<2/3$: integrate $(2+2t^2)^{-1/2}$ on $[0,1]$,
+using Jensen's inequality and the secant bound for the convex
+function of $t^2$. Put
+\[
+  h_*=\frac1{\mu(3-2\mu)},\quad d_*=\mu h_*,
+  \quad b_*=(2\mu-1)h_*,\quad z_*=(-d_*,b_*)^t,\quad e_1=(1,0)^t.
+\]
+Then, writing $M=M_\mu$,
+\[
+  M z_*=(0,-h_*)^t,\quad M^2z_*=(d_*,-h_*)^t,\quad
+  M^3 z_*=z_*+e_1 .
+\]
+As $0<b_*<h_*<1$, every passage satisfies both strict strip
+conditions. Use the chart $m$ for the first three passages and
+$m+1$ for the next three; subtract $e_1$ at each chart change,
+including the final one to $m+2$.
+
+For a rectangle the limiting six-passage map with these two
+subtractions is affine with linear part
+\[
+     L=(M_{\kappa A}M_{\kappa B})^3 .
+\]
+At the square $M$ has eigenvalues $\exp(\pm i\theta)$ with
+$\cos\theta=1-\mu\in(1/3,2/5)$. Hence
+$-1<\cos(3\theta)<-4/5$ and $0<\cos(6\theta)<1$.
+It follows that for all rectangles sufficiently close in aspect
+ratio, $L$ is conjugate to a rotation through $\omega$ with
+\begin{equation}\label{nonres}
+    e^{ik\omega}\ne1\qquad (k=1,2,3).
+\end{equation}
+The affine map has a unique fixed point, continuous in the
+aspect ratio and equal to $z_*$ at the square. The six strict
+branch conditions therefore persist on a closed neighborhood
+of the fixed point. By Lemma~\ref{sector} they hold also for
+the actual six passages on a smaller fixed neighborhood, for
+all large $m$.
+
+Center there at the limiting fixed point and make a fixed linear
+coordinate change turning $L$ into the rotation $R=R_\omega$.
+The actual map from chart $m$ to chart $m+2$ in these coordinates
+is
+\begin{equation}\label{normal}
+  w'=Rw+m^{-1}P(w)+O_{C^1}(m^{-2}),
+\end{equation}
+where $\deg P\le 2$, by composition of the six expansions
+(in particular $(m+1)^{-1}=m^{-1}+O(m^{-2})$).
+In the coordinates $(u,Y)$ the area density from
+\eqref{density} is $(B/\kappa)\D=2/\kappa+O(m^{-2})$
+by \eqref{flat}. At the final strip the rectangle is back to
+its initial dimensions. The fixed linear change has the same
+Jacobian at both ends. Consequently $\det(Dw'/Dw)=1+O(m^{-2})$.
+Comparing first-order terms gives the crucial cancellation
+\begin{equation}\label{cancel}
+      \tr(R^{-1}DP(w))=0.
+\end{equation}
+
+There is a real polynomial $Q$ of degree at most three satisfying
+\[
+ Q(Rw)-Q(w)=-2w\cdot R^{-1}P(w).
+\]
+Indeed, in complex coordinates $\xi=w_1+iw_2$, the operator on
+the left multiplies $\xi^a\overline\xi^b$ by
+$e^{i(a-b)\omega}-1$. By \eqref{nonres} the only obstructions
+up to degree three are the constant and $|\xi|^2$. The former
+is absent and the latter vanishes by \eqref{cancel} at $w=0$:
+the radial average of a quadratic form on the unit circle is
+half its trace. Taking real parts gives the claimed $Q$.
+Define $E_m(w)=|w|^2+m^{-1}Q(w)$. Now \eqref{normal} gives
+\[
+   E_{m+2}(w')=E_m(w)+O(m^{-2})
+\]
+uniformly on a fixed closed ball $|w|\le r$ of valid inputs.
+For large $m$, the output lies in $|w'|\le 2r$, regardless
+of whether it is still in the smaller ball. On that larger
+ball $|E_m(w)-|w|^2|=O(m^{-1})$. Starting with $|w|<r/2$,
+a first exit from $|w|\le r$ is therefore impossible for
+large initial $m$: both endpoint corrections and the sum of
+all energy errors are $O(m^{-1})$. This proves persistence
+of an open island, with a fixed size independent of $m$.
+
+\section{Time and density}
+
+Each six-passage block starting in chart $m$ costs
+$3(m+2)+3(m+3)=6m+15$ steps, and every point of it has norm
+$m/\kappa+O(1)$. As the successive indices are $m_0,m_0+2,\ldots$,
+the elapsed time $j$ anywhere in the block of index $m$ is
+$\tfrac32 m^2+O_{m_0}(m)$. This gives the asserted escape
+law for the initial islands and hence also for all their
+forward images.
+
+For each integer $m$ sufficiently large, let $U_m$ be this
+initial island in the right strip. These have the same positive
+Euclidean area by \eqref{coords}, and we may shrink the common
+radius so they are pairwise disjoint (their $u$-width is
+less than one). Take
+\[
+  \mathcal U=\bigcup_{m\ge m_0}\ \bigcup_{i=0}^{m+1} T^i U_m .
+\]
+All members are open by regularity and the area formula. They
+are disjoint: undoing the common number of steps in a putative
+intersection either gives two intersecting seeds or a return
+to a strip too early. Their areas are bounded below by a common
+positive constant by \eqref{density} and its uniform bounds at
+infinity. All members with $m\le\kappa R/2$ lie in the disk
+of radius $R$ for large $R$. Their number grows at least as
+a positive constant times $R^2$, finishing the proof of
+Theorem~\ref{main}.
+
+\appendix
+\section{A singular arc which no orbit can accumulate on}
+
+Let $S$ consist of exterior points at which some forward
+step is undefined. A nonsingular orbit closure cannot equal
+$S$ itself, since it contains the initial point outside $S$.
+This observation is already formalized in \cite{FP}
+(\href{https://github.com/google-deepmind/formal-papers-2025/blob/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2510.11869/Papers/arxiv_2510_11869/SquareAndConjectures.lean\#L99-L109}{lines 99--109}),
+which uses $\overline S$ for the singularity set in
+\cite[Conjecture~5.3]{EC}
+(\href{https://github.com/google-deepmind/formal-papers-2025/blob/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2510.11869/Papers/arxiv_2510_11869/SquareAndConjectures.lean\#L80-L83}{lines 80--83},
+\href{https://github.com/google-deepmind/formal-papers-2025/blob/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2510.11869/Papers/arxiv_2510_11869/SquareAndConjectures.lean\#L111-L119}{111--119}).
+We show that even containment of $\overline S$ in a single
+orbit closure is impossible for the square. We do not settle
+the Hausdorff dimension assertion about $\overline S$.
+
+\begin{theorem}\label{arc}
+For the square $[-1,1]^2$ there are arbitrarily distant open
+disks centered on the ray $\{(X,1):X>1\}$ such that each
+orbit visits any one of these disks only finitely many times.
+In particular no orbit has closure containing the entire
+singular ray.
+\end{theorem}
+
+The idea is to launch an escaping island exactly at tangency
+to a \emph{reverse} singular ray and then use reversibility.
+The island grows slightly as the index increases. We need the
+sign of this change and an energy estimate one order better
+than before.
+
+\subsection*{The sector up to its boundary}
+
+Write $\mu=\kappa=\log(1+\sqrt2)/\sqrt2$.
+Use the analytic sector formulas of Lemma~\ref{sector} even
+before checking the strict inequalities; we call this the
+trial map. Given $(X,Y)$, let $Z_0(X,Y)$ be the trial entry
+and $a(X,Y)$ the resulting semimajor axis. Set
+\[
+   W(X,Y)=\frac{\log Q_0}{\log((a+\sqrt2)/(a-\sqrt2))},
+\]
+with the notation of \eqref{chord}. For input and trial
+output $(X,Y),(X',Y')$ the matching equations are
+\begin{equation}\label{matching}
+ a(X,Y)=a(X',-Y'),\qquad W(X,Y)+W(X',-Y')=m.
+\end{equation}
+Indeed, let $K$ denote reflection across the horizontal axis.
+The reversed exit is the entry at $(X',-Y')$, so
+$Z_0(X',-Y')=KJZ_m$. The reflection $KJ$ reverses the focal
+axis and fixes its perpendicular, hence replaces $Q_m$ by
+$1/Q_m$. This proves \eqref{matching} on regular branches.
+These identities, including the point identity, extend to
+the trial formulas by real analyticity: for any fixed large
+ball in $(u,Y)$, for all sufficiently large $m$ the analytic
+formulas are defined throughout by the rescaling in
+Lemma~\ref{sector}, and agree on an open subset around zero.
+
+For bounded $(u,Y)$, if $-1\le Y<1$ and $-1<Y'<1$ the
+trial passage is genuine, with no uniform margin required.
+In fact $(Z_0)_2=1+L(1-Y)/\ell>1$ and the first component
+is large negative. The reversed entry gives
+$(Z_0(X',-Y'))_2>1$ by the same argument, placing $Z_m$ in
+the strict cone as well. The full arc is then in that cone.
+For $Y=-1$ only the incoming support at the initial point
+contains a side. The outgoing contact is unique, so the
+forward step exists and is continuous there: the incoming
+support line varies continuously from both sides, and
+\eqref{root} has strict output contacts. This is exactly the
+one-sided regularity needed below.
+
+Here are the next coefficients. With $t=X-1$ and $h=1-Y$,
+the entry calculation in \eqref{root} gives
+\begin{align*}
+ \rho&=t^2+3h^2/2-2h+1+O(t^{-2}),\\
+ L&=t+1+h/2+(3h^2/8-2h+1/2)/t+O(t^{-2}),\\
+ Z_0&=\left(-t-h/2+\frac{h^2/8+2h-1/2}{t},\
+            1+h+\frac{h+h^2/2}{t}\right)+O(t^{-2}).
+\end{align*}
+Consequently
+\begin{equation}\label{arcexp}
+ a=X-\frac{1+Y}{2}+
+ \frac{3Y^2/8+Y/4+7/8}{X}+O(X^{-2}),\qquad
+ W=\frac{\mu a}2-\frac{2-Y}2-\frac{\mu}{3a}+O(a^{-2}).
+\end{equation}
+For the first identity average the focal distances. For the
+second, writing $b=1+h$ gives
+$\sqrt2\cos\phi_0=-1+b/a+b^2/a^2+O(a^{-3})$
+by adding the two components of $Z_0$ and dividing by $a$.
+The order $a^{-2}$ term cancels in
+$\log Q_0=-\operatorname{arctanh}(\cos\phi_0)$; the correction
+in $W$ comes from the cubic term of its denominator.
+
+Replace $u$ by
+\[
+    v=\mu a-2-m-\frac{2\mu}{3a}
+      =u+\frac{\mu^2}{m}(3Y^2/8+Y/4+5/24)+O(m^{-2}).
+\]
+In the output chart $m'=m+\delta$, denote the corresponding
+coordinate defined using $a(X',Y')$ by $v'$. Equations
+\eqref{matching}--\eqref{arcexp} give
+\begin{equation}\label{arcmap}
+ Y'=Y+2v+O(m^{-2}),\qquad
+ v'=v-\lambda_m Y'-\delta+O(m^{-2}),\qquad
+ \lambda_m=\mu-\frac{\mu^2}{2m}.
+\end{equation}
+Indeed $a(X',Y')-a(X',-Y')=-Y'+Y'/(2X')+O((X')^{-2})$.
+All estimates hold on fixed bounded sets with derivatives.
+As in the rescaling argument in Lemma~\ref{sector}, the
+order $m^{-2}$ coefficients of the trial map are polynomials
+of degree at most three in $(v,Y)$, with remainder
+$O_{C^1}(m^{-3})$: expand the rescaled functions one order
+farther. Inverting the change from $u$ to $v$ preserves this
+property, since its first correction is quadratic and its
+second at most cubic. The area density in $(v,Y)$, divided
+by its constant leading term, is $1+O(m^{-2})$, since the
+first change is a shear and \eqref{flat} holds.
+
+\subsection*{Energy at second order}
+
+For $\lambda$ near $\mu$ put
+\[
+ H_\lambda=[\lambda(3-2\lambda)]^{-1},\quad
+ d_\lambda=\lambda H_\lambda,\quad b_\lambda=(2\lambda-1)H_\lambda,
+\]
+\[
+ z_{0,\lambda}=(-d_\lambda,b_\lambda)^t,\quad
+ z_{1,\lambda}=(0,-H_\lambda)^t,\quad
+ z_{2,\lambda}=(d_\lambda,-H_\lambda)^t .
+\]
+Use phases $i=0,1,2$ cyclically with $\delta=0,0,1$,
+respectively, in \eqref{arcmap}. For constant parameter,
+$M_\lambda z_{i,\lambda}=z_{i+1,\lambda}+\delta e_1$,
+indices modulo three. Define the determinant-one quadratic
+form
+\[
+   \mathcal I_\lambda(V,Y)
+    =\frac{2V^2+2\lambda VY+\lambda Y^2}
+           {\sqrt{\lambda(2-\lambda)}}
+    =|B_\lambda(V,Y)^t|^2
+\]
+using its positive matrix square root $B_\lambda$. The form
+is invariant by $M_\lambda$, so $R_\lambda=B_\lambda M_\lambda
+B_\lambda^{-1}$ is a rotation. In each phase use
+$w=B_{\lambda_m}((v,Y)^t-z_{i,\lambda_m})$. Since
+$\lambda_{m+1}-\lambda_m=O(m^{-2})$, a single step of
+\eqref{arcmap} becomes $w'=R_{\lambda_m}w+O(m^{-2})$.
+
+Take a block from phase 1 back to phase 1, with $m$ advancing
+to $m+1$. Its trial map in these coordinates is
+\[
+  w'=R_{\lambda_m}^3w+m^{-2}P(w)+O_{C^1}(m^{-3}),\qquad
+  \deg P\le3 .
+\]
+Write $R=R_\mu^3$. The area density at the start is
+$1+m^{-2}D(w)+O(m^{-3})$ by analyticity and $\det B_\lambda=1$,
+and at the end it has the same expansion in $m+1$ and $w'$.
+As actual regular branches preserve area on a neighborhood
+of the center, comparison of the $m^{-2}$ terms yields
+\[
+    \operatorname{div}(R^{-1}P)(w)=D(w)-D(Rw).
+\]
+Integrating over centered disks shows that
+$w\cdot R^{-1}P(w)$ has zero mean on each sufficiently small
+circle and hence, by polynomiality, on every circle.
+The rotation $R$ has no resonance of orders one through four
+by the cosine bound for $3\theta$ in Section~4. Thus the same
+monomial argument as before gives a polynomial $Q$ of degree
+at most four with
+\[
+       Q(Rw)-Q(w)=-2w\cdot R^{-1}P(w).
+\]
+In particular
+\[
+     |w'|^2+\frac{Q(w')}{(m+1)^2}
+       =|w|^2+\frac{Q(w)}{m^2}+O(m^{-3}).
+\]
+This holds uniformly on bounded sets for the trial map.
+
+Starting at index $m$ in phase 1 with $|w|<1/2$, all trial
+iterates stay bounded for sufficiently large $m$, and at
+\emph{every} later phase,
+\begin{equation}\label{keep}
+    \big|\,|w_{\rm later}|^2-|w|^2\,\big|\le C_0/m^2.
+\end{equation}
+Indeed the block errors sum to $O(m^{-2})$, and going up
+to two steps beyond a block changes the squared norm by
+$O(m^{-2})$. Up to a first exit from the unit ball these
+bounds apply with the output still inside the ball of radius
+two, so they preclude such an exit.
+
+\subsection*{Launch from the reverse cut}
+
+In phases 1 and 2 the minimum squared norm on $Y=-1$ is
+\[
+  E(m)=\frac{\sqrt{\lambda_m(2-\lambda_m)}}2
+                    (1-H_{\lambda_m})^2 .
+\]
+For real $m$ sufficiently large, $E'(m)\ge c_0/m^2$ with
+$c_0>0$: both factors increase as functions of $\lambda_m$
+near $\mu\in(3/5,2/3)$ and have positive derivatives there.
+The opposite cut in those phases and both cuts in phase 0
+have minima separated above $E(m)$ by a fixed margin, by the
+displayed centers.
+
+At phase 1 and index $m$, start on $Y=-1$ at the unique
+minimizer, namely $v=\lambda_m(1-H_{\lambda_m})/2$. Here
+$|w|^2=E(m)<1/4$. By \eqref{keep} every phase of index
+$m'\ge m+N_0$ has $|Y|<1$ with a positive margin uniform in
+$m'$ once $N_0$ is fixed large and $m\ge N_0$ is sufficiently
+large. In fact
+\[
+  E(m')-E(m)\ge c_0(1/m-1/(m+N_0))\ge c_0 N_0/(2m^2),
+\]
+which we take strictly greater than $(C_0+1)/m^2$.
+
+It remains to check only a fixed finite number of steps,
+independent of $m$. In the limit $m\to\infty$ the centered
+point moves on a circle by $R_\mu$. It cannot revisit the
+initial tangency vector, the only vector on this circle
+giving a cut in either phase 1 or phase 2. Indeed the rotation
+has infinite order: its cosine $1-\mu$ is transcendental
+by the Hermite--Lindemann theorem, as
+$\sqrt2\,\mu=\log(1+\sqrt2)$ is a nonzero logarithm of an
+algebraic number. Thus these finitely many subsequent visits
+are also strictly in the strips for large $m$.
+
+The trial itinerary is therefore genuine and escapes. For such
+a fixed $m$ it persists in an open neighborhood after the first
+passage. More explicitly, at the next phase-1 block start the
+squared norm is $E(m)+O(m^{-2})$. For nearby inputs there,
+apply \eqref{keep} afresh; enlarging the fixed $N_0$ above if
+necessary to dominate both error constants and an additional
+$m^{-2}$ for the initial perturbation, all sufficiently late
+visits remain strict. The finitely many intervening strict
+conditions persist by continuity. The first passage from the
+reverse cut is itself forward continuous with strict subsequent
+contacts, as noted above. Pulling back that neighborhood gives
+an open disk across the reverse cut on which forward escape
+is uniform, since the later radii are $m'/\mu+O(1)$ on the
+same itinerary.
+
+Reflecting the disk by $K$ puts its center on the forward
+singular ray. On the reflected disk the geometric backward
+map $KTK$ has uniformly escaping iterates. It is defined even
+at the center, where $T$ itself is forbidden. At any genuine
+visit it undoes the actual forward step: reflection reverses
+the support orientation, the same auxiliary circle is used,
+and the reversed construction has a unique output point by
+the increasing minimum-turn rule of Section~2. This remains
+true if a supporting side gives tied trial vertices, since the
+point on the ray is still unique. Thus if a forward orbit
+starting at $x$ visited this disk at arbitrarily large times
+$j$, the $j$-th backward images of the visiting points would
+all equal $x$, contradicting uniform backward escape. A two-sided
+orbit visiting the disk once tends to infinity backwards, so
+it too has only finitely many visits. In particular the closure
+of any one orbit meets the open disk in at most finitely many
+points and cannot contain the arc of the singular ray there.
+This proves Theorem~\ref{arc}.
+
+\paragraph{AI disclosure.}
+The arguments and text were developed by OpenAI models under Jaime
+Nistal's direction. Independent AI checks are not human peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{AET}
+P.~Albers, L.~Edwards-Costa and S.~Tabachnikov,
+Outer length billiards on a large scale, Nonlinearity
+\textbf{39} (2026), 125001;
+\href{https://arxiv.org/abs/2510.08370}{arXiv:2510.08370}.
+\bibitem{AT}
+P.~Albers and S.~Tabachnikov, Monotone twist maps and Dowker-type
+theorems, Pacific J. Math. \textbf{330} (2024), 1--24.
+\bibitem{DSD}
+J.~de Simoi and D.~Dolgopyat, Dynamics of some piecewise smooth
+Fermi--Ulam models, Chaos \textbf{22} (2012), 026124;
+\href{https://arxiv.org/abs/1112.2400}{arXiv:1112.2400}.
+\bibitem{DF}
+D.~Dolgopyat and B.~Fayad, Unbounded orbits for semicircular
+outer billiard, Ann. Henri Poincar\'e \textbf{10} (2009), 357--375.
+\bibitem{EC}
+L.~Edwards-Costa, Outer length billiards on polygons,
+\href{https://arxiv.org/abs/2510.11869}{arXiv:2510.11869} (2025).
+\bibitem{FP}
+Google DeepMind, Formal Papers (2025), \emph{Outer length
+billiards on polygons}, arXiv:2510.11869v1 formalization,
+\href{https://github.com/google-deepmind/formal-papers-2025/tree/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2510.11869}{commit \texttt{c35046c6f54f}},
+README and \texttt{SquareAndConjectures.lean}.
+\end{thebibliography}
+\end{document}
