@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdfauthor={Jaime Nistal},pdftitle={Periodic symplectic billiards in Hexhouses and special octagons}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\title{Periodic symplectic billiards in Hexhouses and special octagons}
+\author{Jaime Nistal}\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the two periodicity conjectures in Section~6 of Albers--Banhatti--Sadlo--Schwartz--Tabachnikov. Every nonsingular symplectic billiard orbit in a lattice Hexhouse or a special lattice octagon is periodic, with a bound on periods depending only on the table. The key is a finite rescaling of the edge coordinate that makes the two-step branches translations composed with a sign change. Two edge labels suffice for the octagons; four suffice for the Hexhouses. The argument applies also to compatible pairs of rational tables. A one-corner perturbation shows the mirror hypothesis on octagons cannot simply be removed.
+\end{abstract}
+\section{The questions and the obstruction}
+In 2019, Albers, Banhatti, Sadlo, Schwartz and Tabachnikov asked whether every orbit is periodic for each of two families of planar lattice polygons~\cite[Conjs.~6.1 and~6.2]{ABSST}. They gave numerical phase portraits and proved periodicity for other families, including lattice hexagons with opposite sides parallel~\cite[Thm.~5.1]{ABSST}. A Hexhouse generally does not have parallel opposite sides. The rationality of the polygon alone is not enough: a parallel projection between two lattice sides may multiply the mesh by a factor different from one. Repeated such projections could produce arbitrarily fine denominators.
+
+We show why that does not happen in either conjectured family. A short block of consecutive side labels determines a scale for the current coordinate. In that scale every two-step update is a reflection followed by rational translation. Crucially, a common mesh then works even for starting coordinates that are irrational. Our construction applies directly to the whole two families, whereas the uniform-period criteria of Albers--Lander--Westermann~\cite[Thms.~3.1 and~3.4(III)]{ALW} use finiteness of the filled or critical vertex set; their Figure~21 already gives an individual periodic octagon. We make no assertion about every convex polygon.
+
+\section{A finite rescaling criterion}
+In polygonal symplectic billiards~\cite{ABSST}, the next point $x_{n+2}$ is the other end of the chord from $x_n$ parallel to the side containing $x_{n+1}$. A regular orbit stays in edge interiors with nonparallel consecutive edges. Only orbits for which the billiard map is defined are in question. We work on the positive component: with edges directed counterclockwise, consecutive edge directions have positive determinant. The negative component, when included, is obtained by time reversal. The symplectic billiard in a pair of convex polygons~\cite{ALW} uses exactly this rule, with points alternating between the two boundaries. Convexity preserves the positive component: oriented along the middle edge, the chord enters the polygon at its initial side and exits at its terminal side. The map on regular ordered pairs is invertible: the same transverse line through $x_{n+1}$ parallel to the edge of $x_n$ recovers $x_{n-1}$.
+\begin{lemma}\label{lem}
+In rational coordinates write each edge $i$ as $a_i+t e_i$, $0<t<L_i$, with rational initial vertex $a_i$ and counterclockwise rational vector $e_i$. Suppose a positive rational weight $M(w)$ on the admissible words of some finite length $r$ satisfies, for every actual length-$(r+2)$ itinerary with initial letters $i,j,k$,
+\[
+ \frac{M(w_{n+2})}{M(w_n)}
+ =\frac{|\det(e_i,e_j)|}{|\det(e_k,e_j)|},\qquad
+ w_n=i_n\cdots i_{n+r-1}.
+\]
+Then every regular orbit is periodic with a uniform period bound. For paired tables, the edge labels include the parity of the table when necessary.
+\end{lemma}
+\begin{proof}
+Taking determinants of $x_{n+2}-x_n$ with $e_j$ gives
+\[
+ t_{n+2}=\frac{\det(e_i,e_j)}{\det(e_k,e_j)}t_n+b_{ijk},
+ \qquad b_{ijk}=\frac{\det(a_i-a_k,e_j)}{\det(e_k,e_j)}.
+\]
+The slope is negative. Thus $z_n=t_n/M(w_n)$ satisfies $z_{n+2}=-z_n+d_n$, with $d_n=b_{ijk}/M(w_{n+2})$ in a finite rational set. Take a common denominator $Q$. On the even subsequence $z_n$ belongs to the two cosets $\pm z_0+Q^{-1}\Z$, and similarly on the odd subsequence with $z_1$. This applies to arbitrary real initial points. Moreover $0<z_n<U$ for $U=\max L_i/\min M$. With $N$ word states, each parity can visit at most $B=2N(\lfloor QU\rfloor+1)$ physical locations. An even ordered pair repeats within $B^2+1$ observations. Even if the orbit is initially assumed only forward-regular, uniqueness of the inverse on its finite history makes the initial point periodic, with period at most $2B^2$.
+\end{proof}
+The weights depend on finitely many future side labels, but no choice of itinerary is imposed on the dynamics: each forward-regular orbit supplies its own labels. The rational arithmetic is essential here, not in constructing the weights. Without it the branch derivatives for both parities still telescope, hence are uniformly bounded together with their inverses over all regular iterates for each fixed table. But the normalized offsets need not lie in a discrete subgroup of $\mathbb R$.
+\section{Special octagons}
+A special octagon is a lattice octagon with opposite sides parallel, all slopes $0,\infty,\pm1$, and a mirror axis parallel to one of the sides~\cite[Sec.~6]{ABSST}.
+\begin{theorem}\label{oct}
+Every regular trajectory in a special octagon is periodic with uniformly bounded period.
+\end{theorem}
+\begin{proof}
+Take the mirror vertical. Besides a signed coordinate permutation, the similarity $(x,y)\mapsto(x+y,y-x)$ handles diagonal axes and preserves integral coordinates and the four allowed directions. With primitive integral tangent vectors, let $H,V,D$ denote horizontal, vertical, and either diagonal direction. Any nonzero determinant has magnitude $1$ except between two nonparallel diagonal directions, when it has magnitude $2$. Put
+\[
+ \phi(i,j)={\bf1}_{i=V\ \mathrm{or}\ (i=H,\ j=D)},\qquad M(i,j)=2^{\phi(i,j)} .
+\]
+We check for every consecutive quadruple $i,j,k,l$ of types that
+\[
+ \phi(k,l)-\phi(i,j)={\bf1}_{j=D}({\bf1}_{i=D}-{\bf1}_{k=D}).
+\]
+If $j=H$, the endpoints of the horizontal chord lie on vertical-mirror sides, so $i,k$ have the same type ($V$ or $D$) and the difference vanishes. If $j=V$, the initial potential vanishes. When $k=D$ so does the final one; when $k=H$ its horizontal chord takes the vertical side $j$ to a vertical side $l$. If $j=D$, then $\phi(i,j)=1-{\bf1}_{i=D}$ and also $\phi(k,l)=1-{\bf1}_{k=D}$: the only additional case is $k=H$, when $l$ is diagonal by the mirror. This identity is precisely the logarithmic form of Lemma~\ref{lem}. One may take $Q=4$, since $b_{ijk}\in\tfrac12\Z$.
+\end{proof}
+\section{Hexhouses}
+A Hexhouse is the convex lattice hexagon made by placing a trapezoid on the full upper side of a square; see~\cite[Fig.~15]{ABSST}. We may normalize any square edge to an axis by a rational similarity: use its integral edge vector and its perpendicular as a scaled orthogonal frame. Convexity puts the shorter upper base within the strip between the two vertical walls; a vertical roof leg would merge with a wall, so a genuine six-sided Hexhouse has both roof legs strictly inward. The proof needs only a rectangular base after this normalization.
+\begin{theorem}\label{hex}
+Every regular trajectory in a lattice Hexhouse is periodic with uniformly bounded period. The same holds for any rational rectangular base and a rational trapezoid roof with strictly inward sloping legs.
+\end{theorem}
+\begin{proof}
+Label the boundary counterclockwise: $0$ bottom, $1$ right wall, $2$ right roof slope, $3$ top, $4$ left roof slope, $5$ left wall. The directed vectors are
+\[
+ (1,0),(0,1),(-q,1),(-1,0),(-p,-1),(0,-1),
+\]
+where $p,q>0$ are rational. Put $s=p+q$; write $A$ for side $4$, $B$ for $2$, $H$ for $0,3$ and $V$ for $1,5$. The magnitude of a nonzero determinant is $p$ on $AV$, $q$ on $BV$, $s$ on $AB$, and $1$ otherwise. We use four necessary itinerary rules:
+\begin{enumerate}
+\item Every consecutive signed determinant is positive.
+\item In a triple $ijk$ with horizontal $j$, the unordered pair $\{i,k\}$ is $\{1,5\}$ or $\{2,4\}$: the two horizontal chord endpoints lie on the two walls or on the two roof slopes.
+\item In a triple with vertical $j$, the endpoints are one on side $0$ and one on side $2,3$ or $4$.
+\item In $abcde$, if $b,d$ are parallel then $a=e$. Indeed both points are the unique other intersection of the same line through $x_c$ with its table.
+\end{enumerate}
+After these tests there are 62 formal six-letter words. They need not all be realized. Use these scales on their initial and final four-letter subwords:
+\[
+\begin{array}{c|l}
+M & w \\ \hline
+s/q^2 & 1234,\ 1240,\ 1245,\ 1250,\ 5012\\
+1 & 1350,\ 3501,\ 5013,\ 0123,\ 0125,\ 0124,\ 0135\\
+s/(pq)&1402,\ 1450,\ 5014\\
+1/q &2340,\ 2345,\ 2402,\ 2450,\ 2501,\ 4023,\ 4024,\ 4025,\ 4501\\
+s/q &3402,\ 3450,\ 0240,\ 0245,\ 0234,\ 0250\\
+p/q &0140,\ 0145
+\end{array}
+\]
+On each admitted word $abcdef$ this gives
+\[
+ M(cdef)/M(abcd)=|\det(e_a,e_b)|/|\det(e_c,e_b)|.
+\]
+For reproducibility, here is the complete finite check in pseudocode, with $E(i,j)$ the three exponents of $|\det(e_i,e_j)|$ in $p,q,s$ and $m(w)$ the three exponents in the displayed table:
+\begin{samepage}
+\begin{verbatim}
+count = 0
+for w in {0,1,2,3,4,5}^6:
+    reject if any consecutive triple violates a rule 1, 2, or 3
+    reject if either consecutive five-letter word violates rule 4
+    (a,b,c,d,e,f) = w
+    check m(cdef) - m(abcd) == E(a,b) - E(c,b)
+    count += 1
+check count == 62
+\end{verbatim}
+\end{samepage}
+The 32 register entries cover every admitted word; all 186 integer equalities hold. Determinant signs in rule 1 may be evaluated with $p=q=1$, since they are constant for $p,q>0$; no numerical substitution is made for the exponent test. For a sample transition, $014023$ gives $M(4023)/M(0140)=(1/q)/(p/q)=1/p$, as does the determinant ratio for $014$. Lemma~\ref{lem} now applies.
+\end{proof}
+\paragraph{Two distinct tables.} Theorems~\ref{oct} and~\ref{hex} also apply when the even and odd vertices lie on different rational tables: either take two polygons in the same four octilinear directions, each symmetric in a vertical line, or two Hexhouses in the same labeled directions with the same $p,q$. Their dimensions and positions need not be the same. In the first argument both endpoints of any horizontal chord still lie on one mirrored table. In the second, rules 2 and 3 concern endpoints on one table, and the points in positions $a,c,e$ in rule 4 all lie on the same table. The determinant table is unchanged. This is a compatible-pair result, not a result about arbitrary pairs of polygons.
+\section{An exact spectrum on one table}
+For the Hexhouse drawn on the grid in Figure~15 of~\cite{ABSST}, use the vertices
+\[
+(0,0),\ (6,0),\ (6,6),\ (3,9),\ (1,9),\ (0,6).
+\]
+The following finite calculation illustrates the difference between the generic period of a tile and the least period of its center.
+\begin{proposition}
+On this table the least positive periods are exactly $4,7,12,28$. There is one orbit of least period seven in the positive component.
+\end{proposition}
+\begin{proof}[Exact finite verification]
+Parametrize each side from its counterclockwise initial vertex by its full edge fraction in $(0,1)$. Begin with the 13 positive ordered pairs of sides and the full open unit square in each. Propagate each rectangle in its initial coordinates. If the current scalar forms are $A(u,v)$ and $B(u,v)$, the branch to a proposed terminal side $k$ has third form $C=\alpha A+b$, by the determinant formula in Lemma~\ref{lem}. Intersect the input rectangle with $0<C<1$. This cuts along one coordinate only. Keep the forms $(B,C)$ there, and continue for 84 steps. Distinct projected sides are disjoint; their intervals meet only at vertex hits, which are excluded. The attached exact-rational checker also tests interval coverage at every split.
+
+There are 23 nonempty terminal rectangles; the 84-step map is the identity on each. For every divisor $d$ of 84, keep only the branches that return to the initial chart at time $d$, and solve the two affine equations $T^d(u,v)=(u,v)$ inside the rectangle. The least time giving the identity on the entire rectangle is $4,12,28$ on respectively $4,12,7$ rectangles. There are no additional fixed lines; exactly seven isolated points have shorter least period, all seven. One has initial fractions $3/4,1/3$ on sides $0,1$. Since it has seven distinct iterates, these points form one orbit.
+\end{proof}
+\section{Loss of periodicity under a corner perturbation}
+Let $N$ be a positive multiple of three. Truncate the four corners (bottom left, bottom right, top right, top left) of $[0,6N]\times[0,9N]$ by diagonal cuts of respective leg lengths $(N,N+1,2N,2N)$. Let edge 0 be the bottom, increasing labels counterclockwise, and use primitive integral tangent coordinates. The word $012356$ gives a six-cycle with consecutive coordinates
+\[
+ 2N/3,\quad N+2/3,\quad 10N/3-1,\quad 1/3,\quad N/3,\quad 6N-2/3 .
+\]
+The complementary distances to the edge endpoints are $10N/3-1,1/3,8N/3,2N-1/3,5N/3,2/3$. Substitution in the determinant formula gives derivative $\operatorname{diag}(-1/2,-2)$ for the six-step return on its branch. Increase only the first coordinate by $1/300$. The successive even-coordinate multipliers relative to the initial displacement are $1,-1,1/2,-1/2$ through the first return. Thus each intermediate displacement has magnitude at most $1/300$, so every six-step return stays on this branch and multiplies the first displacement by $-1/2$. This gives a nonperiodic forward orbit; it is regular backward as well. Indeed each primitive branch and its inverse has slope a signed power of two and offset in $\mathbb Z[1/2]$. Both initial coordinates $2N/3+1/300$ and $N+2/3$ are outside that ring, so neither parity point can reach a vertex in either direction. A transverse projection from a regular point can only become singular by hitting a vertex. Dividing coordinates by $N$ shows these nonperiodic rational tables converge to the fully periodic mirrored table with leg lengths $(1,1,2,2)$ in $[0,6]\times[0,9]$. Thus the mirror cannot be dropped even in an arbitrarily small neighborhood of this example.
+\paragraph{Reproducibility and disclosure.}
+The proofs of the two main theorems use only the formulas and finite tables in the text. The supplementary Python file independently checks the tables, the exact 84-step calculation and the asymmetric example with rational arithmetic; it uses only the standard library. AI tools contributed to developing, drafting, and checking this manuscript and its computations. These checks are not a formal proof-assistant verification or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ABSST} P. Albers, G. Banhatti, F. Sadlo, R. E. Schwartz and S. Tabachnikov, Polygonal symplectic billiards, \emph{Journal of Experimental Mathematics} 1 (2025), 1--22. \href{https://doi.org/10.56994/JXM.001.001.001}{doi:10.56994/JXM.001.001.001}. Preprint: \href{https://arxiv.org/abs/1912.09404}{arXiv:1912.09404} (2019).
+\bibitem{ALW} P. Albers, F. Lander and J. M. Westermann, Symplectic billiards for pairs of polygons, \href{https://arxiv.org/abs/2402.12244}{arXiv:2402.12244}.
+\end{thebibliography}
+\end{document}
