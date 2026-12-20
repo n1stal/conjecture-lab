@@ -1,4 +1,5 @@
 import { escape as esc, link, repo } from './html.mjs'
+import { filmTranscript } from './film.mjs'
 
 export function aboutPage({ counts, impactNote, film }) {
   return {
@@ -26,7 +27,7 @@ export function aboutPage({ counts, impactNote, film }) {
         <p>If you have a correction, an earlier reference, or a citation to add, ${link(`${repo}/issues/new`,'open an issue')}. Include the result link, source and specific passage so the record can be checked.</p>
         <h2>Using the site</h2>
         <p>Press <kbd>/</kbd> to search. Bookmarks stay in this browser on this device. The interactive figures illustrate examples, and the papers and proof files contain the arguments. The photographic illustrations are AI-generated. The mathematics drawn over them is rendered separately.</p>
-        ${film ? '<div id="film"><h2>Film transcript</h2><p>What does a proof look like?</p></div>' : ''}
+        ${film ? filmTranscript() : ''}
       </div>
     </article>`,
   }

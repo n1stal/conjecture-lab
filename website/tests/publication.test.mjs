@@ -23,7 +23,7 @@ function inspect(file) {
     if (node.tagName === 'meta') metadata.set(attrs.name ?? attrs.property, attrs.content)
     if (attrs.type === 'application/ld+json') JSON.parse(node.childNodes[0].value)
     if (node.tagName === 'img') assert('alt' in attrs, `Missing alt text in ${file}`)
-    for (const target of [attrs.href, attrs.src, attrs.poster, attrs.action]) {
+    for (const target of [attrs.href, attrs.src, attrs.poster, attrs.action, attrs['data-src'], attrs['data-poster']]) {
       if (target === undefined) continue
       assert(target, `Empty URL in ${file}`)
       const u = new URL(target, origin + page)

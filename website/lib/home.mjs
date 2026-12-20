@@ -34,11 +34,14 @@ const studies = [
 const film = `<dialog class="film" aria-label="Conjecture Lab short film">
   <button type="button" class="round-tool" data-close aria-label="Close film">${icon('close',24)}</button>
   <div class="film-frame">
-    <video controls playsinline preload="none" poster="/images/limb.webp" aria-label="Where does a proof begin?">
-      <source src="/film.mp4" type="video/mp4">
-      <track kind="captions" label="English" src="/film.vtt" srclang="en">
+    <video controls playsinline preload="none" data-poster="/images/chalk.webp" aria-label="Where does a proof begin?">
+      <source data-src="/film.mp4" type="video/mp4">
+      <source data-src="/film.webm" type="video/webm">
+      <track kind="captions" label="English" data-src="/film.vtt" srclang="en">
+      <a href="/film.mp4">Download the film</a>
     </video>
-    <a href="/about/#film">Read the film transcript ${icon('arrow',16)}</a>
+    <div class="film-actions"><a href="/about/#film">Read the transcript ${icon('arrow',16)}</a>
+      <a href="/film.mp4" download="Conjecture Lab.mp4">Download film ${icon('download',16)}</a></div>
   </div>
 </dialog>`
 

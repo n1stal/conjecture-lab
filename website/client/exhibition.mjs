@@ -246,6 +246,13 @@ if (film) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || !film.showModal) return
     event.preventDefault()
     film.showModal()
+    // Some mobile browsers probe <source> even with preload="none".
+    // Keep the entire cover independent of all film requests.
+    if (!video.querySelector('source[src]')) {
+      video.poster = video.dataset.poster
+      for (const source of video.querySelectorAll('[data-src]')) source.src = source.dataset.src
+      video.load()
+    }
     if (video.ended) video.currentTime = 0
     video.play().catch(()=>video.focus())
     invalidate()

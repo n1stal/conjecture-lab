@@ -108,6 +108,17 @@
 .film video { width:100%; max-height:84dvh; aspect-ratio:16/9; object-fit:contain; background:#000 }
 .film button { position:absolute; right:20px; top:16px; z-index:3; background:#0009 }
 .film a { display:inline-flex; gap:10px; align-items:center; padding:14px; font-size:14px }
+.film-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 24px }
+.film a:hover { text-decoration:underline; text-underline-offset:4px }
+.film a:focus-visible { outline-color:white }
+@media (max-width:500px) {
+  .film a { gap:5px; padding:13px 6px; font-size:13px }
+  .film-actions { gap:0 12px }
+}
+@media (max-height:520px) {
+  .film .film-frame { width:min(100%,122dvh) }
+  .film video { max-height:72dvh }
+}
 
 .field-section { background:var(--surface); border-block:1px solid var(--line); position:relative }
 .field-layout { display:grid; grid-template-columns:1fr 1.21fr; gap:7vw; padding-block:clamp(68px,9vw,162px); align-items:start }
