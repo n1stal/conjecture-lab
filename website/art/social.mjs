@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { date, slug } from '../lib/html.mjs'
 import { fieldDrawing } from '../client/catalogue.mjs'
 import { camera, intervals, point, pose } from '../compression/index.mjs'
+import { makeRings, paint, project as ringProjection } from '../compression/storage/drawing.mjs'
 
 const width = 1200, height = 630
 const ink = '#191916', paper = '#f9f8f3', blue = '#1c4077'
@@ -130,6 +131,11 @@ function article(ctx,page,sculptures) {
   if (illustration) {
     const {img,x,y,size}=illustration
     ctx.drawImage(img,924-x*size/1280,322-y*size/1280,size,size)
+  } else if (path==='/notebooks/two-copies/') {
+    ctx.save()
+    ctx.translate(706,104)
+    paint(ctx,ringProjection(makeRings()),436)
+    ctx.restore()
   } else if (notebook) {
     notebookMark(ctx)
   } else if (path==='/catalogue/') {

@@ -6,6 +6,16 @@ This is the working side of Conjecture Lab: open problems, proof attempts, inter
 
 We aim for full solutions to consequential problems. A notebook stays available even if the approach stalls. The notes are not claims of priority or peer review, and no entry below is a completed discovery.
 
+## Lossless compression
+
+The [first Hutter Prize notebook](https://conjectures.nist.al/notebooks/hutter-prize/)
+measures what happened to the redirect block when the neural model shrank.
+[Two copies of one model](brainfreeze-weight-repacking/README.md) instead
+tests a different way of storing the same weights. Its
+[interactive notebook](https://conjectures.nist.al/notebooks/two-copies/)
+accounts for both loaders and the fixed text packet. Neither experiment
+establishes a new compression score.
+
 ## Active problems
 
 | Problem | Area | Status | Current approach |

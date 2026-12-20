@@ -1,6 +1,8 @@
 import { escape as esc, icon, link, numeral, renderList, resultPath } from './html.mjs'
 import { compressionPattern } from './home.mjs'
 import { cumulative, number } from '../compression/index.mjs'
+import { route, title as pairTitle } from '../compression/storage/index.mjs'
+import { saving } from '../compression/storage/measure.mjs'
 import { figureIds, figureTitles, renderThumbnail } from '../figures/index.mjs'
 
 const captions = {
@@ -86,10 +88,21 @@ function studyCover() {
 
 function experiment() {
   const { size, extra } = cumulative.at(-1)
-  return `<a class="library-study" href="/notebooks/hutter-prize/">
+  return `<a class="library-study library-pair" href="${route}">
+    <div class="library-pair-print"><img src="/images/pair-760.webp" width="760" height="760" alt=""
+      srcset="/images/pair-360.webp 360w, /images/pair-760.webp 760w"
+      sizes="(max-width:760px) 76vw, 39vw"></div>
+    <div class="library-study-copy">
+      <div class="eyebrow">Hutter Prize experiment · Storage test</div>
+      <h2>${pairTitle}</h2>
+      <p>Can the same neural network fit in fewer bytes? We checked every value and saved ${number(saving)} bytes across the two files, keeping the original compressed text.</p>
+      <span class="text-link">Compare the files ${icon('arrow')}</span>
+    </div>
+  </a>
+  <a class="library-study" href="/notebooks/hutter-prize/">
     ${studyCover()}
     <div class="library-study-copy">
-      <div class="eyebrow">Hutter Prize experiment</div>
+      <div class="eyebrow">Hutter Prize experiment · Earlier study</div>
       <h2>A smaller model, a longer message</h2>
       <p>We shrank the neural model in Riley Leff’s Brainfreeze. Compressing the first ${(size / 1e6).toFixed(1)} MB of its Wikipedia redirect block then took ${number(extra)} extra bytes. We stopped before the full run and submitted no entry.</p>
       <span class="text-link">Read the experiment ${icon('arrow')}</span>

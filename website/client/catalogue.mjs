@@ -265,7 +265,7 @@ function mountCatalogue() {
   function render() {
     const ids = readSaved()
     const terms = normalize(q.value).split(' ').filter(Boolean)
-    const filtered = Boolean(q.value || proof.value || field.value !== area || readerView)
+    const filtered = Boolean(q.value || proof.value || field.value !== area)
     const active = document.activeElement?.closest('.catalogue-item')
     // Let long choices wrap on small screens while retaining native menus.
     for (const select of [field, proof, sort]) {
@@ -319,7 +319,7 @@ function mountCatalogue() {
     erase.hidden = !q.value
     clear.hidden = !filtered || !matches
     // Saved IDs live in this browser and cannot be shared in the URL.
-    share.hidden = savedOnly || !matches || (!filtered && order === 'impact' && !compact)
+    share.hidden = savedOnly || !matches || (!filtered && order === 'impact' && !compact && !readerView)
     shareURL.textContent = share.hidden ? '' : location.href
     impact.hidden = order !== 'impact'
     if (impact.hidden) impact.open = false

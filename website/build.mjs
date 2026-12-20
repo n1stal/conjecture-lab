@@ -15,6 +15,9 @@ import { proofNotes, readingNotes } from './lib/guide.mjs'
 import { readerPage } from './lib/reader.mjs'
 import { aboutPage, missingPage } from './lib/about.mjs'
 import { renderStudy } from './compression/index.mjs'
+import { pairedStudy, route as pairPath, title as pairTitle, summary as pairSummary } from './compression/storage/index.mjs'
+import { makeRings, paint, project } from './compression/storage/drawing.mjs'
+import { createCanvas } from '@napi-rs/canvas'
 import { makeCards } from './art/social.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
@@ -84,20 +87,32 @@ for (const [file, [pkg, subset]] of Object.entries(fonts)) {
   copyFileSync(prefix + '/LICENSE', `${dir}/fonts/${basename(pkg)}-LICENSE.txt`)
 }
 
+// Use the very same projection for the script-free printed pair of rings.
+const plate = createCanvas(1200,1200)
+paint(plate.getContext('2d'), project(makeRings()), plate.width)
+const print = sharp(await plate.encode('png'))
+write('images/model-in-duplicate.webp',await print.clone().flatten({background:'#f9f8f3'}).webp({quality:86}).toBuffer())
+for (const size of [360,760]) {
+  const thumb=print.clone().resize(size).flatten({background:'#eeede5'})
+  write(`images/pair-${size}.webp`,await thumb.webp({quality:84}).toBuffer())
+}
+
 const pages = [
   homePage(corpus), cataloguePage(corpus), figuresPage(corpus), notebooksPage(corpus), aboutPage(corpus),
   { path:'/notebooks/hutter-prize/', title:'A smaller model, a longer message', className:'compression',
     description:'A Hutter Prize experiment on the cost of shrinking Brainfreeze, with measured results and interactive figures.',
     scripts:['study'], styles:['study'], body:renderStudy(corpus.revision) },
+  pairedStudy(corpus.revision),
   ...corpus.areas.map(area => cataloguePage(corpus,area)),
   ...entries.map(entry => readerPage(entry,corpus)),
   missingPage,
 ]
 const bundles = await build({
   entryPoints: [
-    ...readdirSync('styles').filter(s => s.endsWith('.css')).map(s => 'styles/' + s),
-    ...readdirSync('client').filter(s => s.endsWith('.mjs')).map(s => 'client/' + s),
+    ...readdirSync('styles').filter(s => s.endsWith('.css') && s!=='guide.css').map(s => 'styles/' + s),
+    ...readdirSync('client').filter(s => s.endsWith('.mjs') && s!=='paper-links.mjs').map(s => 'client/' + s),
     {in:'compression/client.mjs',out:'study'}, 'compression/study.css', 'figures/figures.css',
+    {in:'compression/storage/client.mjs',out:'paired'}, 'compression/storage/paired.css',
   ],
   bundle:true, format:'esm', minify:true, target:'es2022', external:['/fonts/*','/images/*'],
   entryNames:'[name]-[hash]', outdir:join(dir,'assets'), metafile:true,
@@ -127,6 +142,8 @@ write('search.json', JSON.stringify([
   })),
   { id:'notebook-hutter-prize', title:'A smaller model, a longer message', summary:'Hutter Prize experiments with Brainfreeze and enwik9.',
     area:'Compression', keywords:'Wikipedia', statusLabel:'Notebook', url:'/notebooks/hutter-prize/' },
+  { id:'notebook-two-copies', title:pairTitle, summary:pairSummary, area:'Compression',
+    keywords:'Hutter Prize Wikipedia enwik9 weights storage lossless repacking', statusLabel:'Notebook', url:pairPath },
   ...[...corpus.notebooks, ...corpus.notebookArchive.items].map(n => ({
     id:n.id, title:n.title, summary:n.summary, area:n.area ?? 'Research', keywords:'', statusLabel:'Notebook', url:n.url,
   })),

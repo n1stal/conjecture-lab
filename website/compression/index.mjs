@@ -337,6 +337,7 @@ export function renderStudy(siteRevision = 'main') {
 
     <section class="hp-section hp-copy" id="evidence">
       <h2>What we can claim</h2>
+      <p>A <a href="/notebooks/two-copies/">follow-up experiment</a> changed only how the two copies of the neural network are stored. It kept the weights and compressed text fixed so we could measure the cost of the new loaders.</p>
       <p>We measured a saving in the stored models and a cost on redirects. A prize score would require compressing the whole file, recovering the original billion bytes from the archive and checking time, memory and disk use. We never completed that run or submitted an entry.</p>
       <p>Riley Leff’s original Brainfreeze <a href="${upstreamFile('README.md')}">passed technical judging</a> on 18 December 2026. The <a href="https://mattmahoney.net/dc/text.html">benchmark record</a> gives the reference score used here.</p>
     </section>

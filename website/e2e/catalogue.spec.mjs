@@ -48,6 +48,8 @@ test('essay view has its own headlines, sort, search and shareable filters', asy
   const toggle = page.getByRole('button', { name: 'Reader view', exact:true })
   await toggle.click()
   await expect(toggle).toHaveAttribute('aria-pressed','true')
+  await expect(page.locator('.catalogue-clear')).toBeHidden()
+  await expect(page.locator('.catalogue-share')).toBeVisible()
   expect(await ids(page)).toEqual(entries.map(e => e.id))
   const lead = visible(page).first()
   await expect(lead.locator('h2')).toHaveText(intro.title)
