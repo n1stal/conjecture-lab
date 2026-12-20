@@ -169,6 +169,7 @@ function evidence(entry) {
   return `<div class="reader-evidence">
     <p>${esc(entry.verification)}${/[.!?]$/.test(entry.verification) ? '' : '.'}</p>
     ${limitations}
+    ${entry.editionNote ? `<p>${esc(entry.editionNote)}</p>` : ''}
     ${registration ? `<p>${link(urls.registry, registration.id)} · Version ${esc(registration.version)} · Registered ${date(registration.registered_on)}</p>` : ''}
     <dl class="reader-resources">${renderList(resources, ([label, items]) =>
       items.some(([url]) => url) ? `<div><dt>${label}</dt><dd>${links(items)}</dd></div>` : '')}</dl>

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { existsSync, readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { loadCorpus } from '../lib/corpus.mjs'
 import { areaPath, resultPath, slug } from '../lib/html.mjs'
@@ -36,6 +37,40 @@ test('search folds accents, combines filters and preserves state across history'
   expect(await ids(page)).toEqual(filtered.map(e => e.id))
   await page.locator('.catalogue-clear').click()
   expect(await ids(page)).toEqual(entries.map(e => e.id))
+})
+
+test('essay view has its own headlines, sort, search and shareable filters', async ({ page }) => {
+  const file = id => new URL('../essays/' + id + '.json', import.meta.url)
+  const essays = entries.filter(row => existsSync(file(row.id)))
+  const [first] = essays
+  const intro = JSON.parse(readFileSync(file(first.id), 'utf8'))
+  await page.goto('/catalogue/#entries')
+  const toggle = page.getByRole('button', { name: 'Essays', exact:true })
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-pressed','true')
+  expect(await ids(page)).toEqual(essays.map(e => e.id))
+  const lead = visible(page).first()
+  await expect(lead.locator('h2')).toHaveText(intro.title)
+  await expect(lead.locator('.catalogue-abstract')).toHaveText(intro.deck)
+  await expect(lead.locator('.catalogue-status')).toHaveText(first.statusLabel)
+  await page.getByLabel('Sort by').selectOption('title')
+  const titles = await visible(page).locator('h2').allTextContents()
+  const order = new Intl.Collator('en', { sensitivity: 'base', numeric: true })
+  expect(titles).toEqual([...titles].sort(order.compare))
+  await page.locator('#find').fill(first.shortTitle)
+  expect(await ids(page)).toContain(first.id)
+  expect(new URL(page.url()).searchParams.get('format')).toBe('essay')
+  await expect(page.locator('#catalogue-url')).toHaveText(page.url())
+  await page.reload()
+  await expect(toggle).toHaveAttribute('aria-pressed','true')
+  await expect(page.locator(`[data-id="${first.id}"] h2`)).toHaveText(intro.title)
+  await page.locator('.catalogue-clear').click()
+  await expect(toggle).toHaveAttribute('aria-pressed','false')
+  expect(await ids(page)).toHaveLength(entries.length)
+  await expect(page.locator(`[data-id="${first.id}"] h2`)).toHaveText(first.shortTitle)
+  await page.goBack()
+  await expect(toggle).toHaveAttribute('aria-pressed','true')
+  await expect(page.locator(`[data-id="${first.id}"] h2`)).toHaveText(intro.title)
 })
 
 test('sorts by publication date or displayed title and restores editorial order', async ({ page }) => {

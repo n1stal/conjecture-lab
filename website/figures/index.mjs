@@ -4,6 +4,8 @@ import {
   flood, scaledArea, setNames, setOrder, unionClosure,
 } from './models.mjs'
 import { plot } from './graphics.mjs'
+import { duffus } from './duffus.mjs'
+import { ecclesFigure, ecclesId } from './eccles.mjs'
 
 const examples = {
   [floodingId]: {
@@ -132,6 +134,7 @@ const examples = {
     },
     foot: 'For any finite union-closed family of finite sets containing a nonempty member, the paper guarantees some element occurs in more than 38.5000001% of the sets. Frankl’s open conjecture asks for at least 50%.',
   },
+  [ecclesId]: ecclesFigure,
   [coinId]: {
     title: 'Making change with the fewest coins',
     intro: 'Greedy takes the largest coin that fits, then repeats. Pick a value to use unlimited copies of that coin and every smaller one.',
@@ -168,6 +171,7 @@ const examples = {
     step: coinStep,
     foot: 'Each sign describes the prefix ending at that value. The Kozen–Zaks bound puts the first failure, if any, below the sum of the two largest values. These examples illustrate an AI-reviewed preprint with no proof-assistant verification or human peer review.',
   },
+  [duffus.id]: duffus,
 }
 
 export const figureIds = Object.freeze(Object.keys(examples))
@@ -241,23 +245,25 @@ function coinStep({ system, prefix, amount }) {
 
 export function renderThumbnail(id) {
   if (!Object.hasOwn(examples, id)) return ''
+  if (examples[id].plate) return examples[id].plate()
   return plot(id, examples[id].thumbnail ?? examples[id].start, true)
 }
 
 export function renderFigure(id) {
   if (!Object.hasOwn(examples, id)) return ''
-  const { title, intro, start, controls, read, step, foot } = examples[id]
+  const { title, intro, start, controls, read, step, foot, workspace, supplement = '' } = examples[id]
   return `<figure class="figure-lab" data-figure="${id}">
     <figcaption class="figure-caption"><h3>${title}</h3><p>${intro}</p></figcaption>
-    <div class="figure-workspace">
+    ${workspace ? workspace() : `<div class="figure-workspace">
       <div class="figure-plot">${plot(id, start)}</div>
       <div class="figure-pane">
         <fieldset class="figure-controls" aria-label="${title}" disabled>${controls(start)}</fieldset>
         <div class="figure-reading" aria-live="polite" aria-atomic="true">${read(start)}</div>
         ${step ? `<button type="button" class="figure-advance script-only" disabled>${step(start).label}</button>` : ''}
       </div>
-    </div>
+    </div>`}
     <p class="figure-foot">${foot}</p>
+    ${supplement}
   </figure>`
 }
 
@@ -267,6 +273,7 @@ function activate(figure) {
   const { figure: id } = figure.dataset
   if (mounted.has(figure) || !Object.hasOwn(examples, id)) return
   mounted.add(figure)
+  if (examples[id].mount) return examples[id].mount(figure)
   const { start, read, step } = examples[id]
   const state = { ...start }
   const play = figure.querySelector('[data-play]')

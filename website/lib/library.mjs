@@ -9,7 +9,9 @@ const captions = {
   'klr-subunit-area-exact-leading': 'Add roots around the unit circle and watch the area of the petals shrink.',
   'erdos-nonseparable-centroid-radius-1976': 'Move the roots apart. What happens to the tips of the curve when a gap opens?',
   'erdos-graham-1979-infinite-triplefree-density': 'Pick a number, then double and triple it. Can all three numbers survive the sieve?',
+  'eccles-rooted-families': 'Follow 1 through five sets. Which four does it root, and which pair is missing?',
   'frankl-bound-385': 'Choose a few sets and see which others their unions force you to include.',
+  'duffus-sands-1999': 'Eight choices form a cube. Add a ninth and see where the mean crosses its target.',
   'vancott-zhang-nine-ten': 'Make 8 with the fewest coins. Add a coin worth 7 to fix the greedy rule, then find its next mistake.',
 }
 

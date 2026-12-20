@@ -173,7 +173,9 @@ test('open every figure by keyboard in the gallery and wrap back to the coin exa
   await plate.press('Enter')
   const dialog = page.locator('.figure-window')
   await expect(dialog).toHaveAccessibleName(figureTitles[coinId])
-  for (const id of figureIds) {
+  const start = figureIds.indexOf(coinId)
+  for (let step = 1; step <= figureIds.length; step++) {
+    const id = figureIds[(start + step) % figureIds.length]
     await dialog.getByRole('button', { name: 'Next figure' }).press('Enter')
     await expect(dialog).toHaveAccessibleName(figureTitles[id])
     await expect(dialog.locator('.figure-controls :is(input, button)').first()).toBeEnabled()

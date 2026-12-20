@@ -2,6 +2,7 @@ import {
   areaId, bellId, centroidId, coinId, floodingId, franklId, triplesId,
   bellTests, chebyshev, coinChange, factorsOf3, flood, petalPoint, setNames, setOrder, unionClosure,
 } from './models.mjs'
+import { ecclesId, ecclesPlot } from './eccles.mjs'
 
 const ink = 'var(--figure-ink)', paper = 'var(--figure-paper)'
 const blue = 'var(--figure-blue)', orange = 'var(--figure-orange)', teal = 'var(--figure-teal)'
@@ -295,6 +296,7 @@ function payments(state, small) {
 }
 
 const plots = {
+  [ecclesId]: ecclesPlot,
   [floodingId]: graph, [bellId]: board, [areaId]: rosette,
   [centroidId]: lobes, [triplesId]: sieve, [franklId]: sets, [coinId]: payments,
 }

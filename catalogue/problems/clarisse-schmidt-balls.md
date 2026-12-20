@@ -6,7 +6,7 @@ This is one original problem record; separate proofs and registrations are prese
 
 ## [Clarisse Conjecture II.2: optimal Schmidt witnesses](../clarisse-ii2-all-ranks.md)
 
-**Proof scope:** The symmetric diagonal filtered reduction-witness optimality assertion is false at every Schmidt rank k≥2. Exact physical counterexamples include a continuum for k≥3 and a rank-two four-level state. Not the universal II.1 or multi-copy distillability question.
+**Proof scope:** The proposed optimality of symmetric diagonal filtered reduction witnesses fails for every Schmidt-number bound k ≥ 2. Exact counterexamples include a continuum for k ≥ 3 and a four-level input of Schmidt rank four for k = 2. The universal bound in II.1 and multi-copy distillability are separate questions.
 
 **Verification:** Hosted mechanical verification passed; not registered.
 

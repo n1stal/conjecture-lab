@@ -79,6 +79,7 @@ function select(name, label, options, selected = '', statuses) {
 
 function controls(corpus, area, total) {
   const fields = corpus.areas.map(name => [slug(name), name])
+  const essays = corpus.entries.filter(e => e.essay && (!area || e.area === area)).length
   const statuses = new Map(corpus.entries.filter(e => e.track === 'catalogue').map(e => [e.status, e.statusLabel]))
   return `<div class="catalogue-dock" id="entries">
     <form class="catalogue-tools script-only" role="search" aria-label="Catalogue" autocomplete="off">
@@ -96,6 +97,7 @@ function controls(corpus, area, total) {
     </form>
     <div class="catalogue-bar">
       <span class="catalogue-count" role="status" aria-atomic="true">${total}</span>
+      ${essays ? `<button type="button" class="catalogue-essays script-only" aria-pressed="false" title="Show the ${essays} entries with an introductory essay">${icon('book', 17)} Essays</button>` : ''}
       <button type="button" class="catalogue-saved script-only" aria-pressed="false" title="Show saved entries">${icon('save', 16)} Saved <span></span></button>
       <button type="button" class="catalogue-density script-only" aria-pressed="false" title="Toggle compact list">${icon('list', 17)} Compact</button>
       <button type="button" class="catalogue-clear" hidden>Clear filters ${icon('close', 14)}</button>
@@ -122,12 +124,13 @@ function row(entry, inField) {
   const { id, area, track, status, statusLabel, shortTitle, summary, title, essay } = entry
   // Index the original title and attributions even when a shorter headline is shown.
   const keywords = new Set([id, title, area, entry.problem, entry.kind, entry.citationKey, entry.registration?.id,
-    essay?.title, essay?.deck, ...entry.theorems, ...entry.credits.map(c => c.name),
+    ...entry.theorems, ...entry.credits.map(c => c.name),
     ...entry.sources.map(s => s.title || s.location)])
   let scope
   if (track === 'catalogue' && /partial|research progress|remains open|priority unconfirmed/i.test(entry.kind)) scope = entry.kind
   if (track === 'archive' && /under audit/i.test(entry.verification)) scope = entry.verification
-  return `<li class="catalogue-item" data-id="${id}" data-field="${slug(area)}" data-track="${track}" data-status="${status}" data-keywords="${esc([...keywords].filter(Boolean).join(' '))}">
+  const introduction = essay ? ` data-essay="${esc(essay.title)}" data-deck="${esc(essay.deck)}"` : ''
+  return `<li class="catalogue-item" data-id="${id}" data-field="${slug(area)}" data-track="${track}" data-status="${status}"${introduction} data-keywords="${esc([...keywords].filter(Boolean).join(' '))}">
     <div class="catalogue-meta">
       ${inField ? '<span aria-hidden="true" class="catalogue-number"></span>' : `<a href="${areaPath(area)}">${esc(area)}</a>`}
       <time datetime="${entry.date}">${date(entry.date)}</time>

@@ -1,0 +1,111 @@
+/* Each count selects one element and one way of counting its sets. */
+.eccles-counts {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.eccles-counts caption.figure-label {
+  display: table-caption;
+  padding-bottom: .45rem;
+  text-align: left;
+}
+.eccles-counts th,
+.eccles-counts td {
+  padding: 0;
+  font-weight: 400;
+  text-align: center;
+  border-bottom: 1px solid var(--figure-line);
+}
+.eccles-counts th:first-child {
+  width: 33%;
+  padding-right: .25rem;
+  text-align: left;
+  font: 470 .95rem/1.26 var(--sans, sans-serif);
+  color: var(--figure-muted);
+}
+.eccles-counts thead th {
+  height: 2.3rem;
+  color: var(--figure-ink);
+  font: 500 1.35rem/1 var(--serif, serif);
+}
+.eccles-counts tbody tr:has([aria-pressed="true"]) th { color: var(--figure-blue); }
+.eccles-counts td + td { border-left: 1px solid var(--figure-line); }
+.figure-controls .eccles-counts button {
+  width: 100%;
+  min-height: 44px;
+  padding: .3em 0;
+  font: 480 1.05rem/1.4 var(--mono, monospace);
+  border: none;
+}
+.figure-lab[data-figure="eccles-rooted-families"] .figure-reading {
+  border: 0;
+  padding-top: 0;
+}
+.figure-lab[data-figure="eccles-rooted-families"] .figure-equation {
+  font-size: min(1.95rem, 10.1cqw);
+  white-space: nowrap;
+}
+.eccles-binary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 29rem;
+  margin: .9rem auto .5rem;
+  color: var(--figure-muted);
+  font: 400 min(1.06rem, 5.2cqw)/1.4 var(--mono, monospace);
+  letter-spacing: .03em;
+}
+.eccles-binary b { color: var(--figure-blue); font-weight: inherit; border-bottom: 2px solid; }
+.eccles-double summary {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  font: 500 .95rem/1.4 var(--sans, sans-serif);
+  color: var(--figure-blue);
+  cursor: pointer;
+  list-style: none;
+}
+.eccles-double summary::-webkit-details-marker { display: none; }
+.eccles-double summary::before { content: '+'; font: 400 1.15rem/1 var(--mono, monospace); }
+.eccles-double[open] summary::before { content: '−'; }
+.eccles-double[open] p { margin: .5rem 0; font-size: .95rem; }
+@container (max-width: 17rem) {
+  .eccles-counts th:first-child { font-size: min(.95rem, 6.6cqw); }
+  .eccles-counts thead th { font-size: min(1.35rem, 10cqw); }
+  .figure-controls .eccles-counts button { font-size: min(1.05rem, 9.5cqw); }
+}
+.eccles-counts:has(td:nth-child(2) [aria-pressed="true"]) tr > :nth-child(2),
+.eccles-counts:has(td:nth-child(3) [aria-pressed="true"]) tr > :nth-child(3),
+.eccles-counts:has(td:nth-child(4) [aria-pressed="true"]) tr > :nth-child(4),
+.eccles-counts:has(td:nth-child(5) [aria-pressed="true"]) tr > :nth-child(5) {
+  background: var(--figure-wash);
+  color: var(--figure-blue);
+}
+.figure-lab[data-figure="eccles-rooted-families"] .figure-reading p { min-height: 4.44em; }
+.eccles-double dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: .35rem 1rem;
+  max-width: 24rem;
+  margin: 1rem 0;
+  font-size: .95rem;
+}
+.eccles-double dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--mono, monospace);
+  color: var(--figure-blue);
+}
+@container (max-width: 16rem) {
+  .eccles-double dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .eccles-double dd { text-align: left; margin-bottom: .45rem; }
+}
+@keyframes eccles-trace { from { stroke-dashoffset: 100; } }
+@media (prefers-reduced-motion: no-preference) {
+  .figure-lab:has(.eccles-counts:focus-within) .eccles-ink {
+    animation: eccles-trace .28s ease-out;
+    stroke-dasharray: 100;
+  }
+}

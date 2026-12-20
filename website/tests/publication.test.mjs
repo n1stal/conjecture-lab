@@ -86,6 +86,7 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
     const url = resultPath(entry.id)
     const page = byPath.get(url)
     assert(page, entry.id)
+    if (entry.editionNote) assert(read(url.slice(1)+'index.html').includes(entry.editionNote),entry.id)
     assert(sitemap.includes(`<loc>${origin}${url}</loc>`),url)
     assert(search.some(row => row.id === entry.id && row.url === url), url)
     if (entry.links.pdf) {

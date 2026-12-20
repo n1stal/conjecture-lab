@@ -1,0 +1,92 @@
+/* One face of the cube gives four selections. The top vertex adds one. */
+.figure-workspace.duffus {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 5cqw, 48px);
+}
+.duffus .figure-plot {
+  position: relative;
+  width: min(100%, 356px);
+  margin: 0 auto 14px;
+}
+.duffus .figure-controls .duffus-pick {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.duffus .figure-controls .duffus-pick:focus-visible {
+  outline: 2px solid var(--figure-blue);
+  outline-offset: 0;
+}
+.duffus .figure-controls .duffus-counts button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  font: 400 .93rem/1.35 var(--mono);
+  padding-block: .6rem .45rem;
+}
+.duffus-counts button span {
+  font: 460 1.45rem/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  transform: translateY(.065em);
+}
+.duffus .duffus-counts [data-task="3"][aria-pressed="true"] {
+  background: var(--figure-orange);
+  border-color: var(--figure-orange);
+}
+.figure-lab .duffus-note {
+  min-height: 2.96em;
+  margin-top: 12px;
+  color: var(--figure-ink);
+  font: 400 .95rem/1.48 var(--sans);
+}
+.duffus .duffus-counts [data-included] {
+  color: var(--figure-blue);
+  background-color: var(--figure-wash);
+  box-shadow: inset 0 -3px currentColor;
+}
+.duffus-rail { position: relative; margin: 16px 0 24px; }
+.duffus-curve { display: block; width: 100%; user-select: none; }
+.duffus .figure-controls:enabled .duffus-curve { cursor: ew-resize; touch-action: pan-y; }
+/* The thumb center spans x=56.9..344 at y=200 in the 360 × 244 diagram. */
+.duffus .figure-controls .duffus-rail input[type="range"] {
+  position: absolute;
+  top: 81.967%;
+  transform: translateY(-50%);
+  left: calc(15.806% - 8.5px);
+  width: calc(79.75% + 17px);
+}
+.duffus .figure-choices:not(.duffus-counts) {
+  grid-template-columns: minmax(0, 1fr) minmax(5.8rem, 1.5fr) minmax(0, 1fr);
+}
+.duffus .figure-reading p { font-variant-numeric: tabular-nums; }
+.duffus .figure-reading p strong { font-weight: 530; }
+@media (prefers-reduced-motion: no-preference) {
+  .duffus :is([data-plane], [data-pin] circle, [data-edge], [data-pin] text) {
+    transition: opacity .22s ease-out, fill .16s ease, stroke .16s ease;
+  }
+}
+@media (hover: hover) {
+  .duffus [data-pin][data-hover] circle:first-child {
+    opacity: 1;
+    stroke-width: 3;
+  }
+}
+@container (max-width: 38rem) {
+  .figure-workspace.duffus {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 25rem;
+  }
+  .duffus .figure-pane { padding-top: 20px; border-top: 1px solid var(--figure-line); }
+}
+@container (max-width: 14rem) {
+  .duffus .figure-controls .duffus-counts button { flex-direction: column; gap: .12em; }
+  .duffus .figure-choices:not(.duffus-counts) { grid-auto-flow: row; grid-template-columns: 1fr; }
+  .duffus .figure-choices:not(.duffus-counts) button + button { margin: -1px 0 0; }
+}
+@media (forced-colors: active) {
+  .duffus-curve, .duffus .figure-controls .duffus-pick { forced-color-adjust: none; }
+}

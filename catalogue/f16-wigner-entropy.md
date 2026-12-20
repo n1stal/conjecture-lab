@@ -2,7 +2,7 @@
 
 **Jaime Nistal · AI research and formalization: OpenAI Codex**
 
-**Scope.** For every m≥1, every Wigner-positive countable normalized orthogonal complex L² density spectrum has actual physical Shannon entropy >m ln(2π)+1/960; for every real 0<α<2 the physical Rényi entropy is >m ln(2π)+(2−α)/4000. Literal Fourier/Wigner integrals and extended moment inequality, including infinite moments and α=1; fresh 30-module isolated strict replay, original19 byte-identical, standard axioms only. Independent raw semantic audit passed. Standard spectral theorem identifies the model with all trace-class density operators. Prior fixed-mode gap by He credited; sharp infimum and attainment remain open. The earlier weaker Shannon version passed independent hosted mechanical verification; the strengthened version awaits its own independent check.
+**Scope.** For every m≥1, every Wigner-positive countable normalized orthogonal complex L² density spectrum has actual physical Shannon entropy >m ln(2π)+1/960; for every real 0<α<2 the physical Rényi entropy is >m ln(2π)+(2−α)/4000. Literal Fourier/Wigner integrals and extended moment inequality, including infinite moments and α=1; fresh 30-module isolated strict replay, original19 byte-identical, standard axioms only. Independent raw semantic audit passed. Standard spectral theorem identifies the model with all trace-class density operators. Prior fixed-mode gap by He credited; sharp infimum and attainment remain open. The canonical source was checked locally in Lean. Separate hosted comparisons passed for the earlier Shannon bound and for the strengthened Shannon and Rényi bounds.
 
 **Status:** Lean checked; not registered.
 A registry listing is not independent human peer review.

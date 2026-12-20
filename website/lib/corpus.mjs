@@ -67,6 +67,21 @@ function previousVersion(v) {
   }
 }
 
+// Preserve the PDFs as released. A later corrected file should not inherit
+// a note tied to the typesetting of an earlier edition.
+function editionNote(id) {
+  const path = `papers/${id}/paper`
+  const preamble = read(path + '.tex').split('\\begin{document}')[0]
+  if (/\\date\{[^\n]*\bPrivate\b/i.test(preamble)) {
+    return 'The date line on the first page still describes the draft as private. This PDF is the version included in the public catalogue.'
+  }
+  if (id === 'erdos-1968-interpolation-sharp-tail' &&
+      createHash('sha256').update(readFileSync(new URL(path + '.pdf', root))).digest('hex') ===
+        '18b2ad48dee1e1d811f2b5038788ff542a93037e7727f3419478366f349b08af') {
+    return 'On pages 7 and 11 of the PDF, “qquad” is a typesetting error. Replace it with a space and read the following expression as a separate condition, beginning with L on page 7 and with (A ≥ A₀) on page 11.'
+  }
+}
+
 function catalogueEntry(r, group, bibtex, revision, original) {
   const { id, title, commit, statement, kind, theorems, palomar } = r
   const [area, shortTitle, summary] = catalogue[id] ?? ['Other', title, kind]
@@ -76,6 +91,7 @@ function catalogueEntry(r, group, bibtex, revision, original) {
   const paper = r.paper_pdf_url ? manuscriptLinks(id, revision) : { pdf: null, tex: null }
   return {
     id, title, shortTitle, summary, statement, kind, area, commit, theorems, bibtex,
+    editionNote: paper.pdf ? editionNote(id) : undefined,
     date: r.publication_date, track: 'catalogue', status, statusLabel, registered: Boolean(palomar),
     verification: r.verification_label, registration: palomar, citationKey: r.citation_key,
     verificationStatus: r.verification_status, preflight: r.preflight_url,

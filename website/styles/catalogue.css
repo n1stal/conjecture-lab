@@ -205,7 +205,8 @@
 .catalogue-bar button:hover,.catalogue-impact summary:hover,.catalogue-bar button[aria-pressed=true],
 .catalogue-bar .catalogue-clear { color:var(--accent) }
 .catalogue-saved[aria-pressed=true] .icon { fill:currentColor }
-.catalogue-density[aria-pressed=true] { text-decoration:underline; text-underline-offset:4px }
+.catalogue-essays[aria-pressed=true],.catalogue-density[aria-pressed=true] { text-decoration:underline; text-underline-offset:4px }
+.catalogue-essays[aria-pressed=true] .icon { stroke-width:2 }
 .catalogue-share,.catalogue-share[hidden] ~ .catalogue-impact { margin-left:auto }
 .catalogue-impact { text-align:right }
 .catalogue-impact summary { list-style:none; cursor:pointer }
@@ -368,6 +369,15 @@
   .catalogue-bar .catalogue-share { margin-left:0; font-size:0; gap:0; min-width:30px; justify-content:center }
   .catalogue-clear .icon { display:none }
 }
+@container (max-width:555px) {
+  .catalogue-bar:has(.catalogue-essays) .catalogue-density {
+    font-size:0; gap:0; min-width:30px; justify-content:center;
+  }
+  .catalogue-bar:has(.catalogue-clear:not([hidden])) .catalogue-essays {
+    font-size:0; gap:0; min-width:30px; justify-content:center;
+  }
+  .catalogue-density[aria-pressed=true] .icon { stroke-width:2 }
+}
 @container (max-width:470px) {
   .catalogue-bar { column-gap:9px }
   .catalogue-bar:has(.catalogue-clear:not([hidden])) .catalogue-saved { font-size:0; gap:2px }
@@ -380,6 +390,9 @@
   .catalogue-item { padding-block:21px }
 }
 @container (max-width:350px) {
+  .catalogue-bar:has(.catalogue-essays) .catalogue-saved { font-size:0; gap:2px }
+  .catalogue-bar .catalogue-clear { font-size:0; min-width:30px; gap:0; justify-content:center }
+  .catalogue-bar .catalogue-clear .icon { display:block }
   .catalogue-tools { column-gap:6px }
   .catalogue-select { padding-left:6px }
   .catalogue-choice { font-size:13px }
