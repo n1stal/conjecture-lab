@@ -1,0 +1,8 @@
+{
+  "title": "What two subsets reveal that one misses",
+  "deck": "Two matroids each have exactly 12,868 bases. The ordinary Tutte polynomial misses their difference. Testing subsets in pairs reveals it.",
+  "question": "A matroid specifies a family of bases, the largest independent sets. The rank of a subset is the largest number of its members that can appear in one basis. The ordinary Tutte polynomial records how many subsets have each size and rank.\n\nAt genus g the test uses g subsets at a time, recording their sizes and ranks and those of their pairwise intersections and unions. How much does each extra subset reveal?",
+  "finding": "For every positive g, arbitrarily large pairs of matroids agree at genus g and separate at genus g + 1. Yet a matroid with b bases can be recovered up to relabeling using a genus that grows at most on the scale of √b times log b. This improves the earlier general bound of b as b grows.",
+  "idea": "Take 16 elements. Allow every eight-element set as a basis except two. In one example the two exceptions are disjoint. In the other they share two elements.\n\nEach exception has rank seven. All smaller sets are independent and every larger one contains a basis. Counting one subset at a time gives identical results. At genus two we can ask whether two rank-seven sets of size eight intersect in exactly two elements. Only the second example says yes.",
+  "scope": "Lean checks Conjecture 5.12 and the reconstruction result in Problem 5.8 of Miezaki, Oura, Sakuma and Shinohara. The separation statement permits pairs related by matroid duality. The reconstruction bound is sufficient, with no claim of optimality."
+}

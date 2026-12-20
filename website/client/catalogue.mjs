@@ -256,7 +256,7 @@ function mountCatalogue() {
   }
   let order = 'impact'
   let savedOnly = false
-  let essayOnly = false
+  let readerView = false
   let showingEssays = false
   let compact = false
   let bookmarks = 0
@@ -265,13 +265,13 @@ function mountCatalogue() {
   function render() {
     const ids = readSaved()
     const terms = normalize(q.value).split(' ').filter(Boolean)
-    const filtered = Boolean(q.value || proof.value || field.value !== area || essayOnly)
+    const filtered = Boolean(q.value || proof.value || field.value !== area || readerView)
     const active = document.activeElement?.closest('.catalogue-item')
     // Let long choices wrap on small screens while retaining native menus.
     for (const select of [field, proof, sort]) {
       select.previousElementSibling.textContent = select.selectedOptions[0].textContent
     }
-    const nextOrder = essayOnly && sort.value === 'title' ? 'essay' : sort.value
+    const nextOrder = readerView && sort.value === 'title' ? 'essay' : sort.value
     if (order !== nextOrder) {
       order = nextOrder
       list.replaceChildren(...orders[order].map(row => row.node))
@@ -284,15 +284,14 @@ function mountCatalogue() {
       if (bookmarked) bookmarks++
       // Count all available fields, independently of the active field.
       const candidate = (!savedOnly || bookmarked)
-        && (!essayOnly || Boolean(row.essay))
         && (!proof.value || proof.value === row.track || proof.value === row.status)
         && terms.every(term => row.text.includes(term))
       if (candidate) available.set(row.field, (available.get(row.field) || 0) + 1)
       const visible = candidate && (!field.value || field.value === row.field)
       // Retain the nodes used for highlights, focus, evidence and bookmarks.
-      if (row.essay && showingEssays !== essayOnly) {
-        row.excerpts[0].data = essayOnly ? row.essay : row.title
-        row.excerpts[1].data = essayOnly ? row.deck : row.abstract
+      if (row.essay && showingEssays !== readerView) {
+        row.excerpts[0].data = readerView ? row.essay : row.title
+        row.excerpts[1].data = readerView ? row.deck : row.abstract
       }
       if (row.node.hidden === visible) row.node.hidden = !visible
       if (visible) matches++
@@ -309,10 +308,10 @@ function mountCatalogue() {
       link.querySelector('.field-count').textContent = n
     }
     preview(field.value)
-    showingEssays = essayOnly
-    const noun = essayOnly ? (matches === 1 ? 'essay' : 'essays') : (matches === 1 ? 'entry' : 'entries')
+    showingEssays = readerView
+    const noun = matches === 1 ? 'entry' : 'entries'
     count.textContent = `${matches} ${savedOnly ? 'saved ' : ''}${noun}`
-    essays?.setAttribute('aria-pressed', String(essayOnly))
+    essays?.setAttribute('aria-pressed', String(readerView))
     saved.setAttribute('aria-pressed', String(savedOnly))
     saved.querySelector('span').textContent = bookmarks
     dense.setAttribute('aria-pressed', String(compact))
@@ -354,7 +353,7 @@ function mountCatalogue() {
     }
     if (area) field.value = area
     savedOnly = params.get('view') === 'saved'
-    essayOnly = Boolean(essays && params.get('format') === 'essay')
+    readerView = Boolean(essays && params.get('format') === 'essay')
     compact = params.get('layout') === 'compact'
     editing = false
     render()
@@ -366,7 +365,7 @@ function mountCatalogue() {
       q: q.value, field: area ? '' : field.value, proof: proof.value,
       sort: sort.value === 'impact' ? '' : sort.value, view: savedOnly ? 'saved' : '',
       layout: compact ? 'compact' : '',
-      format: essayOnly ? 'essay' : '',
+      format: readerView ? 'essay' : '',
     }
     for (const [name, value] of Object.entries(values)) {
       if (value) url.searchParams.set(name, value)
@@ -396,7 +395,7 @@ function mountCatalogue() {
 
   function resetFilters() {
     q.value = proof.value = ''
-    essayOnly = false
+    readerView = false
     field.value = area
     update()
     q.focus({ preventScroll: true })
@@ -444,7 +443,7 @@ function mountCatalogue() {
   }
   for (const select of [field, proof, sort]) select.addEventListener('change', () => update())
   saved.addEventListener('click', () => { savedOnly = !savedOnly; update() })
-  essays?.addEventListener('click', () => { essayOnly = !essayOnly; update() })
+  essays?.addEventListener('click', () => { readerView = !readerView; update() })
   dense.addEventListener('click', () => { compact = !compact; update() })
   clear.addEventListener('click', resetFilters)
   emptyAction.addEventListener('click', () => {

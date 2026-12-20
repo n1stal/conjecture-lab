@@ -1,0 +1,8 @@
+{
+  "title": "The extra half in a counting bound",
+  "deck": "Give three jobs labels from 1 to 3. If one label must be no larger than the other two, a general bound predicts all 14 legal assignments.",
+  "question": "Give every job a time slot, allowing ties. A prerequisite must be scheduled no later than any job depending on it. Some jobs may be unrelated. How many assignments must be available when there are t slots?\n\nFor one prerequisite and two independent follow-ups, give the prerequisite slot 1, 2 or 3. The other jobs then have 9, 4 or 1 joint choices, for a total of 14.",
+  "finding": "For each job, count that job and every job that depends on it, directly or indirectly. Call this count b. Use a factor of t when b is one, and t/b + 1/2 otherwise. The product is a lower bound.\n\nFor the three jobs the product is 3 × 3 × (3/3 + 1/2) = 13.5. Since assignments come in whole numbers, this already guarantees 14.",
+  "idea": "Remove a job with no prerequisites. Its possible slots run from one through the earliest slot used by a dependent job. The proof estimates that earliest slot on average, using the FKG correlation inequality. Removing this job leaves every other upward count unchanged, so the estimates multiply.",
+  "scope": "Lean checks the sharpened Björner–Wachs bound for all finite partial orders, including zero slots. Chan, Pak and Panova proved it assuming Kahn–Saks monotonicity and asked whether the assumption could be dropped. The monotonicity conjecture itself is outside this result."
+}

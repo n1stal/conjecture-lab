@@ -1,0 +1,8 @@
+{
+  "title": "A decision tree that gets stuck on its second question",
+  "deck": "Three possible inputs force the same first answer. Each choice for the next question then fails on one of them.",
+  "question": "A hyperedge can join several vertices. Draw a node for each hyperedge and connect it to all its members. Choose a spanning tree of this incidence graph. At each hyperedge node record its degree in the tree minus one. The resulting list is called a hypertree.\n\nThe order of the hyperedges matters. A coordinate is internally active if it cannot give one unit to an earlier coordinate and still yield a hypertree. External activity tests whether it can receive one, with activity again meaning no such transfer works.",
+  "finding": "Lilla Tóthmérész asked whether an adaptive tree reading coordinates one at a time can always reproduce the activities prescribed by a tour of the embedded graph. A specific cyclic ordering of twelve incidences on five vertices and four hyperedges makes this impossible.",
+  "idea": "Number the coordinates from 0 to 3. Consider (0,1,1,2), (1,1,2,0) and (0,1,2,1). The first coordinate queried has no predecessors, so both activities must hold. On the first list, only label 1 qualifies. Its value is 1 on all three lists.\n\nSuppose the next query is label 0. On the second list, a transfer from 1 to 0 would give (2,0,2,0). Hyperedges 0 and 2 would each need all three incidences. They share two vertices, forcing a cycle. The tour puts label 2 before 0, allowing a transfer from 2 instead. Labels 2 and 3 each lead to a similar conflict.",
+  "scope": "Lean checks the actual tours and rules out every adaptive tree for the minimum-order convention of Problem 62. Conjecture 55 concerns a different activity rule."
+}

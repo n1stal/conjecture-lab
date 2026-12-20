@@ -1,0 +1,8 @@
+{
+  "title": "A matching that works for every basis",
+  "deck": "Each request forbids a subspace. Whichever basis someone hands you, can you match its vectors to the requests while avoiding every ban?",
+  "question": "In the plane over the two-element field the nonzero vectors are 10, 01 and 11. One request forbids the horizontal axis and another forbids the vertical. Given the basis 10, 01, send 01 to the first request and 10 to the second. Every basis allows some assignment.\n\nForbid the horizontal axis twice instead. Now 01, 11 still works, but the basis 10, 01 fails. The choice of basis matters.",
+  "finding": "A q-matroid gives each subspace a rank. A subspace is independent when its rank equals its dimension. Seek an independent subspace whose dimension equals the number of requests and whose every basis permits a matching.\n\nThere are two exact tests. The total rank must cover the number of requests. For every group of j requests, the intersection of their forbidden spaces must have dimension at most the ambient dimension minus j.",
+  "idea": "For two requests in the plane the joint forbidden space can only be the zero vector. Distinct axes pass. Repeating an axis leaves an entire line forbidden to both.\n\nThe proof grows an independent subspace while keeping enough directions available for every group of requests. Hall’s marriage theorem then supplies a matching for any chosen basis.",
+  "scope": "Lean checks Saaltink’s Conjecture 1 in its original form using minimum intersection dimensions over all q-matroid bases. The argument works in finite dimension over any field. Minimal presentations and representability are separate questions."
+}

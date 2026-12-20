@@ -1,0 +1,8 @@
+{
+  "title": "Four labels and only three directions",
+  "deck": "A square with alternating labels exposes a limit on which collections of forests a symmetric matrix over a finite field can represent.",
+  "question": "Label the vertices of a square alternately 10 and 01. Add labels one coordinate at a time modulo two. Keep all four vertices and choose edges without making a cycle. Call the choice feasible if the labels in each connected piece add to something other than 00.\n\nCan a symmetric or skew-symmetric matrix encode exactly the feasible choices? The test takes the rows and columns named by a choice and asks whether the resulting square matrix is invertible.",
+  "finding": "Over the two-element field the square defeats this representation, even allowing the prescribed reversal of membership for a fixed set of edges. More generally, if a finite abelian label group has more than q + 1 elements, there is a labeled cycle obstructing representation over a field with q elements.",
+  "idea": "Delete one edge. The remaining path has total label 00 and fails. Delete two edges instead. The two pieces each have nonzero sum, even when one piece is a single vertex.\n\nAfter removing the membership reversals, these tests force two independent vectors that the matrix sends to zero. Reading their coordinates in pairs gives a distinct direction for every edge. Over the two-element field there are only three possible directions, 10, 01 and 11.",
+  "scope": "Lean checks the size obstruction and its consequence k ≤ ℓ when the group and field sizes are powers p^k and p^ℓ of the same prime. This supplies the missing necessity in Kim, Lee and Oum’s Conjecture 1.9. Their earlier theorems establish the permitted types and sufficiency."
+}

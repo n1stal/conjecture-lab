@@ -1,0 +1,8 @@
+{
+  "title": "When odd powers cancel, how unbalanced can the extremes be?",
+  "deck": "A list can have several vanishing odd moments while its largest entry outweighs the magnitude of its smallest. The sharp asymptotic bound measures that imbalance.",
+  "question": "Take one 3, five copies of 1 and four copies of −2. The entries sum to zero. So do their cubes, since 27 + 5 = 32. The squares sum to 30, precisely the list length times its largest entry. Yet the maximum and minimum add up to 1.\n\nHow much of this imbalance can survive if more odd powers have to cancel?",
+  "finding": "Fix an odd integer g ≥ 3. For a finite nonempty list of N real numbers, require each odd power sum from 1 through g − 2 to vanish. The sum of squares may be at most N times the maximum. Add the maximum and minimum, then divide by N. Our example scores 1/10 for g = 5.\n\nAs g grows, the supremum of that score over all such lists is asymptotic to (log g)²/g³, with natural logarithms.",
+  "idea": "Slide a positive threshold t upward. Count entries at least t and subtract the count at most −t. This signed tally is a staircase. In the example it goes from 2 to −3 to 1 before reaching zero. Integrating the staircase against even powers of t recovers the odd moments up to known factors. A polynomial whose sign follows the steps of an extremal list turns those cancellations into a sharp bound.",
+  "scope": "Chen Wang proved the lower constant 1 and an upper constant of 10/7. Lean checks the finite-list limit with constant 1. Whether such lists can occur as graph spectra and the separate irregular-graph bound remain outside this result."
+}

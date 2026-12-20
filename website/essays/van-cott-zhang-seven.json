@@ -1,0 +1,8 @@
+{
+  "title": "Can a seventh coin fix every mistake?",
+  "deck": "After six coin values, a single failed payment can leave just three candidates for the next coin. Here each candidate creates a new failure.",
+  "question": "Take unlimited coins worth 1, 2, 4, 5, 7 and 8. To pay an amount, always choose the largest coin that fits. This greedy rule uses the fewest coins for every amount with just the first one, two or three values.\n\nWith four values it stumbles at 8. With five it stumbles at 10. With six it makes 11 as 8 + 2 + 1, missing 7 + 4. Can a seventh, larger coin make greedy optimal again for every amount?",
+  "finding": "A coin above 11 would leave the last mistake untouched. That leaves 9, 10 and 11. Each fails at an amount three above its own value. Greedy takes the new coin, a 2 and a 1. Yet 12 = 4 + 8, 13 = 5 + 8 and 14 = 7 + 7.",
+  "idea": "The general proof uses the same pressure from two-coin payments. A failure below the final coin would survive its addition. Under the required pattern, a specialization of Xuan Cai’s Theorem 11 supplies a two-coin payment that greedy mishandles at six values. The last coin must repair it while keeping every other two-coin sum payable in at most two greedy steps. The resulting inequalities are incompatible.",
+  "scope": "Lean verifies the seven-value case of Van Cott and Zhang’s Conjecture 5.2(1) for every increasing list of positive integers starting at 1, with no upper bound. This partial result excludes the pattern at seven. A separate construction disproves the general prohibition at lengths 13, 16, 19 and onward in steps of three."
+}

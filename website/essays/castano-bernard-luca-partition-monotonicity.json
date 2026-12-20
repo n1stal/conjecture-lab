@@ -1,0 +1,8 @@
+{
+  "title": "A partition ratio that keeps rising again",
+  "deck": "With parts 1, 2 and 3 the fraction of partitions avoiding 1 jumps between totals 5 and 6. One infinite list makes late rises unavoidable.",
+  "question": "Write a number as a sum of allowed positive parts. Repetitions are fine and order makes no difference. With parts 1, 2 and 3 the number 5 has five partitions. Only 3 + 2 avoids the part 1. Of the seven partitions of 6, two avoid it.\n\nThe fraction rises from 1/5 to 2/7. Could such rises persist arbitrarily far along an infinite list of totals, even if deleting any finite number of allowed parts leaves greatest common divisor one?",
+  "finding": "There is a single infinite set of allowed parts, including 1, for which the fraction rises at arbitrarily large totals. Its counts p(n) even satisfy p(n − 1)p(n + 1) > p(n)² infinitely often. This is the reverse of the usual log-concavity inequality.",
+  "idea": "Adding a 1 pairs every partition of n − 1 with a partition of n containing a 1. The fraction avoiding it is therefore 1 − p(n − 1)/p(n).\n\nStart with 1, 2 and 3. Add a block of consecutive parts from M through 2M − 1. Below 2M a partition can use at most one new part. This gives exact control of the extra counts. Later blocks start beyond earlier comparisons, preserving each failure.",
+  "scope": "Lean checks the counterexample at k = 0 to Castaño-Bernard and Luca’s Conjecture 1. Consecutive pairs survive every finite deletion, giving all Bateman–Erdős conditions. Petersson’s limit theorem and Grosswald’s separate conjecture are unaffected."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Which sums can a matching erase?",
+  "deck": "Two sets of 22 residues modulo 37 give every residue as a sum. Forbidding one partner for each element can make both 0 and 1 disappear.",
+  "question": "Choose two sets of residues modulo p whose sizes add to more than p. Every residue occurs as a sum. To see why, subtract the second set from a target residue. The result is too large to miss the first set entirely.\n\nNow match each member of the first set to one distinct member of the second, and forbid those pairs. How many different sums can disappear?",
+  "finding": "For every nonnegative integer k and every modulus p ≥ 4 × 9^k, equally large sets with total size greater than p can lose at least k + 1 residues. In particular there is no constant upper bound as the prime modulus grows.",
+  "idea": "Modulo 37 take the numbers from 0 through 32 that leave remainder 0 or 2 on division by three. For each multiple of three a, match it to −a. For every other chosen a, match it to 1 − a. These 22 partners form the second set.\n\nEach partner can make 0 or 1 only with its own match. The alternative would need a discarded number. The general construction repeats this idea at successively larger powers of three.",
+  "scope": "Lean checks the construction for Ouyang’s question. Ouyang gave a three-shift example and credited Lev’s earlier work. The small-total-size part of Lev’s conjecture and the optimal rate remain outside this result. The mechanical check passed. The editorial service failed."
+}

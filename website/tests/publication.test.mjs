@@ -5,7 +5,7 @@ import { parse } from 'parse5'
 import sharp from 'sharp'
 import { loadCorpus } from '../lib/corpus.mjs'
 import { paperContents } from '../lib/paper-contents.mjs'
-import { readingNotes } from '../lib/guide.mjs'
+import { proofNotes, readingNotes } from '../lib/guide.mjs'
 import { origin, resultPath } from '../lib/html.mjs'
 
 const root = new URL('../dist/', import.meta.url)
@@ -113,7 +113,16 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
         assert.equal(resources.length,2,entry.id)
         for (const [,path] of resources) assert(files.has(path.slice(1)),path)
       }
-    } else assert(!page.metadata.has('citation_pdf_url'))
+    } else {
+      assert(!page.metadata.has('citation_pdf_url'))
+      const guide = proofNotes(entry)
+      assert.equal(page.ids.has('passages'), Boolean(guide), entry.id)
+      assert(!article.includes('class="folio"'))
+      for (const note of guide ?? []) {
+        assert(!note.page,entry.id)
+        assert(article.includes(note.citations[0].href),entry.id)
+      }
+    }
   }
   t.diagnostic(`${pages.length} pages, ${cards.size} share images, ${pages.reduce((n, d) => n + d.links.length,0)} internal references, ${search.length} search entries`)
 })

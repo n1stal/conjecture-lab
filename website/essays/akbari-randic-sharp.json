@@ -1,0 +1,8 @@
+{
+  "title": "How much weight can a matching force?",
+  "deck": "A single edge fixes the best constant for all graphs. For large matchings the optimal ratio approaches about 2.381.",
+  "question": "Give each edge a weight determined by the degrees of its endpoints. If the two vertices have a and b neighbors, the edge contributes 1/√(ab). The sum of these weights is the Randić index R. How small can it be if the largest collection of edges with no shared endpoints has size k?",
+  "finding": "Every finite simple graph satisfies R ≥ k^(2/3). A single edge has k = 1 and weight one, so no larger coefficient works for every k. A second bound, R ≥ (3/2)k^(2/3) − √(k/2), extends an estimate for graphs with a nearly perfect matching. At k = 64 it gives about 18.34, improving the first bound of 16.\n\nAs k grows, the infimum of R divided by k^(2/3) tends to 3/∛2.",
+  "idea": "Separate a maximum matching from the remaining edges. In a graph with m > 0 edges, disjoint endpoints force the matching to contribute at least k²/m. Increasing m weakens this estimate but adds other edges whose weights also count. Sorting vertices by degree sharpens that trade-off. The original authors’ windmill graphs approach the resulting bound for every large k.",
+  "scope": "Akbari, Ghasemi Nezhad, Ghazizadeh, Haslegrave and Tohidi posed the question. An earlier Left to Solve proof by @vjdad4m with Ponti gave a positive constant. Lean checks both finite bounds, equality for a single edge and the asymptotic result. These estimates leave individual finite optima unspecified."
+}

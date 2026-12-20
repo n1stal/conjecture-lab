@@ -1,0 +1,8 @@
+{
+  "title": "What the coefficients on a board count",
+  "deck": "Four binary diagonal matrices give a polynomial with coefficients 4, 1 and 1. Why should a formula with subtractions always produce counts?",
+  "question": "Mark the two diagonal cells of a two-by-two board. Put either zero or one in each marked cell and zeros elsewhere. Working modulo two, there is one matrix of rank zero, two of rank one and one of rank two.\n\nLewis and Morales combine such rank counts into a polynomial. Its coefficients are called q-hit numbers, where q is the number of elements in the field. Can any of these numbers be negative?",
+  "finding": "Every coefficient is a nonnegative integer on every rectangular board with at least as many columns as rows. Each coefficient counts a concrete set of choices. The proof of positivity also works when each row can be any vector in a prescribed subspace.",
+  "idea": "On the diagonal board the polynomial is 6 + 4(t − 1) + (t − 1)(t − 2). Expanding gives 4 + t + t². Cancellation hides the counting rule.\n\nFor the first row choose a line through zero in the space of possible column coordinates. Count a hit if that whole line is allowed by the row. Collapse the line to zero and repeat with the remaining rows. Recording extra field elements at each step gives exactly as many histories with i hits as the coefficient of t^i.",
+  "scope": "Lean checks Lewis and Morales’s Conjecture 6.3 and Question 6.1. Garsia, Remmel and Haglund studied Ferrers boards. Chen and Selover obtained related residue results. A partition of full-rank matrices into the requested classes is outside the proof."
+}

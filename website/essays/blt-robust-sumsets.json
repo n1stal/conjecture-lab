@@ -1,0 +1,8 @@
+{
+  "title": "When a few shifts miss too many sums",
+  "deck": "Adding one number shifts an entire set. Even the best chosen shifts may overlap too much to reproduce what two half-sized sets achieve.",
+  "question": "Start with two sets of n integers each. Keep at least half the numbers on each side and form all pairwise sums. Call the smallest possible number of distinct sums s.\n\nNow keep the entire first set. How few numbers can you choose from the second and still reach s distinct sums? Each chosen number gives n sums, so at least s/n choices are needed. Would a constant multiple always suffice?",
+  "finding": "No constant works. The two starting sets can even be identical. With n = 2^(12k), there are sets for which every successful choice uses at least ((7/6)^k − 6) times s/n numbers. This factor grows without bound.",
+  "idea": "Take all three-digit base-three strings using only 0 and 1, including leading zeros. These are the eight numbers 0, 1, 3, 4, 9, 10, 12 and 13. The minimum over two halves is nine. One shift gives eight sums. Shifts by 0 and 1 together give twelve.\n\nIn longer strings, adding never causes a carry. A digit becomes 1 exactly where the inputs differ. Most sums from a single shift have many more ones than a typical ternary string, concentrating the shifts in the same small region.",
+  "scope": "Lean checks the quantitative construction and the negative answer to Bollobás, Leader and Tiba’s published Question 7. Fox, Luo, Pham and Zhou had already answered the distinct Question 6."
+}

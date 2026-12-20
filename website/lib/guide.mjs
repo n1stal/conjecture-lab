@@ -1,4 +1,5 @@
 import index from '../data/reading-notes.json' with { type: 'json' }
+import proofs from '../data/proof-notes.json' with { type: 'json' }
 import { escape as esc, icon, link, numeral, renderList } from './html.mjs'
 
 const sourceRoot = 'https://github.com/n1stal/conjecture-lab/blob/'
@@ -11,13 +12,24 @@ export function readingNotes(id, contents, records = index) {
   if (!contents || !Object.hasOwn(records, id)) return null
   const { sha256, files, notes } = records[id]
   if (sha256 !== contents.sha256) return null
+  return checkNotes(id, files, notes, contents)
+}
+
+export function proofNotes({ id, commit, track }, records = proofs) {
+  if (track !== 'catalogue' || !commit || !Object.hasOwn(records, id)) return null
+  const record = records[id]
+  if (commit !== record.commit) return null
+  return checkNotes(id, record.files, record.notes)
+}
+
+function checkNotes(id, files, notes, contents) {
   const require = test => {
     if (!test) throw new Error('Invalid reading guide for ' + id)
   }
   require(Array.isArray(notes) && notes.length && Array.isArray(files) && files.length)
   for (const [path,revision] of files) {
     require(/^[0-9a-f]{40}$/.test(revision) &&
-      /^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_+(). -]+)+$/.test(path) &&
+      /^(?:Solution\.lean|[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_+(). -]+)+)$/.test(path) &&
       !path.split('/').some(part => part === '..' || part === '.'))
   }
   const names = new Set()
@@ -31,7 +43,7 @@ export function readingNotes(id, contents, records = index) {
       require(Array.isArray(spots))
       let previous = 0
       for (const [page,top,bottom] of spots) {
-        require(path === 'papers/' + id + '/paper.tex' && int(page,previous+1,contents.pages) &&
+        require(contents && path === 'papers/' + id + '/paper.tex' && int(page,previous+1,contents.pages) &&
           int(top,0,999) && int(bottom,top+1,1000))
         previous = page
       }
@@ -42,7 +54,8 @@ export function readingNotes(id, contents, records = index) {
         path.endsWith('/paper.tex') ? 'Related paper' :
         path.startsWith('catalogue/') ? 'Record' :
         path.endsWith('README.md') ? 'Release' :
-        path.endsWith('.lean') ? 'Lean' : path.split('/').pop()) +
+        path.endsWith('.lean') ? path.split('/').pop() :
+        /\/proof\.md$/i.test(path) ? 'Proof' : path.split('/').pop()) +
         (start === end ? ' line ' + start : ' lines ' + start + '–' + end)
       return { spots, label, href }
     })
@@ -58,7 +71,7 @@ export function guideIndex({ notes, links }) {
         ${page ? `data-passage="${i+1}" data-spots="${JSON.stringify(spots)}"` : ''}>
         <span class="guide-tag" aria-hidden="true">${numeral(i+1)}</span>
         <span class="guide-title">${esc(title)}</span>
-        <span class="guide-page">${page ? 'p. ' + page : 'Source'} ${icon(page?'arrow':'external',16)}</span>
+        <span class="guide-page">${page ? 'p. ' + page : citations[0].href.includes('.lean#') ? 'Lean' : 'Source'} ${icon(page?'arrow':'external',16)}</span>
       </a>
       <details class="guide-sources">
         <summary>Source lines ${icon('chevron',13)}</summary>
@@ -72,7 +85,7 @@ function control(key,label,content,cls='') {
 }
 
 export function readingRoom(entry, title, status) {
-  if (!entry.notes) return ''
+  if (!entry.notes || !entry.renderer) return ''
   return `<dialog class="folio" aria-label="Paper reader" data-digest="${entry.contents.sha256}" data-pages="${entry.contents.pages}"
       data-file="${esc(entry.links.pdf)}" data-module="${entry.renderer.api}" data-worker="${entry.renderer.worker}">
     <div class="folio-frame">

@@ -1,0 +1,8 @@
+{
+  "title": "Two distance measures favor different kites",
+  "deck": "A smaller clique wins one comparison, a larger clique wins another, and a rook’s moves on a square board break a proposed lower bound.",
+  "question": "From each vertex of a connected graph, average the shortest distances to all other vertices. The smallest such average is the proximity. The largest is the remoteness. Hansen and Lucas proposed graphs maximizing the product of each quantity with q₁, the largest eigenvalue of the degree matrix plus the adjacency matrix.",
+  "finding": "A kite consists of a clique with a path attached to one vertex. On 1,000 vertices a clique of size 400 gives a larger proximity product than the proposed 500. For remoteness, size 600 beats both 502 and 503. These comparisons persist at 10N vertices for every N ≥ 100, with 4N beating 5N for proximity and 6N beating both 5N + 2 and 5N + 3 for remoteness.",
+  "idea": "For a k-vertex clique with its tail, q₁ lies between 2(k − 1) and 2k. These simple estimates already separate the products once the path distances have been added up.\n\nFor the proposed lower bound on q₁ plus remoteness, take an 18-by-18 board. Join two squares whenever a rook can move between them. Every trip takes at most two moves. The proof bounds the sum by 75, below the proposed minimum of more than 85.",
+  "scope": "Lean verifies both product comparisons and the sum counterexamples. These settle both claims of Conjecture 23 and the product clause of Conjecture 22. Its separate finite-order inequality remains outside this result."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Which picking orders are always fair?",
+  "deck": "Three people dividing six goods have 24 picking orders that pass a demanding fairness test for every possible ranking.",
+  "question": "Each person ranks the goods from best to worst, scoring them from the number of goods down to one. At each turn the named person takes their favorite remaining good. Everyone values a bundle by adding their own scores.\n\nThe fairness test compares two people after any one good is removed from the other person’s bundle. By the observer’s own scores, what remains must be worth no more than the observer’s bundle. Which orders guarantee this for every ranking?",
+  "finding": "With three people and six goods, ABCCBA works. ABCABC can fail. For five goods, ABCCB works and every successful order is a relabeling of it.\n\nFor n ≥ 3 people and 2n goods, each person picks once in each half. Number the people so the second half runs from n down to 1. Person i must pick by turn i + 1 in the first half. With 2n − 1 goods the first person picks once, then everyone else picks in order and again in reverse.",
+  "idea": "Give everyone the same ranking in ABCABC. C gets goods worth 4 and 1. Removing A’s second pick leaves A with 6, more than C’s 5. The proof uses rankings tailored to expose every forbidden order.",
+  "scope": "Anholcer, Bartkowiak, Bosek and Grytczuk proved sufficiency and counted the listed orders. Lean checks necessity too, and verifies the counts n! × 2^(n−1) and n! for Conjecture 4.4. The mechanical check passed. The editorial service failed."
+}

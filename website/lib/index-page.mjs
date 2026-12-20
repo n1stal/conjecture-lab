@@ -97,7 +97,7 @@ function controls(corpus, area, total) {
     </form>
     <div class="catalogue-bar">
       <span class="catalogue-count" role="status" aria-atomic="true">${total}</span>
-      ${essays ? `<button type="button" class="catalogue-essays script-only" aria-pressed="false" title="Show the ${essays} entries with an introductory essay">${icon('book', 17)} Essays</button>` : ''}
+      ${essays ? `<button type="button" class="catalogue-essays script-only" aria-pressed="false" title="Use the introductory titles and summaries">${icon('book', 17)} Reader view</button>` : ''}
       <button type="button" class="catalogue-saved script-only" aria-pressed="false" title="Show saved entries">${icon('save', 16)} Saved <span></span></button>
       <button type="button" class="catalogue-density script-only" aria-pressed="false" title="Toggle compact list">${icon('list', 17)} Compact</button>
       <button type="button" class="catalogue-clear" hidden>Clear filters ${icon('close', 14)}</button>

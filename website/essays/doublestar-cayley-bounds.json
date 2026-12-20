@@ -1,0 +1,8 @@
+{
+  "title": "Why a larger double star can give a smaller bound",
+  "deck": "Two formulas estimate how much room a double star needs. A short rounding argument makes them agree for every pair of positive parameters.",
+  "question": "Join two central vertices by an edge and attach groups of a and b leaves, one group to each. How small can a finite abelian Cayley graph be if it must contain this double star with no extra edges between its vertices? A Cayley graph allows exactly the same additive moves from every point.",
+  "finding": "Fokam Souop and Bitjoka gave a necessary lower bound and an upper bound from constructions. For parameters a = 5 and b = 9, their construction formula at those exact sizes gives 41. Increasing the second parameter to 10 improves the number to 40. An extra leaf can always be discarded.\n\nTheir lower bound also gives 40. The equality between the two optimized bounds holds for all positive integers a and b.",
+  "idea": "The construction takes the smaller of two numbers. One is three times the sum of the sizes minus their greatest common divisor. The other is five times the larger size. Raising 9 to 10 increases the sum by one but raises the common divisor from 1 to 5.\n\nThe lower bound rounds both sizes and their sum up in blocks of a common width. Rounding separately costs at most one more block than rounding together. Those two possibilities give one inequality. Trying the common divisor and the larger size as block widths gives the reverse inequality, with width one handling oversized choices.",
+  "scope": "Lean checks the arithmetic equality beyond the authors’ earlier test through 150. The graph conclusion also uses their existing theorems connecting the formulas to induced embeddings."
+}

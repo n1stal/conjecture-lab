@@ -1,0 +1,8 @@
+{
+  "title": "When only one subspace loses a rank",
+  "deck": "Below n columns, an almost-uniform rank function in n dimensions has a matrix representation only at the two boundary ranks.",
+  "question": "In four dimensions over the two-element field there are 35 planes through the origin. Pick one and assign it rank one. Give the other 34 planes rank two. More generally, give every subspace its dimension capped at two, with that single exception.\n\nThis is an almost-uniform q-matroid. Can a linear space of four-row matrices with just three columns reproduce its rank function?",
+  "finding": "No. In n dimensions choose 0 < k < n and let one k-dimensional subspace have rank k − 1. Every other subspace has rank equal to its dimension capped at k.\n\nOver any finite field, among positive widths below n, the only possible width is n − 1. Even then the rank k must be 1 or n − 1. In both cases a scalar representation over a field extension already works.",
+  "idea": "View a matrix as a linear map. The exceptional rank forces every nonzero map in a representation to have rank at least n − k. A map at that minimum has a prescribed image, the orthogonal complement of the exceptional subspace.\n\nAt width n − 1 and an interior rank, dimension counts would give two such maps with distinct kernels but the same values after applying a suitable linear functional. Their difference would have rank below the minimum, forcing the maps to coincide.",
+  "scope": "Lean checks Alfarano and Degen’s Section 7(c) and the classification at all smaller positive widths. The authors had excluded smaller widths and studied the binary four-dimensional example. Whether matrices can succeed without a scalar representation at widths at least n is outside this result."
+}

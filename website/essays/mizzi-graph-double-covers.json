@@ -1,0 +1,8 @@
+{
+  "title": "What two copies reveal about odd cycles",
+  "deck": "Two different connected, nonbipartite graphs can share a double cover. An odd cycle in one then has a partner twice as long in the other.",
+  "question": "Make two copies of each vertex. For every original edge, connect each copy of one endpoint to the opposite copy of the other endpoint. This is the canonical double cover. How can two different graphs give the same cover?",
+  "finding": "Russell Mizzi asked about finite connected, nonbipartite graphs. If two such graphs are nonisomorphic but their covers are isomorphic, one graph has two vertex-disjoint cycles of the same odd length k. The other has a cycle of length 2k. Extra edges between vertices of a cycle are allowed.",
+  "idea": "Start with two disjoint triangles. Add one hub adjacent to all six vertices. Compare this with a six-cycle and a hub adjacent to every vertex on it. The unique degree-six vertex identifies the hub. Removing it separates the triangles, while the six-cycle stays connected.\n\nIn the first cover, swap corresponding triangle vertices on just one sheet and leave both hub copies fixed. Now project the relabeled cover down to seven vertices. The rim edges run between the triples, forming the alternating six-cycle. The proof generalizes this parity argument by tracing the orbits of a permutation relating the two sheets.",
+  "scope": "Lean verifies both of Mizzi’s claims. In the second, the graph itself has no nontrivial symmetries, while the cover has symmetries beyond exchanging sheets. That graph itself contains an odd k-cycle and a 2k-cycle."
+}

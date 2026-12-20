@@ -1,0 +1,8 @@
+{
+  "title": "One fewer element, a different counterexample",
+  "deck": "A rank-two matroid with 1,164 elements has a nonreal root in the polynomial counting dilations of its independence polytope.",
+  "question": "Divide 1,164 elements into three groups of sizes 3, 561 and 600. You may choose up to two elements, with at most one from each group. These choices are the independent sets of a rank-two matroid.\n\nRepresent each choice by a string of zeros and ones. Their convex hull is the independence polytope. Luis Ferroni Rivetti asked whether its Ehrhart numerator, the h-star polynomial obtained from counting lattice points in successive dilations, always has only real roots.",
+  "finding": "For this matroid the polynomial has degree 564 and at least one nonreal root. Lean checks the matroid, the lattice counts at every dilation and the failure of real-rootedness.",
+  "idea": "At the original scale there are 340,083 allowed pairs, 1,164 singletons and the empty set. At scale q, replace the binary choices by nonnegative integers. Each group can contribute at most q and the total at most 2q. Two groups cannot both exceed their limits while respecting the total. This makes it possible to count violations exactly.\n\nThe proof reverses and rescales the polynomial. If all roots were real, the square of its first derivative would always be at least the polynomial times its second derivative. Exact integer arithmetic gives the reverse inequality at −481.",
+  "scope": "Houshan Fu had already disproved the base-polytope part of thesis Conjecture 5.1.2 with group sizes 4, 561 and 600. This argument adapts Fu’s parameters and evaluation point to the separate independence-polytope assertion. Unimodality of the coefficients is a different question."
+}

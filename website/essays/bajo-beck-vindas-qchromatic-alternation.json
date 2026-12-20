@@ -1,0 +1,8 @@
+{
+  "title": "Alternating signs inside a coloring polynomial",
+  "deck": "After one common normalization, the signs alternate even when every power of the color weight is inspected separately.",
+  "question": "Use colors numbered 1 through t and require adjacent vertices to have different colors. Give each coloring weight q raised to the sum of its color numbers. A single edge with two available colors has two legal assignments. Both contribute q³.\n\nThe q-chromatic polynomial records these weighted totals at x = 1 + q + ⋯ + q^(t−1). Bajo, Beck and Vindas-Meléndez asked how the signs of its coefficients behave.",
+  "finding": "For a graph on d vertices, first multiply by the q-factorial, the product of those geometric sums for lengths 1 through d. Read the coefficients of x from degree d downward. After alternating the sign, starting with a plus, every coefficient is a polynomial in q with nonnegative integer coefficients.\n\nFor one edge the normalized polynomial is 2q²x² − 2q²x. Setting x = 1 + q gives 2q³(1 + q), exactly the weighted count times the normalization.",
+  "idea": "Mark vertices and scan the edges in order. Keep an edge when it joins two components and leaves at most one mark in the combined piece. Optional edges that close cycles cancel in pairs. For surviving terms, sorting the colors produces distinct denominator factors. The q-factorial cancels them all.",
+  "scope": "Lean checks a single bivariate integer polynomial and its coloring evaluations for every palette size and real q strictly between zero and one. The separate questions about distinguishing trees remain outside this result."
+}

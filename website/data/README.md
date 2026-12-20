@@ -147,3 +147,13 @@ disputed breaks on the original pages, especially after TeX version changes.
 The browser downloads the local PDF.js modules and paper only when someone
 opens the reader. It checks the PDF digest before painting. Ordinary PDF
 links, `#page=` destinations and immutable Git links work without scripts.
+
+For formal results without a standalone manuscript, [proof
+notes](proof-notes.json) supply the same labels and inclusive line
+references. These entries are bound to their formal commit. The first
+reference is the primary reading link. All proof and Lean references
+come from that exact commit. An additional historical catalogue link can
+point to a later revision, for example to identify a related result.
+Re-run `scripts/check_reading_notes.py` after a proof edition changes.
+The website skips any guide whose revision differs from the release.
+No PDF resources are required for these entries.

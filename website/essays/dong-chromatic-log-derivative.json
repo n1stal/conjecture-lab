@@ -1,0 +1,8 @@
+{
+  "title": "Three long paths reverse the expected curvature",
+  "deck": "At −1/12 the logarithm of a signed chromatic polynomial bends upward, contradicting two predictions about graph colorings.",
+  "question": "The chromatic polynomial P counts the proper colorings of a graph when its input is a positive integer. The same polynomial can be evaluated at negative numbers. For a graph with n vertices, multiply by (−1)ⁿ before taking the logarithm.\n\nDong, Ge, Gong, Ning, Ouyang and Tay proposed that every derivative from the second onward is negative there. They also proposed a strict comparison with the complete graph on the same vertices.",
+  "finding": "Join two endpoints by three paths of 32 edges each, keeping their interiors separate. There are 2 + 3 × 31 = 95 vertices. At −1/12 the second derivative of log(−P) is about +1.433. The complete graph gives a negative value. This reverses the proposed upper comparison and disproves both conjectures.",
+  "idea": "First fix the colors at the two endpoints. The number of ways to color one path depends only on whether those colors agree. Extending the path by one edge updates these two counts. Once the endpoints are fixed, the three path interiors can be colored independently, so each count is cubed.\n\nCarrying the first two derivatives through the same calculation gives the sign exactly.",
+  "scope": "Lean checks the color counts and both second-order violations. Brown and Hickman’s earlier result on chromatic roots, together with Pringsheim’s theorem, already implies failure at some order. The specific advance here is the explicit reversal at order two."
+}

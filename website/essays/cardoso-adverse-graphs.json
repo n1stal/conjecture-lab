@@ -1,0 +1,8 @@
+{
+  "title": "Five cells where the bound predicts six",
+  "deck": "A cyclic addition table exposes a gap between the largest independent set and a quadratic upper bound that survives every neighborhood deletion.",
+  "question": "Fill a six-by-six table with the sums of the row and column numbers, reduced modulo six. Number both from zero. Choose cells so that no two share a row, column or entry. Columns 0, 1, 2, 4 and 5 in the first five rows give entries 0, 2, 4, 1 and 3. Could a different choice fit six?",
+  "finding": "No. The six entries would have to sum to 15, which leaves remainder three upon division by six. Yet the rows and columns each contribute 15, giving a combined remainder of zero.\n\nNow join cells that agree in any of the three ways. This graph has independence number five. A quadratic optimization gives six, even after deleting all neighbors of any one vertex. The least adjacency eigenvalue also stays fixed at −3.",
+  "idea": "Give cells nonnegative weights. The quadratic score equals six minus a penalty for every row, column or symbol whose weights fail to sum to one. After the deletion, give the selected cell weight one and every other surviving cell weight one quarter. Each line away from the selected cell has four survivors. The penalty vanishes.",
+  "scope": "Cardoso and Luz developed the quadratic approach. Cardoso called a graph adverse when it has no isolated vertices and both quantities are integers unchanged by these deletions. He conjectured exactness on every adverse graph. Lean checks counterexamples for every even table size q ≥ 6, with optimum q and independence number q − 1. The parity obstruction is classical."
+}

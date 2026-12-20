@@ -1,0 +1,8 @@
+{
+  "title": "Two graphs give 36, then split into 17 and 15",
+  "deck": "A coloring count that combines several symmetry groups can hide the answer for one of those groups.",
+  "question": "Color a graph with two kinds of colors. Adjacent vertices may share an unrestricted color, but they cannot share a restricted one. Now suppose swapping vertices 0 and 1 preserves the graph. The ordinary orbital count treats two colorings related by this swap as a single choice.\n\nThe multiorbital count adds the number of colorings before the swap is taken into account. Melanie Gerling asked whether knowing this combined count for every palette lets you recover the ordinary orbital count or identify the graph action.",
+  "finding": "Two eight-vertex graphs answer both questions negatively. In one graph a vertex touches all seven others. In the other no vertex does. Both admit the same swap and give identical multiorbital counts for every number of restricted and unrestricted colors.",
+  "idea": "Try one color of each kind. The first graph has 19 legal colorings, 15 unchanged by the swap. The remaining four make two pairs, so the orbital count is 17. The second graph has 21 colorings, nine unchanged, giving 15 orbits. Adding the original counts gives 36 in both cases.",
+  "scope": "Lean verifies the graph symmetries, nonisomorphism, agreement for every natural pair of palette sizes and the disagreement at this example. The polynomial identity follows from agreement on that entire grid. Gerling had already shown that the implication in the other direction fails."
+}

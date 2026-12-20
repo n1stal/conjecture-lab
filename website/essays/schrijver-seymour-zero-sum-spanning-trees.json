@@ -1,0 +1,8 @@
+{
+  "title": "When a spanning tree must add up to zero",
+  "deck": "Give each edge a weight and add along a tree that reaches every vertex. The guarantee extends to groups of composite order.",
+  "question": "Number the vertices of a complete graph from 0 to 4. Give each edge the sum of its endpoints, taken modulo four. The four edges from vertex 2 have weights 2, 3, 1 and 2. They form a spanning tree and their total is zero modulo four.\n\nCould we have chosen weights that defeat every spanning tree?",
+  "finding": "No. This graph stays connected after any three vertices are removed, and each spanning tree has four edges. More generally, let p be the size of a finite abelian group. A p-vertex-connected graph whose vertex count is 1 modulo p has a zero-sum spanning tree for every assignment of group weights.",
+  "idea": "First mark any subset of edges. For this subset, look at how many marked edges a spanning tree can contain. Every integer between the smallest and largest possible count occurs. The connectivity and divisibility assumptions put a multiple of p in that interval.\n\nDifferent marked sets can need different trees. A bound on the number of attainable sums, applied to trees and their complements, turns these separate tests into the guarantee for arbitrary weights. For weights modulo p, any failure on a graph can already be witnessed using only zeros and ones.",
+  "scope": "Schrijver and Seymour proved the prime-order cases. Lean checks all three graph statements at every order, including for labeled multigraphs. The related matroid results require representation hypotheses. The unrestricted matroid conjectures remain open."
+}

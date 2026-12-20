@@ -1,0 +1,8 @@
+{
+  "title": "What repeats after the letters are shuffled?",
+  "deck": "A long word must contain neighboring blocks with matching letter counts or a run in which every block has different counts.",
+  "question": "Read ABC BCA CAB in blocks of three. Each block contains one A, one B and one C. Such consecutive blocks of equal length form an abelian power. In AAA AAB ABB the counts of A are three, two and one. These blocks form an abelian antipower.\n\nCan an infinite word avoid long runs of both kinds if we can choose where to start and how long each block should be?",
+  "finding": "Every infinite word has abelian powers with arbitrarily many blocks or abelian antipowers with arbitrarily many blocks.\n\nSpecify m matching blocks and k pairwise different blocks as the two targets. One finite word length already guarantees at least one target. The same length works regardless of the alphabet size.",
+  "idea": "If k different counts never occur together, each choice of start and block length has a repeated pair. Color that choice by the positions of one such pair. The Hales–Jewett theorem produces a structured collection with a single color.\n\nAdding and subtracting eight of the resulting identities makes consecutive count vectors form an arithmetic progression. A repeat makes the progression periodic. Grouping a full period at a time gives equal totals.",
+  "scope": "Lean checks the infinite and finite statements, including a version for sums in any commutative group. The result addresses Fici, Postic and Silva’s Problem 1, the Fici–Puzynina survey’s Problem 14 and Eriksson’s Conjecture 8.3(2). The threshold is an existence bound."
+}

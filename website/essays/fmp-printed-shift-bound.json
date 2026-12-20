@@ -1,0 +1,8 @@
+{
+  "title": "A three-by-three square needs a larger shift",
+  "deck": "A proposed formula for counting ordered fillings fails at one negative input, even for an ordinary square.",
+  "question": "Fill a three-by-three square with numbers from 1 through t, allowing ties and requiring the entries to increase weakly along each row and column. There is one filling for t = 1 and there are twenty for t = 2. These counts come from a polynomial in t.\n\nFerroni, Morales and Panova proposed a formula for skew diagrams as well as straight ones. For this square, multiply the polynomial by 9 factorial. Could the result be a sum of products, each containing nine factors chosen from t, t + 1, t + 2 and t + 3?",
+  "finding": "No. Evaluate at t = −4. Each allowed factor is negative. Every product has nine factors, so every product is strictly negative. Yet the counting polynomial is zero there. The classical MacMahon formula includes a factor t + 4.",
+  "idea": "Trace the top row, then go down the last column. This visits five ordered cells. Four labels cannot fill those cells with strictly increasing values. Order-polynomial reciprocity turns that impossibility into the zero at −4.\n\nFor a square of side d this path contains 2d − 1 cells. The largest allowed shift must be at least 2d − 2. The printed bound d falls short for every d ≥ 3.",
+  "scope": "Lean checks the failure of Conjecture 6.9 as printed, deriving the needed zeros directly from counting identities. This correction leaves the wider Fomin–Kirillov–Macdonald expansion question for skew shapes unresolved. The established positivity results are unaffected."
+}

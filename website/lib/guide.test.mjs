@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
-import { readingNotes, guideIndex } from './guide.mjs'
+import { readingNotes, proofNotes, guideIndex, readingRoom } from './guide.mjs'
+import proofs from '../data/proof-notes.json' with { type: 'json' }
+import { loadCorpus } from './corpus.mjs'
 import { paperContents } from './paper-contents.mjs'
 import all from '../data/reading-notes.json' with { type: 'json' }
 
@@ -37,6 +39,32 @@ test('the paper guide addresses physical pages and source lines from a single ed
     assert.equal((markup.match(/data-passage=/g)??[]).length,paper.notes.filter(note=>note.page).length)
   }
   t.diagnostic(`${groups} topics, ${located} with paper locations, ${lines} line references`)
+})
+
+test('a proof guide opens pinned lines with the matching formal revision', t=>{
+  const byId=new Map(loadCorpus().entries.map(e=>[e.id,e]))
+  let groups=0, lines=0
+  for (const id of Object.keys(proofs)) {
+    const entry=byId.get(id)
+    assert.equal(entry.track,'catalogue')
+    assert(!entry.links.pdf)
+    const notes=proofNotes(entry)
+    assert(notes?.length>=2,id)
+    assert.equal(proofNotes({...entry,commit:'0'.repeat(40)}),null)
+    assert.equal(readingRoom({...entry,notes}),'')
+    const markup=guideIndex({...entry,notes})
+    for (const note of notes) {
+      groups++
+      assert(!note.page)
+      assert(markup.includes(note.citations[0].href))
+      for (const {href} of note.citations) {
+        assert.match(href,/#L\d+(-L\d+)?$/)
+        if (!href.includes('/catalogue/')) assert(href.includes('/blob/'+entry.commit+'/'),href)
+        lines++
+      }
+    }
+  }
+  t.diagnostic(`${groups} topics with ${lines} pinned proof references`)
 })
 
 test('links to another edition disappear and invalid line numbers and paths fail the build',()=>{

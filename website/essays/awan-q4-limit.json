@@ -1,0 +1,8 @@
+{
+  "title": "Why the count drops from 831 to 500",
+  "deck": "Change a target sum from 30 to 31 and a whole class of representations disappears. Dividing by the target squared cannot smooth it away.",
+  "question": "Choose three distinct numbers from 1 through q. From this set pick three terms, allowing repetitions and ignoring order. Count the choices whose terms add to q. A different original set counts as a different choice, even when the terms used are identical.\n\nAt q = 30 there are 831 choices. At 31 there are only 500. Does dividing the count by q² give a limit as q grows?",
+  "finding": "The normalized count is at least 3/4 at every multiple of six from 30 onward. Whenever q ≥ 2 is indivisible by three, the normalized count is at most 2/3. Both kinds of q occur arbitrarily far out. A common limit is impossible.",
+  "idea": "At 30, the sum 10 + 10 + 10 works for every three-element set containing 10. The other two members can be any pair from the remaining 29 numbers. That gives 406 choices by itself. At 31 the three-equal-terms option vanishes.\n\nFor exactly two equal terms, choosing the repeated number y forces the third term to be q − 2y. One unused set member remains free. Counting these cases and bounding the all-distinct case keeps the two ranges apart.",
+  "scope": "Lean verifies the count in the original multiplicity model and proves nonconvergence for h = 2, k = 3 and σ = 1. This answers Question 4 of Awan, Miller, Nguyen, Senger and Wong negatively. Other parameters and Questions 1 to 3 remain separate."
+}

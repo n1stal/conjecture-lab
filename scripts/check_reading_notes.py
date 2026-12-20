@@ -33,7 +33,7 @@ def check(condition, message):
 @lru_cache(maxsize=32)
 def revision_blob(name, commit):
     check(re.fullmatch("[0-9a-f]{40}", commit) and
-          re.fullmatch(r"[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_+(). -]+)+", name) and
+          re.fullmatch(r"(?:Solution\.lean|[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_+(). -]+)+)", name) and
           not {".", ".."}.intersection(name.split("/")), (name, commit))
     return subprocess.check_output(
         ["git", "cat-file", "blob", f"{commit}:{name}"], cwd=ROOT)
@@ -136,11 +136,18 @@ def verify(key, record, outline, folder, count):
         with gzip.open(build / "main.synctex.gz", "rt", encoding="utf-8") as raw:
             events = parse_events(raw, sizes)
         count["pages compared"] += len(sizes)
-    primary = MAIN.format(key)
+    verify_sources(key, record, count, events)
+
+
+def verify_sources(key, record, count, events=None):
+    primary = MAIN.format(key) if "sha256" in record else None
     files = record["files"]
-    check(sum(name == primary for name, _ in files) == 1, f"{key} missing manuscript")
+    if primary:
+        check(sum(name == primary for name, _ in files) == 1, f"{key} missing manuscript")
     sources = []
     for name, revision in files:
+        if not primary and not name.startswith("catalogue/"):
+            check(revision == record["commit"], f"{key} wrong proof edition in {name}")
         data = revision_blob(name, revision)
         if name == primary:
             check(data == (ROOT / primary).read_bytes(), f"{key} differs from pinned TeX")
@@ -172,12 +179,20 @@ def main():
     args = parser.parse_args()
     notes = json.loads((DATA / "reading-notes.json").read_text())
     outlines = json.loads((DATA / "paper-contents.json").read_text())
+    proofs = json.loads((DATA / "proof-notes.json").read_text())
+    released = {r["id"]: r["commit"] for r in json.loads((ROOT / "results.json").read_text())["results"]}
+    check(not set(notes).intersection(proofs), "duplicate reading guides")
     count = Counter()
     instructions = []
     if args.stage:
         args.stage.mkdir()
-    for key in args.ids or sorted(notes):
+    for key in args.ids or sorted(notes.keys() | proofs.keys()):
         check(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key), key)
+        if key in proofs:
+            check(proofs[key]["commit"] == released[key], f"{key} changed proof")
+            verify_sources(key, proofs[key], count)
+            count["guides to proof files"] += 1
+            continue
         verify(key, notes[key], outlines[key], args.build_folder, count)
         count["papers"] += 1
         if args.stage:

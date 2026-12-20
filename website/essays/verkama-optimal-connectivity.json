@@ -1,0 +1,8 @@
+{
+  "title": "The price of keeping a permutation connected",
+  "deck": "Exchange two increasing blocks of equal size. The resulting list shows exactly how much the inversion bound can be strengthened.",
+  "question": "In the list 4, 5, 6, 1, 2, 3, each of the first three entries precedes three smaller ones. Such a pair is called an inversion. Join its entries by an edge. There are nine edges, all between blocks. Deleting any two vertices leaves at least one vertex on each side, so the remaining graph stays connected.\n\nCould any list of six distinct numbers have the same resilience with just eight inversions?",
+  "finding": "No. Suppose a permutation of n entries has an inversion graph that stays connected after deleting any set of fewer than k vertices, with 1 ≤ k < n. It has at least (k + 1)n/2 − k inversions. Exchanging two increasing blocks of k consecutive values gives exactly k² inversions on 2k entries. This makes the subtraction of k optimal.",
+  "idea": "For n > 2k, find k disjoint paths from the smallest k values to the largest k. A path crossing from below a value v to above it must either use v or meet a neighbor of v. Otherwise the crossing pair would occur in increasing order and could never form an inversion.\n\nEach interior path vertex therefore has its two path neighbors plus a neighbor on each other path. Counting the links from the remaining vertices completes the degree estimate.",
+  "scope": "Lean checks the Theorem A constant in Emil Verkama’s Problem 6.1. Its two other constants remain outside this result. The proof uses Juan Pablo Traverso Gianini’s formal work on Menger’s theorem as adapted by The Omega Institute’s trureturing project."
+}

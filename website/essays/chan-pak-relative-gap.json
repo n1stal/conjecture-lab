@@ -1,0 +1,8 @@
+{
+  "title": "How close can a counting ratio get to one?",
+  "deck": "Deleting one job can leave four legal schedules where there were five. No smaller collection of jobs can give that ratio.",
+  "question": "Four jobs must run in a fixed order. A fifth can go anywhere. The free job has five possible slots. Delete the first job in the chain, keeping all surviving order rules, and only four slots remain.\n\nThe ratio of the two schedule counts is 5/4. Chan and Pak asked how small a partially ordered set can realize a prescribed ratio of this kind. Could a more intricate arrangement make ratios near one economical?",
+  "finding": "For every positive integer c, the ratio (c + 1)/c requires at least c + 1 elements. A chain of c jobs and one free job always attains that size. The same lower bound holds if both counts are multiplied by a common factor.",
+  "idea": "Every schedule after deletion offers at least one place to put the missing job back. Suppose some job can come on either side of it. By moving such a job next to the first legal slot, the proof produces a schedule admitting two insertions.\n\nRecording the moved job’s old position lets us recover the original schedule. With n jobs before deletion there are only n − 1 positions to record. So at least one schedule in n − 1 offers a second insertion.",
+  "scope": "Lean checks the sharp minimum and rules out the unrestricted extension of Chan and Pak’s logarithmic size bound. Ghodsi had already proved the bound for ratios kept a fixed distance above one. The examples here approach one."
+}

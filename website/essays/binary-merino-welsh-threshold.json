@@ -1,0 +1,8 @@
+{
+  "title": "The threshold for a binary matroid inequality",
+  "deck": "Repeating a column doubles the choices for a basis that uses it. Across a large matrix this can overturn a proposed counting inequality.",
+  "question": "A binary matroid records which groups of columns of a matrix are independent when arithmetic is modulo two. A basis is a largest independent group. Its Tutte polynomial T records the size and rank of every group, and T(1, 1) counts the bases.\n\nHow large must x be for T(x, 0) times T(0, x) always to reach the square of the basis count? Exclude columns in no basis and columns in every basis.",
+  "finding": "The smallest nonnegative value that always works is about 2.22668, the largest root of x³ = 9(x − 1). For each smaller nonnegative target, a single binary example fails the inequality at that target and every nonnegative value below it.",
+  "idea": "Take the three columns 10, 01 and 11. Any two form a basis. Duplicate every column. Each original pair now gives four bases, making twelve in total. At x = 2 the two axis values are 6 and 46, so this small example still passes.\n\nThe proof averages over much larger binary matrices. Doubling increases the basis count fast enough to outrun both axis values together below the threshold.",
+  "scope": "Beke, Csáji, Csikvári and Pituk asked for the threshold. A prior ProbXiv solution treated x = 2. Lean checks the lower bound through the whole interval. The matching general upper bound comes from Liu and from Chen and Xie."
+}

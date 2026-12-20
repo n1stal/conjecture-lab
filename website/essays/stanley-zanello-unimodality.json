@@ -1,0 +1,8 @@
+{
+  "title": "The one-step exception to a single peak",
+  "deck": "For two centered partition counts, moving the second sequence one step from the start produces a dip in the first three coefficients.",
+  "question": "How many ways can a number be written as a sum of at most k positive parts, each at most A, ignoring order? These counts, starting with the empty sum, are the coefficients of a Gaussian polynomial. They are symmetric around degree kA/2.\n\nTake a second count using at most k − 2 parts, each at most B. Shift its coefficients so that the two centers agree. Subtract the second list from the first. Must the differences be nonnegative and rise to a single peak, allowing ties, before falling?",
+  "finding": "Fix k ≥ 5. Once A is sufficiently large, the answer is yes for every nonnegative integer B that gives a whole-number shift to the right, including zero, with exactly one exception. The shift, half the difference between kA and (k − 2)B, must be different from one.\n\nTake k = 5, A = 4 and B = 6. The degrees are 20 and 18, so the shift is one. The first list starts 1, 1, 2. Subtracting 0, 1, 1 gives 1, 0, 1. The dip rules out unimodality.",
+  "idea": "The proof compares successive differences through the common center. Near the start these are counts of restricted partitions. Farther in, uniform estimates let one threshold work for every allowed B.",
+  "scope": "Lean checks Stanley and Zanello’s asymptotic Conjecture 1.1(iv). They proved k = 5, and Koutschan, Uncu and Wong treated six and seven. The threshold matters. With A = 4 and B = 2 at k = 5, the shift is seven and the coefficients at degrees eight through ten are 10, 9, 10. The separate all-parameter formulation of Reiner and Stanton is outside this result."
+}

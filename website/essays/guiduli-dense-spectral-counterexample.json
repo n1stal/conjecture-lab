@@ -1,0 +1,8 @@
+{
+  "title": "Why a pentagon beats every bipartite competitor",
+  "deck": "Fifteen vertices can support 45 edges in a bipartite graph. They cannot do so while minimizing the adjacency spectral radius.",
+  "question": "Fix the number of vertices and edges of a connected graph. How small can the largest eigenvalue of its adjacency matrix become? Liu and Ning asked whether a minimizing graph must admit the number of colors suggested by the edge count, even for large dense graphs.",
+  "finding": "Replace each vertex of a pentagon with three independent vertices. For every two neighboring triples, draw all nine edges between them. The resulting connected graph has 15 vertices, 45 edges and degree six everywhere. Its largest eigenvalue is six.\n\nThis is the minimum over all graphs with those counts. A bipartite graph can hold up to 56 edges on 15 vertices, yet every bipartite graph with 45 edges has a strictly larger eigenvalue.",
+  "idea": "The average degree is a lower bound for the largest eigenvalue. Equality requires every degree to equal that average. Count a regular bipartite graph’s edges from each side. Each count is the common degree times the size of that side. At positive degree both sides must therefore have equal size. Fifteen vertices cannot split equally.",
+  "scope": "Lean verifies the construction with any positive odd number q of vertices in each part, using the eigenvector and quadratic form characterization. With n = 5q the edge count is n²/5, giving arbitrarily large counterexamples to Liu and Ning’s dense modification. The earlier sparse counterexamples to Barry Guiduli’s original proposal were already known."
+}

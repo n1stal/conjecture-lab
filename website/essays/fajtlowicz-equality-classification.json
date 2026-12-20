@@ -1,0 +1,8 @@
+{
+  "title": "Which graphs meet Fajtlowicz’s bound exactly?",
+  "deck": "The five-cycle and a collection of equal-sized cliques illustrate the two ways equality can occur.",
+  "question": "How many vertices can you pick without picking two neighbors? Call the largest such number α. If a graph has n vertices, maximum degree Δ and largest clique size ω, Fajtlowicz proved that α ≥ 2n/(Δ + ω + 1). A clique is a group whose members are all neighbors.\n\nOn a five-cycle, Δ and ω both equal two. The bound gives 10/5 = 2, exactly the number you can pick.",
+  "finding": "For a nonempty finite graph, equality comes in two forms. One is a disjoint union of cliques of the same size. In the other, each connected component has the same number N of vertices. Reverse adjacency within each component. The resulting graphs have no triangles, every degree equals the same positive integer w, their independence numbers are w and N > 2w. The five-cycle is its own complement up to relabeling.",
+  "idea": "Choose a largest independent set. Group the outside vertices that have just one neighbor in that set by their chosen neighbor. Each group forms a clique. Otherwise two nonadjacent members could replace their shared neighbor and enlarge the set. Equality forces all these cliques, with their chosen neighbors included, to reach size ω. Counting the shared neighbors then rules out three chosen vertices in a connected equality case.",
+  "scope": "Lean checks both directions of the classification asked for by Abiad, Kumar and Pragada. Fajtlowicz discussed extreme cases in 1984. The release lacked the full text, so historical priority is uncertain."
+}

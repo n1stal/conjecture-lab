@@ -45,10 +45,10 @@ test('essay view has its own headlines, sort, search and shareable filters', asy
   const [first] = essays
   const intro = JSON.parse(readFileSync(file(first.id), 'utf8'))
   await page.goto('/catalogue/#entries')
-  const toggle = page.getByRole('button', { name: 'Essays', exact:true })
+  const toggle = page.getByRole('button', { name: 'Reader view', exact:true })
   await toggle.click()
   await expect(toggle).toHaveAttribute('aria-pressed','true')
-  expect(await ids(page)).toEqual(essays.map(e => e.id))
+  expect(await ids(page)).toEqual(entries.map(e => e.id))
   const lead = visible(page).first()
   await expect(lead.locator('h2')).toHaveText(intro.title)
   await expect(lead.locator('.catalogue-abstract')).toHaveText(intro.deck)

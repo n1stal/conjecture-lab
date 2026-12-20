@@ -1,0 +1,8 @@
+{
+  "title": "When a change of bias has a mirror image",
+  "deck": "When optimizing the chance of all ones, exceptional changes at probability p have a reflection at 1 − p.",
+  "question": "Pick one of 111, 100, 010 and 001 with equal chances. Every pair of positions displays 00, 01, 10 and 11 equally often. Yet all three bits are ones a quarter of the time, twice the chance under full independence.\n\nSuppose each of n bits is one with probability p and every group of k bits is independent. How does the best chance of getting all ones change as p varies?",
+  "finding": "The optimization tracks the number of ones. It assigns probabilities to possible counts so that their first k moments match those of n independent trials. A basis lists the counts available to a solution, including n. Listed counts may have zero probability.\n\nAt a transition, the old and new bases both work at the meeting point and each works on its own side. If at least two counts leave the list, the transition is exceptional. Every such interior transition at p has a counterpart at 1 − p.",
+  "idea": "Simply flipping the bits would turn all ones into all zeros. The proof first removes the special count n by weighting each count x by n − x and rescaling. On this smaller grid, x reflects to n − 1 − x. Restoring the endpoint gives a valid basis, and reflection exchanges arrivals with departures.",
+  "scope": "Lean verifies Berend, Ernst, Kontorovich and Kumar’s Conjecture 5.11 for every even k from 2 to n − 1. The basis description draws on Boros and Prékopa. Hermann’s earlier reflection result concerns optimal supports. Whether breakpoints are rational lies outside this proof."
+}

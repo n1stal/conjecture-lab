@@ -1,0 +1,8 @@
+{
+  "title": "How much room does a square grid need?",
+  "deck": "Twenty-five points fit inside a cyclic graph of order 35 with exactly their grid neighbors. Every smaller abelian host fails.",
+  "question": "Arrange the numbers 0 through 34 around a circle. Join each number to the numbers one and six steps away, in both directions. Pick 0 through 4 for the first row, 6 through 10 for the second, and continue until the fifth row runs from 24 to 28.\n\nAmong those 25 points, steps of one give the horizontal edges and steps of six give the vertical edges. The gaps between rows prevent stray links. Could a cleverer arrangement use fewer than 35 points in total?",
+  "finding": "No. The smallest abelian Cayley graph containing an r by r square grid as an induced subgraph has r(r + 2) vertices for every r ≥ 3. A Cayley graph here allows the same set of additive moves at every point of a finite abelian group. Induced means every extra adjacency between grid points is forbidden.",
+  "idea": "For r ≥ 5, suppose there are just four moves. The interior grid points already use all four. This forces the horizontal and vertical steps to be constant throughout the grid. Extend those steps one place beyond each of the four sides. The 4r exterior positions avoid the grid, and each outside point can serve at most two of them. That costs at least 2r more points.\n\nCounting edges handles higher degrees apart from one small case, settled by exhaustive search.",
+  "scope": "Fokam Souop and Bitjoka gave the construction and settled sides three and four. Lean checks the lower bound and matching construction for every side length from five onward, including the remaining 34-point case."
+}

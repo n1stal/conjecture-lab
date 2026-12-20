@@ -1,0 +1,8 @@
+{
+  "title": "Why an odd number of root symmetries means just one",
+  "deck": "A graph’s domination polynomial cannot have a Galois group of order three, five or any other odd number greater than one.",
+  "question": "Count the vertex sets that dominate a graph, meaning every vertex belongs to the set or has a neighbor in it. Put the count for sets of size j in front of xʲ. The Galois group records the symmetries of the roots that preserve arithmetic and fix the rational numbers.\n\nA single edge gives x² + 2x. Its roots are rational, so the only symmetry is the identity. Can a more complicated graph have exactly three symmetries?",
+  "finding": "Cosme-Álvarez and Zenteno’s Question 4 has a negative answer. For every finite simple graph, odd group order forces the group to be trivial.",
+  "idea": "Complex conjugation permutes the roots. Applying it twice brings everything back, so a group of odd order can contain it only if it fixes every root. That makes all the roots real.\n\nThe real-root classification leaves just three possible factors, x, x + 2 and x² + 3x + 1. The quadratic already appears for the path on three vertices. Its roots are (−3 ± √5)/2. Once the image of √5 is chosen, every root is determined. That leaves at most two choices.",
+  "scope": "Cosme-Álvarez and Zenteno proved this consequence assuming Oboudi’s conjecture. The Lean package verifies the needed factorization and the odd-order conclusion unconditionally. The theorem leaves the general question of which even-order groups occur open."
+}

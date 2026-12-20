@@ -1,0 +1,8 @@
+{
+  "title": "How avoiding a ladder forces more inversions",
+  "deck": "In an inversion graph that stays connected after any one deletion, the length of a forbidden ladder determines a sharp lower bound on inversions.",
+  "question": "Read the list 3, 5, 1, 6, 2, 4. Join two entries whenever the larger one comes first. The resulting graph has seven edges, one per inversion. Draw 3, 2, 6 along one rail and 1, 5, 4 along another. The three pairs directly across are joined, giving a ladder.\n\nHow many inversions are necessary if the graph must stay connected after any one vertex is deleted and no ladder with r rungs may appear as an induced subgraph? An induced ladder has exactly its rails and rungs among the chosen vertices.",
+  "finding": "For r ≥ 3 and n ≥ 3 entries, the inversion count is at least n times (3r − 2)/(2r − 2), minus 3. For r = 4 the six-entry example meets the bound. So does a twelve-entry construction with 17 inversions. Equality occurs at every positive multiple of 2(r − 1).",
+  "idea": "Build the graph from a triangle or square. Some steps add two vertices for just three inversions by extending a ladder. Even an intervening single vertex with two earlier neighbors can leave the ladder ready for another extension. Tracking its surviving rungs limits how often the construction can use these economical steps.",
+  "scope": "Emil Verkama suggested longer ladders. The Omega Institute’s trureturing project proved the three-rung case and supplied geometry reused here. Lean checks the arbitrary-length extension and its equality examples."
+}

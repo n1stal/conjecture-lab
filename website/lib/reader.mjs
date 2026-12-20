@@ -347,8 +347,8 @@ export function readerPage(entry, corpus) {
   </article>${readingRoom(entry,title,statusLabel)}`
   return {
     path, title, description, body, entry, className: 'reader', reviewLabel: statusLabel,
-    styles: ['reader', ...(entry.notes ? ['folio'] : []), ...(hasFigure ? ['figures'] : [])],
-    scripts: ['reader', ...(entry.notes ? ['folio'] : []), ...(hasFigure ? ['figures'] : [])],
+    styles: ['reader', ...(entry.renderer ? ['folio'] : []), ...(hasFigure ? ['figures'] : [])],
+    scripts: ['reader', ...(entry.renderer ? ['folio'] : []), ...(hasFigure ? ['figures'] : [])],
     structured: {
       '@type': 'ScholarlyArticle', headline: entry.title, alternativeHeadline: title,
       description, abstract: entry.statement, datePublished: entry.date, inLanguage: 'en',

@@ -1,0 +1,8 @@
+{
+  "title": "Two different paths to the same polynomial",
+  "deck": "Two lattice path matroids each allow 132 routes. Even a table recording the rank of every size of subset fails to distinguish them.",
+  "question": "Walk six steps east and four north in any order, staying between two boundary paths. Record the positions of the four north steps. Each allowed choice is a basis of a lattice path matroid.\n\nBonin asked whether the Tutte polynomial identifies the matroid up to relabeling when the boundaries have no mixed pair. This condition excludes an upper east-to-north turn strictly above and left of a lower north-to-east turn.",
+  "finding": "Two connected examples on ten positions have identical Tutte polynomials and different independence structures. The first has no mixed pair. Its upper turn is at (2, 2). The lower turns are at (2, 1) and (5, 3). Neither meets both strict comparisons.",
+  "idea": "The rank of a set of positions is the most that can appear together in an allowed basis. Sort all 1,024 subsets by size and rank. The two tables agree completely. For example, among four-element sets both have 132 bases, 77 sets of rank three and one of rank two.\n\nIn the second example every pair among positions 1, 2 and 3 can occur together. All three have rank two, and adding any outside position raises the rank. The first example has no triple with these properties.",
+  "scope": "Lean checks both matroids, polynomial equality and the absence of an isomorphism. Bonin and de Mier’s theorem on uniqueness from the richer configuration data stands. No minimal size for this counterexample is claimed."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Three coefficients that break log-concavity",
+  "deck": "In a rank-four matroid with more than a trillion elements the square of the coefficient of t² falls below the product of its neighbors.",
+  "question": "A matroid assigns a rank to each subset, the largest size of an independent selection inside it. Choose two subsets, the first contained in the second, allowing equality. Add up how far their ranks fall short of full rank. Use this sum as the exponent of t. Give the term a minus sign when the two sizes add to an odd number.\n\nFor one independent element the three choices give t² − t + 1. Its middle coefficient squared equals the product of its neighbors. Must that square always be at least as large?",
+  "finding": "For the second diagonal chain characteristic polynomial, the answer is no. In a particular rank-four matroid the coefficients c₁, c₂ and c₃ of t, t² and t³ satisfy c₂² < c₁c₃. This violates the proposed log-concavity inequality.",
+  "idea": "The construction uses points with four coordinates modulo 1,019 and additional points labeled by two coordinates. Certain planes acquire an extra labeled point.\n\nCounting every pair of subsets is impractical. Instead, the proof groups them by which points, lines and planes they span. Counting how these objects lie inside each other gives bounds on the three coefficients. After canceling common factors, the decisive comparison is just 1,019 > 900.",
+  "scope": "Lean verifies the counterexample to Lazzaro, Wakefield and Weiss’s Conjecture 4.7 using the original nested-subset polynomial. The construction adapts a method of Bérczi, Coron, Eur and Li, whose earlier chain polynomial counts different objects."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "The cost of losing one measurement axis",
+  "deck": "Three measurement settings suffice for some graph states even when restricting each site to two axes would require arbitrarily many settings.",
+  "question": "A graph state places a qubit at each vertex. To test it, choose one of the Pauli axes X, Y and Z at each site. A single such setting can test several of the state’s defining symmetries together. A cover supplies enough tests to generate them all.\n\nSuppose each site may use only two axes across the whole experiment. The allowed pair can vary from site to site. Dangniam, Han and Zhu asked whether this restriction changes the smallest cover.",
+  "finding": "For any target k there is a graph with unrestricted cover number three whose restricted cover number exceeds k. For k = 3 the counting argument gives a graph with nine billion vertices. It establishes existence at that size and leaves the smallest example undetermined.",
+  "idea": "Split the symmetries into three equal blocks. In suitable local coordinates, measuring everyone along a single axis covers its corresponding block.\n\nImagine a setting that uses X at more than two thirds of the sites, a second that does the same for Y and a third for Z. The three exceptional sets together cover fewer than all sites, leaving at least one site where all three axes appear. That violates the two-axis rule. A counting argument arranges that the remaining options reveal too little of one block, even after k settings.",
+  "scope": "Lean verifies the unbounded separation for finite graphs. Allowing sites to sit out a measurement preserves the result. The hosted check passed. The release makes no claim to a smallest graph or exhaustive historical priority."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "A weighted triangle invisible to every spectrum",
+  "deck": "Three nonzero edge weights make every weighted transposition matrix square to zero. A different graph invariant still sees the triangle.",
+  "question": "A swap of two vertices can be represented by a matrix. Multiply that matrix by the weight of the edge joining those vertices, then sum over all edges. The coefficients of its characteristic polynomial stay unchanged when you rename the vertices.\n\nBoris Shapiro asked whether selected spectral data and the total edge weight could form a system of parameters. This would let a fixed finite list of auxiliary invariants express every graph invariant using polynomial coefficients in those data.",
+  "finding": "Even taking every finite-dimensional matrix representation of the permutation group fails for every n ≥ 3 over any characteristic-zero field.",
+  "idea": "Work over an algebraic closure. On one triangle put the weights 1, w and w², where w is a cube root of one different from one. Set all other weights to zero. The weights sum to zero. Their cubes sum to three.\n\nIn the square of the weighted sum of swaps, the products are either the identity or one of the two ways to rotate the triangle. For each of these three possibilities the coefficients add to 1 + w + w² = 0. So every resulting matrix has square zero and all its eigenvalues are zero.\n\nScaling by u changes the sum of the cubed weights to 3u³ while all the spectral tests stay fixed. This rules out the proposed finite description.",
+  "scope": "Lean checks the weighted parameter question in Section 11, Problem 2, including every subfamily of the spectral data. Shapiro’s alternative question about distinguishing unweighted trees remains open in this record."
+}

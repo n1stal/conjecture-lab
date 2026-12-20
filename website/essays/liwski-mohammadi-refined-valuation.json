@@ -1,0 +1,8 @@
+{
+  "title": "One wrong rank that three rules leave intact",
+  "deck": "Five prescribed dependencies force two elements to have rank one together. A proposed refinement still assigns them rank two.",
+  "question": "A matroid specifies which sets of elements are independent. A circuit is dependent, yet every proper subset is independent. Suppose we prescribe five circuits on six letters. Write uab for the set containing u, a and b. The five circuits are uab, vab, ucd, vcd and abcd.\n\nCan we detect when one matroid allows every independent set permitted by any other matroid with these circuits?",
+  "finding": "In this example there is a unique greatest matroid under inclusion of independent sets. The proposed numerical test nevertheless fails. Its initial scores differ from that matroid’s ranks on just one set, uv, and none of the three refinement rules changes any score.",
+  "idea": "Rank counts the largest independent selection. For two sets, the sum of their ranks must be at least the rank of their union plus the rank of their intersection. This is submodularity.\n\nTake uvab and uvcd. Each has rank two because its defining triples already share an independent pair. Their union has rank three and the common pair uv has rank one. The proposed scores give the common pair two instead. Submodularity would require 2 + 2 to reach 3 + 2.",
+  "scope": "Lean checks the greatest matroid and failure for every refined output. This refutes the converse in Liwski and Mohammadi’s Conjecture 6.11. Their earlier example addressed Jackson and Tanigawa’s original criterion. The five circuits here include a four-element set, leaving the triples-only case separate."
+}

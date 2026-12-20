@@ -1,0 +1,8 @@
+{
+  "title": "What two collections lose in common",
+  "deck": "Two families of sets each admit a consistent order. Their intersection loses that property, even on just three elements.",
+  "question": "On a set of three letters, keep each singleton and the full set ABC. In one collection also keep AB. In another keep BC. These are building sets. On a Boolean lattice, this means keeping all singletons and the union of any two members that overlap.\n\nEach collection is complete. There is an order of the letters in which every nonempty initial segment of every member is present. Use A, B, C for the first collection and C, B, A for the second.",
+  "finding": "Their intersection loses both pairs. Whatever order we try, ABC needs a two-letter initial segment. So completeness can fail under intersection. On four letters it can also fail when taking the smallest building set containing two given ones. Even among complete collections there need be no least common enlargement.",
+  "idea": "A second condition, called flag, tests any group of at least two members with none containing another. When their union belongs to the collection, the union of some pair must also belong. Our two original collections pass. Their intersection fails on the three singletons.\n\nFor this condition, taking the smallest common enlargement always works. The proof breaks each member into maximal pieces from the original collections and tracks which pieces can be joined.",
+  "scope": "Lean checks these answers to Coron, Ferroni and Li’s sublattice question. The positive flag result covers every finite lattice. Earlier work of Backman and Danner describes the ambient lattice. Further convex geometry questions remain separate."
+}

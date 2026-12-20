@@ -1,0 +1,8 @@
+{
+  "title": "What do three copies of −1 count?",
+  "deck": "Two coordinate axes split the plane into four regions and nine faces in all. A third step in a polynomial count gives sixteen choices.",
+  "question": "Draw the two coordinate axes. Their faces are the four open quadrants, four open rays and the origin. A point’s signs in the two coordinates tell us exactly which face contains it.\n\nGary Lazzaro, Max Wakefield and Jason Weiss asked for a geometric meaning of their chain characteristic polynomial when every variable is set to −1. With one variable the answer, up to sign, counts open regions. With two it counts all faces.",
+  "finding": "For three variables choose a face. Keep only the hyperplanes containing it. Then choose a region cut out by the remaining hyperplanes in the original space.\n\nA quadrant keeps neither axis, giving one choice of region. A ray keeps one axis, giving two. The origin keeps both, giving four. Altogether this gives 4 × 1 + 4 × 2 + 4 = 16.",
+  "idea": "For k variables each choice of a face uses up two steps. Repeat using the hyperplanes containing that face. If one step remains, choose a region avoiding the current hyperplanes. At zero steps the process ends with a single empty choice.\n\nThe polynomial sums over nested subsets. Alternating signs cancel all terms except those corresponding to the surviving face choices.",
+  "scope": "Lean checks the formula for every finite matroid represented by real vectors. For rank r the evaluation equals the count multiplied by −1 when kr is odd, and the count itself otherwise. This answers Problem 4.1 on the all-minus-one evaluation, extending the classical chamber and face counts of Zaslavsky."
+}

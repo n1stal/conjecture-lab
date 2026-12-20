@@ -1,0 +1,8 @@
+{
+  "title": "A matching problem hidden in a graph bound",
+  "deck": "Recognizing when a quadratic estimate is exact already captures three-dimensional matching on graphs with six neighbors per vertex.",
+  "question": "An independent set contains no two adjacent vertices. A quadratic optimization gives an upper bound on the size of the largest such set. Cardoso asked how hard it is to recognize Q-graphs, the graphs where this bound is exact.",
+  "finding": "Start with three lists of N items. Each allowed triple takes one item from each list. Every item occurs three times and distinct triples share at most one item. Make a vertex for each triple and join two vertices if their triples overlap. Each vertex has six neighbors. The least adjacency eigenvalue is −3 and the quadratic bound is N. The bound is exact precisely when disjoint triples cover every item.",
+  "idea": "For example, use the nine triples (i, j, i + j) with entries taken modulo three. The triples (0, 0, 0), (1, 1, 2) and (2, 2, 1) cover each list once. Their vertices form an independent set of size three.\n\nFor arbitrary lists, put weight one third on every triple. Each item sees total weight one. The quadratic score equals N minus a sum of squared deviations from these target totals, so the weights attain N.",
+  "scope": "Lean checks this reduction and the graph parameters. The written NP-completeness argument also uses a certificate for recognition and the matching hardness theorem of Döcker, Dorn, Van Santvliet and Willger. The complexity argument uses those additional ingredients outside the Lean proof."
+}

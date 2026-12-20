@@ -1,0 +1,8 @@
+{
+  "title": "How adjacency rank bounds the Randić index",
+  "deck": "A nonzero determinant singles out edges in a graph. Counting their weights gives a lower bound for the sum over all edges.",
+  "question": "Give every edge a weight equal to one divided by the square root of the product of its endpoints’ degrees. Edges between busy vertices then count less. The sum of these weights is the Randić index R.\n\nThe adjacency matrix records each vertex’s neighbors in a row of zeros and ones. Its rank r counts how many rows are linearly independent. Can a graph have many independent rows while keeping R small?",
+  "finding": "For a connected simple graph on at least two vertices, R is at least 1 + (3/2)(√r − √2). For a triangle each degree is two, so each edge contributes one half and R = 1.5. The adjacency matrix has determinant 2, hence rank three. The bound gives about 1.477.",
+  "idea": "Choose r vertices whose adjacency rows and corresponding columns form an invertible square matrix. Its determinant must contain a nonzero product. In that product each vertex points to a neighbor and receives exactly one arrow. A triangle can use a directed circuit of three arrows, even though no collection of disjoint edges covers all three vertices.\n\nThe proof counts these contributions in the sum over both edge directions and bounds the rest using the largest degree. Exact integer checks handle the smaller graph sizes.",
+  "scope": "Lean verifies the rank clause of Tristan Cazenave’s Conjecture 6(iv). Its edge-count clause follows from earlier work of Elphick and Wocjan. Mechanical verification passed. The editorial service failed, leaving no editorial verdict."
+}

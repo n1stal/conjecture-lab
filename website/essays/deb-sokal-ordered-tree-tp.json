@@ -1,0 +1,8 @@
+{
+  "title": "Tree counts that survive a reversal",
+  "deck": "A triangle counts ordered trees by their leaves and branching points. Its determinants stay nonnegative even after each row is reversed.",
+  "question": "Draw a rooted tree with three labeled leaves. Every branching point has at least two children and their order matters. A single branching point gives six ways to order the leaves. With two branching points there are twelve trees, since the extra branch can go on either side.\n\nArrange the counts into a triangle. Row n counts trees with n + 1 leaves, column k those with k branching points. What happens when we select equally many rows and columns and take the determinant?",
+  "finding": "Every such determinant with the indices in increasing order is nonnegative. Reverse each row from column zero through column n and fill the remaining positions with zeros. The same conclusion holds for this second triangle.",
+  "idea": "For three and four leaves, the counts in columns one and two are 6, 12 and 24, 120. The determinant is 6 × 120 − 12 × 24 = 432.\n\nA useful operation is to add a row to the next row. Each affected determinant becomes a sum of two determinants. The second vanishes if it repeats a row. Repeated additions, together with positive rescalings, build the required arrays from simpler ones.",
+  "scope": "Deb and Sokal supplied the tree formula. Lean verifies all finite minors of both arrays in Conjecture 4.17(a) and (b). Part (c), on the coefficients of Hankel determinants formed from row polynomials, remains separate."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "A degree budget for total domination",
+  "deck": "The smallest degrees in a connected graph bound the number of vertices needed to give everyone a chosen neighbor.",
+  "question": "Choose vertices so that every vertex has a neighbor among them. Even a chosen vertex needs another chosen vertex next door. The smallest possible number is the total domination number.\n\nFor a different count, list all degrees from smallest to largest. Add them until the next would take the sum above the number of edges. The number that fit is the annihilation number a.",
+  "finding": "For every finite connected simple graph with at least two vertices, a + 1 choices suffice for total domination. On a five-cycle, all degrees are two and the budget is five, so a = 2. Two adjacent choices miss the opposite vertex. Two nonadjacent choices leave each other without a chosen neighbor. Three consecutive vertices work.",
+  "idea": "The first degree beyond the budget determines the argument. If it is at least three, an estimate that accounts for degrees above that cutoff gives the stronger bound a. If it is two, the proof groups vertices by distance from a root, alternating colors every two layers. Adding neighbors where a color is missing repairs the two candidate sets. One is small enough.",
+  "scope": "Desormeaux, Haynes and Henning posed the general bound. Trees were known, and Jakovac covered minimum degree two or higher. Lean also verifies Graffiti.pc 298 and 299, covering four-cycles and a bound using the count of degree-two vertices. Any cycle of length divisible by four suffices to remove the extra one."
+}

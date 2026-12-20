@@ -1,0 +1,8 @@
+{
+  "title": "Five subsets and an inverse with no fractions",
+  "deck": "An inclusion table made entirely of zeros and ones can recover integer coefficients exactly. The number of available positions matters.",
+  "question": "Mark two positions from 1 through 5, with a rule that at most half the positions in any initial segment may be marked. The five possible pairs are 24, 25, 34, 35 and 45, where 24 means positions 2 and 4.\n\nMake these the columns of a table. For rows take sets of at most two positions obeying the same rule from both ends. They are the empty set, the singletons 2, 3 and 4, and the pair 24. Write one if the row is contained in the column, zero otherwise.",
+  "finding": "This five-by-five table has determinant one in the displayed order. Its inverse has integer entries. More generally, for sets of size k in n positions the square inclusion matrix has an integer inverse whenever n ≥ 3k − 1.\n\nThe threshold is sharp for the row count when n ≥ 2k. At n = 4 and k = 2 the columns are 24 and 34, but there are three rows.",
+  "idea": "Read a string of zeros and ones from left to right. An opponent chooses the bits at a prescribed set of positions. Can you choose the rest to finish with exactly k marks while respecting the initial-segment rule? At or above the threshold, the winning sets of opponent positions are precisely the allowed rows. Their containment tests give an integer basis.",
+  "scope": "Lean checks Conjecture E.3 of Ducey, Engelthaler, Gathje, Jones, Pfaff and Plute. With different row and column bounds i and j satisfying 3i, 3j ≤ n + 1, the table has full possible rank. Every integer vector in its rational row span is an integer combination of its rows."
+}

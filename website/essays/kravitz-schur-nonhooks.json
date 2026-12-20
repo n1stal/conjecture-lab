@@ -1,0 +1,8 @@
+{
+  "title": "Which diagrams always get a nonnegative coefficient?",
+  "deck": "The first shape containing a two-by-two square already gives a negative Schur coefficient on a four-vertex star.",
+  "question": "Color a graph so that neighbors have different colors. Give each color a variable, multiply the variables on the vertices, then add over all proper colorings. This gives the chromatic symmetric function.\n\nOne way to expand that function uses Schur functions, indexed by diagrams whose row lengths form a partition. A hook is a diagram in which every row after the first has length one. Noah Kravitz asked which other shapes can receive negative coefficients.",
+  "finding": "Every non-hook shape does for some graph. The graph can have exactly as many vertices as there are cells and exactly as many parts as there are rows. Vertices in different parts are joined, and vertices in the same part are never joined.",
+  "idea": "Take the partition (2, 2). The proof’s construction gives parts of sizes 3 and 1, a star. With two colors x and y the center must differ from all three leaves. This gives x³y + xy³.\n\nThe Schur coefficient for (2, 2) is the coefficient of x³y² after multiplying by x − y. It is −1. In general the proof chooses part sizes by minimizing a sum of squares. In the corresponding determinant expansion every contributing permutation has negative sign.",
+  "scope": "Lean checks the negative witness for each non-hook partition. Ryan Kaliszewski had already proved nonnegativity for every hook. Together the results show that only hooks have universally nonnegative Schur coefficients. Kravitz’s own classification concerns a different expansion, in the elementary symmetric functions."
+}

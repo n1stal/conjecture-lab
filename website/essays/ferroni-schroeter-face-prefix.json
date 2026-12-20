@@ -1,0 +1,8 @@
+{
+  "title": "How many face counts determine all the others?",
+  "deck": "Two connected matroids can agree on the number of vertices, edges and as many further face counts as you choose, then diverge.",
+  "question": "Divide nine objects into groups of sizes 2, 2 and 5. Pick two objects from different groups. There are 4 + 10 + 10 = 24 choices. Changing the group sizes to 1, 4 and 4 also gives 24.\n\nEach permitted pair is a basis of a rank-two matroid. Mark the chosen objects with ones and the rest with zeros. The convex hull of these vectors is the base polytope. Both examples have 24 vertices. They have 114 and 108 edges respectively.",
+  "finding": "Luis Ferroni and Benjamin Schröter asked whether a long enough list of initial face counts determines the rest. No fixed list length suffices. For every c there are connected matroids with equal rank and equal ground size whose face counts agree in dimensions zero through c − 1 and differ at a later dimension.",
+  "idea": "Allow more groups and take one object from every group except one. Record the face counts as coefficients of a polynomial. Choose group sizes that are powers of two, then vary how often each size occurs.\n\nMatching the first c coefficients can be arranged with fewer linear equations than unknowns. A second calculation, after shifting the polynomial variable, detects the first group size with different multiplicities. This guarantees that some later face count changes.",
+  "scope": "Lean checks connectedness, affine dimension and the counts of actual geometric faces. Ferroni and Schröter already had examples agreeing through four entries and a positive result for sparse paving matroids. Their separate log-concavity question is outside this proof."
+}

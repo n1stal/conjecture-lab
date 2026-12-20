@@ -1,0 +1,8 @@
+{
+  "title": "Why long odd cycles give the constant π²",
+  "deck": "Among regular graphs with no short odd cycle, a plain cycle already reaches the sharp leading term.",
+  "question": "In a d-regular graph every vertex has d neighbors. Its smallest adjacency eigenvalue λ cannot be less than −d. A bipartite graph reaches −d, since opposite signs on its two parts cancel across every edge. How far above −d can λ be if every odd cycle has length at least g?",
+  "finding": "Add d to λ and divide by the number of vertices. Take the supremum over all finite nonempty regular graphs meeting the cycle condition. As g grows through odd integers, that supremum multiplied by g³ tends to π².\n\nFor the cycle of length g itself, the scaled value is g²(2 − 2 cos(π/g)). At g = 5 it is about 9.55. At g = 101 it is about 9.869.",
+  "idea": "If the graph has an odd cycle, choose a shortest one. From each of its vertices spread a signal whose sign alternates with distance and whose size falls by one at each layer until it vanishes. The two signals at the ends of any edge then sum to at most one in absolute value for each starting vertex.\n\nCombining these signals with carefully rotated complex phases keeps the edge sums small while retaining a large signal around the cycle. This controls the smallest eigenvalue.",
+  "scope": "Chen Wang supplied the distance signals, the cycle examples and an upper constant of 12. Lean checks the matching sharp limit for regular graphs. The irregular graph and abstract moment questions are separate."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "A single rise and fall in a random graph",
+  "deck": "Count independent sets by size. As the graph grows, the probability of a dip followed by another rise goes to zero.",
+  "question": "Take n labeled vertices and flip a fair coin independently for each possible edge. Let Xₖ count the ways to choose k vertices with no edges between them. These counts, starting with the empty set, are the coefficients of the independence polynomial.\n\nWith eight vertices there are 28 possible pairs. Each has probability one half of being independent, giving an average of 14. For triples, all three edges must be missing, so the average is 56/8 = 7.",
+  "finding": "Makowsky and Rakita asked about the counts in a single random graph. With probability tending to one, they increase and then decrease, allowing ties. This includes the zeros after the largest independent sets.",
+  "idea": "For small sizes the counts stay close to their averages with high probability. To control the error, compare two sets and count the missing edges they require in common. The ratio between successive averages drops by more than half at each step. That leaves at most one comparison near the peak whose direction is uncertain.\n\nFarther out, count ways to add a vertex to an independent set. A large set typically has few possible extensions, while each larger set can lose any member. Counting both ways forces the tail downward.",
+  "scope": "Lean verifies the probability limit and a quantitative bound on failure. Galvin studied random bipartite graphs and Heilman studied a sparse model. The present theorem concerns edge probability one half. It gives no claim of log-concavity or real roots."
+}

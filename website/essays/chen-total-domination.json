@@ -1,0 +1,8 @@
+{
+  "title": "Finding neighbors when edges flip within degree classes",
+  "deck": "Flipping edges only inside groups of equal degree changes who can cover whom. Each group adds at most two to the combined allowance.",
+  "question": "Select vertices so that every vertex has a selected neighbor. Even a selected vertex needs another selected vertex next to it. The fewest selections needed is the total domination number.\n\nOn a four-cycle, two neighboring vertices suffice. All degrees are equal, so flipping every pair of equal-degree vertices leaves two disjoint edges. Each endpoint now needs its only neighbor selected. That costs four vertices, giving a combined total of six.",
+  "finding": "The δ-complement reverses adjacency between distinct vertices of the same original degree. Pairs with different degrees stay as they were. If neither graph has an isolated vertex, the two total domination numbers sum to at most n + 2k, where n is the vertex count and k the number of distinct original degrees. The four-cycle reaches 4 + 2.",
+  "idea": "Group vertices by degree. A group of size r can be covered in both graphs for at most r + 2 selections in total. The delicate case occurs when a vertex has no neighbor inside its group. It can still use an outside neighbor. In the other graph it touches everyone else in its group, so two selections cover that whole group when r ≥ 2.\n\nTake the union of each graph’s selections. Even the helpers chosen outside their groups receive coverage.",
+  "scope": "Lean verifies Pinhe Chen’s Conjecture 4. Chen had shown sharpness and handled groups free of internal isolates. The proof also derives the ordinary complement bound of Cockayne, Dawes and Hedetniemi used for those groups."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Two diamonds joined by a four-edge path",
+  "deck": "An eleven-vertex graph separates two eigenvalues by just enough to overturn a proposed universal bound.",
+  "question": "Draw a diamond by joining every pair of four vertices except one. The two vertices of the missing edge are its tips. Draw a second diamond. Connect one tip from each by a path with three new vertices, giving four edges along the path.\n\nThis connected graph has eleven vertices and fourteen edges. How do the eigenvalues of its adjacency matrix A compare with those of the Laplacian, the diagonal matrix of degrees minus A?",
+  "finding": "Tristan Cazenave’s Conjecture 2 predicts that the second-largest adjacency eigenvalue is at most the largest Laplacian eigenvalue minus two. On the two diamonds the former exceeds 21/8. The latter, before subtracting two, is at most 37/8. Since 37/8 − 2 equals 21/8, the proposed inequality fails.",
+  "idea": "The Lean proof locates an adjacency eigenvalue strictly between 21/8 and 8/3, and another strictly between 8/3 and 11/4. It does this by checking signs of two polynomials and constructing eigenvectors from their roots. Two distinct eigenvalues above the dividing line suffice.\n\nFor the Laplacian, a sum of squares shows that the largest eigenvalue cannot exceed 37/8. Both tests use exact arithmetic.",
+  "scope": "Lean verifies the eleven-vertex counterexample. The written argument extends the construction to paths with any number of internal vertices from three onward. The release makes no claim that eleven is the smallest possible order."
+}

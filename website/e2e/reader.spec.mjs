@@ -9,6 +9,30 @@ const url='/results/'+id+'/'
 const index=paperContents(id,readFileSync(new URL('../..'+pdf,import.meta.url)))
 
 test.use({ reducedMotion:'reduce' })
+test('a proof without a PDF links from the essay to pinned source lines', async({page})=>{
+  const requests=[]
+  page.on('request',req=>{
+    if (/\/assets\/(?:pdf|folio)|\.pdf$/.test(req.url())) requests.push(req.url())
+  })
+  await page.setViewportSize({width:320,height:627})
+  await page.goto('/results/douai-global-minimizer/#passages')
+  const guide=page.locator('#passages')
+  await expect(guide).toBeInViewport()
+  await expect(page.locator('.folio')).toHaveCount(0)
+  await expect(page.locator('#question')).toContainText('h-star')
+  await expect(page.locator('#statement')).toContainText('Sylvester simplex')
+  const item=guide.locator('.guide-item').first()
+  const href=await item.locator('a').first().getAttribute('href')
+  expect(href).toMatch(/^https:\/\/github.com\/n1stal\/conjecture-lab\/blob\/[a-f0-9]{40}\/PalomarPackages\/DouaiMinimizer\/.*#L\d+-L\d+$/)
+  await item.locator('summary').click()
+  await expect(item.locator('details a').first()).toHaveAttribute('href',href)
+  await expect(item.locator('details a').first()).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321)
+  const findings=await new AxeBuilder({page}).include('#passages').analyze()
+  expect(findings.violations).toEqual([])
+  expect(requests).toEqual([])
+})
+
 test('the paper outline names real PDF pages and remains legible at large type',async({page})=>{
   await page.goto(url+'#paper')
   await page.evaluate(()=>document.fonts.ready)

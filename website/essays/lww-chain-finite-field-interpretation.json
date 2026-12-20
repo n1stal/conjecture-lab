@@ -1,0 +1,8 @@
+{
+  "title": "Count the zeros at the end",
+  "deck": "Over a finite field, a simple parity test turns an alternating polynomial sum into a count of ordered tuples.",
+  "question": "Write two binary digits in order. Keep the pair if its final run of zeros has even length, counting a run of length zero as even. The pairs 01 and 11 end in a one, so both qualify. The pair 00 qualifies too. Only 10 fails.\n\nThis is a two-step example of a counting rule for the chain characteristic polynomial. Lazzaro, Wakefield and Weiss asked what this polynomial counts when every variable is set to the size of a finite field.",
+  "finding": "Represent a matroid by vectors over the field. Choose an ordered list of linear functions on their span, one for each variable. Apply the functions in order to a vector and count how many consecutive zeros occur at the end. Repeat for every representing vector.\n\nThe polynomial evaluation counts exactly the lists that pass the even-run test for every vector. With one nonzero vector spanning a binary line, each function is determined by one bit, giving the three pairs above.",
+  "idea": "The polynomial sums over nested subsets. Once an element enters a subset, it stays through the last step. If its vector has a final run of length two, the possible lengths of membership are zero, one and two. The signs add to 1 − 1 + 1 = 1. An odd run gives zero by cancellation. The contributions multiply across elements.",
+  "scope": "Lean checks Problem 4.3 for every finite-field representation and every list length, including zero. The one-step case is the classical count of points avoiding hyperplanes. The authors’ coupled coloring and flow interpretations for graphs are prior results."
+}

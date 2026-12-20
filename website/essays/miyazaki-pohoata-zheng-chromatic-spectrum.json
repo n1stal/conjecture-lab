@@ -1,0 +1,8 @@
+{
+  "title": "How many values can a coloring polynomial take at −1?",
+  "deck": "As the number of vertices grows, the number of distinct evaluations eventually exceeds every fixed exponential.",
+  "question": "For a graph G, the chromatic polynomial P counts proper colorings with a given number of colors. It makes sense to put −1 into that polynomial even though there is no palette of that size. How many different answers occur among all graphs on n vertices?",
+  "finding": "Miyazaki, Pohoata and Zheng proved an exponential lower bound and asked whether growth at −1 is faster still. It is. For each fixed negative integer, the number of distinct answers is at least n^(n/240) for every sufficiently large n.",
+  "idea": "Take an edge as a core and add another pair of adjacent vertices. Connect each new vertex to one endpoint of the core. Choose the same endpoint twice and the polynomial gives 12 at −1. Choose opposite endpoints and it gives 14.\n\nThe larger construction starts with a clique, where every pair of vertices is adjacent. Many new pairs can attach to that same clique. Once the clique is colored, the choices for different pairs are independent. Each pair contributes a factor. Choosing these factors from disjoint lists of primes makes the product remember every choice. Extra isolated vertices fill the remaining places without merging values.",
+  "scope": "Lean checks distinct polynomial values and both growth statements. The proof allows arbitrary simple graphs. The original authors’ planar lower bound was exponential. Their separate conjecture about spanning trees lies outside the result."
+}

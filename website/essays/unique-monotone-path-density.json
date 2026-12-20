@@ -1,0 +1,8 @@
+{
+  "title": "An extra edge beyond the binary count",
+  "deck": "An 18-vertex graph fits 36 edges while allowing at most one nondecreasing route for each ordered pair of vertices.",
+  "question": "Put a number on each edge of a graph. A route may visit each vertex at most once, and its edge labels must never decrease. For each ordered pair of vertices, allow at most one such route. How many edges can fit?\n\nMehrabian, Mitsche and Prałat constructed examples by counting the ones in the binary expansions of the integers from zero to n − 1. They asked whether that count gives the maximum.",
+  "finding": "For 18 vertices their count is 35. The numbers 0 through 15 contribute eight ones in each of four positions. The last two numbers, 16 and 17, add three. Yet a graph with 36 edges meets the rule.",
+  "idea": "Make two rows of nine vertices, numbered 0 through 8 in each row. From each top vertex, connect to the bottom row by shifts 0, 1, 3 and 7, wrapping around modulo nine. Label these matchings 0, 1, 2 and 3.\n\nA repeated label would immediately retrace an edge. Starting anywhere, the sixteen increasing lists, including the empty one, all reach different destinations. Each new matching takes the earlier destinations to a disjoint range of positions.",
+  "scope": "Lean checks the example and a gap of at least n/18 at every size n = 18 × 2ᵗ for nonnegative integers t. This refutes the proposed formula while leaving the exact maximum undetermined. The known upper bound of half n log₂ n still applies."
+}

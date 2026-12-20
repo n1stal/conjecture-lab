@@ -1,0 +1,8 @@
+{
+  "title": "How many zeros can fit below one half?",
+  "deck": "A polynomial that counts ordered labelings can have any prescribed number of distinct simple roots between zero and one.",
+  "question": "Take a partially ordered set with one bottom element and four others above it, unrelated to each other. Assign labels from 1 to t so that moving upward never decreases a label. If the bottom label leaves j choices for each upper element, there are j^4 ways to finish.\n\nAdding over the bottom label gives the sum of fourth powers from 1 to t. As a polynomial, it has a factor 3t² + 3t − 1. Its only root between zero and one is about 0.26376.",
+  "finding": "Ferroni, Morales and Panova asked which counts of roots in this open interval can occur for a finite poset. Every nonnegative integer k occurs, even if all k roots must be distinct and simple. For any prescribed a between zero and one half, they can all be placed strictly between a and one half.",
+  "idea": "Larger stars of the same kind give sums of higher powers. For carefully chosen exponents the polynomial has exactly one root in the interval, closer to one half than any previous choice. Strict convexity on the first half helps prove uniqueness and a nonzero derivative there.\n\nTake a disjoint union of k such stars. Their labels can be chosen independently, so their counting polynomials multiply. Each selected root occurs just once. A single element gives the zero-root-count case.",
+  "scope": "Lean checks the unrestricted question in Section 8.6. The construction imposes neither connectedness nor a negative linear coefficient. The argument draws on classical sums of powers and Bernoulli polynomial theory, including earlier work by Inkeri, Leeming and Delange."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Why an odd cycle adds one extra term",
+  "deck": "A pentagon has five ways to choose a pair of neighbors and five ways to cover four vertices with disjoint edges. Where does z³ come from?",
+  "question": "Choose some vertices of a cycle and pair them off along its edges. Count each possible vertex set once, giving it a weight z for every pair. On a pentagon this gives 1 + 5z + 5z². The empty choice contributes one, every edge gives a pair, and omitting any one vertex leaves a path that can be paired completely.\n\nRobert Davis and Florian Kohl compared this count with a geometric one. Take the convex hull of the binary vectors for the empty set, each vertex and each edge. This is the stable set polytope of the cycle’s complement.",
+  "finding": "Count integer points in successive dilations of that polytope. The numerator of the resulting series, called h-star, is 1 + 5z + 5z² + z³ for the pentagon. For every odd cycle of length N ≥ 5 the only extra term has coefficient one and degree (N + 1)/2.",
+  "idea": "To build the vector of five ones, give each edge weight one half. Each vertex receives two halves. The total cost is 5/2, so the first integer dilation that can hold this vector is three. No smaller cost works because one edge covers at most two vertices.\n\nThe proof turns this observation into a count. A cyclic recurrence separates all lattice points into integer and half-integer cases. The integer cases account for the pairings. The half-integers account for the extra term.",
+  "scope": "Lean checks the full odd-cycle identity in Conjecture 3.15. Davis and Kohl had already established the even case, where there is no correction."
+}

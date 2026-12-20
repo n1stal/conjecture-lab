@@ -1,0 +1,8 @@
+{
+  "title": "The first row with a nonreal root",
+  "deck": "In the third-order Stirling subset triangle, row three still gives only real roots. Row four starts a pattern that persists forever.",
+  "question": "Take a row of numbers and use the entries as coefficients of successive powers of x. For the third-order Stirling subset numbers, row three gives x + 35x² + 280x³. Factor out x. The remaining quadratic has discriminant 35² − 4 × 280 = 105, so both of its roots are real.\n\nDoes every later row have a root off the real line?",
+  "finding": "Yes. At order three the row polynomial has only real roots exactly for row numbers zero through three. Starting with row four, every polynomial has a nonreal root.\n\nA different test also fails. Put rows 1, 2 and 3 of polynomials across the top of a three-by-three matrix. Shift to rows 2, 3 and 4 for the middle and 3, 4 and 5 for the bottom. Its determinant has a negative coefficient of x⁵ at every order of at least three.",
+  "idea": "The root proof assumes all roots are real. With nonnegative coefficients, every real root is zero or negative. Reverse their signs and the sums of their first three powers must satisfy a Cauchy–Schwarz inequality. The recurrence for the triangle gives exact values that violate it.\n\nFor the determinant, only two patterns of positive exponents sum to five, up to order. The coefficient at order three comes out to −16.",
+  "scope": "Lean checks the precise question in Deb and Sokal’s Section 7.1 and the negative branch of Conjecture 1.4(d). Deb and Sokal identified the determinant numerically. Orders one and two had established positivity results, including work by Elvey Price and Sokal."
+}

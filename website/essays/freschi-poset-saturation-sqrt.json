@@ -1,0 +1,8 @@
+{
+  "title": "A grid that leaves no room for one more set",
+  "deck": "A family of just 42 subsets of a hundred squares can avoid a fixed list of patterns while every new subset creates a forbidden pattern.",
+  "question": "Order subsets of an n-element set by inclusion. A pattern specifies both which sets contain which others and which pairs are incomparable. Call a collection saturated if it avoids every pattern on a forbidden list, yet adding any missing subset creates one.\n\nCan the smallest saturated collection grow without bound while remaining much smaller than n?",
+  "finding": "One fixed finite list makes the minimum grow on the scale of √n. For n ≥ 9 the minimum lies between √n and eight times the integer part of √n plus two. The same list works for all these sizes.",
+  "idea": "Draw a ten-by-ten grid. Take the ten rows, ten columns and one corner square as a singleton. Add their complements to get 42 sets. Subtract the complement of a column from a row and exactly one square remains.\n\nThe proof designs a list for which every ground element must be obtainable as such a difference. A collection of size s supplies at most s² ordered pairs. For the upper bound, a small group of sets around each newcomer witnesses a forbidden pattern.",
+  "scope": "Freschi, Piga, Sharifzadeh and Treglown proved that an unbounded minimum grows at least as fast as a square root and supplied the grid idea. Lean checks the fixed family and its bounds. The conjecture for a single forbidden pattern remains separate."
+}

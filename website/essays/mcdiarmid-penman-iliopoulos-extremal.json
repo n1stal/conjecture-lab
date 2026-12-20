@@ -1,0 +1,8 @@
+{
+  "title": "How many schedules can six jobs have?",
+  "deck": "If at least nine pairs of jobs must happen in a fixed order, at most 36 schedules work. Two equal groups attain the bound.",
+  "question": "Six jobs can run one after another in 720 orders. Impose some rules about which jobs must come first. Count a pair whenever the rules settle its order, including consequences of other rules. A schedule respecting every rule is called a linear extension.\n\nHow much freedom can remain once a given number of pairs are settled?",
+  "finding": "Split the jobs into two groups of three. Finish the first group before starting the second. This settles nine pairs and leaves 6 × 6 = 36 schedules, the most possible at that threshold.\n\nNow order each group internally and allow the two groups to interleave. This settles six pairs. Choosing the three positions for the first group gives 20 schedules, the fewest possible when at most six pairs are settled.",
+  "idea": "For any number of jobs, divide them into k groups whose sizes differ by at most one. These two patterns still attain the corresponding bounds. The proof removes one job at a time. If its order relative to d others is undecided, it has at most d + 1 places to go back into any remaining schedule.",
+  "scope": "Lean checks McDiarmid, Penman and Iliopoulos’s Conjectures 12(b), 13(b) and 13(a) for k ≥ 2. At most a fraction 1/k of settled pairs gives a minimum count whose nth root tends to k as the number n of jobs grows. The printed 12(a) is outside the result."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "When a near match in eigenvalues forces low rank",
+  "deck": "A graph with adjacency eigenvalues close enough to those of a complete tripartite graph with equal parts has at most five independent adjacency rows.",
+  "question": "Divide nine vertices into three groups of three. Join every two vertices from different groups and none within a group. The adjacency matrix has only three distinct rows. Its eigenvalues are 6, six zeros and two copies of −3.\n\nSuppose a different graph has almost the same list of eigenvalues. Could the number of independent rows be much larger?",
+  "finding": "Take any finite simple graph on 3n vertices with n ≥ 3. Sort its adjacency eigenvalues from largest to smallest. Compare them in order with 2n, then 3n − 3 zeros, then −n twice. Square each difference and add. If the total is strictly below 2/3, the adjacency matrix has real rank at most five. The graph may be disconnected.",
+  "idea": "Keep the graph’s orthonormal eigenvectors and replace the eigenvalues by the target list. The resulting matrix has rank three. The sum of squared changes to its entries is exactly the spectral error.\n\nRank at least six would force an invertible block on six or seven vertices. Restricting to those vertices can only reduce the error. Exact certificates for all the small graph types show that even there a rank-three approximation would cost more than 2/3.",
+  "scope": "Lean checks the reduction and finite certificates for Problem 21 of Jovanović, Sedlar and Škrekovski. Their separate Conjecture 20 asks about minimizing graphs and uniqueness. Both questions there remain outside this result."
+}

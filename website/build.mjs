@@ -11,7 +11,7 @@ import { homePage } from './lib/home.mjs'
 import { figuresPage, notebooksPage } from './lib/library.mjs'
 import { cataloguePage } from './lib/index-page.mjs'
 import { paperContents } from './lib/paper-contents.mjs'
-import { readingNotes } from './lib/guide.mjs'
+import { proofNotes, readingNotes } from './lib/guide.mjs'
 import { readerPage } from './lib/reader.mjs'
 import { aboutPage, missingPage } from './lib/about.mjs'
 import { renderStudy } from './compression/index.mjs'
@@ -65,8 +65,8 @@ for (const [kind, name] of [['api','pdf'],['worker','pdf.worker']]) {
 }
 copyFileSync('node_modules/pdfjs-dist/LICENSE', join(dir,'assets/pdfjs-LICENSE.txt'))
 for (const entry of entries) {
-  entry.notes = readingNotes(entry.id,entry.contents)
-  if (entry.notes) entry.renderer = renderer
+  entry.notes = entry.links.pdf ? readingNotes(entry.id, entry.contents) : proofNotes(entry)
+  if (entry.notes && entry.links.pdf) entry.renderer = renderer
 }
 
 const fonts = {

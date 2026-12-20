@@ -1,0 +1,8 @@
+{
+  "title": "When sharing a circuit fails to be transitive",
+  "deck": "Three binary directions show why sharing a circuit need not be transitive. Taking the dual can leave the same problem.",
+  "question": "A q-matroid assigns a rank to every subspace. A subspace is dependent if its rank is less than its dimension. A circuit is a dependent subspace whose proper subspaces are all independent.\n\nCall two distinct lines through zero related when a circuit contains both. If the first shares a circuit with the second, and the second with the third, must the first and third be related? Michela Ceria and Relinde Jurrius suggested that the relation should at least be an equivalence for the q-matroid or its dual.",
+  "finding": "A single rank-two example on a four-dimensional binary space defeats both possibilities. Label the coordinate directions a, b, c and d. The line a has rank zero. Inside the space spanned by a, b and c, every plane avoiding the line a is a circuit.",
+  "idea": "Look at the directions b, c and b + a. The first two span a circuit, and so do the last two. But any subspace containing b and b + a also contains their sum a. This already gives a smaller dependent subspace, so no circuit contains the first and last directions.\n\nForm the dual using the ordinary dot product. The line d now has rank zero. Replacing a by d in the same three-direction argument shows that transitivity fails again.",
+  "scope": "Lean checks both rank functions and both failures of equivalence, disproving Conjecture 54. Ceria and Jurrius’s Example P1 already exhibited the three-direction mechanism on one side. The separate relation in Conjecture 55 is outside this counterexample."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Reading the leaves from a polynomial",
+  "deck": "When all the roots are real, the domination polynomial forces a simple pattern of one or two leaves at each base vertex.",
+  "question": "A dominating set reaches each vertex by including it or one of its neighbors. Give every such set of size j a term xʲ and add the terms. On a path of three vertices, the middle vertex works alone. All three pairs and the whole path work too. The resulting polynomial is x + 3x² + x³, with three real roots.",
+  "finding": "Oboudi asked whether real roots force a graph to look like this path around each of its central vertices. They do. Start with any finite simple graph, attach one or two new leaves to each vertex, then allow any number of isolated vertices. Every graph with only real domination roots has this form.",
+  "idea": "Work on a connected component with at least three vertices. If you omit just two vertices, the only way to fail is to omit a leaf together with its sole neighbor. That coefficient therefore counts the leaves indirectly.\n\nA bound on the number of smallest dominating sets and an inequality for the roots force equality in both estimates. The resulting factors determine the leaf count. Counting the smallest sets again tells which supporting vertices carry one leaf and which carry two.",
+  "scope": "Lean verifies the structural implication for all finite graphs, including the empty graph. Cosme-Álvarez and Zenteno restated Oboudi’s question and drew a conditional conclusion about Galois groups. That conclusion has its own proof record."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "The last coin restores the greedy rule",
+  "deck": "A coin system can fail at every stage from its fourth value to its next-to-last, then make perfect change once the final coin arrives.",
+  "question": "Start with unlimited coins worth 1, 2, 4, 5, 7, 8, 10, 13, 14, 16, 19 and 22. Make 33 by taking the largest coin that fits at each step. You get 22 + 10 + 1. Two coins would do, since 19 + 14 = 33.\n\nAdd a coin worth 28 and greedy finds 28 + 5. Has this single addition fixed every amount?",
+  "finding": "Yes. Call the first few values of the list a prefix. In the thirteen-value list, greedy always minimizes the number of coins for the first one, two or three values and for the entire list. Each prefix in between fails for some amount. Such a list exists at every length from eleven onward.",
+  "idea": "The final coin makes an infinite check finite. For any amount, greedy takes as many 28s as it can, then handles a remainder from 0 to 27. For every such remainder, adding the value of one coin increases the greedy count by at most one. The same holds after adding back any number of 28s.\n\nBuild any proposed payment one coin at a time. Greedy can never need more coins than the number added.",
+  "scope": "For every r ≥ 4 the registered Lean proof refutes Van Cott and Zhang’s Conjecture 5.2(1) at length 3r + 1 and finds systems outside both proposed families in part (3) at length 3r + 2. Van Cott and Zhang already gave lengths eleven and twelve. A separate length-seventeen example predates this family. Shorter lengths are outside this theorem."
+}

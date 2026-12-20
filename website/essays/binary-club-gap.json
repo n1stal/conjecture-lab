@@ -1,0 +1,8 @@
+{
+  "title": "When three vectors share a direction",
+  "deck": "In six binary dimensions, a proposed arrangement needs 61 directions. The geometric bound allows only 60.",
+  "question": "Let K be the field of 64 elements. In the plane K² choose a six-dimensional vector space over the two-element field. Its 63 nonzero vectors determine directions, with two vectors in the same direction when one is a multiple of the other by a scalar in K.\n\nCould exactly one direction contain three of these vectors, with every other occupied direction containing just one? This is a binary 2-club of rank six.",
+  "finding": "No. The three vectors use one direction, and the other 60 would need one each. Yet the upper bound here is 60 occupied directions in total.\n\nMore generally, in a field of size 2^n, take a binary subspace of dimension n in the plane. As soon as any direction is repeated, the number of occupied directions is at most 2^n + 2 − n. This rules out binary 2-clubs for every n ≥ 6.",
+  "idea": "Choose a missing direction as vertical. The subspace becomes the graph of a binary linear function. Repeated directions become repeated slopes. The proof encodes those slopes as roots of a determinant polynomial. Too few missing slopes would force incompatible identities among its coefficients.",
+  "scope": "Lean checks the counting bound and the remaining binary cases of Problem 5.0.7. For one exceptional direction of binary dimension k ≥ 2 it gives n ≤ 2^k + 1. De Boeck and Van de Voorde established earlier rank-five results and the connection with Limbupasiriporn’s question on translation KM-arcs. The formal conclusions here concern the linear sets."
+}
