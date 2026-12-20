@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Full-dimensional sets with no simply normal expansion in multinacci bases},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\av}{\mathcal A}
+\title{Full-dimensional sets with no simply normal expansion in multinacci bases}
+\author{Jaime Nistal}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Baker and Kong asked whether the set of numbers with no simply normal binary $\beta$-expansion has Hausdorff dimension strictly less than one for every $1<\beta<2$. We show that its dimension is one in every subinterval for each multinacci base of order at least three. Every point in the constructed set has a positive-dimensional family of expansions, none of which has even a limiting digit frequency. The proof uses a pair of digits that synchronizes all expansions, rather than only the greedy one. A single full-dimensional subset of any interval in $(0,1)$ has the analogous property simultaneously in countably many bases and for every continuous observable that separates two specified periodic orbit measures.
+\end{abstract}
+
+\section{The question and the result}
+Given $\D=\{0,\ldots,m\}$ and $1<\beta<m+1$, set
+\[
+  \pi_\beta(a)=\sum_{i=1}^{\infty}a_i\beta^{-i},\qquad
+  \Sigma_\beta(x)=\{a\in\D^{\N}:\pi_\beta(a)=x\},\qquad
+  I_\beta=[0,m/(\beta-1)].
+\]
+We give $\D^\N$ the metric $d(a,a')=2^{-k}$ when distinct sequences have longest common prefix of length $k$. An expansion is \emph{simply normal} if the limiting frequency of each digit is $1/(m+1)$. For the binary alphabet let $N_\beta$ be the set of interior points of $I_\beta$ with no simply normal expansion.
+
+Baker proved that $\dimH N_\beta\to1$ as $\beta$ tends to two from below, and asked whether $\dimH N_\beta<1$ for every $\beta<2$ \cite[Remark 7.5 in the arXiv version]{Baker}. Baker and Kong posed this as Question~2 of \cite[\S4]{BK}. They proved emptiness up to a threshold $\beta_T\simeq1.80194$ and Lebesgue nullity throughout $(1,2)$, and gave individual exceptional points with several, even continuum many, expansions. Our examples are null sets of full dimension. We do not give a dimension formula for arbitrary bases or settle the continuity question (Questions~1 and~3).
+
+For the rest of the paper a \emph{system} is a pair of integers $m\ge1$, $r\ge2$ other than $(1,2)$. Its base $\beta\in(m,m+1)$ is defined by
+\begin{equation}\label{eq:base}
+                 1=m\sum_{i=1}^r\beta^{-i}.
+\end{equation}
+The right side is strictly decreasing and crosses one on this interval. Write $X_{m,r}\subset\D^\N$ for the shift space avoiding $0^r$ and $m^r$. Let $\sigma$ be the left shift and put
+\[
+ \av_n(f,a)=\frac{1}{n}\sum_{i=0}^{n-1}f(\sigma^ia),
+ \qquad
+ \overline f(W)=\av_{|W|}(f,W^\infty)
+\]
+for a periodic word $W$ with $W^\infty\in X_{m,r}$. Say that $f$ \emph{separates periods} if two such periodic averages are different.
+
+\begin{theorem}[One base]\label{th:one}
+In every nonempty open subinterval of $I_\beta$ there is a set of Hausdorff dimension one on which
+\[
+ \dimH\Sigma_\beta(x)\ge\frac{(m+1)^{-(r+2)}}{8(r+2)}.
+\]
+For every point $x$ of this set, every $a\in\Sigma_\beta(x)$, and every continuous $f:\D^\N\to\R$ that separates periods, $\av_n(f,a)$ fails to converge.
+\end{theorem}
+
+Every nonconstant function of the first digit separates periods. For $m=1$, compare the words $10$ and $110$; for $m\ge2$, use the constant words $1,\ldots,m-1$ and the two-letter words $01$ and $m1$. Equality of all their averages forces the digit function to be constant. In particular $\dimH N_\beta=1$ for every binary multinacci base of order $r\ge3$. The least of these, the tribonacci base, already answers Question~2 negatively.
+
+\begin{theorem}[A common set for all systems]\label{th:many}
+Every nonempty open interval $J\subset(0,1)$ contains a set $E$ of Hausdorff dimension one such that, for each $x\in E$ and \emph{every} system $(m,r)$, all expansions of $x$ have divergent averages for every continuous observable separating periods in $X_{m,r}$. Moreover,
+\[
+                 \dimH\Sigma_\beta(x)\ge
+                     \frac{(m+1)^{-(r+2)}}{60(r+2)} .
+\]
+\end{theorem}
+The common-set assertion is restricted to $(0,1)$. Full dimension is a statement about the projected real numbers; the positive fiber bounds refer to the symbolic metric.
+
+F\"arm, F\"arm--Persson--Schmeling and F\"arm--Persson studied simultaneous frequency irregularity and related large-intersection phenomena for canonical expansions and $\beta$-shifts \cite{Farm,FPS,FP}. Irregularity of the greedy expansion alone cannot exclude a simply normal alternative expansion. A previous note of the author \cite{Nistal} used sparse forcing and a digit-sum invariant for redundant integer alphabets and the different critical-threshold question in \cite[\S4, Question~4]{BK}. Here the new step is to force the same block in \emph{all} representations for noninteger bases while allowing positive-dimensional fibers. Our larger alphabets give examples in the setting of \cite[\S4, Question~5]{BK}, not a classification.
+
+\section{Recognizing a block in every expansion}
+Set $\lambda=m/(\beta-1)$ and $s_j=m\sum_{i=1}^j\beta^{-i}$, so $s_r=1$. Our bases exceed the golden ratio, and
+\begin{equation}\label{eq:carrybound}
+             \lambda-1=\lambda\beta^{-r}<m/\beta=s_1<1.
+\end{equation}
+Indeed $\beta^{r-1}(\beta-1)>1$ in the cases under consideration.
+
+For $x\in[0,1)$ the greedy algorithm successively takes the integer part of $\beta$ times the residual, leaving every residual in $[0,1)$. Its digits cannot contain $m^r$, whose value by itself is one. Conversely a sequence with no $m^r$ has value at most one: each successive aligned $r$-block has value at most $1-\beta^{-r}$ in its own coordinates. Equality requires the periodic repetition of $m^{r-1}(m-1)$. Thus any sequence avoiding $m^r$ and containing arbitrarily late occurrences of $00$ has every suffix value strictly below one, and is the greedy expansion of its value. This follows by applying the greedy recurrence to each suffix; the extremal periodic word has no $00$.
+
+\begin{lemma}[Cylinder lengths]\label{lem:cyl}
+The length-$n$ words avoiding $m^r$ are exactly the greedy prefixes on $[0,1)$. Their cylinders are intervals of lengths between $\beta^{-n-1}$ and $\beta^{-n}$.
+\end{lemma}
+\begin{proof}
+A fixed greedy branch is an interval, since on it every condition on a residual is a linear inequality in $x$. Its residual range is contained in $[0,1)$, giving the upper bound. After any admissible word append $0$ and the greedy digits of an arbitrary $y\in[0,1)$. The resulting sequence avoids $m^r$, and no suffix attains one: an extremal suffix would have a still later aligned extremal suffix inside the greedy tail of $y$. Thus all these sequences are greedy, giving an interval of length $\beta^{-n-1}$ inside the cylinder. Distinct prefixes give disjoint branches.
+\end{proof}
+
+\begin{lemma}[Synchronization]\label{lem:sync}
+If the greedy expansion of $x\in[0,1)$ contains $w11$, where $w$ begins in $11$ and has no $0^r$, every expansion of $x$ agrees with the greedy expansion on $w$.
+\end{lemma}
+\begin{proof}
+For the greedy expansion $c$ and an arbitrary $a\in\Sigma_\beta(x)$, define
+\[
+ d_n=\sum_{i=1}^n(c_i-a_i)\beta^{n-i}
+     =\pi_\beta(\sigma^na)-\pi_\beta(\sigma^nc).
+\]
+Then $-1<d_n\le\lambda$, $d_0=0$ and $d_{n+1}=\beta d_n+c_{n+1}-a_{n+1}$. From zero the next state is an integer, hence zero or one. From $s_j$ with $j\ge2$ it has the form $s_{j-1}+m+c_{n+1}-a_{n+1}$. The added integer is nonnegative, and if positive the upper bound fails by \eqref{eq:carrybound}. Thus $c_{n+1}=0$, $a_{n+1}=m$ and the next state is $s_{j-1}$. From $s_1$ the next state is again zero or one, with a return to zero requiring $c_{n+1}=0$, $a_{n+1}=m$. This exhausts the states by induction.
+
+Immediately before two positive greedy digits the carry is zero: a nonzero state could read the first positive digit only by going from $s_1$ to $1$, which forces the next greedy digit to be zero. Every excursion from zero back to zero reads $r$ successive greedy zeros after its last visit to $s_r=1$. Thus the carry is zero at both ends of $w$ and cannot leave zero in between; the digits agree throughout.
+\end{proof}
+
+In the binary case rotate each period $W$ to start in $1$ and end in $0$; neither constant sequence is in $X_{1,r}$. For $t\ge1$ put
+\[
+  F(W,t)=
+  \begin{cases}
+     110\,W^t\,11,&m=1,\\
+     11\,W^t\,11,&m\ge2.
+  \end{cases}
+\]
+It avoids $m^r$ and Lemma~\ref{lem:sync} forces the entire central $W^t$ in every expansion. For $m=1$, the initial run of two ones is legal as $r\ge3$; the chosen rotation makes both joins legal. For $m\ge2$ the delimiter $1$ is neither extreme digit.
+
+Here is how the packet yields divergence. Suppose that for each period $W$ there are arbitrarily late forced blocks $W^t$ at positions $n+O(1)$ of length $(\theta+o(1))n$, with $\theta>0$ fixed. If $\av_n(f,a)$ converged to $L$, subtracting the prefix sums at the two ends of each such block shows its average tends to $L$. On the other hand its average tends to $\overline f(W)$: uniform continuity controls every position except a bounded number at the end, for any fixed error tolerance. Thus all periodic averages would agree. This deterministic implication works for every coding and every eligible observable on the same set of real points.
+
+\section{The single-base construction}
+We first prove Theorem~\ref{th:one} on an interval $J\subset(0,1)$. Write $d=r+2$ and $p=(m+1)^{-d}$. A \emph{marker} is $0\,1\,0^r$. Its initial zero is a guard; the remaining $1\,0^r$ may be replaced by $0\,m^r$ without changing the value, by \eqref{eq:base}. Such replacements can be made independently on disjoint markers, without any requirement that the new representation be greedy.
+
+Fix $0<\theta<1$ and a large multiple $L$ of $d$. Among the uniformly weighted admissible words of length $L$, divide each word into $L/d$ aligned cells. Given all other digits, a cell can always be filled by the marker because it begins and ends in zero. There are at most $(m+1)^d$ fillings, so its conditional marker probability is at least $p$. The expected fraction of marked cells is at least $p$. Since this fraction never exceeds one, at least a fraction $p/2$ of the words have marked fraction at least $p/2$. Call these words good. By Lemma~\ref{lem:cyl} there are at least $\beta^L$ admissible words, so the number $G$ of good words satisfies $G\ge(p/2)\beta^L$.
+
+Start with a fixed greedy cylinder whose closure lies inside $J$ and append $00$. List periods $W_j$ so every periodic orbit occurs infinitely often. Between consecutive packets concatenate free choices of good words, each followed by $00$. At stage $j$ append $F(W_j,t_j)$ followed by $00$, where $n_j$ is the prefix length just before this packet and
+\[
+                        t_j=\lceil\theta n_j/|W_j|\rceil .
+\]
+Choose the number of free words before each packet so $|W_j|=o(n_j)$ and all prior packet lengths and packet guards sum to $o(n_j)$. Every infinite word constructed this way avoids $m^r$, contains arbitrarily late $00$ and hence is greedy. Its packets give the divergence established in the previous section.
+
+Let $K(n)$ count complete good words with their two-digit guards in the first $n$ positions. At the end of packet $j$, the inserted portion is $\theta n_j+o(n_j)$; between packets the free proportion only increases, up to an unfinished word of length $O(L)$. Therefore
+\[
+             \liminf_n\frac{K(n)(L+2)}{n}\ge\frac{1}{1+\theta}.
+\]
+Give each free choice the uniform law. A length-$n$ greedy cylinder has mass at most $G^{-K(n)}$ and any interval of length $\beta^{-n}$ meets at most $\lceil\beta\rceil+2$ such cylinders by Lemma~\ref{lem:cyl}. The mass distribution principle gives the projection dimension at least
+\[
+                      \frac{\log G}{(1+\theta)(L+2)\log\beta}.
+\]
+On every path the lower density of disjoint completed markers is at least
+$pL/[2d(1+\theta)(L+2)]\ge p/(8d)$. Fair independent flips on these markers give a measure on the fiber; each cylinder of length $n$ has mass at most $2^{-M(n)}$, where $M(n)$ is the number of completed markers. Thus $\dimH\Sigma_\beta(x)\ge p/(8d)$, uniformly in $L,\theta$.
+Taking the union of such sets along $L\to\infty$ and $\theta\downarrow0$ gives dimension one. Reflection $x\mapsto\lambda-x$ acts on digits by $a_i\mapsto m-a_i$. This preserves the symbolic metric and maps $X_{m,r}$ onto itself, so it preserves the conclusion about observables as well. Since $\lambda<2$, every nonempty open subinterval of $I_\beta$ contains an interval in $(0,1)$ or its reflection. This proves Theorem~\ref{th:one}.
+
+\section{A construction shared by different bases}
+Simply intersecting the full-dimensional sets in Theorem~\ref{th:one} would not prove Theorem~\ref{th:many}. Instead we build intervals in the real line. At each stage the active base determines the forced block; endpoint buffers protect the marker counts in the other bases.
+
+\subsection{Markers in a typical interval}
+Fix a system for the moment. For $x\in[0,1)$ write $M_x(n)$ for the maximum number of disjoint markers in the first $n$ greedy digits. One scan attains the maximum at every $n$: choose the first finishing marker still disjoint from the markers already chosen. Replacing the first marker of any competing list by an earlier-finishing one cannot shorten that list, and induction gives the assertion.
+
+\begin{lemma}\label{lem:concentration}
+There are positive constants $C,c$ depending only on the system with the following property. Let $P\subset(0,1)$ have length $\ell$ and $h=\lceil\log(1/\ell)/\log\beta\rceil\ge4d$. Outside a subset of $P$ of length at most $C\ell e^{-ch}$, one has
+\[
+                 M_x(n)\ge \frac{p n}{6d}\qquad(n\ge2h).
+\]
+\end{lemma}
+\begin{proof}
+Fix a depth-$h$ greedy prefix. Under the uniform law on its legal extensions by $t=n-h$ digits, inspect $K=\lfloor t/d\rfloor$ consecutive aligned cells. Conditioning on the remaining digits, a cell is a marker with probability at least $p$, as in the one-base construction. This bound persists on conditioning only on the earlier cell indicators. If $S$ counts marked cells, conditioning successively gives
+\[
+ \mathbb{E}2^{-S}\le(1-p/2)^K,\qquad
+ \Pr(S<pK/2)\le 2^{pK/2}(1-p/2)^K\le e^{-pK/8}.
+\]
+Conditional Lebesgue probabilities given the prefix are at most $\beta$ times these probabilities: depth-$n$ cylinder lengths differ by a factor at most $\beta$. For $n\ge2h$ one has $K\ge n/(3d)$, since $h\ge4d$. All depth-$h$ cylinders meeting $P$ have total length at most $\ell+2\beta^{-h}\le3\ell$. Summing the resulting exponential bound over $n\ge2h$ proves the lemma; constants can depend on the base.
+\end{proof}
+
+\subsection{Choosing the common grid}
+Index the systems by $b\in\N$, with parameters $\beta_b,m_b,r_b,d_b,p_b$. Choose a sequence of pairs $(b_j,W_j)$ in which each system and each of its periodic orbits occur together infinitely often. Fix $0<\theta<1$ and a closed nondegenerate interval $P_0\subset J$. All parents at a given level have the same length $\ell_{j-1}$. Make $\ell_0$ sufficiently small for the first of the following requirements, and choose subsequent lengths with one-stage lookahead:
+\[
+ h_{b,j}=\left\lceil\frac{\log(1/\ell_{j-1})}{\log\beta_b}\right\rceil
+ \ge4d_b\quad(b\le j),\qquad
+                 \sum_{b\le j} C_b e^{-c_bh_{b,j}}<1/16 .
+\]
+Here $C_b,c_b$ are from Lemma~\ref{lem:concentration}. Only finitely many requirements arise at any step.
+
+For an integer $n_j$ to be chosen large put
+\[
+ R_j=\beta_{b_j}^{-n_j},\qquad
+ A_j=\log(1/R_j),\qquad
+ k_{b,j}=\left\lfloor\frac{A_j}{2\log\beta_b}\right\rfloor
+ \quad (b\le j).
+\]
+Choose $n_j$ so $k_{b,j}\ge2h_{b,j}$. In each parent $P$ discard the exceptional marker sets from Lemma~\ref{lem:concentration} for $b\le j$. Also discard the $16R_j$-neighborhoods of all depth-$k_{b,j}$ cylinder endpoints of these systems. By the lower cylinder-length bound their total removed length on $[0,1]$ is at most
+\[
+ C_* R_j\sum_{b\le j}\bigl(\beta_b^{k_{b,j}+1}+1\bigr)
+ \le C_*\sqrt{R_j}\sum_{b\le j}(\beta_b+1)
+\]
+for an absolute $C_*$. Make this $<\ell_{j-1}/16$, leaving at least $7\ell_{j-1}/8$ good in each parent.
+
+Use the grid of bins of length $8R_j$ and discard at most two partial edge bins per parent. A full bin meeting the good set has identical depth-$k_{b,j}$ digits throughout that bin for every $b\le j$, because its diameter is smaller than the endpoint buffer. All its points therefore inherit the lower bound for $2h_{b,j}\le n\le k_{b,j}$. Of the qualifying bins choose the more numerous parity of their grid indices. If $R_j/\ell_{j-1}$ is sufficiently small, at least
+\[
+                         N_j=\left\lfloor\frac{\ell_{j-1}}{64R_j}\right\rfloor
+\]
+remain: the two edge fragments cost at most $16R_j$, each full bin has length $8R_j$, and parity loses at most half of the count. Keep exactly $N_j$ per parent. Siblings built in these bins are separated by at least $8R_j$.
+
+In the interior of each chosen bin select a complete depth-$n_j$ greedy cylinder for the active system $b_j$ (its mesh is at most $R_j$). Append to its prefix
+\[
+      00\,F(W_j,t_j)\,00,\qquad t_j=\lceil\theta n_j/|W_j|\rceil .
+\]
+By Lemma~\ref{lem:cyl} we may keep a closed interval in the interior of the resulting cylinder of length
+\[
+               \ell_j=\tfrac14\beta_{b_j}^{-n_j-4-|F(W_j,t_j)|-1}.
+\]
+Every expansion of every point in this child has the forced block in the active base; in the protected bases, the child inherits the marker estimates just proved. No common prefix in different bases was assumed.
+
+Finally increase $n_j$ as necessary so that $\sum_{i<j} A_i+|\log\ell_{j-1}|+j=o(A_j)$, $|W_j|/n_j\to0$, and the conditions at $j+1$ on $h_{b,j+1}$ are met. These are compatible: at each finite stage all the right-hand data are already fixed before $n_j$ is chosen. Then
+\begin{equation}\label{eq:length}
+       \log(1/\ell_j)=(1+\theta+o(1))A_j .
+\end{equation}
+Even for varying active bases, the relative cost of period rounding and guards is $O((|W_j|+1)/n_j)$, and the factor $1/4$ makes only an additive constant in the logarithm.
+
+\subsection{Dimension between construction scales}
+Put $P_j^*=\prod_{i=1}^jN_i$ and give siblings equal mass, so a level-$j$ child has mass $1/P_j^*$. Already $N_j$ gives $\log P_j^*\ge(1-o(1))A_j$. Together with \eqref{eq:length} this yields $1/P_j^*\le\ell_j^s$ eventually for any $0<s<1/(1+\theta)$. For an interval of length $t\in[\ell_j,R_j]$, separation bounds its mass by $O(1/P_j^*)=O(t^s)$. For $R_j\le t\le\ell_{j-1}$ it meets a bounded number of parents, each contributing at most $O(t/R_j)$ children. Indeed distinct parents are separated by at least the preceding, larger, bin scale. Thus its mass is at most
+\[
+ \frac{C t}{P_j^* R_j}
+ \le \frac{C't}{P_{j-1}^*\ell_{j-1}}
+ \le C't\,\ell_{j-1}^{s-1}\le C't^s .
+\]
+The middle inequality uses $N_j R_j\ge\ell_{j-1}/128$ eventually. The limit set has Hausdorff dimension at least $1/(1+\theta)$.
+
+\subsection{All fibers and all observables}
+Fix any system $b$. For every sufficiently late stage $j$, each point in the limit set inherits $M_x(n)\ge p_b n/(6d_b)$ on $[2h_{b,j},k_{b,j}]$, with $M_x$ now evaluated in system $b$. By \eqref{eq:length}, for this fixed $b$,
+\[
+                     \frac{2h_{b,j+1}}{k_{b,j}}\longrightarrow
+                                  4(1+\theta)<8 .
+\]
+Across any gap between neighboring ranges, monotonicity of $M_x$ extends the bound with a loss of a factor at most nine eventually. The lower density of disjoint markers is therefore at least $p_b/(60d_b)$. Independent flips on the single left-to-right scan give the asserted fiber dimension exactly as before. This constant is independent of $\theta$.
+
+Each periodic orbit in each system appears infinitely often. Its central block starts at $n_j+O(1)$ and has length $(\theta+o(1))n_j$. The preceding deterministic divergence argument now applies for every eligible observable and coding. In fact if $L,U$ are the liminf and limsup of the full averages for one coding, each periodic average is in
+\[
+ \left[\frac{(1+\theta)L-U}{\theta},
+             \frac{(1+\theta)U-L}{\theta}\right],
+\]
+by subtracting prefix sums as before. Finally take the union of the limit sets along $\theta\downarrow0$. This gives a common set of dimension one and proves Theorem~\ref{th:many}.
+
+\paragraph{Disclosure.}
+The research, manuscript preparation and internal proof checks were AI-assisted. This manuscript has not been reviewed by an independent human specialist.
+
+\begin{thebibliography}{9}
+\bibitem{Baker} S.~Baker, \emph{Digit frequencies and self-affine sets with non-empty interior}, \href{https://arxiv.org/abs/1701.06773}{arXiv:1701.06773}. The question appears in Remark~7.5 of the arXiv version and Remark~7.3 of the published version.
+\bibitem{BK} S.~Baker and D.~Kong, \emph{Numbers with simply normal $\beta$-expansions}, \href{https://arxiv.org/abs/1707.01013}{arXiv:1707.01013}; \href{https://doi.org/10.1017/S0305004118000270}{doi:10.1017/S0305004118000270}.
+\bibitem{Farm} D.~F\"arm, \emph{Simultaneously non-convergent frequencies of words in different expansions}, \href{https://arxiv.org/abs/0904.4370}{arXiv:0904.4370}.
+\bibitem{FPS} D.~F\"arm, T.~Persson and J.~Schmeling, \emph{Dimension of countable intersections of some sets arising in expansions in non-integer bases}, \href{https://doi.org/10.4064/fm209-2-4}{doi:10.4064/fm209-2-4}.
+\bibitem{FP} D.~F\"arm and T.~Persson, \emph{Non-typical points for $\beta$-shifts}, \href{https://arxiv.org/abs/1004.4812}{arXiv:1004.4812}.
+\bibitem{Nistal} J.~Nistal, \emph{A digit-sum obstruction to a critical base for simply normal expansions}, \href{https://aixiv.online/abs/2612.05544}{aiXiv:2612.05544} (2026).
+\end{thebibliography}
+\end{document}
