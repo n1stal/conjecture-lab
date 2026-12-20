@@ -1,5 +1,7 @@
 // Forty-two individually swept bands move between the sculpture and three
 // research models. Coordinates are right handed. The viewer is on +z.
+import { depths, levelAt } from './sections.mjs'
+
 const { sin, cos, sqrt, PI, hypot, atan2, abs, min, max } = Math
 const tau = PI * 2
 const bands = 42
@@ -195,16 +197,20 @@ export function network({sweep},parts) {
 export function rosette({sweep},parts) {
   const radius=.813
   const leaf = (s,v) => {
-    const t=1-(1-.771*v)**7.35
+    const t=levelAt(v)
     const a=tau*s, theta=a+t*sin(a)
     const x=1+t*cos(theta), y=t*sin(theta)
     return polar(atan2(y,x)/10,radius*hypot(x,y)**.1,.106-.312*v)
   }
   // Loft the level curves. Use the same seed petal ten times by symmetry.
   const around=86, layers=15
+  // Place rows exactly on the inspection cuts. The very last part, near
+  // t = 1, has the largest change in projected radius per unit of t.
+  const heights=Array.from({ length:layers+1 }, (_,i)=>i/layers)
+  for(const depth of depths) heights[Math.round(depth*layers)]=depth
   const rows=[]
   for(let i=0;i<=layers;i++)for(let j=0;j<=around;j++) {
-    const v=i/layers, s=j/around
+    const v=heights[i], s=j/around
     const tangent=sub(leaf(s+.0001,max(v,.001)),leaf(s-.0001,max(v,.001)))
     const meridian=sub(leaf(s,v+.0001),leaf(s,v-.0001))
     const n=unit(cross(meridian,tangent))
@@ -216,12 +222,13 @@ export function rosette({sweep},parts) {
     const root=rotate(leaf(0,0))
     parts.sphere(root,.029,1,.76)
     let k=0
-    parts.grid(layers,around,(v)=>{
+    parts.grid(layers,around,(u)=>{
       const [p,n,light,tone]=rows[k++]
+      const v=heights[Math.round(u*layers)]
       parts.values.push(...rotate(p),light,...rotate(n),tone,...root,-1-v)
     })
     for (let j=0;j<4;j++) {
-      const petal = s => rotate(leaf(s,[.16,.41,.69,1][j]))
+      const petal = s => rotate(leaf(s,depths[j]))
       sweep(i*4+j,petal,j===3?.0085:.0049,j===3?1:.08)
     }
   }
@@ -294,13 +301,14 @@ precision highp float;
 uniform mat3 turn;
 uniform vec2 size, center;
 uniform float time;
+uniform vec4 study; // shape, selected option, cut or exceptional test, pulse
 out vec3 local, nrm;
 out vec4 alloy;
 void project(vec3 position, vec3 norm, vec4 spec){
   local = turn * position;
   nrm = turn * norm;
   alloy = spec;
-  float w = 1. - local.z*.175;
+  float w = study.x==0. && study.y==1. ? 1. : 1. - local.z*.175;
   gl_Position = vec4(center*w+local.xy*size, -.46*local.z, w);
 }
 `
@@ -344,6 +352,37 @@ void main() {
   vec4 p=texelFetch(shape,coord,0);
   vec4 a=texelFetch(shape,coord+ivec2(0,1),0);
   vec4 b=texelFetch(shape,coord+ivec2(0,2),0);
+  if(study.y>0.) {
+    if(study.x==3. && band<40) {
+      // Draw only the selected contour, along the new edge of the surface.
+      if(band%4+1!=int(study.y)) { gl_Position=vec4(2.,2.,2.,1.); return; }
+      float thick=study.y==4.?1.38:2.4;
+      a.xyz*=thick; b.xyz*=thick;
+      a.w=1.;
+    } else if(study.x==2. && b.w>2.5) {
+      int message=(int(b.w+.5)-3) >> (2*(int(study.y)-1));
+      bool activeLink=(message & 3)!=0;
+      float weight=activeLink?1.8:.65;
+      a.xyz*=weight; b.xyz*=weight;
+      a.w=activeLink?1.:0.;
+    } else if(study.x==1.) {
+      // A single, thicker stroke carries the local strategy's exception.
+      bool fails=study.y==1. && band==int(study.z);
+      float thick=fails?2.45:(a.w>.5?.54:1.);
+      a.xyz*=thick; b.xyz*=thick;
+      a.w=.02; b.w=fails?1.5:0.;
+    } else if(study.x==0.) {
+      // Follow the exact center of the laminate with a circular section.
+      if(band!=0) { gl_Position=vec4(2.,2.,2.,1.); return; }
+      float s=tau*t;
+      p.xyz=vec3(sin(s)+2.*sin(2.*s),cos(s)-2.*cos(2.*s),-1.10*sin(3.*s))/3.70;
+      vec3 tangent=normalize(vec3(cos(s)+4.*cos(2.*s),-sin(s)+4.*sin(2.*s),-3.30*cos(3.*s)));
+      vec3 axis=normalize(cross(vec3(0.,0.,1.),tangent));
+      a.xyz=.04*axis;
+      b.xyz=.04*cross(tangent,axis);
+      a.w=.08; p.w=.92;
+    }
+  }
   if(unfold>.0001) {
     float j=float(band);
     vec3 guide=rail(t,j,bridge);
@@ -363,7 +402,7 @@ void main() {
   }
   vec2 section=vec2(cos(theta),sin(theta));
   vec2 face = section;
-  if (fluting>.001) {
+  if (fluting>.001 && study.y==0.) {
     vec2 s=sign(section);
     section=mix(section,s*pow(abs(section),vec2(.45)),fluting);
     face=mix(face,s*pow(abs(face),vec2(2.4)),fluting);
@@ -371,7 +410,7 @@ void main() {
   vec3 norm=a.xyz*face.x/max(1e-10,dot(a.xyz,a.xyz))+
             b.xyz*face.y/max(1e-10,dot(b.xyz,b.xyz));
   norm=normalize(norm+vec3(0.,0.,1e-8));
-  float groove = mix(1.,.26+.74*smoothstep(-.04,.92,face.x),fluting);
+  float groove = mix(1.,.26+.74*smoothstep(-.04,.92,face.x),study.y==0.?fluting:0.);
 
   project(p.xyz+a.xyz*section.x+b.xyz*section.y,norm,vec4(a.w,p.w*groove,b.w,t));
 }
@@ -397,6 +436,7 @@ in vec3 local, nrm;
 in vec4 alloy;
 out vec4 color;
 uniform float time;
+uniform vec4 study;
 float noise(vec2 p) {
   vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
   q+=dot(q,q.yzx+33.33);
@@ -421,6 +461,7 @@ void main(){
   surface+=pow(value,2.2)*.28+sun*.114;
   surface*=.65+.35*smoothstep(-.95,.94,-.66*local.x+.54*local.y+.58*local.z);
   if(alloy.z<-.5) {
+    if(study.x==3. && study.y>0. && -alloy.z-1.>study.z+.00001) discard;
     // Radial hatching on the lofted sections above each root.
     float bands = (-alloy.z-1.)*47.;
     float wave = .5+.5*cos(bands*6.2831853);
@@ -428,13 +469,17 @@ void main(){
     vec3 cyanotype=mix(vec3(.17,.335,.586),vec3(.87,.899,.91),.22+.79*value);
     surface=mix(cyanotype,indigo*.8,.18+.47*groove);
   } else if(alloy.z>2.5) {
-    float phase=mod(time*.82+.32,4.35);
+    bool reading=study.x==2. && study.y>0.;
+    float phase=reading?study.y-1.+study.w:mod(time*.82+.32,4.35);
     int flags = (int(alloy.z+.5)-3) >> (int(phase)*2);
     float stepTime=fract(phase);
     float delta=1.;
     if((flags & 1)!=0) delta=abs(alloy.w-stepTime);
     if((flags & 2)!=0) delta=min(delta,abs(1.-alloy.w-stepTime));
+    if(reading && (flags & 3)==0) surface=mix(surface,vec3(.86,.85,.82),.65);
     surface=mix(surface,vec3(1.,.75,.15),exp(-delta*delta*118.));
+  } else if(study.x==1. && abs(alloy.z-1.5)<.05) {
+    surface=mix(vec3(.58,.078,.032),vec3(.97,.37,.14),value);
   } else if(alloy.z>.01) {
     float energy=sin(5.*local.y-time*1.35);
     surface+=vec3(.21,.125,.043)*alloy.z*(.32+.34*energy*energy);
@@ -542,7 +587,7 @@ export function createArtwork(canvas) {
     gl.depthFunc(gl.LEQUAL)
     gl.clearColor(0,0,0,0)
     const poses=[[-.15,.095,-.47],[-.52,.38,-.37],[-.40,.26,-.27],[-.42,-.22,.28]]
-    function render({progress=0,time=0,pointerX=0,pointerY=0,spinX=0,spinY=0,centerX=.5,centerY=.5,scale=.82}={}) {
+    function render({progress=0,time=0,pointerX=0,pointerY=0,spinX=0,spinY=0,centerX=.5,centerY=.5,scale=.82,study}={}) {
       if(stopped || gl.isContextLost())return
       const w=gl.drawingBufferWidth, h=gl.drawingBufferHeight
       if(!(w&&h)) return
@@ -553,7 +598,9 @@ export function createArtwork(canvas) {
       const unfold=smooth((distance-.23)/.714)
       const transition=smooth((local-.045)/.91)
       const spread=4*transition*(1-transition)
-      const [x,y,z]=poses[from].map((v,i)=>mix(v,poses[from+1][i],transition))
+      const [x,y,z]=study && active===0 && study[1]===1 ? [0,0,0] :
+        study && active===1 && study[1] ? [-.42,-.57,-.18] :
+        poses[from].map((v,i)=>mix(v,poses[from+1][i],transition))
       const turn=rotation(x+spinX+pointerY*.16+.083*sin(time*.27)+spread*.19,
         y+spinY+pointerX*.24+.149*sin(time*.185)+spread*.47,
         z+.058*sin(time*.134)-spread*.33)
@@ -564,6 +611,8 @@ export function createArtwork(canvas) {
         gl.uniform2f(site.center,centerX*2-1,1-centerY*2)
         gl.uniform2f(site.size,projected/w,projected/h)
         gl.uniform1f(site.time,time)
+        if(study) gl.uniform4fv(site.study,study)
+        else gl.uniform4f(site.study,-1,0,0,0)
       }
       gl.viewport(0,0,w,h)
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)

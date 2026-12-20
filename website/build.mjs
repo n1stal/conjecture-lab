@@ -9,6 +9,7 @@ import { layout } from './lib/layout.mjs'
 import { homePage } from './lib/home.mjs'
 import { figuresPage, notebooksPage } from './lib/library.mjs'
 import { cataloguePage } from './lib/index-page.mjs'
+import { paperContents } from './lib/paper-contents.mjs'
 import { readerPage } from './lib/reader.mjs'
 import { aboutPage, missingPage } from './lib/about.mjs'
 import { renderStudy } from './compression/index.mjs'
@@ -19,6 +20,9 @@ const corpus = loadCorpus()
 const { entries } = corpus
 corpus.byId = new Map(entries.map(e => [e.id, e]))
 corpus.film = existsSync('public/film.mp4')
+for (const entry of entries) {
+  if (entry.links.pdf) entry.contents = paperContents(entry.id, readFileSync('..' + entry.links.pdf))
+}
 for (const file of readdirSync('essays').filter(f => f.endsWith('.json'))) {
   const entry = corpus.byId.get(file.slice(0,-5))
   if (!entry) throw Error('Missing publication for essay ' + file)

@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { parse } from 'parse5'
 import sharp from 'sharp'
 import { loadCorpus } from '../lib/corpus.mjs'
+import { paperContents } from '../lib/paper-contents.mjs'
 import { origin, resultPath } from '../lib/html.mjs'
 
 const root = new URL('../dist/', import.meta.url)
@@ -68,7 +69,8 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
       assert(!links.some(link => link.href === url.href), 'The browser should not need social artwork for ' + page)
     }
     for (const { pathname, hash } of links) {
-      if (hash && !byPath.get(pathname)?.ids.has(decodeURIComponent(hash.slice(1)))) {
+      if (hash && !byPath.get(pathname)?.ids.has(decodeURIComponent(hash.slice(1))) &&
+          !(pathname.endsWith('.pdf') && /^#page=[1-9]\d*$/.test(hash))) {
         failures.push(`${page} -> ${pathname}${hash}`)
       }
       if (!files.has(pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : ''))) {
@@ -86,13 +88,22 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
     const url = resultPath(entry.id)
     const page = byPath.get(url)
     assert(page, entry.id)
-    if (entry.editionNote) assert(read(url.slice(1)+'index.html').includes(entry.editionNote),entry.id)
+    const article = read(url.slice(1)+'index.html')
+    if (entry.editionNote) assert(article.includes(entry.editionNote),entry.id)
+    const credit = entry.track === 'preprint' ? 'with assistance from OpenAI models' : 'with Codex from OpenAI'
+    assert(article.includes(`<span>${credit}</span>`),entry.id)
+    assert(article.includes(`"creditText":"Jaime Nistal ${credit}"`),entry.id)
     assert(sitemap.includes(`<loc>${origin}${url}</loc>`),url)
     assert(search.some(row => row.id === entry.id && row.url === url), url)
     if (entry.links.pdf) {
       assert.equal(page.metadata.get('citation_title'),entry.title)
       assert.equal(page.metadata.get('citation_pdf_url'),origin+entry.links.pdf)
       assert(existsSync(new URL(entry.links.pdf.slice(1),root)))
+      const contents = paperContents(entry.id,readFileSync(new URL(entry.links.pdf.slice(1),root)))
+      const targets = page.links.filter(u => u.pathname.endsWith('.pdf') && u.hash)
+      const expected = (contents?.sections ?? []).map(s => entry.links.pdf + '#page=' + s.page)
+      assert.deepEqual(targets.map(u => u.pathname + u.hash),expected,entry.id)
+      assert.equal(page.ids.has('paper'), expected.length > 0, entry.id)
     } else assert(!page.metadata.has('citation_pdf_url'))
   }
   t.diagnostic(`${pages.length} pages, ${cards.size} share images, ${pages.reduce((n, d) => n + d.links.length,0)} internal references, ${search.length} search entries`)

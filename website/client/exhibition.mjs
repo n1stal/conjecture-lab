@@ -1,4 +1,5 @@
 import { createArtwork } from '../art/artwork.mjs'
+import { inspectionFrame, printPath } from '../art/sections.mjs'
 import { mountCover } from '../art/cover.mjs'
 
 const $ = selector => document.querySelector(selector)
@@ -26,6 +27,9 @@ let shots = [], width, height, active = -1, inline = false, fits = true
 let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0
 let camera = {}
 let model = 0, spinX = 0, spinY = 0, zoom = 1
+let choice = 0, shape = 0, pulseStart = null
+const miss = Number($('.inspector-meta').dataset.miss)
+const pointers = new Map()
 let drag, backup
 
 function invalidate(size = false) {
@@ -126,15 +130,18 @@ function paint(now) {
     const alpha = 1-Math.exp(-5.4*dt)
     pointerX = mix(pointerX,targetX,alpha)
     pointerY = mix(pointerY,targetY,alpha)
+    // On a manual round change each message travels once and stops on its
+    // own link. Reduced motion goes straight to the same annotated frame.
+    const pulse = pulseStart === null || frozen ? 1 : clamp((now - pulseStart)/680)
     const settings = inspecting ?
-      { progress:Number(models[model].dataset.shape)/3, time:0, spinX, spinY, scale:.88 * zoom } :
+      { ...inspectionFrame(shape,choice,miss,.11+.55*pulse), spinX, spinY, scale:.94 * zoom } :
       { ...camera, time:elapsed, pointerX, pointerY }
     art.render(settings)
     if (!placed && !inspecting) {
       exhibit.classList.add('live-art')
       placed = true
     }
-    if (!inspecting) frame = requestAnimationFrame(paint)
+    if (!inspecting || pulse<1) frame = requestAnimationFrame(paint)
   }
 }
 
@@ -176,29 +183,55 @@ function resetView() {
 }
 function showModel(index) {
   model = (index + models.length) % models.length
+  shape = Number(models[model].dataset.shape)
   inspector.querySelector('[data-number]').textContent = String(model+1).padStart(2,'0')
   models.forEach((el,i) => { el.hidden = i !== model })
+  inspector.querySelector('[data-title]').textContent = models[model].querySelector('h2').textContent
   $('.inspector-tools').hidden = !art
+  view.tabIndex = art ? 0 : -1
+  if (art) view.setAttribute('aria-describedby','inspect-instructions')
+  else view.removeAttribute('aria-describedby')
   backup?.remove()
   backup = null
   if (art) view.append(canvas)
   else {
     backup = new Image()
     backup.alt = ''
-    backup.src = '/images/artwork-'+models[model].dataset.shape+'.webp'
     view.append(backup)
   }
+  readSelection()
   resetView()
 }
 
-$('.inspect-model').addEventListener('click',()=>{
-  inspector.showModal()
-  showModel(Math.max(0,active))
+function readSelection(user = false) {
+  const panel=models[model]
+  choice=Number(panel.querySelector('input:checked').value)
+  for (const el of panel.querySelectorAll('[data-reading]')) {
+    el.hidden=Number(el.dataset.reading)!==choice
+  }
+  pulseStart=user && shape===2 && choice>0 && choice<=3 && !frozen ? performance.now() : null
+  if (backup) backup.src=printPath(shape,choice)
+  invalidate(true)
+}
+inspector.addEventListener('change',e=>{
+  if(e.target.matches('.model-choices input')) readSelection(true)
 })
+
+function openModel(index) {
+  // Begin a new visit with the complete model. Within the viewer preserve
+  // each selection while comparing neighboring exhibits.
+  for (const panel of models) panel.querySelector('input').checked=true
+  inspector.showModal()
+  showModel(index)
+}
+$('.inspect-model').addEventListener('click',()=>openModel(Math.max(0,active)))
+chapters.forEach((section,i)=>section.querySelector('.study-open').addEventListener('click',()=>openModel(i)))
 inspector.addEventListener('close',()=>{
   stage.append(canvas)
   backup?.remove()
   drag = backup = null
+  pointers.clear()
+  pulseStart = null
   invalidate(true)
 })
 function changeZoom(factor) {
@@ -208,26 +241,44 @@ function changeZoom(factor) {
 inspector.querySelectorAll('[data-zoom]').forEach(button => button.addEventListener('click',()=>changeZoom(1.16**Number(button.dataset.zoom))))
 inspector.querySelectorAll('[data-model]').forEach(button => button.addEventListener('click',()=>showModel(model+Number(button.dataset.model))))
 inspector.querySelector('[data-reset]').addEventListener('click',resetView)
-view.addEventListener('pointerdown', e => {
-  if (!art || !e.isPrimary || e.button !== 0) return
+// Start a new drag at the current orientation whenever a finger enters
+// or leaves the gesture. A two-finger pinch scales around the center.
+function startDrag() {
+  if (!pointers.size) { drag=null; return }
+  const [a,b]=pointers.values()
+  drag={x:a.x,y:a.y,spinX,spinY,zoom,span:b ? Math.hypot(a.x-b.x,a.y-b.y) : 0}
+}
+view.addEventListener('pointerdown',e=>{
+  if (!art || e.button !== 0 || pointers.size===2) return
   view.setPointerCapture(e.pointerId)
-  drag = [e.clientX,e.clientY,spinX,spinY]
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  startDrag()
 })
 view.addEventListener('pointermove', e => {
-  if (!drag || !e.isPrimary) return
+  if (!drag || !pointers.has(e.pointerId)) return
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if (pointers.size===2) {
+    const [a,b]=pointers.values()
+    if (drag.span<5) { startDrag(); return }
+    zoom=clamp(drag.zoom*Math.hypot(a.x-b.x,a.y-b.y)/drag.span,.48,2.4)
+    invalidate()
+    return
+  }
   const units = Math.PI / Math.max(100,Math.min(view.clientWidth,view.clientHeight))
-  spinY = drag[3]+(e.clientX-drag[0])*units
-  spinX = drag[2]+(e.clientY-drag[1])*units
+  spinY = drag.spinY+(e.clientX-drag.x)*units
+  spinX = drag.spinX+(e.clientY-drag.y)*units
   invalidate()
 })
-view.addEventListener('lostpointercapture',()=>{ drag = null })
+view.addEventListener('lostpointercapture',e=>{
+  if(pointers.delete(e.pointerId)) startDrag()
+})
 view.addEventListener('wheel',e=>{
   if (!art || e.ctrlKey || e.metaKey || inspector.scrollHeight > inspector.clientHeight) return
   e.preventDefault()
   changeZoom(Math.exp(-clamp(e.deltaY,-150,150)*.0018))
 },{passive:false})
 inspector.addEventListener('keydown',e=>{
-  if (e.altKey || e.ctrlKey || e.metaKey) return
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.matches('input[type="radio"]')) return
   if (e.key === 'ArrowLeft') art ? spinY -= .15 : showModel(model-1)
   else if (e.key === 'ArrowRight') art ? spinY += .15 : showModel(model+1)
   else if (e.key === 'ArrowDown') spinX += .15

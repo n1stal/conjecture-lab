@@ -1,0 +1,8 @@
+{
+  "title": "How close can roots be to the boundary?",
+  "deck": "For roots in the unit disk, equal spacing on its circle minimizes the sum of their distances to a polynomial boundary.",
+  "question": "Place n roots in the closed unit disk, allowing repetitions. At a point z, multiply the distances to all n roots. This product is |p(z)| for the monic polynomial p with those roots.\n\nThe curve |p(z)| = 1 is the boundary of the region where the product is less than one. Measure the shortest distance from each root to that boundary, counting repeated roots each time. In 1976 Paul Erdős asked whether the sum stays above a positive constant, however many roots we use.",
+  "finding": "Every sum is strictly larger than ln 2, about 0.693, and no larger constant works in every degree. For the boundary |p(z)| = t with 0 < t ≤ 1, the exact minimum is n((1 + t)^(1/n) − 1).\n\nFor n ≥ 2 only equally spaced roots on the unit circle attain the minimum. With one root, any location works.",
+  "idea": "Take p(z) = z² − 1. Moving a distance d from the root 1 can raise |p| to at most 2d + d². Moving directly outward attains that value. Solving 2d + d² = 1 gives d = √2 − 1. The root −1 contributes the same, for a total of about 0.828.\n\nFor arbitrary roots the proof pairs each root with a nearest boundary point. A determinant estimate controls the different distances together. Equality forces all roots to lie at equal angular intervals on the unit circle when n ≥ 2.",
+  "scope": "The argument extends a common-radius estimate of Geng and Qiu. Lean checks the bound, the equality cases and the identification of the level curve with the boundary. Erdős also asked about connected filled regions with no restriction on the roots. That question remains open."
+}

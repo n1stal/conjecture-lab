@@ -144,6 +144,22 @@ function declarations(theorems) {
   </details>`
 }
 
+function outline(entry) {
+  const { contents, links: { pdf } } = entry
+  const pages = contents.pages === 1 ? '1 page' : `${contents.pages} pages`
+  return `<div class="paper-contents">
+    <p>${link(pdf,'Open the PDF','pdf')} <span>${pages}</span></p>
+    <ol>${renderList(contents.sections, ({ title, page }) => `<li>
+      <a href="${esc(pdf)}#page=${page}">
+        <span>${esc(title)}</span>
+        <span class="paper-dots"></span>
+        <span class="paper-number">p. ${page}</span>
+      </a>
+    </li>`)}</ol>
+    ${entry.editionNote ? `<p class="paper-note">${esc(entry.editionNote)}</p>` : ''}
+  </div>`
+}
+
 function evidence(entry) {
   const { registration, preflight, track, links: urls } = entry
   const preprint = track === 'preprint'
@@ -169,7 +185,7 @@ function evidence(entry) {
   return `<div class="reader-evidence">
     <p>${esc(entry.verification)}${/[.!?]$/.test(entry.verification) ? '' : '.'}</p>
     ${limitations}
-    ${entry.editionNote ? `<p>${esc(entry.editionNote)}</p>` : ''}
+    ${entry.editionNote && !entry.contents?.sections.length ? `<p>${esc(entry.editionNote)}</p>` : ''}
     ${registration ? `<p>${link(urls.registry, registration.id)} · Version ${esc(registration.version)} · Registered ${date(registration.registered_on)}</p>` : ''}
     <dl class="reader-resources">${renderList(resources, ([label, items]) =>
       items.some(([url]) => url) ? `<div><dt>${label}</dt><dd>${links(items)}</dd></div>` : '')}</dl>
@@ -276,6 +292,7 @@ function articleSections(entry, corpus, hasFigure) {
      ${prose(entry.statement)}
      ${entry.track === 'catalogue' ? `<p class="reader-kind">${esc(entry.kind)}</p>` : ''}`,
     essay ? 'record' : 'prose'))
+  if (entry.contents?.sections.length) sections.push(section('paper', 'Paper contents', outline(entry)))
   sections.push(section('verification', 'Proof and verification', evidence(entry)))
   const refs = references(entry)
   if (refs) sections.push(section('references', 'Sources and credits', refs))
@@ -294,6 +311,7 @@ export function readerPage(entry, corpus) {
   const sections = articleSections(entry, corpus, hasFigure)
   const source = primarySource(urls)
   const statusLabel = status(entry)
+  const assistance = entry.track === 'preprint' ? 'with assistance from OpenAI models' : 'with Codex from OpenAI'
   const body = `<article class="reader-article wrap">
     <div class="reader-progress script-only" role="progressbar" aria-label="Reading progress" aria-valuenow="0"></div>
     <header class="reader-head" data-permalink="${origin}${path}">
@@ -305,7 +323,7 @@ export function readerPage(entry, corpus) {
         </div>
         <h1${title.length > 38 ? ' class="reader-long-title"' : ''}>${esc(title)}</h1>
         <p class="reader-deck">${esc(description)}</p>
-        <p class="reader-byline"><a href="https://nist.al/">Jaime Nistal</a> <span>with Codex from OpenAI</span></p>
+        <p class="reader-byline"><a href="https://nist.al/">Jaime Nistal</a> <span>${assistance}</span></p>
         <div class="reader-open">
           ${link(source.url, source.title, source.symbol, 'button primary')}
           ${hasFigure ? link('#figure', 'Explore figure', 'down', 'text-link') :
@@ -334,7 +352,7 @@ export function readerPage(entry, corpus) {
       description, abstract: entry.statement, datePublished: entry.date, inLanguage: 'en',
       url: origin + path, articleSection: area, version: entry.commit,
       author: { '@type': 'Person', name: 'Jaime Nistal', url: 'https://nist.al/' },
-      creditText: 'Jaime Nistal with Codex from OpenAI',
+      creditText: 'Jaime Nistal ' + assistance,
       publisher: { '@type': 'Organization', name: 'Conjecture Lab', url: origin },
       isBasedOn: urls.source,
       sameAs: [urls.registry, urls.aixiv].filter(Boolean),

@@ -1,0 +1,8 @@
+{
+  "title": "Seven roots block a path from the origin",
+  "deck": "Changing each coefficient by less than 10⁻⁵⁴ cuts off every allowed route to a circle just beyond the roots.",
+  "question": "Mark n points on the unit circle. Starting at the center, move so that the product of your distances to those points never exceeds one. The allowed region, including its boundary, is a closed polynomial lemniscate. At the center the product is exactly one.\n\nCohen proved that some path always reaches the unit circle. In 1976 Paul Erdős asked whether we could always reach the larger circle of radius 2^(1/n).",
+  "finding": "Seven points suffice to prevent this. For the arrangement in the paper, even the entire connected component of the allowed region containing the origin misses the circle of radius 2^(1/7), about 1.104.",
+  "idea": "Start with the seven roots of z⁷ − 1. The product of distances at z is |z⁷ − 1|, so moving along the positive real axis works all the way to the proposed radius.\n\nNow subtract 10⁻⁵⁶ × [z − z⁶ + 12(z² − z⁵) + 64(z³ − z⁴)]. All seven roots still lie on the unit circle. Yet the entire vertical line at horizontal coordinate 10⁻¹⁰ now has distance product greater than one.\n\nAny allowed path from the origin must stay to the left of that line. A second estimate excludes every point of the target circle on that side.",
+  "scope": "Lean checks the exact degree-seven polynomial, both barriers and the failure of the continuous-path conjecture. The paper gives a written extension to arbitrarily large degrees. Erdős’s separate question about the sum of distances from the roots to a lemniscate boundary concerns a different quantity."
+}

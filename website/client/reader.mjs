@@ -84,9 +84,18 @@ function mountPlate(svg) {
 }
 
 const movePlate = mountPlate(article.querySelector('.reader-engraving'))
+let pinned, layoutWidth = innerWidth
 
 function update() {
   scheduled = false
+  // Reflow can move a heading by thousands of pixels on rotation. Keep
+  // the reader on a heading they deliberately opened, but leave ordinary
+  // reading, browser scroll restoration and height-only changes alone.
+  if (layoutWidth !== innerWidth && pinned && location.hash === '#' + pinned.id &&
+      !menu.open && !document.querySelector('dialog[open]')) {
+    pinned.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }
+  layoutWidth = innerWidth
   const { top, height } = article.getBoundingClientRect()
   const fraction = Math.min(1, Math.max(0, -top / Math.max(1, height - innerHeight)))
   const threshold = Math.min(170, Math.max(92, innerHeight * .2))
@@ -94,6 +103,9 @@ function update() {
   const visible = atEnd ? sections.at(-1) :
     sections.findLast(chapter => chapter.getBoundingClientRect().top <= threshold)
   const next = visible ?? sections[0]
+  pinned = location.hash === '#' + next.id &&
+    Math.abs(next.getBoundingClientRect().top - parseFloat(getComputedStyle(next).scrollMarginTop)) < 2
+    ? next : null
 
   movePlate()
   progress.style.transform = 'scaleX(' + fraction + ')'

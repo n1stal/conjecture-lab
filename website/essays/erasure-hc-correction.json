@@ -1,0 +1,8 @@
+{
+  "title": "One qubit exposes a missing condition",
+  "deck": "A proposed inequality fails even when a qubit survives with probability just 1/7. A matrix with entries 1 and 0 shows why.",
+  "question": "A norm measures the size of a matrix. For a nonnegative diagonal matrix, the normalized p-norm is the pth root of the average of the diagonal entries raised to power p. A larger exponent puts more weight on larger entries.\n\nDoes erasing qubits bring the output q-norm down to at most the input p-norm? For 1 ≤ p ≤ 2 ≤ q < ∞, the public manuscript of Bao, Dong, Ou and Yao states that this inequality, called hypercontractivity, holds whenever the survival probability is at most (p − 1)/(q − 1).",
+  "finding": "Take p = 2 and q = 8. The proposed survival probability is 1/7, giving an erasure probability of 6/7. With just one qubit the claimed inequality would require 67/896 to be at most 56/896.",
+  "idea": "Start with the diagonal matrix whose entries are 1 and 0. Its normalized 2-norm is √(1/2). Raising this to the eighth power gives (1/2)⁴ = 56/896.\n\nIf the qubit survives, the average of the eighth powers is 1/2. If it is erased, the normalized trace replaces the pair by its average, 1/2, before taking the eighth power. Weighting the cases gives (1/7) × (1/2) + (6/7) × (1/2)⁸ = 67/896.",
+  "scope": "Nair and Wang had already found the classical restriction. Lean checks the counterexample to the stated quantum range. The written correction proves that for uniform qubits with 1 < p ≤ 2 ≤ q < ∞, the proposed boundary works exactly when q ≤ 2p + 2. At p = 2 this allows q up to 6. The separate lower-exponent result is unaffected."
+}

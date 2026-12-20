@@ -1,0 +1,99 @@
+/* A sign change has no intermediate values, including under reduced motion. */
+.wigner-workspace svg * { transition-property: none; }
+.wigner-crest { color: var(--wigner-positive, var(--figure-blue)); }
+.wigner-trough { color: var(--wigner-negative, var(--figure-orange)); }
+.wigner-workspace:has([value="reverse"]:checked) .wigner-signed[data-midpoint="20"] {
+  transform: scaleY(-1);
+  --wigner-positive: var(--figure-orange);
+  --wigner-negative: var(--figure-blue);
+}
+.wigner-workspace:has([value="reverse"]:checked) [data-sign="1"],
+.wigner-workspace:has([value="original"]:checked) [data-sign="-1"],
+.wigner-workspace:has([value="square"]:checked) .wigner-signed,
+.wigner-workspace:has([value="signed"]:checked) .wigner-square {
+  display: none;
+}
+@supports not selector(:has(input)) {
+  .wigner-workspace :is(.wigner-switch, .wigner-square, [data-sign="-1"]) { display: none; }
+}
+.figure-lab .wigner-switch + .wigner-switch { margin-top: 1rem; }
+.wigner-switch legend { padding: 0; }
+.wigner-switch label {
+  position: relative;
+  min-width: 0;
+  color: var(--figure-ink);
+  text-align: center;
+  font: 500 .95rem/1.26 var(--sans, sans-serif);
+}
+.wigner-switch label + label { margin-left: -1px; }
+.figure-lab .wigner-switch input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+.wigner-switch label span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  height: 100%;
+  padding: .5em .22em;
+  border: 1px solid var(--figure-wire);
+}
+.wigner-switch input:checked + span {
+  color: var(--figure-paper);
+  background: var(--figure-blue);
+  border-color: var(--figure-blue);
+}
+.wigner-switch input:focus-visible + span {
+  outline: 2px solid var(--figure-blue);
+  outline-offset: 3px;
+  position: relative;
+}
+@media (hover: hover) {
+  .wigner-switch input:not(:checked):hover + span { background: var(--figure-wash); }
+}
+.wigner-verdict .figure-equation {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  font-size: min(1.7rem, 8.6cqw);
+  margin: 0 0 .65em;
+}
+.wigner-verdict strong { font-weight: 450; font-size: 1.28em; }
+.wigner-verdict[data-sign="-1"] :is(strong, .wigner-ratio span span) { color: var(--figure-orange); }
+.wigner-ratio { display: grid; text-align: center; white-space: nowrap; gap: .1em; }
+.wigner-ratio > span:first-child { padding: 0 .26em .12em; border-bottom: 1px solid; }
+.wigner-verdict p { min-height: 4.44em; }
+.wigner-proof summary {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  list-style: none;
+  font: 500 .95rem/1.35 var(--sans, sans-serif);
+  color: var(--figure-blue);
+  cursor: pointer;
+}
+.wigner-proof summary::-webkit-details-marker { display: none; }
+.wigner-proof summary::before { content: '+'; font: 400 1.15rem/1 var(--mono, monospace); }
+.wigner-proof[open] summary::before { content: '−'; }
+.wigner-proof[open] p { margin: .25rem 0 .65rem; font-size: .95rem; }
+@media (forced-colors: active) {
+  .wigner-switch input:checked + span { outline: 3px solid Highlight; outline-offset: -4px; }
+}
+
+@container (max-width: 38rem) {
+  .figure-workspace.wigner-workspace { margin-block: 14px; gap: 12px; }
+  .figure-lab .wigner-switch + .wigner-switch { margin-top: .75rem; }
+  .wigner-workspace .figure-reading { margin-top: 10px; padding-top: 10px; }
+  .wigner-workspace .figure-reading .wigner-verdict { margin-top: .55rem; }
+}
+@container (max-width: 14rem) {
+  .wigner-switch .figure-choices { grid-auto-flow: row; }
+  .wigner-switch label + label { margin: -1px 0 0; }
+}

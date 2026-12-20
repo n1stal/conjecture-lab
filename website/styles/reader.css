@@ -290,6 +290,22 @@
 .reader-section .inline-link { color: var(--accent); }
 .reader-section .inline-link:hover { text-decoration: underline; text-underline-offset: .22em; }
 .reader-section .inline-link .icon { flex: 0 0 auto; }
+.paper-contents > p:first-child {
+  display: flex; align-items: baseline; justify-content: space-between;
+  color: var(--muted); font: 440 calc(var(--reader-scale) * .91rem)/1.45 var(--sans);
+}
+.paper-contents ol { list-style: none; padding: 0; margin: 16px 0 0; border-top: 1px solid var(--line); }
+.paper-contents li { margin: 0; }
+.paper-contents li a {
+  display: flex; align-items: last baseline; gap: .65em; min-height: 44px; padding-block: 11px 8px;
+  line-height: 1.32; font-size: calc(var(--reader-scale) * 1.16rem); font-family: var(--serif);
+}
+.paper-contents li a span:first-child { overflow-wrap: anywhere; }
+.paper-dots { flex: 1 1 1em; min-width: 1em; border-bottom: 1px dotted color-mix(in srgb,var(--ink) 35%,transparent); }
+.paper-number { color: var(--muted); white-space: nowrap; font: 400 .72em/1.3 var(--mono); }
+.paper-contents li a:is(:hover,:focus-visible),.paper-contents a:is(:hover,:focus-visible) .paper-number { color: var(--accent); }
+.paper-contents li a:is(:hover,:focus-visible) .paper-dots { border-color: currentColor; }
+.paper-note { font-size: calc(var(--reader-scale) * .94rem); color: var(--muted); margin: 15px 0 0; }
 .reader-resources { margin-top: 26px; }
 .reader-resources > div {
   display: grid;

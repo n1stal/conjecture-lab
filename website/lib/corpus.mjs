@@ -72,8 +72,13 @@ function previousVersion(v) {
 function editionNote(id) {
   const path = `papers/${id}/paper`
   const preamble = read(path + '.tex').split('\\begin{document}')[0]
-  if (/\\date\{[^\n]*\bPrivate\b/i.test(preamble)) {
-    return 'The date line on the first page still describes the draft as private. This PDF is the version included in the public catalogue.'
+  if (/\\(?:date|thanks)\{[^\n]*\bPrivate\b/i.test(preamble)) {
+    return 'The first page still describes this manuscript as a private draft. This PDF is the version included in the public catalogue.'
+  }
+  if (id === 'erdos-sos-weak-intersections-1986' &&
+      createHash('sha256').update(readFileSync(new URL(path + '.pdf', root))).digest('hex') ===
+        'a91b9612c7bd9681cbcb724d0273256208088c602e0005e3ba1c4342ee46c852') {
+    return 'The final verification paragraph predates the extended Lean checks. The linked records also cover the wheel’s criticality, the minimum size of a nonstandard critical graph and the comparison in Problem 6. The limiting construction for 5/16 remains a written proof.'
   }
   if (id === 'erdos-1968-interpolation-sharp-tail' &&
       createHash('sha256').update(readFileSync(new URL(path + '.pdf', root))).digest('hex') ===

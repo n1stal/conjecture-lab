@@ -4,6 +4,7 @@ import {
   flood, scaledArea, setNames, setOrder, unionClosure,
 } from './models.mjs'
 import { plot } from './graphics.mjs'
+import { wigner } from './wigner.mjs'
 import { duffus } from './duffus.mjs'
 import { ecclesFigure, ecclesId } from './eccles.mjs'
 
@@ -53,6 +54,7 @@ const examples = {
     },
     foot: 'The best fixed local answers pass 41 tests. Sharing randomness cannot improve that average. With an entangled pair of four-level systems, the players pass all 42. The Bell score counts matches on = minus matches on ≠.',
   },
+  [wigner.id]: wigner,
   [areaId]: {
     title: 'Measuring a shrinking lemniscate',
     intro: 'The dots on the unit circle are the roots of <span class="figure-term">zⁿ − 1</span>. The shaded region is where <span class="figure-term">|zⁿ − 1| &lt; t</span>. Hold t fixed and increase the degree n.',

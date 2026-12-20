@@ -1,0 +1,8 @@
+{
+  "title": "How moving roots shrinks a lemniscate",
+  "deck": "Moving a vanishing fraction of Chebyshev roots to one endpoint makes the degree times the area of a polynomial region tend to zero.",
+  "question": "Place n roots on the real interval [−2, 2]. For a point z anywhere in the complex plane, multiply its distances to those roots. The region where this product is strictly less than one is an open unit lemniscate. How little area can it occupy?\n\nSubhajit Ghosh and Koushik Ramachandran used Chebyshev polynomials to obtain an upper bound proportional to 1/n. In Remark 4.2 they proposed that some positive constant c would make c/n a lower bound for all sufficiently large degrees.",
+  "finding": "For every integer m ≥ 61, the paper gives a monic polynomial of degree n = m⁷ whose region has area at most (256π⁵ + 1440)/m⁸. Multiply by n and the upper bound becomes (256π⁵ + 1440)/m. This tends to zero, ruling out every proposed c > 0.",
+  "idea": "Start with the roots of the scaled Chebyshev polynomial 2T_n(z/2). Move the m⁵ roots nearest −2 onto that endpoint. This moves just 1/m² of the roots, or one in ten thousand when m = 100.\n\nThe entire region now fits inside the union of a disk centered at −2 with radius 16π²/m⁴ and a rectangle of width 6 and height 240/m⁸. Squaring the radius and multiplying by π gives the first term of the area bound. The rectangle supplies the second.",
+  "scope": "The construction adapts a real-line argument of Erdős, Herzog and Piranian. Lean checks the planar area bound and the counterexamples in arbitrarily large degrees. Ghosh and Ramachandran’s estimates for the unmodified Chebyshev polynomials remain valid. The optimal rate across all degrees is still undetermined."
+}

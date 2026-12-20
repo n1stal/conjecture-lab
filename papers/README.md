@@ -1,6 +1,6 @@
 # Mathematical research notes
 
-These standalone articles present the mathematical arguments independently of the Lean source. Each article has editable LaTeX and a compiled PDF, with numbered statements, complete proofs, precise references, AI-assistance disclosures, and links to its immutable formal verification.
+Read the [illustrated catalogue](https://conjectures.nist.al/catalogue/) or open a manuscript below. Each article has editable LaTeX and a compiled PDF. The catalogue pairs the argument with its sources, AI disclosure and verification record where available.
 
 The PDFs are research manuscripts, not claims of human peer review. The [citable catalogue](../results-index.md) remains the authoritative list of formal verification and registry statuses. Historical proof links are preserved.
 
@@ -65,6 +65,12 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 ## Independently reviewed preprints (not Lean-formalized)
 
+These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
+
+- [Nine-coin systems with nonorderly intermediate prefixes and the prefix patterns of ten-coin systems](vancott-zhang-nine-ten/paper.pdf) · [LaTeX](vancott-zhang-nine-ten/paper.tex) · [release and prior work](vancott-zhang-nine-ten/README.md).
+- [Periodic symplectic billiards in Hexhouses and special octagons](symplectic-hexhouse-octagon/paper.pdf) · [LaTeX](symplectic-hexhouse-octagon/paper.tex) · [release and prior work](symplectic-hexhouse-octagon/README.md).
+- [Derandomized sunflowers and a square-root lower bound for monotone real circuits](derandomized-sunflowers/paper.pdf) · [LaTeX](derandomized-sunflowers/paper.tex) · [release and prior work](derandomized-sunflowers/README.md).
+- [Fermi acceleration with continuous wall velocity](fermi-acceleration-continuous-velocity/paper.pdf) · [LaTeX](fermi-acceleration-continuous-velocity/paper.tex) · [release and prior work](fermi-acceleration-continuous-velocity/README.md).
 - [Periodic planar spectral gaps and the optimal cell size near the upper edge](periodic-planar-spectral-gaps/paper.pdf) · [LaTeX](periodic-planar-spectral-gaps/paper.tex) · [release and prior work](periodic-planar-spectral-gaps/README.md).
 - [The first two extremal triangular tori and a sharp spectral band at sublinear genus](extremal-triangular-tori/paper.pdf) · [LaTeX](extremal-triangular-tori/paper.tex) · [release and prior work](extremal-triangular-tori/README.md).
 

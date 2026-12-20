@@ -63,3 +63,33 @@ To inspect the loaded index, run the following command.
 ```sh
 node --input-type=module -e 'import {loadCorpus} from "./website/lib/corpus.mjs"; console.table(loadCorpus().entries.filter(e => e.track === "preprint").map(({id, date, area}) => ({id, date, area})))'
 ```
+
+## Paper contents
+
+[The section index](paper-contents.json) records physical PDF pages,
+starting at 1. Each entry is bound to the exact PDF by SHA-256. A changed
+or unindexed PDF still opens normally, with the outline omitted. A paper
+without bookmarks has no inferred section links.
+
+To refresh the index from the repository root, use a Python 3.11
+environment with PyMuPDF 2.2 (MuPDF 1.28.6). Only the offline maintenance
+step requires Python. Generate the list of public manuscripts first.
+
+```sh
+node --input-type=module -e '
+  import { loadCorpus } from "./website/lib/corpus.mjs"
+  const linked = loadCorpus().entries.filter(e => e.links.pdf)
+  console.log(JSON.stringify(Object.fromEntries(linked.map(e => [e.id, e.links.pdf]))))
+' > /tmp/linked-papers.json
+python3 scripts/extract_paper_contents.py --links /tmp/linked-papers.json \
+  --audit /tmp/paper-contents-audit.json --check
+python3 scripts/test_paper_contents.py
+node --test website/lib/paper-contents.test.mjs
+```
+
+Inspect the audit and run the extractor again without `--check` to
+update the file. The extractor accepts a top-level section or appendix
+only when the PDF bookmark, named destination and printed heading agree.
+Two mathematical labels need explicit repairs tied to their edition,
+original bookmark, destination and printed heading. Never derive links
+from the position of a phrase in the body of the paper.

@@ -2,7 +2,7 @@
 
 **Jaime Nistal · AI research and formalization: OpenAI Codex**
 
-**Scope.** For every nonempty compact K of original logarithmic-energy capacity one, C_n(K)/n tends to 1, where C_n is the maximal number of connected components of the open unit lemniscate of an actual monic degree-n polynomial whose zeros lie in K. Resolves the arbitrary-compact capacity-one asymptotic conjecture, not the exact-n variant. The general all-compact profile formula remains math-only.
+**Scope.** For every nonempty compact K of original logarithmic-energy capacity one, C_n(K)/n tends to 1, where C_n is the maximal number of connected components of the open unit lemniscate of an actual monic degree-n polynomial whose zeros lie in K. This settles the capacity-one asymptotic conjecture for arbitrary compact sets. The exact-n variant is a separate question. A later Lean proof verifies the general variational formula at level one. Arbitrary exponential levels and spatial recovery remain outside these formal results.
 
 **Status:** Lean checked; not registered.
 A registry listing is not independent human peer review.

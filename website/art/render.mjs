@@ -5,6 +5,8 @@ import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
+import { inspectionFrame, printPath } from './sections.mjs'
+import { observations } from '../lib/observations.mjs'
 
 export async function makeCamera(entry='art/etching.mjs') {
   const bundle = await build({entryPoints:[entry],bundle:true,format:'iife',globalName:'Artwork',write:false})
@@ -35,7 +37,7 @@ export async function makeCamera(entry='art/etching.mjs') {
 }
 
 if (path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
-  const models=process.argv[3]==='models'
+  const models=process.argv[3]==='models' || process.argv[3]==='studies'
   const camera = await makeCamera(process.env.ART_ENTRY || (models ? 'art/artwork.mjs' : 'art/etching.mjs'))
   try {
     const dir=process.argv[2]||'public/images'
@@ -46,6 +48,14 @@ if (path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
         const {width=1120,height=700,...opts}=frame
         const src=await camera.capture(width,height,opts)
         await sharp(src).png().toFile(path.join(dir,i+'.png'))
+      }
+    } else if(process.argv[3]==='studies') {
+      for (const [shape, exercise] of observations.entries()) {
+        for(let i=1;i<exercise.choices.length;i++) {
+          const src=await camera.capture(1600,1600,inspectionFrame(shape,i,exercise.miss))
+          const file=path.basename(printPath(shape,i))
+          await sharp(src).resize(1050).webp({quality:89,effort:6}).toFile(path.join(dir,file))
+        }
       }
     } else if (models) {
       for(let i=0;i<4;i++) {

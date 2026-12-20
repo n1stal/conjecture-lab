@@ -6,6 +6,7 @@ import { figureIds, figureTitles, renderThumbnail } from '../figures/index.mjs'
 const captions = {
   'amnesiac-flooding': 'Vary the number of sources and follow a message through the network round by round.',
   'outcome-equality-bell-facet': 'Find the one test this classical strategy misses. Then try the quantum strategy.',
+  'wigner-inner-interference': 'Reverse one interference pattern. What happens to its square and to the probability of a measurement?',
   'klr-subunit-area-exact-leading': 'Add roots around the unit circle and watch the area of the petals shrink.',
   'erdos-nonseparable-centroid-radius-1976': 'Move the roots apart. What happens to the tips of the curve when a gap opens?',
   'erdos-graham-1979-infinite-triplefree-density': 'Pick a number, then double and triple it. Can all three numbers survive the sieve?',

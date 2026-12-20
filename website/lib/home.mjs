@@ -1,6 +1,7 @@
 import { escape as esc, origin, renderList, icon, sectionHead, resultPath, numeral, date, link, areaPath } from './html.mjs'
 import { figureIds } from '../figures/index.mjs'
 import { cover } from './cover.mjs'
+import { experiment, observations } from './observations.mjs'
 
 // The cover is a print of the first study. The three constructions use the
 // same forty-two strands, read in reverse order from the original exhibition.
@@ -10,7 +11,6 @@ const studies = [
     heading:'The area around a polynomial’s roots',
     lead:'Place points in the closed unit disk. Shade the region where the product of the distances to those points falls below a fixed number between zero and one. How small can that region be?',
     model:'Ten roots of unity',
-    description:'Each dot is a root of z¹⁰ − 1. Looking down on the petals reveals four level curves of |z¹⁰ − 1|, each at a different height.',
     action:'Change the roots',
   },
   {
@@ -18,7 +18,6 @@ const studies = [
     heading:'A network falls silent in three rounds',
     lead:'Four vertices start a broadcast on a network of 24. The last messages go out a full round earlier than Turau’s conjecture allows. The same construction works for any number of sources from four onward.',
     model:'The broadcast network',
-    description:'Four gold vertices send the first messages. The 20 vertices around the rim form an open path. Four more turn segments of the path into triangles.',
     action:'Run the broadcast',
   },
   {
@@ -26,7 +25,6 @@ const studies = [
     heading:'A perfect score with four colors',
     lead:'Two players answer questions separately. The best classical strategy passes 41 of 42 tests. By sharing an entangled pair, the players can pass all 42.',
     model:'The Bell game',
-    description:'Each ring holds ten possible questions for one player. Six gold links require matching answers. The other 36 require different answers.',
     action:'Compare strategies',
   },
 ]
@@ -47,11 +45,14 @@ const film = `<dialog class="film" aria-label="Conjecture Lab short film">
 
 const models = [
   ...studies,
-  {shape:0, model:'The trefoil',description:'The 42 strands from the Bell game follow a single trefoil knot. Its simplest planar diagram has three crossings.'},
+  {shape:0, model:'The trefoil'},
 ]
 
-function mask(i) {
-  return `<div class="chapter-art" aria-hidden="true"><img src="/images/artwork-${i}.webp" width="1280" height="1280" alt="" loading="lazy"></div>`
+function mask(story) {
+  return `<div class="chapter-art">
+    <img src="/images/artwork-${story.shape}.webp" width="1280" height="1280" alt="" loading="lazy">
+    <button class="study-open script-only" type="button" aria-label="Explore the model, ${esc(story.model)}" aria-haspopup="dialog"></button>
+  </div>`
 }
 
 function tools() {
@@ -71,23 +72,25 @@ function tools() {
 function inspector() {
   return `<dialog class="inspector" aria-label="Mathematical models">
     <div class="inspector-view">
-      <div class="inspect-target" tabindex="0" role="group" aria-label="Model view" aria-describedby="inspect-instructions"></div>
       <header>
-        <span class="eyebrow">Model <span data-number>01</span> / 04</span>
+        <div class="model-pagination">
+          <button type="button" class="round-tool" data-model="-1" aria-label="Previous model">${icon('left',21)}</button>
+          <span class="eyebrow">Model <span data-number>01</span> / 04</span>
+          <button type="button" class="round-tool" data-model="1" aria-label="Next model">${icon('arrow',21)}</button>
+        </div>
         <button type="button" class="round-tool" data-close aria-label="Close model" autofocus>${icon('close',22)}</button>
       </header>
-      <div class="inspector-meta">
-        <button type="button" class="round-tool" data-model="-1" aria-label="Previous model">${icon('left',21)}</button>
-        <div aria-live="polite">
-          ${renderList(models,(m,i)=>`<div class="model-text" data-shape="${m.shape}" ${i ? 'hidden' : ''}>
-            <h2>${esc(m.model)}</h2><p>${esc(m.description)}</p>
+      <div class="inspect-target" tabindex="0" role="group" aria-label="Model view" aria-describedby="inspect-instructions"></div>
+      <div class="inspector-meta" data-miss="${observations[1].miss}">
+        <span class="sr-only" data-title aria-live="polite"></span>
+        ${renderList(models,(m,i)=>`<div class="model-text" data-shape="${m.shape}" ${i ? 'hidden' : ''}>
+            <h2>${esc(m.model)}</h2>
+            ${experiment(m.shape)}
             ${m.key ? link(resultPath(m.key)+'#figure',m.action,'arrow','text-link') : ''}
           </div>`)}
-        </div>
-        <button type="button" class="round-tool" data-model="1" aria-label="Next model">${icon('arrow',21)}</button>
       </div>
       <div class="inspector-tools">
-        <span id="inspect-instructions">Drag or use arrow keys to rotate</span>
+        <span id="inspect-instructions">Drag or use arrow keys to rotate<span class="pinch-tip"> · Pinch to zoom</span></span>
         <div>
           <button type="button" data-zoom="-1" aria-label="Zoom out">−</button>
           <button type="button" data-reset>Reset</button>
@@ -113,7 +116,7 @@ function chapter(entry, story, i) {
           ${link(url+'#figure',story.action,'external','text-link')}
         </div>
       </div>
-      ${mask(story.shape)}
+      ${mask(story)}
     </div>
   </section>`
 }
