@@ -21,19 +21,19 @@ function libraryHeader(title, intro) {
 
 export function figuresPage(corpus) {
   const title = 'Interactive figures'
-  const description = 'Trace a message through a graph or change the roots of a polynomial. Each figure opens in the paper’s companion essay.'
+  const description = 'Trace a message through a network, try a quantum strategy or move the roots of a polynomial. Each figure lets you change the example and follow the calculation.'
   return {
-    path: '/figures/', title, description, styles: ['library', 'figures'], className: 'library',
+    path: '/figures/', title, description, styles: ['library', 'figures'], scripts: ['figures'], className: 'library',
     body: `<div class="wrap library-inner">
       ${libraryHeader(title, description)}
       <div class="library-gallery">
         ${renderList(figureIds, (id, i) => {
           const entry = corpus.byId.get(id)
-          return `<a class="library-plate" href="${resultPath(id)}#figure">
+          return `<a class="library-plate" data-plate="${id}" href="${resultPath(id)}#figure">
             <figure>
-              <div class="library-plot">${renderThumbnail(id)}</div>
+              <div class="library-plot">${renderThumbnail(id)}<span class="plate-expand">${icon('expand',16)}</span></div>
               <figcaption>
-                <div class="eyebrow"><span>Fig. ${numeral(i + 1)}</span> ${esc(entry.area)}${icon('arrow', 21)}</div>
+                <div class="eyebrow"><span>Fig. ${numeral(i + 1)}</span> ${esc(entry.area)}</div>
                 <h2>${esc(figureTitles[id])}</h2>
                 <p>${esc(captions[id] ?? entry.summary)}</p>
               </figcaption>
@@ -41,6 +41,16 @@ export function figuresPage(corpus) {
           </a>`
         })}
       </div>
+      <dialog class="figure-window" aria-label="Interactive figure">
+        <div class="gallery-controls">
+          <div class="eyebrow" data-caption></div>
+          <button type="button" data-step="-1" aria-label="Previous figure">${icon('left')}</button>
+          <button type="button" data-step="1" aria-label="Next figure">${icon('arrow')}</button>
+          <button type="button" data-close aria-label="Close figure" autofocus>${icon('close',22)}</button>
+        </div>
+        <div class="gallery-live"></div>
+        <div class="gallery-paper"><a class="text-link">Read the result ${icon('arrow',18)}</a></div>
+      </dialog>
     </div>`,
   }
 }

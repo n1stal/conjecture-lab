@@ -92,12 +92,12 @@ export function layout(page, { revision, assets }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${label}</title>
   <meta name="description" content="${descriptionText}">
-  <meta name="theme-color" content="${home ? '#05090f' : '#faf9f5'}">
+  <meta name="theme-color" content="#0b0c0e">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Conjecture Lab" href="/feed.xml">
-  ${home ? '<link rel="preload" as="image" href="/images/limb.webp" fetchpriority="high">' : ''}
+  ${home ? '<link rel="preload" as="image" href="/images/artwork-0.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/italic.woff2">' : ''}
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/serif.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/sans.woff2">
   ${renderList(styles, key => `<link rel="stylesheet" href="${asset(key,'css')}">`)}

@@ -3,8 +3,9 @@ import {
   bellTests, chebyshev, factorsOf3, flood, petalPoint, setNames, setOrder, unionClosure,
 } from './models.mjs'
 
-const ink = '#162023', paper = '#faf9f5', rule = '#d5d4cb'
-const blue = '#204ac5', orange = '#af4722', teal = '#0a746d', violet = '#6543b4'
+const ink = 'var(--figure-ink)', paper = 'var(--figure-paper)', rule = 'var(--figure-line)'
+const blue = 'var(--figure-blue)', orange = 'var(--figure-orange)', teal = 'var(--figure-teal)'
+const gold = 'var(--figure-gold)'
 const round = value => Math.round(value * 100) / 100
 const tau = 2 * Math.PI
 const repeat = (size, fn) => Array.from({ length: size }, (_, i) => fn(i)).join('')
@@ -26,7 +27,7 @@ function axes(radius, ticks) {
     repeat(ticks, i => {
       const angle = tau * i / ticks
       const length = i % 4 === 0 ? 8 : 3
-      return line(at(angle, radius), at(angle, radius + length), '#9faaa8')
+      return line(at(angle, radius), at(angle, radius + length), 'var(--figure-wire)')
     })
 }
 
@@ -54,8 +55,8 @@ function graph({ k, round: r }, small) {
     for (let j = 0; j < 5; j++) nodes.push(at(start + j * step, 177))
     nodes.push(at(start + 2 * step, 177 - step * 170))
   }
-  const network = edges.map(([a, b]) => line(nodes[a], nodes[b], '#a4afaf', 1.8)).join('')
-  const halos = sources.map(i => dot(nodes[i], 11, '#f4d5bb')).join('')
+  const network = edges.map(([a, b]) => line(nodes[a], nodes[b], 'var(--figure-wire)', 1.8)).join('')
+  const halos = sources.map(i => dot(nodes[i], 11, 'var(--figure-implied)')).join('')
   const sends = active.map(([a, b]) =>
     arrow(nodes[a], nodes[b], active.some(([u, v]) => u === b && v === a))).join('')
   const vertices = nodes.map((p, i) => {
@@ -87,11 +88,11 @@ function board({ strategy, test }, small) {
     const index = bellTests.findIndex(p => p.i === i && p.j === j)
     const pair = bellTests[index]
     const passed = pair && Boolean(pair[strategy]) === pair.equal
-    const fill = pair ? (passed ? blue : orange) : '#e8e8e2'
+    const fill = pair ? (passed ? blue : orange) : 'var(--figure-idle)'
     const hit = pair && !small ? ` data-test="${index + 1}"` : ''
     return `<g transform="translate(${x} ${y})"${hit}>
       <rect x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size}" fill="${fill}"/>
-      ${pair ? label([0, 0], pair.equal ? '=' : '≠', 20, '#fff') : ''}
+      ${pair ? label([0, 0], pair.equal ? '=' : '≠', 20, paper) : ''}
     </g>`
   }))
   const focus = small ? '' :
@@ -103,7 +104,7 @@ function board({ strategy, test }, small) {
 
 function rosette({ n, t }, small) {
   const scale = small ? 159 : 132
-  const color = small ? violet : blue
+  const color = small ? gold : blue
   const prefix = small ? 'thumb-petal' : 'plot-petal'
   const contour = (level, i, zoom = 1, center = 0) => {
     const samples = 112
@@ -178,9 +179,9 @@ function sieve({ x }, small) {
     const active = value === x || value === 2 * x || value === 3 * x
     const color = kept ? teal : orange
     if (small) return dot(p, kept ? 6.5 : 6, kept ? color : 'none', `stroke="${color}" stroke-width="1.8"`)
-    return dot(p, 19, active ? color : kept ? '#e2eee9' : 'none',
+    return dot(p, 19, active ? color : kept ? 'var(--figure-pale)' : 'none',
       kept || active ? '' : `stroke="${orange}" stroke-width="1.2" stroke-dasharray="2 3"`) +
-      label(p, value, 18, active ? '#fff' : kept ? ink : orange)
+      label(p, value, 18, active ? paper : kept ? ink : orange)
   })
   return [grid, `Numbers 1 to 81. Multiples of 3 with an odd number of factors of 3 are excluded.
     The highlighted triple is ${x}, ${2 * x}, ${3 * x}.`]
@@ -197,14 +198,14 @@ function sets({ selected }, small) {
     for (const bit of [1, 2, 4]) {
       if (i & bit) continue
       const on = family.has(i) && family.has(i | bit)
-      edges += line(coords[i], coords[i | bit], on ? blue : '#bec3c1', on ? 2 : 1.4)
+      edges += line(coords[i], coords[i | bit], on ? blue : rule, on ? 2 : 1.4)
     }
     const chosen = selected.includes(i)
     const implied = family.has(i) && !chosen
     const hit = small ? '' : ` data-set="${i}"`
-    const fill = chosen ? blue : implied ? '#fae4cd' : paper
+    const fill = chosen ? blue : implied ? 'var(--figure-implied)' : paper
     const stroke = chosen ? blue : implied ? orange : '#919b9c'
-    const color = chosen ? '#fff' : implied ? '#8a3618' : '#586164'
+    const color = chosen ? paper : implied ? orange : 'var(--figure-muted)'
     vertices += `<g${hit}>` +
       dot(coords[i], 38, fill, `stroke="${stroke}" stroke-width="1.6"${family.has(i) ? '' : ' stroke-dasharray="4 4"'}`) +
       label(coords[i], setNames[i], i === 7 ? 16 : 18, color) + '</g>'

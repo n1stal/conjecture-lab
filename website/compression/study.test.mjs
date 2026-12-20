@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import evidence from './evidence.json' with { type: 'json' }
-import { barWidth, budgetFormula, budgetSummary, cumulative, intervals, renderStudy, trials } from './index.mjs'
+import { barWidth, budgetFormula, budgetSummary, camera, cumulative, intervals, point, pose, renderStudy, trials } from './index.mjs'
 
 // Restore the three original files byte for byte. Hashes from the study's
 // SHA256SUMS at 777d8d5181e3e06701e17c97fccd930e4a53c015.
@@ -70,4 +70,38 @@ test('static HTML preserves the study limits, original data and each measured wi
   assert.match(html, /<td>301,271<\/td><td>313,258<\/td><td>\+11,987<\/td><td>\+963<\/td>/)
   assert.equal(html.match(/<th scope="row">/g).length, intervals.length)
   assert.doesNotMatch(html, /\b(?:undefined|NaN|Infinity)\b/)
+})
+
+test('the opening ribbon assigns exactly one point to each extra byte, including without JavaScript', () => {
+  const html = renderStudy()
+  const lengths = Array.from(html.matchAll(/<path pathLength="(\d+)"/g), match => Number(match[1]))
+  assert.match(html, /stroke-dasharray="\.001 \.999"/)
+  assert.equal(lengths.reduce((sum, n) => sum + n, 0), cumulative.at(-1).extra)
+  const strands = lengths.length / intervals.length
+  assert.ok(Number.isInteger(strands))
+  const project = camera(...pose)
+  const out = []
+  for (const [i, { extra }] of intervals.entries()) {
+    const paths = lengths.slice(i * strands, (i + 1) * strands)
+    assert.equal(paths.reduce((sum, n) => sum + n, 0), extra)
+    assert.ok(html.includes(`aria-label="Interval ${String(i + 1).padStart(2, '0')}, ${extra.toLocaleString('en-US')} extra bytes"`))
+    for (let n = 0; n < extra; n++) {
+      project(...point(i, n, extra), out)
+      assert.ok(out[0] > 0 && out[0] < 1 && out[1] > 0 && out[1] < 1)
+      assert.ok(Number.isFinite(out[2]))
+    }
+  }
+})
+
+test('the chapter links, corrected redirect scope and matching verification script survive the build', () => {
+  const html = renderStudy('recheck-revision')
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.equal(html.split(`id="${id}"`).length - 1, 1)
+  }
+  assert.match(html, /Rechecked on 20 December 2026/)
+  assert.match(html, /53,706 complete/)
+  assert.match(html, /spans 71,148 pages/)
+  assert.match(html, /begins at offset 18,932,807/)
+  assert.match(html, /grouped that stretch into 96 documents/)
+  assert.match(html, /\/blob\/recheck-revision\/website\/compression\/verify-block\.py/)
 })

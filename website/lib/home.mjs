@@ -1,83 +1,37 @@
 import { escape as esc, origin, renderList, icon, sectionHead, resultPath, numeral, date, link, areaPath } from './html.mjs'
 import { figureIds } from '../figures/index.mjs'
 
-const front = [
-  ['outcome-equality-bell-facet','prism'],
-  ['amnesiac-flooding','delta'],
-  ['klr-subunit-area-exact-leading','bloom'],
+const studies = [
+  {
+    key:'outcome-equality-bell-facet', anchor:'discoveries',
+    heading:'Four colors.<br><i>A perfect score.</i>',
+    lead:'In a game of 42 tests, the best classical strategy wins 41. Two players sharing an entangled pair can win them all.',
+    model:'The Bell game',
+    description:'Each ring holds ten possible questions for one player. Six gold links require matching answers. The other 36 require different answers.',
+    action:'Compare strategies',
+  },
+  {
+    key:'amnesiac-flooding', anchor:'broadcast',
+    heading:'Three rounds<br><i>to silence.</i>',
+    lead:'A message starts at four points in a network of 24. The last transmission comes in round three, a full round earlier than the conjecture allows.',
+    model:'The broadcast network',
+    description:'Four gold vertices send the first messages. The 20 vertices around the rim form an open path. Four more turn segments of the path into triangles.',
+    action:'Run the broadcast',
+  },
+  {
+    key:'klr-subunit-area-exact-leading', anchor:'roots',
+    heading:'How small can<br><i>the petals get?</i>',
+    lead:'Each petal surrounds a root of a polynomial. As the number of roots grows, the smallest total area shrinks at a rate we can now calculate exactly.',
+    model:'Ten roots of unity',
+    description:'Each dot is a root of z¹⁰ − 1. Looking down on the petals reveals four level curves of |z¹⁰ − 1|, each at a different height.',
+    action:'Change the roots',
+  },
 ]
-export const covers = new Map([
-  ...front, ['quantum-mass-production', 'sphere'], ['hare-sidorov-pisot', 'mountain'],
-  ['witt-euler-centralizer', 'chalk'],
-])
-
-// In the first illustration the four unit vectors are the four answer labels.
-// The other two show the graph with four sources and the equally spaced roots.
-function drawing(name) {
-  const tau = Math.PI * 2
-  const lines = []
-  const dots = []
-  const point = (x, y, r = 3) => dots.push(`<circle cx="${x}" cy="${y}" r="${r}"/>`)
-  const segment = ([x, y], [a, b]) => lines.push(`<path d="M${x} ${y}L${a} ${b}"/>`)
-  if (name === 'prism') {
-    for (let i = 0; i < 4; i++) {
-      const t = (i - 1.5) * .145
-      const x = 420 + 200 * Math.cos(t), y = 206 + 200 * Math.sin(t)
-      segment([402,206], [x, y])
-      point(x, y)
-    }
-    point(402,206,5)
-    lines.push('<circle cx="402" cy="206" r="52" stroke-dasharray="3 5"/>')
-  } else if (name === 'delta') {
-    let last
-    for (let i = 0; i < 4; i++) {
-      const y = 266 - 42*i, x = 74 + 132*i
-      const apex = [x+48, y-41]
-      for (let j = 0; j < 5; j++) {
-        const node = [x + 24 * j, y]
-        if (last) segment(last, node)
-        if (j >= 1 && j <= 3) segment(node, apex)
-        point(...node, j === 2 ? 6 : 3.5)
-        last = node
-      }
-      point(...apex)
-    }
-  } else {
-    lines.push('<circle cx="320" cy="180" r="121" stroke-dasharray="2 5"/>')
-    for (let i = 0; i < 10; i++) {
-      const t = tau * i / 10
-      const p = [320 + 121 * Math.cos(t), 180 + 121 * Math.sin(t)]
-      point(...p, 4)
-      // Parametrize the boundary of each component of |z^10 - 1| < .94.
-      const petal = Array.from({length:101},(_, j) => {
-        const a = tau*j/100, x = 1+.94*Math.cos(a), y = .94*Math.sin(a)
-        const r = 121*Math.hypot(x,y)**.1, angle = t + Math.atan2(y,x)/10
-        return [(320+r*Math.cos(angle)).toFixed(2),(180+r*Math.sin(angle)).toFixed(2)].join(' ')
-      })
-      lines.push(`<path d="M${petal.join('L')}Z"/>`)
-    }
-  }
-  return `<svg class="cover-lines" viewBox="0 0 640 360" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5">${lines.join('')}</g><g fill="currentColor">${dots.join('')}</g></svg>`
-}
-
-function cover(entry, photo, i) {
-  if (!entry?.featured || !entry.essay) throw Error(`Unreviewed selection: ${entry?.id}`)
-  return `<a class="highlight" href="${resultPath(entry.id)}">
-    <div class="cover"><img src="/images/${photo}-small.webp" alt="" width="840" height="473">
-      ${drawing(photo)}
-    </div>
-    <div class="highlight-content">
-      <div class="eyebrow"><span class="index">${numeral(i+1)} /</span> ${esc(entry.area)}</div>
-      <h3>${esc(entry.essay.title)} ${icon('arrow',23)}</h3>
-      <p>${esc(entry.essay.deck)}</p>
-    </div>
-  </a>`
-}
 
 const film = `<dialog class="film" aria-label="Conjecture Lab short film">
-  <button type="button" data-close aria-label="Close film">${icon('close',28)}</button>
+  <button type="button" class="round-tool" data-close aria-label="Close film">${icon('close',24)}</button>
   <div class="film-frame">
-    <video controls playsinline preload="none" poster="/images/limb.webp" aria-label="What does a proof look like?">
+    <video controls playsinline preload="none" poster="/images/limb.webp" aria-label="Where does a proof begin?">
       <source src="/film.mp4" type="video/mp4">
       <track kind="captions" label="English" src="/film.vtt" srclang="en">
     </video>
@@ -85,45 +39,125 @@ const film = `<dialog class="film" aria-label="Conjecture Lab short film">
   </div>
 </dialog>`
 
-function opening(withFilm) {
-  return `<section class="opening" aria-labelledby="publication-title">
-    <div class="sky" aria-hidden="true">
-      <img class="horizon" src="/images/limb.webp" alt="" width="1942" height="809" fetchpriority="high">
-      <canvas class="orbits"></canvas>
+const models = [
+  {anchor:'opening',model:'The trefoil',description:'Forty-two strands follow a trefoil knot. In the next model, each strand becomes one test in a quantum game.'},
+  ...studies,
+]
+
+function mask(i) {
+  return `<div class="chapter-art" aria-hidden="true"><img src="/images/artwork-${i}.webp" width="1280" height="1280" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></div>`
+}
+
+function tools() {
+  return `<div class="stage-ui script-only">
+    <a class="scroll-hint" href="#discoveries"><span>${icon('down',18)}</span><span>Scroll to explore</span></a>
+    <nav class="chapter-nav" aria-label="Research highlights">
+      ${renderList(models,(m,i)=>`<a href="#${m.anchor}" aria-label="${numeral(i+1)} ${i ? esc(m.model) : 'Introduction'}" ${i===0 ? 'aria-current="step"' : ''}>
+        <span>${numeral(i+1)}</span><i></i>
+      </a>`)}
+    </nav>
+    <div class="stage-actions">
+      <button type="button" class="inspect-model" aria-haspopup="dialog" aria-label="Inspect model">${icon('expand',17)}<span>Inspect model</span></button>
+      <button class="motion-control round-tool" type="button" aria-label="Pause motion">${icon('pause',15)}${icon('play',15)}</button>
     </div>
-    <div class="wrap opening-inner">
-      <div class="opening-copy">
-        <h1 id="publication-title">Conjecture Lab</h1>
-        <p>Open mathematical research by Jaime Nistal and OpenAI Codex. From the first question to the proof.</p>
-        <div class="opening-links">
-          ${link('/catalogue/','Explore catalogue','arrow','button primary')}
-          ${withFilm ? `<a class="play-film" href="/film.mp4"><span class="play-disc">${icon('play',15)}</span>Watch film<span class="duration">0:36</span></a>` : link('/figures/', 'View figures', 'arrow','text-link')}
+  </div>`
+}
+
+function inspector() {
+  return `<dialog class="inspector" aria-label="Mathematical models">
+    <div class="inspector-view">
+      <div class="inspect-target" tabindex="0" role="group" aria-label="Model view" aria-describedby="inspect-instructions"></div>
+      <header>
+        <span class="eyebrow">Model <span data-number>01</span> / 04</span>
+        <button type="button" class="round-tool" data-close aria-label="Close model" autofocus>${icon('close',22)}</button>
+      </header>
+      <div class="inspector-meta">
+        <button type="button" class="round-tool" data-model="-1" aria-label="Previous model">${icon('left',21)}</button>
+        <div aria-live="polite">
+          ${renderList(models,(m,i)=>`<div class="model-text" ${i ? 'hidden' : ''}>
+            <h2>${esc(m.model)}</h2><p>${esc(m.description)}</p>
+            ${m.key ? link(resultPath(m.key)+'#figure',m.action,'arrow','text-link') : ''}
+          </div>`)}
+        </div>
+        <button type="button" class="round-tool" data-model="1" aria-label="Next model">${icon('arrow',21)}</button>
+      </div>
+      <div class="inspector-tools">
+        <span id="inspect-instructions">Drag or use arrow keys to rotate</span>
+        <div>
+          <button type="button" data-zoom="-1" aria-label="Zoom out">−</button>
+          <button type="button" data-reset>Reset</button>
+          <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
         </div>
       </div>
-      <button class="motion-control script-only" type="button" aria-label="Pause orbit animation">${icon('pause',15)}${icon('play',15)}</button>
     </div>
-  </section>${withFilm ? film : ''}`
+  </dialog>`
+}
+
+function introduction(withFilm) {
+  return `<section class="chapter opening" id="opening" aria-labelledby="publication-title">
+    <div class="chapter-inner wrap">
+      <div class="chapter-copy">
+        <div class="eyebrow cue">Open mathematics</div>
+        <h1 id="publication-title">Conjecture <i>Lab</i></h1>
+        <p>Proofs, counterexamples and open questions from Jaime Nistal and OpenAI Codex.</p>
+        <div class="chapter-links">
+          ${link('/catalogue/','Explore research','arrow','button primary')}
+          ${withFilm ? `<a class="play-film" href="/film.mp4"><span class="play-disc">${icon('play',16)}</span>Watch film<span class="duration">0:36</span></a>` : link('/figures/', 'Interactive figures', 'arrow','text-link')}
+        </div>
+      </div>
+      ${mask(0)}
+    </div>
+  </section>`
+}
+
+function chapter(entry, story, i) {
+  if (!entry?.featured || !entry.essay || !figureIds.includes(entry.id)) throw Error(`Unreviewed selection: ${entry?.id}`)
+  const url = resultPath(entry.id)
+  return `<section id="${story.anchor}" class="chapter study ${i%2===0 ? 'reverse' : ''}" aria-labelledby="chapter-title-${i}">
+    <div class="chapter-inner wrap">
+      <div class="chapter-copy">
+        <div class="cue eyebrow">${esc(entry.area)}</div>
+        <h2 id="chapter-title-${i}">${story.heading}</h2>
+        <p>${esc(story.lead)}</p>
+        <div class="chapter-links">
+          ${link(url,'Read the result','arrow','button primary')}
+          ${link(url+'#figure',story.action,'external','text-link')}
+        </div>
+      </div>
+      ${mask(i+1)}
+    </div>
+  </section>`
+}
+
+function exhibition({film:hasFilm,byId}) {
+  return `<div class="exhibition">
+    <div class="stage" aria-hidden="true">
+      <div class="studio-light"></div>
+      <canvas class="sculpture"></canvas>
+    </div>
+    <div class="chapters">
+      ${introduction(hasFilm)}
+      ${renderList(studies,(story,i) => chapter(byId.get(story.key), story, i))}
+    </div>
+    <div class="stage-foot">${tools()}</div>
+  </div>
+  ${inspector()}${hasFilm ? film : ''}`
 }
 
 export function homePage(corpus) {
-  const { entries, byId, areas } = corpus
+  const { entries, areas } = corpus
   const latest = [...entries].sort((a,b) => b.date.localeCompare(a.date)).slice(0,4)
   return {
-    path: '/', className: 'home', title: 'Conjecture Lab', styles: ['home'], scripts: ['sky'],
+    path: '/', className: 'home', title: 'Conjecture Lab', styles: ['home'], scripts: ['exhibition'],
     description: 'Explore open mathematics by Jaime Nistal and OpenAI Codex through interactive figures, research papers, counterexamples and formal proofs in Lean.',
     structured: { '@type': 'WebSite', name: 'Conjecture Lab', url: origin + '/', author: { '@type': 'Person', name: 'Jaime Nistal', url: 'https://nist.al/' } },
-    body: `${opening(corpus.film)}
-    <section class="wrap home-section highlights" id="discoveries">
-      ${sectionHead('Selected discoveries', '/catalogue/', 'View all research')}
-      <div class="highlights-grid">
-        ${renderList(front, ([key,image],i) => cover(byId.get(key), image, i))}
-      </div>
-    </section>
-    <section class="field-section"><div class="wrap field-layout">
+    body: `${exhibition(corpus)}
+    <section class="field-section" id="fields"><div class="wrap field-layout">
       <div class="field-heading">
-        <h2>Fields of study</h2>
-        <p>Browse the research by subject, from the structure of sets to the limits of quantum theory.</p>
-        ${link('/figures/', `Explore ${figureIds.length} interactive figures`, 'arrow', 'text-link')}
+        <div class="eyebrow cue">${entries.length} entries in ${areas.length} fields</div>
+        <h2>Research <i>index</i></h2>
+        <p>Follow a question from its original statement to the paper, proof and verification record.</p>
+        ${link('/catalogue/', 'Browse the catalogue', 'arrow', 'text-link')}
       </div>
       <div class="field-index">
         ${renderList(areas, (a, i) => `<a href="${areaPath(a)}">
@@ -132,7 +166,7 @@ export function homePage(corpus) {
         </a>`)}
       </div>
     </div></section>
-    <section class="wrap home-section latest">
+    <section class="wrap latest">
       ${sectionHead('Latest research', '/catalogue/?sort=newest', 'All recent work')}
       <div class="latest-rows">${renderList(latest, e => `<a href="${resultPath(e.id)}">
         <time datetime="${e.date}">${date(e.date)}</time>
@@ -140,26 +174,29 @@ export function homePage(corpus) {
         <span>${esc(e.statusLabel)}</span>${icon('arrow',23)}</a>`)}
       </div>
     </section>
-    <div class="wrap lab-feature">
+    <section class="lab-feature">
       <a href="/notebooks/hutter-prize/">
         <div class="type-art" aria-hidden="true">${compressionPattern()}</div>
-        <div class="lab-feature-copy"><div class="eyebrow">Research notebook &nbsp; / &nbsp; Hutter Prize</div>
-          <h2>A smaller model, a longer message</h2>
+        <div class="lab-feature-copy">
+          <div class="eyebrow cue">Hutter Prize notebook</div>
+          <h2>A smaller model,<br><i>a longer message</i></h2>
           <p>Why shrinking a compressor’s neural network made a sample of Wikipedia take more space.</p>
           <span class="text-link">Read the experiment ${icon('arrow')}</span>
         </div>
       </a>
-    </div>`,
+    </section>`,
   }
 }
 
+// The type on the notebook cover follows a pair of overlapping waves.
 export function compressionPattern() {
-  const chars = '01·0010011100101011011010011'
+  const bits = '0100101001010101101010011011001011'
   return `<svg viewBox="0 0 600 340" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${
-    Array.from({length:29}, (_, i) => {
-      const row = Array.from({length:66},(_, j) => chars[(i*i + j*7 + Math.floor(j/5)*i) % chars.length]).join(' ')
-      const x = -6 * (i % 3)
-      return `<text x="${x}" y="${12*i+6}" fill="currentColor" font-size="12" opacity="${.3 + .28*(1+Math.sin(.44*i))}">${row}</text>`
+    Array.from({length:42},(_,i) => {
+      const row = Array.from({length:76},(_,j) => bits[(i*i + j*7 + Math.floor(j/5)*i) % bits.length]).join(' ')
+      const start = i * 6 + 46
+      return `<path id="wave-${i}" d="M-50 ${start}C160 ${start+160-i*4} 340 ${start-340+i*8} 680 ${start+30}" fill="none"/>
+        <text fill="currentColor" font-size="7.5" opacity="${(.32+.26*(1+Math.cos(.25*i))).toFixed(2)}"><textPath href="#wave-${i}">${row}</textPath></text>`
     }).join('')
   }</svg>`
 }

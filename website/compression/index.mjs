@@ -50,6 +50,97 @@ export function budgetFormula({ size, saved }) {
 // Keep the scale fixed at one decimal megabyte across all three trials.
 export const barWidth = bytes => percentage(100 * Math.abs(bytes) / 1_000_000)
 
+// Each measurement becomes one band, with one point for each additional
+// byte. The fold is decorative. Only counts encode the measured quantities.
+const tau = 2 * Math.PI
+const strands = 4
+export const pose = [.62, .29, .41]
+export function point(band, n, size) {
+  const thread = n % strands
+  const length = Math.ceil((size - thread) / strands)
+  const angle = tau * (Math.floor(n / strands) + .5 * (thread % 2) + .173 * band) / length
+  const v = 2 * (band + .2 + .6 * thread / (strands - 1)) / intervals.length - 1
+  const phase = angle * 2 + v * 2.3
+  const r = .59 + .21 * Math.sin(phase)
+  return [r * Math.cos(angle), r * Math.sin(angle), .37 * Math.cos(phase) + .21 * v]
+}
+
+// Rotation about the x, y and z axes, followed by a perspective projection.
+// Shared by the static print illustration and the interactive point cloud.
+export function camera(pitch, yaw, roll) {
+  const a = Math.cos(pitch), b = Math.sin(pitch), c = Math.cos(yaw)
+  const d = Math.sin(yaw), e = Math.cos(roll), f = Math.sin(roll)
+  return (x, y, z, result) => {
+    const yy = y * a + z * b, zz = z * a - y * b
+    const xx = x * c + zz * d, depth = zz * c - x * d
+    const scale = .509 / (1 - depth * .2)
+    result[0] = .5 + (xx * e + yy * f) * scale
+    result[1] = .5 + (yy * e - xx * f) * scale
+    result[2] = depth
+  }
+}
+
+function staticRibbon() {
+  const project = camera(...pose)
+  const out = []
+  const paths = []
+  // Setting pathLength in bytes gives the no-script illustration the same
+  // dot counts without sending thousands of individual SVG nodes.
+  for (const [i, { extra }] of intervals.entries()) {
+    for (let j = 0; j < strands; j++) {
+      const length = Math.ceil((extra - j) / strands)
+      const coords = []
+      for (let n = 0; n < length; n += 4) {
+        project(...point(i, n * strands + j, extra), out)
+        coords.push(`${Math.round(out[0] * 1200)} ${Math.round(out[1] * 1200)}`)
+      }
+      paths.push(`<path pathLength="${length}" d="M${coords.join(' ')}Z"/>`)
+    }
+  }
+  return `<svg class="hp-etch" aria-hidden="true" viewBox="0 0 1200 1200">
+    <defs>
+      <linearGradient id="hp-wire" x1="0" x2="1" y1="0" y2=".6">
+        <stop stop-color="#df9c63"/>
+        <stop offset=".43" stop-color="#fff5df"/>
+        <stop offset="1" stop-color="#a6603c"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#hp-wire)" stroke-width="4" stroke-dasharray=".001 .999" stroke-linecap="round">
+      ${paths.join('')}
+    </g>
+  </svg>`
+}
+
+function frontispiece() {
+  const controls = intervals.map((row, i) => `<label>
+    <input type="radio" name="hp-band" value="${i}" aria-label="Interval ${String(i + 1).padStart(2, '0')}, ${number(row.extra)} extra bytes" ${i ? '' : 'checked'}>
+    <span>${String(i + 1).padStart(2, '0')}</span>
+  </label>`).join('')
+  return `<figure class="hp-art" aria-label="Extra bytes, grouped by interval">
+    <div class="hp-stage">
+      ${staticRibbon()}
+      <canvas aria-hidden="true"></canvas>
+      <div class="hp-unfold" id="hp-unfold" hidden>
+        <span class="hp-band-detail" aria-hidden="true"></span>
+        <fieldset class="hp-bands">
+          <legend class="hp-sr">Inspect a measured interval</legend>
+          ${controls}
+        </fieldset>
+      </div>
+    </div>
+    <figcaption class="hp-legend">
+      <span class="hp-caption"><strong>${number(last.extra)} points</strong><span>One per extra byte</span></span>
+      <a class="hp-compare" href="#output" hidden><span>Compare interval 1</span> <span aria-hidden="true">↓</span></a>
+      <button type="button" class="hp-fold" aria-expanded="false" aria-controls="hp-unfold" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M3 16V4m5 12V7m5 9V3m4 13V9"/>
+        </svg>
+        <span>Show intervals</span>
+      </button>
+    </figcaption>
+  </figure>`
+}
+
 function chartGrid(scale) {
   return [0, 1, 2, 3, 4].map(level =>
     `<span class="hp-grid" style="bottom:${level * 25}%"><span>${number(level * scale / 4)}</span></span>`
@@ -64,13 +155,15 @@ function chart() {
     <td>${number(d.control)}</td><td>${number(d.arm1)}</td><td>+${number(d.extra)}</td><td>+${number(intervals[i].extra)}</td></tr>`).join('')
   return `<figure class="hp-chart" aria-labelledby="hp-chart-title">
     <div class="hp-heading">
-      <h2 id="hp-chart-title">Extra bytes written</h2>
+      <div><span class="hp-kicker">Figure 01</span>
+        <h2 id="hp-chart-title">Extra bytes written</h2></div>
       <fieldset class="hp-views hp-enhance">
         <legend class="hp-sr">Show extra output</legend>
         <label><input type="radio" name="hp-mode" value="total" checked><span>Cumulative</span></label>
         <label><input type="radio" name="hp-mode" value="interval"><span>By interval</span></label>
       </fieldset>
     </div>
+    <p class="hp-guide-copy">The smaller model produced more bytes in every measured interval. <span class="hp-enhance">Drag across the plot or use the slider to compare the two runs.</span></p>
     <div class="hp-layout">
       <div class="hp-graph">
         <div class="hp-plot" role="img" aria-label="The smaller model produced more bytes in all ${intervals.length} measured intervals. The cumulative difference rose to ${number(last.extra)} bytes.">
@@ -99,18 +192,18 @@ function chart() {
             <span>18M</span>
           </div>
         </div>
-        <div class="hp-axis">Transformed input offset in bytes</div>
+        <div class="hp-axis">Transformed input offsets in bytes <span data-hp="offsets">${number(textStart)}–${number(last.end)}</span></div>
       </div>
       <dl class="hp-readout">
-        <div><dt>Extra output</dt><dd data-hp="extra">+${number(last.extra)}</dd></div>
-        <div><dt>Text read</dt><dd data-hp="size">${number(last.size)} B</dd></div>
+        <div><dt>Extra bytes</dt><dd data-hp="extra">+${number(last.extra)}</dd></div>
+        <div><dt>Input read</dt><dd data-hp="size">${number(last.size)} B</dd></div>
         <div><dt>Original model</dt><dd data-hp="control">${number(last.control)} B</dd></div>
         <div><dt>Smaller model</dt><dd data-hp="arm1">${number(last.arm1)} B</dd></div>
       </dl>
     </div>
     <div class="hp-slider hp-enhance">
       <button type="button" aria-label="Previous interval" data-hp-step="-1">←</button>
-      <input type="range" min="1" max="${intervals.length}" value="${intervals.length}" step="1" aria-label="Measured text interval">
+      <input type="range" min="1" max="${intervals.length}" value="${intervals.length}" step="1" aria-label="Measured redirect interval">
       <button type="button" aria-label="Next interval" data-hp-step="1">→</button>
       <span data-hp="position">${intervals.length} / ${intervals.length}</span>
     </div>
@@ -140,6 +233,11 @@ function budget() {
   </label>`).join('')
   const first = trials[0]
   return `<figure class="hp-budget" aria-label="Two-copy storage savings against a 1% reduction in total size">
+    <div class="hp-heading">
+      <div><span class="hp-kicker">Figure 02</span>
+        <h2>What two copies save</h2></div>
+    </div>
+    <p class="hp-guide-copy">The solid half represents the compressor’s copy of the model. The striped half represents the archive’s copy. <span class="hp-enhance">Select a trial to see how far it got.</span></p>
     <fieldset>
       <legend class="hp-sr">Choose a measured model</legend>
       <div class="hp-columns" aria-hidden="true"><span>Training change</span><span>Bytes per copy</span><span>Bytes saved in total</span></div>
@@ -148,13 +246,13 @@ function budget() {
     <div class="hp-scale" aria-hidden="true" style="--target:${barWidth(required)}">
       <span>0</span>
       <span>1% target · ${number(required)} B</span>
-      <div style="width:${barWidth(first.saved)}"></div>
+      <div style="transform:scaleX(${first.saved / 1_000_000})"></div>
     </div>
     <div class="hp-math">
       <span data-hp="formula">${budgetFormula(first)}</span>
       <p data-hp="margin" aria-live="polite" aria-atomic="true">${budgetSummary(first)}</p>
     </div>
-    <figcaption>Each half of the bar represents one copy of the model. This calculation holds all other bytes fixed.
+    <figcaption>This calculation holds all other bytes fixed.
       <a href="${source('evidence/models/arms.csv')}">Model measurements</a> ·
       <a href="${source('evidence/release.json')}">Release sizes</a></figcaption>
   </figure>`
@@ -167,34 +265,57 @@ export function renderStudy(siteRevision = 'main') {
         <a href="/notebooks/"><span aria-hidden="true">←</span> Research notebooks</a>
         <time datetime="2026-12">December 2026</time>
       </div>
-      <p class="hp-kicker">Hutter Prize experiment</p>
-      <h1>A smaller model, <em>a longer message</em></h1>
-      <p class="hp-lead">Shrinking both copies of the neural model in Riley Leff’s Brainfreeze saved ${number(trials[0].saved)} bytes. The compressor then wrote ${number(last.extra)} extra bytes for the first 2.7 MB of its Wikipedia redirect block.</p>
-      <p class="hp-credit">Jaime Nistal with OpenAI Codex <span aria-hidden="true">/</span> <strong>Closed without a full run</strong></p>
+      <div class="hp-cover">
+        <div class="hp-title">
+          <p class="hp-kicker">Hutter Prize experiment</p>
+          <h1>A smaller model, <em>a longer message</em></h1>
+        </div>
+        ${frontispiece()}
+        <div class="hp-intro">
+          <p class="hp-lead">Shrinking both copies of the neural model in Riley Leff’s Brainfreeze saved ${number(trials[0].saved)} bytes. The compressor then wrote ${number(last.extra)} extra bytes for the first 2.7 MB of its Wikipedia redirect block.</p>
+          <p class="hp-credit">Jaime Nistal with OpenAI Codex <span aria-hidden="true">/</span> <strong>Closed without a full run</strong></p>
+        </div>
+      </div>
     </header>
 
-    ${chart()}
+    <nav class="hp-contents" aria-label="In this notebook">
+      <div>
+        <a href="#output"><span>01</span> Output</a>
+        <a href="#weight"><span>02</span> Model size</a>
+        <a href="#trials"><span>03</span> Trials</a>
+        <a href="#evidence"><span>04</span> Evidence</a>
+      </div>
+    </nav>
 
-    <section class="hp-copy">
-      <h2>Which pages did we measure?</h2>
-      <p><strong>Rechecked on 20 December 2026.</strong> The original study called this interval article text. We checked the transformed file again. Brainfreeze groups redirects at the front of the text stream, and our entire measurement fell inside that block.</p>
-      <p>We counted 53,706 complete <a href="${upstreamFile('src/author_block.h#L40-L46')}">page-end markers</a> by offset ${number(last.end)}. Brainfreeze’s <a href="${upstreamFile('src/redirect_table.h#L9-L13')}">redirect block</a> spans 71,148 pages. The <a href="${upstreamFile('src/runner.cpp#L574-L577')}">ordinary article path</a> begins at offset 18,932,807, after our last measurement. The byte counts stand. They tell us how the model handled redirects.</p>
-
-      <h2>Why a byte was worth two</h2>
-      <p>The Hutter Prize asks how small you can make <em>enwik9</em>, a billion bytes of Wikipedia, and still recover every byte exactly. The score counts both the compressor and the archive that unpacks itself.</p>
-      <p>In <a href="${upstream}/releases/tag/v1.0">Brainfreeze v1.0</a>, the compressor weighs in at ${number(release.comp9.bytes)} bytes and the archive at ${number(release.archive9.bytes)}. Each contains the same ${number(originalSize)}-byte neural model. Take one byte out of those weights and you save it twice.</p>
-      <p>We aimed to cut the <strong>${number(release.score)}-byte total</strong> by 1%, which meant saving at least ${number(required)} bytes. With everything else held fixed, each model copy had to shrink to ${number(Math.floor((target - release.payload - release.other) / 2))} bytes or less.</p>
-      <p>Two training runs penalized weights that took more space to store. A third gave the model more guidance from a larger network, its teacher.</p>
+    <section class="hp-section" id="output" aria-labelledby="hp-chart-title">
+      ${chart()}
+      <aside class="hp-copy hp-note">
+        <span class="hp-kicker">Rechecked on 20 December 2026</span>
+        <h2>Which pages did we measure?</h2>
+        <p>The original study called this interval article text. We checked the transformed file again. Brainfreeze groups redirects at the front of the text stream, and our entire measurement fell inside that block.</p>
+        <p>We counted 53,706 complete <a href="${upstreamFile('src/author_block.h#L40-L46')}">page-end markers</a> by offset ${number(last.end)}. Brainfreeze’s <a href="${upstreamFile('src/redirect_table.h#L9-L13')}">redirect block</a> spans 71,148 pages. The <a href="${upstreamFile('src/runner.cpp#L574-L577')}">ordinary article path</a> begins at offset 18,932,807, after our last measurement. The byte counts stand. They tell us how the model handled redirects.</p>
+        <a class="hp-check" href="https://github.com/n1stal/conjecture-lab/blob/${siteRevision}/website/compression/verify-block.py">Verify the redirect boundary <span aria-hidden="true">↗</span></a>
+      </aside>
     </section>
 
-    ${budget()}
+    <section id="weight" class="hp-section">
+      <div class="hp-copy">
+        <h2>Why a byte was worth two</h2>
+        <p>The Hutter Prize asks how small you can make <em>enwik9</em>, a billion bytes of Wikipedia, and still recover every byte exactly. The score counts both the compressor and the archive that unpacks itself.</p>
+        <p>In <a href="${upstream}/releases/tag/v1.0">Brainfreeze v1.0</a>, the compressor weighs in at ${number(release.comp9.bytes)} bytes and the archive at ${number(release.archive9.bytes)}. Each contains the same ${number(originalSize)}-byte neural model. Take one byte out of those weights and you save it twice.</p>
+        <p>We aimed to cut the <strong>${number(release.score)}-byte total</strong> by 1%, which meant saving at least ${number(required)} bytes. With everything else held fixed, each model copy had to shrink to ${number(Math.floor((target - release.payload - release.other) / 2))} bytes or less.</p>
+        <p>Two training runs penalized weights that took more space to store. A third gave the model more guidance from a larger network, its teacher.</p>
+      </div>
+      ${budget()}
+      <div class="hp-copy">
+        <h2>Why the redirects cost more</h2>
+        <p>In the most aggressive trial, we narrowed the range of whole numbers some of the model’s weights could take. The trained model was cheaper to store and worse at predicting the next symbol. When a compressor assigns a lower probability to the symbol that arrives, it generally needs more bits to record it.</p>
+        <p>Brainfreeze combines the neural prediction with several others. Could they make up the difference? On a <a href="${source('evidence/models/transfer-1.json')}">shorter stretch of the redirect block</a>, the neural model’s extra prediction cost was equivalent to 12,212 bytes. After mixing, the compressor still wrote 9,974 extra bytes. About <strong>81.7%</strong> of the penalty survived.</p>
+        <p>The training pipeline grouped that stretch into 96 documents, all in the pilot training split. We couldn’t assume the same rate for ordinary articles. Still, the smaller model cost extra bytes in all ${intervals.length} intervals we measured. The two runs differed by ${number(last.extra)} bytes over just ${number(last.size)} bytes of redirect data. Our entire allowance for extra code and data was ${number(trials[0].margin)} bytes. We stopped there.</p>
+      </div>
+    </section>
 
-    <section class="hp-copy">
-      <h2>Why the redirects cost more</h2>
-      <p>In the most aggressive trial, we narrowed the range of whole numbers some of the model’s weights could take. The trained model was cheaper to store and worse at predicting the next symbol. When a compressor assigns a lower probability to the symbol that arrives, it generally needs more bits to record it.</p>
-      <p>Brainfreeze combines the neural prediction with several others. Could they make up the difference? On a <a href="${source('evidence/models/transfer-1.json')}">shorter stretch of the redirect block</a>, the neural model’s extra prediction cost was equivalent to 12,212 bytes. After mixing, the compressor still wrote 9,974 extra bytes. About <strong>81.7%</strong> of the penalty survived.</p>
-      <p>The training pipeline grouped that stretch into 96 documents, all in the pilot training split. We couldn’t assume the same rate for ordinary articles. Still, the smaller model cost extra bytes in all ${intervals.length} intervals we measured. The two runs differed by ${number(last.extra)} bytes over just ${number(last.size)} bytes of redirect data. Our entire allowance for extra code and data was ${number(trials[0].margin)} bytes. We stopped there.</p>
-
+    <section class="hp-section hp-copy" id="trials">
       <h2>What else we tried</h2>
       <p>One useful result came from a different part of the project. We could <a href="${repo}/tree/${revision}/evidence/priors">read compressed training data directly</a>, avoiding a second unpacked copy. All five input arrays matched the reference across 202 sequential and 207 shuffled batches in the pilot.</p>
       <p>Four other tests helped us decide which ideas to set aside.</p>
@@ -212,7 +333,9 @@ export function renderStudy(siteRevision = 'main') {
           <p>Replaying recorded predictions with a correction saved 134 bytes over a later million bytes in the redirect block. The prototype also needed two calibration files of 2,584 bytes each. The replay relied on recorded inputs, so it left open whether the archive could decode on its own. <a href="${source('evidence/traces/residual.txt')}">Replay measurements</a></p>
         </details>
       </div>
+    </section>
 
+    <section class="hp-section hp-copy" id="evidence">
       <h2>What we can claim</h2>
       <p>We measured a saving in the stored models and a cost on redirects. A prize score would require compressing the whole file, recovering the original billion bytes from the archive and checking time, memory and disk use. We never completed that run or submitted an entry.</p>
       <p>Riley Leff’s original Brainfreeze <a href="${upstreamFile('README.md')}">passed technical judging</a> on 18 December 2026. The <a href="https://mattmahoney.net/dc/text.html">benchmark record</a> gives the reference score used here.</p>
@@ -226,7 +349,6 @@ export function renderStudy(siteRevision = 'main') {
         <li><a href="${source('docs/results.md')}">Full results</a></li>
         <li><a href="${source('docs/reproduce.md')}">Reproduction guide</a></li>
         <li><a href="${source('SHA256SUMS')}">SHA-256 manifest</a></li>
-        <li><a href="https://github.com/n1stal/conjecture-lab/blob/${siteRevision}/website/compression/verify-block.py">Verify the redirect boundary</a></li>
       </ul>
     </footer>
   </article>`

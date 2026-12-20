@@ -1,33 +1,138 @@
-import { areaPath, date, escape as esc, icon, link, origin, paragraphs, renderList,
+import { areaPath, date, escape as esc, icon, link, numeral, origin, paragraphs, renderList,
   resultPath, saveButton } from './html.mjs'
 import { figureIds, renderFigure } from '../figures/index.mjs'
 
 const links = items => `<div class="reader-links">${renderList(items, ([url, label]) => link(url, label))}</div>`
 const section = (id, label, content, type = 'record') => ({ id, label, content, type })
 const copy = (attribute, label, symbol) =>
-  `<button type="button" class="reader-copy script-only" ${attribute}>${icon(symbol, 17)}${label}</button>`
+  `<button type="button" class="reader-copy script-only" ${attribute} title="${label}">${icon(symbol, 17)}${label}</button>`
+
+// Only lift explicit, unambiguous script notation in the supplied text.
+// Retain the source delimiters so the exact statement survives copying.
+function prose(text) {
+  const marker = token => `<span class="reader-marker" aria-hidden="true">${token}</span>`
+  return paragraphs(text)
+    .replace(/([_^])(\{[-−+a-zA-Z0-9/(),]+\}|\([-−+a-zA-Z0-9/]+\)|[a-zA-Z]|\d+)/g,
+      (_, op, token) => {
+        const tag = op === '_' ? 'sub' : 'sup'
+        const group = token.startsWith('{') || token.startsWith('(')
+        const open = group ? token[0] : ''
+        const value = group ? token.slice(1, -1) : token
+        return `<${tag}>${marker(op + open)}${value}${group ? marker(token.at(-1)) : ''}</${tag}>`
+      })
+    .replace(/\b([A-Za-z]|\d{1,4}) (?:×|≥|≤|≈|=|&lt;|&gt;) ([A-Za-z]|\d{1,4})\b/g,
+      expression => `<span class="reader-term">${expression}</span>`)
+}
+
+// Each field gets an ornamental plate. A family of elliptical cross sections
+// twists around a deformed circle. The SVG is complete without JS or WebGL.
+// half turns, radial wave, height, major and minor radii, camera pose
+const plates = {
+  Algebra:              [3, .15, .18, .73, .22, [.30, .28, -.48]],
+  Analysis:             [1, .04, .17, .81, .21, [.50,-.40, -.78]],
+  Combinatorics:        [6, .14, .12, .58, .19, [.34, .52, -.37]],
+  'Dynamical systems':  [5, .04, .18, .75, .16, [.54, .25,  .23]],
+  Geometry:             [2, .02, .18, .72, .29, [.64, .41,  .42]],
+  'Graph theory':       [4, .07, .07, .72, .24, [.65, .31, -.67]],
+  'Number theory':      [7, .11, .08, .56, .16, [.34, .32, -.15]],
+  'Quantum information':[3, .04, .16, .68, .19, [.58, .25, -.54]],
+}
+const plateCache = new Map()
+
+function engraving(area) {
+  if (plateCache.has(area)) return plateCache.get(area)
+  const [turns, wave, height, major, minor, [pitch, yaw, roll]] = plates[area] ?? plates.Geometry
+  const { cos, sin, hypot } = Math
+  function rotate(x, y, z) {
+    const v = y * cos(pitch) - z * sin(pitch), w = y * sin(pitch) + z * cos(pitch)
+    const u = x * cos(yaw) + w * sin(yaw)
+    return [u * cos(roll) - v * sin(roll), u * sin(roll) + v * cos(roll), w * cos(yaw) - x * sin(yaw)]
+  }
+  const light = ([x, y, z]) => -.74 * x - .85 * y + .30 * z
+  const rings = []
+  let maxX = 0, maxY = 0
+  const count = 192 + 6 * turns
+  for (let i = 0; i < count; i++) {
+    const t = 2 * Math.PI * i / count, phase = t * turns
+    const radius = 1 + wave * cos(phase)
+    const [x, y, depth] = rotate(radius * cos(t), radius * sin(t), height * sin(phase))
+    const a = rotate(cos(t) * cos(phase / 2), sin(t) * cos(phase / 2), sin(phase / 2))
+    const b = rotate(-cos(t) * sin(phase / 2), -sin(t) * sin(phase / 2), cos(phase / 2))
+    // Orient the gradient towards the key light without changing the ellipse.
+    const angle = Math.atan2(major * light(a), minor * light(b))
+    const u = a.map((q, j) => major * q * cos(angle) - minor * b[j] * sin(angle))
+    const v = a.map((q, j) => major * q * sin(angle) + minor * b[j] * cos(angle))
+    maxX = Math.max(maxX, Math.abs(x) + hypot(u[0], v[0]))
+    maxY = Math.max(maxY, Math.abs(y) + hypot(u[1], v[1]))
+    rings.push({ depth, matrix: [u[0], u[1], v[0], v[1], x, y], z: [u[2], v[2], depth] })
+  }
+  const scale = Math.min(245 / maxX, 210 / maxY)
+  const format = values => values.map(v => Math.round(v * scale * 100) / 100).join(' ')
+  rings.sort((a, b) => a.depth - b.depth)
+  const svg = `<svg class="reader-engraving" viewBox="-270 -230 540 460" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="plate-rim" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#8d6543"/><stop offset=".18" stop-color="#bd8554"/>
+        <stop offset=".42" stop-color="#79512f"/><stop offset=".67" stop-color="#c79662"/>
+        <stop offset=".84" stop-color="#ffe7bd"/><stop offset="1" stop-color="#fff3de"/>
+      </linearGradient>
+      <linearGradient id="plate-body" x1="0" y1="0" x2=".12" y2="1">
+        <stop stop-color="#1b110d"/><stop offset=".58" stop-color="#0b0c0e"/><stop offset="1" stop-color="#382e26"/>
+      </linearGradient>
+    </defs>
+    <g fill="url(#plate-body)" fill-opacity=".64" stroke="url(#plate-rim)">
+      ${renderList(rings, ({ depth, matrix, z }) => {
+        const opacity = Math.max(.25, Math.min(1, .75 + depth * .37))
+        return `<circle r="1" transform="matrix(${format(matrix)})" data-z="${format(z)}" stroke-opacity="${opacity.toFixed(2)}"/>`
+      })}
+    </g>
+  </svg>`
+  plateCache.set(area, svg)
+  return svg
+}
+
+function primarySource({ pdf, proof, lean, source }) {
+  if (pdf) return { url: pdf, title: 'Read paper', short: 'PDF', symbol: 'pdf' }
+  if (proof) return { url: proof, title: 'Proof record', short: 'Proof', symbol: 'external' }
+  if (lean) return { url: lean, title: 'Lean source', short: 'Lean', symbol: 'external' }
+  return { url: source, title: 'View source', short: 'Source', symbol: 'external' }
+}
 
 function tools(entry) {
-  const { pdf, proof, lean, source } = entry.links
-  const primary = pdf ? 'Read paper' : proof ? 'Proof record' : lean ? 'Lean source' : 'View source'
+  const { pdf, proof, lean, tex } = entry.links
   return `<aside class="reader-tools" aria-label="Article tools">
-    ${link(pdf || proof || lean || source, primary, pdf ? 'pdf' : 'external', 'button primary')}
-    ${pdf && lean ? link(lean, 'Lean source', 'external', 'reader-tool-secondary') : ''}
+    <div class="reader-files">
+      <p class="eyebrow">Research files</p>
+      ${link(pdf, 'Paper PDF', 'external')}
+      ${link(lean, 'Lean source')}
+      ${link(tex, 'LaTeX source')}
+      ${link(proof, entry.track === 'preprint' ? 'Release notes' : 'Proof record')}
+    </div>
     <div class="reader-actions">
       ${saveButton(entry.id, entry.title)}
       ${link('#cite', 'Cite', 'down', 'reader-cite-link')}
       ${copy('data-copy-url', 'Copy link', 'link')}
     </div>
+    <div class="reader-scale script-only" role="group" aria-label="Article text size">
+      <button type="button" data-scale="-1" aria-label="A− Decrease text size" title="Decrease text size">A<span>−</span></button>
+      <button type="button" data-scale="0" aria-label="Reset text size, 100%" title="Reset text size">100%</button>
+      <button type="button" data-scale="1" aria-label="A+ Increase text size" title="Increase text size">A<span>+</span></button>
+    </div>
   </aside>`
 }
 
-function contents(sections) {
-  const list = `<ol>${renderList(sections, s => `<li><a href="#${s.id}">${esc(s.label)}</a></li>`)}</ol>`
+function contents(sections, source) {
+  const list = `<ol>${renderList(sections, (s, i) => `<li>
+    <a href="#${s.id}" data-chapter="${s.id}"><span aria-hidden="true">${numeral(i + 1)}</span>${esc(s.label)}</a>
+  </li>`)}</ol>`
+  const start = link('#top', 'Back to top', 'up', 'reader-back')
   return `<nav class="reader-toc" aria-label="In this article">
-    <div class="reader-toc-desktop"><p class="eyebrow">In this article</p>${list}</div>
+    <div class="reader-toc-desktop"><p class="eyebrow">In this article</p>${list}${start}</div>
     <details class="reader-toc-mobile">
-      <summary>In this article ${icon('chevron', 16)}</summary>${list}
+      <summary>${icon('list', 17)} <span data-current-chapter>In this article</span>${icon('chevron', 14)}</summary>
+      <div class="reader-chapters">${list}${start}</div>
     </details>
+    ${link(source.url, source.short, 'external', 'reader-shortcut')}
   </nav>`
 }
 
@@ -157,17 +262,17 @@ function articleSections(entry, corpus, hasFigure) {
   const { essay } = entry
   const sections = []
   if (essay) {
-    sections.push(section('question', 'The question', paragraphs(essay.question), 'prose'))
-    sections.push(section('finding', 'The result', paragraphs(essay.finding), 'prose'))
+    sections.push(section('question', 'The question', prose(essay.question), 'prose'))
+    sections.push(section('finding', 'The result', prose(essay.finding), 'prose'))
   }
   if (hasFigure) sections.push(section('figure', 'Interactive figure', renderFigure(entry.id), 'diagram'))
   if (essay) {
-    sections.push(section('idea', 'How it works', paragraphs(essay.idea), 'prose'))
-    sections.push(section('scope', 'Scope and prior work', paragraphs(essay.scope), 'prose'))
+    sections.push(section('idea', 'How it works', prose(essay.idea), 'prose'))
+    sections.push(section('scope', 'Scope and prior work', prose(essay.scope), 'prose'))
   }
   sections.push(section('statement', entry.track === 'catalogue' ? 'Exact statement' : 'Statement and scope',
     `<h3 class="reader-original">${esc(entry.title)}</h3>
-     ${paragraphs(entry.statement)}
+     ${prose(entry.statement)}
      ${entry.track === 'catalogue' ? `<p class="reader-kind">${esc(entry.kind)}</p>` : ''}`,
     essay ? 'record' : 'prose'))
   sections.push(section('verification', 'Proof and verification', evidence(entry)))
@@ -186,23 +291,35 @@ export function readerPage(entry, corpus) {
   const path = resultPath(id)
   const hasFigure = figureIds.includes(id)
   const sections = articleSections(entry, corpus, hasFigure)
+  const source = primarySource(urls)
+  const statusLabel = status(entry)
   const body = `<article class="reader-article wrap">
-    <header class="reader-head">
-      <div class="reader-meta eyebrow">
-        ${link(areaPath(area), area, null, 'reader-field')}
-        <time datetime="${entry.date}">${date(entry.date)}</time>
-        ${link('#verification', status(entry), null, 'reader-status')}
+    <div class="reader-progress script-only" role="progressbar" aria-label="Reading progress" aria-valuenow="0"></div>
+    <header class="reader-head" data-permalink="${origin}${path}">
+      <div class="reader-intro">
+        <div class="reader-meta eyebrow">
+          ${link(areaPath(area), area, null, 'reader-field')}
+          <time datetime="${entry.date}">${date(entry.date)}</time>
+          ${link('#verification', statusLabel, null, statusLabel.length > 22 ? 'reader-status reader-status-long' : 'reader-status')}
+        </div>
+        <h1${title.length > 38 ? ' class="reader-long-title"' : ''}>${esc(title)}</h1>
+        <p class="reader-deck">${esc(description)}</p>
+        <p class="reader-byline"><a href="https://nist.al/">Jaime Nistal</a> <span>with Codex from OpenAI</span></p>
+        <div class="reader-open">
+          ${link(source.url, source.title, source.symbol, 'button primary')}
+          ${hasFigure ? link('#figure', 'Explore figure', 'down', 'text-link') :
+            urls.pdf ? link('#verification', 'Proof details', 'down', 'text-link') :
+              link('#statement', 'Statement', 'down', 'text-link')}
+        </div>
       </div>
-      <h1>${esc(title)}</h1>
-      <p class="reader-deck">${esc(description)}</p>
-      <p class="reader-byline"><a href="https://nist.al/">Jaime Nistal</a> <span>with Codex from OpenAI</span></p>
+      <div class="reader-plate" aria-hidden="true">${engraving(area)}</div>
     </header>
     <div class="reader-grid">
-      ${contents(sections)}
+      ${contents(sections, source)}
       ${tools(entry)}
       <div class="reader-content">
         ${renderList(sections, s => `<section class="reader-section reader-${s.type}" id="${s.id}">
-          <h2>${esc(s.label)}</h2>${s.content}
+          <h2 aria-label="${esc(s.label)}">${esc(s.label)}<a class="reader-anchor" aria-label="Link to ${esc(s.label)}" href="#${s.id}">${icon('link', 17)}</a></h2>${s.content}
         </section>`)}
       </div>
     </div>
@@ -210,7 +327,7 @@ export function readerPage(entry, corpus) {
   return {
     path, title, description, body, entry, className: 'reader',
     styles: hasFigure ? ['reader', 'figures'] : ['reader'],
-    scripts: hasFigure ? ['figures'] : [],
+    scripts: hasFigure ? ['reader', 'figures'] : ['reader'],
     structured: {
       '@type': 'ScholarlyArticle', headline: entry.title, alternativeHeadline: title,
       description, abstract: entry.statement, datePublished: entry.date, inLanguage: 'en',

@@ -187,6 +187,16 @@ test('discovers new papers from release receipts alone, with or without display 
   }
 })
 
+test('a proof-assistant disclaimer still requires independent AI review and the exact files', () => {
+  const fixture = paperFixture('vancott-zhang-nine-ten')
+  const release = readPreprint(fixture)
+  assert.equal(release.area, 'Combinatorics')
+  assert.match(release.statement, /does not classify all orderly nine-coin systems/)
+  assert.equal(readPreprint({ ...fixture, notes: fixture.notes.replace('No formal proof-assistant verification or', 'No') }), null)
+  assert.equal(readPreprint({ ...fixture, notes: fixture.notes.replace('independent AI reviewers', 'informal readers') }), null)
+  assert.equal(readPreprint({ ...fixture, manifest: '' }), null)
+})
+
 test('a hold, incomplete release, failed review or missing exact receipt prevents publication', () => {
   const fixture = paperFixture()
   const { notes, tex, pdf } = fixture

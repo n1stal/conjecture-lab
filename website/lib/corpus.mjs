@@ -136,7 +136,7 @@ function reviewed(notes, tex, indexed) {
   // The release must distinguish an internal review from both peer review
   // and formal verification. The title alone never establishes review status.
   if (!/\b(?:not|no|nor|neither|without)\b[^.]{0,90}\bhuman[- ]peer[- ]review/i.test(text) ||
-      !/\b(?:not|no|nor|neither|without)\b[^.]{0,90}\b(?:Lean[- ](?:formal|verifi)|formal(?:ly)? verifi)/i.test(text)) return false
+      !/\b(?:not|no|nor|neither|without)\b[^.]{0,90}\b(?:Lean[- ](?:formal|verifi)|formal(?:ly)? (?:proof[- ]assistant )?verifi)/i.test(text)) return false
   const receipt = notes.split(/\n\s*\n/).some(section => {
     const block = section.replace(/\s+/g, ' ')
     return /\b(?:independent(?:ly)?|fresh|separate)\b.{0,50}\b(?:AI|Astra|GPT|Codex)\b.{0,60}\b(?:review|audit|check)/i.test(block) &&
@@ -169,7 +169,7 @@ function subject(title) {
   if (/\b(?:primes?|digits?|number theory|polygonal orders?|Fibonacci)\b/i.test(title)) return 'Number theory'
   if (/\b(?:Fourier|interpolation|lemniscates?|convolution)\b/i.test(title)) return 'Analysis'
   if (/\b(?:algebras?|rings?|Galois)\b/i.test(title)) return 'Algebra'
-  if (/\b(?:combinatorics|sunflowers?|Hamming|union-closed|posets?)\b/i.test(title)) return 'Combinatorics'
+  if (/\b(?:combinatorics|sunflowers?|Hamming|union-closed|posets?|coin systems?)\b/i.test(title)) return 'Combinatorics'
   return 'Other'
 }
 

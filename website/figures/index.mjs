@@ -115,9 +115,9 @@ const examples = {
         const ratio = count / (family.size || 1)
         return `<div class="figure-bar"><span>${'abc'[i]}</span>
           <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
-            <rect width="100" height="8" fill="#e2e4e0"/>
-            <rect width="${ratio * 100}" height="8" fill="#204ac5"/>
-            <path d="M50 0V8" stroke="#162023" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <rect width="100" height="8" fill="var(--figure-idle)"/>
+            <rect width="${ratio * 100}" height="8" fill="var(--figure-blue)"/>
+            <path d="M50 0V8" stroke="var(--figure-ink)" stroke-width="1" vector-effect="non-scaling-stroke"/>
           </svg>
           <span>${family.size ? `${count}/${family.size}` : '—'}</span></div>`
       })

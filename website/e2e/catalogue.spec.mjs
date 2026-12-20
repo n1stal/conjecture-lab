@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { loadCorpus } from '../lib/corpus.mjs'
-import { areaPath, resultPath } from '../lib/html.mjs'
+import { areaPath, resultPath, slug } from '../lib/html.mjs'
 
-const { entries } = loadCorpus()
+const { areas, entries } = loadCorpus()
 const visible = page => page.locator('.catalogue-item:visible')
 const ids = page => visible(page).evaluateAll(items => items.map(item => item.dataset.id))
 
@@ -77,6 +77,95 @@ test('field navigation retains the query and fits a narrow screen', async ({ pag
   expect(await ids(page)).toEqual(entries.filter(e => e.area === 'Graph theory').map(e => e.id))
   await page.evaluate(() => document.fonts.ready)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
+test('illustrated field filters retain other criteria and show available counts', async ({ page }) => {
+  await page.goto('/catalogue/?proof=catalogue')
+  const formal = entries.filter(e => e.track === 'catalogue')
+  const fields = page.locator('.catalogue-field')
+  await expect(fields).toHaveCount(areas.length)
+  const numberTheory = fields.filter({ hasText: 'Number theory' })
+  await numberTheory.click()
+  await expect(numberTheory).toHaveAttribute('aria-current', 'true')
+  await expect(page.getByLabel('Field', { exact: true })).toHaveValue('number-theory')
+  await expect(page).toHaveURL(/field=number-theory/)
+  expect(await ids(page)).toEqual(formal.filter(e => e.area === 'Number theory').map(e => e.id))
+  const counts = await fields.evaluateAll(nodes => Object.fromEntries(nodes.map(el =>
+    [el.dataset.filter, Number(el.querySelector('.field-count').textContent)])))
+  expect(counts).toEqual(Object.fromEntries(areas.map(area =>
+    [slug(area), formal.filter(e => e.area === area).length])))
+  await numberTheory.click()
+  await expect(numberTheory).not.toHaveAttribute('aria-current')
+  await expect(page).toHaveURL(/\/catalogue\/\?proof=catalogue$/)
+  expect(await ids(page)).toEqual(formal.map(e => e.id))
+})
+
+test('compact view keeps scope warnings and direct links to the original evidence', async ({ page }) => {
+  await page.goto('/catalogue/')
+  await page.getByRole('button', { name: 'Compact' }).click()
+  await expect(page).toHaveURL(/layout=compact/)
+  await page.reload()
+  await expect(page.locator('.catalogue-density')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.catalogue-abstract:visible')).toHaveCount(0)
+  await expect(page.locator('.catalogue-scope').first()).toBeVisible()
+  const materials = await visible(page).evaluateAll(rows => rows.map(row => [
+    row.querySelector('.catalogue-status').getAttribute('href'),
+    ...Array.from(row.querySelectorAll('.catalogue-materials a'), a => a.getAttribute('href')),
+  ]))
+  expect(materials).toEqual(entries.map(({ id, links }) => [
+    resultPath(id) + '#verification', links.pdf || links.proof, links.lean || links.tex,
+  ].filter(Boolean)))
+})
+
+test('search finds Lean declarations and moves focus to the first result by keyboard', async ({ page }) => {
+  const entry = entries.find(e => e.theorems.length)
+  await page.setViewportSize({ width: 320, height: 680 })
+  await page.goto('/catalogue/')
+  const search = page.getByRole('searchbox', { name: 'Search the catalogue' })
+  await page.evaluate(() => window.scrollTo(0, 10000))
+  await search.fill(entry.theorems[0])
+  expect(await ids(page)).toContain(entry.id)
+  await search.press('ArrowDown')
+  const first = visible(page).first().locator('h2 a')
+  await expect(first).toBeFocused()
+  await expect(first).toBeInViewport()
+  expect(await first.evaluate(e => e.getBoundingClientRect().top >=
+    document.querySelector('.catalogue-dock').getBoundingClientRect().bottom)).toBe(true)
+  await search.focus()
+  await search.press('Escape')
+  await expect(search).toHaveValue('')
+  await expect(visible(page)).toHaveCount(entries.length)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  const summary = page.locator('.catalogue-impact summary')
+  await summary.click()
+  await expect(page.locator('.catalogue-impact p')).toBeInViewport({ ratio: 0.99 })
+  await page.keyboard.press('Escape')
+  await expect(summary).toBeFocused()
+  await expect(page.locator('.catalogue-impact p')).toBeHidden()
+})
+
+test('field illustrations honor reduced motion and focus without splitting words at 320px', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 320, height: 680 })
+  await page.goto('/catalogue/?field=quantum-information&proof=registered&sort=title')
+  await page.evaluate(() => document.fonts.ready)
+  const algebra = page.locator('.catalogue-field[data-filter="algebra"]')
+  const drawing = algebra.locator('svg')
+  const initial = await drawing.innerHTML()
+  await algebra.focus()
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  expect(await drawing.innerHTML()).toBe(initial)
+  await expect(drawing).toHaveCSS('transform', 'none')
+  const broken = await page.locator('.field-name, .catalogue-choice').evaluateAll(nodes =>
+    nodes.filter(el => el.scrollWidth > el.clientWidth + 1 ||
+      (!el.textContent.includes(' ') && el.offsetHeight > 1.5 * parseFloat(getComputedStyle(el).lineHeight)))
+      .map(el => el.textContent))
+  expect(broken).toEqual([])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await algebra.blur()
+  await algebra.focus()
+  await expect.poll(async () => (await drawing.innerHTML()) !== initial).toBe(true)
 })
 
 test.describe('without JavaScript', () => {
