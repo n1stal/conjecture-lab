@@ -1,0 +1,164 @@
+/* Ordered pairs at a magnification of 100 beside the physical table. */
+.figure-lab .hexhouse-workspace { margin-block: 20px; }
+.hexhouse-workspace .figure-drawing { aspect-ratio: 500 / 440; }
+.figure-lab .hexhouse-key {
+  margin: .6rem auto 0;
+  color: var(--figure-muted);
+  font: 400 .88rem/1.48 var(--sans, sans-serif);
+  max-width: 39ch;
+  text-wrap: pretty;
+}
+.hexhouse-key var, .hexhouse-points var {
+  font: italic 500 1.24em/1 var(--serif, serif);
+}
+.hexhouse-workspace .figure-pane { min-width: 0; }
+.hexhouse-controls .figure-choices button {
+  min-height: 48px;
+  padding: .36rem .25rem;
+  font-size: .83rem;
+}
+.hexhouse-controls .figure-choices button span {
+  display: block;
+  margin: .06em 0;
+  font: 470 1.55rem/1.1 var(--serif, serif);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hexhouse-controls button[data-hx-start="4.51"][aria-pressed="true"] {
+  background: var(--figure-orange);
+  border-color: var(--figure-orange);
+}
+.hexhouse-controls .hexhouse-position {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+  gap: 0 .4rem;
+}
+.hexhouse-position .figure-label { align-items: center; }
+.hexhouse-controls .hexhouse-position button {
+  color: var(--figure-blue);
+  min-height: 44px;
+  border: 0;
+  text-underline-offset: .22em;
+}
+.hexhouse-controls input[type="range"] { margin-top: -.5rem; }
+.hexhouse-player {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(0, 2fr) minmax(44px, 1fr);
+  margin-top: .2rem;
+}
+.hexhouse-controls .hexhouse-player button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  min-height: 44px;
+  color: var(--figure-blue);
+  border: 1px solid var(--figure-wire);
+}
+.hexhouse-player button + button { margin-left: -1px; }
+.hexhouse-player button[aria-disabled="true"] { opacity: .44; cursor: default; }
+.hexhouse-player .figure-play[data-playing]::before { box-sizing: content-box; }
+.hexhouse-workspace .figure-reading {
+  margin-top: .85rem;
+  padding-top: .85rem;
+}
+.hexhouse-controls[hidden] + .figure-reading { margin: 0; padding: 0; border-top: 0; }
+.hexhouse-workspace .figure-reading .hexhouse-points {
+  margin: 0;
+  display: grid;
+  gap: .34rem;
+}
+.hexhouse-points > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem .48rem;
+  flex-wrap: wrap;
+  font: 400 .92rem/1.4 var(--sans, sans-serif);
+}
+.hexhouse-points var {
+  display: inline-block;
+  color: var(--figure-blue);
+  min-width: 1.2em;
+}
+.hexhouse-points > div:nth-child(2) var { color: var(--figure-orange); }
+.hexhouse-points dd {
+  margin: 0 0 0 auto;
+  font: 400 .91rem/1.3 var(--mono, monospace);
+  white-space: nowrap;
+}
+.hexhouse-workspace .figure-reading p { min-height: 4.44em; margin-top: .66rem; }
+.hexhouse-checks summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--figure-blue);
+  font: 500 .95rem/1.36 var(--sans, sans-serif);
+}
+.hexhouse-checks summary::-webkit-details-marker { display: none; }
+.hexhouse-checks summary::before { content: '+'; font: 400 1.18em/1 var(--mono, monospace); }
+.hexhouse-checks[open] summary::before { content: '−'; }
+.figure-lab .hexhouse-checks p { margin: .25rem 0 .85rem; font-size: .94rem; }
+.hexhouse-checks .figure-table { margin-bottom: .85rem; }
+.hexhouse-checks .figure-table tbody th { font-weight: 400; }
+.hexhouse-checks .figure-table tbody td:last-child { color: var(--figure-orange); }
+.hexhouse-checks .figure-table tbody td:nth-child(2) { color: var(--figure-blue); }
+
+@media (hover: hover) {
+  .hexhouse-controls .hexhouse-position button:hover { text-decoration: underline; }
+  .hexhouse-controls .hexhouse-player button:not([aria-disabled="true"]):hover { background: var(--figure-wash); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hexhouse-workspace [data-draw] [data-hx-chord] {
+    stroke-dasharray: 1;
+    animation: hexhouse-draw .52s cubic-bezier(.27,.53,.42,1) both;
+  }
+  .hexhouse-workspace [data-draw] [data-hx-point="C"] {
+    animation: hexhouse-mark .3s .3s both;
+  }
+}
+@keyframes hexhouse-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hexhouse-mark { from { opacity: .25; } to { opacity: 1; } }
+
+@container (max-width: 38rem) {
+  .figure-lab .hexhouse-workspace { margin-block: 12px; gap: 12px; }
+  .reader-diagram .hexhouse-workspace { scroll-margin-top: 64px; }
+  .figure-window .hexhouse-workspace { scroll-margin-top: -12px; }
+  .hexhouse-workspace .figure-plot { display: contents; }
+  .hexhouse-workspace .figure-drawing { width: min(100%, 370px); margin-inline: auto; }
+  .hexhouse-workspace .hexhouse-key { grid-row: 3; }
+  .figure-lab .hexhouse-key { margin-top: .25rem; }
+  .hexhouse-controls .hexhouse-position { margin-top: 0; }
+  .hexhouse-workspace .figure-reading { margin-top: .45rem; padding-top: .45rem; }
+  .hexhouse-workspace .figure-reading .hexhouse-points { gap: .18rem; }
+  .hexhouse-workspace .figure-reading p { min-height: 3em; margin-top: .4rem; }
+}
+@container (min-width: 16.5rem) and (max-width: 38rem) {
+  .hexhouse-controls .figure-choices button { min-height: 44px; }
+  .hexhouse-controls .figure-choices button span {
+    display: inline;
+    margin-right: .18em;
+    font-size: 1.26rem;
+    vertical-align: -.07em;
+  }
+}
+@container (max-width: 17rem) {
+  .hexhouse-workspace .hexhouse-points dd { font-size: min(.91rem, 5.25cqw); }
+  .hexhouse-workspace .hexhouse-position .figure-label { gap: .25rem; }
+  .hexhouse-workspace .hexhouse-player .figure-play { gap: .3rem; font-size: min(.94rem, 6cqw); }
+  .figure-lab .hexhouse-checks .figure-table { font-size: min(.84rem, 5cqw); }
+  .figure-lab .hexhouse-checks .figure-table thead th { font-size: min(.8rem, 5.1cqw); }
+}
+@container (max-width: 13rem) {
+  .hexhouse-workspace .hexhouse-controls .figure-choices { grid-auto-flow: row; }
+  .hexhouse-workspace .hexhouse-controls .figure-choices button + button { margin: -1px 0 0; }
+  .hexhouse-workspace .hexhouse-controls .figure-choices button span { display: inline; }
+}
+@media print {
+  .hexhouse-workspace .hexhouse-controls { display: none; }
+}
