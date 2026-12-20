@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Section 5 and Remark 4.2](https://arxiv.org/html/2503.09121v3#S5)
 
+## External citations received
+- [Restricted sumsets on the critical line, wispiANt/lean-proofs](https://github.com/wispiANt/lean-proofs/blob/c10f3851cb4dd16d2c0fdedc852c4eeae5891017/restricted-sumsets-critical-line/README.md#L75) (verified 2026-12-20). The note cites the separate ternary construction as another logarithmic lower bound for matchings. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/d727033b29d0ef82b321ff59592e17416562b6ec/PalomarPackages/OuyangAvoidance).
+
 ## Lean declarations
 
 - `OuyangAvoidance.unbounded_avoidance`

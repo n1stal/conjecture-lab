@@ -24,6 +24,9 @@ A registry listing is not independent human peer review.
 ## Earlier verified versions
 - Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/66de2cbfa4dbd6b045b879dca874a4daf89ad6c9/research/c19-joint-choi/README.md)
 
+## External citations received
+- [Open Quantum Problems literature update, 2026-12-08](https://github.com/jpbruneton/open_quantum_problems/blob/91e8a437c4ca4aa2ff5b941fd4fde64276442927/docs/reviews/2026-12-08-literature-update.md#L49) (verified 2026-12-20). The literature note credits the earlier several-error collision case by short commit. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/81b7001b346f567ea73bf98c7a86cf895082091a).
+
 ## Lean declarations
 
 - `C19.palomar_main_result`

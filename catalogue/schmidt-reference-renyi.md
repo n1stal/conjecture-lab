@@ -22,6 +22,9 @@ A registry listing is not independent human peer review.
 - [Cao et al.](https://arxiv.org/abs/2403.07056v4) — Prior α=2 computational basis sorting. Theorem 4 and Appendix D.1; credited and generalized only within paired permutations.
 - [Green–Ruzsa and Rains](https://arxiv.org/abs/math/0303244) — Prior Fourier-majorant mechanisms. Prior non-even-exponent majorant failure credited in mathematical manuscript.
 
+## External citations received
+- [Open Quantum Problems contributor record, E27](https://github.com/jpbruneton/open_quantum_problems/blob/91e8a437c4ca4aa2ff5b941fd4fde64276442927/app/data/contributions.js#L69-L76) (verified 2026-12-20). The catalogue credits the sorted-basis Rényi-order classification and includes provenance and checks. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/7dca1f9cd67dd76c19b86631da162b494a3bd705/research/schmidt-reference-renyi).
+
 ## Lean declarations
 
 - `E27.actual_cb_order_iff`

@@ -23,6 +23,9 @@ A registry listing is not independent human peer review.
 ## Earlier verified versions
 - Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3/research/quantum-setting-sharpness/PROOF.md)
 
+## External citations received
+- [Visible flags and noisy predictions, WSGMReallyAi/lean-small-problems](https://github.com/WSGMReallyAi/lean-small-problems/blob/7e538a9d56d2357575fb8dc362bf7cd38b231c7c/notes/chsh-flags-prior.md#L37) (verified 2026-12-20). The related-work note quotes the cutoff theorem name and separately links the model definitions. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/blob/eb7f1020635b1a00a308cf35d8c1ec24d97e2e4b/PalomarPackages/QuantumSettingSharpness/Solution.lean).
+
 ## Lean declarations
 
 - `SettingSharp.palomar_main_result`

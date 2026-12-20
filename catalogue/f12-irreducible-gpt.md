@@ -25,6 +25,11 @@ A registry listing is not independent human peer review.
 ## Earlier verified versions
 - Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/402cc797d90112be61c2e2116a987b6c4298767c/research/f12-irreducible-gpt/PROOF.md)
 
+## External citations received
+- [Open Quantum Problems literature update, 2026-12-09](https://github.com/jpbruneton/open_quantum_problems/blob/91e8a437c4ca4aa2ff5b941fd4fde64276442927/docs/reviews/2026-12-09-literature-update.md#L123) (verified 2026-12-20). The literature note documents the December 9 hybrid counterexample by commit and path. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/eebcfdab4e76113bfa763c7e354c2314f2d5df1b/research/2026-12-09-quantum/irreducible-hybrid-interaction).
+- [Open Quantum Problems literature update, 2026-12-10](https://github.com/jpbruneton/open_quantum_problems/blob/91e8a437c4ca4aa2ff5b941fd4fde64276442927/docs/reviews/2026-12-10-literature-update.md#L87-L91) (verified 2026-12-20). The literature note identifies the earlier Lean version and records the subsequent independent rederivation. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/402cc797d90112be61c2e2116a987b6c4298767c/research/f12-irreducible-gpt).
+- [A reversible entangling gate and a spectator that cannot interact, Bowei Liu (manuscript)](https://github.com/boweiliu0428/open-problem-solutions/blob/bc712a486af4a4f6ddc7a3c8b3f050158600c00f/f12-reversible-dynamics/report.pdf) (verified 2026-12-20). The note on page 3 acknowledges the December 9 counterexample and describes an independent derivation. The author supplies the pinned target in the submission. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/blob/ead404a6ad5fbc211b0ed70cd5887d9e342fbc14/research/2026-12-09-quantum/irreducible-hybrid-interaction/PROOF.md).
+
 ## Lean declarations
 
 - `HybridGPT.palomar_main_result`

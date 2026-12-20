@@ -18,7 +18,8 @@ A registry listing is not independent human peer review.
 - [Total domination in graphs](https://doi.org/10.1002/net.3230100304) (Networks 10(3), 211–219 (1980), ordinary-complement sum bound; see also Chen's Theorem 5)
 
 ## External citations received
-- [Delta-Complement, Wolfram MathWorld](https://mathworld.wolfram.com/DeltaComplement.html) (verified 2026-12-02). The entry credits Nistal’s proof of Chen’s bound by degree classes. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000025&version=1).
+- [Delta-Complement, Wolfram MathWorld](https://mathworld.wolfram.com/DeltaComplement.html) (verified 2026-12-20). The entry credits Nistal’s proof of Chen’s bound by degree classes. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000025&version=1).
+- [Total domination across complementary vertex classes, richcfno1/formal-math-studies](https://github.com/richcfno1/formal-math-studies/blob/dd36ab00590087af3529d3e3edefa607fa367944/studies/total-domination-complementary-parts/writeup/main.md#L55) (verified 2026-12-20). Reference [2] credits the prior resolution of Chen’s bound and links Palomar and the pinned Lean proof. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000025&version=1).
 
 ## Lean declarations
 

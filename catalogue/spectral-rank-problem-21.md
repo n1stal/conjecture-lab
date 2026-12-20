@@ -17,6 +17,9 @@ A registry listing is not independent human peer review.
 - [Ordered spectral proximity forces adjacency rank at most five](https://github.com/n1stal/conjecture-lab/blob/daeb9b8c8e5ad0941c6efe32267b2d752a7ec5d2/results/spectral-rank-problem-21/proof.md)
 - [Disproving two conjectures on the cospectrality of complete tripartite graphs](https://arxiv.org/abs/2610.18636v2) (Section 5, Problem 21 and the displayed squared-distance formula immediately before it)
 
+## External citations received
+- [Spectral proximity forces adjacency rank at most five, AI Proof Watch assessment](https://aiproofwatch.com/updates/ordered-spectral-proximity-forces-adjacency-rank-at-most-five-5d5a85d1) (verified 2026-12-20). The source-based assessment cites the versioned Palomar entry and links the pinned proof materials. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000004&version=1).
+
 ## Lean declarations
 
 - `ConjectureLab.SpectralProblem21Submission.problem_21`

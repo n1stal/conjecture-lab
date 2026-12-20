@@ -21,7 +21,8 @@ A registry listing is not independent human peer review.
 - [Combined problem record](problems/van-cott-zhang-conjecture-5-2.md)
 
 ## External citations received
-- [Change-Making Problem, Wolfram MathWorld](https://mathworld.wolfram.com/Change-MakingProblem.html) (verified 2026-12-02). The entry credits Nistal’s prefix-pattern constructions for every length at least eleven. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000001&version=1).
+- [Change-Making Problem, Wolfram MathWorld](https://mathworld.wolfram.com/Change-MakingProblem.html) (verified 2026-12-20). The entry credits Nistal’s prefix-pattern constructions for every length at least eleven. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000001&version=1).
+- [Counterexample coin systems at every length at least eleven, AI Proof Watch assessment](https://aiproofwatch.com/updates/van-cott-zhang-prefix-patterns-for-every-length-at-least-eleven-b57c3c6d) (verified 2026-12-20). The source-based assessment cites the versioned Palomar entry and links the pinned proof materials. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000001&version=1).
 
 ## Lean declarations
 

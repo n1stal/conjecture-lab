@@ -21,7 +21,8 @@ A registry listing is not independent human peer review.
 - [Combined problem record](problems/van-cott-zhang-conjecture-5-2.md)
 
 ## External citations received
-- [Change-Making Problem, Wolfram MathWorld](https://mathworld.wolfram.com/Change-MakingProblem.html) (verified 2026-12-02). The same entry separately credits Nistal’s seven-denomination impossibility result. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000034&version=1).
+- [Change-Making Problem, Wolfram MathWorld](https://mathworld.wolfram.com/Change-MakingProblem.html) (verified 2026-12-20). The same entry separately credits Nistal’s seven-denomination impossibility result. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000034&version=1).
+- [The seven-denomination case of the Van Cott–Zhang prefix conjecture, AI Proof Watch assessment](https://aiproofwatch.com/updates/the-seven-denomination-case-of-the-van-cott-zhang-prefix-conjecture-d036cfe7) (verified 2026-12-20). The source-based assessment cites the versioned Palomar entry and links the pinned proof materials. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000034&version=1).
 
 ## Lean declarations
 
