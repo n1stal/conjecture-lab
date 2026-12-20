@@ -100,9 +100,9 @@ function staticRibbon() {
   return `<svg class="hp-etch" aria-hidden="true" viewBox="0 0 1200 1200">
     <defs>
       <linearGradient id="hp-wire" x1="0" x2="1" y1="0" y2=".6">
-        <stop stop-color="#df9c63"/>
-        <stop offset=".43" stop-color="#fff5df"/>
-        <stop offset="1" stop-color="#a6603c"/>
+        <stop stop-color="#264981"/>
+        <stop offset=".43" stop-color="#111a3a"/>
+        <stop offset="1" stop-color="#678cb2"/>
       </linearGradient>
     </defs>
     <g fill="none" stroke="url(#hp-wire)" stroke-width="4" stroke-dasharray=".001 .999" stroke-linecap="round">

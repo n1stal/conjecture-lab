@@ -35,7 +35,7 @@ write('.nojekyll', '')
 write('CNAME', new URL(origin).hostname + '\n')
 write('mark.svg', mark.replace('currentColor','#fdfbf4').replace(/(<svg[^>]*>)/,'$1<rect x="-21" y="-21" width="42" height="42" rx="8" fill="#141719" stroke="none"/>'))
 await sharp('dist/mark.svg', { density: 400 }).resize(180,180).png().toFile('dist/apple-touch-icon.png')
-await sharp('public/images/limb.webp').resize(1200,630).jpeg({ quality:90 }).toFile('dist/images/social.jpg')
+await sharp('public/images/print-wide.webp').resize(1200,630).jpeg({ quality:90 }).toFile('dist/images/social.jpg')
 await Promise.all(['prism','delta','bloom'].map(s => sharp(`public/images/${s}.webp`).resize(840).webp({quality:86}).toFile(`dist/images/${s}-small.webp`)))
 for (const name of ['results.json','CITATIONS.bib','llms.txt','LICENSE']) {
   copyFileSync('../'+name, join(dir,name))

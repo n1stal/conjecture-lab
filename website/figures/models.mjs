@@ -1,4 +1,4 @@
-// The six diagrams use the constructions in papers/<id>/paper.tex. All the
+// The diagrams use the constructions in papers/<id>/paper.tex. All the
 // numerical plots illustrate examples. Verification belongs to the source records.
 
 export const floodingId = 'amnesiac-flooding'
@@ -7,6 +7,7 @@ export const areaId = 'klr-subunit-area-exact-leading'
 export const centroidId = 'erdos-nonseparable-centroid-radius-1976'
 export const triplesId = 'erdos-graham-1979-infinite-triplefree-density'
 export const franklId = 'frankl-bound-385'
+export const coinId = 'vancott-zhang-nine-ten'
 
 export function flood(k) {
   // Each block is a path a–b–c–d–e with h joined to b, c and d. Only
@@ -168,4 +169,44 @@ export function unionClosure(selected) {
   }
   const counts = [1, 2, 4].map(bit => [...family].filter(s => s & bit).length)
   return { family, counts }
+}
+
+// The second nine-value example in §1 and the ten-value witness that
+// requires 47 in §3. These lists illustrate the proof, not the exclusions.
+const witnesses = {
+  9: [1, 2, 4, 5, 7, 8, 10, 13, 16],
+  10: [1, 2, 4, 6, 9, 11, 18, 23, 35, 47],
+}
+export const coinLimit = 100
+const prefixTables = new Map()
+
+export function coinPrefixes(system) {
+  if (prefixTables.has(system)) return prefixTables.get(system)
+
+  // Store an actual payment for each amount. With a new coin v, greedy
+  // must take it whenever it fits. The optimum can instead omit it. Work
+  // upwards so the remainder can already use any number of copies of v.
+  const greedy = Array.from({ length: coinLimit + 1 }, (_, t) => Array(t).fill(1))
+  const optimal = greedy.slice()
+  const rows = witnesses[system].map(value => {
+    if (value > 1) {
+      for (let t = value; t <= coinLimit; t++) {
+        greedy[t] = [value, ...greedy[t - value]]
+        if (1 + optimal[t - value].length < optimal[t].length) {
+          optimal[t] = [value, ...optimal[t - value]]
+        }
+      }
+    }
+    // One and two values are always orderly. For every other prefix here
+    // the Kozen–Zaks bound on the first failure is at most 47 + 35 < 100.
+    const first = greedy.findIndex((g, t) => g.length > optimal[t].length)
+    return { value, greedy: greedy.slice(), optimal: optimal.slice(), firstFailure: first < 0 ? null : first }
+  })
+  prefixTables.set(system, rows)
+  return rows
+}
+
+export function coinChange({ system, prefix, amount }) {
+  const row = coinPrefixes(system)[prefix - 1]
+  return { greedy: row.greedy[amount], optimal: row.optimal[amount], firstFailure: row.firstFailure }
 }

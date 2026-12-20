@@ -1,4 +1,5 @@
 import { createArtwork } from '../art/artwork.mjs'
+import { mountCover } from '../art/cover.mjs'
 
 const $ = selector => document.querySelector(selector)
 const exhibit = $('.exhibition')
@@ -13,11 +14,13 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const film = $('.film')
 const inspector = $('.inspector')
 const view = $('.inspect-target')
+const models = Array.from(inspector.querySelectorAll('.model-text'))
+const cover = mountCover()
 const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x))
 const mix = (x, y, t) => x + (y - x) * t
 function smooth(x) { x = clamp(x); return x * x * (3 - 2 * x) }
 
-let art, placed = false, inView = true, frozen = reduce.matches
+let art, placed = false, inView = false, frozen = reduce.matches || !!navigator.connection?.saveData
 let frame = 0, previous = 0, elapsed = 0, needsCamera = true, needsSize = true
 let shots = [], width, height, active = -1, inline = false, fits = true
 let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0
@@ -47,9 +50,9 @@ function measure() {
     const { top, height:h } = chapter.getBoundingClientRect()
     const slot = chapter.querySelector('.chapter-art').getBoundingClientRect()
     const diameter = inline ? Math.min(slot.width * 1.245, slot.height * 1.08) :
-      Math.min(slot.width * (i === 0 ? 1.22 : 1.08),height * .93)
+      Math.min(slot.width * 1.08,height * .93)
     return {
-      top:top + scrollY, height:h,
+      top:top + scrollY, height:h, shape:Number(chapter.dataset.shape),
       x:(slot.left + slot.width * (inline || i%2===0 ? .50 : .45)) / width,
       y:(slot.top - top + slot.height * .5) / height,
       scale:.82 * diameter / Math.min(width,height),
@@ -61,7 +64,6 @@ function measure() {
     placed = false
     exhibit.classList.remove('live-art')
   }
-  changeMotion.hidden = !art || !fits
 }
 
 function updateStage() {
@@ -76,9 +78,11 @@ function updateStage() {
     active = next
     controls.forEach((link,n) => n === active ? link.setAttribute('aria-current','step') : link.removeAttribute('aria-current'))
     scrollHint.href = controls[active + 1]?.hash ?? '#fields'
-    scrollHint.lastElementChild.textContent = ['Scroll to explore','Next discovery','Next discovery','Research index'][active]
+    scrollHint.lastElementChild.textContent = active === last ? 'Research index' : 'Next result'
   }
-  $('.masthead').classList.toggle('solid',y > height*.12)
+  $('.masthead').classList.toggle('solid',y > shots[0].top - .14*height)
+  exhibit.classList.toggle('in-frame',y > shots[0].top - height*.26)
+  cover.select(y > shots[0].top-height*.5 ? shots[active].shape : 0)
   // The object crosses through the space between the outgoing and incoming
   // columns. A phone has one column, so the camera stays alongside the art.
   const pan = smooth((u-.19)/.62)
@@ -96,7 +100,7 @@ function updateStage() {
   }
   light.style.left = (x*100).toFixed(2)+'%'
   light.style.top = (cy*100).toFixed(2)+'%'
-  camera = { centerX:x, centerY:cy, scale, progress:(i+u)/last }
+  camera = { centerX:x, centerY:cy, scale, progress:mix(a.shape,b.shape,u)/3 }
   const motion = !frozen && art && fits
   for (const [j,shot] of shots.entries()) {
     const d = (shot.top - Math.min(y,shots[last].top))/height
@@ -113,16 +117,17 @@ function paint(now) {
   if (needsSize) measure()
   if (needsCamera) updateStage()
   const inspecting = inspector.open
-  const playing = !document.hidden && !film?.open && !$('.search-panel').open && (inView || inspecting)
+  const playing = !document.hidden && !film?.open && !$('.search-panel').open && ((inView && scrollY>shots[0].top-height*.93) || inspecting)
   const dt = previous ? clamp((now - previous) / 1000,0,.065) : 0
   previous = playing && !frozen ? now : 0
   if (art && playing && (inspecting || (!frozen && fits))) {
+    if (!inspecting && !art.free()) { frame = requestAnimationFrame(paint); return }
     if (!inspecting) elapsed += dt
     const alpha = 1-Math.exp(-5.4*dt)
     pointerX = mix(pointerX,targetX,alpha)
     pointerY = mix(pointerY,targetY,alpha)
     const settings = inspecting ?
-      { progress:model/(chapters.length-1), time:0, spinX, spinY, scale:.88 * zoom } :
+      { progress:Number(models[model].dataset.shape)/3, time:0, spinX, spinY, scale:.88 * zoom } :
       { ...camera, time:elapsed, pointerX, pointerY }
     art.render(settings)
     if (!placed && !inspecting) {
@@ -138,7 +143,7 @@ function updateMotion() {
     exhibit.classList.remove('live-art')
     placed = false
   }
-  changeMotion.hidden = !art
+  cover.freeze(frozen)
   changeMotion.classList.toggle('paused',frozen)
   changeMotion.setAttribute('aria-label', frozen ? 'Play motion' : 'Pause motion')
   invalidate(true)
@@ -170,16 +175,17 @@ function resetView() {
   invalidate(true)
 }
 function showModel(index) {
-  model = (index + controls.length) % controls.length
+  model = (index + models.length) % models.length
   inspector.querySelector('[data-number]').textContent = String(model+1).padStart(2,'0')
-  inspector.querySelectorAll('.model-text').forEach((el,i) => { el.hidden = i !== model })
+  models.forEach((el,i) => { el.hidden = i !== model })
   $('.inspector-tools').hidden = !art
   backup?.remove()
   backup = null
   if (art) view.append(canvas)
   else {
-    backup = chapters[model].querySelector('img').cloneNode()
-    backup.loading = 'eager'
+    backup = new Image()
+    backup.alt = ''
+    backup.src = '/images/artwork-'+models[model].dataset.shape+'.webp'
     view.append(backup)
   }
   resetView()

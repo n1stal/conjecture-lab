@@ -388,57 +388,45 @@ void main(){
 }
 `
 
-// A dark studio with a broad cool window, an overhead silk, two strip lights,
-// and gold reflected from a low bounce card. All highlights move in 3D.
+// Pigmented plaster under a large diffuse source. Stipple, contour lines and
+// two inks echo the opening print. The ochre inlays retain their meaning in
+// the game and the graph even when the light or viewpoint changes.
 const material = `#version 300 es
 precision highp float;
 in vec3 local, nrm;
 in vec4 alloy;
 out vec4 color;
 uniform float time;
-float line(float d,float w){
-  float blur = min(.7,abs(dFdx(d))+abs(dFdy(d)));
-  float width2 = w*w+.12*blur*blur;
-  return w*inversesqrt(width2)*exp(-d*d/width2);
-}
 float noise(vec2 p) {
   vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
   q+=dot(q,q.yzx+33.33);
   return fract((q.x+q.y)*q.z);
 }
-vec3 environment(vec3 r) {
-  vec3 c = vec3(.004,.005,.006) + vec3(.019,.024,.033)*smoothstep(-.98,.97,r.y);
-  float key=r.x*.71+r.y*.52-r.z*.475;
-  float win=r.y*.92-r.x*.38;
-  float side=r.y*.23+r.x*.97;
-  c+=vec3(.94,.96,1.)*(line(key+.36,.37)*.63+line(key+.1,.061)*1.65)*smoothstep(-.4,.51,win);
-  c+=vec3(1.,.956,.892)*(line(win-.79,.125)*1.24+line(win-.625,.035)*1.65);
-  c+=vec3(.72,.86,1.)*(line(side+.85,.065)*.98+line(side+.723,.025)*.58);
-  c+=vec3(1.,.59,.23)*(line(side-.86,.122)*2.2+line(side-.71,.035))*smoothstep(-.1,.5,-r.z);
-  c+=vec3(1.,.89,.71)*(.028+line(win+.74,.045)*.55)*smoothstep(.3,.96,-r.y);
-  c+=vec3(1.,.96,.89)*line(win-.02,.038)*smoothstep(.5,.8,r.z)*.24;
-  return c;
-}
 void main(){
-  vec3 normal=normalize(nrm);
-  vec3 view=normalize(vec3(0.,0.,5.7143)-local);
-  vec3 reflected=reflect(-view,normal);
-  float facing=abs(dot(view,normal));
-  float fresnel=pow(max(0.,1.-facing),3.);
-  vec3 metal=mix(vec3(.80,.83,.88),vec3(1.0,.455,.12),max(0.,alloy.x));
-  metal*=1.+min(0.,alloy.x);
+  vec3 n=normalize(nrm);
+  vec3 v=normalize(vec3(0.,0.,5.7143)-local);
+  if(dot(n,v)<0.)n=-n;
+  float facing=dot(v,n);
+  vec3 light=normalize(vec3(-.69,.86,.37));
   float ao=clamp(alloy.y,.0,1.);
-  vec3 surface=environment(reflected)*mix(metal,vec3(1.),fresnel*.87);
-  float key=clamp(dot(normal,normalize(vec3(-.6,.9,.28))),0.,1.);
-  surface+=metal*(.012+key*.106);
-  surface+=vec3(1.,.922,.83)*fresnel*.38;
-  surface*=ao*ao*.7+.30*ao;
-  surface*=.60+.49*smoothstep(-1.,1.,-.53*local.x+.62*local.y+.58*local.z);
+  float key=clamp(.24+.78*dot(n,light),0.,1.);
+  float lift=.14+.74*key+.12*abs(n.y);
+  float tooth=noise(gl_FragCoord.xy)-.5;
+  float value=clamp((lift+.09*local.z)*(.2+.8*ao)+tooth*.12,0.,1.);
+  vec3 indigo=mix(vec3(.032,.077,.195),vec3(.18,.37,.679),value);
+  vec3 ochre=mix(vec3(.435,.153,.045),vec3(.917,.557,.144),value);
+  float sun=pow(max(0.,dot(n,normalize(v+light))),13.);
+  vec3 surface=mix(indigo,ochre,smoothstep(.22,.88,alloy.x));
+  surface*=1.+.38*min(0.,alloy.x);
+  surface+=pow(value,2.2)*.28+sun*.114;
+  surface*=.65+.35*smoothstep(-.95,.94,-.66*local.x+.54*local.y+.58*local.z);
   if(alloy.z<-.5) {
-    float bands = (-alloy.z-1.)*39.;
-    float groove = smoothstep(.5,.96,cos(bands*6.2831853));
-    surface*=1.-.83*groove*(1.-smoothstep(.2,.8,fwidth(bands)));
-    surface+=vec3(.035,.032,.029)*pow(.5+.5*cos(bands*6.2831853-1.63),5.);
+    // Radial hatching on the lofted sections above each root.
+    float bands = (-alloy.z-1.)*47.;
+    float wave = .5+.5*cos(bands*6.2831853);
+    float groove=smoothstep(.37,.95,wave)*(1.-smoothstep(.2,.8,fwidth(bands)));
+    vec3 cyanotype=mix(vec3(.17,.335,.586),vec3(.87,.899,.91),.22+.79*value);
+    surface=mix(cyanotype,indigo*.8,.18+.47*groove);
   } else if(alloy.z>2.5) {
     float phase=mod(time*.82+.32,4.35);
     int flags = (int(alloy.z+.5)-3) >> (int(phase)*2);
@@ -446,15 +434,13 @@ void main(){
     float delta=1.;
     if((flags & 1)!=0) delta=abs(alloy.w-stepTime);
     if((flags & 2)!=0) delta=min(delta,abs(1.-alloy.w-stepTime));
-    surface+=vec3(3.2,1.32,.42)*exp(-delta*delta*118.);
+    surface=mix(surface,vec3(1.,.75,.15),exp(-delta*delta*118.));
   } else if(alloy.z>.01) {
     float energy=sin(5.*local.y-time*1.35);
-    surface+=vec3(1.,.28,.045)*alloy.z*(.16+.31*energy*energy);
+    surface+=vec3(.21,.125,.043)*alloy.z*(.32+.34*energy*energy);
   }
-  float grain=noise(gl_FragCoord.xy)-.5;
-  surface*=1.+grain*.11;
-  vec3 mapped=clamp((surface*(2.51*surface+.03))/(surface*(2.43*surface+.59)+.14),0.,1.);
-  color=vec4(pow(mapped,vec3(.4545))+grain*.018,1.);
+  surface*=.83+.17*smoothstep(.05,.4,facing);
+  color=vec4(clamp(surface+tooth*.074,0.,1.),1.);
 }
 `
 
@@ -463,9 +449,18 @@ export function createArtwork(canvas) {
   if (!gl) return null
   const release=[]
   let stopped=false
+  let sync=null
+  function free() {
+    if(!sync) return true
+    if (gl.clientWaitSync(sync,0,0)===gl.TIMEOUT_EXPIRED) return false
+    gl.deleteSync(sync)
+    sync=null
+    return true
+  }
   function dispose() {
     if (stopped) return
     stopped=true
+    if(sync) gl.deleteSync(sync)
     for(const fn of release.reverse()) fn()
   }
   function allocate(name) {
@@ -593,8 +588,10 @@ export function createArtwork(canvas) {
         gl.drawElements(gl.TRIANGLES,model.count,gl.UNSIGNED_INT,0)
       }
       gl.bindVertexArray(null)
+      if(sync) gl.deleteSync(sync)
+      sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
     }
-    return {render,dispose}
+    return {render,free,dispose}
   } catch(error) {
     dispose()
     throw error

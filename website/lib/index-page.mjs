@@ -2,49 +2,62 @@ import { areaPath, date, escape as esc, icon, renderList, resultPath, saveButton
 import { fieldDrawing } from '../client/catalogue.mjs'
 
 const tracks = [
-  ['catalogue', 'Formal entries', 'Formal entry'],
-  ['preprint', 'AI-reviewed preprints', 'AI-reviewed preprint'],
-  ['archive', 'Archived manuscripts', 'Archived manuscript'],
+  ['catalogue', 'formal entries', 'formal entry'],
+  ['preprint', 'AI‑reviewed preprints', 'AI‑reviewed preprint'],
+  ['archive', 'archived manuscripts', 'archived manuscript'],
 ]
 
 function engraving(area) {
   const name = slug(area)
   const paths = fieldDrawing(name)
   return `<svg class="catalogue-engraving" data-figure="${name}" viewBox="0 0 1120 1120" width="112" height="112" fill="none" aria-hidden="true">
-    <defs><linearGradient id="metal-${name}" x1="140" y1="50" x2="915" y2="1040" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff3d3"/><stop offset=".44" stop-color="#ebc28f"/><stop offset="1" stop-color="#b07949"/>
-    </linearGradient></defs>
-    <g stroke="url(#metal-${name})" stroke-linecap="round" stroke-linejoin="round">
-      ${renderList(paths, (d, i) => `<path opacity="${[.35, .72, 1, .6, .9, 1][i]}" stroke-width="${[8, 9, 10, 23, 28, 33][i]}" d="${d}"/>`)}
+    <g id="engraving-${name}" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      ${renderList(paths, (d, i) => `<path opacity="${[.36, .72, 1, .6, .82, 1][i]}"${i >= 3 ? ' class="engraving-dots"' : ''} d="${d}"/>`)}
     </g>
   </svg>`
 }
 
-function header(corpus, entries, area) {
-  const totals = `<dl class="catalogue-totals">${renderList(tracks, ([key, plural, singular]) => {
-    const n = entries.filter(e => e.track === key).length
-    return n ? `<div><dt>${n === 1 ? singular : plural}</dt><dd>${n}</dd></div>` : ''
-  })}</dl>`
-  if (area) return `<header class="catalogue-head catalogue-subject">
-    <div><a class="catalogue-context eyebrow" href="/catalogue/">${icon('left', 16)} Catalogue</a>
-      <h1 class="page-title">${esc(area)}</h1>${totals}</div>
-    ${engraving(area)}
-  </header>
-  <noscript><nav class="catalogue-fields catalogue-plain" aria-label="Fields">
-    ${renderList(corpus.areas, name => `<a href="${areaPath(name)}">${esc(name)}</a>`)}
-  </nav></noscript>`
+// A ring of ellipses, each turning as it travels around the centre. The
+// enlarged field studies reuse the actual paths from the contents below.
+function frontispiece(areas) {
+  const petals = areas.length, steps = 13
+  const ellipses = Array.from({ length: steps }, (_, i) => {
+    const angle = 360 * i / (steps * petals)
+    const tilt = 27 * Math.sin(2 * Math.PI * i / steps)
+    return `<ellipse rx="64" ry="30" transform="rotate(${angle.toFixed(2)}) translate(60 0) rotate(${tilt.toFixed(2)})"/>`
+  })
+  return `<svg class="catalogue-plate" viewBox="0 0 1120 1120" width="280" height="280" fill="none" aria-hidden="true">
+    <defs><g id="catalogue-petal">${ellipses.join('')}</g></defs>
+    <g data-preview="" class="is-shown" transform="translate(560 560) scale(4)" stroke="currentColor" stroke-width=".76">
+      ${Array.from({ length: petals }, (_, i) => `<use href="#catalogue-petal" transform="rotate(${360 * i / petals})"/>`).join('')}
+    </g>
+    ${renderList(areas, area => `<use data-preview="${slug(area)}" href="#engraving-${slug(area)}"/>`)}
+  </svg>`
+}
 
+function cover({ areas }, entries, area) {
+  const totals = tracks.map(([key, plural, singular]) => {
+    const n = entries.filter(e => e.track === key).length
+    return n ? `${n}\u00a0${n === 1 ? singular : plural}` : ''
+  }).filter(Boolean)
   return `<header class="catalogue-head">
-    <h1 class="page-title">Catalogue</h1>
-    ${totals}
-  </header>
-  <nav class="catalogue-fields" aria-label="Fields">
-    ${renderList(corpus.areas, name => {
+    ${area ? `<a class="catalogue-context eyebrow" href="/catalogue/">${icon('left', 15)} Catalogue</a>` : ''}
+    ${area ? engraving(area) : frontispiece(areas)}
+    <h1 class="page-title">${esc(area ?? 'Catalogue')}</h1>
+    <p class="catalogue-totals">${esc(new Intl.ListFormat('en').format(totals))}</p>
+    ${area ? '' : `<a href="#entries" class="catalogue-jump eyebrow">Browse entries ${icon('down', 15)}</a>`}
+  </header>`
+}
+
+function contents({ areas }, entries) {
+  return `<nav class="catalogue-fields" aria-label="Fields">
+    ${renderList(areas, name => {
       const n = entries.filter(e => e.area === name).length
       return `<a class="catalogue-field" href="${areaPath(name)}" data-filter="${slug(name)}">
         ${engraving(name)}
         <span class="field-name">${esc(name)}</span>
         <span class="field-count" aria-hidden="true">${n}</span>
+        ${icon('arrow', 18)}${icon('close', 18)}
       </a>`
     })}
   </nav>`
@@ -67,10 +80,10 @@ function select(name, label, options, selected = '', statuses) {
 function controls(corpus, area, total) {
   const fields = corpus.areas.map(name => [slug(name), name])
   const statuses = new Map(corpus.entries.filter(e => e.track === 'catalogue').map(e => [e.status, e.statusLabel]))
-  return `<div class="catalogue-dock">
+  return `<div class="catalogue-dock" id="entries">
     <form class="catalogue-tools script-only" role="search" aria-label="Catalogue" autocomplete="off">
       <div class="catalogue-search">
-        ${icon('search', 22)}
+        ${icon('search', 19)}
         <input id="find" name="q" aria-label="Search the catalogue" type="search" placeholder="Search by topic, name or theorem" spellcheck="false">
         <button type="button" class="catalogue-erase" aria-label="Clear search" hidden>${icon('close',17)}</button>
       </div>
@@ -105,10 +118,10 @@ function materials({ links, shortTitle }) {
     url ? `<a href="${esc(url)}" aria-label="${text} · ${esc(shortTitle)}">${text} ${icon('external', 13)}</a>` : '')}</div>`
 }
 
-function row(entry) {
+function row(entry, inField) {
   const { id, area, track, status, statusLabel, shortTitle, summary, title, essay } = entry
   // Index the original title and attributions even when a shorter headline is shown.
-  const keywords = new Set([id, title, entry.problem, entry.kind, entry.citationKey, entry.registration?.id,
+  const keywords = new Set([id, title, area, entry.problem, entry.kind, entry.citationKey, entry.registration?.id,
     essay?.title, essay?.deck, ...entry.theorems, ...entry.credits.map(c => c.name),
     ...entry.sources.map(s => s.title || s.location)])
   let scope
@@ -116,11 +129,11 @@ function row(entry) {
   if (track === 'archive' && /under audit/i.test(entry.verification)) scope = entry.verification
   return `<li class="catalogue-item" data-id="${id}" data-field="${slug(area)}" data-track="${track}" data-status="${status}" data-keywords="${esc([...keywords].filter(Boolean).join(' '))}">
     <div class="catalogue-meta">
-      <a href="${areaPath(area)}">${esc(area)}</a>
+      ${inField ? '<span aria-hidden="true" class="catalogue-number"></span>' : `<a href="${areaPath(area)}">${esc(area)}</a>`}
       <time datetime="${entry.date}">${date(entry.date)}</time>
     </div>
     <div class="catalogue-copy">
-      <h2><a href="${resultPath(id)}"><span>${esc(shortTitle)}</span> ${icon('arrow', 19)}</a></h2>
+      <h2><a href="${resultPath(id)}"><span>${esc(shortTitle)}</span></a></h2>
       <p class="catalogue-abstract">${esc(summary)}</p>
       ${scope ? `<p class="catalogue-scope">${esc(scope)}</p>` : ''}
     </div>
@@ -136,16 +149,22 @@ export function cataloguePage(corpus, area = null) {
   const entries = area ? corpus.entries.filter(e => e.area === area) : corpus.entries
   const total = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`
   const title = area ?? 'Catalogue'
+  const heading = cover(corpus, entries, area)
   return {
     path: area ? areaPath(area) : '/catalogue/',
     title, className: 'catalogue', styles: ['catalogue'], scripts: ['catalogue'],
     description: `Browse ${total} ${area ? 'in ' + area : 'across ' + corpus.areas.length + ' fields of mathematics'}. Search formal proofs, preprints and archived manuscripts by topic and verification status.`,
-    body: `<div class="wrap catalogue-index" data-area="${area ? slug(area) : ''}">
-      ${header(corpus, entries, area)}
-      ${controls(corpus, area, total)}
-      <ol class="catalogue-list" role="list">${renderList(entries, row)}</ol>
-      <div class="catalogue-empty" hidden>
-        <h2></h2><p></p><button class="button primary" type="button"></button>
+    body: `<div class="catalogue-index${area ? ' catalogue-subject wrap' : ''}" data-area="${area ? slug(area) : ''}">
+      ${area ? `${heading}
+        <noscript><nav class="catalogue-plain" aria-label="Fields">
+          ${renderList(corpus.areas, name => `<a href="${areaPath(name)}">${esc(name)}</a>`)}
+        </nav></noscript>` : `<div class="catalogue-opening">${heading}${contents(corpus, entries)}</div>`}
+      <div class="catalogue-records${area ? '' : ' wrap'}">
+        ${controls(corpus, area, total)}
+        <ol class="catalogue-list" role="list">${renderList(entries, entry => row(entry, Boolean(area)))}</ol>
+        <div class="catalogue-empty" hidden>
+          <h2></h2><p></p><button class="button primary" type="button"></button>
+        </div>
       </div>
     </div>`,
   }

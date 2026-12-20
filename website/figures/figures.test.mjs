@@ -4,8 +4,10 @@ import test from 'node:test'
 import { parseFragment } from 'parse5'
 import { figureIds, figureTitles, renderFigure, renderThumbnail } from './index.mjs'
 import {
-  bellScore, bellTests, chebyshev, factorsOf3, flood, petalPoint, scaledArea, unionClosure,
+  bellScore, bellTests, chebyshev, coinChange, coinId, coinLimit, coinPrefixes,
+  factorsOf3, flood, petalPoint, scaledArea, unionClosure,
 } from './models.mjs'
+import { plot } from './graphics.mjs'
 
 test('all diagrams render before JavaScript, with valid HTML and no unresolved geometry', () => {
   const markup = figureIds.map(id => {
@@ -135,4 +137,71 @@ test('every one of the 256 possible selections generates exactly its nonempty un
     assert.deepEqual(family, expected)
     if (i > 1) assert.ok(2 * Math.max(...counts) >= family.size)
   }
+})
+
+test('the two illustrated coin systems match the released witnesses and all 19 prefix signs', () => {
+  const release = new URL(`../../papers/${coinId}/`, import.meta.url)
+  const paper = readFileSync(new URL('paper.tex', release), 'utf8')
+  const witnesses = JSON.parse(readFileSync(new URL('minimal.json', release)))
+  const values = size => coinPrefixes(size).map(row => row.value)
+  const signs = size => coinPrefixes(size).map(row => row.firstFailure ? '-' : '+').join('')
+  assert.equal(signs(9), '+++-----+')
+  assert.equal(signs(10), '++++--+-++')
+  for (const size of [9, 10]) {
+    assert.ok(paper.includes(`(${values(size).join(',')})`))
+    assert.ok(paper.includes(`\\w{${signs(size)}}`))
+    assert.ok(coinLimit >= values(size).at(-1) + values(size).at(-2) - 1)
+  }
+  assert.deepEqual(values(10), witnesses[signs(10)])
+  assert.deepEqual(coinPrefixes(9).map(r => r.firstFailure), [null, null, null, 8, 10, 11, 13, 16, null])
+  assert.deepEqual(coinPrefixes(10).map(r => r.firstFailure), [null, null, null, null, 12, 18, null, 36, null, null])
+})
+
+test('each displayed payment has the right value and the optimum agrees with breadth-first search', () => {
+  for (const system of [9, 10]) {
+    const values = []
+    for (const row of coinPrefixes(system)) {
+      values.unshift(row.value)
+      // An edge adds one coin. Distance from zero gives the fewest pieces
+      // without using the denomination-by-denomination recurrence in the UI.
+      const costs = [0]
+      const queue = [0]
+      for (const t of queue) {
+        for (const v of values) {
+          if (t + v > coinLimit || costs[t + v] !== undefined) continue
+          costs[t + v] = costs[t] + 1
+          queue.push(t + v)
+        }
+      }
+      let firstFailure = null
+      for (let amount = 0; amount <= coinLimit; amount++) {
+        const state = { system, prefix: values.length, amount }
+        const { greedy, optimal } = coinChange(state)
+        let remaining = amount
+        for (const coin of greedy) {
+          assert.equal(coin, values.find(v => v <= remaining))
+          remaining -= coin
+        }
+        assert.equal(remaining, 0)
+        assert.ok(optimal.every(v => values.includes(v)))
+        assert.equal(optimal.reduce((a, b) => a + b, 0), amount)
+        assert.equal(optimal.length, costs[amount])
+        if (greedy.length > optimal.length) firstFailure ??= amount
+        if (amount > 0) {
+          const svg = plot(coinId, state)
+          assert.doesNotMatch(svg, /undefined|NaN|Infinity/)
+          assert.ok(Math.max(new Set(greedy).size, new Set(optimal).size) <= 4)
+        }
+      }
+      assert.equal(firstFailure, row.firstFailure)
+    }
+  }
+})
+
+test('the guided example repairs 8 without claiming the new prefix is orderly', () => {
+  const change = (prefix, amount) => coinChange({ system: 9, prefix, amount })
+  assert.deepEqual(change(4, 8), { greedy: [5, 2, 1], optimal: [4, 4], firstFailure: 8 })
+  assert.deepEqual(change(5, 8), { greedy: [7, 1], optimal: [4, 4], firstFailure: 10 })
+  assert.deepEqual(change(5, 10), { greedy: [7, 2, 1], optimal: [5, 5], firstFailure: 10 })
+  assert.deepEqual(change(9, 16), { greedy: [16], optimal: [16], firstFailure: null })
 })

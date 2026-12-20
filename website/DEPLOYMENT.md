@@ -23,16 +23,36 @@ An unchanged refresh skips deployment. Keep generated files in sync with
 `scripts/build_citable_catalogue.py` and follow the
 [research release standard](../docs/research-release-standard.md) for new work.
 
-## Domain setup
+## Serving the site
 
-1. Select **GitHub Actions** in the repository’s [Pages settings](https://github.com/n1stal/conjecture-lab/settings/pages)
-   and set the custom domain to `conjectures.nist.al`. GitHub manages the
-   [custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
-   in settings even when the artifact includes a `CNAME` file.
-2. In Cloudflare, point the DNS-only `conjectures` CNAME at `n1stal.github.io`.
-   Enable **Enforce HTTPS** in Pages after certificate provisioning.
-3. Check the home page and a [result permalink](https://conjectures.nist.al/results/frankl-bound-385/)
-   over HTTPS. Redirect the old `nist.al/projects/conjecture-lab/` page and
-   its slashless variant to the new root, preserving queries and allowing
-   browsers to carry over fragments such as `#frankl-bound-385`.
-   Leave project media and other personal-site paths untouched.
+GitHub Pages serves the normal release. In the repository’s
+[Pages settings](https://github.com/n1stal/conjecture-lab/settings/pages),
+the source is **GitHub Actions** and the domain is `conjectures.nist.al`.
+The proxied Cloudflare CNAME points to `n1stal.github.io`. Cloudflare
+terminates HTTPS for visitors. The `conjectures-preview` Worker has a
+single route, `conjectures.nist.al/*`. It upgrades HTTP, fetches the Pages
+response first and passes through range requests for papers and the film.
+
+[The Worker](edge/worker.mjs) also serves a static fallback. Only a
+network failure, an upstream 5xx, or a missing file under `/assets/`
+uses that fallback on the main hostname. The Worker’s preview hostname
+always uses it and asks crawlers to skip indexing. A successful Pages
+deployment therefore takes effect on the main hostname even if the
+preview has not been refreshed yet.
+
+To refresh the fallback after a release, build and test at the exact
+source commit. Publish the contents of `website/dist/` as the root of
+a new commit on `site-build`, retaining the previous build as its parent.
+Replace `BUILD_REV` in the Worker template with the full **build**
+commit ID and deploy that module to the existing Worker. Keep the route
+and preview hostname unchanged. Check the revision printed in the
+footer against the **source** commit. Check a result, its PDF, an unknown
+path and the search index on both origins. To roll back the fallback,
+redeploy the template with the previous build ID.
+
+A redirect at `nist.al` handles the old project page, its slashless
+variant and its `index.html` form, including the `www` hostname. It
+preserves the query string. Browsers carry over fragments such as
+`#frankl-bound-385` and the migration code opens the appropriate result
+on the new site.
+Leave project media and other personal-site paths untouched.

@@ -10,12 +10,17 @@ const brand = `<a href="/" class="brand" aria-label="Conjecture Lab home">${mark
 const navLinks = path => renderList(navigation, ([href, label]) =>
   `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`)
 function masthead(path) {
+  const home = path === '/'
   return `<a class="skip" href="#main">Skip to content</a>
   <header class="masthead" id="top">
     <div class="wrap mast-inner">
       ${brand}
       <nav class="main-nav" aria-label="Main">${navLinks(path)}</nav>
       <div class="nav-tools">
+        ${home ? `<button type="button" class="listen script-only" aria-pressed="false" aria-label="Sound off">
+          <span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="sound-caption">Sound off</span></button>
+          <button type="button" class="motion-control round-tool script-only" aria-label="Pause motion">${icon('pause',14)}${icon('play',14)}</button>` : ''}
         <a href="/catalogue/#find" class="open-search" data-open-search aria-label="Search the lab">${icon('search',19)}<span>Search</span><kbd>/</kbd></a>
         <a href="/catalogue/?view=saved" class="nav-bookmark script-only" aria-label="Saved results" title="Saved results">${icon('save',20)}</a>
         <a href="${repo}" aria-label="GitHub repository" title="GitHub" class="nav-github">${icon('git',22)}</a>
@@ -92,12 +97,12 @@ export function layout(page, { revision, assets }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${label}</title>
   <meta name="description" content="${descriptionText}">
-  <meta name="theme-color" content="#0b0c0e">
+  <meta name="theme-color" content="${home ? '#142650' : '#f9f8f3'}">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" type="image/svg+xml" href="/mark.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Conjecture Lab" href="/feed.xml">
-  ${home ? '<link rel="preload" as="image" href="/images/artwork-0.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/italic.woff2">' : ''}
+  ${home ? '<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/italic.woff2">' : ''}
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/serif.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/sans.woff2">
   ${renderList(styles, key => `<link rel="stylesheet" href="${asset(key,'css')}">`)}

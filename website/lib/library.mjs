@@ -10,6 +10,7 @@ const captions = {
   'erdos-nonseparable-centroid-radius-1976': 'Move the roots apart. What happens to the tips of the curve when a gap opens?',
   'erdos-graham-1979-infinite-triplefree-density': 'Pick a number, then double and triple it. Can all three numbers survive the sieve?',
   'frankl-bound-385': 'Choose a few sets and see which others their unions force you to include.',
+  'vancott-zhang-nine-ten': 'Make 8 with the fewest coins. Add a coin worth 7 to fix the greedy rule, then find its next mistake.',
 }
 
 function libraryHeader(title, intro) {
@@ -31,9 +32,15 @@ export function figuresPage(corpus) {
           const entry = corpus.byId.get(id)
           return `<a class="library-plate" data-plate="${id}" href="${resultPath(id)}#figure">
             <figure>
-              <div class="library-plot">${renderThumbnail(id)}<span class="plate-expand">${icon('expand',16)}</span></div>
+              <div class="library-plot">
+                <div class="plate-key">
+                  <span class="plate-number">Fig. ${numeral(i + 1)}</span>
+                  <span class="eyebrow">${esc(entry.area)}</span>
+                  <span class="plate-expand">${icon('expand',18)}</span>
+                </div>
+                ${renderThumbnail(id)}
+              </div>
               <figcaption>
-                <div class="eyebrow"><span>Fig. ${numeral(i + 1)}</span> ${esc(entry.area)}</div>
                 <h2>${esc(figureTitles[id])}</h2>
                 <p>${esc(captions[id] ?? entry.summary)}</p>
               </figcaption>
@@ -43,7 +50,7 @@ export function figuresPage(corpus) {
       </div>
       <dialog class="figure-window" aria-label="Interactive figure">
         <div class="gallery-controls">
-          <div class="eyebrow" data-caption></div>
+          <div class="eyebrow" data-caption aria-live="polite" aria-atomic="true"></div>
           <button type="button" data-step="-1" aria-label="Previous figure">${icon('left')}</button>
           <button type="button" data-step="1" aria-label="Next figure">${icon('arrow')}</button>
           <button type="button" data-close aria-label="Close figure" autofocus>${icon('close',22)}</button>

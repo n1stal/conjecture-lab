@@ -1,10 +1,15 @@
 import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
 import { loadCorpus } from '../lib/corpus.mjs'
 import { areaPath, resultPath, slug } from '../lib/html.mjs'
 
 const { areas, entries } = loadCorpus()
 const visible = page => page.locator('.catalogue-item:visible')
 const ids = page => visible(page).evaluateAll(items => items.map(item => item.dataset.id))
+const clippedLabels = page => page.locator('.catalogue-head h1, .field-name, .catalogue-choice, .catalogue-select .eyebrow').evaluateAll(nodes =>
+  nodes.filter(el => el.scrollWidth > el.clientWidth + 1 ||
+    (!el.textContent.includes(' ') && el.offsetHeight > 1.5 * parseFloat(getComputedStyle(el).lineHeight)))
+    .map(el => el.textContent))
 
 test('search folds accents, combines filters and preserves state across history', async ({ page }) => {
   await page.goto('/catalogue/?q=Erdos#find')
@@ -49,7 +54,7 @@ test('sorts by publication date or displayed title and restores editorial order'
 
 test('saved view updates across tabs, including removal of the final bookmark', async ({ page, context }) => {
   await page.goto('/catalogue/?view=saved')
-  await expect(page.getByText('No saved entries yet')).toBeVisible()
+  await expect(page.getByText('No saved entries yet')).toBeInViewport()
   const other = await context.newPage()
   await other.goto('/catalogue/')
   const bookmark = other.locator('.catalogue-item .save-result').first()
@@ -77,6 +82,34 @@ test('field navigation retains the query and fits a narrow screen', async ({ pag
   expect(await ids(page)).toEqual(entries.filter(e => e.area === 'Graph theory').map(e => e.id))
   await page.evaluate(() => document.fonts.ready)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
+test('every field has its full reading list and unbroken controls on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 })
+  for (const area of areas) {
+    await page.goto(areaPath(area))
+    await page.evaluate(() => document.fonts.ready)
+    await expect(page.locator('.catalogue-head h1')).toHaveText(area)
+    await expect(page.locator('.catalogue-head [data-figure]')).toHaveAttribute('data-figure', slug(area))
+    expect(await ids(page), area).toEqual(entries.filter(entry => entry.area === area).map(entry => entry.id))
+    expect(await clippedLabels(page), area).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), area).toBe(320)
+  }
+})
+
+test('the cover links to the list and the selected field announces the available count', async ({ page }) => {
+  await page.goto('/catalogue/')
+  await page.getByRole('link', { name: 'Browse entries' }).click()
+  await expect(page).toHaveURL(/#entries$/)
+  await expect(visible(page).first().locator('h2')).toBeInViewport()
+  await page.getByLabel('Field', { exact: true }).selectOption('quantum-information')
+  await page.getByLabel('Proof type').selectOption('registered')
+  const n = entries.filter(entry => entry.area === 'Quantum information' && entry.registered).length
+  const selected = page.locator('.catalogue-field[aria-current]')
+  await expect(selected).toHaveAccessibleName(`Quantum information, ${n} ${n === 1 ? 'entry' : 'entries'}, clear filter`)
+  await expect(page.locator('.catalogue-plate .is-shown')).toHaveAttribute('href', '#engraving-quantum-information')
+  const { violations } = await new AxeBuilder({ page }).include('.catalogue-index').analyze()
+  expect(violations).toEqual([])
 })
 
 test('illustrated field filters retain other criteria and show available counts', async ({ page }) => {
@@ -115,6 +148,13 @@ test('compact view keeps scope warnings and direct links to the original evidenc
   expect(materials).toEqual(entries.map(({ id, links }) => [
     resultPath(id) + '#verification', links.pdf || links.proof, links.lean || links.tex,
   ].filter(Boolean)))
+  await page.evaluate(() => window.scrollTo(0, 4200))
+  const firstOnScreen = await visible(page).evaluateAll(items => {
+    const top = document.querySelector('.catalogue-dock').getBoundingClientRect().bottom
+    return items.find(item => item.getBoundingClientRect().bottom > top).dataset.id
+  })
+  await page.locator('.catalogue-density').click()
+  await expect(page.locator(`[data-id="${firstOnScreen}"] .catalogue-abstract`)).toBeInViewport()
 })
 
 test('search finds Lean declarations and moves focus to the first result by keyboard', async ({ page }) => {
@@ -150,22 +190,22 @@ test('field illustrations honor reduced motion and focus without splitting words
   await page.goto('/catalogue/?field=quantum-information&proof=registered&sort=title')
   await page.evaluate(() => document.fonts.ready)
   const algebra = page.locator('.catalogue-field[data-filter="algebra"]')
-  const drawing = algebra.locator('svg')
+  const drawing = algebra.locator('.catalogue-engraving')
   const initial = await drawing.innerHTML()
   await algebra.focus()
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   expect(await drawing.innerHTML()).toBe(initial)
   await expect(drawing).toHaveCSS('transform', 'none')
-  const broken = await page.locator('.field-name, .catalogue-choice').evaluateAll(nodes =>
-    nodes.filter(el => el.scrollWidth > el.clientWidth + 1 ||
-      (!el.textContent.includes(' ') && el.offsetHeight > 1.5 * parseFloat(getComputedStyle(el).lineHeight)))
-      .map(el => el.textContent))
-  expect(broken).toEqual([])
+  await expect(page.locator('.catalogue-plate .is-shown')).toHaveAttribute('href', '#engraving-quantum-information')
+  expect(await clippedLabels(page)).toEqual([])
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await algebra.blur()
   await algebra.focus()
   await expect.poll(async () => (await drawing.innerHTML()) !== initial).toBe(true)
+  await expect(page.locator('.catalogue-plate .is-shown')).toHaveAttribute('href', '#engraving-algebra')
+  await algebra.blur()
+  await expect(page.locator('.catalogue-plate .is-shown')).toHaveAttribute('href', '#engraving-quantum-information')
 })
 
 test.describe('without JavaScript', () => {

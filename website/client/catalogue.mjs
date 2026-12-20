@@ -130,6 +130,10 @@ export function fieldDrawing(field, yaw = 0, pitch = 0) {
 
 function animateFields(root) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const previews = root.querySelectorAll('[data-preview]')
+  function preview(field = root.querySelector('.catalogue-field[aria-current]')?.dataset.filter ?? '') {
+    for (const layer of previews) layer.classList.toggle('is-shown', layer.dataset.preview === field)
+  }
   for (const svg of root.querySelectorAll('[data-figure]')) {
     const area = svg.closest('.catalogue-field') ?? svg
     const paths = svg.querySelectorAll('path')
@@ -158,10 +162,17 @@ function animateFields(root) {
       const box = area.getBoundingClientRect()
       turnTo(.38 + .72*((event.clientX-box.left)/box.width-.5), .55*((event.clientY-box.top)/box.height-.5))
     })
-    area.addEventListener('pointerleave', () => turnTo(0,0))
-    area.addEventListener('focus', () => turnTo(.42, -.14))
-    area.addEventListener('blur', () => turnTo(0,0))
+    area.addEventListener('pointerenter', event => {
+      if (!reduced.matches && event.pointerType !== 'touch') preview(svg.dataset.figure)
+    })
+    area.addEventListener('pointerleave', () => { turnTo(0,0); preview() })
+    area.addEventListener('focus', () => {
+      turnTo(.42, -.14)
+      if (!reduced.matches) preview(svg.dataset.figure)
+    })
+    area.addEventListener('blur', () => { turnTo(0,0); preview() })
   }
+  return preview
 }
 
 const fold = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -221,6 +232,11 @@ function mountCatalogue() {
   const list = find('.catalogue-list')
   const dock = find('.catalogue-dock')
   const area = root.dataset.area
+  const preview = animateFields(root)
+  // The number of lines in the controls depends on both width and selection.
+  new ResizeObserver(() => {
+    list.style.setProperty('--catalogue-scroll', dock.offsetHeight + 12 + 'px')
+  }).observe(dock)
 
   const rows = Array.from(list.children, node => ({
     node, ...node.dataset,
@@ -276,9 +292,11 @@ function mountCatalogue() {
       if (selected) link.setAttribute('aria-current', 'true')
       else link.removeAttribute('aria-current')
       const name = link.querySelector('.field-name').textContent
-      link.setAttribute('aria-label', selected ? `Clear ${name} filter` : `${name}, ${n} ${n === 1 ? 'entry' : 'entries'}`)
+      const label = `${name}, ${n} ${n === 1 ? 'entry' : 'entries'}`
+      link.setAttribute('aria-label', selected ? `${label}, clear filter` : label)
       link.querySelector('.field-count').textContent = n
     }
+    preview(field.value)
     count.textContent = `${matches} ${savedOnly ? 'saved ' : ''}${matches === 1 ? 'entry' : 'entries'}`
     saved.setAttribute('aria-pressed', String(savedOnly))
     saved.querySelector('span').textContent = bookmarks
@@ -349,8 +367,14 @@ function mountCatalogue() {
     }
     editing = typing
     const scrolled = list.getBoundingClientRect().top < dock.offsetHeight - 2
+    // Keep the current article in view when changing reading density.
+    let anchor = list
+    if (scrolled && compact !== list.classList.contains('is-compact')) {
+      const top = dock.getBoundingClientRect().bottom
+      anchor = orders[order].find(row => !row.node.hidden && row.node.getBoundingClientRect().bottom > top)?.node ?? list
+    }
     render()
-    if (scrolled) window.scrollBy(0, list.getBoundingClientRect().top - dock.offsetHeight)
+    if (scrolled) window.scrollBy(0, anchor.getBoundingClientRect().top - dock.offsetHeight)
   }
 
   function resetFilters() {
@@ -391,10 +415,10 @@ function mountCatalogue() {
       event.preventDefault()
       field.value = field.value === link.dataset.filter ? '' : link.dataset.filter
       update()
-      // On short screens reveal the first result while keeping the fields in reach.
+      // Reveal the first record even when the field index fills a short screen.
       if (event.detail && field.value) {
         const first = list.querySelector('.catalogue-item:not([hidden])') ?? empty
-        const top = Math.min(link.parentElement.getBoundingClientRect().top - 12,
+        const top = Math.min(dock.getBoundingClientRect().top,
           first.getBoundingClientRect().bottom + 12 - innerHeight)
         if (top > 0) window.scrollBy({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
       }
@@ -427,7 +451,12 @@ function mountCatalogue() {
   window.addEventListener('pageshow', event => { if (event.persisted) restore() })
   restore()
   if (location.hash === '#find') q.focus()
-  animateFields(root)
+  // Links from search, the reading list and recent work go straight to the
+  // requested records. Leave fragments and history restoration to the browser.
+  else if (!area && !location.hash && (q.value || field.value || proof.value || savedOnly || compact || order !== 'impact')
+    && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    dock.scrollIntoView()
+  }
 }
 
 if (typeof document !== 'undefined') mountCatalogue()

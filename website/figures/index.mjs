@@ -1,6 +1,7 @@
 import {
-  areaId, bellId, centroidId, floodingId, franklId, triplesId,
-  bellScore, bellTests, chebyshev, factorsOf3, flood, scaledArea, setNames, setOrder, unionClosure,
+  areaId, bellId, centroidId, coinId, floodingId, franklId, triplesId,
+  bellScore, bellTests, chebyshev, coinChange, coinLimit, coinPrefixes, factorsOf3,
+  flood, scaledArea, setNames, setOrder, unionClosure,
 } from './models.mjs'
 import { plot } from './graphics.mjs'
 
@@ -52,7 +53,7 @@ const examples = {
   },
   [areaId]: {
     title: 'Measuring a shrinking lemniscate',
-    intro: 'The dots on the unit circle are the roots of zⁿ − 1. The shaded region is where |zⁿ − 1| &lt; t. Hold t fixed and increase the degree n.',
+    intro: 'The dots on the unit circle are the roots of <span class="figure-term">zⁿ − 1</span>. The shaded region is where <span class="figure-term">|zⁿ − 1| &lt; t</span>. Hold t fixed and increase the degree n.',
     start: { n: 8, t: 0.85 },
     thumbnail: { n: 10, t: 0.96 },
     controls: state =>
@@ -62,7 +63,7 @@ const examples = {
       const area = scaledArea(n, t)
       const limit = -Math.PI * Math.log1p(-t * t)
       return `<div class="figure-metrics">${metric('Area × n', area.toPrecision(5))}${metric('Limit', limit.toPrecision(5))}</div>
-        <p>The ${n} regions together have area about ${(area / n).toPrecision(4)}. Multiplying by the degree reveals a limit of −π log(1 − t²).</p>`
+        <p>The ${n} regions together have area about ${(area / n).toPrecision(4)}. Multiplying by the degree reveals a limit of <span class="figure-term">−π log(1 − t²)</span>.</p>`
     },
     foot: 'This example approaches the same scaled limit as the infimum over all monic polynomials with roots in the closed unit disk. The theorem concerns fixed levels strictly between zero and one.',
   },
@@ -114,10 +115,10 @@ const examples = {
       const bars = counts.map((count, i) => {
         const ratio = count / (family.size || 1)
         return `<div class="figure-bar"><span>${'abc'[i]}</span>
-          <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
-            <rect width="100" height="8" fill="var(--figure-idle)"/>
-            <rect width="${ratio * 100}" height="8" fill="var(--figure-blue)"/>
-            <path d="M50 0V8" stroke="var(--figure-ink)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">
+            <rect y="3" width="100" height="8" fill="var(--figure-idle)"/>
+            <rect y="3" width="${ratio * 100}" height="8" fill="var(--figure-blue)"/>
+            <path d="M50 0V14" stroke="var(--figure-ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
           </svg>
           <span>${family.size ? `${count}/${family.size}` : '—'}</span></div>`
       })
@@ -131,6 +132,42 @@ const examples = {
     },
     foot: 'For any finite union-closed family of finite sets containing a nonempty member, the paper guarantees some element occurs in more than 38.5000001% of the sets. Frankl’s open conjecture asks for at least 50%.',
   },
+  [coinId]: {
+    title: 'Making change with the fewest coins',
+    intro: 'Greedy takes the largest coin that fits, then repeats. Pick a value to use unlimited copies of that coin and every smaller one.',
+    start: { system: 9, prefix: 4, amount: 8 },
+    controls: state =>
+      choices('system', 'Coin system', state, [[9, '9 values'], [10, '10 values']]) +
+      `<div class="figure-field" role="group" aria-label="Largest available coin">
+        <span class="figure-label">Use values through <span data-display="prefix">${display('prefix', state)}</span></span>
+        <div class="figure-choices figure-prefix">${coinButtons(state)}</div>
+        <div class="figure-legend"><span><b class="figure-kept">+</b> Always optimal</span>
+          <span><b class="figure-miss">−</b> Can fail</span></div>
+      </div>` +
+      `<div class="figure-field figure-amount">
+        <button type="button" data-nudge="-1" aria-label="Decrease amount by one">−</button>
+        ${slider('amount', 'Amount to pay', state, 1, coinLimit)}
+        <button type="button" data-nudge="1" aria-label="Increase amount by one">+</button>
+      </div>`,
+    read(state) {
+      const { amount, prefix, system } = state
+      const { greedy, optimal, firstFailure } = coinChange(state)
+      const extra = greedy.length - optimal.length
+      if (prefix === system) {
+        const detail = system === 9 ? 'Adding 16 ends the run of five failing prefixes.' :
+          'For this pattern the smallest possible last value is 47.'
+        return `<p><strong class="figure-kept">Greedy works for every amount.</strong> ${detail}</p>`
+      }
+      const verdict = extra ? `Greedy uses ${extra} extra coin${extra === 1 ? '' : 's'}.` :
+        `Greedy is optimal for ${amount}.`
+      const detail = firstFailure === null ? 'This prefix works for every amount.' :
+        firstFailure === amount ? `${amount} is the first failure for this prefix.` :
+          `This prefix first fails at ${firstFailure}.`
+      return `<p><strong class="figure-${extra ? 'miss' : 'kept'}">${verdict}</strong> ${detail}</p>`
+    },
+    step: coinStep,
+    foot: 'Each sign describes the prefix ending at that value. The Kozen–Zaks bound puts the first failure, if any, below the sum of the two largest values. These examples illustrate an AI-reviewed preprint with no proof-assistant verification or human peer review.',
+  },
 }
 
 export const figureIds = Object.freeze(Object.keys(examples))
@@ -141,19 +178,23 @@ function metric(name, value) {
 }
 
 function labelWithVariable(text) {
-  return text.replace(/ ([ntx])$/, ' <var>$1</var>')
+  return text.replace(/ ([ntxR])$/, ' <var>$1</var>')
 }
 
 function display(key, state) {
   if (key === 't') return state.t.toFixed(2)
   if (key === 'test') return `${state.test} / ${bellTests.length}`
+  if (key === 'prefix') return coinPrefixes(state.system)[state.prefix - 1].value
   return state[key]
 }
+
+const progress = (value, min, max) => `${100 * (value - min) / (max - min)}%`
 
 function slider(key, title, state, min, max, step = 1) {
   return `<label class="figure-field">
     <span class="figure-label"><span>${labelWithVariable(title)}</span> <span data-display="${key}">${display(key, state)}</span></span>
-    <input type="range" min="${min}" max="${max}" step="${step}" value="${state[key]}" data-range="${key}" aria-label="${title}">
+    <input type="range" min="${min}" max="${max}" step="${step}" value="${state[key]}" data-range="${key}" aria-label="${title}"
+      style="--progress:${progress(state[key], min, max)}">
   </label>`
 }
 
@@ -169,6 +210,35 @@ function choices(key, title, state, options) {
     ).join('')}</div></div>`
 }
 
+function coinButtons({ system, prefix }) {
+  return coinPrefixes(system).map(({ value, firstFailure }, i) => {
+    const description = firstFailure ? 'greedy can fail' : 'greedy is always optimal'
+    return `<button type="button" data-choice="prefix" data-value="${i + 1}" aria-pressed="${prefix === i + 1}"
+      aria-label="${value}, ${description}">
+      <span>${value}</span><b aria-hidden="true" class="figure-${firstFailure ? 'miss' : 'kept'}">${firstFailure ? '−' : '+'}</b>
+    </button>`
+  }).join('')
+}
+
+// Keep the amount fixed while repairing a failure. Then let the reader try
+// the earliest failure of the new prefix and continue through the pattern.
+function coinStep({ system, prefix, amount }) {
+  const rows = coinPrefixes(system)
+  const current = rows[prefix - 1]
+  if (current.greedy[amount].length > current.optimal[amount].length) {
+    const fix = rows.findIndex((r, i) => i >= prefix && r.greedy[amount].length === r.optimal[amount].length)
+    const value = rows[fix].value
+    return { prefix: fix + 1, amount, label: fix === prefix ? `Add the coin worth ${value}` : `Use values through ${value}` }
+  }
+  const next = rows.findIndex((r, i) => i >= prefix - 1 && r.firstFailure)
+  if (next < 0 && prefix < system) return { prefix: system, amount, label: `Use all ${system} values` }
+  const index = next < 0 ? rows.findIndex(r => r.firstFailure) : next
+  const failure = rows[index].firstFailure
+  const label = next < 0 ? 'Return to the first failure' :
+    index === prefix - 1 ? `Try making ${failure}` : 'Find the next failure'
+  return { prefix: index + 1, amount: failure, label }
+}
+
 export function renderThumbnail(id) {
   if (!Object.hasOwn(examples, id)) return ''
   return plot(id, examples[id].thumbnail ?? examples[id].start, true)
@@ -176,7 +246,7 @@ export function renderThumbnail(id) {
 
 export function renderFigure(id) {
   if (!Object.hasOwn(examples, id)) return ''
-  const { title, intro, start, controls, read, foot } = examples[id]
+  const { title, intro, start, controls, read, step, foot } = examples[id]
   return `<figure class="figure-lab" data-figure="${id}">
     <figcaption class="figure-caption"><h3>${title}</h3><p>${intro}</p></figcaption>
     <div class="figure-workspace">
@@ -184,6 +254,7 @@ export function renderFigure(id) {
       <div class="figure-pane">
         <fieldset class="figure-controls" aria-label="${title}" disabled>${controls(start)}</fieldset>
         <div class="figure-reading" aria-live="polite" aria-atomic="true">${read(start)}</div>
+        ${step ? `<button type="button" class="figure-advance script-only" disabled>${step(start).label}</button>` : ''}
       </div>
     </div>
     <p class="figure-foot">${foot}</p>
@@ -196,25 +267,41 @@ function activate(figure) {
   const { figure: id } = figure.dataset
   if (mounted.has(figure) || !Object.hasOwn(examples, id)) return
   mounted.add(figure)
-  const { start, read } = examples[id]
+  const { start, read, step } = examples[id]
   const state = { ...start }
   const play = figure.querySelector('[data-play]')
+  const advance = figure.querySelector('.figure-advance')
   const diagram = figure.querySelector('.figure-plot')
   const reading = figure.querySelector('.figure-reading')
   const controls = figure.querySelector('.figure-controls')
   const ranges = controls.querySelectorAll('[data-range]')
   const labels = controls.querySelectorAll('[data-display]')
-  const buttons = controls.querySelectorAll('[data-choice]')
   let timer
 
   function redraw() {
     diagram.innerHTML = plot(id, state)
     reading.innerHTML = read(state)
-    for (const input of ranges) input.value = state[input.dataset.range]
+    for (const input of ranges) {
+      input.value = state[input.dataset.range]
+      input.style.setProperty('--progress', progress(input.valueAsNumber, Number(input.min), Number(input.max)))
+    }
     for (const label of labels) label.textContent = display(label.dataset.display, state)
-    for (const button of buttons) {
+    for (const button of controls.querySelectorAll('[data-choice]')) {
       const { choice, value } = button.dataset
       button.setAttribute('aria-pressed', pressed(state, choice, value))
+    }
+    if (advance) {
+      advance.textContent = step(state).label
+      for (const button of controls.querySelectorAll('[data-nudge]')) {
+        const next = state.amount + Number(button.dataset.nudge)
+        button.disabled = next < 1 || next > coinLimit
+      }
+      // Announce the actual payments along with the updated verdict, without
+      // moving keyboard focus back to the diagram after each adjustment.
+      const transcript = document.createElement('span')
+      transcript.className = 'figure-transcript'
+      transcript.textContent = ' ' + diagram.firstElementChild.getAttribute('aria-label')
+      reading.firstElementChild.append(transcript)
     }
     if (play) {
       play.textContent = timer ? 'Pause' : state.round === 4 ? 'Replay' : 'Play rounds'
@@ -230,7 +317,16 @@ function activate(figure) {
 
   function choose(key, value) {
     pause()
-    if (key === 'selected') {
+    if (key === 'system' && state.system === Number(value)) return
+    if (advance) figure.toggleAttribute('data-coin-turn', key !== 'amount')
+    if (key === 'system') {
+      state.system = Number(value)
+      const rows = coinPrefixes(state.system)
+      const first = rows.findIndex(row => row.firstFailure)
+      state.prefix = first + 1
+      state.amount = rows[first].firstFailure
+      controls.querySelector('.figure-prefix').innerHTML = coinButtons(state)
+    } else if (key === 'selected') {
       const s = Number(value)
       state.selected = state.selected.includes(s)
         ? state.selected.filter(i => i !== s)
@@ -245,9 +341,20 @@ function activate(figure) {
     if (target.dataset.range) choose(target.dataset.range, target.value)
   })
   controls.addEventListener('click', ({ target }) => {
-    const { choice, value } = target.dataset
-    if (choice) choose(choice, value)
+    const button = target.closest('[data-choice]')
+    if (button) choose(button.dataset.choice, button.dataset.value)
+    if (target.dataset.nudge) choose('amount', state.amount + Number(target.dataset.nudge))
   })
+  if (advance) {
+    advance.disabled = false
+    advance.addEventListener('click', () => {
+      const { prefix, amount } = step(state)
+      state.prefix = prefix
+      state.amount = amount
+      figure.setAttribute('data-coin-turn', '')
+      redraw()
+    })
+  }
   // Direct taps are optional shortcuts for the labelled keyboard controls.
   diagram.addEventListener('click', ({ target }) => {
     const cell = target.closest('[data-test], [data-set]')

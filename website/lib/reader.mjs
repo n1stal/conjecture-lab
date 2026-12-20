@@ -72,12 +72,12 @@ function engraving(area) {
   const svg = `<svg class="reader-engraving" viewBox="-270 -230 540 460" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="plate-rim" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="#8d6543"/><stop offset=".18" stop-color="#bd8554"/>
-        <stop offset=".42" stop-color="#79512f"/><stop offset=".67" stop-color="#c79662"/>
-        <stop offset=".84" stop-color="#ffe7bd"/><stop offset="1" stop-color="#fff3de"/>
+        <stop stop-color="#98a9ba"/><stop offset=".18" stop-color="#2e5692"/>
+        <stop offset=".42" stop-color="#a8bdd9"/><stop offset=".67" stop-color="#496baa"/>
+        <stop offset=".84" stop-color="#143573"/><stop offset="1" stop-color="#131f3e"/>
       </linearGradient>
       <linearGradient id="plate-body" x1="0" y1="0" x2=".12" y2="1">
-        <stop stop-color="#1b110d"/><stop offset=".58" stop-color="#0b0c0e"/><stop offset="1" stop-color="#382e26"/>
+        <stop stop-color="#f3f1ea"/><stop offset=".58" stop-color="#f9f8f3"/><stop offset="1" stop-color="#bed2e3"/>
       </linearGradient>
     </defs>
     <g fill="url(#plate-body)" fill-opacity=".64" stroke="url(#plate-rim)">

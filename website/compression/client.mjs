@@ -117,7 +117,9 @@ function mountRibbon(figure, compare) {
   }
 
   function sizeCanvas() {
-    const w = Math.round(Math.min(1250, canvas.clientWidth * Math.max(1.5, devicePixelRatio)))
+    // More than two samples per CSS pixel costs frames on high-density phones.
+    const density = Math.max(1.5, Math.min(2, devicePixelRatio))
+    const w = Math.min(960, Math.round(canvas.clientWidth * density))
     if (w && canvas.width !== w) {
       canvas.width = canvas.height = w
       schedule()
