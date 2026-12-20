@@ -25,11 +25,11 @@ const examples = {
       ]
       const duration = rounds.length - 1
       const required = radius + k - 1
-      return `<p>${steps[round - 1]}</p>
+      return `<p><span class="figure-transcript">Round ${round}, ${rounds[round - 1].length} messages. </span>${steps[round - 1]}</p>
         <div class="figure-metrics">${metric('Vertices', 6 * k)}${metric('Radius', radius)}</div>
         <div class="figure-equation">${k} × ${duration} = ${k * duration} ${k * duration < required ? '&lt;' : '='} ${required}</div>`
     },
-    foot: 'Turau proposed that the number of sources times the flooding time must be at least the radius plus the number of sources minus one. Here the two sides tie at three sources. From four onward, three rounds beat that bound.',
+    foot: 'For connected graphs with an odd cycle, Turau proposed that the number of sources times the flooding time must be at least the radius plus the number of sources minus one. Here the two sides tie at three sources. From four onward, three rounds beat that bound.',
   },
   [bellId]: {
     title: 'Forty-two tests of entanglement',
@@ -74,7 +74,7 @@ const examples = {
     thumbnail: { n: 4, level: 1 },
     controls: state =>
       slider('n', 'Degree n', state, 2, 8) +
-      choices('level', 'Root spacing', state, [[2, 'Closer'], [1, 'Touching'], [0.5, 'Apart']]),
+      choices('level', 'Lobes', state, [[2, 'Merged'], [1, 'Touching'], [0.5, 'Apart']]),
     read({ n, level }) {
       const { bound, right } = chebyshev(n, level)
       const explanation = level === 1

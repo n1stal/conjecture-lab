@@ -6,7 +6,7 @@ const scenes = [
   ['0:07','In a pattern? Or in a single exception?',
     'One red dot emerges from a field of blue dots. Threads stretch between a set of pins. A river branches into channels.'],
   ['0:12','Four sources. Three rounds. One counterexample.',
-    'Four vertices send messages across a 24-vertex network. After the third round, the network falls silent. Its radius is ten. Turau’s conjecture requires a product of at least 13, but four times three is only 12.',
+    'Four vertices send messages across a 24-vertex network. After the third round, the network falls silent. Its radius is ten. Turau’s conjecture requires sources × rounds ≥ radius + sources − 1. Here 4 × 3 = 12 falls short of 10 + 4 − 1 = 13.',
     'amnesiac-flooding','Replay the broadcast'],
   ['0:16','The Bell game. 41 of 42 with classical play. 42 of 42 with entanglement.',
     'A prism splits a beam of light. In a grid of 42 tests, one open circle marks the only test missed by the classical strategy. It fills in as the display switches to the quantum strategy.',

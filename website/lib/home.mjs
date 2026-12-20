@@ -8,7 +8,7 @@ const studies = [
   {
     key:'klr-subunit-area-exact-leading', anchor:'roots', shape:3,
     heading:'The area around a polynomial’s roots',
-    lead:'The petals on the cover trace curves around the roots of a polynomial. How little area can they enclose? As the number of roots grows, the answer follows a precise law.',
+    lead:'Place points in the closed unit disk. Shade the region where the product of the distances to those points falls below a fixed number between zero and one. How small can that region be?',
     model:'Ten roots of unity',
     description:'Each dot is a root of z¹⁰ − 1. Looking down on the petals reveals four level curves of |z¹⁰ − 1|, each at a different height.',
     action:'Change the roots',

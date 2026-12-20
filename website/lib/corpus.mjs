@@ -30,7 +30,7 @@ function revisionOfCheckout() {
 // Only highlight already released selections. Order is an editorial judgement,
 // independent of registry status. No metric counts these as new conjecture solves.
 const highlights = {
-  'outcome-equality-bell-facet': 'A single facet reaches the no-signalling ceiling in both the projected and full local polytopes, refuting a proposed universal gap.',
+  'outcome-equality-bell-facet': 'A quantum strategy reaches the no-signalling ceiling for an inequality that defines a facet of both the projected and full local polytopes.',
   'quantum-mass-production': 'A polynomial bound holds for every known pure state. Extra workspace makes no difference to the optimal asymptotic cost per copy.',
   'song-chen-witness-rigidity': 'The proof answers two related conjectures by tying equality in a spectral bound to the geometry of the antisymmetric subspace.',
   'hare-sidorov-pisot': 'The result covers all three ranges in the original conjecture and supplies a matching example for each one.',

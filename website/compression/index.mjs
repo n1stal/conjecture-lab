@@ -272,7 +272,7 @@ export function renderStudy(siteRevision = 'main') {
         </div>
         ${frontispiece()}
         <div class="hp-intro">
-          <p class="hp-lead">Shrinking both copies of the neural model in Riley Leff’s Brainfreeze saved ${number(trials[0].saved)} bytes. The compressor then wrote ${number(last.extra)} extra bytes for the first 2.7 MB of its Wikipedia redirect block.</p>
+          <p class="hp-lead">The smaller neural model would save ${number(trials[0].saved)} bytes across the two copies stored by Riley Leff’s Brainfreeze. The compressor then wrote ${number(last.extra)} extra bytes for the first 2.7 MB of its Wikipedia redirect block.</p>
           <p class="hp-credit">Jaime Nistal with OpenAI Codex <span aria-hidden="true">/</span> <strong>Closed without a full run</strong></p>
         </div>
       </div>
