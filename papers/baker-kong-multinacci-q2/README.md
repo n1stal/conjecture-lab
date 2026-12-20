@@ -1,6 +1,6 @@
 # Full-dimensional sets with no simply normal expansion in multinacci bases
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Exact finite control](check.js)
+[aiXiv:2612.07836](https://aixiv.online/abs/2612.07836) · [PDF](paper.pdf) · [LaTeX](paper.tex) · [Exact finite control](check.js)
 
 **Result.** For every binary multinacci base of order at least three, the set of numbers with no simply normal expansion has Hausdorff dimension one in every interior open subinterval. This answers [Baker–Kong, §4, Question 2](https://arxiv.org/pdf/1707.01013#page=26) negatively; the stronger simultaneous theorem applies to all specified generalized multinacci systems, on one common full-dimensional set, with every coding fiber of positive symbolic Hausdorff dimension. Questions 1 and 3, and a classification for all real bases, are not claimed.
 
