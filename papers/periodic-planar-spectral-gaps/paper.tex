@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Spec}{\operatorname{spec}}\newcommand{\dist}{\operatorname{dist}}
+\title{Periodic planar spectral gaps and the optimal cell size near the upper edge}
+\author{Jaime Nistal}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each feasible degree $d=3,4,5$ and every $\xi\in[-d,d)$, we construct a connected planar periodic graph whose unit-weight adjacency spectrum stays a distance at least $c_d(d-\xi)$ from $\xi$. Its finite cyclic quotients are simple, connected, planar and $d$-regular for every sufficiently large covering degree $m$ (orders $mN$, where $N$ is the cell size). Near the upper edge, the necessary and sufficient order of the number of vertices per period is $(d-\xi)^{-1/2}$. The lower bound holds without planarity. The qualitative cubic result is due to Koll\'ar and Sarnak. The higher-degree extensions use a line graph, an exceptional quartic necklace and two planar quintic rooted decorations; the sharp edge law comes from decorated subdivisions and a connected double cover.
+\end{abstract}
+
+\section{The question}
+Koll\'ar and Sarnak proved that each point of $[-3,3)$ is missed by an open interval in the adjacency spectra of an unbounded family of connected planar cubic graphs \cite[Theorem~1]{KS}. They suggested investigating higher regularity, a research direction rather than a specific conjecture; see also \cite[Problem~1.1]{AG}. Mim obtained finite collections of expander families covering $[-d,d)$ for every $d\ge3$ \cite[Theorems~7.1 and 7.7]{Mim}. Expansion does not supply planar families of unbounded order at bounded degree. We impose planarity and one-dimensional periodicity, and ask also how much of a period is needed to place a gap close to the necessarily present energy $d$. This is a question about adjacency operators on combinatorial graphs; it is not the fixed-family maximal gap question in \cite{AG}.
+
+A strip here is a connected, locally finite simple graph with a free, cocompact $\Z$-action. Its cell size $N$ is the number of vertex orbits under the specified action. We denote the union of the spectra of its finite Hermitian phase matrices $A(\theta)$, $0\le\theta\le2\pi$, by $\Sigma$; it is compact. This is the spectrum of its periodic adjacency operator by Fourier transformation in the cell index. A cyclic quotient by $m\Z$ uses just the phases $2\pi j/m$; their union over $m$ is dense in $\Sigma$. All strips constructed below and their sufficiently large cyclic quotients admit planar embeddings.
+\begin{theorem}\label{main}
+For $d=3,4,5$ there exist $c_d,C_d>0$ such that for every $0<t\le2d$ there is a connected simple planar $d$-regular strip with
+\[
+ \dist(d-t,\Sigma)\ge c_dt,\qquad N\le C_dt^{-1/2}.
+\]
+All sufficiently large cyclic quotients are connected simple planar $d$-regular graphs of unbounded order and obey the same gap. Conversely, for any connected $d$-regular strip, even without planarity, if $d-t\notin\Sigma$ then $N> t^{-1/2}$.
+\end{theorem}
+The constants are independent of $t$, but \emph{the strip is allowed to depend on $t$}. Since $d\in\Sigma$, the order $t$ for the distance cannot be improved. For finite simple connected planar regular graphs, Euler excludes $d\ge6$ and unbounded connected $2$-regular graphs are cycles with limiting spectrum $[-2,2]$.
+
+\section{Periodic seeds}
+Given a finite connected simple plane graph $F$ with a nonseparating edge $ab$, delete $ab$ and join $b$ in cell $j$ to $a$ in cell $j+1$. The endpoints are cofacial after deletion. Place cut copies in disks in a row (or on a circle) with the two exposed ends on the boundary; the added edges can be drawn disjointly. This constructs a planar strip and planar cyclic quotients. The phase matrix is the adjacency of $F$ with $ab$ carrying the conjugate weights $e^{\pm i\theta}$. If $p_+,p_-$ are the characteristic polynomials at phases $0,\pi$, then
+\[
+ \det(xI-A(\theta))=\tfrac{1+\cos\theta}{2}p_+(x)+\tfrac{1-\cos\theta}{2}p_-(x).
+\]
+Indeed the determinant has Laurent degree at most one in the phase and is invariant under replacing it by its inverse. Thus equal strict signs of the endpoint polynomials certify a gap.
+
+For cubic graphs we recall the qualitative result from \cite[\S\S2,4.3]{KS}; the following independent rational certificate fixes the precise periodic seeds in this proof. Number the $k$-prism by rings $0,\dots,k-1$ and $k,\dots,2k-1$ with matching equal ring indices. A truncation at vertex $v$ replaces it by the triangle on $v,n,n+1$ ($n$ the old order), attaching these three vertices respectively to the old neighbors in increasing order. Each operation is planar. The seeds $P_0,P_1,P_2$ are as follows:
+\begin{center}\begin{tabular}{cclc}\toprule
+seed&initial&successive truncations&cut edge\\\midrule
+$P_0$&6-prism&11, 8, 12&$(5,11)$\\
+$P_1$&7-prism&0&$(7,15)$\\
+$P_2$&$K_4$ (vertices $0,1,2,3$)&1, 0&$(2,3)$\\\bottomrule
+\end{tabular}\end{center}
+For the successive closed intervals whose endpoints, in hundredths, are
+\[
+ -300,-244,-189,-176,-148,-103,-51,17,34,36,68,97,105,148,191,265,
+\]
+the endpoint polynomials have the same strict sign throughout for the respective seeds
+\[
+ 2,1,2,0,1,0,2,0,1,0,2,0,1,0,2 .
+\]
+This finite statement can be checked by taking the two characteristic polynomials, testing their signs at the left endpoint, checking they do not vanish at either endpoint, and using Sturm's rule for absence of interior roots. The exact companion script performs these tests. The seeds remain connected after deletion: the original graphs are bridgeless and triangle truncation preserves this property.
+
+To reach $(2.65,3)$ one may use the triangle substitution of \cite{KS}. Replace each cubic vertex by a triangle, joining the corresponding ports along old edges. For $x\notin\{0,-2\}$, any new eigenvalue $x$ gives an old eigenvalue $f(x)=x^2-x-3$. Indeed the substituted graph is the line graph of the subdivision of the base. If $B$ is the unsigned base incidence matrix, the vertex-side incidence product of its subdivision is
+$\left(\begin{smallmatrix}3I&B\\B^*&2I\end{smallmatrix}\right)$.
+The edge-side product minus $2I$ is the substituted adjacency, and $BB^*=3I+A$. Eliminating the second block gives the claim, first on finite quotients and then, by density, for the bands away from the exceptional values. Starting at $x\in(2.65,3)$, while in this interval the iterates decrease strictly with $f(x)>1$; they must enter $[1,2.65]$, since there is no fixed point in $[2.65,x]$. A gap at the last iterate pulls back through finitely many substitutions. The operations preserve planarity in every quotient, periodicity and simplicity. This proves pointwise gappability for degree three.
+
+\section{Degrees four and five}
+If $X$ is a planar cubic graph its line graph $L(X)$ is a simple planar quartic graph: inside each vertex disk draw the triangle on the incident edges. The incidence identities give
+$\Spec A_{L(X)}=(1+\Spec A_X)\cup\{-2\}$ as sets (for a missing shifted zero singular value the same $-2$ is supplied by the edge nullspace). The construction commutes with cyclic passage. All $\xi\in[-4,4)$ except $-2$ are therefore gappable: below $-2$ use the uniform spectral lower bound; above it shift the cubic target and stay clear of $-2$.
+
+For $-2$ take the belt of the 7-antiprism with vertices $a_j,b_j$ modulo 7, a cycle on each level, and additional edges $a_jb_j,a_jb_{j-1}$. Cut $a_0b_0$ and use the necklace. At $-2$ the endpoint determinants are 12 and 16. In fact both are nonzero and positive throughout $[-21/10,-19/10]$ by the same Sturm test. As a control, the analogous 5-antiprism cut at $a_0a_1$ gives 12 and $-4$, so there is a phase with $-2$ in its spectrum.
+
+For the next degree, take a simple planar 5-regular graph $F$ with a nonseparating edge $uv$. In two copies of $F-uv$ join all four exposed ends to a common new root $r$. The rooted graph $H$ is connected and planar, $r$ has degree four and all other vertices have degree five: each old pair of ends is cofacial and its copy can meet the other only at $r$. Attach one copy of $H$ to every vertex $v$ of a planar quartic strip by the edge $vr$. This is a simple planar quintic strip; do the same in each cyclic quotient. Put
+\[
+ D=\det(xI-A_H),\quad E=\det(xI-A_{H-r}),\quad R=x-E/D,\qquad
+ B=D((x-4)D-E).
+\]
+At points with $D\ne0$, Schur complementation identifies occurrence of $x$ in any decorated phase with occurrence of $R(x)$ in the corresponding base phase. The decoration need not be three-connected and indeed has a bridge at each base vertex.
+
+Use $F_1$ the icosahedron, explicitly the 5-antiprism capped by one vertex on each ring, cutting two consecutive vertices of the first ring. For $F_2$ use the snub of the square pyramid. Give its faces oriented boundaries $(0,1,2,3)$ and $(i+1,i,4)$ for $i$ modulo four. Its darts are oriented sides; let $S$ take a dart to its successor in its face and $J$ reverse its orientation. On darts insert the undirected pairs $\{h,Sh\},\{h,SJh\},\{h,Jh\}$. In the vertex--face corner drawing the first two types run around faces and original vertices, and the last draws one diagonal in each remaining quadrilateral. This yields a simple planar 5-regular graph. Cut the pair of the first and second darts in the square face. Both chosen edges lie on a cycle.
+
+The two resulting monic integer polynomials $B_1,B_2$ have degrees 51 and 67, and
+\[
+ \gcd_{\mathbb F_{101}[x]}(\overline B_1,\overline B_2)=x-5.
+\]
+For a reproducible certificate, the companion computes the two required determinants by Gaussian elimination modulo 101 at integer arguments $0,\ldots,\deg B_i$, reconstructs each polynomial by finite differences, and applies Euclid. A rational common monic divisor is integral and its degree cannot drop modulo 101. Moreover $(5I-A_H)\mathbf1=e_r$, and the connected deficient graph has spectral radius $<5$ by strict Perron comparison (equivalently, the maximum principle). Thus $E(5)/D(5)=1$, so $B_1(5)=B_2(5)=0$ and the rational gcd is exactly $x-5$. For $\xi<5$ at least one gadget has $D(\xi)\ne0$ and $R(\xi)\ne4$. If $R(\xi)$ lies in $[-4,4)$ choose a quartic base gapping it; outside $[-4,4]$ every quartic base misses a neighborhood. By continuity of $R$ this gives a uniform gap around $\xi$. This proves qualitative pointwise gappability in degree five as well.
+
+\section{How small can a cell be?}
+\begin{lemma}\label{tuning}
+For all small $t>0$ there is a planar cubic strip, with the same planarity properties for its quotients, gapping an interval centered at $3-t$ of radius $ct$, with $O(t^{-1/2})$ vertices per period.
+\end{lemma}
+\begin{proof}
+Fix a cubic strip $X$ missing a whole neighborhood of zero, for instance $P_2$ above. Replace every edge by a path of $k$ edges. At each new bivalent vertex attach by one edge a fresh graph $J$ obtained by subdividing an edge of $K_4$ once, using its new degree-two vertex $r$ as the port. All degrees become three and the local disk construction preserves planarity. If $X$ has $N_0$ vertices per cell, the new cell has $N_0+6(k-1)3N_0/2$ vertices.
+
+Let $h(x)=\langle e_r,(xI-A_J)^{-1}e_r\rangle$, $y(x)=x-h(x)$. Near $3$ the resolvent exists, since the finite connected graph $J$ has an unsaturated row; $(3I-A_J)\mathbf1=e_r$. Thus $h(3)=1$, $h'(3)=-\|(3I-A_J)^{-1}e_r\|^2=-5$. Writing $x=3-s$, $s>0$ small, we have
+\[
+ y(3-s)=2-6s+O(s^2)=2\cos\theta(s),
+ \qquad \theta(s)=\sqrt{6s}\,(1+O(s)).
+\]
+After eliminating the rooted copies the internal path values satisfy $v_{j-1}+v_{j+1}=2\cos\theta\,v_j$. If $\sin(k\theta)\ne0$, the first neighbor along a path with endpoints $a,b$ is
+$\{\sin((k-1)\theta)a+\sin(\theta)b\}/\sin(k\theta)$. The eigenvalue equation at an old vertex therefore reduces to the old adjacency at the energy
+\[
+ \Phi_k(x)
+ =3\cos(k\theta)+(x-3\cos\theta)\frac{\sin(k\theta)}{\sin\theta}.
+\]
+Vanishing of all old vertex values would imply vanishing on all paths and, by the resolvent, on all attachments. This argument works on finite quotients or with a phase on the end of each path.
+
+Take $k$ to be the nearest integer to $\pi/(2\theta(t))$. For $s=ut$, $u\in[1-\eta,1+\eta]$, we have $k\theta(ut)\to(\pi/2)\sqrt{u}$ uniformly as $t\downarrow0$, while $(x-3\cos\theta)/\sin\theta=O(\sqrt{t})$ uniformly there. Consequently $\Phi_k(3-ut)\to 3\cos((\pi/2)\sqrt{u})$ uniformly on that interval for any fixed $0<\eta<1$. Choose $\eta$ so small that this limiting image lies strictly inside the base gap and $\sin((\pi/2)\sqrt u)$ stays away from zero. The same holds for small enough $t$, giving the claimed relative gap; $k=O(t^{-1/2})$.
+\end{proof}
+
+Near 4 the quartic line-graph transfer shifts the energy and multiplies the cell size by $3/2$; the flat level is far away. Near 5 fix the smaller quintic gadget. Its transfer has $R(5)=4$ and $R'(5)=1+\|(5I-A_H)^{-1}e_r\|^2=1+|H|=26$. In particular $4-R(5-t)\asymp t$, $R'$ is bounded above locally, and for all small $t$ one can pull the quartic relative gap back to a relative gap at $5-t$. More explicitly, if the quartic radius is $c(4-R(5-t))$ and $|R'|\le M$ locally, a radius of $c(4-R(5-t))/(2M)$ suffices for small $t$. Cell size grows by just $1+|H|=26$. On each remaining compact set of targets below the top, pointwise gappability supplies a finite cover by open intervals using half the available positive radii. Its minimum half-radius is positive and its maximum cell size finite. Changing $c_d,C_d$ gives the uniform bounds for all $t\in(0,2d]$.
+
+For the converse we include an elementary version of a classical connectivity bound. The double cyclic quotient of a connected strip is connected and has $2N$ vertices, even if it is a multigraph. Its antisymmetric functions are exactly the phase-$\pi$ fiber. Pick a unit phase vector $u$, and choose an orbit $i$ with $|u_i|\ge N^{-1/2}$. Lift it with values $u_i$ and $-u_i$ on the two sheets. Join these two lifts by a simple path of length at most $2N-1$. Write $Q=\langle u,(dI-A(\pi))u\rangle$. The sum of squared edge differences on the entire double cover is $2Q$. Telescoping along the path and Cauchy--Schwarz give
+\[
+  4/N\le4|u_i|^2\le(2N-1)\,2Q.
+\]
+Thus $\lambda_{\max}(A(\pi))\le d-2/[N(2N-1)]<d-N^{-2}$. The continuous top eigenvalue equals $d$ at phase zero, so the entire interval $[d-N^{-2},d]$ belongs to $\Sigma$. This proves the claimed lower bound and Theorem~\ref{main}. In fact Fiedler's algebraic connectivity inequality \cite[\S4.3]{Fiedler} gives the stronger first-band width $2(1-\cos(\pi/(2N)))$ as a lower bound: discard loops and merge parallel edges in the connected double cover, which can only decrease its Laplacian quadratic form. Its antisymmetric vectors are orthogonal to constants. Thus the lower order alone is classical; the matching construction at prescribed relative gap width is the point here. In particular no fixed finite collection of connected periodic strips suffices up to $d$, in contrast to Mim's expander setting.
+
+\paragraph{Scope and reproducibility.} All edges carry unit weight. The graphs are not asserted to be polyhedral, expanders or models for a particular material. The lower bound is only about a unit cell for a connected periodic graph, not the order of an isolated finite graph missing an eigenvalue. The accompanying Python/SymPy checker verifies the exact finite seed calculations; no numerical band plots or claims about all-order maximal gap lengths enter the proof. Graph decoration and periodic band estimates more generally precede this work \cite{AS,KoS,Bands}. In the weighted setting, Khrabustovskyi and Muranova \cite{KM} prescribe exact gap endpoints on a periodic brush by varying its weights; here the graph must be regular and all weights are fixed. This work involved substantial AI assistance in constructing proofs and certificates, drafting, and independent computational checking. Those checks are not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{KS} A.~J. Koll\'ar and P.~Sarnak, \emph{Gap sets for the spectra of cubic graphs}, Commun.\ Amer.\ Math.\ Soc.\ 1 (2021), \href{https://arxiv.org/abs/2005.05379}{arXiv:2005.05379}.
+\bibitem{AG} M.~Abdi and E.~Ghorbani, \emph{Gap sets for the spectra of regular graphs with minimum spectral gap}, Discrete Math.\ 346 (2023), 113136, \href{https://arxiv.org/abs/2106.13129}{arXiv:2106.13129}.
+\bibitem{Mim} M.~Mim, \emph{Gap sets for the spectra of regular graphs and expanders}, preprint (2026), \href{https://arxiv.org/abs/2612.17153}{arXiv:2612.17153}.
+\bibitem{AS} J.~H. Schenker and M.~Aizenman, \emph{The creation of spectral gaps by graph decoration}, Lett.\ Math.\ Phys.\ 53 (2000), \href{https://arxiv.org/abs/math-ph/0008013}{arXiv:math-ph/0008013}.
+\bibitem{KoS} E.~Korotyaev and N.~Saburova, \emph{Effective masses for Laplacians on periodic graphs}, J.\ Math.\ Anal.\ Appl.\ 436 (2016), 104--130, \href{https://arxiv.org/abs/1502.02989}{arXiv:1502.02989}.
+\bibitem{Fiedler} M.~Fiedler, \emph{Algebraic connectivity of graphs}, Czechoslovak Math.\ J.\ 23 (1973), 298--305, \href{https://dml.cz/handle/10338.dmlcz/101168}{DML-CZ}.
+\bibitem{Bands} E.~Korotyaev and N.~Saburova, \emph{Spectral estimates for Schr\"odinger operators on periodic discrete graphs}, \href{https://arxiv.org/abs/1705.05336}{arXiv:1705.05336}.
+\bibitem{KM} A.~Khrabustovskyi and A.~Muranova, \emph{Periodic discrete graphs with prescribed spectrum}, preprint (2026), \href{https://arxiv.org/abs/2606.06398}{arXiv:2606.06398}.
+\end{thebibliography}
+\end{document}

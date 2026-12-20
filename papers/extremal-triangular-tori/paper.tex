@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage{verbatim}
+\begin{filecontents*}{torus-check.py}
+"""Independent exact finite audit. Python >=3.9, standard library only."""
+import math
+from fractions import Fraction as F
+from functools import lru_cache
+from collections import defaultdict, Counter
+
+def atan(d):
+    u=sum(F((-1)**k,(2*k+1)*d**(2*k+1)) for k in range(16))
+    return u,u+F(1,33*d**33)
+l,h=atan(5);L,H=atan(239)
+pi0=F(3141592653589793,10**15); error=F(1,10**14)
+assert pi0-error < 16*l-4*H <= 16*h-4*L < pi0+error
+D=10**11
+assert 2*D*(error+F(2**26,math.factorial(26)))<1
+def cos2(n,k):
+    k=min(k,n-k); neg=4*k>n
+    t=F(n-2*k, n) if neg else F(2*k,n)
+    # x <= pi/2. Error from pi0 bounded by error; Taylor remainder deg 25.
+    u=(t*pi0)**2
+    z=F(1)
+    for j in range(12,0,-1):z=1-u*z/((2*j)*(2*j-1))
+    w=(1-2*neg)*2*D*z
+    return w.numerator//w.denominator  # error < 2 ticks
+S=((1,0),(0,1),(1,-1),(-1,0),(0,-1),(-1,1))
+def red(h,x,y):
+    a,b,c=h; d,r=divmod(y,c);return ((x-b*d)%a,r)
+def cyc(n):
+    q=[-1]+[0]*(n-1)+[1]
+    for j in range(1,n):
+        if n%j==0:
+            b=polys[j]; u=[0]*(len(q)-len(b)+1)
+            for k in reversed(range(len(u))):
+                u[k]=q[k+len(b)-1]
+                for i,x in enumerate(b):q[k+i]-=u[k]*x
+            assert not any(q);q=u
+    return q
+polys={}
+for n in range(1,201):polys[n]=cyc(n)
+def alg(n,i,j):
+    q=[0]*n;b=polys[n]
+    for v in (i,j,i-j):q[v%n]+=1;q[-v%n]+=1
+    for k in range(n-len(b),-1,-1):
+        m=q[k+len(b)-1]
+        for t,x in enumerate(b):q[k+t]-=m*x
+    return tuple(q[:len(b)-1])
+def orbit(x,y):
+    out=set()
+    for _ in range(6):
+        out.add((x,y));out.add((y,x));x,y=-y,x+y
+    return out
+def rot(x,y,k,flip):
+    if flip:x,y=y,x
+    for _ in range(k):x,y=-y,x+y
+    return x,y
+def equiv(h,t):
+    # Check index-equal inclusions under a tiling symmetry.
+    a,b,c=h
+    return any(red(t,*rot(a,0,k,f))==(0,0) and red(t,*rot(b,c,k,f))==(0,0)
+               for k in range(6) for f in (0,1))
+def walks(h,m):
+    st={(0,0):1}
+    for _ in range(m):
+        nex=defaultdict(int)
+        for (x,y),z in st.items():
+            for i,j in S:nex[red(h,x+i,y+j)]+=z
+        st=nex
+    return st[0,0]
+def equals(cands,n):
+    # Intervals whose score can equal the winner must all represent
+    # precisely the same algebraic integer; there are no unresolved comparisons.
+    v=max(z[0] for z in cands)
+    w=[z for z in cands if z[0]>=v-12]
+    assert len({alg(n,*ij) for _,_,_,pairs in w for ij in pairs})==1
+    reps=[]
+    for z in w:
+        if not any(equiv(z[1],t[1]) for t in reps):reps.append(z)
+    assert len({tuple(walks(z[1],k) for k in (3,4)) for z in reps})==len(reps)
+    return reps
+expected={13:[(13,3,1)],16:[(4,0,4)],19:[(19,7,1)],20:[(4,1,5)],
+    24:[(4,3,6)],31:[(31,5,1)],15:[None,(5,1,3)],18:[None,(6,1,3)],
+    25:[None,(5,0,5),(25,3,1)],28:[None,(14,4,2)]}
+min12=(10*D,None);min23=(10*D,None);tot=0;rec52=None
+for n in range(7,201):
+    cos=[cos2(n,k) for k in range(n)]
+    # Characters enumerated as an annihilator directly on the full n*n root grid.
+    cands=[]
+    for a in range(1,n+1):
+        if n%a:continue
+        c=n//a
+        for b in range(a):
+            h=(a,b,c)
+            if len({red(h,x,y) for x,y in S}|{(0,0)})!=7:continue
+            tot+=1
+            types=tuple(any(red(h,x,y)==(0,0) for x,y in orbit(u,1)) for u in (2,3))
+            pairs=[(i,j) for i in range(0,n,c) for j in range(n) if (b*i+c*j)%n==0]
+            assert len(pairs)==n
+            data=[cos[i]+cos[j]+cos[(i-j)%n] for i,j in pairs];v=min(data)
+            # Collect every candidate attaining the exact least eigenvalue.
+            short=[p for p,t in zip(pairs,data) if t<=v+12]
+            cands.append((v,h,types,short))
+    if n<=31:
+        top=equals(cands,n); want=expected.get(n,[None])
+        assert len(want)==len(top)
+        for z in top:
+            assert any((z[2][0] if t is None else equiv(z[1],t)) for t in want)
+    if n>=32:
+        cubes=[z for z in cands if z[2][0]];oth=[z for z in cands if not z[2][0]]
+        d=min(t[0] for t in cubes)-max(t[0] for t in oth)-12
+        assert d>0;min12=min(min12,(d,n))
+    if n==52:
+        w=equals([z for z in cands if not z[2][0]],n)
+        assert len(w)==2
+        assert sum(z[2][1] for z in w)==1
+        assert any(equiv(z[1],(26,6,2)) for z in w if not z[2][1])
+        rec52=[(z[1],walks(z[1],4)) for z in w]
+    if n>=53:
+        dset=[z for z in cands if z[2][1]];oth=[z for z in cands if not any(z[2])]
+        assert all(not z[2][0] for z in dset)
+        d=min(t[0] for t in dset)-max(t[0] for t in oth)-12
+        assert d>0; min23=min(min23,(d,n))
+print('All n=7..200 passed, simple lattice presentations:',tot)
+print('Minimum certified margins (1e-11 units; n)',min12,min23)
+print('At 52: nonisomorphic co-runners, HNF and rooted four-walks',rec52)
+p=lambda j:16*j**4+8*j**3*10**4-16*j**2*10**8-4*j*10**12+2*10**16
+v,j=min((p(j),j) for j in range(-10000,10001))
+assert (v,j)==(-27321967171646064,-8681)
+assert F(v,10**16)-F(136,20000**2)>F(-11,4)
+print('Runner quartic minimum',v,'/10^16 at grid index',j,'with error <=136/20000^2')
+\end{filecontents*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Cay}{\operatorname{Cay}}
+\title{The first two extremal triangular tori and a sharp spectral band at sublinear genus}
+\author{Jaime Nistal}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which connected simple six-regular toroidal graph of a given order has the largest bottom adjacency eigenvalue? For every $n\ge32$ the unique answer is the cube of the cycle; for $n\ge53$ the unique runner-up has cyclic steps $\pm1,\pm3,\pm4$. Both thresholds are sharp. More generally, windows about every point of $[-(34+14\sqrt7)/27,6]$ contain a positive fraction of the spectrum in any sequence of connected simple six-regular graphs of sublinear Euler genus. We give an explicit lower bound on this fraction; the interval cannot be enlarged. The old continuous extremum for three-term Newman polynomials is not a new constant here.
+\end{abstract}
+
+Write $\lambda(G)$ for the least eigenvalue of the ordinary unweighted adjacency matrix, with multiplicities in all counting statements. Put $C(n)=C_n^3$ and $D(n)=\Cay(\Z/n\Z,\{\pm1,\pm3,\pm4\})$ when the six steps are distinct and nonzero. Let
+\[
+ b_1=-\frac{34+14\sqrt{7}}{27},\qquad
+ b_2=\min_{-1\le x\le1}\{16x^4+8x^3-16x^2-4x+2\}.
+\]
+\begin{theorem}\label{top}
+Among connected simple six-regular graphs on the orientable torus, $C(n)$ uniquely maximizes $\lambda$ up to graph isomorphism for each $n\ge32$; it loses at $31$. After excluding its isomorphism class, $D(n)$ is the unique maximizer for $n\ge53$; there is a nonisomorphic tie at $52$. The respective optimal values tend to $b_1$ and $b_2$. The full list of exceptions to unique optimality of $C(n)$ is given below.
+\end{theorem}
+\begin{theorem}\label{density}
+Suppose $G_j$ are connected simple six-regular graphs, $n_j=|V(G_j)|\to\infty$, admitting embeddings on closed surfaces of Euler genus $h_j=o(n_j)$, orientable or not. Write $\mu_j$ for their normalized adjacency eigenvalue measures. For $\epsilon>0$ put $M=\lfloor16\pi/\epsilon\rfloor+1$. Then
+\[
+  \liminf_j\inf_{\xi\in[b_1,6]}\mu_j((\xi-\epsilon,\xi+\epsilon))\ \ge\ M^{-2}.
+\]
+For each $\epsilon>0$ there also exist $\gamma>0,N$ such that $h\le\gamma n$, $n\ge N$ implies the corresponding mass is at least $1/(2M^2)$ for every center. The band is sharp already on the orientable torus.
+\end{theorem}
+Altshuler classified regular maps on the torus \cite{A}. The continuous three-term extremal problem was treated by Campbell, Ferguson and Forcade \cite{CFF,G}; torus Fourier spectra and related honeycomb gaps appear in \cite{JS,K}. Plane and tube limits, and individual tube laws, occur in \cite{BB,BN}. In the closely related planar cubic setting, Koll\'ar and Wei's fullerene rigidity theorem likewise uses limits on nanotubes and convergence of spectral measures; see Sarnak's lecture and the joint Koll\'ar--Sarnak--Wei draft listed in \cite{KSW}. Our question compares all admissible simple graph quotients at the \emph{same finite order}, and asks which interval survives sparse topological defects. We do not identify this question with a named historical conjecture or a statement about interacting electrons.
+
+\section{Triangular quotients and their bands}
+Let $T=\Cay(\Z^2,S)$ where $S=\{\pm e_1,\pm e_2,\pm(e_1-e_2)\}$. Its graph norm is $\|(x,y)\|=\max(|x|,|y|,|x+y|)$. Every graph in Theorem~\ref{top} is $T/L$ for an index-$n$ lattice $L$. Indeed a minimum-genus embedding is cellular (one may cap the boundary of a regular neighborhood); genus zero is impossible by Euler's inequality. In genus one $E=3n$ forces all faces triangular: there is no loop, parallel pair or immediate reversal at a degree-one vertex. Gluing unit equilateral triangles gives a closed flat surface, its lift the regularly triangulated Euclidean plane. Orientation-preserving deck isometries act freely, hence by translations. Conversely the translation quotient gives a simple six-regular torus graph precisely when $L$ has no nonzero vector of norm at most two (compare differences in $S\cup\{0\}$).
+
+Use angles modulo $2\pi$. For a subgroup $H$ of translations let $K_H$ be its annihilator in $\T^2$. The Fourier symbol of adjacency is
+\[
+ F(u,v)=2\{\cos u+\cos v+\cos(u-v)\}=|1+e^{iu}+e^{iv}|^2-3.
+\]
+At a vertex of $T/H$, the spectral measure is the pushforward of Haar probability on $K_H$; in particular its support is $F(K_H)$. This follows by the Fourier transform on $\Z^2/H$, taking the delta function to the constant one.
+
+Take $H=\Z(p,q)$, in a symmetry sector $p\ge q\ge0$, with $m=p+q\ge3$, and set $s=\gcd(p,q)$, $(P,Q)=(p,q)/s$. The $s$ circles in $K_H$ have phase direction $(Q,-P)$. The identity circle reaches both $6$ and $-2$ at parameters $0$ and $\pi$, since $P,Q$ are not both even. Every other circle contains a point with $u=0$ if $Q>0$, or with $v=0$ if $Q=0$; there $F\ge-2$. Each circle maps to an interval, so their union is the interval $[\min F(K_H),6]$.
+
+Here are explicit upper tests for its left endpoint. Start at the Dirac zero $(2\pi/3,-2\pi/3)$ and change $u$ by at most $2\pi/(3p)$ to meet the constraint. Therefore
+\[
+ \min F(K_H)\le -3+4\sin^2(\pi/(3p))\le -3+4\pi^2/(9p^2),
+\]
+and the value is exactly $-3$ if $3\mid p-q$. The $(2,1)$ circle gives $2(\cos t+\cos2t+\cos3t)$; minimization of $8x^3+4x^2-4x-2$ gives $b_1$ at $x=(-1+\sqrt7)/6$. The $(3,1)$ circle gives the polynomial defining $b_2$, with $-2.733<b_2<-2.731<b_1$. For a rational certificate, the minimum on the grid $j/10^4$, $-10^4\le j\le10^4$, is $-27321967171646064/10^{16}$; the second derivative has absolute value $\le272$, so the possible unsampled drop is at most $136/20000^2$.
+
+For $p\le3$ other than the two distinguished cases, the only non-Dirac case is $(3,2)$: at $x=\cos t=7/10$, $2(T_2+T_3+T_5)(x)=-8868/3125$, where $T_k(\cos t)=\cos kt$. For $p=4$, $q=1,4$ are Dirac; $q=0$ permits $u=\pi/2$ and $F=-2\sqrt2$. For $q=2$ choose $(u,v)=(t,\pi-2t)$, $x=-4/5$, yielding $2(x-T_2(x)-T_3(x))=-2.864$. For $q=3$ take $x=4/5$ on the identity circle to get $2(T_3+T_4+T_7)(x)=-2.8031744$. For $p\ge5$ the Dirac estimate is $<-2.82$. Thus all cylinders contain $[b_1,6]$ in their bands. The plane itself has symbol range $[-3,6]$.
+
+\section{Effective finite extremizers}
+Choose a shortest nonzero $v=(p,q)$ of $L$, rotated and reflected into the sector above. It is primitive \emph{in $L$}; it need not be primitive in $\Z^2$. The lattice ball of radius $r=\lfloor(m-1)/2\rfloor$ injects, hence $1+3r(r+1)\le n$, giving $m\le1+\sqrt{4n/3}$. Extend $v$ to a basis $(v,w)$ of $L$. The equation supplied by $w$ has slope of absolute value $|\det(v,w)|/s=n/s$ along each circle and hence gives $n/s$ equispaced samples per circle. Taylor expansion at a true minimum on a circle, with angular displacement at most $\pi s/n$, yields
+\[
+ \lambda(T/L)\le \min F(K_{\Z v})+\pi^2(p^2+q^2+m^2)/n^2;
+\]
+the absolute second derivative in the circle parameter is at most $2(P^2+Q^2+(P+Q)^2)$. A primitive ambient vector of type $(2,1)$ or $(3,1)$ in $L$ forces respectively $C(n)$ or $D(n)$, since $\Z^2/\Z v\simeq\Z$ with the differences giving steps $q,p,p+q$.
+
+For $n\ge200$ and a shortest vector not of either type, the preceding bound is $<-2.75$ in every case: for $p\le3$ use $-8868/3125+54\pi^2/200^2$; for $p=4$ use $-2.8031744+96\pi^2/200^2$; for $p=5,6$ use $-3+4\pi^2/(9p^2)+6p^2\pi^2/200^2$; otherwise use
+\[
+ -3+4\pi^2/(9\cdot49)+2\pi^2(1+\sqrt{4n/3})^2/n^2.
+\]
+The last expression decreases with $n$ and is $<-2.76$ at $200$. Also $\lambda(D(n))\ge b_2>-2.75$ and $\lambda(C(n))\ge b_1> -2.64$, whereas $\lambda(D(n))\le-1684/625+26\pi^2/n^2<-2.64$ by sampling its quartic at or near the minimum (testing $x=-9/10$ bounds that minimum). The two cyclic families have respectively 18 and 12 rooted closed three-walks for $n>12$. Their least eigenvalues converge to the continuous minima by equispaced sampling.
+
+\paragraph{Exact small-order check.}
+The accompanying Python certificate checks every index $7\le n\le200$. For each Hermite form $L=\langle(a,0),(b,c)\rangle$, $ac=n$, $0\le b<a$, discard it if $\{0\}\cup S$ has fewer than seven images. Its angles $(2\pi i/n,2\pi j/n)$ are precisely those with $ai=b i+c j=0\bmod n$. The certificate encloses double cosines with rational Taylor bounds after folding angles to $[0,\pi/2]$. Overlapping extremal intervals are tested for exact equality by reducing their Laurent sums at $\zeta_n$ modulo $\Phi_n$. Triangular dihedral equivalences are verified by equal-index lattice inclusion. Different co-winners are distinguished as abstract graphs by rooted closed-walk counts at lengths three and four; the graphs are vertex-transitive. This avoids assuming abstract graph isomorphism must preserve a chosen embedding.
+
+The table lists exactly the orders $n\ge7$ at which $C(n)$ is not the unique maximizer. Triples are $(a,b,c)$.
+\begin{center}\small
+\begin{tabular}{clcl}
+\toprule
+$n$&Maximizers&$n$&Maximizers\\\midrule
+13&$(13,3,1)$&15&$C(15),(5,1,3)$\\
+16&$(4,0,4)$&18&$C(18),(6,1,3)$\\
+19&$(19,7,1)$&20&$(4,1,5)$\\
+24&$(4,3,6)$&25&$C(25),(5,0,5),(25,3,1)$\\
+28&$C(28),(14,4,2)$&31&$(31,5,1)$\\\bottomrule
+\end{tabular}
+\end{center}
+For $32\le n\le200$ the certificate separates every lattice not of the cube type strictly below the cube. For $53\le n\le200$ it likewise separates all other lattices strictly below $D(n)$ after excluding cube types. At $52$, $(26,6,2)$ and $D(52)$ tie and have different fourth moments. This completes Theorem~\ref{top}.
+
+\section{Few handles or crosscaps}
+We prove Theorem~\ref{density}. Use cellular embeddings of Euler genus at most the specified bound: capping a regular neighborhood does not increase Euler genus. Euler's identity gives $\sum_f(|f|-3)=3h-6$, and the nontriangular faces have at most $12h-24$ vertex incidences since $k\le4(k-3)$ for $k\ge4$. For every fixed radius $R$, only $O_R(h)$ vertices see such a face. Along a subsequence take a uniform-vertex rooted local limit of the embedded maps, retaining incidence flags and side identifications rather than discarding possible orientation reversals. The finite-radius possibilities are finite at bounded degree (one may encode the map on its flags by the three local involutions). The limit is almost surely everywhere triangular, six-regular, simple and infinite. A finite connected component in the limit would be completely detected by a sufficiently large ball and hence would exhaust a connected finite approximant.
+
+Gluing equilateral triangles now gives a complete flat surface. Indeed a segment crossing a triangle may be replaced along its boundary at a uniformly bounded factor of its length (split at successive triangle crossings); bounded metric balls meet only finitely many vertices by local finiteness. Its simply connected complete flat cover is the Euclidean triangular tiling. The orientation-preserving deck subgroup acts by translations of rank at most one, since two independent translations already leave a finite graph. If the surface is nonorientable, choose a reversing deck isometry. It is a glide reflection with nonzero glide; its square is a nonzero translation along its axis. Thus every translation is parallel to that axis and all reversing elements, forming one coset, have that same axis. Its image in the quotient is a compact circle, intrinsically specified by the map. The set $S_0$ of vertices closest to it is nonempty and finite by discreteness and compactness.
+
+Such a limit has probability zero. Uniform roots obey the mass-transport identity: expected outgoing equals expected incoming mass for any nonnegative invariant transport. This is double counting on finite graphs; finite-radius transport passes to local limits, then a monotone-class argument gives the measurable identity \cite{AL}. On the event just described, every vertex sends $1/|S_0|$ to each vertex of $S_0$. This is an invariant measurable transport on embedded maps (the possible quotients of the countable tiling symmetry group in this classification are countably many, and individual rooted types are Borel). If the event had positive probability, the sent expectation would be finite and positive while the received expectation would be zero or infinite. Consequently almost every limit is the plane or a translation cylinder, not an infinite nonorientable quotient. This does not classify extrema on finite Klein bottles.
+
+The moments of $\mu_j$ are averages of rooted closed-walk counts. Hence they converge along this subsequence to those of the mixture of the root measures in the limit. The bounded spectral support $[-6,6]$ gives weak convergence. For any one of the limit character groups $K$ and any $\xi\in[b_1,6]$ choose $z\in K$ with $F(z)=\xi$. Partition $\T^2$ into $M^2$ half-open square boxes. A heaviest box carries at least $1/M^2$ Haar mass on $K$. Translating its intersection with $K$ by $z-y$, where $y$ is any point of the intersection, places that entire mass within angular sup-distance $2\pi/M$ of $z$. The Fourier symbol is $8$-Lipschitz in this metric. Thus the closed interval of radius $16\pi/M<\epsilon$ around $\xi$ has mass at least $M^{-2}$, uniformly in the plane or cylinder. The same holds for the mixture. Take a convergent subsequence of any proposed violating sequence of centers and use an open intermediate radius strictly between $16\pi/M$ and $\epsilon$; weak convergence proves the liminf. If the last finite assertion failed for all $(\gamma,N)=(1/j,j)$, the resulting sequence would contradict this liminf. Finally $\operatorname{spec}(C(n))\subseteq[b_1,6]$ in genus one and samples the whole interval in the limit.
+
+\paragraph{Disclosure and scope.} This paper was developed with AI assistance, including proof search, finite verification and independent AI audits. These are not human peer review or formal proof-assistant verification. No assertion of historical priority, physical realizability, or four- or five-regular counterpart is made here.
+
+\begin{thebibliography}{99}
+\bibitem{A} A. Altshuler, Construction and enumeration of regular maps on the torus, Discrete Math.\ (1973), \href{https://doi.org/10.1016/S0012-365X(73)80002-0}{publisher record}.
+\bibitem{CFF} D. Campbell, H. Ferguson and R. Forcade, Newman polynomials on $|z|=1$, Indiana Univ. Math. J.\ (1983), \href{https://doi.org/10.1512/iumj.1983.32.32037}{publisher record}.
+\bibitem{G} B. Goddard, Finite exponential series and Newman polynomials, Proc.\ Amer.\ Math.\ Soc.\ 116 (1992), 313--320.
+\bibitem{JS} P. E. John and H. Sachs, Spectra of toroidal graphs, Discrete Math., \href{https://www.sciencedirect.com/science/article/pii/S0012365X08004160}{publisher record}.
+\bibitem{K} M.-H. Kang, Toroidal fullerenes with the Cayley graph structures, Discrete Math.\ (2011), \href{https://arxiv.org/abs/0902.1706}{arXiv:0902.1706}.
+\bibitem{BB} A. Bille et al., Random eigenvalues of graphenes and the triangulation of plane, \href{https://doi.org/10.1088/1751-8121/ad9efb}{J.\ Phys.\ A (2025)}.
+\bibitem{BN} A. Bille et al., Random eigenvalues of nanotubes, \href{https://doi.org/10.1088/1751-8121/adb54a}{J.\ Phys.\ A (2025)}.
+\bibitem{KSW} P. Sarnak, \emph{Distribution of zeros and eigenvalues}, Lecture 2, Penn State (October 2025), \href{https://publications.ias.edu/sites/default/files/lecture_202_20Penn_20State_20Oct_2016.pdf.pdf\#page=30}{PDF pp. 30--31} (planar cubic fullerene theorem attributed to A. Koll\'ar and F. Wei, 2022). See also A. Koll\'ar, P. Sarnak and F. Wei, \emph{Spectral rigidity for planar cubic graphs}, draft listed on \href{https://sites.google.com/view/fan-wei/home}{Wei's publication page}.
+\bibitem{AL} D. Aldous and R. Lyons, Processes on unimodular random networks, Electron.\ J.\ Probab.\ 12 (2007), 1454--1508.
+\end{thebibliography}
+\clearpage
+\appendix
+\section*{Reproducibility: exact finite certificate}
+Compiling the source in a clean directory also writes the following file as \texttt{torus-check.py}. Run \texttt{python3 torus-check.py} with Python 3.9 or later and assertions enabled (no \texttt{-O}); no third-party packages are used. Its SHA-256 digest is
+\begin{center}\footnotesize\ttfamily 976eb2db49010ebd858f0a99ea63c4d4a503d9b34eee7e480d9f2686ba44a6c1\end{center}
+\begingroup\small\verbatiminput{torus-check.py}\endgroup
+\end{document}

@@ -65,7 +65,10 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 ## Independently reviewed preprints (not Lean-formalized)
 
-- [Full-dimensional sets with no simply normal expansion in multinacci bases](baker-kong-multinacci-q2/paper.pdf) · [LaTeX](baker-kong-multinacci-q2/paper.tex) · [release and prior work](baker-kong-multinacci-q2/README.md). Answers Baker–Kong Q2 negatively; independent AI review, not Lean-formalized or human peer-reviewed.
+- [Periodic planar spectral gaps and the optimal cell size near the upper edge](periodic-planar-spectral-gaps/paper.pdf) · [LaTeX](periodic-planar-spectral-gaps/paper.tex) · [release and prior work](periodic-planar-spectral-gaps/README.md).
+- [The first two extremal triangular tori and a sharp spectral band at sublinear genus](extremal-triangular-tori/paper.pdf) · [LaTeX](extremal-triangular-tori/paper.tex) · [release and prior work](extremal-triangular-tori/README.md).
+
+- [Full-dimensional sets with no simply normal expansion in multinacci bases](baker-kong-multinacci-q2/paper.pdf) · [LaTeX](baker-kong-multinacci-q2/paper.tex) · [release and prior work](baker-kong-multinacci-q2/README.md) · [aiXiv:2612.07836](https://aixiv.online/abs/2612.07836). Answers Baker–Kong Q2 negatively; independent AI review, not Lean-formalized or human peer-reviewed.
 
 - [Almost universal sums of three equally spaced polygonal orders](sun-coprime-polygonal-classification/paper.pdf) · [LaTeX](sun-coprime-polygonal-classification/paper.tex) · [release and prior work](sun-coprime-polygonal-classification/README.md) · [aiXiv:2612.05540](https://aixiv.online/abs/2612.05540).
 - [Sharp clique bounds and subgraph counts in projective norm graphs](projective-norm-graph-cliques/paper.pdf) · [LaTeX](projective-norm-graph-cliques/paper.tex) · [release and prior work](projective-norm-graph-cliques/README.md) · [aiXiv:2612.05541](https://aixiv.online/abs/2612.05541).
