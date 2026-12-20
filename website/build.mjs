@@ -1,4 +1,4 @@
-import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
@@ -12,6 +12,7 @@ import { cataloguePage } from './lib/index-page.mjs'
 import { readerPage } from './lib/reader.mjs'
 import { aboutPage, missingPage } from './lib/about.mjs'
 import { renderStudy } from './compression/index.mjs'
+import { makeCards } from './art/social.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const corpus = loadCorpus()
@@ -23,8 +24,9 @@ for (const file of readdirSync('essays').filter(f => f.endsWith('.json'))) {
   if (!entry) throw Error('Missing publication for essay ' + file)
   entry.essay = JSON.parse(readFileSync(join('essays', file)))
 }
-const dir = 'dist'
-rmSync(dir, { recursive:true, force:true })
+// Only switch the local preview to the new edition after the last page is ready.
+const dir = mkdtempSync('.edition-')
+process.once('exit', () => rmSync(dir, { recursive:true, force:true }))
 cpSync('public', dir, { recursive:true })
 function write(path, data) {
   const target = join(dir, path)
@@ -34,9 +36,8 @@ function write(path, data) {
 write('.nojekyll', '')
 write('CNAME', new URL(origin).hostname + '\n')
 write('mark.svg', mark.replace('currentColor','#fdfbf4').replace(/(<svg[^>]*>)/,'$1<rect x="-21" y="-21" width="42" height="42" rx="8" fill="#141719" stroke="none"/>'))
-await sharp('dist/mark.svg', { density: 400 }).resize(180,180).png().toFile('dist/apple-touch-icon.png')
-await sharp('public/images/print-wide.webp').resize(1200,630).jpeg({ quality:90 }).toFile('dist/images/social.jpg')
-await Promise.all(['prism','delta','bloom'].map(s => sharp(`public/images/${s}.webp`).resize(840).webp({quality:86}).toFile(`dist/images/${s}-small.webp`)))
+await sharp(join(dir,'mark.svg'), { density: 400 }).resize(180,180).png().toFile(join(dir,'apple-touch-icon.png'))
+await Promise.all(['prism','delta','bloom'].map(s => sharp(`public/images/${s}.webp`).resize(840).webp({quality:86}).toFile(`${dir}/images/${s}-small.webp`)))
 for (const name of ['results.json','CITATIONS.bib','llms.txt','LICENSE']) {
   copyFileSync('../'+name, join(dir,name))
 }
@@ -53,12 +54,14 @@ const fonts = {
   sans:['@fontsource-variable/dm-sans','latin-wght-normal'],
   'sans-extended':['@fontsource-variable/dm-sans','latin-ext-wght-normal'],
   mono:['@fontsource/ibm-plex-mono','latin-400-normal'],
+  greek:['@fontsource/noto-serif','greek-400-normal'],
+  symbols:['@fontsource/noto-serif','latin-400-normal'],
 }
-mkdirSync('dist/fonts', {recursive:true})
+mkdirSync(join(dir,'fonts'), {recursive:true})
 for (const [file, [pkg, subset]] of Object.entries(fonts)) {
   const prefix = 'node_modules/' + pkg
-  copyFileSync(`${prefix}/files/${basename(pkg)}-${subset}.woff2`, `dist/fonts/${file}.woff2`)
-  copyFileSync(prefix + '/LICENSE', `dist/fonts/${basename(pkg)}-LICENSE.txt`)
+  copyFileSync(`${prefix}/files/${basename(pkg)}-${subset}.woff2`, `${dir}/fonts/${file}.woff2`)
+  copyFileSync(prefix + '/LICENSE', `${dir}/fonts/${basename(pkg)}-LICENSE.txt`)
 }
 
 const pages = [
@@ -77,17 +80,23 @@ const bundles = await build({
     {in:'compression/client.mjs',out:'study'}, 'compression/study.css', 'figures/figures.css',
   ],
   bundle:true, format:'esm', minify:true, target:'es2022', external:['/fonts/*','/images/*'],
-  entryNames:'[name]-[hash]', outdir:'dist/assets', metafile:true,
+  entryNames:'[name]-[hash]', outdir:join(dir,'assets'), metafile:true,
 })
 const assets = {}
 for (const key of Object.keys(bundles.metafile.outputs)) {
-  assets[basename(key).replace(/-[\dA-Z]{8}\./,'.')] = '/' + key.slice(5)
+  assets[basename(key).replace(/-[\dA-Z]{8}\./,'.')] = '/' + key.slice(dir.length + 1)
 }
+const card = await makeCards(dir)
 const seen = new Set()
 for (const page of pages) {
   if (seen.has(page.path)) throw Error(`Duplicate path ${page.path}`)
   seen.add(page.path)
   const target = page.path.endsWith('/') ? page.path + 'index.html' : page.path
+  if (page !== missingPage) {
+    const { image, bytes, imageAlt } = card(page)
+    write(image, bytes)
+    Object.assign(page, { image, imageAlt })
+  }
   write(target, layout(page, { ...corpus, assets }))
 }
 
@@ -113,4 +122,13 @@ ${renderList([...entries].sort((a,b) => b.date.localeCompare(a.date)).slice(0,40
   const url = origin + resultPath(e.id)
   return `<item><title>${esc(e.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${new Date(e.date).toUTCString()}</pubDate><description>${esc(e.summary)} (${esc(e.statusLabel)})</description></item>`
 })}</channel></rss>`)
+const previous = dir + '-old'
+if (existsSync('dist')) renameSync('dist', previous)
+try {
+  renameSync(dir, 'dist')
+} catch (error) {
+  if (existsSync(previous)) renameSync(previous, 'dist')
+  throw error
+}
+rmSync(previous, { recursive:true, force:true })
 console.log(`Wrote ${pages.length} pages. ${entries.length} records, ${corpus.counts.papers} primary manuscripts.`)

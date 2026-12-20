@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { parse } from 'parse5'
+import sharp from 'sharp'
 import { loadCorpus } from '../lib/corpus.mjs'
 import { origin, resultPath } from '../lib/html.mjs'
 
@@ -41,12 +42,31 @@ function inspect(file) {
   return { page, links, ids, metadata }
 }
 
-test('published pages have unique IDs, valid HTML, working anchors, links and static assets', t => {
+test('published pages have unique IDs, valid HTML, working anchors, links and static assets', async t => {
   const files = new Set(readdirSync(root, {recursive:true}))
   const pages = Array.from(files).filter(f => f.endsWith('.html')).map(inspect)
   const byPath = new Map(pages.map(doc => [doc.page,doc]))
   const failures = []
-  for (const { page, links } of pages) {
+  const cards = new Set()
+  for (const { page, links, metadata } of pages) {
+    const url = new URL(metadata.get('og:image'))
+    assert.equal(url.origin, origin)
+    if (page !== '/404.html') {
+      assert(!cards.has(url.href), 'Duplicate share image for ' + page)
+      cards.add(url.href)
+      assert(metadata.get('og:image:alt').includes('Conjecture Lab'), page)
+      if (page.startsWith('/results/')) {
+        assert(metadata.get('og:image:alt').includes(metadata.get('og:title').split(' · ')[0]), page)
+      }
+      const card = await sharp(readFileSync(new URL(url.pathname.slice(1),root))).metadata()
+      assert.equal(card.format, 'jpeg', page)
+      assert.equal(card.width, 1200, page)
+      assert.equal(card.height, 630, page)
+      assert.equal(metadata.get('og:image:type'), 'image/jpeg')
+      assert.equal(metadata.get('og:image:width'), String(card.width))
+      assert.equal(metadata.get('og:image:height'), String(card.height))
+      assert(!links.some(link => link.href === url.href), 'The browser should not need social artwork for ' + page)
+    }
     for (const { pathname, hash } of links) {
       if (hash && !byPath.get(pathname)?.ids.has(decodeURIComponent(hash.slice(1)))) {
         failures.push(`${page} -> ${pathname}${hash}`)
@@ -74,5 +94,5 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
       assert(existsSync(new URL(entry.links.pdf.slice(1),root)))
     } else assert(!page.metadata.has('citation_pdf_url'))
   }
-  t.diagnostic(`${pages.length} pages, ${pages.reduce((n, d) => n + d.links.length,0)} internal references, ${search.length} search entries`)
+  t.diagnostic(`${pages.length} pages, ${cards.size} share images, ${pages.reduce((n, d) => n + d.links.length,0)} internal references, ${search.length} search entries`)
 })

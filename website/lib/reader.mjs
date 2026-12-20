@@ -325,7 +325,7 @@ export function readerPage(entry, corpus) {
     </div>
   </article>`
   return {
-    path, title, description, body, entry, className: 'reader',
+    path, title, description, body, entry, className: 'reader', reviewLabel: statusLabel,
     styles: hasFigure ? ['reader', 'figures'] : ['reader'],
     scripts: hasFigure ? ['reader', 'figures'] : ['reader'],
     structured: {
