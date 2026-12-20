@@ -1,0 +1,8 @@
+{
+  "title": "Borrowing qubits from the last batch",
+  "deck": "For any known pure state, the minimum CNOT cost per copy approaches the same limit with or without spare qubits.",
+  "question": "A recipe for a state on n qubits can specify 2ⁿ amplitudes. How much work can a circuit share across copies? William Kretschmer asked whether a polynomial in n can bound the limiting average number of controlled-NOT (CNOT) gates per exact copy.",
+  "finding": "For every prescribed pure state on n ≥ 1 qubits, the minimum CNOT count divided by the number of copies converges to a limit at most 284(n + 1)⁴. Allowing extra qubits that start and finish at zero gives exactly the same limit.",
+  "idea": "Prepare 2ⁿ copies together by adjusting phases between single-qubit gates. For labels 0, 1, 3, 3, start all four at the phase assigned to 3. Stepping down to each target label uses the change from 3 to 2 twice, once for 0 and once for 1. A reversible sort with markers counts these steps without measuring the registers. The circuit applies the corresponding phase changes and undoes the sort.\n\nFor any fixed batch circuit, borrow blank qubits reserved for later copies. Each batch returns them to zero. Preparing those last copies separately adds a fixed cost that vanishes per copy.",
+  "scope": "Kretschmer treated smaller batches. The proof draws on reversible routing by Beals and colleagues, phase counting by Gosset, Kothari and Wu, and workspace reuse by Gui and colleagues. All qubits start at zero, exact single-qubit gates are free and CNOTs can connect any pair. Finite-batch optima and general unitary synthesis lie outside the result."
+}

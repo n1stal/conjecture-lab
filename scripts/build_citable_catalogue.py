@@ -118,7 +118,7 @@ def make_items(seeds, registry):
     for x in items.values():
         x["citation_key"]="nistal2026"+x["id"].replace("-","")
         x["landing_url"]=f"{BASE}/blob/main/catalogue/{x['id']}.md"
-        x["project_page_url"]=f"https://nist.al/projects/conjecture-lab/#{x['id']}"
+        x["project_page_url"]=f"https://conjectures.nist.al/results/{x['id']}/"
         x["verification_label"]=STATUS[x["verification_status"]]
         x["received_citations"]=seeds.get("received_citations",{}).get(x["id"],[])
         x["statement_credits"]=seeds.get("statement_credits",{}).get(x["id"],[])

@@ -1,0 +1,8 @@
+{
+  "title": "How often must one element appear?",
+  "deck": "In any finite union-closed family of finite sets with a nonempty member, some element occurs in more than 38.5% of the sets.",
+  "question": "Take a finite list of distinct finite sets, at least one of them nonempty. Whenever you combine two of the sets, their union is already on the list. Frankl asked whether some element must appear in at least half the sets.",
+  "finding": "In each family, the fraction of sets containing the most frequent element strictly exceeds 0.385000001. The infimum of these fractions across all families is therefore at least that value. Frankl’s conjecture remains open.",
+  "idea": "Pick a set uniformly and reveal whether it contains each of a few randomly chosen elements. Draw two sets independently and uniformly from those matching the answers. Suppose half the candidates contain b. If b stays hidden, their union contains it with probability 3/4. If you also reveal b before drawing, the union must copy the original answer, so the probability across trials stays at 1/2.\n\nThe union gives clues about which questions were asked. Since the union is itself on the list, its entropy, a measure of uncertainty, cannot exceed that of a uniform draw. Knowing the questions reduces that uncertainty on average by an amount called mutual information. The proof measures this gain and uses exact inequalities over the full range of probabilities to obtain the bound.",
+  "scope": "The proof builds on Gilmer’s entropy method and Xuyang Peng’s couplings and tables, improving Peng’s reported 0.3845212599668. On 4 December 2026, Asaka Astronage reported a stronger bound above 0.3850905. Lean checked the proof here in stages, without a second full replay from scratch."
+}

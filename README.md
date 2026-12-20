@@ -4,7 +4,7 @@ Open mathematical research in discrete mathematics and quantum science. We pursu
 
 **Jaime Nistal** · AI research and formalization with **OpenAI Codex**
 
-[Open research notebooks](research/README.md) · [Research papers](papers/README.md) · [Complete catalogue](results-index.md) · [Project page](https://nist.al/projects/conjecture-lab/) · [Citation guide](docs/provenance.md) · [Research and release standard](docs/research-release-standard.md)
+[Open research notebooks](research/README.md) · [Research papers](papers/README.md) · [Complete catalogue](results-index.md) · [Conjecture Lab website](https://conjectures.nist.al/) · [Citation guide](docs/provenance.md) · [Research and release standard](docs/research-release-standard.md)
 
 ## Latest research milestone
 

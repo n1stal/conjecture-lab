@@ -27,11 +27,14 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      published: ${{ steps.index.outputs.published }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
       - name: Refresh and publish the index
+        id: index
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -44,9 +47,26 @@ jobs:
             git add -- README.md results/README.md docs/palomar-registrations.md docs/research-branches.md docs/public-registry.json results.json results-index.md llms.txt CITATIONS.bib catalogue
             if git diff --cached --quiet; then exit 0; fi
             git commit -m 'Refresh the public result index'
-            if git push origin HEAD:main; then exit 0; fi
+            if git push origin HEAD:main; then
+              if ! git diff --quiet "$base" HEAD -- README.md docs/public-registry.json results.json results-index.md llms.txt CITATIONS.bib catalogue; then
+                echo "published=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              fi
+              exit 0
+            fi
             git fetch origin main
             if [ "$(git rev-parse FETCH_HEAD)" = "$base" ]; then exit 1; fi
             git checkout --detach FETCH_HEAD
           done
           exit 1
+
+  # A push made with GITHUB_TOKEN does not fire another push workflow.
+  site:
+    needs: refresh
+    if: needs.refresh.outputs.published != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml
+    with:
+      revision: ${{ needs.refresh.outputs.published }}

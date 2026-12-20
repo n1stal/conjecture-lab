@@ -1,0 +1,8 @@
+{
+  "title": "How little area can surround a polynomial’s roots?",
+  "deck": "For each fixed threshold between zero and one, evenly spaced roots on the unit circle achieve the sharp 1/n rate and its exact constant.",
+  "question": "Place n dots in the closed unit disk, allowing several dots to coincide. At each point of the plane, multiply its distances to all the dots. Shade the point if the product is less than a fixed number t between 0 and 1. How little area can you shade by moving the dots?",
+  "finding": "The product is |p(z)| for the polynomial p with those roots and leading coefficient 1. If Aₙ is the infimum of the shaded areas, then nAₙ tends to −π log(1 − t²). Requiring every root to lie on the circle gives exactly the same limit.",
+  "idea": "For p(z) = zⁿ − 1 the roots are evenly spaced. Pick a value w with |w| < t and follow it back to the n solutions of p(z) = w. Near each solution the inverse map scales area by 1/|p′(z)|². Here all n factors agree, so integrating their sum gives an explicit area formula.\n\nCould another arrangement do better? Fix 0 < s < t. If the area shrinks at least as fast as 1/n, harmonic estimates force every solution for |w| ≤ s out of any fixed disk of radius less than one about zero as n grows. The solutions multiply to p(0) − w up to sign. Differentiating this identity and applying Cauchy–Schwarz gives a matching lower bound as s rises to t.",
+  "scope": "Krishnapur, Lundberg and Ramachandran conjectured the 1/n rate in 2025 after obtaining partial bounds. Their work and Pendyala’s cover the order at t = 1. The formula assumes a fixed t below one and makes no claim about exact minimizers at finite n."
+}

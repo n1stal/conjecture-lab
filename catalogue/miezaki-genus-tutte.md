@@ -10,7 +10,7 @@ A registry listing is not independent human peer review.
 **Immutable source:** [`52ae2dd5ca37cf49ff33afe97cefb30472a9a890`](https://github.com/n1stal/conjecture-lab/tree/52ae2dd5ca37cf49ff33afe97cefb30472a9a890)
 
 - [Lean source](https://github.com/n1stal/conjecture-lab/blob/52ae2dd5ca37cf49ff33afe97cefb30472a9a890/PalomarPackages/GenusTutteStep/Solution.lean)
-- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/52ae2dd5ca37cf49ff33afe97cefb30472a9a890/PalomarPackages/GenusTutteStep/PROOF.md)
+- [Written proof or audit](https://github.com/n1stal/conjecture-lab/blob/52ae2dd5ca37cf49ff33afe97cefb30472a9a890/PalomarPackages/GenusTutteStep/README.md)
 - [Hosted preflight](https://github.com/n1stal/conjecture-lab/actions/runs/46927485113)
 
 ## Original source and attribution

@@ -1,0 +1,8 @@
+{
+  "title": "A long network falls silent after three rounds",
+  "deck": "Four sources finish broadcasting on a 24-vertex graph in three rounds, one round sooner than Turau’s conjecture allows.",
+  "question": "In round one, k sources send a message to all their neighbors. Each recipient forwards it in the next round to every neighbor except those who just sent it. The radius r is the fewest steps needed to reach everyone from one well-chosen vertex. On a connected graph with an odd cycle, must every choice of k sources produce at least (r + k − 1)/k rounds of transmissions?",
+  "finding": "The 24-vertex graph has radius 10. Its last messages go out in round three, giving 4 × 3 = 12 where Turau’s inequality requires at least 13. The same construction works for every k ≥ 4, with 6k vertices, radius ⌊5k/2⌋ and just three rounds of messages.",
+  "idea": "Mark off four blocks of five vertices along a path of 20. In each block, connect one new vertex to the middle three and start the broadcast at the center of the original five. The new edges form triangles without shortening the 19 steps between the ends.\n\nThe centers send first. Their neighbors reach the ends of each block in round two, so everyone now has the message. In round three, messages cross each link between blocks in both directions at once. Every recipient that round hears from all its neighbors, leaving nobody to tell in round four.",
+  "scope": "Turau’s weaker proven bound still holds. D. Blair independently recorded a counterexample. Scott Schubr’s preprint credits both efforts and determines the greatest possible radius for each feasible combination of source count and flooding time."
+}
