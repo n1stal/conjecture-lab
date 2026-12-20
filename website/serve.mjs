@@ -21,8 +21,8 @@ if (process.argv.includes('--watch')) {
 const types = {
   '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.mjs':'text/javascript',
   '.json':'application/json', '.xml':'application/xml', '.woff2':'font/woff2', '.pdf':'application/pdf',
-  '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.webm':'video/webm',
-  '.mp4':'video/mp4', '.vtt':'text/vtt', '.txt':'text/plain', '.bib':'text/plain',
+  '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp',
+  '.txt':'text/plain', '.bib':'text/plain',
 }
 createServer((req, res) => {
   let url, file

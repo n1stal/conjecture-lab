@@ -31,7 +31,7 @@ the source is **GitHub Actions** and the domain is `conjectures.nist.al`.
 The proxied Cloudflare CNAME points to `n1stal.github.io`. Cloudflare
 terminates HTTPS for visitors. The `conjectures-preview` Worker has a
 single route, `conjectures.nist.al/*`. It upgrades HTTP, fetches the Pages
-response first and passes through range requests for papers and the film.
+response first and passes through range requests for papers.
 
 [The Worker](edge/worker.mjs) also serves a static fallback. Only a
 network failure, an upstream 5xx, or a missing file under `/assets/`

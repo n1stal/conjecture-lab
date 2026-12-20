@@ -21,7 +21,6 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const corpus = loadCorpus()
 const { entries } = corpus
 corpus.byId = new Map(entries.map(e => [e.id, e]))
-corpus.film = existsSync('public/film.mp4')
 for (const entry of entries) {
   if (entry.links.pdf) entry.contents = paperContents(entry.id, readFileSync('..' + entry.links.pdf))
 }
@@ -43,7 +42,6 @@ write('.nojekyll', '')
 write('CNAME', new URL(origin).hostname + '\n')
 write('mark.svg', mark.replace('currentColor','#fdfbf4').replace(/(<svg[^>]*>)/,'$1<rect x="-21" y="-21" width="42" height="42" rx="8" fill="#141719" stroke="none"/>'))
 await sharp(join(dir,'mark.svg'), { density: 400 }).resize(180,180).png().toFile(join(dir,'apple-touch-icon.png'))
-await Promise.all(['prism','delta','bloom'].map(s => sharp(`public/images/${s}.webp`).resize(840).webp({quality:86}).toFile(`${dir}/images/${s}-small.webp`)))
 for (const name of ['results.json','CITATIONS.bib','llms.txt','LICENSE']) {
   copyFileSync('../'+name, join(dir,name))
 }

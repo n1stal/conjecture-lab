@@ -81,7 +81,7 @@
 .motion-control:not(.paused) .icon-play,.motion-control.paused .icon-pause { display:none }
 .no-js .stage-foot { display:none }
 
-.inspector,.film { max-width:none; max-height:none; width:100%; height:100%; padding:0; margin:0; background:var(--paper); color:var(--ink) }
+.inspector { max-width:none; max-height:none; width:100%; height:100%; padding:0; margin:0; background:var(--paper); color:var(--ink) }
 .inspector-view {
   margin:auto; max-width:1920px; min-height:100%; display:grid; position:relative;
   grid-template-areas:'head head' 'print text' 'foot foot';
@@ -89,7 +89,7 @@
   grid-template-rows:auto minmax(min-content,1fr) auto;
   column-gap:clamp(20px,5vw,110px); padding:0 var(--gutter);
 }
-.inspector[open],.film[open] { animation:bring-in .34s var(--ease) both }
+.inspector[open] { animation:bring-in .34s var(--ease) both }
 @keyframes bring-in { from { opacity:0 } }
 .inspector header,.inspector-tools {
   display:flex; justify-content:space-between; align-items:center; gap:20px;
@@ -197,25 +197,6 @@
 @media (forced-colors:active) {
   .model-choices input:checked + span { outline:2px solid Highlight; outline-offset:-4px }
 }
-.film { background:#030406; color:#f9f8f3 }
-.film .round-tool { color:#fff; border-color:#fff7 }
-.film[open] { display:grid; place-items:center }
-.film .film-frame { width:min(100%,160vh,1600px); text-align:center }
-.film video { width:100%; max-height:84dvh; aspect-ratio:16/9; object-fit:contain; background:#000 }
-.film button { position:absolute; right:20px; top:16px; z-index:3; background:#0009 }
-.film a { display:inline-flex; gap:10px; align-items:center; padding:14px; font-size:14px }
-.film-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 24px }
-.film a:hover { text-decoration:underline; text-underline-offset:4px }
-.film a:focus-visible { outline-color:white }
-@media (max-width:500px) {
-  .film a { gap:5px; padding:13px 6px; font-size:13px }
-  .film-actions { gap:0 12px }
-}
-@media (max-height:520px) {
-  .film .film-frame { width:min(100%,122dvh) }
-  .film video { max-height:72dvh }
-}
-
 .field-section { background:var(--surface); border-block:1px solid var(--line); position:relative }
 .field-layout { display:grid; grid-template-columns:1fr 1.21fr; gap:7vw; padding-block:clamp(68px,9vw,162px); align-items:start }
 .field-heading { max-width:540px; padding-top:14px; position:sticky; top:calc(var(--nav-height) + 32px) }

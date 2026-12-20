@@ -1,6 +1,6 @@
 import { icon, link } from './html.mjs'
 
-export function cover(hasFilm) {
+export function cover() {
   return `<section class="cover" id="opening" aria-labelledby="publication-title">
     <div class="cover-print" aria-hidden="true">
       <picture>
@@ -15,7 +15,6 @@ export function cover(hasFilm) {
       <p>Jaime Nistal and OpenAI Codex investigate open questions in mathematics. This catalogue collects their proofs and counterexamples alongside the original problems and a record of how each result was checked.</p>
       <div class="cover-links">
         ${link('/catalogue/','Explore the catalogue','arrow','paper-button')}
-        ${hasFilm ? `<a class="play-film" aria-haspopup="dialog" href="/film.mp4">${icon('play',15)}Watch film <span>0:36</span></a>` : ''}
       </div>
     </div>
     <div class="colophon">

@@ -1,7 +1,6 @@
 import { escape as esc, link, repo } from './html.mjs'
-import { filmTranscript } from './film.mjs'
 
-export function aboutPage({ counts, impactNote, film }) {
+export function aboutPage({ counts, impactNote }) {
   return {
     path:'/about/', title:'About the lab', className:'about', styles:['about'],
     description:'How Jaime Nistal and Codex work on open problems, check formal proofs, acknowledge prior work and publish limitations.',
@@ -27,7 +26,6 @@ export function aboutPage({ counts, impactNote, film }) {
         <p>If you have a correction, an earlier reference, or a citation to add, ${link(`${repo}/issues/new`,'open an issue')}. Include the result link, source and specific passage so the record can be checked.</p>
         <h2>Using the site</h2>
         <p>Press <kbd>/</kbd> to search. Bookmarks stay in this browser on this device. The interactive figures illustrate examples, and the papers and proof files contain the arguments. The photographic illustrations are AI-generated. The mathematics drawn over them is rendered separately.</p>
-        ${film ? filmTranscript() : ''}
       </div>
     </article>`,
   }

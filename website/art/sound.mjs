@@ -1,4 +1,4 @@
-// A companion to First Light. The clock belongs to the audio device. Scrolling
+// The clock belongs to the audio device. Scrolling
 // opens the orchestration without speeding up or rewinding a player's phrase.
 const turn = Math.PI * 2
 const frequency = key => 440 * 2 ** ((key - 69) / 12)
@@ -254,7 +254,7 @@ function ensemble(ctx) {
   wind.connect(glint)
   wind.start()
 
-  // The bass lift from First Light, G–G♯–A, follows the passage at .31
+  // The bass lift, G–G♯–A, follows the passage at .31
   // in either direction. A stationary page leaves the bass line alone.
   const passing = gain(0, hall)
   const bass = ctx.createOscillator()

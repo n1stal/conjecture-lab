@@ -5,7 +5,7 @@ const clamp = (x,lo=0,hi=1) => Math.min(hi,Math.max(lo,x))
 const approach = (a,b,factor) => a+(b-a)*factor
 
 // The title is never gated on WebGL or audio. These two enhancements share
-// one clock so leaving the page or starting the film suspends both.
+// one clock so leaving the page or opening a dialog suspends both.
 export function mountCover() {
   const section = document.querySelector('.cover')
   const field = section.querySelector('.cover-print')

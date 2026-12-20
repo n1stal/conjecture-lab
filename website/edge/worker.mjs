@@ -5,7 +5,6 @@ const media = {
   json:'application/json; charset=utf-8', xml:'application/xml', pdf:'application/pdf',
   bib:'text/plain; charset=utf-8', txt:'text/plain; charset=utf-8', woff2:'font/woff2',
   png:'image/png', jpg:'image/jpeg', svg:'image/svg+xml', webp:'image/webp',
-  mp4:'video/mp4', webm:'video/webm', vtt:'text/vtt',
 }
 const production = 'conjectures.nist.al'
 
@@ -54,6 +53,9 @@ async function mirror(request,url) {
 export default {
   async fetch(request) {
     const url = new URL(request.url)
+    if (/^\/film\.(mp4|webm|vtt)$/i.test(url.pathname)) {
+      return new Response(null,{status:410,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
+    }
     if (url.pathname.startsWith('/.well-known/')) return fetch(request)
     if (url.protocol==='http:') {
       url.protocol='https:'

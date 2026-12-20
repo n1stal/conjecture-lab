@@ -12,7 +12,6 @@ const controls = Array.from(document.querySelectorAll('.chapter-nav a'))
 const changeMotion = $('.motion-control')
 const scrollHint = $('.scroll-hint')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-const film = $('.film')
 const inspector = $('.inspector')
 const view = $('.inspect-target')
 const models = Array.from(inspector.querySelectorAll('.model-text'))
@@ -121,7 +120,7 @@ function paint(now) {
   if (needsSize) measure()
   if (needsCamera) updateStage()
   const inspecting = inspector.open
-  const playing = !document.hidden && !film?.open && !$('.search-panel').open && ((inView && scrollY>shots[0].top-height*.93) || inspecting)
+  const playing = !document.hidden && !$('.search-panel').open && ((inView && scrollY>shots[0].top-height*.93) || inspecting)
   const dt = previous ? clamp((now - previous) / 1000,0,.065) : 0
   previous = playing && !frozen ? now : 0
   if (art && playing && (inspecting || (!frozen && fits))) {
@@ -291,25 +290,6 @@ inspector.addEventListener('keydown',e=>{
   invalidate()
 })
 
-if (film) {
-  const video = film.querySelector('video')
-  $('.play-film').addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || !film.showModal) return
-    event.preventDefault()
-    film.showModal()
-    // Some mobile browsers probe <source> even with preload="none".
-    // Keep the entire cover independent of all film requests.
-    if (!video.querySelector('source[src]')) {
-      video.poster = video.dataset.poster
-      for (const source of video.querySelectorAll('[data-src]')) source.src = source.dataset.src
-      video.load()
-    }
-    if (video.ended) video.currentTime = 0
-    video.play().catch(()=>video.focus())
-    invalidate()
-  })
-  film.addEventListener('close',()=>{ video.pause(); invalidate() })
-}
 $('.search-panel').addEventListener('close',()=>invalidate())
 const layout = new ResizeObserver(()=>invalidate(true))
 for (const el of [stage,view,...chapters,...document.querySelectorAll('.chapter-art')]) layout.observe(el)
