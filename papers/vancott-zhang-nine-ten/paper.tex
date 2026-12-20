@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\w}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Gr}{\operatorname{gr}}
+\title{Nine-coin systems with nonorderly intermediate prefixes\\
+and the prefix patterns of ten-coin systems}
+\author{Jaime Nistal}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a prefix of a coin system be called orderly if the greedy algorithm
+uses the fewest possible coins for every amount. Van Cott and Zhang
+conjectured that, among nine-coin systems whose first three prefixes
+and full system alone are orderly, two explicit families exhaust the
+possibilities. We prove their conjecture. The main step forces all nine
+denominations into a common progression with a single free step. A
+greedy test at one amount then shows that the step is a prescribed
+multiple of twice the second coin minus one. The progression step is
+forced by exact linear-arithmetic elimination, not by imposing a
+denomination bound. We also exclude the corresponding ten-coin
+pattern and classify all ten-coin prefix words: 48 are realized by
+orderly systems and 55 more by nonorderly systems. Among the 48, the
+sharp uniform bound on the largest denomination needed to witness
+every class is 47.
+\end{abstract}
+
+\section{The nine-coin conjecture}
+Consider strictly increasing positive integers $1=c_1<\cdots<c_n$, in
+unlimited supply. Write $C_j=(c_1,\ldots,c_j)$ and let $\Gr_j(t)$ be
+its greedy coin count for a nonnegative amount $t$. The sign at
+position $j$ is positive when $\Gr_j$ is optimal for every amount
+and negative otherwise. Our main result determines denominations,
+not just signs.
+
+\begin{theorem}\label{main}
+A nine-coin system has sign word \w{+++-----+} if and only if its
+denominations are
+\[
+  (1,a,k,\ a+D,k+D,\ a+2D,k+2D,k+3D,k+4D),
+  \qquad D=(m-1)(2a-1),
+\]
+where $a,m$ are integers, and either $k=2a-1$ and $2\le m<a$, or
+$k=2a$ and $2\le m\le a$.
+\end{theorem}
+These are precisely Van Cott and Zhang's $\mathcal E$ and $\mathcal F$
+for $r=3$ \cite[Theorems 4.5 and 4.8]{vz}. They already proved
+sufficiency and found no other nine-coin example with largest
+denomination below 100. The missing implication is necessity,
+Conjecture~5.2(2) of \cite{vz}. For example the first family
+contains $(1,3,5,8,10,13,15,20,25)$; the second contains
+$(1,2,4,5,7,8,10,13,16)$. The exclusion below quantifies over
+arbitrary integers. It is not a classification of \emph{all}
+orderly nine-coin systems.
+
+\section{Local constraints with global force}
+We give the finite arithmetic system that will certify the
+progression structure. It is only a set of necessary conditions: a
+feasible point alone need \emph{not} have its prescribed sign word.
+
+\begin{lemma}\label{local}
+Fix a sign word beginning with three positive signs and ending with a
+positive sign. Write $c_0=0$. Every realization satisfies:
+\begin{enumerate}
+\item For every positive $j$, let $s=c_h+c_i$, with $1\le h\le i<j$.
+For $i<\ell\le j$, if $c_\ell\le s$ and either $\ell=j$ or
+$s<c_{\ell+1}$, then $s=c_\ell+c_r$ for some $0\le r<h$.
+\item For every negative $j$, $c_{j+1}<c_j+c_{j-1}$.
+\item If $j-1$ and $j$ are both negative, for some
+$2\le h\le i<j$ we have $s=c_i+c_h\ge c_{j+1}$ and
+$s\ne c_j+c_r$ for every $0\le r<h$.
+\item If $j-1$ is positive, $j$ negative, and $c_j\le2c_{j-1}$,
+then $2c_{j-1}\ge c_{j+1}$ and $2c_{j-1}-c_j$ is neither
+zero nor a coin among $c_1,\ldots,c_{j-2}$. If $j=4$ is negative,
+$c_3\ge4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A two-coin target in an orderly prefix costs at most two coins.
+If greedy takes $c_\ell>c_i$, its residual is nonnegative and
+strictly less than $c_h$, proving (1).
+Every counterexample for $C_j$ is at least $c_{j+1}$: below that
+value greedy and optimal representations agree with those of the
+full system. The Kozen--Zaks bound \cite{kz} places the least
+counterexample strictly below $c_j+c_{j-1}$, proving (2).
+Here every prefix is tight (no counterexample below its largest coin), by agreement with the orderly full system below the next coin.
+Cai's Theorem~11 \cite{cai}, also stated in \cite[Theorem 2.15]{vz},
+applies to $C_3,C_{j-1},C_j$: the first is orderly, the latter
+two are tight and nonorderly. Its counterexample is the sum of two
+coins from $C_{j-1}$, each $>1$. After taking $c_j$, the remainder
+is $<c_h$, so a bad sum is exactly as in (3).
+The One Point Theorem \cite[Theorem 2.7]{vz} says that appending $b$
+to an orderly system with largest coin $u$ fails precisely when
+greedy uses more than $m=\lceil b/u\rceil$ coins at $mu$. Apply
+this with $m=2$ for (4). If $c_3=3$, its prefix is $(1,2,3)$;
+for any added $b$, the remainder $3\lceil b/3\rceil-b$ uses at
+most one coin, so $C_4$ cannot fail.
+\end{proof}
+
+\begin{lemma}[Progression shape]\label{shape}
+In any system with word \w{+++-----+}, put $a=c_2$, $k=c_3$ and
+$D=c_4-a$. Then $2a-1\le k\le 2a$, $D\ge2a-1$, and
+\[
+(c_5,c_6,c_7,c_8,c_9)=(k+D,\ a+2D,\ k+2D,\ k+3D,\ k+4D).
+\]
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+Apply Lemma~\ref{local} to this fixed word. Each disjunction
+has finitely many alternatives with known bounds on the \emph{indices}.
+The resulting conditions are linear in the unrestricted integer
+denominations; in particular, no ceiling or product of variables
+enters the calculation. To check the conclusion, append its negation
+and decide emptiness. The accompanying \texttt{verify.py} uses
+positive integer gaps $d_j=c_j-c_{j-1}$, and writes out precisely
+(1)--(4). The procedure returns \texttt{unsat}. A second calculation
+using integral polyhedra (\texttt{nine\_isl.py}) independently gives an
+empty difference. For clarity, its unbounded intermediate output has
+only three pieces: in each one the five displayed coordinate identities
+hold; the remaining restrictions are
+\[
+\begin{array}{ll}
+ k=2a, & a\ge2,\ c_4>4a;\\
+ k=2a-1, & a\ge3,\ c_4\ge4a-1;\\
+ c_4=3a-1, & 2a-1\le k\le2a,\quad k\ge a+2 .
+\end{array}
+\]
+These regions need not consist of true realizations.
+The two tests certify the linear outer bound only. In particular
+they do not implicitly enforce $D=(m-1)(2a-1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{shape}, $k$ is $2a-1$ or $2a$. When $D=2a-1$ set
+$m=2$. In the first case $a\ge3$ by the last part of
+Lemma~\ref{local}; in the second $a\ge2$. The claimed formula follows.
+Otherwise $D\ge2a\ge k$. Put $b=a+D$, $m=\lceil b/k\rceil$,
+and $y=mk$. Strict increase gives $m\ge2$. The key observation is
+\[
+          y<b+k\le b+D=c_6.
+\]
+Greedy for $C_4$ uses more than $m$ coins at $y$, by the One Point
+Theorem. Full-system greedy there uses at most $m$, since $m$ copies
+of $k$ suffice. As $y<c_6$, the fifth coin must be responsible;
+in particular $c_5\le y$. Put $z=y-c_5$. Then
+\[
+ 0\le z<a,\qquad y-b=z+k-a<k,\qquad
+ g(z)\le m-1<g(z+k-a),
+\]
+where $g$ is greedy for $(1,a)$. This last argument adapts the
+six-coin remainder comparison in \cite[proof of Theorem 3.3]{vz}.
+If $k=2a-1$ and $z\ge1$, both greedy counts equal $z$, which is
+impossible. Thus $z=0$, $m-1<a-1$, and
+$mk=c_5=k+D$, i.e.\ $D=(m-1)(2a-1)$.
+If $k=2a$, the counts are $z$ and $z+1$; hence $z=m-1$,
+$m\le a$ and $D=mk-k-z=(m-1)(2a-1)$. Conversely the two
+families have the word in question by \cite[Theorems 4.5 and 4.8]{vz}.
+\end{proof}
+
+\section{The complete ten-coin pattern table}
+Call a word \emph{proper} when it begins with three pluses and ends
+in a plus, following \cite[\S6]{aa}. Every orderly system with at
+least three coins has an orderly three-coin prefix \cite[Theorem 2.5]{vz}.
+In the table, the row is the triple of signs at positions $4,5,6$ and
+the column the triple at $7,8,9$. An entry is the \emph{minimum possible}
+$c_{10}$ for that word; a star means no realization with arbitrary
+denominations.
+
+\begin{theorem}\label{tabthm}
+The following table is exact. Each nonempty class has a minimizing
+example with $c_2=2$. Exactly 48 of the 64 proper words occur.
+\end{theorem}
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrr}
+\toprule
+ & \w{+++} & \w{++-} & \w{+-+} & \w{+--} & \w{-++} & \w{-+-} & \w{--+} & \w{---}\\
+\midrule
+\w{+++} & 10 & 13 & 15 & 14 & 17 & 19 & 16 & 15 \\
+\w{++-} & 19 & 24 & 28 & 18 & 18 & 18 & 18 & 16 \\
+\w{+-+} & 21 & 30 & 30 & 23 & 34 & $\star$ & 21 & 21 \\
+\w{+--} & 20 & 27 & 47 & 21 & 21 & 28 & 18 & 17 \\
+\w{-++} & 23 & 32 & 38 & 34 & 36 & $\star$ & 29 & 32 \\
+\w{-+-} & $\star$ & $\star$ & $\star$ & $\star$ & 24 & $\star$ & 26 & $\star$ \\
+\w{--+} & 22 & 31 & 34 & 26 & $\star$ & $\star$ & 25 & 22 \\
+\w{---} & $\star$ & $\star$ & $\star$ & $\star$ & 20 & $\star$ & 19 & $\star$ \\
+\bottomrule
+\end{tabular}\end{center}
+\begin{proof}
+For each of the 48 entries, the supplement supplies a minimizing
+denomination list. Compare ordinary greedy with the set of sums
+of at most $r$ coins for successive $r$ on each prefix, up to the
+Kozen--Zaks upper bound. This certifies the signs for every amount.
+
+For each of the 16 remaining words, impose Lemma~\ref{local}.
+The unrestricted integer system is empty in every case, using the
+same arithmetic checker as for Lemma~\ref{shape}, without a bound
+on $c_{10}$. The 16 words are equivalently the union of five templates
+on positions $4$ through $9$ (a question mark matches either sign):
+\[
+\w{--+-+?},\quad\w{-?-+??},\quad\w{-?-??-},\quad
+\w{-??-+-},\quad\w{?-+-+-}.
+\]
+In particular, orderliness at the tenth coin and nonorderliness at
+the fourth force an orderly sixth or ninth prefix. Neither
+alternative alone is forced: $(1,2,4,5,8,11,14,20,23,32)$ and
+$(1,2,4,5,8,9,12,16,20,24)$ have respectively only the sixth or
+only the ninth of these two prefixes orderly.
+
+Finally, for the \emph{minima only}, it suffices to inspect systems
+up to the exhibited largest denominations. The supplement's independent
+integer-only enumerator computes optimal counts on adjoining $v$ by
+$O_{\rm new}(s)=\min(O_{\rm old}(s),1+O_{\rm new}(s-v))$ for
+$s\ge v$; greedy similarly takes $v$. A prefix's first bad amount is
+an inclusive upper bound for the next coin whenever the final system
+is to be orderly. This prunes search soundly. Exhausting \emph{every}
+orderly ten-coin system with $c_{10}\le47$ gives 15\,825 systems,
+48 words and 62 minimizing systems in total. The word
+\w{++++--+-++} alone requires 47 and its minimizing system is
+unique: $(1,2,4,6,9,11,18,23,35,47)$. This finite check is not
+used to exclude any word for unbounded denominations.
+\end{proof}
+
+\begin{corollary}
+For every $n\ge5$, there is an $n$-coin system whose only orderly
+prefixes have lengths $1,2,3,n$ if and only if $n\notin\{7,10\}$.
+\end{corollary}
+\begin{proof}
+The ten-coin word \w{+++------+} is excluded by Theorem~\ref{tabthm}.
+The seven-coin obstruction and the all-$n\ge11$ construction are
+separate preceding results \cite{prev7,prev11}. At $5,6,8,9$,
+the needed examples already occur in \cite{vz,aa}.
+\end{proof}
+The original conjecture~5.2(1) bundled the small assertions at $7,10$
+with a prohibition at all sizes $3r+1$ ($r\ge2$); the latter had
+already been refuted \cite{prev11}. Its separate
+family-exhaustion claim~5.2(3) had likewise already been refuted
+for an infinite range \cite{prev11}. Our structural theorem concerns
+part~(2); it does not classify the systems in part~(3).
+
+\paragraph{Recovering all words.}
+An orderly system stays orderly upon adjoining twice its largest
+coin, by the One Point Theorem. Therefore a shorter proper word
+occurs if and only if padding it with pluses reaches a realized
+ten-letter word. For an arbitrary word let $t$ be its last plus.
+When $t\ge3$, the corresponding prefix must be proper and hence
+is tested as above. Conversely, for a desired negative suffix,
+choose an orderly representative of its last positive prefix having
+a missing positive denomination $h$ below its largest coin $u$.
+This is automatic after an earlier minus, since an initial segment
+of consecutive denominations is orderly. For all-plus prefixes
+of length at least three, use powers of two; for $t=2$, use $(1,3)$.
+Adjoining $2u-h$ makes $2u$ a bad amount and further coins $>2u$
+leave it so. Thus there are 55 further ten-letter words ending in
+minus, for a total of 103 of the 256 words beginning \w{++}. This
+does not extend the $c_2=2$ assertion to words beginning \w{++-}.
+
+\paragraph{Reproducibility and attribution.}
+The accompanying exact integer checker, independent integer-polyhedron
+cross-check and complete witness dataset implement the steps indicated
+above. The solver-free finite enumerator is included separately so
+that the sharp extrema can be reproduced without accepting any solver
+verdict. The new results here are computer-assisted mathematical
+proofs, not proof-assistant formalizations. OpenAI AI systems developed
+the arguments, generated the checks and helped prepare this manuscript
+under Jaime Nistal's direction. No human peer review is claimed.
+
+\appendix
+\section{Executable exclusion calculation}
+The following is a standalone generator for the 17 exact integer
+queries in the proofs: first the nine-coin shape, then all 16
+ten-coin exclusions. Run with Python 3 and the Z3 executable
+on \texttt{PATH}; the program succeeds only if every query returns
+\texttt{unsat}. The separate supplement has an equivalent
+library-based implementation and explicit nonvacuity controls.
+{\footnotesize
+\begin{verbatim}
+from itertools import product
+from subprocess import run
+def test(w,shape=False):
+ n=len(w); w='.'+w; c=['0','1']+['x%d'%i for i in range(2,n+1)]
+ def f(k,*v): return '('+' '.join((k,)+v)+')'
+ def pair(i,h):return f('+',c[i],c[h])
+ def eq(x,y):return f('=',x,y)
+ def OR(L):return f('or',*L)
+ def AND(L):return f('and',*L)
+ S=['(set-logic QF_LIA)']
+ def A(t):S.append(f('assert',t))
+ for j in range(2,n+1):
+  S.append(f('declare-const',c[j],'Int')); A(f('>',c[j],c[j-1]))
+ if w[4]=='-':A(f('>=',c[3],'4'))
+ for j in range(3,n+1):
+  if w[j]=='+':
+   for i in range(1,j):
+    for h in range(1,i+1):
+     v=pair(i,h)
+     for l in range(i+1,j+1):
+      L=[f('<',v,c[l])]+([f('>=',v,c[l+1])] if l<j else [])
+      A(OR(L+[eq(v,pair(l,r)) for r in range(h)]))
+  else:
+   A(f('<',c[j+1],pair(j,j-1)))
+   def bad(i,h):
+    v=pair(i,h)
+    return AND([f('>=',v,c[j+1])]+[f('distinct',v,pair(j,r))
+               for r in range(h)])
+   if w[j-1]=='-':
+    A(OR([bad(i,h) for i in range(2,j) for h in range(2,i+1)]))
+   else:A(OR([f('>',c[j],pair(j-1,j-1)),bad(j-1,j-1)]))
+ if shape:
+  a,k=c[2:4];d=f('-',c[4],a)
+  L=[OR([eq(k,pair(2,2)),eq(f('+',k,'1'),pair(2,2))]),
+     f('>=',d,f('-',pair(2,2),'1'))]
+  for i,t,r in [(5,k,1),(6,a,2),(7,k,2),(8,k,3),(9,k,4)]:
+   L.append(eq(c[i],f('+',t,f('*',str(r),d))))
+  A(f('not',AND(L)))
+ S.append('(check-sat)')
+ return '\n'.join(S)
+wild=['--+-+?','-?-+??','-?-??-','-??-+-','?-+-+-']
+def queries():
+ yield test('+++-----+',True)
+ for p in product('+-',repeat=6):
+  if any(all(m=='?' or s==m for s,m in zip(p,u)) for u in wild):
+   yield test('+++'+''.join(p)+'+')
+for s in queries():
+ cp=run(['z3','-in'],input=s,text=True,capture_output=True,check=True)
+ if cp.stdout.strip()!='unsat' or cp.stderr:raise RuntimeError(cp)
+\end{verbatim}}
+\section{Smallest representatives}
+Each row gives the middle six signs $s_4\cdots s_9$ and a minimizing
+tuple $(c_3,\ldots,c_{10})$; prepend $(1,2)$ in every case. The
+recurrences in the proof of Theorem~\ref{tabthm} verify every row.
+\begin{center}\scriptsize
+\begin{tabular}{c@{\quad}l@{\qquad}c@{\quad}l}
+\toprule
+$s_4\ldots s_9$ & $c_3,\ldots,c_{10}$ & $s_4\ldots s_9$ & $c_3,\ldots,c_{10}$\\
+\midrule
+\w{++++++} & $3,4,5,6,7,8,9,10$ & \w{+--++-} & $3,5,6,8,11,16,19,27$ \\
+\w{+++++-} & $3,4,5,6,7,9,10,13$ & \w{+--+-+} & $4,6,9,11,18,23,35,47$ \\
+\w{++++-+} & $3,4,5,6,8,9,12,15$ & \w{+--+--} & $3,5,6,7,11,12,16,21$ \\
+\w{++++--} & $3,4,5,6,8,9,10,14$ & \w{+---++} & $3,5,6,7,9,13,17,21$ \\
+\w{+++-++} & $3,4,5,7,8,11,14,17$ & \w{+---+-} & $3,5,6,7,10,14,19,28$ \\
+\w{+++-+-} & $3,4,5,7,8,11,13,19$ & \w{+----+} & $3,5,6,8,9,12,15,18$ \\
+\w{+++--+} & $3,4,5,7,8,10,13,16$ & \w{+-----} & $3,5,6,7,9,10,13,17$ \\
+\w{+++---} & $3,4,5,7,8,9,10,15$ & \w{-+++++} & $4,5,8,11,14,17,20,23$ \\
+\w{++-+++} & $3,4,6,7,10,13,16,19$ & \w{-++++-} & $4,5,8,11,14,20,23,32$ \\
+\w{++-++-} & $3,4,6,7,10,13,17,24$ & \w{-+++-+} & $4,5,8,11,17,20,29,38$ \\
+\w{++-+-+} & $3,4,6,7,11,14,21,28$ & \w{-+++--} & $4,5,8,11,14,18,24,34$ \\
+\w{++-+--} & $3,4,6,7,10,11,14,18$ & \w{-++-++} & $4,5,8,11,15,22,29,36$ \\
+\w{++--++} & $3,4,6,7,9,12,15,18$ & \w{-++--+} & $4,5,8,11,12,15,22,29$ \\
+\w{++--+-} & $3,4,6,7,8,12,13,18$ & \w{-++---} & $4,5,8,12,15,18,22,32$ \\
+\w{++---+} & $3,4,6,7,8,10,14,18$ & \w{-+--++} & $4,5,8,9,12,16,20,24$ \\
+\w{++----} & $3,4,6,7,8,9,11,16$ & \w{-+---+} & $4,5,8,10,11,14,20,26$ \\
+\w{+-++++} & $3,5,6,9,12,15,18,21$ & \w{--++++} & $4,5,7,10,13,16,19,22$ \\
+\w{+-+++-} & $3,5,6,9,12,18,21,30$ & \w{--+++-} & $4,5,7,10,13,19,22,31$ \\
+\w{+-++-+} & $3,5,6,9,12,16,23,30$ & \w{--++-+} & $4,5,7,10,13,18,26,34$ \\
+\w{+-++--} & $3,5,6,9,12,13,16,23$ & \w{--++--} & $4,5,7,10,13,15,18,26$ \\
+\w{+-+-++} & $3,5,6,10,13,20,27,34$ & \w{--+--+} & $4,5,7,10,12,15,20,25$ \\
+\w{+-+--+} & $3,5,6,9,10,13,17,21$ & \w{--+---} & $4,5,7,10,11,13,16,22$ \\
+\w{+-+---} & $3,5,6,9,11,12,15,21$ & \w{----++} & $4,5,7,8,11,14,17,20$ \\
+\w{+--+++} & $3,5,6,8,11,14,17,20$ & \w{-----+} & $4,5,7,8,10,13,16,19$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{thebibliography}{9}
+\bibitem{aa} A. Adamaszek and M. Adamaszek, Combinatorics of the
+change-making problem, \emph{European J. Combin.} 31 (2010), 47--63.
+\href{https://arxiv.org/abs/0801.0120}{arXiv:0801.0120}.
+\bibitem{cai} X. Cai, Canonical coin systems for change-making problems,
+\emph{Ninth International Conference on Hybrid Intelligent Systems}
+(2009), 499--504. \href{https://arxiv.org/abs/0809.0400}{arXiv:0809.0400}.
+\bibitem{kz} D. Kozen and S. Zaks, Optimal bounds for the change-making
+problem, \emph{Theoret. Comput. Sci.} 123 (1994), 377--388.
+\bibitem{vz} C. A. Van Cott and Q. Zhang, The change-making problem for
+six coin values and beyond, \emph{Discrete Math.} 349 (2026), 114669.
+\href{https://doi.org/10.1016/j.disc.2025.114669}{doi:10.1016/j.disc.2025.114669};
+\href{https://arxiv.org/html/2303.00078v2}{arXiv:2303.00078v2}.
+\bibitem{prev11} J. Nistal, Van Cott--Zhang prefix patterns for every
+length at least eleven, Palomar Registry, 27 November 2026,
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000001&version=1}{entry 000001}.
+\bibitem{prev7} J. Nistal, Seven-denomination case of Van Cott--Zhang
+Conjecture 5.2(1), Palomar Registry, 27 November 2026,
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000034&version=1}{entry 000034}.
+\end{thebibliography}
+\end{document}
