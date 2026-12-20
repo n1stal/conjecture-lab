@@ -5,11 +5,15 @@ const { q, field, proof, sort } = form.elements
 const saved = find('.catalogue-saved')
 const count = find('.catalogue-count')
 const clear = find('.catalogue-clear')
+const share = find('.catalogue-share')
+const shareURL = find('#catalogue-url')
 const empty = find('.catalogue-empty')
+const emptyAction = empty.querySelector('button')
+const impact = find('.catalogue-impact')
 const list = find('.catalogue-list')
 const area = root.dataset.area
 const normalize = text => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
-  .replace(/[\p{P}\s]+/gu, ' ').trim()
+  .replaceAll('ł', 'l').replaceAll('ø', 'o').replace(/[\p{P}\s]+/gu, ' ').trim()
 
 const rows = Array.from(list.children, node => ({
   node, ...node.dataset,
@@ -25,6 +29,7 @@ const orders = {
 }
 let order = 'impact'
 let savedOnly = false
+let bookmarks = 0
 let editing = false
 
 function readSaved() {
@@ -40,12 +45,13 @@ function render() {
   const ids = readSaved()
   const terms = normalize(q.value).split(' ')
   const filtered = Boolean(q.value || proof.value || field.value !== area)
+  const active = document.activeElement?.closest('.catalogue-item')
   if (order !== sort.value) {
     order = sort.value
     list.replaceChildren(...orders[order].map(row => row.node))
   }
   let matches = 0
-  let bookmarks = 0
+  bookmarks = 0
   for (const row of rows) {
     const bookmarked = ids.has(row.id)
     if (bookmarked) bookmarks++
@@ -55,10 +61,14 @@ function render() {
     row.node.hidden = !visible
     if (visible) matches++
   }
-  count.textContent = `${matches} ${matches === 1 ? 'entry' : 'entries'}`
+  count.textContent = `${matches} ${savedOnly ? 'saved ' : ''}${matches === 1 ? 'entry' : 'entries'}`
   saved.setAttribute('aria-pressed', String(savedOnly))
   saved.querySelector('span').textContent = bookmarks
-  clear.hidden = !filtered
+  clear.hidden = !filtered || !matches
+  // Saved IDs live in this browser and cannot be shared in the URL.
+  share.hidden = savedOnly || !matches || (!filtered && order === 'impact')
+  shareURL.textContent = share.hidden ? '' : location.href
+  impact.hidden = order !== 'impact'
   empty.hidden = matches > 0
   if (!matches) {
     const noSaved = savedOnly && !bookmarks
@@ -66,7 +76,15 @@ function render() {
     empty.querySelector('p').textContent = noSaved
       ? 'Use the bookmark beside an entry to save it on this device.'
       : 'Try a different search or broaden your filters.'
-    empty.querySelector('button').textContent = noSaved ? 'Show all entries' : 'Clear filters'
+    emptyAction.textContent = noSaved ? 'Show all entries' : 'Clear filters'
+  }
+  // Removing a bookmark can hide the focused row, including from another tab.
+  if (active?.hidden) {
+    const next = orders[order].find(row => !row.node.hidden &&
+      (active.compareDocumentPosition(row.node) & Node.DOCUMENT_POSITION_FOLLOWING))
+    const target = next ?? orders[order].findLast(row => !row.node.hidden)
+    const button = target?.node.querySelector('.save-result') ?? emptyAction
+    button.focus()
   }
 }
 
@@ -100,6 +118,7 @@ function update(typing = false) {
     return
   }
   if (url.href !== location.href) {
+    // Keep an edit to the search field as one step in browser history.
     if (typing && editing) history.replaceState(null, '', url)
     else history.pushState(null, '', url)
   }
@@ -126,13 +145,12 @@ saved.addEventListener('click', () => {
   update()
 })
 clear.addEventListener('click', resetFilters)
-empty.querySelector('button').addEventListener('click', () => {
-  if (savedOnly && saved.querySelector('span').textContent === '0') savedOnly = false
+emptyAction.addEventListener('click', () => {
+  if (!bookmarks) savedOnly = false
   resetFilters()
 })
 window.addEventListener('lab-saved', render)
 window.addEventListener('popstate', restore)
 window.addEventListener('pageshow', event => { if (event.persisted) restore() })
 restore()
-form.hidden = saved.hidden = false
 if (location.hash === '#find') q.focus()

@@ -113,6 +113,17 @@ function previousVersions(versions) {
   </li>`)}</ul>`
 }
 
+function status(entry) {
+  // A registration applies to the submitted theorem. Keep a narrower claim
+  // or an unfinished audit visible before the reader opens the source.
+  const labels = []
+  if (/\bpartial (theorem|original conjecture|second clause)\b/i.test(entry.kind)) labels.push('Partial result')
+  else if (/^Research progress/.test(entry.kind)) labels.push('Research progress')
+  labels.push(entry.statusLabel)
+  if (entry.track === 'archive' && /under audit/i.test(entry.verification)) labels.push('Under audit')
+  return labels.join(' · ')
+}
+
 function citation(entry) {
   return `<p>Cite the source revision below and credit the original problem separately.</p>
     <div class="reader-bibtex">
@@ -131,14 +142,15 @@ function related(entry, corpus) {
   const rows = items => `<ul class="reader-related">${renderList(items, r =>
     `<li><a href="${resultPath(r.id)}">
       <span>${esc(r.essay?.title ?? r.shortTitle)}</span>${icon('arrow', 20)}
-      <small>${esc(r.statusLabel)} · ${date(r.date)}</small>
+      <small>${esc(status(r))} · ${date(r.date)}</small>
     </a></li>`)}</ul>`
   return `${sameProblem.length ? `
     <h3>${esc(entry.problem)}</h3>
     <p>${esc(entry.groupScope)}</p>${rows(sameProblem)}` : ''}
     ${other.length ? rows(other) : ''}
-    ${field.length ? `<h3>More in ${esc(entry.area)}</h3>${rows(field)}` : ''}
-    ${link(areaPath(entry.area), `Browse ${entry.area}`, 'arrow', 'text-link')}`
+    ${field.length && linked.length ? `<h3>More in ${esc(entry.area.toLowerCase())}</h3>` : ''}
+    ${field.length ? rows(field) : ''}
+    ${link(areaPath(entry.area), `All ${entry.area.toLowerCase()} results`, 'arrow', 'text-link')}`
 }
 
 function articleSections(entry, corpus, hasFigure) {
@@ -179,7 +191,7 @@ export function readerPage(entry, corpus) {
       <div class="reader-meta eyebrow">
         ${link(areaPath(area), area, null, 'reader-field')}
         <time datetime="${entry.date}">${date(entry.date)}</time>
-        ${link('#verification', entry.statusLabel, null, 'reader-status')}
+        ${link('#verification', status(entry), null, 'reader-status')}
       </div>
       <h1>${esc(title)}</h1>
       <p class="reader-deck">${esc(description)}</p>

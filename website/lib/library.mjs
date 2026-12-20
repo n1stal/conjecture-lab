@@ -21,7 +21,7 @@ function libraryHeader(title, intro) {
 
 export function figuresPage(corpus) {
   const title = 'Interactive figures'
-  const description = 'Explore the mathematics behind the papers. Open a figure to change the inputs and follow the argument.'
+  const description = 'Trace a message through a graph or change the roots of a polynomial. Each figure opens in the paper’s companion essay.'
   return {
     path: '/figures/', title, description, styles: ['library', 'figures'], className: 'library',
     body: `<div class="wrap library-inner">
@@ -68,7 +68,7 @@ function experiment() {
     <div class="library-study-copy">
       <div class="eyebrow">Hutter Prize experiment</div>
       <h2>A smaller model, a longer message</h2>
-      <p>We shrank the neural model in Riley Leff’s Brainfreeze. Compressing the first ${(size / 1e6).toFixed(1)} MB of Wikipedia text then took ${number(extra)} extra bytes. We stopped before the full run and submitted no entry.</p>
+      <p>We shrank the neural model in Riley Leff’s Brainfreeze. Compressing the first ${(size / 1e6).toFixed(1)} MB of its Wikipedia redirect block then took ${number(extra)} extra bytes. We stopped before the full run and submitted no entry.</p>
       <span class="text-link">Read the experiment ${icon('arrow')}</span>
     </div>
   </a>`
@@ -105,7 +105,7 @@ function provisionalNotes(archive) {
 
 export function notebooksPage(corpus) {
   const title = 'Research notebooks'
-  const description = 'Experiments, partial proofs and routes that stalled. These working notes sit outside the catalogue of established results.'
+  const description = 'These notebooks record experiments, partial proofs and failed attempts. We keep them separate from published results.'
   return {
     path: '/notebooks/', title, description, styles: ['library'], className: 'library',
     body: `<div class="wrap library-inner">

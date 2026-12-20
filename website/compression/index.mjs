@@ -4,6 +4,7 @@ const revision = '777d8d5181e3e06701e17c97fccd930e4a53c015'
 const repo = 'https://github.com/n1stal/brainfreeze-compression-study'
 const source = path => `${repo}/blob/${revision}/${path}`
 const upstream = 'https://github.com/RileyLeff/cmix-neif-brainfreeze'
+const upstreamFile = path => `${upstream}/blob/d793f0b97684193c74e43c39b58636a5fb874191/${path}`
 const formatter = new Intl.NumberFormat('en-US')
 export const number = value => formatter.format(value).replace('-', '−')
 
@@ -115,11 +116,11 @@ function chart() {
     </div>
     <span class="hp-sr" role="status" data-hp="reading"></span>
     <figcaption>
-      <p>We ran the same experimental compressor with two sets of weights. The count starts at byte ${number(textStart)}, where the transformed article text begins. It excludes earlier metadata, stored models, program code and the final coder flush.</p>
+      <p>We ran the same experimental compressor with two sets of weights. We counted output from offset ${number(textStart)} to ${number(last.end)} in the redirect block. The comparison excludes earlier metadata, stored models, program code and the final coder flush.</p>
       <details class="hp-table">
         <summary>Inspect all ${intervals.length} intervals</summary>
         <table>
-          <caption>Bytes emitted since text began, by exclusive end offset. The final column shows the change in each interval alone.</caption>
+          <caption>Bytes emitted since the start of the redirect block, by exclusive end offset. The final column shows the change in each interval alone.</caption>
           <thead><tr><th scope="col">End offset</th><th scope="col">Original</th><th scope="col">Smaller</th><th scope="col">Total extra</th><th scope="col">Interval extra</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
@@ -159,7 +160,7 @@ function budget() {
   </figure>`
 }
 
-export function renderStudy() {
+export function renderStudy(siteRevision = 'main') {
   return `<article class="hp-study">
     <header class="hp-head">
       <div class="hp-meta">
@@ -168,13 +169,17 @@ export function renderStudy() {
       </div>
       <p class="hp-kicker">Hutter Prize experiment</p>
       <h1>A smaller model, <em>a longer message</em></h1>
-      <p class="hp-lead">Shrinking both copies of the neural model in Riley Leff’s Brainfreeze saved ${number(trials[0].saved)} bytes. The compressor then wrote ${number(last.extra)} extra bytes for the first 2.7 MB of transformed Wikipedia text.</p>
+      <p class="hp-lead">Shrinking both copies of the neural model in Riley Leff’s Brainfreeze saved ${number(trials[0].saved)} bytes. The compressor then wrote ${number(last.extra)} extra bytes for the first 2.7 MB of its Wikipedia redirect block.</p>
       <p class="hp-credit">Jaime Nistal with OpenAI Codex <span aria-hidden="true">/</span> <strong>Closed without a full run</strong></p>
     </header>
 
     ${chart()}
 
     <section class="hp-copy">
+      <h2>Which pages did we measure?</h2>
+      <p><strong>Rechecked on 20 December 2026.</strong> The original study called this interval article text. We checked the transformed file again. Brainfreeze groups redirects at the front of the text stream, and our entire measurement fell inside that block.</p>
+      <p>We counted 53,706 complete <a href="${upstreamFile('src/author_block.h#L40-L46')}">page-end markers</a> by offset ${number(last.end)}. Brainfreeze’s <a href="${upstreamFile('src/redirect_table.h#L9-L13')}">redirect block</a> spans 71,148 pages. The <a href="${upstreamFile('src/runner.cpp#L574-L577')}">ordinary article path</a> begins at offset 18,932,807, after our last measurement. The byte counts stand. They tell us how the model handled redirects.</p>
+
       <h2>Why a byte was worth two</h2>
       <p>The Hutter Prize asks how small you can make <em>enwik9</em>, a billion bytes of Wikipedia, and still recover every byte exactly. The score counts both the compressor and the archive that unpacks itself.</p>
       <p>In <a href="${upstream}/releases/tag/v1.0">Brainfreeze v1.0</a>, the compressor weighs in at ${number(release.comp9.bytes)} bytes and the archive at ${number(release.archive9.bytes)}. Each contains the same ${number(originalSize)}-byte neural model. Take one byte out of those weights and you save it twice.</p>
@@ -185,10 +190,10 @@ export function renderStudy() {
     ${budget()}
 
     <section class="hp-copy">
-      <h2>Why the text cost more</h2>
+      <h2>Why the redirects cost more</h2>
       <p>In the most aggressive trial, we narrowed the range of whole numbers some of the model’s weights could take. The trained model was cheaper to store and worse at predicting the next symbol. When a compressor assigns a lower probability to the symbol that arrives, it generally needs more bits to record it.</p>
-      <p>Brainfreeze combines the neural prediction with several others. Could they make up the difference? On a <a href="${source('evidence/models/transfer-1.json')}">shorter stretch of 96 articles</a>, the neural model’s extra prediction cost was equivalent to 12,212 bytes. After mixing, the compressor still wrote 9,974 extra bytes. About <strong>81.7%</strong> of the penalty survived.</p>
-      <p>Those articles belonged to the pilot training split. We couldn’t assume the same rate for the rest of the file. Still, the smaller model cost extra bytes in all ${intervals.length} intervals we measured. The two runs differed by ${number(last.extra)} bytes over just ${number(last.size)} bytes of article text. Our entire allowance for extra code and data was ${number(trials[0].margin)} bytes. We stopped there.</p>
+      <p>Brainfreeze combines the neural prediction with several others. Could they make up the difference? On a <a href="${source('evidence/models/transfer-1.json')}">shorter stretch of the redirect block</a>, the neural model’s extra prediction cost was equivalent to 12,212 bytes. After mixing, the compressor still wrote 9,974 extra bytes. About <strong>81.7%</strong> of the penalty survived.</p>
+      <p>The training pipeline grouped that stretch into 96 documents, all in the pilot training split. We couldn’t assume the same rate for ordinary articles. Still, the smaller model cost extra bytes in all ${intervals.length} intervals we measured. The two runs differed by ${number(last.extra)} bytes over just ${number(last.size)} bytes of redirect data. Our entire allowance for extra code and data was ${number(trials[0].margin)} bytes. We stopped there.</p>
 
       <h2>What else we tried</h2>
       <p>One useful result came from a different part of the project. We could <a href="${repo}/tree/${revision}/evidence/priors">read compressed training data directly</a>, avoiding a second unpacked copy. All five input arrays matched the reference across 202 sequential and 207 shuffled batches in the pilot.</p>
@@ -201,16 +206,16 @@ export function renderStudy() {
           <p>We used gradients to choose 65,536 integer weights to move one step toward zero. The change cost 0.041645 extra bits per target. Picking weights at random within the same layers and signed values cost only 0.005779. A local estimate proved unreliable when we made so many edits at once. <a href="${source('evidence/models/grid.csv')}">All 11 trials</a></p>
         </details>
         <details><summary>Change when the compressor skips a step</summary>
-          <p>We gave the switch that skips later mixing steps three more predictions to work with. Including the initial metadata, it saved four bytes through offset 18 million. Looking at article text alone reversed the result. The compressor wrote 11 extra bytes. <a href="${source('evidence/traces/matched-18m.txt')}">Three-way comparison</a></p>
+          <p>We gave the switch that skips later mixing steps three more predictions to work with. Including the initial metadata, it saved four bytes through offset 18 million. Looking at the redirect block alone reversed the result. The compressor wrote 11 extra bytes. <a href="${source('evidence/traces/matched-18m.txt')}">Three-way comparison</a></p>
         </details>
         <details><summary>Correct the final prediction</summary>
-          <p>Replaying recorded predictions with a correction saved 134 bytes over a later million bytes of text. The prototype also needed two calibration files of 2,584 bytes each. The replay relied on recorded inputs, so it left open whether the archive could decode on its own. <a href="${source('evidence/traces/residual.txt')}">Replay measurements</a></p>
+          <p>Replaying recorded predictions with a correction saved 134 bytes over a later million bytes in the redirect block. The prototype also needed two calibration files of 2,584 bytes each. The replay relied on recorded inputs, so it left open whether the archive could decode on its own. <a href="${source('evidence/traces/residual.txt')}">Replay measurements</a></p>
         </details>
       </div>
 
       <h2>What we can claim</h2>
-      <p>We measured a saving in the stored models and a cost on early text. A prize score would require compressing the whole file, recovering the original billion bytes from the archive and checking time, memory and disk use. We never completed that run or submitted an entry.</p>
-      <p>Riley Leff’s original Brainfreeze <a href="${upstream}/blob/d793f0b97684193c74e43c39b58636a5fb874191/README.md">passed technical judging</a> on 18 December 2026. The <a href="https://mattmahoney.net/dc/text.html">benchmark record</a> gives the reference score used here.</p>
+      <p>We measured a saving in the stored models and a cost on redirects. A prize score would require compressing the whole file, recovering the original billion bytes from the archive and checking time, memory and disk use. We never completed that run or submitted an entry.</p>
+      <p>Riley Leff’s original Brainfreeze <a href="${upstreamFile('README.md')}">passed technical judging</a> on 18 December 2026. The <a href="https://mattmahoney.net/dc/text.html">benchmark record</a> gives the reference score used here.</p>
     </section>
 
     <footer class="hp-sources">
@@ -221,6 +226,7 @@ export function renderStudy() {
         <li><a href="${source('docs/results.md')}">Full results</a></li>
         <li><a href="${source('docs/reproduce.md')}">Reproduction guide</a></li>
         <li><a href="${source('SHA256SUMS')}">SHA-256 manifest</a></li>
+        <li><a href="https://github.com/n1stal/conjecture-lab/blob/${siteRevision}/website/compression/verify-block.py">Verify the redirect boundary</a></li>
       </ul>
     </footer>
   </article>`

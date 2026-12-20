@@ -65,7 +65,7 @@ const pages = [
   homePage(corpus), cataloguePage(corpus), figuresPage(corpus), notebooksPage(corpus), aboutPage(corpus),
   { path:'/notebooks/hutter-prize/', title:'A smaller model, a longer message', className:'compression',
     description:'A Hutter Prize experiment on the cost of shrinking Brainfreeze, with measured results and interactive figures.',
-    scripts:['study'], styles:['study'], body:renderStudy() },
+    scripts:['study'], styles:['study'], body:renderStudy(corpus.revision) },
   ...corpus.areas.map(area => cataloguePage(corpus,area)),
   ...entries.map(entry => readerPage(entry,corpus)),
   missingPage,

@@ -135,6 +135,13 @@ test('indexes every distinct released paper and companion once, including supple
 test('reviewed preprints stay outside the formal list and match both published file hashes', () => {
   const preprints = entries.filter(e => e.track === 'preprint')
   assert.equal(preprints.length, counts.preprints)
+  const overrides = 'website/data/preprints.json'
+  if (existsSync(new URL(overrides, root))) {
+    for (const [id, metadata] of Object.entries(JSON.parse(read(overrides)))) {
+      if (metadata.status === 'hold') assert.notEqual(byId.get(id)?.track, 'preprint', id)
+      else assert.ok(byId.get(id)?.links.pdf, `Review release receipts or set status to hold: ${id}`)
+    }
+  }
   for (const e of preprints) {
     const dir = `papers/${e.id}/`
     const notes = read(`${dir}README.md`)
@@ -142,7 +149,7 @@ test('reviewed preprints stay outside the formal list and match both published f
     for (const path of ['paper.pdf', 'paper.tex']) {
       assert.ok(manifest.includes(sha256(dir + path)), `Hash mismatch: ${dir}${path}`)
     }
-    assert.ok(notes.startsWith(`# ${e.title}\n`))
+    assert.equal(notes.split(/\r?\n/, 1)[0].trim(), `# ${e.title}`)
     assert.doesNotMatch(e.statement, /\]\(|\*\*|sha-256/i)
     assert.equal(e.registered, false)
     assert.equal(e.links.lean, null)
@@ -194,6 +201,8 @@ test('a hold, incomplete release, failed review or missing exact receipt prevent
     { notes: notes.replace('Independent AI review', 'Independent AI review has not passed. A check') },
     { notes: notes + '\n\nReview pending.' }, { notes: notes + '\n\nDraft.' },
     { notes: notes + '\n\nThe latest independent review failed.' },
+    { notes: notes + '\n\nThe current edition is not yet reviewed.' },
+    { notes: notes.replace(/\*\*Result\.\*\* .+/, '') },
     { notes: notes.split('**Verification.**')[0], metadata: { status: 'preprint' } },
     { notes: notes.replace('neither Lean-formalized nor human peer-reviewed', 'complete') },
     { manifest: '0'.repeat(64) + '  paper.tex' },
@@ -203,6 +212,17 @@ test('a hold, incomplete release, failed review or missing exact receipt prevent
   assert.throws(() => readPreprint({ ...fixture, metadata: { status: 'registered' } }), /Invalid preprint status/)
   assert.throws(() => readPreprint({ ...fixture, metadata: { featured: true } }), /Invalid preprint field/)
   assert.throws(() => readPreprint({ ...fixture, metadata: { date: '2026-02-31' } }), /Invalid preprint date/)
+})
+
+test('preprint links use the supplied checkout SHA if history is unavailable', () => {
+  const sha = '7890'.repeat(10)
+  const snapshot = loadCorpus({ revision: sha })
+  for (const e of snapshot.entries.filter(e => e.track === 'preprint')) {
+    assert.equal(e.commit, sha)
+    assert.ok(e.links.source.includes(sha))
+    assert.ok(e.links.tex.includes(sha))
+    assert.ok(e.bibtex.includes(sha))
+  }
 })
 
 test('resolves immutable repository URLs against local Git objects when available', t => {

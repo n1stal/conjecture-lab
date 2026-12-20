@@ -24,7 +24,11 @@ function syncSaved(notify = false) {
     button.setAttribute('aria-pressed', String(active))
     button.title = active ? 'Remove from reading list' : 'Save to reading list'
     const label = button.querySelector('span')
-    if (label) label.textContent = active ? 'Saved' : 'Save'
+    if (label) {
+      label.textContent = active ? 'Saved' : 'Save'
+      const name = button.getAttribute('aria-label') || 'Save'
+      button.setAttribute('aria-label', name.replace(/^Saved?\b/, label.textContent))
+    }
   }
   if (notify) window.dispatchEvent(new CustomEvent(storageKey, { detail: [...saved] }))
 }

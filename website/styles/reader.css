@@ -135,6 +135,8 @@
 .reader-cite-link .icon { order: -1; }
 .reader-toc a:hover, .reader-tools .reader-tool-secondary:hover, .reader-actions > *:hover,
 .reader-actions .save-result[aria-pressed="true"], .reader-copy:hover { color: var(--accent); }
+.reader-tools :focus-visible, .reader-toc-desktop a:focus-visible { outline-offset: -2px; }
+.reader-tools .button.primary:focus-visible { outline: 2px solid var(--paper); outline-offset: -5px; }
 
 .reader-content { grid-area: article; min-width: 0; }
 .reader-section { scroll-margin-top: 50px; }
@@ -337,10 +339,13 @@
   .reader-actions > * { min-height: 40px; }
 }
 
+@media (max-width: 650px) {
+  .reader-meta .reader-status { width: 100%; }
+  .reader-meta .reader-status::before { content: none; }
+  .reader-meta time::before { padding-inline: 8px; }
+}
+
 @media (max-width: 520px) {
-  .reader-meta { justify-content: center; }
-  .reader-meta .reader-field { width: 100%; }
-  .reader-meta time::before { content: none; }
   .reader-head { padding-top: 38px; }
   .reader-head h1 { line-height: 1.05; }
   .reader-deck { margin-top: 14px; }
@@ -354,10 +359,20 @@
 }
 
 @media print {
-  .reader-grid { display: block; }
+  .reader .main-nav, .reader .nav-tools, .reader .footer,
   .reader-toc, .reader-tools, .reader-copy { display: none; }
+  .reader-article, .reader .mast-inner { width: 100%; }
+  .reader .mast-inner { display: flex; justify-content: center; min-height: 36pt; }
+  .reader-grid { display: block; padding-top: 20pt; }
   .reader-head { padding-block: 12pt; }
+  .reader-head h1 { font-size: 30pt; }
+  .reader-deck, .reader-prose > p { font-size: 13pt; }
+  .reader-record { padding-top: 12pt; font-size: 11pt; }
   .reader-section { break-inside: auto; }
+  .reader-section + .reader-section { margin-top: 20pt; }
+  .reader-section > h2 { font-size: 18pt; margin-bottom: 8pt; }
   .reader-section > h2, .reader-section > h3 { break-after: avoid; }
-  .reader-article .figure-lab { break-inside: avoid; }
+  .reader-article .figure-lab, .reader-bibtex, .reader-resources > div, .reader-list > li {
+    break-inside: avoid;
+  }
 }

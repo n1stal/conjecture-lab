@@ -99,7 +99,8 @@ function catalogueEntry(r, group, bibtex, revision, original) {
 const markdownLink = /\[([^\]\n]+)\]\(([^)\s]+)\)/g
 function prose(text) {
   return text.replace(markdownLink, '$1').replace(/^\*\*(?:Results?|Scope|Statement)[.:]\*\* /i, '')
-    .replaceAll('**', '').replaceAll('$', '').replaceAll('\\ge', ' ≥ ')
+    .replaceAll('**', '').replace(/(^|\s)\*([^*\n]+)\*(?=\s|[,.!?)]|$)/g, '$1$2')
+    .replaceAll('$', '').replace(/\\geq?(?![a-z])/g, ' ≥ ')
     .replaceAll('\\tfrac12', '½').replaceAll('\\sqrt{k-4}', '√(k−4)')
     .replaceAll('\\log', 'log').replaceAll('\\pi', 'π')
     .replaceAll('n^{3/2}', 'n^(3/2)').replaceAll('2^{n/7}', '2^(n/7)')
@@ -124,9 +125,14 @@ function matchesReceipt(notes, manifest, pdf, tex) {
 
 function reviewed(notes, tex, indexed) {
   const text = notes.replace(/\s+/g, ' ')
-  if (/\b(?:draft|unreviewed|withdrawn|embargoed|under (?:review|audit)|work in progress|(?:awaiting|pending) (?:independent )?(?:AI )?(?:review|audit))\b/i.test(text) ||
-      /\b(?:no|without|not yet) (?:independent )?AI (?:reviews?|audits?|checks?)\b/i.test(text) ||
-      /\b(?:reviews?|audit|release)\b[^.]{0,60}\b(?:pending|incomplete|failed|rejected|scheduled|planned|ongoing|on hold|not (?:yet )?(?:passed|completed?|approved))\b/i.test(text)) return false
+  const withheld = [
+    /\b(?:draft|unreviewed|withdrawn|embargoed|on hold|under (?:review|audit)|work in progress)\b/i,
+    /\b(?:awaiting|pending) (?:independent )?(?:AI )?(?:review|audit)\b/i,
+    /\b(?:no|without|not yet) (?:independent )?AI (?:reviews?|audits?|checks?)\b/i,
+    /\bnot (?:yet )?(?:reviewed|approved|audited|passed|completed?)\b/i,
+    /\b(?:reviews?|audit|release)\b[^.]{0,60}\b(?:pending|incomplete|failed|rejected|scheduled|planned|ongoing|requested)\b/i,
+  ]
+  if (withheld.some(marker => marker.test(text))) return false
   // The release must distinguish an internal review from both peer review
   // and formal verification. The title alone never establishes review status.
   if (!/\b(?:not|no|nor|neither|without)\b[^.]{0,90}\bhuman[- ]peer[- ]review/i.test(text) ||
@@ -138,7 +144,7 @@ function reviewed(notes, tex, indexed) {
   })
   // Some older releases record the independent review in the central paper
   // index and the AI disclosure in the TeX source instead of the local README.
-  return receipt || (indexed && /independent AI checks/i.test(tex))
+  return receipt || (indexed && /independent AI checks\s+are not human peer review or formal verification/i.test(tex))
 }
 
 function validDate(value) {
@@ -178,14 +184,14 @@ export function readPreprint({ id, notes, pdf, tex, manifest = '', indexed = fal
   }
   if (metadata.status && metadata.status !== 'preprint') throw Error(`Invalid preprint status for ${id}`)
   if (metadata.date && !validDate(metadata.date)) throw Error(`Invalid preprint date for ${id}`)
-  if (!pdf.subarray(0, 5).equals(Buffer.from('%PDF-')) || !/Jaime[~\s]+Nistal/i.test(tex) ||
+  if (!pdf.subarray(0, 5).equals(Buffer.from('%PDF-')) || !/\\author\s*\{[^}]*Jaime[~\s]+Nistal/i.test(tex) ||
       !reviewed(notes, tex, indexed) || !matchesReceipt(notes, manifest, pdf, tex)) return null
 
   const sections = notes.trim().split(/\n\s*\n/)
   const title = sections[0].match(/^# (.+)$/m)?.[1]?.trim()
   const result = sections.findIndex(p => /^\*\*(?:Results?|Scope|Statement)[.:]\*\*/i.test(p))
   const first = result >= 0 ? result : sections.findIndex((p, index) => index > 0 &&
-    !/^(?:#|\[|\||Jaime Nistal|The mirror matches|\*\*(?:Verification|Prior work|Review)|Three independent|This preprint passed)/i.test(p))
+    !/^(?:#|\[|\||```|[-*] |Jaime Nistal|The mirror matches|\*\*(?:Verification|Prior work|Review|Status)|Three independent|This preprint passed|Independent AI|Exact release|Rebuild|To build)/i.test(p))
   if (!title || first < 1) return null
   const includeScope = ['countable-similarity-products', 'elliptic-islands-circular-caps',
     'escaping-balls-circular-caps', 'prime-avoidance-fibonacci', 'positive-curvature-outer-billiards'].includes(id)
@@ -208,12 +214,39 @@ export function readPreprint({ id, notes, pdf, tex, manifest = '', indexed = fal
   }
 }
 
+// One history traversal keeps individual release pins stable across unrelated
+// site changes. A depth-one clone sees just the checked-out revision. An
+// exported source tree has no history, so use the supplied build SHA below.
+function paperRevisions(revision) {
+  const editions = new Map()
+  let log
+  try {
+    log = execFileSync('git', ['log', '--format=%H %cs', '--name-only', revision, '--', 'papers/'], {
+      cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+    })
+  } catch {
+    return editions
+  }
+  let edition
+  for (const line of log.split('\n')) {
+    if (/^[0-9a-f]{40} /.test(line)) {
+      const [commit, date] = line.split(' ')
+      edition = { commit, date }
+    } else {
+      const id = line.match(/^papers\/([\w-]+)\//)?.[1]
+      if (id && !editions.has(id)) editions.set(id, edition)
+    }
+  }
+  return editions
+}
+
 function discoverPreprints(records, revision) {
   const metadata = existsSync(new URL(overridesPath, root)) ? json(overridesPath) : {}
   const catalogued = new Set(records.map(r => r.id))
   const index = read('papers/README.md').split('## Independently reviewed preprints')[1] ?? ''
   const directories = readdirSync(new URL('papers/', root), { withFileTypes: true })
     .filter(d => d.isDirectory() && slug.test(d.name)).map(d => d.name).sort()
+  const history = paperRevisions(revision)
   const results = []
   for (const id of directories) {
     if (catalogued.has(id) || Object.hasOwn(archive, id)) continue
@@ -230,14 +263,17 @@ function discoverPreprints(records, revision) {
     if (!paper) continue
     // On a shallow clone this is the checkout date. A dated TeX source or
     // optional metadata takes precedence over that last-resort fallback.
-    paper.date ??= execFileSync('git', ['log', '-1', '--format=%cs', '--', `${project}/paper.pdf`],
-      { cwd: root, encoding: 'utf8' }).trim()
-    if (!validDate(paper.date)) throw Error(`Missing release date for ${id}. Add one to ${overridesPath}`)
+    const commit = history.get(id)?.commit ?? revision
+    paper.date ??= history.get(id)?.date
+    if (!validDate(paper.date)) {
+      console.warn(`Skipping ${id} without a release date. Supply Git history or set the date in ${overridesPath}.`)
+      continue
+    }
     const scripts = files.filter(name => /\.(py|js)$/.test(name))
     // A complete source bundle can include witnesses missing from a standalone checker.
-    paper.check ??= scripts.length > 1 ? tree(revision, project)
-      : scripts.length === 1 ? blob(revision, `${project}/${scripts[0]}`) : null
-    results.push(manuscriptEntry(id, revision, paper))
+    paper.check ??= scripts.length > 1 ? tree(commit, project)
+      : scripts.length === 1 ? blob(commit, `${project}/${scripts[0]}`) : null
+    results.push(manuscriptEntry(id, commit, paper))
   }
   // Existing editorial order is explicit. Newly discovered preprints follow
   // the curated set, newest first. Neither tier affects the featured list.
@@ -247,8 +283,8 @@ function discoverPreprints(records, revision) {
 }
 
 function manuscriptEntry(id, revision, paper) {
-  const [date, commit] = releases[id] ?? [paper.date, revision]
   const archived = Object.hasOwn(archive, id) ? archive[id] : null
+  const [date, commit] = archived ? releases[id] : [paper.date, revision]
   const m = archived ?? paper
   const track = archived ? 'archive' : 'preprint'
   const project = archived ? `research/${m.project}` : `papers/${id}`
