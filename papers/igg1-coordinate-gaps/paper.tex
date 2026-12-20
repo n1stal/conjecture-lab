@@ -1,0 +1,208 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{\newcommand{\toprule}{\hline}\newcommand{\midrule}{\hline}\newcommand{\bottomrule}{\hline}\def\cmidrule(lr)#1{\cline{#1}}}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.89in,bottom=0.90in,headheight=15pt,headsep=18pt,footskip=33pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{navy}{HTML}{122D42}
+\definecolor{sea}{HTML}{176661}
+\definecolor{muted}{HTML}{466073}
+\definecolor{ruleline}{HTML}{C5D3D9}
+\definecolor{wash}{HTML}{EFF5F5}
+\hypersetup{pdftitle={A nine-position gap or a missing antibody domain?},pdfauthor={Jaime Nistal},pdfsubject={Human IgG1 coordinate coverage},pdfkeywords={CH1, IgG1, Fab, cryo-EM, diffraction, data quality}}
+\title{A nine-position gap or a missing antibody domain?}
+\author{Jaime Nistal}
+\date{2026-12-20}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\ch}{C$_{\mathrm H}$1}
+\newcommand{\clight}{C$_{\mathrm L}$}
+\newcommand{\ca}{C$_{\alpha}$}
+\newcommand{\unitA}{\,\AA}
+\newcommand{\hd}[1]{\par\medskip{\color{navy}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\pagehead}[2]{\clearpage{\sffamily\small\bfseries\color{sea}#1}\par\vspace{2pt}{\color{navy}\sffamily\bfseries\fontsize{21}{24}\selectfont#2\par}\smallskip}
+\newcommand{\captionline}[2]{\par{\small\color{muted}\textbf{\color{navy}#1.} #2\par}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\pdb}[1]{\href{https://files.rcsb.org/download/#1.cif.gz}{\textsf{#1}}}
+\makeatletter
+\def\ps@study{%
+\def\@oddhead{\vbox{\hbox to\textwidth{\footnotesize\sffamily\bfseries\color{sea}CONJECTURE LAB\hfill\color{muted}STRUCTURAL IMMUNOLOGY}\vskip5pt\color{ruleline}\hrule}}%
+\def\@oddfoot{\footnotesize\sffamily\color{muted}Nistal\quad/\quad Human IgG1 coordinate coverage\hfill 20 December 2026\quad\textbf{\color{sea}\thepage}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\maketitle}{%
+{\fontsize{25}{29}\selectfont\sffamily\bfseries\color{navy}\@title\par}
+\vspace{4pt}{\sffamily\color{muted}\textbf{\@author}\quad\textbar\quad\@date\quad\textbar\quad Computational conjecture\par}}
+\makeatother
+\pagestyle{study}
+\raggedbottom
+\begin{document}
+\maketitle
+\hd{Abstract}
+A protein sequence may be declared in an archive entry even if the deposited coordinates omit an entire domain. We measured this discrepancy in the same 98-position human IgG1 segment across two panels of antibody structures. In vaccine-antigen complexes, 10 of 14 incomplete X-ray models had gaps confined to one short loop. All 19 incomplete electron microscopy (EM) models lacked the whole segment. The mean of the two conditional rates was 85.71\%. A separate antibody panel scored 83.80\% (95\% study-bootstrap interval 74.07\%--92.18\%).
+
+\textbf{The partner domain changed the interpretation.} Across 38 representative EM models missing nearly all of the first heavy-chain constant domain, we found at most two backbone positions in the light-chain constant domain. The result is consistent with teams building primarily the variable fragment when the antibody elbow is flexible. Complete EM models had coarser median resolution, consistent with fitting complete templates. Neither mechanism can be identified from coordinate coverage alone.
+
+\hd{A forecast with an explicit denominator}
+The first heavy-chain constant domain (\ch) spans positions 1--98 of UniProt P01857, EU Ala118--Val215. Its A--B or CH1-1 loop window, positions 14--22, is \texttt{SSKSTSGGT} (EU Ser131--Thr139). Let $M$ contain the positions missing a positive-occupancy \ca\ in model 1 and let $W=\{14,\ldots,22\}$. We predict that in a new series with the same eligibility and sampling rules,
+\[
+ \begin{aligned}
+ L&=\Pr(M\subseteq W\mid M\ne\varnothing,\ \text{X-ray}),\\
+ D&=\Pr(|M|\ge90\mid M\ne\varnothing,\ \text{EM}),\\
+ \min(L,D)&\ge0.60,\qquad S=(L+D)/2\ge0.70.
+ \end{aligned}
+\]
+Every other incomplete pattern receives zero credit. Complete models enter a second calculation using all representatives in the denominator.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Panel and method & All & Complete & Incomplete & Hits / incomplete & Hits / all\\
+\midrule
+Vaccine X-ray &19&5&14&10/14 (71.4\%)&52.6\%\\
+Vaccine EM &22&3&19&19/19 (100\%)&86.4\%\\
+External X-ray &115&55&60&51/60 (85.0\%)&44.3\%\\
+External EM &28&5&23&19/23 (82.6\%)&67.9\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captionline{Table 1}{The four denominators. With all models included, the mean falls to 69.5\% in the vaccine panel and 56.1\% externally. The conjecture concerns archived coordinates. It makes no prediction of vaccine efficacy, antibody potency or molecular motion.}
+
+\pagehead{01\quad OBSERVATIONS}{What the coordinate files leave out}
+\includegraphics[width=\linewidth]{figures/01_coverage.png}
+\captionline{Figure 1}{Each mask represents a distinct antibody cluster. The two far-left marks in panel A are failures of the strict local criterion. Both structures lack just the first position. Panels B and D show the tendency for EM models to omit the entire constant module.}
+
+\hd{The cost of selecting incomplete records}
+Externally, 55 of 115 X-ray models (47.8\%) and 5 of 28 EM models (17.9\%) were complete (two-sided Fisher $p=0.0050$). The corresponding vaccine counts were 5 of 19 (26.3\%) and 3 of 22 (13.6\%, $p=0.436$). The strong external disparity explains why the short-loop rate rises from 44.3\% to 85.0\% when we exclude complete diffraction models. The two denominators answer different questions.
+
+Every \emph{clustered representative} meeting the EM threshold lacked all 98 positions. Two other vaccine deposits passed the threshold with a small remnant. \pdb{27UC} lacked 96 positions and \pdb{9NJ3} lacked 97. A threshold of 90 is a forecast convention. The selected observations cannot distinguish it from a threshold of 98.
+
+\pagehead{02\quad INTERPRETATION}{The two constant domains disappear together}
+\hd{A check on the other chain}
+A Fab pairs a heavy and a light chain. Their variable domains form the Fv fragment. A flexible elbow connects Fv to the paired constant domains \ch\ and \clight. When averaging particles blurs that pair, focused refinement can preserve the antigen--Fv region while leaving the entire constant module out of the model \cite{mallet,kung}. Conversely, fitting an intact structure as a rigid body can retain every coordinate even where local support is weak \cite{lin}.
+
+We searched non-\ch\ polymer entities for human kappa and lambda constant domains (UniProt P01834 and P0DOY2). A local alignment had to cover at least 80\% of the reference with identical pairs at at least 70\% of reference positions. We counted model-1 \ca\ coordinates of positive occupancy at aligned positions, scanning every matching copy. This checks for any \clight\ in a deposition and does not assume that different Fabs can be paired unambiguously.
+
+In 38/38 representatives and 60/60 deposits with domain-scale \ch\ loss, no mapped \clight\ copy had more than two \ca\ positions. In 4 representatives and 7 deposits, at least one copy retained one or two positions at the boundary. Thus absence of the domain does not mean zero coordinates in every case. \pdb{8H3M} lacks a deposited light chain. The atypical construct \pdb{8TNI} has no modeled \clight\ positions.
+
+When EM retained much of \ch, we also found X-ray-like loop gaps. \pdb{7MPG} and \pdb{9OJ9} lack positions 15--20, and \pdb{8HC6} lacks 16--21. \pdb{8TJO} lacks 16--22 \emph{and} 74--79, so it fails the local-only test. The distinction between methods is strongest at the level of the whole module.
+
+\hd{Resolution is an unreliable guide to completeness}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Median resolution (\AA)}&\multicolumn{2}{c}{Median year, incomplete}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Panel & Complete EM & Incomplete EM & X-ray & EM\\
+\midrule
+Vaccine &3.40&3.04&2016.5&2024.0\\
+External &3.60&3.27&2016.5&2023.0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captionline{Table 2}{The three and five complete EM representatives had coarser median resolutions than the corresponding incomplete models. Nominal global resolutions are not directly interchangeable across methods.}
+
+The complete EM group includes \pdb{9O7H} at 4.80\unitA. A complete template could account for some of the inversion, but these samples are small. A complete coordinate set cannot establish that a map resolved each residue. Local validation, model-building records and masks would help discriminate among explanations \cite{pintilie}.
+
+A useful within-sequence example is \pdb{4JHW} versus \pdb{27RI}. The same upstream heavy sequence accompanies a complete \ch\ in the 3.60\unitA\ X-ray model and no \ch\ coordinates in the 2.77\unitA\ EM model. The rest of the specimen and study conditions were not held fixed.
+
+\pagehead{03\quad DESIGN}{A common sequence and two sampling frames}
+\hd{Selection and deduplication}
+The RCSB discovery search combined antibody terms with terms for influenza hemagglutinin and respiratory-virus antigens. Of 662 experimental entries, 129 declared the exact 98-position human sequence after at least 90 upstream residues. Matching this constant domain does not imply a human donor. Manual curation by title and entity selected 66 complexes involving influenza H1/H3/B hemagglutinin or RSV, human metapneumovirus and parainfluenza F. Vaccine relevance describes the target, without implying a vaccinated donor.
+
+The original idea of comparing only retained loops was vulnerable to selection. Just 13 of 53 EM entries and 74 of 76 X-ray entries in the broad screen retained at least 73 positions in the first observed copy. We recorded the replacement rule before computing external gap outcomes. This internal decision record has no independent timestamp or registration.
+
+A separate title query produced a mixed set of free and bound antibodies, including many outside the vaccine context. After removing discovery accessions, we sorted the remaining uppercase identifiers by SHA-256 and sampled the first 540. Of 209 exact matches, one shared a study with discovery, leaving 208. The script also excludes any external entry with at least 90\% upstream sequence similarity to a discovery antibody.
+
+We used the lexicographically first matching entity and label chain in each deposition, even if the coordinates were absent. Offsets in the declared polymer sequence determined the 98 positions. Two entries shared an edge when any pair of upstream heavy segments had unit-cost edit distance at most 10\% of the longer length. One representative per connected component was chosen by finest nominal resolution, then by accession. This procedure can merge unrelated antibodies or split relatives. It is a proxy for redundancy, not a clonal genealogy.
+
+\hd{Testing the surface explanation}
+A prior analysis incorrectly removed the light chain and heavy variable domain when measuring solvent exposure. That made buried interface patches appear accessible. We recalculated exposure on both chains A and B of intact \pdb{5WCA} using a 1.4\unitA\ probe and 960 sphere points per atom. A projected footprint was the convex-hull area of the nine \ca\ positions in their first two principal axes. We allowed at most 10\% discrepancy in each area and required connectivity at 8\unitA.
+
+The A--B window had 601.35\unitA$^2$ of exposed area and a 58.33\unitA$^2$ footprint. Of 2,067 candidate sets, 11 matched. No X-ray gap set lay entirely inside a matched patch. The fixed EM rate alone accounts for the 50.00\% and 41.30\% combined control scores.
+
+The protruding E--F loop (positions 72--80, originally decoy 4) exposes 658.46\unitA$^2$. It has a mean \ca\ displacement parameter of 29.9\unitA$^2$, versus 40.2\unitA$^2$ in the A--B window. It overlaps gaps in 2/14 vaccine and 4/60 external incomplete X-ray models. Each also has a gap in the A--B window. The zero local-only score therefore does not imply a gap-free control. Area matching does not equate secondary structure, flexibility or crystal contacts.
+
+\pagehead{04\quad SENSITIVITY}{Robustness and the limits of matching}
+\includegraphics[width=\linewidth]{figures/02_controls.png}
+\captionline{Figure 2}{The last two rows separate the X-ray decoy rate from the combined score. The orange composite retains the observed EM rate. Matching minimized absolute resolution differences plus 0.001 times the year difference, among maximum-cardinality pairs within 0.30\unitA.}
+
+\hd{Date and copy selection}
+Incomplete X-ray entries preceded EM entries by 7.5 and 6.5 years in median deposition year. Resolution matching gave 13/13 favorable vaccine pairs and 19/21 favorable external pairs with two ties. A three-year caliper left only four vaccine pairs ($p=0.125$). Even a 100\% point score cannot rule out era effects with such sparse overlap. The corresponding external check gave nine favorable pairs, one tie.
+
+Alternative copies differed in gap class in 21 deposits. Choosing the most complete matching chain gave 84.62\% and 85.16\%. Choosing the least complete gave 83.33\% and 81.88\%. In \pdb{6FY3}, one chain lacks 48 positions and another lacks none. Crystal packing and modeling decisions can vary within one experiment.
+
+Scoring all 129 discovery entries before curation or clustering gave 37/46 local X-ray cases and 40/44 domain-scale EM cases ($S=85.67\%$). Two excluded X-ray structures, \pdb{4R8W} and \pdb{6II8}, lacked 97 and 98 positions, respectively. Fv-only models also occur in diffraction studies.
+
+\pagehead{05\quad INFERENCE}{Separate a check of association from a forecast}
+\hd{Blocked uncertainty and label randomization}
+Resampling entire studies 20,000 times gave 95\% percentile intervals of 75.00\%--100.00\% for the vaccine score and 74.07\%--92.18\% externally. A study used the primary PubMed identifier or the accession when unavailable. The last author's normalized surname and first initial provided a second blocking scheme, with suffixes removed. Author keys approximate research groups. The original surname-only check flagged 37/143 external representatives (25.9\%) with a shared group. Including initials flags 35/143. Removing those gives an external score of 81.44\%.
+
+We selected one incomplete representative per study by resolution, breaking ties by accession. At fixed method counts, we enumerated all allocations of method labels to local, domain-scale and other masks. The one-sided statistic counts matches. For matched pairs we used two-sided sign tests comparing the domain indicator minus the local indicator. For surface controls we compared each study's X-ray hit rate with its mean over matched patches. Ties were removed. The ten original tests share a Benjamini--Hochberg adjustment. The two additional Fisher comparisons are a separate descriptive family.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Vaccine complexes}&\multicolumn{2}{c}{External panel}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test & $p$ & $q$ & $p$ & $q$\\
+\midrule
+Study permutation & $5.752\times10^{-8}$ & $1.438\times10^{-7}$ & $1.240\times10^{-13}$ & $6.202\times10^{-13}$\\
+Author permutation & $1.546\times10^{-6}$ & $3.093\times10^{-6}$ & $4.883\times10^{-9}$ & $1.628\times10^{-8}$\\
+Resolution pairs & $2.441\times10^{-4}$ & $3.488\times10^{-4}$ & $3.815\times10^{-6}$ & $6.358\times10^{-6}$\\
+Year and resolution & 0.125 & 0.125 & 0.0039062 & 0.0043403\\
+Matched patches & 0.0019531 & 0.0024414 & $2.842\times10^{-14}$ & $2.842\times10^{-13}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captionline{Table 3}{Small association probabilities do not establish calibration of either numerical threshold. The tests assume exchangeability under their respective nulls. Selection of the initial hypothesis is outside the multiplicity correction.}
+
+\hd{Why a perfect classifier is not the headline}
+We held out one author group at a time, estimating EM probability in each gap category from the other groups with one added success and failure. The comparison used the nine nearest resolutions. The vaccine gap classifier's AUC of 1.000 reflects post-selection. Its predictor was chosen after inspecting the same discovery masks. Holding out authors cannot undo that choice. The resolution baseline is unstable in small groups with shifting method proportions.
+
+In the external panel the fixed feature achieved an author-held-out AUC of 0.900 versus 0.735 for resolution. Here the rule was fixed before scoring the panel, but classifier probabilities were still refitted within the panel. Neither AUC is a measure of biological prediction.
+
+Restricting the vaccine analysis to direct PDB matches in human IEDB B-cell assays retained 23 clusters. Among incomplete models, 9/13 X-ray and 4/4 EM matched ($S=84.62\%$). Across linked publications we found 817 B-cell assays in 31 articles and no matching T-cell assays. These counts provide context only. No assay outcome entered the rule.
+
+\pagehead{06\quad OUTLOOK}{Where the conjecture could fail}
+\hd{What is new}
+The A--B loop's disorder has precedents in diffraction work \cite{dillon,sela,teplyakov}. Constant-domain coverage is already catalogued \cite{guo}, and EM practitioners have documented omission of the constant pair \cite{mallet,kung}. We found no prior report of this joint, conditional quantitative forecast at fixed sequence. None of the supplied 270 catalog titles posed this question. A search of titles and selected studies cannot establish priority.
+
+\hd{A prospective test}
+Accumulate 100 new incomplete clusters per method in the same sampling frames, excluding the study groups and sequence clusters used here. Freeze eligibility, chain choice and scoring before the new release window. Count every complete model screened. A method count below 60 or a sum below 140 misses the numerical forecast. Report intervals and exceptions, including results for individual targets when possible. The original sample cannot justify a separate lower bound for every family.
+
+A paired study could distinguish an archive convention from a property of the specimen. Give independent facilities identical, already purified antibody--protein standards where paired measurements are feasible. Withhold the prediction and other teams' results. Preserve masks, local map support, independent validation data and inclusion decisions. Compare normal workflows with a blinded second reading under common inclusion criteria. If the contrast shrinks under harmonized interpretation, a method-intrinsic explanation becomes less persuasive.
+
+\hd{Review, computation and disclosure}
+An independent AI audit on 20 December 2026 checked 25 panel entries and the reference Fab against raw coordinates and returned \texttt{PASS\_WITH\_REVISIONS}. It identified an exposure error, an author-grouping issue and reporting limitations. The revisions include intact-Fab controls, corrected author keys, unconditional counts, copy selection and a repeat Colab run. This was an internal AI review, without human peer review or formal verification.
+
+Jaime Nistal is the designated author. OpenAI Codex retrieved the data, wrote and ran the analysis, prepared the graphics and drafted the manuscript. No new laboratory experiment was performed. The accompanying \texttt{reproduce.py} contains the frozen accession lists. \texttt{data\_manifest.json} records retrieval URLs and SHA-256 digests. \texttt{metrics.json} contains unrounded estimates. The replay used Python 3.13.18, Gemmi 0.7.3, Biopython 1.89, NumPy 2.4.6 and SciPy 1.16.3 on an eight-CPU Colab runtime.
+
+\hd{Data access}
+\href{https://rest.uniprot.org/uniprotkb/P01857.fasta}{UniProt P01857} \quad
+\href{https://rest.uniprot.org/uniprotkb/P01834.fasta}{P01834} \quad
+\href{https://rest.uniprot.org/uniprotkb/P0DOY2.fasta}{P0DOY2} \quad
+\href{https://files.rcsb.org/download/5WCA.cif.gz}{RCSB 5WCA} \quad
+\href{https://query-api.iedb.org/bcell_search?limit=1}{IEDB B-cell records}
+
+\clearpage
+{\color{sea}\sffamily\small\bfseries 07\quad SOURCES}
+\begingroup
+\renewcommand{\refname}{\color{navy}\sffamily References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{10pt}
+\bibitem{dillon} T.~M. Dillon et al. Structural and functional characterization of disulfide isoforms of the human IgG2 subclass. \textit{Journal of Biological Chemistry} (2008). \doi{10.1074/jbc.M709988200}.
+\bibitem{sela} I. Sela-Culang, S. Alon and Y. Ofran. A systematic comparison of free and bound antibodies reveals binding-related conformational changes. \textit{Journal of Immunology} (2012). \doi{10.4049/jimmunol.1201493}.
+\bibitem{teplyakov} A. Teplyakov et al. Structural diversity in a human antibody germline library. \textit{mAbs} (2016). \doi{10.1080/19420862.2016.1190060}.
+\bibitem{guo} D. Guo et al. VCAb: a web-tool for structure-guided exploration of antibodies. \textit{Bioinformatics Advances} (2024). \doi{10.1093/bioadv/vbae137}.
+\bibitem{mallet} V. Mallet et al. Finding antibodies in cryo-EM maps with CrAI. \textit{Bioinformatics} (2025). \doi{10.1093/bioinformatics/btaf157}. See also the correction, \doi{10.1093/bioinformatics/btaf369}.
+\bibitem{kung} J.~E. Kung et al. Disulfide-constrained Fabs overcome target size limitation for high-resolution single particle cryoEM. \textit{Nature Communications} (2025). \doi{10.1038/s41467-025-63766-8}.
+\bibitem{lin} H.-H. Lin et al. Use of phase plate cryo-EM reveals conformation diversity of therapeutic IgG with 50 kDa Fab fragment resolved below 6~\AA. \textit{Scientific Reports} (2024). \doi{10.1038/s41598-024-62045-8}.
+\bibitem{pintilie} G. Pintilie et al. Measurement of atom resolvability in cryo-EM maps with Q-scores. \textit{Nature Methods} (2020). \doi{10.1038/s41592-020-0731-1}.
+\end{thebibliography}
+\endgroup
+\end{document}
