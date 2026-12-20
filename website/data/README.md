@@ -93,3 +93,57 @@ only when the PDF bookmark, named destination and printed heading agree.
 Two mathematical labels need explicit repairs tied to their edition,
 original bookmark, destination and printed heading. Never derive links
 from the position of a phrase in the body of the paper.
+
+## Reading guides
+
+[The guide index](reading-notes.json) ties each editorial question to one or
+more cited passages. File entries pair a repository path with a full commit.
+Each citation gives the zero-based file index, first line and last line
+(one-based, inclusive). For the primary TeX source a fourth field may give a
+list of `[page, top, bottom]` triples. The page number counts physical PDF
+sheets from 1. Vertical positions run from 0 to 1000 down the sheet.
+
+Put the most useful source first. A topic that depends only on a supplement
+links straight to the supplement. Keep the order of published topics stable
+because links such as `#passage-3` use those numbers. Distinguish the claim
+in the paper from a companion result, historical note, or separate formal
+verification. Check both the source and the visible page before publishing.
+The margin rule locates the passage approximately. The pinned line links
+give the exact citation. The guide and paper outline both disappear on a
+digest mismatch.
+
+Check citations against a full Git checkout with Python 3.11 or later.
+
+```sh
+python3 -B scripts/check_reading_notes.py
+node --test website/lib/guide.test.mjs
+```
+
+To reproduce the printed locations, install the same PyMuPDF as for the
+section index. Build the image once, then typeset copies of the sources in
+a disposable directory with networking and shell escape disabled. The
+published manuscripts remain untouched.
+
+```sh
+docker build -t nistal-tex-print:reader-check scripts/reading-notes
+folder=$(mktemp -d)
+python3 -B scripts/check_reading_notes.py --stage "$folder/work"
+docker run --rm --network=none --cap-drop=ALL --security-opt=no-new-privileges \
+  --user "$(id -u):$(id -g)" --pids-limit=48 --cpus=2 --memory=760m --memory-swap=760m --read-only \
+  --mount "type=bind,src=$folder/work,dst=/work" --tmpfs /tmp:rw,size=128m \
+  nistal-tex-print:reader-check
+python3 -B scripts/check_reading_notes.py --build-folder "$folder/work"
+```
+
+Both Python commands accept optional paper IDs at the end. Use the same
+selection for both. The checker compares page counts, dimensions and
+normalized text on each physical page, including overfull boxes. It folds
+Unicode compatibility forms, whitespace and ASCII hyphens between Latin
+letters. It then finds each cited TeX range in the SyncTeX output, using
+horizontal positions where available and glue positions otherwise. It
+reports discrepancies instead of modifying the published map. Recheck
+disputed breaks on the original pages, especially after TeX version changes.
+
+The browser downloads the local PDF.js modules and paper only when someone
+opens the reader. It checks the PDF digest before painting. Ordinary PDF
+links, `#page=` destinations and immutable Git links work without scripts.

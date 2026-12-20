@@ -1,6 +1,7 @@
 import { areaPath, date, escape as esc, icon, link, numeral, origin, paragraphs, renderList,
   resultPath, saveButton } from './html.mjs'
 import { figureIds, renderFigure } from '../figures/index.mjs'
+import { guideIndex, readingRoom } from './guide.mjs'
 
 const links = items => `<div class="reader-links">${renderList(items, ([url, label]) => link(url, label))}</div>`
 const section = (id, label, content, type = 'record') => ({ id, label, content, type })
@@ -292,6 +293,7 @@ function articleSections(entry, corpus, hasFigure) {
      ${prose(entry.statement)}
      ${entry.track === 'catalogue' ? `<p class="reader-kind">${esc(entry.kind)}</p>` : ''}`,
     essay ? 'record' : 'prose'))
+  if (entry.notes) sections.push(section('passages', 'Reading guide', guideIndex(entry)))
   if (entry.contents?.sections.length) sections.push(section('paper', 'Paper contents', outline(entry)))
   sections.push(section('verification', 'Proof and verification', evidence(entry)))
   const refs = references(entry)
@@ -342,11 +344,11 @@ export function readerPage(entry, corpus) {
         </section>`)}
       </div>
     </div>
-  </article>`
+  </article>${readingRoom(entry,title,statusLabel)}`
   return {
     path, title, description, body, entry, className: 'reader', reviewLabel: statusLabel,
-    styles: hasFigure ? ['reader', 'figures'] : ['reader'],
-    scripts: hasFigure ? ['reader', 'figures'] : ['reader'],
+    styles: ['reader', ...(entry.notes ? ['folio'] : []), ...(hasFigure ? ['figures'] : [])],
+    scripts: ['reader', ...(entry.notes ? ['folio'] : []), ...(hasFigure ? ['figures'] : [])],
     structured: {
       '@type': 'ScholarlyArticle', headline: entry.title, alternativeHeadline: title,
       description, abstract: entry.statement, datePublished: entry.date, inLanguage: 'en',

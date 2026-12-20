@@ -6,7 +6,7 @@ This is one original problem record; separate proofs and registrations are prese
 
 ## [Douai Conjecture 3.12(1): rational attained minima and dimension monotonicity](../douai-dimension-monotonicity.md)
 
-**Proof scope:** For every positive dimension, the normalized Ehrhart variance excess of reflexive lattice polytopes has an attained positive rational minimum, and these minima form a nonincreasing sequence as dimension rises. This proves all of clause (1), without external volume or classification assumptions. Clause (2) remains open.
+**Proof scope:** For every positive dimension, the normalized Ehrhart variance excess of reflexive lattice polytopes has an attained positive rational minimum, and these minima form a nonincreasing sequence as dimension rises. This proves all of clause (1), without external volume or classification assumptions. The separate global minimizer proof establishes the equality in clause (2) in dimensions n ≥ 4.
 
 **Verification:** Hosted mechanical verification passed; not registered.
 

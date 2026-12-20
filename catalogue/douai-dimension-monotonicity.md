@@ -2,7 +2,7 @@
 
 **Jaime Nistal · AI research and formalization: OpenAI Codex**
 
-**Scope.** For every positive dimension, the normalized Ehrhart variance excess of reflexive lattice polytopes has an attained positive rational minimum, and these minima form a nonincreasing sequence as dimension rises. This proves all of clause (1), without external volume or classification assumptions. Clause (2) remains open.
+**Scope.** For every positive dimension, the normalized Ehrhart variance excess of reflexive lattice polytopes has an attained positive rational minimum, and these minima form a nonincreasing sequence as dimension rises. This proves all of clause (1), without external volume or classification assumptions. The separate global minimizer proof establishes the equality in clause (2) in dimensions n ≥ 4.
 
 **Status:** Hosted mechanical verification passed; not registered.
 A registry listing is not independent human peer review.

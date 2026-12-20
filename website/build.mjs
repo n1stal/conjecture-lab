@@ -1,4 +1,5 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
@@ -10,6 +11,7 @@ import { homePage } from './lib/home.mjs'
 import { figuresPage, notebooksPage } from './lib/library.mjs'
 import { cataloguePage } from './lib/index-page.mjs'
 import { paperContents } from './lib/paper-contents.mjs'
+import { readingNotes } from './lib/guide.mjs'
 import { readerPage } from './lib/reader.mjs'
 import { aboutPage, missingPage } from './lib/about.mjs'
 import { renderStudy } from './compression/index.mjs'
@@ -49,6 +51,22 @@ for (const { links } of entries) if (links.pdf) {
   const to = join(dir, links.pdf)
   mkdirSync(dirname(to), { recursive:true })
   copyFileSync('..'+links.pdf, to)
+}
+
+// Keep the PDF engine outside the main bundles. Browsers request it only
+// when a reader opens the paper. Keep the upstream notices on both files.
+const renderer = {}
+for (const [kind, name] of [['api','pdf'],['worker','pdf.worker']]) {
+  const lib = readFileSync(`node_modules/pdfjs-dist/build/${name}.min.mjs`)
+  const hash = createHash('sha256').update(lib).digest('hex').slice(0,16)
+  const path = `assets/${name}-${hash}.js`
+  write(path,lib)
+  renderer[kind] = '/' + path
+}
+copyFileSync('node_modules/pdfjs-dist/LICENSE', join(dir,'assets/pdfjs-LICENSE.txt'))
+for (const entry of entries) {
+  entry.notes = readingNotes(entry.id,entry.contents)
+  if (entry.notes) entry.renderer = renderer
 }
 
 const fonts = {

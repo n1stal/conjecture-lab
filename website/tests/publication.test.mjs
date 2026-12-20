@@ -5,6 +5,7 @@ import { parse } from 'parse5'
 import sharp from 'sharp'
 import { loadCorpus } from '../lib/corpus.mjs'
 import { paperContents } from '../lib/paper-contents.mjs'
+import { readingNotes } from '../lib/guide.mjs'
 import { origin, resultPath } from '../lib/html.mjs'
 
 const root = new URL('../dist/', import.meta.url)
@@ -101,9 +102,17 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
       assert(existsSync(new URL(entry.links.pdf.slice(1),root)))
       const contents = paperContents(entry.id,readFileSync(new URL(entry.links.pdf.slice(1),root)))
       const targets = page.links.filter(u => u.pathname.endsWith('.pdf') && u.hash)
-      const expected = (contents?.sections ?? []).map(s => entry.links.pdf + '#page=' + s.page)
+      const guide = readingNotes(entry.id,contents)
+      const sections = contents?.sections ?? []
+      const expected = [...(guide ?? []).filter(n => n.page),...sections].map(s => entry.links.pdf + '#page=' + s.page)
       assert.deepEqual(targets.map(u => u.pathname + u.hash),expected,entry.id)
-      assert.equal(page.ids.has('paper'), expected.length > 0, entry.id)
+      assert.equal(page.ids.has('paper'), sections.length > 0, entry.id)
+      assert.equal(page.ids.has('passages'), Boolean(guide), entry.id)
+      if (guide) {
+        const resources = [...article.matchAll(/data-(?:module|worker)="(\/assets\/pdf[^"]+)"/g)]
+        assert.equal(resources.length,2,entry.id)
+        for (const [,path] of resources) assert(files.has(path.slice(1)),path)
+      }
     } else assert(!page.metadata.has('citation_pdf_url'))
   }
   t.diagnostic(`${pages.length} pages, ${cards.size} share images, ${pages.reduce((n, d) => n + d.links.length,0)} internal references, ${search.length} search entries`)
