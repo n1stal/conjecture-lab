@@ -22,6 +22,9 @@ A registry listing is not independent human peer review.
 ## Related proofs of the same original problem
 - [Combined problem record](problems/outcome-equality-facet-group.md)
 
+## External citations received
+- [Open Quantum Problems contributor record, N15](https://github.com/jpbruneton/open_quantum_problems/blob/91e8a437c4ca4aa2ff5b941fd4fde64276442927/app/data/contributions.js#L59-L66) (verified 2026-12-20). The contributor catalogue references the exact outcome-equality Bell-facet manuscript as progress. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/65d13a8534a36a0f5c8bcf094cebfffa40c7e5df/research/outcome-equality-ordinary-v8).
+
 ## Lean declarations
 
 - `OrdinaryExcess.ordinary_excess_three_facets`

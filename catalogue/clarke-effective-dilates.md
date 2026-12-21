@@ -16,6 +16,11 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Conjectures 8.5, 8.7; Question 8.8](https://arxiv.org/abs/2610.17988v1)
 
+## External citations received
+- [Clarke’s effectiveness of dilates, Caleshu/math-conjectures](https://github.com/Caleshu/math-conjectures/blob/0da447ef14060863ae569d5fcf170a2bc85b7b29/ResearchNotes/ClarkeEffectiveDilates.md#L7) (verified 2026-12-20). The research note credits the earlier odd-dilate proof and also links Section 3 for the dichotomy counterexample. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/blob/c85ab629424449be7e2cb2d0ebf5023759b76997/PalomarPackages/ClarkeEffectiveDilates/PROOF.md#1-odd-veronese-dominance).
+- [Clarke’s coefficientwise Ehrhart inequality, Caleshu/math-conjectures](https://github.com/Caleshu/math-conjectures/blob/0da447ef14060863ae569d5fcf170a2bc85b7b29/ResearchNotes/ClarkeCoefficientwiseEhrhart.md#L3) (verified 2026-12-20). The alternate proof cites Section 4 as an earlier resolution of the full coefficientwise inequality. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/blob/c85ab629424449be7e2cb2d0ebf5023759b76997/PalomarPackages/ClarkeEffectiveDilates/PROOF.md#4-conjecture-85-exact-reduction-to-the-balanced-prior-case).
+- [Stapledon equivariant Ehrhart, armchair-mathematics](https://github.com/incrediblecrab/armchair-mathematics/blob/76e191117130441805a5d3f68c1e4c34c4b7c325/results/stapledon-equivariant-ehrhart/README.md#L409-L412) (verified 2026-12-20). The related-work note names the exact Clarke catalogue entry and summarizes the three claims it attributes there. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab).
+
 ## Lean declarations
 
 - `ClarkeDilates.clarke_odd_dilates`

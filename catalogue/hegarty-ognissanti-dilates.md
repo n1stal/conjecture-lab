@@ -17,6 +17,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Remark 5.2](https://arxiv.org/html/2611.41617v1#S5)
 
+## External citations received
+- [Hegarty–Ognissanti dilates, ARR external repository registry](https://github.com/arr-research/arr-research.github.io/blob/17b32c8158f56c50292d57a7a2aed45ca90099b0/registry/external-repositories.json#L163-L168) (verified 2026-12-20). The external registry lists the manuscript and Lean repository in its external materials. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/main/papers/hegarty-ognissanti-dilates).
+
 ## Lean declarations
 
 - `HegartyOgnissanti.remark_5_2`

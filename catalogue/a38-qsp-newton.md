@@ -27,6 +27,10 @@ A registry listing is not independent human peer review.
 - Original Newton-only paper and strict proof (immutable): [proof](https://github.com/n1stal/conjecture-lab/blob/91ffd3eec56c337974d175d146fde7cf0c79a673/research/a38-qsp-newton/README.md) · [paper](https://github.com/n1stal/conjecture-lab/blob/91ffd3eec56c337974d175d146fde7cf0c79a673/papers/a38-qsp-newton/paper.pdf)
 - Independent hosted comparison of the literal Newton convergence counterexample: [proof](https://github.com/n1stal/conjecture-lab/blob/ab3dc274a39f0982475c73ca3077025f01cac033/PalomarPackages/A38QSPNewton/ORIGINAL-README.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/47277406440)
 
+## External citations received
+- [Open Quantum Problems contributor record, A38](https://github.com/jpbruneton/open_quantum_problems/blob/91e8a437c4ca4aa2ff5b941fd4fde64276442927/app/data/contributions.js#L79-L86) (verified 2026-12-20). The catalogue references the frozen bundle for both zero-start iteration counterexamples. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/fb47c5b20d27165dfd1f417dcef00d1fc4e347b7/research/a38-qsp-iterations).
+- [Open Quantum Problems literature update, 2026-12-04](https://github.com/jpbruneton/open_quantum_problems/blob/91e8a437c4ca4aa2ff5b941fd4fde64276442927/docs/reviews/2026-12-04-literature-update.md#L15) (verified 2026-12-20). The literature note links the frozen bundle and describes its examination of the paper and Lean files. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/tree/fb47c5b20d27165dfd1f417dcef00d1fc4e347b7/research/a38-qsp-iterations).
+
 ## Lean declarations
 
 - `A38.newton_failure_arbitrarily_small`

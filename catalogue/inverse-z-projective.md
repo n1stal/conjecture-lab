@@ -18,6 +18,9 @@ A registry listing is not independent human peer review.
 ## Related proofs of the same original problem
 - [Combined problem record](problems/inverse-z-log-concavity.md)
 
+## External citations received
+- [Möbius functions of lattices roadmap, TauCetiProject](https://github.com/TauCetiProject/TauCetiRoadmap/blob/18206f1ca23fcd5777ea36ad2988bf644f769cfb/TauCetiRoadmap/MobiusFunctionsOfLattices/README.md#L571-L577) (verified 2026-12-20). The roadmap cites the subspace-lattice Möbius formula in the projective proof package by short commit and file. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab/blob/5dea44568b9785d09ab6ac9acd9650989f65c1b5/InverseZProjective/SubspaceMobius.lean).
+
 ## Lean declarations
 
 - `InverseZProjective.GaussianIncidence.represented_inverseZ_strict_logConcave`

@@ -26,6 +26,9 @@ A registry listing is not independent human peer review.
 ## Earlier verified versions
 - Canonical public proof and manuscript before independent hosted registry-port check: [proof](https://github.com/n1stal/conjecture-lab/blob/7a99bd59d713afd0f1091fbfd01f8f6b87fa25d3/research/clarisse-II2-all-ranks/PROOF-MATHEMATICAL.md)
 
+## External citations received
+- [Explicit Block-Trace Witnesses Against Clarisse’s Conjecture II.2 and Quadratic Schmidt Balls Around the Identity, Lluis Eriksson (AIRR v1)](https://airr.science/papers/ARR-2026-56MCBVP95J84WR14/versions/v1/) (verified 2026-12-20). Reference 10 cites the all-ranks complementary-projection preprint by its aiXiv identifier. External reference, not peer review. [Original citation target](https://aixiv.online/abs/2612.04103).
+
 ## Lean declarations
 
 - `ClarisseII2.clarisse_conjecture_II2_false`

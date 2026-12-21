@@ -16,6 +16,10 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Section 5.2, Question 4](https://arxiv.org/html/2611.07303v1)
 
+## External citations received
+- [Difference distribution, Question 3, blakestone-x/math](https://github.com/blakestone-x/math/blob/8e26c61e12372343a0fa60c12dc0b5f200ac74a3/Additive-Sumsets/difference-distribution-question-three-3805/theorem.md#L39) (verified 2026-12-20). The note credits Nistal among earlier answers to Awan et al. Question 4 and links the Lab homepage. External reference, not peer review. [Original citation target](https://nist.al/projects/conjecture-lab/).
+- [Random iterated sumsets manuscript, blakestone-x/math](https://github.com/blakestone-x/math/blob/8e26c61e12372343a0fa60c12dc0b5f200ac74a3/Additive-Sumsets/random-iterated-sumsets-review-manuscript-3815/review.md#L393) (verified 2026-12-20). The note credits Nistal among earlier answers to Awan et al. Question 4 and links the Lab homepage. External reference, not peer review. [Original citation target](https://nist.al/projects/conjecture-lab/).
+
 ## Lean declarations
 
 - `Awan.question4_no_limit`

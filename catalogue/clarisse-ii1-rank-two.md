@@ -23,6 +23,9 @@ A registry listing is not independent human peer review.
 ## Related proofs of the same original problem
 - [Combined problem record](problems/clarisse-schmidt-balls.md)
 
+## External citations received
+- [Explicit Block-Trace Witnesses Against Clarisse’s Conjecture II.2 and Quadratic Schmidt Balls Around the Identity, Lluis Eriksson (AIRR v1)](https://airr.science/papers/ARR-2026-56MCBVP95J84WR14/versions/v1/) (verified 2026-12-20). Reference 9 names the Schmidt-two white-noise manuscript and gives the repository root. External reference, not peer review. [Original citation target](https://github.com/n1stal/conjecture-lab).
+
 ## Lean declarations
 
 - `ClarisseK2.clarisse_schmidt_two_white_noise`

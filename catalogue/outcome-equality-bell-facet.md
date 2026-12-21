@@ -28,6 +28,9 @@ A registry listing is not independent human peer review.
 ## Related proofs of the same original problem
 - [Combined problem record](problems/outcome-equality-facet-group.md)
 
+## External citations received
+- [A Bell facet reaches the no-signalling bound with a quantum strategy, AI Proof Watch assessment](https://aiproofwatch.com/updates/a-bell-facet-reaches-the-no-signalling-bound-with-a-quantum-strategy-f8455a7e) (verified 2026-12-20). The source-based assessment cites the versioned Palomar entry and links the pinned proof materials. External reference, not peer review. [Original citation target](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000066&version=1).
+
 ## Lean declarations
 
 - `OutcomeEquality.fhzg_strict_gap_counterexample`
