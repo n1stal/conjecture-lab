@@ -19,6 +19,8 @@ import { pairedStudy, route as pairPath, title as pairTitle, summary as pairSumm
 import { makeRings, paint, project } from './compression/storage/drawing.mjs'
 import { createCanvas } from '@napi-rs/canvas'
 import { makeCards } from './art/social.mjs'
+import { visualProof, path as gamePath, title as gameTitle, summary as gameSummary } from './visual/page.mjs'
+import { initial, paintModel } from './visual/directions.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const corpus = loadCorpus()
@@ -97,12 +99,19 @@ for (const size of [360,760]) {
   write(`images/pair-${size}.webp`,await thumb.webp({quality:84}).toBuffer())
 }
 
+// The same rays and camera supply the unenhanced and interactive editions.
+const cube = createCanvas(1440,1440)
+paintModel(cube.getContext('2d'), initial, cube.width)
+const directions = sharp(await cube.encode('png'))
+write('images/questions.webp',await directions.clone().webp({quality:91}).toBuffer())
+write('images/questions-small.webp',await directions.clone().resize(420).webp({quality:88}).toBuffer())
+
 const pages = [
   homePage(corpus), cataloguePage(corpus), figuresPage(corpus), notebooksPage(corpus), aboutPage(corpus),
   { path:'/notebooks/hutter-prize/', title:'A smaller model, a longer message', className:'compression',
     description:'A Hutter Prize experiment on the cost of shrinking Brainfreeze, with measured results and interactive figures.',
     scripts:['study'], styles:['study'], body:renderStudy(corpus.revision) },
-  pairedStudy(corpus.revision),
+  pairedStudy(corpus.revision), visualProof(corpus),
   ...corpus.areas.map(area => cataloguePage(corpus,area)),
   ...entries.map(entry => readerPage(entry,corpus)),
   missingPage,
@@ -111,6 +120,7 @@ const bundles = await build({
   entryPoints: [
     ...readdirSync('styles').filter(s => s.endsWith('.css') && s!=='guide.css').map(s => 'styles/' + s),
     ...readdirSync('client').filter(s => s.endsWith('.mjs') && s!=='paper-links.mjs').map(s => 'client/' + s),
+    {in:'visual/client.mjs',out:'argument'}, 'visual/argument.css',
     {in:'compression/client.mjs',out:'study'}, 'compression/study.css', 'figures/figures.css',
     {in:'compression/storage/client.mjs',out:'paired'}, 'compression/storage/paired.css',
   ],
@@ -140,6 +150,8 @@ write('search.json', JSON.stringify([
     id:e.id, title:e.shortTitle, summary:e.summary, area:e.area, statusLabel:e.statusLabel, url:resultPath(e.id),
     keywords:[e.id,e.title,e.problem !== e.title ? e.problem : '',e.essay?.title,e.essay?.deck,e.kind,...e.credits.map(c => c.name)].filter(Boolean).join(' '),
   })),
+  { id:'bell-game', title:gameTitle, summary:gameSummary, area:'Quantum information',
+    keywords:'Bell game graph entanglement nonlocal magic square color facet equality', statusLabel:'Illustrated argument', url:gamePath },
   { id:'notebook-hutter-prize', title:'A smaller model, a longer message', summary:'Hutter Prize experiments with Brainfreeze and enwik9.',
     area:'Compression', keywords:'Wikipedia', statusLabel:'Notebook', url:'/notebooks/hutter-prize/' },
   { id:'notebook-two-copies', title:pairTitle, summary:pairSummary, area:'Compression',

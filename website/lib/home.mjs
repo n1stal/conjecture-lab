@@ -1,5 +1,6 @@
 import { escape as esc, origin, renderList, icon, sectionHead, resultPath, numeral, date, link, areaPath } from './html.mjs'
 import { figureIds } from '../figures/index.mjs'
+import { path as gamePath } from '../visual/page.mjs'
 import { cover } from './cover.mjs'
 import { experiment, observations } from './observations.mjs'
 
@@ -26,6 +27,7 @@ const studies = [
     lead:'Two players answer questions separately. The best classical strategy passes 41 of 42 tests. By sharing an entangled pair, the players can pass all 42.',
     model:'The Bell game',
     action:'Compare strategies',
+    detail:{ text:'41 of 42 tests', path:gamePath, label:'Why the best classical plan passes 41 of 42 tests' },
   },
 ]
 
@@ -90,13 +92,16 @@ function inspector() {
 function chapter(entry, story, i) {
   if (!entry?.featured || !entry.essay || !figureIds.includes(entry.id)) throw Error(`Unreviewed selection: ${entry?.id}`)
   const url = resultPath(entry.id)
+  const { detail } = story
+  const lead = detail ? esc(story.lead).replace(detail.text,
+    `<a href="${detail.path}" aria-label="${esc(detail.label)}">${esc(detail.text)}</a>`) : esc(story.lead)
   return `<section id="${story.anchor}" data-shape="${story.shape}" class="chapter study ${i%2 ? 'reverse' : ''}" aria-labelledby="chapter-title-${i}">
     <div class="chapter-inner wrap">
       <div class="chapter-copy">
         <div class="study-meta"><a href="${areaPath(entry.area)}">${esc(entry.area)}</a>
           <time datetime="${entry.date}">${date(entry.date)}</time></div>
         <h2 id="chapter-title-${i}">${story.heading}</h2>
-        <p>${esc(story.lead)}</p>
+        <p>${lead}</p>
         <div class="chapter-links">
           ${link(url,'Read the result','arrow','button primary')}
           ${link(url+'#figure',story.action,'external','text-link')}

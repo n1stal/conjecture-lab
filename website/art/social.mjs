@@ -2,6 +2,7 @@
 import { createCanvas, GlobalFonts, loadImage, Path2D } from '@napi-rs/canvas'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
+import { path as gamePath } from '../visual/page.mjs'
 import { date, slug } from '../lib/html.mjs'
 import { fieldDrawing } from '../client/catalogue.mjs'
 import { camera, intervals, point, pose } from '../compression/index.mjs'
@@ -150,7 +151,7 @@ function article(ctx,page,sculptures) {
   lines.forEach((s,i)=>ctx.fillText(s,62,first+i*size*1.03))
   ctx.fillStyle=blue
   setType(ctx,mono,18,.65)
-  const category=entry?.area ?? (isField ? 'Catalogue' : notebook ? 'Research notebook' : 'Conjecture Lab')
+  const category=entry?.area ?? (path===gamePath ? 'Quantum information' : isField ? 'Catalogue' : notebook ? 'Research notebook' : 'Conjecture Lab')
   ctx.fillText(category.toUpperCase(),64,first-size-25)
   setType(ctx,sans,23,-.27)
   ctx.fillStyle='#423f38'
@@ -175,6 +176,7 @@ export async function makeCards(dir) {
     const [x,y,size]=layout[i]
     return [id,{img:await loadImage(join(dir,'images/artwork-'+i+'.webp')),x,y,size}]
   })))
+  sculptures.set(gamePath,{img:await loadImage(join(dir,'images/questions.webp')),x:640,y:640,size:444})
   return page=>{
     ctx.save()
     if(page.path==='/') cover(ctx,print)

@@ -16,6 +16,34 @@
 .library-inner :is(ul, ol) { list-style: none; }
 .library-inner p { color: var(--muted); }
 
+.library-argument {
+  display: grid;
+  grid-template-columns: minmax(104px, 12%) 1fr 1.15fr auto;
+  align-items: center;
+  gap: 12px clamp(22px, 3.2vw, 56px);
+  border-block: 1px solid var(--line);
+  padding-block: 8px;
+  margin-bottom: clamp(36px, 4vw, 72px);
+}
+.library-argument h2 { margin-top: .24em; font-size: clamp(2.1rem, 3.28vw, 3.8rem); }
+.library-argument .eyebrow { color: var(--accent); }
+.library-argument .text-link { font-size: 1rem; }
+.library-argument p { max-width: 39ch; font-size: clamp(1rem, 1.2vw, 1.17rem); line-height: 1.45; }
+.library-argument:hover .text-link { color: var(--accent); }
+.library-argument:hover .icon { transform: translateX(4px); }
+@media (max-width: 61rem) {
+  .library-argument { grid-template-columns: minmax(120px, 23%) 1fr; padding-block: 20px; }
+  .library-argument img { grid-row: span 3; }
+  .library-argument p { max-width: 48ch; }
+}
+@media (max-width: 34rem) {
+  .library-argument { grid-template-columns: 25% 1fr; gap: 12px; }
+  .library-argument img { grid-row: auto; }
+  .library-argument p, .library-argument .text-link { grid-column: 1 / -1; }
+  .library-argument h2 { font-size: clamp(1.7rem, 7.5vw, 2.4rem); }
+  .library-argument .eyebrow { font-size: .68rem; }
+}
+
 /* Keep the plate number and field attached to the drawing at every size. */
 .library-gallery {
   display: grid;
@@ -262,8 +290,9 @@
 @media print {
   .plate-expand { display: none; }
   .library-inner:has(.library-gallery) { padding-top: 0; }
-  .library-head:has(+ .library-gallery) { margin-bottom: 20px; gap: 8px; }
-  .library-head:has(+ .library-gallery) .page-intro { flex-basis: 100%; max-width: none; font-size: 11pt; }
+  .library-head:has(~ .library-gallery) { margin-bottom: 20px; gap: 8px; }
+  .library-head:has(~ .library-gallery) .page-intro { flex-basis: 100%; max-width: none; font-size: 11pt; }
+  .library-argument { display: none; }
   .library-gallery { row-gap: 24px; }
   .library-plot { background-color: white; padding-bottom: 10px; }
   .library-plate .figure-thumbnail { max-width: 225pt; margin-inline: auto; }

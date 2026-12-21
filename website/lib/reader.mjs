@@ -1,6 +1,8 @@
 import { areaPath, date, escape as esc, icon, link, numeral, origin, paragraphs, renderList,
   resultPath, saveButton } from './html.mjs'
 import { figureIds, renderFigure } from '../figures/index.mjs'
+import { bellId } from '../figures/models.mjs'
+import { path as gamePath } from '../visual/page.mjs'
 import { guideIndex, readingRoom } from './guide.mjs'
 
 const links = items => `<div class="reader-links">${renderList(items, ([url, label]) => link(url, label))}</div>`
@@ -281,7 +283,9 @@ function articleSections(entry, corpus, hasFigure) {
   const sections = []
   if (essay) {
     sections.push(section('question', 'The question', prose(essay.question), 'prose'))
-    sections.push(section('finding', 'The result', prose(essay.finding), 'prose'))
+    const illustrated = entry.id === bellId
+      ? link(gamePath,'Follow the illustrated argument','arrow','text-link reader-illustrated') : ''
+    sections.push(section('finding', 'The result', prose(essay.finding) + illustrated, 'prose'))
   }
   if (hasFigure) sections.push(section('figure', 'Interactive figure', renderFigure(entry.id), 'diagram'))
   if (essay) {

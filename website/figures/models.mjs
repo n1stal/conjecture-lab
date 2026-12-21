@@ -59,16 +59,16 @@ const tests = [
   '-...-..+.-',
   '--..-.-.-+',
 ]
-const alice = [0, 1, 1, 2, 2, 3, 2, 2, 1, 0]
-const bob = [3, 1, 1, 1, 3, 3, 3, 1, 1, 0]
-const rays = [
+export const alice = [0, 1, 1, 2, 2, 3, 2, 2, 1, 0]
+export const bob = [3, 1, 1, 1, 3, 3, 3, 1, 1, 0]
+export const rays = [
   [0, 0, 1, 0], [0, 1, -1, 0], [0, 1, 0, 0], [0, 1, 1, 0],
   [1, -1, -1, 0], [1, -1, 0, 0], [1, -1, 1, 0], [1, 0, -1, 0],
   [1, 0, 0, 0], [1, 0, 1, 0], [1, 1, -1, 0], [1, 1, 0, 0],
   [1, 1, 1, 0], [0, 0, 0, 1],
 ]
-const aliceRays = [1, 2, 3, 5, 6, 7, 8, 9, 11, 13]
-const bobRays = [0, 1, 2, 3, 4, 7, 10, 11, 12, 13]
+export const aliceRays = [1, 2, 3, 5, 6, 7, 8, 9, 11, 13]
+export const bobRays = [0, 1, 2, 3, 4, 7, 10, 11, 12, 13]
 const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0)
 
 // The probability of equal labels in the paper’s two-ququart strategy is

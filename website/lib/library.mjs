@@ -1,4 +1,5 @@
 import { escape as esc, icon, link, numeral, renderList, resultPath } from './html.mjs'
+import { path as gamePath, title as gameTitle } from '../visual/page.mjs'
 import { compressionPattern } from './home.mjs'
 import { cumulative, number } from '../compression/index.mjs'
 import { route, title as pairTitle } from '../compression/storage/index.mjs'
@@ -37,6 +38,15 @@ export function figuresPage(corpus) {
     path: '/figures/', title, description, styles: ['library', 'figures'], scripts: ['figures'], className: 'library',
     body: `<div class="wrap library-inner">
       ${libraryHeader(title, description)}
+      <a class="library-argument" href="${gamePath}">
+        <img src="/images/questions-small.webp" alt="" width="420" height="420">
+        <div>
+          <div class="eyebrow">Illustrated argument</div>
+          <h2>${esc(gameTitle)}</h2>
+        </div>
+        <p>Alice and Bob can agree on a plan that passes 41 tests. What stops them from passing the last one?</p>
+        <span class="text-link">Follow the argument ${icon('arrow',18)}</span>
+      </a>
       <div class="library-gallery">
         ${renderList(figureIds, (id, i) => {
           const entry = corpus.byId.get(id)

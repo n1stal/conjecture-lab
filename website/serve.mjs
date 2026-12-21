@@ -11,7 +11,7 @@ if (process.argv.includes('--watch')) {
   const build = () => spawnSync(process.execPath, ['build.mjs'], { stdio: 'inherit' })
   build()
   let timer
-  for (const dir of ['art', 'client', 'styles', 'public', 'essays', 'lib', 'data', 'figures', 'compression', 'build.mjs']) {
+  for (const dir of ['art', 'client', 'styles', 'public', 'essays', 'lib', 'data', 'figures', 'visual', 'compression', 'build.mjs']) {
     if (statSync(dir, { throwIfNoEntry: false })) watch(dir, { recursive: true }, () => {
       clearTimeout(timer)
       timer = setTimeout(build, 100)
@@ -21,7 +21,7 @@ if (process.argv.includes('--watch')) {
 const types = {
   '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.mjs':'text/javascript',
   '.json':'application/json', '.xml':'application/xml', '.woff2':'font/woff2', '.pdf':'application/pdf',
-  '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp',
+  '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.jpg':'image/jpeg',
   '.txt':'text/plain', '.bib':'text/plain',
 }
 createServer((req, res) => {
