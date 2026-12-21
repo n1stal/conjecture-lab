@@ -8,6 +8,8 @@ import { wigner } from './wigner.mjs'
 import { fermi } from './fermi.mjs'
 import { hexhouse } from './hexhouse.mjs'
 import { wheel } from './wheel.mjs'
+import { ellipse } from './ellipse.mjs'
+import { stanley } from './stanley.mjs'
 import { duffus } from './duffus.mjs'
 import { ecclesFigure, ecclesId } from './eccles.mjs'
 
@@ -96,6 +98,7 @@ const examples = {
     foot: 'If no line separates the region, it fits in a circle of radius R = 2<sup>1−1/n</sup> about the mean of the roots. The touching configuration uses the roots of a scaled Chebyshev polynomial.',
   },
   [fermi.id]: fermi,
+  [ellipse.id]: ellipse,
   [triplesId]: {
     title: 'A sieve that breaks every triple',
     intro: 'Divide each number by 3 as many times as possible. Keep it if that count is even. Pick x to see which of x, 2x and 3x survive in the first 81 integers.',
@@ -142,6 +145,7 @@ const examples = {
     foot: 'For any finite union-closed family of finite sets containing a nonempty member, the paper guarantees some element occurs in more than 38.5000001% of the sets. Frankl’s open conjecture asks for at least 50%.',
   },
   [wheel.id]: wheel,
+  [stanley.id]: stanley,
   [ecclesId]: ecclesFigure,
   [coinId]: {
     title: 'Making change with the fewest coins',

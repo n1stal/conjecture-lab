@@ -10,6 +10,8 @@ const captions = {
   'outcome-equality-bell-facet': 'Find the one test this classical strategy misses. Then try the quantum strategy.',
   'wigner-inner-interference': 'Reverse one interference pattern. What happens to its square and to the probability of a measurement?',
   'symplectic-hexhouse-octagon': 'Slide one point by a hundredth. Why does the path now take four times as long to return?',
+  'stanley-zanello-unimodality': 'Count staircases in two boxes. Why does shifting one list by a single step erase the only one-square shape?',
+  'unique-best-ellipsoid': 'Slide an ellipse over a square. When is there room for a second, equally good fit?',
   'fermi-ulam-bernoulli-returns': 'Follow a particle through ten periods of a moving wall. Which collisions fall in the low-speed window?',
   'erdos-sos-weak-intersections-1986': 'Choose two sets on the wheel. Can the seventeenth set leave out the hub and still share an edge with every other set?',
   'klr-subunit-area-exact-leading': 'Add roots around the unit circle and watch the area of the petals shrink.',

@@ -90,12 +90,18 @@ test('direct paper link, page navigation, zoom, accessible controls and layout c
   await expect(control(view,'Previous page')).toBeDisabled()
   await control(view,'Next page').click()
   await printed(page,2)
-  const box=active(page).locator('canvas')
-  const start=(await box.boundingBox()).width
+  // Zoom replaces the canvas. Resolve it and measure it in the same frame
+  // so WebKit never returns the bounding box of a detached element.
+  const widthOfPrint=()=>active(page).evaluate(sheet=>
+    sheet.querySelector('canvas')?.getBoundingClientRect().width ?? 0)
+  const start=await widthOfPrint()
+  expect(start).toBeGreaterThan(0)
   await control(view,'Zoom in').click()
-  await expect.poll(async()=> (await box.boundingBox()).width).toBeGreaterThan(start*1.1)
+  await expect.poll(widthOfPrint).toBeGreaterThan(start*1.1)
+  await printed(page,2)
   await control(view,'Fit page width').click()
-  await expect.poll(async()=> (await box.boundingBox()).width).toBeCloseTo(start,0)
+  await expect.poll(widthOfPrint).toBeCloseTo(start,0)
+  await printed(page,2)
   const field=view.getByRole('textbox',{name:'Page number'})
   await field.fill('4000')
   await field.press('Enter')
