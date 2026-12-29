@@ -25,6 +25,9 @@ A registry listing is not independent human peer review.
 ## Earlier verified versions
 - Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/402cc797d90112be61c2e2116a987b6c4298767c/research/f12-irreducible-gpt/PROOF.md)
 
+## External citations received
+- [Reversible dynamics of composites of torus orbitopes, Bernard D. Bartal](https://zenodo.org/records/25718495/files/Torus_v2.pdf#page=29) (verified 2026-12-29). p. 29 · [29] and [30]. References [29] and [30] list two distinct works on reversible interactions. [Catalogue record](https://conjectures.nist.al/results/f12-irreducible-gpt/).
+
 ## Lean declarations
 
 - `HybridGPT.palomar_main_result`

@@ -104,6 +104,30 @@ def registered_item(r, alias, item=None):
     return item
 
 
+def received_citations(seeds, items):
+    """Keep earlier edition pins and add only direct papers and encyclopedia references."""
+    data = json.loads((ROOT / "docs/received-citations.json").read_text())
+    by_result = {key: {c["url"]: c for c in citations}
+                 for key, citations in seeds["received_citations"].items()}
+    for source in data["sources"]:
+        if source["type"] not in ("paper", "manuscript", "encyclopedia"):
+            continue
+        for key in source["cites"]:
+            work = data["works"][key]
+            if not work.get("result") or key not in items:
+                continue  # The website also indexes preprints and notebooks.
+            records = by_result.setdefault(key, {})
+            records.setdefault(source["url"], {
+                "title": f"{source['title']}, {source['author']}",
+                "url": source["url"],
+                "verified_on": data["verified_on"],
+                "cited_source": source.get("cited_source") or work.get("url") or items[key]["project_page_url"],
+                "note": f"{source['location']}. {source['note']}",
+            })
+    for key, records in by_result.items():
+        items[key]["received_citations"] = list(records.values())
+
+
 def make_items(seeds, registry):
     items = {s["id"]:seed_item(s) for s in seeds["entries"]}
     assert len(items) == len(seeds["entries"])
@@ -121,7 +145,7 @@ def make_items(seeds, registry):
         x["landing_url"]=f"{BASE}/blob/main/catalogue/{x['id']}.md"
         x["project_page_url"]=f"https://conjectures.nist.al/results/{x['id']}/"
         x["verification_label"]=STATUS[x["verification_status"]]
-        x["received_citations"]=seeds.get("received_citations",{}).get(x["id"],[])
+        x["received_citations"]=[]
         x["statement_credits"]=seeds.get("statement_credits",{}).get(x["id"],[])
         x["prior_versions"]=seeds.get("prior_versions",{}).get(x["id"],[])
         paper = ROOT / "papers" / x["id"]
@@ -130,6 +154,7 @@ def make_items(seeds, registry):
         if pdf.is_file():
             x["paper_pdf_url"] = f"{BASE}/blob/main/papers/{x['id']}/paper.pdf"
             x["paper_tex_url"] = f"{BASE}/blob/main/papers/{x['id']}/paper.tex"
+    received_citations(seeds, items)
     return sorted(items.values(),key=lambda x:(x["priority"],x["id"]))
 
 
@@ -176,7 +201,8 @@ def render_landing(x):
     if x["received_citations"]:
         out.extend(["","## External citations received"])
         for c in x["received_citations"]:
-            out.append(f"- [{c['title']}]({c['url']}) (verified {c['verified_on']}). {c['note']} [Original citation target]({c['cited_source']}).")
+            label = "Catalogue record" if c["cited_source"] == x["project_page_url"] else "Original citation target"
+            out.append(f"- [{c['title']}]({c['url']}) (verified {c['verified_on']}). {c['note']} [{label}]({c['cited_source']}).")
     out.extend(["","## Lean declarations","",*(f"- `{n}`" for n in x["theorems"]),"","## Cite this result","","```bibtex",bib(x),"```","","[All results](../results-index.md) · [Machine-readable index](../results.json)"])
     return "\n".join(out)+"\n"
 

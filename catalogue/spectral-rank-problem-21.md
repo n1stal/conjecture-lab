@@ -17,6 +17,9 @@ A registry listing is not independent human peer review.
 - [Ordered spectral proximity forces adjacency rank at most five](https://github.com/n1stal/conjecture-lab/blob/daeb9b8c8e5ad0941c6efe32267b2d752a7ec5d2/results/spectral-rank-problem-21/proof.md)
 - [Disproving two conjectures on the cospectrality of complete tripartite graphs](https://arxiv.org/abs/2610.18636v2) (Section 5, Problem 21 and the displayed squared-distance formula immediately before it)
 
+## External citations received
+- [Graph Spectral Distance, Wolfram MathWorld](https://mathworld.wolfram.com/GraphSpectralDistance.html) (verified 2026-12-29). Text and bibliography · Nistal 2026. The article cites Nistal’s rank bound for the adjacency matrix and links to the Palomar record. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000004&version=1).
+
 ## Lean declarations
 
 - `ConjectureLab.SpectralProblem21Submission.problem_21`

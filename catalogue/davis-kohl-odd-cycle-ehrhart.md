@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Conjecture 3.15, odd cycles](https://arxiv.org/abs/2207.14759)
 
+## External citations received
+- [Fractional Perfect Matchings, Ehrhart Periods, and Mahler Products of Cycle Polytopes, Lluis Eriksson](https://airr.science/papers/ARR-2026-2H8S1QJ1H286RRJR/ARR-2026-2H8S1QJ1H286RRJR-v2.pdf#page=8) (verified 2026-12-29). v2 · pp. 1–2, 8, 21 · [23]. Attributes a prior numerator calculation for odd-cycle complements to the Conjecture Lab proof. [Catalogue record](https://conjectures.nist.al/results/davis-kohl-odd-cycle-ehrhart/).
+
 ## Lean declarations
 
 - `DK.davis_kohl_conjecture_odd`

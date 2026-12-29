@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Conjecture 4.2, Section 4](https://arxiv.org/abs/1811.05516v1)
 
+## External citations received
+- [Unbounded multiplicative gaps in Cardoso’s quadratic relaxation on connected adverse graphs, Blake Stone](https://github.com/blakestone-x/math/blob/ac2bb87d9860e06bdd5fdeb58476f39b6bdc6487/Graph-Theory/Cardoso-Adverse-Graphs-Polynomial-Multiplicative-Gap-20261224/paper.tex#L16) (verified 2026-12-29). paper.tex · lines 16, 47, 362, 364, 365. Credits the earlier refutation and identifies the family used in Nistal’s construction. [Catalogue record](https://conjectures.nist.al/results/cardoso-adverse-graphs/).
+
 ## Lean declarations
 
 - `Cardoso.not_conjecture42`

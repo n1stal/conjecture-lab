@@ -22,6 +22,9 @@ A registry listing is not independent human peer review.
 ## Earlier verified versions
 - Original clean-ancilla state-preparation theorem (also n=0): [proof](https://github.com/n1stal/conjecture-lab/blob/4a24b4ef7efecbf85ad2987b968c03e83ea99da4/PalomarPackages/QuantumMassProduction/PROOF.md) · [hosted check](https://github.com/n1stal/conjecture-lab/actions/runs/46954988591) · [paper](https://github.com/n1stal/conjecture-lab/blob/94f8d3f061d2625ea876c477608c45a7f26e6a31/papers/quantum-mass-production/paper.pdf)
 
+## External citations received
+- [Exact Preparation Costs of Tensor Powers, Yu-Xuan Zhang](https://zenodo.org/records/25293253/files/16.pdf#page=4) (verified 2026-12-29). p. 4 · [4]. Reference [4] names n1stal and the manuscript on state preparation without extra ancillas. [Catalogue record](https://conjectures.nist.al/results/quantum-mass-production/).
+
 ## Lean declarations
 
 - `NoAncilla.no_extra_ancilla_polynomial`

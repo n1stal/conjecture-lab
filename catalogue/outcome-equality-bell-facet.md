@@ -28,6 +28,9 @@ A registry listing is not independent human peer review.
 ## Related proofs of the same original problem
 - [Combined problem record](problems/outcome-equality-facet-group.md)
 
+## External citations received
+- [Bell Inequality, Wolfram MathWorld](https://mathworld.wolfram.com/BellInequality.html) (verified 2026-12-29). Text and bibliography · Nistal 2026. The article describes the Bell facet, credits Jaime Nistal and links to the Palomar record. [Original citation target](https://data.palomar-registry.org/entries/PALOMAR-2026-12-03-000066-v1.json).
+
 ## Lean declarations
 
 - `OutcomeEquality.fhzg_strict_gap_counterexample`

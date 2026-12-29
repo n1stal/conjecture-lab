@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Section 7, final paragraph, p. 21; Remark 3.2](https://arxiv.org/abs/2609.00210v1)
 
+## External citations received
+- [A strict gap for cliques versus ordered alternating paths, Swapnil Thapaliya](https://aixiv.online/pdf/2612.11055v2#page=2) (verified 2026-12-29). v2 · pp. 2, 8 · [7], §§2–5. Describes Nistal’s proof of the equality case as a methodological predecessor. [Catalogue record](https://conjectures.nist.al/results/fajtlowicz-equality-classification/).
+
 ## Lean declarations
 
 - `Fajtlowicz.fajtlowicz_equality_classification`

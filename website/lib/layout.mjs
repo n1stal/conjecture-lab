@@ -1,4 +1,5 @@
 import { escape as esc, jsonLd, icon, link, mark, origin, renderList, repo } from './html.mjs'
+import { citationPath } from './reference-index.mjs'
 
 const navigation = [
   ['/catalogue/', 'Catalogue'],
@@ -8,7 +9,7 @@ const navigation = [
 ]
 const brand = `<a href="/" class="brand" aria-label="Conjecture Lab home">${mark}<span>Conjecture Lab</span></a>`
 const navLinks = path => renderList(navigation, ([href, label]) =>
-  `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`)
+  `<a href="${href}"${path === href ? ' aria-current="page"' : path === citationPath && href === '/catalogue/' ? ' aria-current="location"' : ''}>${label}</a>`)
 function masthead(path) {
   const home = path === '/'
   return `<a class="skip" href="#main">Skip to content</a>
@@ -36,7 +37,7 @@ function footer(revision) {
   return `<footer class="footer"><div class="wrap">
     <div class="footer-body">
       <div class="footer-brand">${brand}<p>Research led by <a href="https://nist.al/">Jaime Nistal</a><br>with Codex from OpenAI.</p></div>
-      <div><h2 class="eyebrow">Explore</h2>${navLinks('')}</div>
+      <div><h2 class="eyebrow">Explore</h2>${navLinks('')}<a href="${citationPath}">Full citation index</a></div>
       <div><h2 class="eyebrow">Resources</h2>
         <a href="/citations/">Citations and follow-up work</a>
         <a href="/results.json">Result data</a><a href="/CITATIONS.bib">BibTeX</a>

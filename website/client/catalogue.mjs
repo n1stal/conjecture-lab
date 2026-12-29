@@ -241,6 +241,7 @@ function mountCatalogue() {
 
   const rows = Array.from(list.children, node => ({
     node, ...node.dataset,
+    aixiv: !!node.querySelector('.catalogue-badges > a[href^="https://aixiv.online/"]'),
     title: node.querySelector('h2').textContent.trim(),
     abstract: node.querySelector('.catalogue-abstract').textContent,
     date: node.querySelector('time').dateTime,
@@ -250,6 +251,7 @@ function mountCatalogue() {
   const alphabet = new Intl.Collator('en', { sensitivity: 'base', numeric: true })
   const orders = {
     impact: rows,
+    cited: [...rows].sort((a, b) => b.citations - a.citations),
     newest: [...rows].sort((a, b) => b.date.localeCompare(a.date)),
     title: [...rows].sort((a, b) => alphabet.compare(a.title, b.title)),
     essay: [...rows].sort((a, b) => alphabet.compare(a.essay || a.title, b.essay || b.title)),
@@ -285,7 +287,8 @@ function mountCatalogue() {
       // Count all available fields, independently of the active field.
       const candidate = (!savedOnly || bookmarked)
         && (!proof.value || proof.value === row.track || proof.value === row.status)
-        && terms.every(term => row.text.includes(term))
+        // A citing article can be on aiXiv even when the result itself isn't.
+        && terms.every(term => term === 'aixiv' ? row.aixiv : row.text.includes(term))
       if (candidate) available.set(row.field, (available.get(row.field) || 0) + 1)
       const visible = candidate && (!field.value || field.value === row.field)
       // Retain the nodes used for highlights, focus, evidence and bookmarks.

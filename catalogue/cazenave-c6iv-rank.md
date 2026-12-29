@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Conjecture 6(iv), rank clause](https://arxiv.org/html/2611.03879v1#S7)
 
+## External citations received
+- [Randić Bounds for Rank and Radius, Wangchaohong Ke](https://github.com/aaddbda/cazenave-spectral-disproofs-lean/blob/d3064626562f54f56284282a20787edd77647d69/paper/cazenave_batch_disproofs.tex#L147) (verified 2026-12-29). TeX lines 147, 418 · bibliography key nistal. Ke compares the determinant arguments and links to Nistal’s result on adjacency rank. Zenodo archives the source code. [Catalogue record](https://conjectures.nist.al/results/cazenave-c6iv-rank/).
+
 ## Lean declarations
 
 - `CazenaveRank.cazenave_conjecture_6_iv_rank`

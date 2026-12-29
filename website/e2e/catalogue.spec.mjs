@@ -54,7 +54,7 @@ test('essay view has its own headlines, sort, search and shareable filters', asy
   const lead = visible(page).first()
   await expect(lead.locator('h2')).toHaveText(intro.title)
   await expect(lead.locator('.catalogue-abstract')).toHaveText(intro.deck)
-  await expect(lead.locator('.catalogue-status')).toHaveText(first.statusLabel)
+  await expect(lead.locator(first.registered ? '.catalogue-badges > a' : '.catalogue-status')).toHaveText(first.statusLabel)
   await page.getByLabel('Sort by').selectOption('title')
   const titles = await visible(page).locator('h2').allTextContents()
   const order = new Intl.Collator('en', { sensitivity: 'base', numeric: true })
@@ -194,6 +194,24 @@ test('compact view keeps scope warnings and direct links to the original evidenc
   await expect(page.locator(`[data-id="${firstOnScreen}"] .catalogue-abstract`)).toBeInViewport()
 })
 
+test('publication badges can be found by source and citation counts open the cited work', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 })
+  await page.goto('/catalogue/?q=aiXiv#entries')
+  expect(await ids(page)).toEqual(entries.filter(e => e.links.aixiv).map(e => e.id))
+  await page.locator('#find').fill('citations')
+  const cited = entries.filter(e => e.citations.length)
+  expect(await ids(page)).toEqual(cited.map(e => e.id))
+  const entry = cited.find(e => e.citations.length > 1)
+  const row = page.locator(`[data-id="${entry.id}"]`)
+  await page.evaluate(() => document.fonts.ready)
+  const count = row.locator('.catalogue-citations a').first()
+  await expect(count).toHaveText(`${entry.citations.length} citations`)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await count.click()
+  await expect(page).toHaveURL(resultPath(entry.id) + '#citations')
+  await expect(page.getByRole('heading', { name: 'Citations received' })).toBeInViewport()
+})
+
 test('search finds Lean declarations and moves focus to the first result by keyboard', async ({ page }) => {
   const entry = entries.find(e => e.theorems.length)
   await page.setViewportSize({ width: 320, height: 680 })
@@ -249,6 +267,12 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
   test('every entry and field is reachable as an ordinary link', async ({ page }) => {
     await page.goto('/catalogue/')
+    const badges = await page.locator('.catalogue-item').evaluateAll(rows => rows.map(row =>
+      Array.from(row.querySelectorAll('.catalogue-badges a'), a => a.getAttribute('href'))))
+    expect(badges).toEqual(entries.map(({ id, links, citations, received }) => [
+      links.registry, links.aixiv, citations.length && resultPath(id) + '#citations', ...citations.map(c => c.url),
+      received.length > citations.length && resultPath(id) + '#mentions',
+    ].filter(Boolean)))
     await expect(page.locator('#find')).toBeHidden()
     const paths = await page.locator('.catalogue-item h2 a').evaluateAll(links => links.map(a => a.pathname))
     expect(paths).toEqual(entries.map(e => resultPath(e.id)))

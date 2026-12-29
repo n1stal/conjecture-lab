@@ -21,6 +21,20 @@ key for every citation. Count distinct manuscripts and cited works separately.
 Keep encyclopedia entries, problem listings and assessments in their own
 groups. Update `asOf` and the dated README snapshot when reviewing new sources.
 
+## Full catalogue citation index
+
+The [source register](../../docs/received-citations.json) connects each incoming
+reference to its exact work. Use a release ID for a catalogue result and a
+specific URL for a notebook or external paper. Keep stable record IDs when
+updating evidence. Put alternate editions, page links and related discussions
+under the same ID in [citation-links.json](citation-links.json).
+
+Run `python3 scripts/build_citable_catalogue.py` from the repository root to
+refresh formal records. The generator preserves earlier version links in the
+catalogue seeds. The website adds preprints and notebook links when it builds.
+The [overview](citations.json) remains an editorial selection with its own
+stable anchors. Count each direct paper and manuscript once across both pages.
+
 ## Adding a preprint
 
 Follow the [research and release standard](../../docs/research-release-standard.md)

@@ -23,6 +23,10 @@ A registry listing is not independent human peer review.
 ## Related proofs of the same original problem
 - [Combined problem record](problems/clarisse-schmidt-balls.md)
 
+## External citations received
+- [Explicit Block-Trace Witnesses Against Clarisse's Conjecture II.2 and Quadratic Schmidt Balls Around the Identity, Lluis Eriksson](https://zenodo.org/records/25440379/files/ARR-2026-56MCBVP95J84WR14-v1.pdf#page=2) (verified 2026-12-29). pp. 1–4, 10, 17, 20 · [9] and [10], Remark 6.3. Eriksson compares both the dimension-independent bound and a separate obstruction to optimal witnesses. [Catalogue record](https://conjectures.nist.al/results/clarisse-ii1-rank-two/).
+- [Dimension-independent white-noise bounds for Schmidt number, Zi-Ning Ye](https://zenodo.org/records/25679633/files/schmidt-white-noise-bounds-v2.pdf#page=1) (verified 2026-12-29). pp. 1, 11 · [3]. Attributes the sharp coefficient for Schmidt number two to Nistal’s proof. [Catalogue record](https://conjectures.nist.al/results/clarisse-ii1-rank-two/).
+
 ## Lean declarations
 
 - `ClarisseK2.clarisse_schmidt_two_white_noise`

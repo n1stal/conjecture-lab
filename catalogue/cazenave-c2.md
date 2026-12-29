@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Lemmas and Conjectures in Spectral Graph Theory](https://arxiv.org/abs/2611.03879v1) (Section 7, Conjecture 2 (#20829); definitions and domain in Section 1)
 
+## External citations received
+- [Laplacian Spectral Radius, Wolfram MathWorld](https://mathworld.wolfram.com/LaplacianSpectralRadius.html) (verified 2026-12-29). Text and bibliography · Nistal 2026. The article credits Nistal’s Lean formalization of the counterexample to Cazenave’s second conjecture. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000045&version=1).
+
 ## Lean declarations
 
 - `CazenaveRegistry.cazenave_conjecture_2_false`

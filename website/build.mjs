@@ -11,6 +11,8 @@ import { homePage } from './lib/home.mjs'
 import { citationData, citationPath, citationSummary, citationsPage, citationTitle } from './lib/citations.mjs'
 import { figuresPage, notebooksPage } from './lib/library.mjs'
 import { cataloguePage } from './lib/index-page.mjs'
+import { citationPage } from './lib/citation-page.mjs'
+import { citationPath as referencePath } from './lib/reference-index.mjs'
 import { paperContents } from './lib/paper-contents.mjs'
 import { proofNotes, readingNotes } from './lib/guide.mjs'
 import { readerPage } from './lib/reader.mjs'
@@ -111,7 +113,7 @@ const references = citationData(corpus)
 write('citations.json', JSON.stringify(references, null, 2) + '\n')
 const pages = [
   homePage(corpus), cataloguePage(corpus), figuresPage(corpus), notebooksPage(corpus), aboutPage(corpus),
-  citationsPage(references),
+  citationsPage(references), citationPage(corpus),
   { path:'/notebooks/hutter-prize/', title:'A smaller model, a longer message', className:'compression',
     description:'A Hutter Prize experiment on the cost of shrinking Brainfreeze, with measured results and interactive figures.',
     scripts:['study'], styles:['study'], body:renderStudy(corpus.revision) },
@@ -154,6 +156,8 @@ write('search.json', JSON.stringify([
     id:e.id, title:e.shortTitle, summary:e.summary, area:e.area, statusLabel:e.statusLabel, url:resultPath(e.id),
     keywords:[e.id,e.title,e.problem !== e.title ? e.problem : '',e.essay?.title,e.essay?.deck,e.kind,...e.credits.map(c => c.name)].filter(Boolean).join(' '),
   })),
+  { id:'citation-index', title:'Citations', summary:'All papers, manuscripts, reference articles, proofs and discussions.',
+    keywords:'references cited by acknowledgements MathWorld GitHub', area:'Catalogue', statusLabel:'Full index', url:referencePath },
   { id:'citations', title:citationTitle, summary:citationSummary, area:'Research',
     keywords:'references citations Wolfram MathWorld follow-up Open Quantum Problems AI Proof Watch', statusLabel:'References', url:citationPath },
   { id:'bell-game', title:gameTitle, summary:gameSummary, area:'Quantum information',

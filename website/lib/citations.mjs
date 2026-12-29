@@ -62,6 +62,7 @@ export function citationsPage(data) {
         <p class="eyebrow">References checked ${date(data.asOf)}</p>
         <h1 class="page-title">${citationTitle}</h1>
         <p class="page-intro">${citationSummary}</p>
+        ${link('/catalogue/citations/', 'Search the full citation index', 'arrow', 'text-link')}
       </header>
       <section aria-label="Selected examples" class="citation-examples">
         <a href="#kang"><span class="eyebrow">An earlier proof ${icon('down',16)}</span>
