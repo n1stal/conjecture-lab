@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,microtype}
+\definecolor{ink}{HTML}{182634}
+\definecolor{slate}{HTML}{4B5F73}
+\definecolor{accent}{HTML}{12526A}
+\hypersetup{colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={The first truncated eigenvalue is determined by the circumradius},pdfsubject={Mathematics preprint},pdfauthor={Jaime Nistal}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{\textcolor{slate}{MATHEMATICS PREPRINT}}}
+\rhead{\small\textsf{\textcolor{slate}{TRUNCATED LAPLACIAN}}}
+\cfoot{\small\textsf{\textcolor{slate}{\thepage}}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\lmax}{\lambda_{\max}}
+\author{Jaime Nistal}
+\begin{document}
+{\color{accent}\sffamily\small\bfseries NONLINEAR EIGENVALUES \enspace / \enspace CONVEX GEOMETRY}\par
+\vspace{2mm}
+{\color{ink}\huge\bfseries
+The first truncated eigenvalue is\\[2pt]
+determined by the circumradius\par}
+\vspace{2mm}
+{\small\color{slate} Jaime Nistal \enspace\textbullet\enspace 29 December 2026}
+
+\medskip
+\textbf{Abstract.}
+For every nonempty bounded open convex set in Euclidean space, the
+generalized principal eigenvalue for the largest Hessian eigenvalue
+operator is exactly \(\pi^2/(4R^2)\), where \(R\) is the circumradius.
+The formula answers all three minimization conjectures in Section~4 of
+Parini, Rossi and Salort. At prescribed diameter the minimizers are exactly
+the convex bodies containing a regular simplex of that diameter. At
+prescribed perimeter in the plane the infimum is not attained, and every
+minimizing sequence degenerates to a segment after rigid motions.
+
+\section{Statement and scope}
+Let \(\Omega\subset\RR^N\) be nonempty, bounded, open and convex, and put
+\[
+ R(\Omega)=\inf_{c\in\RR^N}\sup_{x\in\Omega}|x-c|.
+\]
+It equals the radius of the smallest closed ball containing
+\(\overline\Omega\). Denote by \(\lmax(X)\) the largest eigenvalue of a
+real symmetric matrix \(X\). We use the generalized principal eigenvalue
+of Parini, Rossi and Salort \cite[Eq.~(1)]{PRS}:
+\begin{equation}
+ \mu_1(\Omega)=\sup\bigl\{\lambda\in\RR:
+  \begin{array}{l}
+  \exists\,u:\Omega\to(0,\infty)\ \text{lower semicontinuous with}\\
+  -\lmax(D^2u)\geq\lambda u\ \text{in the viscosity sense}
+  \end{array}\bigr\}.
+ \label{def}
+\end{equation}
+The test functions for the supersolution inequality touch from below in
+the interior. In particular \eqref{def} imposes no boundary trace. The operator is the rank-one largest-side member of the truncated
+Laplacian family studied in \cite{BGI}. The generalized eigenvalue and the existence of an eigenfunction with
+continuous zero boundary values are distinct questions; we do not assert
+the latter on all convex domains.
+
+\begin{theorem}
+For every such \(\Omega\),
+\begin{equation}
+              \mu_1(\Omega)=\frac{\pi^2}{4R(\Omega)^2}.
+ \label{radius}
+\end{equation}
+\end{theorem}
+
+\textbf{Lower bound.}
+Choose a circumcenter \(c\), set \(R=R(\Omega)\) and \(k=\pi/(2R)\), and let
+\(u(x)=\cos(k|x-c|)\). The open set \(\Omega\) cannot contain any point
+of the bounding sphere, so \(u\) is positive there. It is smooth, even
+at \(c\), by the cosine series in \(|x-c|^2\). At distance \(r>0\) the
+radial Hessian eigenvalue is \(-k^2\cos(kr)\); the tangential ones are
+\(-k\sin(kr)/r\), which are no larger because \(\tan(kr)\ge kr\).
+At \(c\) the Hessian is \(-k^2 I\). Thus
+\(-\lmax(D^2u)=k^2u\), proving the lower bound in \eqref{radius}.
+
+\newpage
+\section{Upper bound: compare along a ray from a near-maximum}
+Let \(\lambda>0\) be admissible in \eqref{def}, with witness \(u\).
+
+\textbf{Restriction to a line.}
+In orthonormal coordinates \((t,z)\) about a line, write \(v(t)=u(t,0)\).
+For a smooth lower test \(\phi\) at \(t_0\), make the contact strict by
+subtracting \((t-t_0)^4\). Minimize
+\(u(t,z)-\phi(t)+|z|^2/\varepsilon\) on a small closed box around
+\((t_0,0)\) contained in \(\Omega\).
+Positivity of \(u\) and comparison with the value at \((t_0,0)\) give
+\(z_\varepsilon\to0\). Lower semicontinuity and the strict line minimum
+then force \(t_\varepsilon\to t_0\); comparison once more gives
+\(u(t_\varepsilon,z_\varepsilon)\to v(t_0)\).
+The minima are eventually interior, so
+\(\phi(t)-|z|^2/\varepsilon+\mathrm{const}\) tests \(u\) from below.
+Its Hessian has largest eigenvalue at least \(\phi''(t_\varepsilon)\).
+Passing to the limit gives \(-\phi''(t_0)\ge\lambda v(t_0)\).
+If \(N=1\) this is the original viscosity inequality.
+
+In particular \(v\) is concave. Indeed, if it dips below a chord on
+\([a,b]\), perturb the affine chord by adding
+\(\delta(t-a)(t-b)\) for small \(\delta>0\), and shift it down until it
+touches at a negative interior minimum of the difference. This gives
+a lower test of positive second derivative, which is impossible.
+Consequently \(u\) is finite concave on \(\Omega\) and continuous there.
+The full line inequality \(v''+\lambda v\le0\) also holds in
+distributions: locally take a \(C^2\) function \(h\) with
+\(h''=\lambda v\), and apply the same chord argument to \(v+h\).
+
+\textbf{A limiting point of maximum.}
+Fix \(\overline B(p_0,\rho)\subset\Omega\). By expressing \(p_0\)
+as a combination of \(x\) and the opposite point on the small sphere,
+concavity and positivity give
+\(u(x)\le(1+|x-p_0|/\rho)u(p_0)\).
+Hence \(M=\sup_\Omega u<\infty\). Choose \(p_j\in\Omega\) with
+\(u(p_j)\to M\), and pass to a subsequence \(p_j\to p\in\overline\Omega\).
+For \(x\in\Omega\) and \(0<t\le1\), the point
+\((1-t)p+t x\) is interior by convexity and openness. Interior
+continuity and concavity give
+\begin{equation}
+ u((1-t)p+t x)\ge (1-t)M+t u(x).
+ \label{ray}
+\end{equation}
+The restriction \(v(s)\) along this ray, parametrized by distance
+\(s\) from \(p\), therefore extends to \(v(0)=M\).
+The right derivative at zero is finite and nonpositive:
+the secant slopes from zero are at most \(0\) and are bounded below
+by a fixed later secant, and concavity gives their limit.
+
+\textbf{First zero of the comparison cosine.}
+Put \(k=\sqrt\lambda\).
+On \(0<s<\pi/(2k)\) within the ray, let
+\[
+ W(s)=v'_+(s)\cos(ks)+kv(s)\sin(ks).
+\]
+Its distributional derivative is
+\(\cos(ks)(v''+k^2v)\le0\), so \(W\) is nonincreasing, with initial
+right limit \(v'_+(0)\le0\). As
+\((v/\cos(ks))'=W/\cos^2(ks)\) almost everywhere, local absolute
+continuity and the value at zero yield \(v(s)\le M\cos(ks)\).
+If any \(x\in\Omega\) on this ray had distance at least \(\pi/(2k)\),
+continuity and positivity at the first zero would be contradicted.
+Since \(x\) was arbitrary, \(\Omega\subset B(p,\pi/(2k))\).
+Thus \(R(\Omega)\le\pi/(2\sqrt\lambda)\) for every admissible
+\(\lambda>0\). This proves the upper bound without assuming an
+eigenfunction at the supremum.
+
+\newpage
+\section{Fixed diameter: attainment and all minimizers}
+The following answers \cite[Conjectures~4.2 and 4.3]{PRS}. It also
+gives the corresponding minimum and all equality cases in every
+Euclidean dimension.
+\begin{theorem}
+For diameter \(d>0\) in \(\RR^N\),
+\begin{equation}
+ \min_{\Omega:\,\operatorname{diam}\Omega=d}\mu_1(\Omega)
+       =\frac{(N+1)\pi^2}{2Nd^2}.
+ \label{diam}
+\end{equation}
+Equality holds exactly when \(\overline\Omega\) contains a regular
+\(N\)-simplex with edge length \(d\).
+In the plane, equivalently, the closure lies between a closed
+equilateral triangle of side \(d\) and the closed Reuleaux triangle
+built on the same vertices.
+\end{theorem}
+
+Let \(K=\overline\Omega\), with circumcenter \(c\) and circumradius \(R\).
+The center lies in the convex hull of the contact points
+\(\{x\in K:|x-c|=R\}\). To see this, otherwise strictly separate the
+center from their compact convex hull and move it a small distance
+toward the contacts: squared distance then decreases uniformly near
+the contacts, while compactness gives slack away from them. This
+would yield a smaller ball. By Carath\'eodory there are contact points
+\(x_1,\dots,x_m\), \(m\le N+1\), and positive weights \(a_i\) with
+\(\sum_i a_i=1\) and \(\sum_i a_i x_i=c\). The weighted variance identity
+gives the classical Jung bound with its equality case:
+\[
+ 2R^2=\sum_{i,j}a_i a_j|x_i-x_j|^2
+       \le d^2\left(1-\sum_i a_i^2\right)
+       \le \frac{N}{N+1}d^2 .
+\]
+Equality requires \(m=N+1\), equal weights and all pairwise distances
+equal to \(d\), hence a regular simplex. Conversely, for a regular
+simplex of side \(d\) the average squared distance of its vertices
+from any point \(y\) is
+\(\frac{N}{2(N+1)}d^2+|y-\bar x|^2\), where \(\bar x\) is its centroid.
+So its containment forces equality in the radius bound.
+Now apply \eqref{radius} to obtain \eqref{diam}.
+The interior of a regular simplex shows attainment.
+
+For the planar description, let \(T\) be the equilateral triangle
+with vertices \(a,b,c\). Any body containing these vertices and having
+diameter \(d\) is contained in the intersection
+\[
+ R_T=\overline B(a,d)\cap\overline B(b,d)\cap\overline B(c,d).
+\]
+This is the Reuleaux triangle; it has width \(d\) in every direction.
+Indeed its three circular boundary arcs have angle \(\pi/3\);
+the outer normal directions at the vertex opposite each arc are
+the negatives of that arc's normal directions. A supporting line
+at a point of the arc and the parallel supporting line through its
+center therefore have separation \(d\), and the arc and vertex
+normal directions cover all directions. Hence \(\operatorname{diam}R_T=d\),
+and every convex \(K\) with \(T\subseteq K\subseteq R_T\) has diameter
+\(d\) and attains \eqref{diam}. In particular the ordinary triangle
+and the Reuleaux triangle both minimize \(\mu_1\).
+Among width-\(d\) bodies the Reuleaux triangle is the only minimizer
+up to rigid motion: inclusion and equal widths force equality of
+the support functions in opposite directions and thus of the bodies.
+
+The formula also yields the opposite extremum directly: \(R\ge d/2\),
+so the fixed-diameter maximum is \(\pi^2/d^2\), with equality exactly
+for diameter-\(d\) bodies contained in a ball of radius \(d/2\).
+
+\newpage
+\section{Fixed perimeter: sharp nonattainment and collapse}
+This answers \cite[Conjecture~4.1]{PRS}.
+\begin{theorem}
+Among planar bounded open convex sets of perimeter \(P>0\), the
+infimum of \(\mu_1\) is \(4\pi^2/P^2\), and it is not attained.
+It is approached by thin rectangles of perimeter \(P\).
+Every minimizing sequence converges, after suitable rigid motions
+and taking closures, to a segment of length \(P/2\) in Hausdorff distance.
+\end{theorem}
+
+Let \(K=\overline\Omega\) and \(R=R(K)\). The contact argument above
+gives either antipodal contact points or three contact points with
+the center strictly inside their triangle. In the antipodal case the
+two boundary arcs joining the points each have length at least \(2R\)
+and cannot both be straight because \(K\) has interior. Therefore
+\(P>4R\). In the triangle case the consecutive central angles satisfy
+\(0<\theta_i<\pi\), \(\sum_i\theta_i=2\pi\). Its inscribed perimeter is
+\[
+ 2R\sum_{i=1}^{3}\sin(\theta_i/2)
+     > 2R\sum_{i=1}^{3}\theta_i/\pi=4R,
+\]
+by strict concavity of sine on \([0,\pi/2]\).
+Convex perimeter is monotone under inclusion by Cauchy's width
+formula, so again \(P>4R\). Equation \eqref{radius} now gives the
+strict lower bound \(\mu_1>4\pi^2/P^2\).
+A rectangle with sides \(a\) and \(P/2-a\) has circumradius
+\(\frac12\sqrt{a^2+(P/2-a)^2}\), tending to \(P/4\) as \(a\downarrow0\).
+This gives the claimed infimum and no attainment.
+
+For collapse, move a diameter segment of each body to the horizontal
+axis with midpoint zero, ordering its endpoints consistently. The
+translated sets are uniformly bounded, since diameter is at most
+\(P/2\); Blaschke compactness gives subsequential Hausdorff limits.
+The circumradius is continuous (it changes by at most the Hausdorff
+distance), so any limit has radius \(P/4\). The perimeter extends
+continuously to all compact planar convex sets via the integral of
+width over \([0,\pi]\); a segment of length \(L\) has extended perimeter
+\(2L\). Thus the limit has perimeter \(P\). It cannot have interior by
+the strict inequality just proved. The only possible normalized
+limit is the centered horizontal segment of length \(P/2\), since
+diameter is continuous as well. This gives convergence of the entire
+normalized sequence.
+
+For comparison, the planar fixed-perimeter \emph{maximum} is
+\(\pi^4/P^2\), uniquely at a disk. Every width is at most \(2R\), so
+\(P\le2\pi R\); equality makes every width \(2R\). Relative to the
+circumcenter every support value is at most \(R\), hence opposite
+supports must both equal \(R\). This forces a disk and gives the
+planar equality case in the opposite direction.
+
+\medskip
+{\small\color{slate}
+AI disclosure: Proof development, drafting, and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification. The proof is analytic.}
+
+\begin{thebibliography}{9}\small
+\bibitem{PRS}
+E. Parini, J. D. Rossi and A. Salort,
+\emph{Reverse Faber--Krahn inequality for a truncated Laplacian operator},
+Publicacions Matem\`atiques \textbf{66} (2022), no.~2, 441--455,
+\href{https://doi.org/10.5565/publmat6622201}{doi:10.5565/publmat6622201}.
+See Eq.~(1) and Section~4.
+\bibitem{BGI}
+I. Birindelli, G. Galise and H. Ishii,
+\emph{Towards a reversed Faber--Krahn inequality for the truncated Laplacian},
+Revista Matem\'atica Iberoamericana \textbf{36} (2020), no.~3, 723--740,
+\href{https://doi.org/10.4171/rmi/1146}{doi:10.4171/rmi/1146}.
+\end{thebibliography}
+\end{document}
+

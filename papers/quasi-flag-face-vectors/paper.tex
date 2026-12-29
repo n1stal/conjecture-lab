@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\qf}{quasi-flag}
+\title{\textbf{Quasi-flag face vectors need not be flag}}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a five-vertex quasi-flag complex whose face vector has no flag realization. This yields the sharp minimum in every dimension at least two, and a second construction gives pure balanced examples in all those dimensions. We also characterize the face vectors in dimension at most one by an exact recurrence.
+\end{abstract}
+
+\section*{1. The minimum counterexample}
+Constantinescu and Varbaro noted in Remark~4.4 of \cite{CV} that they knew no quasi-flag complex whose face vector differs from those of flag complexes. Their Definition~4.2 is a condition on vectors, not just on deletion complexes: a nonempty complex is \qf\ if some vertex has an induced link and both the deletion and the link have the face vectors of \qf\ complexes. The zero-vertex complex is \qf. Flag complexes are \qf. We always count the empty face.
+
+On vertices $0,z,1,2,3$, take all six edges between $\{0,z\}$ and $\{1,2,3\}$, add edge $12$, and fill only triangle $z12$. The deletion of $z$ has face vector $(1,4,4)$, the face vector of the flag four-cycle. The link of $z$ is the edge $12$ plus isolated vertex $3$; it is flag and induced on $\{1,2,3\}$. This proves the complex is \qf. It is also balanced: its three color classes are $\{0,z\}$, $\{1\}$, and $\{2,3\}$.
+
+Its face vector $(1,5,7,1)$ is not flag. A graph with five vertices and seven edges is obtained by deleting three edges from $K_5$. If the missing graph has $w$ unordered adjacent edge pairs and $t$ triangles, inclusion--exclusion gives $10-9+w-t$ triangles in the original graph. On five vertices, three edges include an adjacent pair; if those edges themselves form a triangle then $w=3$. Thus $1+w-t\ge2$, whereas a flag realization would have exactly one triangle.
+
+For minimality, a missing triangular face in a skeleton triangle excludes all three of its vertices as candidates for an induced link. On four vertices the only possible witnessing deletion leaves the unfilled three-cycle, whose vector $(1,3,3)$ is not quasi-flag by the same link obstruction. The only other nonflag complex on at most four vertices is the tetrahedron boundary, whose links all omit the opposite triangle. Hence every quasi-flag complex on at most four vertices is flag.
+
+\newpage
+\section*{2. Sharp vertex counts and pure witnesses}
+Coning preserves the quasi-flag property: the apex has the base as both its deletion and its induced link. It multiplies the face polynomial $F(x)=\sum_{S\in\Delta}x^{|S|}$ by $1+x$. We show that coning either example below never permits a flag realization.
+
+A graph $G$ on $n$ vertices whose complement $H$ has $m$ edges satisfies
+\[
+  T(G)=\binom n3-m(n-2)+w(H)-T(H),
+\]
+using the same inclusion--exclusion as above. When a cone is added, $m$ stays constant and the increase in the triangle-face count is $\binom{n}{2}-m$, so the required value of $w(H)-T(H)$ stays constant. For the five-vertex example that required value is $0$ and $m=3$. Since $w(H)\ge3T(H)$, the missing graph must be a three-edge matching with isolates. At cone height $r\ge1$ this gives
+\[
+ (1+x)^{r-1}(1+2x)^3,
+\]
+as the clique polynomial of $G$. The required polynomial is $(1+x)^{r-1}((1+2x)^3+x^4)$, a contradiction.
+
+\textbf{Sharpness in each dimension $d\ge2$.} A quasi-flag complex on $n\le d+2$ vertices of dimension $d$ is itself flag. To prove this by induction on $n$, delete a witnessing vertex. The resulting complex $A$ still has a face containing all but at most one of its vertices: a largest face of the original complex loses at most one vertex. Its face vector agrees with that of a quasi-flag complex of the same dimension, which is flag by induction. Now any complex with a face on all but at most one vertex has skeleton equal to a complete graph minus the edges of a star, possibly empty. This graph is determined up to isomorphism by its vertex and edge counts. The flag comparator has the same large face and the same counts, so it is isomorphic to the clique complex of the skeleton of $A$. Equality of face vectors then forces $A$ to equal its own clique complex. Adding the witnessing vertex with induced link preserves flagness. Thus the $(d-2)$-fold cone on the five-vertex example is a minimum-vertex discrepancy in dimension $d$, on $d+3$ vertices.
+
+\textbf{A pure balanced family.} Start from the four-vertex path $2$--$3$--$1$--$4$ and add independent apices $0,z$ adjacent to every path vertex. Fill the three triangles with apex $z$, and the two triangles with apex $0$ over terminal path edges. This is pure and balanced by colors $\{0,z\},\{1,2\},\{3,4\}$. Deleting $z$ leaves the face vector $(1,5,7,2)$, realized by the clique complex of the complement of the disjoint union $P_3\sqcup K_2$. The link of $z$ is the induced path. The whole complex is quasi-flag with face vector $(1,6,11,5)$.
+
+Here $m=4$, and a flag realization requires $w(H)-T(H)=1$. This forces $T(H)=0$ and $w(H)=1$, so $H$ is $P_3\sqcup 2K_2$ with isolates, impossible on the initial six vertices. After $r\ge1$ cones, it would give the polynomial
+\[
+ (1+x)^{r-1}(1+3x+x^2)(1+2x)^2
+   =(1+x)^{r-1}(1+7x+17x^2+16x^3+4x^4).
+\]
+The required last coefficient in the second factor is $5$, not $4$. This gives pure balanced quasi-flag face-vector discrepancies in every dimension $d\ge2$.
+\newpage
+\section*{3. All face vectors in dimension at most one}
+Let $q_n$ be the maximum number of edges in a quasi-flag complex on $n$ vertices with no faces of size at least three. Every edge count $0,\ldots,q_n$ occurs. The exact recurrence is
+\[
+ q_0=0,\qquad
+ q_n=\max_{0\le \ell\le n-1}
+ \left[\ell+\min\left(q_{n-1},\binom{n-1}{2}-\binom{\ell}{2}\right)\right].
+\]
+Indeed, at a witnessing vertex its $\ell$ neighbors must be independent, since otherwise the link is not induced. The deletion's edges are bounded by $q_{n-1}$ because its vector is quasi-flag, and by $\binom{n-1}{2}-\binom{\ell}{2}$ because it has a specified independent $\ell$-set. Conversely, put any number of edges up to these two bounds on the other $n-1$ vertices, avoiding edges inside a reserved $\ell$-set. The induction hypothesis supplies a quasi-flag complex with the same deletion vector. Add the new vertex joined precisely to the reserved set. Its link is edgeless and induced, and the resulting complex is quasi-flag. For each $\ell$, this realizes every integer from $\ell$ to the corresponding term in the maximum. These intervals start at consecutive integers, proving the claim by induction.
+
+For convenience put $M_n=\binom{n}{2}-q_n$. For $n\ge2$ the recurrence simplifies to
+\[
+ q_n=q_{n-1}+\left\lfloor \frac{1+\sqrt{1+8M_{n-1}}}{2}\right\rfloor.
+\]
+The optimum is the last $\ell$ with $\binom{\ell}{2}\le M_{n-1}$: the objective increases up to there, the next step gains at most one and loses at least one, and thereafter $\ell-\binom{\ell}{2}$ is nonincreasing.
+
+The values $q_0,\dots,q_8$ are $0,0,1,2,4,6,9,13,17$. By Mantel's theorem, the flag face vectors in this dimension have exactly $0\le e\le\lfloor n^2/4\rfloor$ edges (take subgraphs of a complete bipartite graph). The first gap is therefore at seven vertices. A direct witness is the one-dimensional complex with graph $K_{4,3}$ plus one edge in the three-vertex part: delete the vertex of that part outside the extra edge, leaving the face vector of $K_{3,3}$ and the induced edgeless four-vertex link.
+
+\section*{Scope}
+These examples separate two classes of face vectors. They do not refute the neighboring conjectures about $h$-vectors of Cohen--Macaulay or vertex-decomposable flag complexes. In fact the companion verification note excludes $(1,5,7,1)$ as the $h$-vector of any Cohen--Macaulay flag complex.
+
+\begin{thebibliography}{1}
+\bibitem{CV}
+A.~Constantinescu and M.~Varbaro.
+On the $h$-vectors of Cohen--Macaulay flag complexes.
+\textit{Math.\ Scand.} \textbf{112} (2013), 86--111.
+\href{https://doi.org/10.7146/math.scand.a-15235}{doi:10.7146/math.scand.a-15235}.
+See Definition~4.2 and Remark~4.4.
+\end{thebibliography}
+\par\medskip\noindent\textit{AI disclosure.} Jaime Nistal directed the work. AI assisted in proof development, drafting and independent checks. This is not human peer review or proof-assistant verification.
+\end{document}

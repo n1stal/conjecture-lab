@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\exg}{\operatorname{ex}_{\rm geom}}
+\newcommand{\exc}{\operatorname{ex}_{\rm conv}}
+\newcommand{\ori}{\operatorname{orient}}
+\title{The geometric Tur\'an density of\\five-cycle crossing matchings}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\exg(n,C_5)\) be the largest size of a straight-line graph on \(n\)
+points in general position without a matching whose crossing graph is
+exactly \(C_5\). We prove that \(\exg(n,C_5)=(3/8+o(1))n^2\).
+A four-partite construction around a square gives the lower bound,
+while a local five-edge configuration forces the pattern in every
+sufficiently large complete five-partite geometric graph. For convex
+hosts the corresponding coefficient is \(1/4\). In particular, the
+linear bound stated in the 2011 Fulek--Suk preprint and EuroCG abstract
+fails for the circle graph \(C_5\), even in convex position.
+\end{abstract}
+
+\section{Statement and scope}
+A \emph{geometric graph} is a straight-line drawing of a finite simple
+graph at points with no three collinear. The crossing graph of a
+\emph{matching} has the matching's edges as its vertices, with adjacency
+when their relative interiors intersect. To realize \(F\) means that
+this entire crossing graph is isomorphic to \(F\), not merely that it
+contains \(F\) as a subgraph. Write \(\exg(n,F)\) for the maximum number
+of host edges without such a matching, and \(\exc(n,F)\) if the host
+vertices are in convex position.
+
+\begin{theorem}\label{t}
+\[
+ \exg(n,C_5)=\frac38 n^2+o(n^2),\qquad
+ \exc(n,C_5)=\frac14 n^2+o(n^2).
+\]
+In fact \(\exg(n,C_5)\geq \lfloor3n^2/8\rfloor\) for every \(n\).
+\end{theorem}
+
+Conjecture~1.10 of the March~2011 preprint \cite{fulek}, also
+Conjecture~10 in the 2011 EuroCG abstract \cite{eurocg}, posits a linear
+bound for every fixed circle graph. Our counterexample concerns those
+literal statements. It does not concern their separate conjecture on
+\((k,\ell)\)-crossing families. We do not make a claim about the final
+version of record of the related article or Springer chapter.
+
+\section{Homogeneous classes and a local forcing configuration}
+For three points, \(\ori(p,q,r)=\det(q-p,r-p)\). Suppose a complete
+multipartite geometric graph has ordered classes in which the sign of
+each oriented triple depends only on the classes and the order within
+a repeated class. Call these classes \emph{homogeneous}.
+
+Given positive integers \(r\) and \(m\), every sufficiently large
+complete balanced \(r\)-partite geometric graph has \(r\) homogeneous
+classes of size \(m\). Indeed, number the vertices in each class from
+\(1\) to \(N\). For every index triple \(i<j<k\), color it by the vector
+of orientation signs for all \(r^3\) choices of the classes of its
+three indices. The finite Ramsey theorem gives a monochromatic
+\(rm\)-set of indices. Assign its first \(m\) indices to the first
+class, its next \(m\) to the second, and so on. Every retained triple
+uses distinct indices, and its index order follows its class order and
+within-class order. Thus the resulting classes are homogeneous.
+
+For distinct classes \(X,Y\), write \(s_{XY}\in\{-1,+1\}\) for the sign of
+\(\ori(x_i,x_j,y)\) when \(i<j\). Choose a representative \(X_0\) in
+each class to define the cyclic order of any three noncollinear
+representatives. For three classes represented in counterclockwise
+order \(X,Y,Z\), consider independent edges \(x_i y\) and \(x_j z\).
+If \(i<j\), their crossing test is
+\begin{equation}\label{local}
+ \ori(x_i,y,x_j)<0,\quad\ori(x_j,z,x_i)>0,
+ \qquad\text{equivalently}\qquad s_{XY}=s_{XZ}=+1.
+\end{equation}
+The other two determinants in the crossing test have signs \(+\) and
+\(-\), respectively, since they use the three distinct classes. For
+\(i>j\), the signs on the right of \eqref{local} are both reversed. In
+particular, when the two signs agree and have been made positive by
+reversing the class if necessary, the edge aiming at the first
+counterclockwise target crosses the other if and only if its rank in
+the shared class is smaller. When the signs disagree, these edges
+never cross. For two independent edges of the same class pair
+\(X,Y\), with both \(s_{XY}\) and \(s_{YX}\) positive, the same
+determinant test says they cross if and only if the two endpoint ranks
+are in the same order.
+
+Say that \(X\) is \emph{active} in a triple of classes \(X,Y,Z\) if
+\(s_{XY}=s_{XZ}\). This does not depend on reversing the order of \(X\).
+
+\begin{lemma}\label{force}
+In a homogeneous complete multipartite graph with at least four
+vertices in each class, any triple with two active classes contains a
+matching whose crossing graph is \(C_5\).
+\end{lemma}
+\begin{proof}
+Name the three classes \(A,B,C\) counterclockwise with \(A,C\) active.
+Reverse \(A,C\) if needed to make both of their signs positive. Normalize
+\(B\) so its sign toward \(C\) is positive. Take the five edges below,
+where subscripts are increasing ranks within a class:
+\[
+ x=A_0C_1,\qquad y=A_2C_3,\qquad z=A_3C_0,\qquad
+ a=A_1B_0,\qquad c=B_1C_2 .
+\]
+They are a matching. Among \(x,y,z\), only \(x,y\) cross. At \(A\), the
+edge \(a\) crosses \(y,z\) but not \(x\), by \eqref{local}. At \(C\),
+the edge \(c\) crosses \(z,x\) but not \(y\). At \(B\), if the signs
+disagree, \(a,c\) do not cross. If they agree, both are positive and
+\(C\) is the earlier of the two targets; \(c\) comes from \(B_1\) and
+therefore does not cross \(a\) from \(B_0\). The crossing graph is
+exactly \(x-y-a-z-c-x\).
+\end{proof}
+
+\section{Five classes suffice}
+Consider homogeneous classes of size at least four, and suppose that
+no matching realizes \(C_5\). Each triple of classes has at most one
+active class by Lemma~\ref{force}.
+
+First consider any four representatives and their classes. Each class
+has three signs toward the other three classes, so it is active in at
+least one triple in this four-class subset. There are four triples, so
+each has exactly one active class, and each class has a \(2+1\)
+sign split. Associate to each class the neighbor on the singleton
+side of its signs. In the triple obtained by omitting a class \(Y\),
+a class \(X\) is active exactly when \(Y\) is its singleton neighbor.
+Consequently the association is a permutation of the four classes
+with no fixed point.
+
+If one representative were inside the triangle of the other three,
+no hull class could choose it as its singleton neighbor. Indeed,
+from a hull representative the ray toward the interior point lies
+strictly between the rays toward the other two hull representatives,
+in an angle of less than \(\pi\). For any line through that hull
+representative, the interior ray cannot have a sign different from
+both extreme rays. (The signs \(s_{XY}\), with \(X\) fixed, are witnessed
+by the line through its first two vertices, since the classes are
+homogeneous.) This violates bijectivity of the association. Thus every
+four representatives are in convex position.
+
+Now take five representatives. They are all in convex position:
+otherwise a non-hull point lies in the triangle of three others,
+by triangulating the convex hull and using general position. Each
+class's four signs have at least two agreeing pairs. This yields at
+least ten incidences of active classes with triples, and there are
+only ten triples. Thus each row contributes exactly two and must
+have a \(2+2\) split. At a vertex of the convex pentagon the four
+directions to the other vertices have their cyclic order in an
+angle of less than \(\pi\). The signs assigned by a line through
+the vertex can change at most once in that order. Therefore the first
+two neighboring rays have the same sign, and so do the last two.
+Take three cyclically consecutive representatives. At each of the
+two extreme representatives the rays toward the other two are
+either the first two or the last two. Both extreme classes are
+active, again a contradiction.
+
+Homogeneous thinning now shows that every geometric drawing of a
+sufficiently large complete five-partite graph contains the pattern.
+The ordinary Erd\H{o}s--Stone theorem \cite{es} gives
+\[
+  \exg(n,C_5)\le (1-1/4+o(1))\binom n2 .
+\]
+
+\section{Four classes can avoid the pattern}
+Take centers \(X_0=(0,0),\,X_1=(1,0),\,X_2=(1,1),\,X_3=(0,1)\)
+counterclockwise. Let \(v_0=(2,1)\), and let \(v_i\) be its rotation by
+\(i\pi/2\). Put the vertices of class \(i\) at
+\begin{equation}\label{strands}
+ X_i+\varepsilon t v_i+\varepsilon^2t^2\,R v_i,\qquad t=1,\ldots,n_i ,
+\end{equation}
+where \(R\) is rotation by \(\pi/2\), and \(\varepsilon>0\) is small
+enough for these finite class sizes. Keep all interclass edges.
+For an oriented triple with two points from class \(i\) of ranks
+\(s<t\) and one from class \(j\), the coefficient of \(\varepsilon\) is
+\((t-s)\det(v_i,X_j-X_i)\), nonzero. A triple in one class is
+noncollinear by the Vandermonde determinant on its parabolic arc.
+For three classes the constant term is a nonzero center orientation.
+Hence the points are in general position, and each class has signs
+\((-1,+1,+1)\) toward its next, opposite and previous center,
+respectively.
+
+Call the two opposite-center edge types \(D_0=02\) and \(D_1=13\)
+\emph{diagonal types} and the four adjacent-center types \emph{side
+types}. The following facts apply to independent edges:
+\begin{enumerate}
+\item Every \(D_0\)-edge crosses every \(D_1\)-edge, by the alternating
+center order. Two edges of one diagonal type cross exactly when
+their ranks at the two ends are ordered alike.
+\item Distinct side types never cross, by \eqref{local} if they share
+a class, and by the center geometry otherwise. Within a side type,
+the crossing graph of any matching is a permutation graph, by the
+two endpoint orders.
+\item A side type can cross only the diagonal type incident to its
+later center \(i+1\) (for the side \(i,i+1\), indices modulo \(4\)).
+There, both the opposite-center ray and the previous-center ray
+have positive signs, and the opposite center precedes the previous
+center counterclockwise. Thus a side edge crosses a diagonal edge
+exactly when the diagonal rank at their shared class is smaller
+than the side rank. In particular these neighborhoods in the
+diagonal type are nested initial segments of one order, so the two
+types cannot induce a \(2K_2\) between them.
+\item A diagonal type and just one attached side type together have
+a permutation crossing graph on any matching. Order the edges at
+their shared class by increasing rank. For their other endpoints,
+list the diagonal-target class first in increasing rank and then
+the side-target class in decreasing rank. By \eqref{local} and the
+two same-class-pair sign tests, crossing is equivalent to agreement
+of these two orders.
+\end{enumerate}
+
+Suppose there were an induced \(C_5\) among the crossing relations of
+a matching. If neither diagonal type occurs, distinct side types do not cross,
+and a permutation graph has no induced
+\(C_5\). The latter follows because orienting inversion adjacencies
+with the first order is transitive, and a triangle-free transitively
+oriented graph is bipartite.
+
+If both diagonal types occur, their complete cross adjacency and
+the absence of a \(K_{2,2}\) in \(C_5\) allow \(1+1,\ 2+1\), or
+\(1+2\) diagonal vertices only. In the \(1+1\) case, the other three
+vertices on the path back from one diagonal to the other would
+have to lie in the same side type, yet a side type attaches to only
+one diagonal. In the \(2+1\) case (up to symmetry), the unique
+vertex of the second diagonal already has both neighbors in the
+first diagonal. The remaining two side vertices must give a
+length-three path between the two first-diagonal vertices. They
+are the same side type, and the adjacencies between the two types
+would induce \(2K_2\), contrary to Fact~3.
+
+If only one diagonal type occurs there must be two attached side
+types by Fact~4. Since the side types do not cross each other,
+there must be either two diagonal vertices and three side vertices
+or three diagonal vertices and two side vertices. In the former
+case, one of the side types is used for a length-three path between
+the two diagonal vertices, again giving \(2K_2\). In the latter
+case, the two side vertices use different side types. One diagonal
+vertex is adjacent to both; the other two diagonal vertices are
+adjacent to each other, and each is adjacent to only one of the
+side vertices. The two sides use the two different end classes
+of the diagonal. Their initial-segment neighborhoods require
+opposite orderings of the latter pair at the two ends. This is
+inconsistent with that pair crossing, by Fact~1.
+
+This proves avoidance. Balancing the four class sizes makes the
+number of interclass edges \(\lfloor3n^2/8\rfloor\), establishing the
+unrestricted part of Theorem~\ref{t}.
+
+\section{The convex comparison}
+The five chords with endpoints ordered \(0,\ldots,9\),
+\[
+   (0,3),\ (1,8),\ (2,5),\ (4,7),\ (6,9),
+\]
+have crossing graph \(C_5\). They use three circular blocks
+\(\{0,1,2\}\), \(\{3,4,5,6\}\), \(\{7,8,9\}\), with no chord
+contained in a block. They are therefore a particular circle-graph
+realization of \(C_5\). A matching across two consecutive blocks
+has a permutation crossing graph, so no such diagram for \(C_5\)
+can use only two blocks. Draw a balanced complete bipartite graph
+on two consecutive convex blocks to obtain \(\lfloor n^2/4\rfloor\)
+edges avoiding \(C_5\). For the upper bound apply the known
+cyclic-order extremal theorem \cite{bkv}, or apply the ordered
+Erd\H{o}s--Stone theorem \cite{pt} after cutting the displayed
+three-block diagram at a block boundary. This proves the convex
+part of Theorem~\ref{t}; the new density calculation concerns
+\emph{unrestricted} geometry.
+
+More generally, minimizing the cyclic interval chromatic number
+over all chord diagrams of a nonempty \(F\) gives a parameter \(b(F)\).
+The same lower construction and ordered Erd\H{o}s--Stone argument
+give \((1-1/(b(F)-1)+o(1))n^2/2\) when \(b(F)\geq3\). If \(b(F)=2\),
+then \(F\) is a permutation graph and the known theorem of
+Ackerman--Fox--Pach--Suk \cite{grids} gives \(O_F(n)\).
+This is a direct use of the established convex extremal machinery.
+
+\section{A density parameter for arbitrary circle graphs}
+For completeness, a similar application of ordinary Erd\H{o}s--Stone
+defines the limiting density in arbitrary geometry, though it does
+not by itself determine it numerically. A \emph{class template} is
+specified by \(r\) points \(X_i\) in general position and directions
+\(v_i\) not parallel to any line \(X_iX_j\), \(j\ne i\). The
+orientation signs specified by these data are the center signs for
+triples from distinct classes, and the signs of
+\(\det(v_i,X_j-X_i)\) for two vertices in increasing order from one
+class. The parabolic realization \eqref{strands} realizes those
+signs for any finite class sizes. The crossing graph of a matching
+depends only on these signs: among the four endpoints of two
+matching edges no more than two can be in one class.
+
+For a nonempty circle graph \(F\), let \(r(F)\) be the maximum number
+of classes of a template whose interclass edges avoid a matching
+realizing \(F\), for all class sizes. This maximum exists:
+one class has no edges, while choosing one vertex in each of
+sufficiently many classes gives a complete geometric graph with
+a convex set of \(2|V(F)|\) vertices by the Erd\H{o}s--Szekeres theorem.
+That set realizes any prescribed chord diagram of \(F\). A balanced
+template with \(r(F)\) classes gives the lower bound
+\((1-1/r(F))n^2/2+O(1)\).
+
+In the other direction, a sufficiently large complete
+\((r(F)+1)\)-partite graph thins to homogeneous classes of size
+\(m=\max\{2,|V(F)|\}\). Take the first point of each class as
+\(X_i\) and the vector to its second point as \(v_i\). These
+realize all relevant mixed signs, by homogeneity. If this
+finite drawing avoided the pattern, the template would avoid it
+at every size: any matching of the prescribed size uses at most
+\(m\) points from each class, and its relative ranks can be
+copied back. This contradicts the definition of \(r(F)\).
+Erd\H{o}s--Stone therefore gives
+\[
+  \exg(n,F)=(1-1/r(F))\,n^2/2+o(n^2).
+\]
+Theorem~\ref{t} gives the explicit value \(r(C_5)=4\).
+The parameter reduction is the usual multipartite extremal argument
+applied to the stated geometric templates, not a claim of a new
+general Erd\H{o}s--Stone theorem.
+
+\noindent\textit{AI disclosure.} Proof development, drafting and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{9}
+\bibitem{fulek} R. Fulek and A. Suk,
+\emph{On disjoint crossing families in geometric graphs},
+\href{https://arxiv.org/abs/1004.2850v2}{arXiv:1004.2850v2} (2011),
+Conjecture 1.10.
+\bibitem{eurocg} R. Fulek and A. Suk, same title,
+\href{https://eurocg11.inf.ethz.ch/abstracts/41.pdf}{EuroCG 2011},
+pp.~179--182, Conjecture 10.
+\bibitem{es} P. Erd\H{o}s and A. H. Stone,
+\emph{On the structure of linear graphs},
+Bull. Amer. Math. Soc. \textbf{52} (1946), 1087--1091.
+\bibitem{bkv} P. Bra\ss, G. K\'arolyi and P. Valtr,
+\emph{A Tur\'an-type extremal theory for convex geometric graphs},
+in \emph{Discrete and Computational Geometry: The Goodman--Pollack
+Festschrift}, Springer, 2003, 275--300,
+\href{https://doi.org/10.1007/978-3-642-55566-4_12}{DOI:10.1007/978-3-642-55566-4\_12}.
+\bibitem{pt} J. Pach and G. Tardos,
+\emph{Forbidden paths and cycles in ordered graphs and matrices},
+Israel J. Math. \textbf{155} (2006), 359--380, Theorem 1.
+\bibitem{grids} E. Ackerman, J. Fox, J. Pach and A. Suk,
+\emph{On grids in topological graphs},
+Comput. Geom. Theory Appl. \textbf{47} (2014), 710--743.
+See Theorem 4.2 of the \href{https://users.renyi.hu/~pach/publications/grids112708.pdf}{author preprint}.
+\end{thebibliography}
+\end{document}

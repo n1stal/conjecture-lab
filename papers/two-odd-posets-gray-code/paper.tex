@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\bd}{\mathbin{\square}}
+\newcommand{\du}{\mathbin{\sqcup}}
+\setlength{\parskip}{3pt}
+\title{Transposition Gray codes for the union\\ of two odd-order posets}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\author{Jaime Nistal}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(A\) and \(B\) be finite posets of odd cardinality. The linear extensions of their disjoint union admit a Gray code that uses one transposition at each step. The code can be cyclic unless both factors are chains. This answers the question posed by Savage in 1997 for a poset whose Hasse diagram has two odd-order tree components.
+\end{abstract}
+
+Let \(T(P)\) be the graph on the linear extensions of a finite poset \(P\), with an edge for a single transposition of two positions. Write \(X(P)\) for its subgraph using only adjacent positions. Savage~\cite[\S9, p.~620]{sav97} asks about a poset whose Hasse diagram has two tree components of odd order, in the setting of \(T(P)\). We impose no hypothesis on either component other than its order.
+
+\begin{theorem}
+Let \(A,B\) be nonempty posets on disjoint sets of odd cardinalities. Then \(T(A\du B)\) has a Hamilton path. It has a Hamilton cycle if at least one of \(A,B\) is not a chain.
+\end{theorem}
+
+\begin{lemma}
+If a finite graph \(X\) has at least two vertices and \(X\bd K_2\) has a Hamilton cycle, then \(X\bd P_{2r}\) has a Hamilton cycle for every \(r\ge1\). Here \(\bd\) denotes the Cartesian product and \(P_{2r}\) is the path on \(2r\) vertices.
+\end{lemma}
+
+\begin{proof}
+Put a copy of the prism cycle on each pair of successive layers \((1,2),(3,4),\ldots,(2r-1,2r)\). Every layer of a prism contains an internal cycle edge: at any vertex there is at most one edge to the other layer, whereas the cycle has degree two there. After joining the first \(j\) pairs, choose such an edge \(xy\) in layer \(2j\), which has not been used in an earlier splice. Put the original prism cycle, or its layer reflection, on the next pair so that \(xy\) also lies on the cycle in layer \(2j+1\). Delete the two copies of \(xy\) and use the two edges between matching endpoints in layers \(2j\) and \(2j+1\). The two cycles become a single cycle and the upper layer of the new pair is untouched. Induction completes the construction.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Put \(m=|A|\), \(n=|B|\), and let \(H_{m,n}\) be the graph of binary words with \(m\) letters \(a\) and \(n\) letters \(b\), with edges given by adjacent exchanges of unlike letters. An extension of \(A\du B\) is uniquely a triple \((u,v,s)\) where \(u,v\) are the two internal linear extensions and \(s\) is the binary word of positions. Put \(X=X(A\oplus B)\), where the ordinal sum \(A\oplus B\) puts all of \(A\) before all of \(B\). Thus \(X=X(A)\bd X(B)\).
+
+The triple description embeds \(X\bd H_{m,n}\) as a spanning subgraph of \(T(A\du B)\). Indeed, an edge of \(X\) changes two adjacent entries of one subword and leaves all other positions fixed. Swapping the two corresponding entries of the full word preserves both subword requirements, even when letters of the other poset lie between the entries. An edge of \(H_{m,n}\) exchanges adjacent positions of unlike types and preserves the internal subwords.
+
+Ruskey's odd-chain result gives a Hamilton path in \(H_{m,n}\)~\cite{rus92,mue23}. For two chains an allowed transposition must be adjacent: an intervening label would be in the same chain as one of the exchanged labels, violating that chain order. The number of vertices of this path is even. To see it directly, pair successive positions; because the two multiplicities are odd there is a mixed pair, and switching the first such pair is a fixed-point-free involution. If \(X\) has just one vertex this path already proves the claim. Otherwise Pruesse and Ruskey's prism theorem~\cite{pr94,rusbook} says that \(X\bd K_2\) has a Hamilton cycle. Apply the lemma to the even path in \(H_{m,n}\). Finally, \(X\) has one vertex exactly when both posets are chains.
+\end{proof}
+
+\paragraph{Scope.}
+The lifting step can use nonadjacent positions, so it does not address the adjacent-only question. Nor does it settle Ruskey's general parity-imbalance problem. Stachowiak's disjoint-union theorem~\cite{sta92} assumes a Hamilton path of even order using adjacent moves in one factor; odd cardinality of each ground set does not supply that assumption. Stachowiak~\cite[\S2]{sta97} credits Pruesse's unpublished manuscript with the series-parallel case; Pruesse and Ruskey~\cite{pr93}, reference 14, identify the manuscript. No priority claim about series-parallel posets is made here; the theorem allows non-series-parallel factors.
+
+\paragraph{Illustration.}
+Take \(A\) with covers \(0<2,\ 1<2,\ 1<3,\ 3<4\), and take \(B\) to be the chain \(5<6<7\). The Hasse diagram of \(A\) is a five-vertex path and \(A\) contains the four-point \(N\) poset. Neither factor has an even number of linear extensions. A companion script explicitly splices a cycle, checks all \(504\) extensions against enumeration of the \(8!\) permutations, and checks every edge, including the closing edge.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{sav97} C. D. Savage, \emph{A survey of combinatorial Gray codes}, SIAM Rev. 39 (1997), 605--629. \href{https://doi.org/10.1137/S0036144595295272}{doi:10.1137/S0036144595295272}.
+\bibitem{rus92} F. Ruskey, \emph{Generating linear extensions of posets by transpositions}, J. Combin. Theory Ser. B 54 (1992), 77--101. \href{https://doi.org/10.1016/0095-8956(92)90067-8}{doi:10.1016/0095-8956(92)90067-8}.
+\bibitem{pr94} G. Pruesse and F. Ruskey, \emph{Generating linear extensions fast}, SIAM J. Comput. 23 (1994), 373--386. \href{https://doi.org/10.1137/S0097539791202647}{doi:10.1137/S0097539791202647}.
+\bibitem{rusbook} F. Ruskey, \emph{Combinatorial Generation}, draft, 2003, \S5.10. \href{https://page.math.tu-berlin.de/~felsner/SemWS17-18/Ruskey-Comb-Gen.pdf}{Author manuscript}.
+\bibitem{sta92} G. Stachowiak, \emph{Hamilton paths in graphs of linear extensions for unions of posets}, SIAM J. Discrete Math. 5 (1992), 199--206. \href{https://doi.org/10.1137/0405016}{doi:10.1137/0405016}.
+\bibitem{sta97} G. Stachowiak, \emph{Finding parity difference by involutions}, Discrete Math. 163 (1997), 139--151. \href{https://doi.org/10.1016/0012-365X(95)00339-X}{doi:10.1016/0012-365X(95)00339-X}.
+\bibitem{pr93} G. Pruesse and F. Ruskey, \emph{Gray codes from antimatroids}, Order 10 (1993), 239--252. \href{https://doi.org/10.1007/BF01110545}{doi:10.1007/BF01110545}.
+\bibitem{mue23} T. M\"utze, \emph{Combinatorial Gray codes---an updated survey}, Electron. J. Combin. (2023), DS26, \S5.5. \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/ds26}{Journal version}.
+\end{thebibliography}
+\par\medskip\noindent\textit{AI disclosure.} Jaime Nistal directed the work. AI assisted in proof development, drafting and independent checks. This is not human peer review or proof-assistant verification.
+\end{document}
+

@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ori}{\operatorname{orient}}
+\title{Crossings are unavoidable in order-type graphs}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bereg and Haghpanah asked whether every planar point set admits a
+crossing-free order-type graph. Eleven integer points give a negative
+answer. Six one-point relocations show that any graph whose edge-line
+sidedness data determines the labeled order type must hit six specified
+triangles. Every choice of one edge per triangle has a crossing.
+Moreover, for every \(n\ge 11\) there is an \(n\)-point set for which any
+such graph has at least \(\lfloor n/11\rfloor\) distinct proper crossings.
+\end{abstract}
+
+\paragraph{Definitions and scope.}
+For points \(a,b,c\) let \(\ori(a,b,c)=\det(b-a,c-a)\).
+For a graph \(G\) drawn with straight edges on a planar point set in
+ general position, an edge \(ij\) supplies the signs of
+\(\ori(p_i,p_j,p_k)\) for all \(k\ne i,j\). These are the sidedness data
+of the supporting line of the edge, with the choice of direction fixed by
+the labels. In an \emph{OT-graph} these data imply every labeled triple
+orientation by Knuth's axioms, as in Bereg and Haghpanah~\cite{bh}.
+They asked whether the known crossing-free examples generalize. Their
+follow-up~\cite{follow} proved existence for all sets through six points.
+We consider the weaker requirement that every realization by labeled
+points consistent with the edge data has the same labeled order type.
+Every OT-graph satisfies this requirement because realized orientations
+satisfy Knuth's axioms.
+
+\begin{theorem}
+For every integer \(n\ge 11\) there exists a planar \(n\)-point set in
+general position such that every straight-line graph whose edge-line
+sidedness data determine its labeled order type has at least
+\(\lfloor n/11\rfloor\) distinct proper crossing points.
+\end{theorem}
+
+\section{Six required triangles}
+Use the base coordinates
+\begin{center}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c|rrrrrrrrrrr}
+ label & 0&1&2&3&4&5&6&7&8&9&10\\\hline
+ \(x\)&0&8&7&2&3&1&6&17&0&14&8\\
+ \(y\)&15&15&11&0&16&8&12&12&5&2&9
+\end{tabular}
+\end{center}
+The six rows below specify alternative realizations, each obtained
+by moving one point and leaving all others fixed. In each row exactly the
+listed unordered triple changes orientation. Thus a graph which omits
+every edge of that triple cannot distinguish the two realizations.
+\newpage
+\begin{center}
+\begin{tabular}{c c r l r r}
+\toprule
+Name & triple & label moved & new coordinate & old det. & new det.\\
+\midrule
+\(A\)&\(0,6,7\)&0&\((0,11)\)&33&\(-11\)\\
+\(B\)&\(1,2,3\)&3&\((3,-8)\)&\(-9\)&3\\
+\(C\)&\(1,6,8\)&8&\((-1,1)\)&\(-4\)&1\\
+\(D\)&\(2,4,9\)&9&\((12,5)\)&1&\(-1\)\\
+\(E\)&\(3,4,5\)&5&\((3,9)\)&24&\(-7\)\\
+\(F\)&\(7,8,10\)&10&\((8,8)\)&\(-12\)&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are integer determinant checks: for each row and each pair of labels
+other than the moved label \(v\), compare \(\ori(p_i,p_j,p_v)\) before and
+after the move. The one exceptional pair has the opposite signs displayed
+in the table (in increasing triple order). The minimum product over the
+other 44 pairs is \(1\) in each row. The minimum absolute determinant in
+the original set is \(1\), so all seven sets are in general position.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{figure.pdf}
+\end{center}
+\vspace{-1em}
+
+\section{Any transversal crosses}
+Write \(ij\) for the segment with labels \(i,j\), using \(i{:}j\) if the
+label \(10\) occurs. Suppose a graph hits all six triangles and is crossing-free.
+It hits \(A\) via one of \(06,07,67\). Each is impossible:
+\begin{enumerate}
+\item If it contains \(06\), then \(E\) forces \(35\) (both \(34,45\)
+  cross \(06\)). Now \(C\) forces \(16\): \(18\) crosses \(06\), and
+  \(68\) crosses \(35\). Triangle \(D\) forces \(29\) since both \(24,49\)
+  cross \(16\). But \(35\) crosses both \(78,8{:}10\), and \(29\) crosses
+  \(7{:}10\), so the graph cannot hit \(F\).
+\item If it contains \(07\), then \(C\) forces \(68\), since \(07\) crosses
+  \(16,18\). Now \(07\) crosses \(34,45\) and \(68\) crosses \(35\), so
+  the graph cannot hit \(E\).
+\item If it contains \(67\), then \(B\) forces \(23\), since \(12,13\)
+  cross \(67\); and \(D\) forces \(29\), since \(24,49\) cross \(67\).
+  But \(23\) crosses \(78,8{:}10\) and \(29\) crosses \(7{:}10\), so once
+  again the graph cannot hit \(F\).
+\end{enumerate}
+For each proper crossing claim one may use the two strict opposite-side
+tests for the segments' supporting lines. This proves the eleven-point
+case without needing a search or a classification of plane drawings.
+\newpage
+
+\section{Linearly many crossings}
+All six alternative realizations also preserve the strict order of the
+projection \(31x+4y\). In label order from lowest to highest it is
+\[
+ 8,0,3,5,4,6,2,10,1,9,7.
+\]
+Map all seven configurations by the direct invertible linear map
+\((x,y)\mapsto(4x-31y,31x+4y)\), so this common projection becomes the
+vertical coordinate. Let \(n=11k+r\) with \(0\le r<11\), and choose
+\(k+r\) distinct centers \(c_i=(i,\eta i^2)\) on a shallow parabola.
+At the first \(k\) centers put translated copies of the transformed
+original set scaled by \(\varepsilon>0\); at the remaining centers put just
+one point.
+
+We show that any specified local move in any one copy still changes just
+its designated triple in the full set. Choose \(\eta>0\) sufficiently small
+that for every difference vector \(d\) between two points in any local
+configuration, and every center slope \(s\), the determinant
+\(\det(d,(1,s))=d_xs-d_y\) has the sign of \(-d_y\). This is possible
+because all seven vertical orders are strict, the difference vectors
+form a finite set and the slopes are \(\eta(i+j)\).
+Then choose \(\varepsilon>0\) sufficiently small. A triple in three distinct
+copies or singleton centers has the sign of its center triple. For two
+points in one copy and a third from another center, in that order, the
+orientation is
+\[
+ \varepsilon\det(d,c_j-c_i)+O(\varepsilon^2),
+\]
+where \(d\) is the local ordered difference vector of the first pair and
+\(c_i,c_j\) are the respective centers. Its leading sign is fixed because
+the first two points' vertical order is fixed. Finally, within one copy,
+orientations are those of the corresponding local configuration. Since
+there are only finitely many triples and local moves, one choice of
+\(\varepsilon\) works simultaneously. The same choice, narrowed if needed,
+puts each copy in its own disjoint disk.
+
+Consequently the six clause conditions hold inside every copy even when
+all lines determined by graph edges outside the copy are also supplied.
+There is a proper crossing between within-copy edges in each disk and
+therefore at least \(k\) distinct proper crossing points. This proves the
+theorem. In particular crossing-free OT-graphs do not exist for all point
+sets. No assertion is made about the smallest failing order.
+
+\noindent\textit{AI disclosure.} Proof development, drafting and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{2}
+\bibitem{bh}
+S. Bereg and M. Haghpanah,
+\emph{Constructing Order Type Graphs Using an Axiomatic Approach},
+COCOA 2020, LNCS 12577, pp.~802--816,
+\href{https://doi.org/10.1007/978-3-030-64843-5_54}{DOI:10.1007/978-3-030-64843-5\_54}.
+See \href{https://arxiv.org/abs/2011.14282}{arXiv:2011.14282}, \S7.
+\bibitem{follow}
+S. Bereg and M. Haghpanah,
+\emph{Exploring the OT-graphs},
+Fourth Iranian Conference on Computational Geometry, 2021,
+\href{https://cs.yazd.ac.ir/cgalg/ICCG2021/ICCG2021-Proceedings.pdf\#page=55}{pp.~47--51}, \S2.
+\end{thebibliography}
+\end{document}

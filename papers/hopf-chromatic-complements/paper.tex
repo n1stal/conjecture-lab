@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\St}{\widetilde\Lambda}
+\newcommand{\ord}{\operatorname{ord}}
+\title{When can a Hopf map take chromatic\protect\\symmetric functions to graph complements?}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lin and Pierson ask for a characterization of families of graphs whose
+chromatic symmetric functions can all be sent to those of their complements
+by a single Hopf map. For graded maps and a finite family of positively
+integer-weighted graphs, we give a support test followed by an exact
+Smith-normal-form criterion over any characteristic-zero field. For
+families closed under taking connected induced subgraphs, a short
+combinatorial condition is necessary and sufficient, even allowing
+ungraded maps. Field dependence is unbounded: certain four-or-more-vertex
+graphs with weights only $1$ and $3$ require extensions of arbitrarily
+large degree over $\Q$. Moreover, rational solvability of every finite
+subfamily does not imply rational solvability of the whole family.
+\end{abstract}
+
+\section{The coefficient test}
+
+We use the two Hopf algebras of \cite{LP}. In $\Lambda$, the power sums $p_i$
+are primitive polynomial generators. In $\St$, the augmented monomials
+$y_i=\widetilde m_{(i)}$ are primitive polynomial generators; write
+$y_\lambda=\prod_j y_{\lambda_j}$ using its product. Both generators
+$p_i$ and $y_i$ have weight $i$. We work over a characteristic-zero field $K$.
+For a positively integer-weighted graph $G$, $X_G$ is its weighted chromatic
+symmetric function, and $\overline G$ retains the vertex weights.
+
+As Lin and Pierson note \cite[Remark 6.2]{LP}, graded Hopf maps are precisely
+the substitutions $p_i\mapsto a_i y_i$, with $a_i\in K$ arbitrary. This
+uses that every primitive polynomial in either algebra is linear:
+primitivity is $f(x+z)=f(x)+f(z)$, which rules out generator-degrees other
+than one by setting $z=x$ in each homogeneous part. Here and below,
+\emph{generator-degree} means the number of primitive factors, not the
+sum of their weights. The distinction matters for ungraded maps.
+
+Let $C_{G,\lambda}=[p_\lambda]X_G$ and
+$B_{G,\lambda}=[y_\lambda]X_{\overline G}$. A partition of $V(G)$
+has type $\lambda$ if its block weights form this multiset. If $H$ is
+connected, set $t(H)=(-1)^{|V(H)|-1}[z]\chi_H(z)>0$, where $\chi_H$ is the
+ordinary chromatic polynomial. Then
+\begin{align}
+ C_{G,\lambda}
+ &=(-1)^{|V(G)|-\ell(\lambda)}
+    \sum_{\substack{\Pi\text{ of type }\lambda\\
+                     G[U]\text{ connected for all }U\in\Pi}}
+       \prod_{U\in\Pi} t(G[U]), \label{eq:c}\\
+ B_{G,\lambda}
+ &=\#\{\Pi\text{ of type }\lambda:G[U]\text{ is complete for all }U\in\Pi\}.
+ \label{eq:b}
+\end{align}
+Indeed, inclusion--exclusion on monochromatic edges expands $X_G$ as
+$\sum_{A\subseteq E(G)}(-1)^{|A|}p_{\lambda(A)}$, where $\lambda(A)$ records
+component weights in $(V(G),A)$. Grouping by the component partition gives
+\eqref{eq:c}, since the signed sum on a block is the linear coefficient of
+its chromatic polynomial. This coefficient has the stated sign and is
+nonzero for connected $H$: chromatic deletion--contraction gives
+$t(H)=t(H-e)+t(H/e)$, with $t$ extended by zero to disconnected nonempty graphs.
+For \eqref{eq:b}, stable blocks in $\overline G$ are cliques of $G$; augmentation
+accounts for permutations of blocks with equal weight. In particular
+$B_{G,\lambda}>0$ implies $C_{G,\lambda}\ne0$.
+
+For a family $\F$, let $W$ be the set of weights that occur as parts of
+some type with $B_{G,\lambda}>0$ for some $G\in\F$. A weight in $W$ must have
+$a_i\ne0$. Reject if there is any $(G,\lambda)$ with $C_{G,\lambda}\ne0$,
+$B_{G,\lambda}=0$, and every part of $\lambda$ in $W$. Otherwise set $a_i=0$
+outside $W$ to meet all zero equations. For every $B_{G,\lambda}>0$, retain one
+row $m_{G,\lambda}$ that counts the multiplicities of weights from $W$ in
+$\lambda$, with associated ratio $r_{G,\lambda}=B_{G,\lambda}/C_{G,\lambda}$.
+Do not collapse different ratios attached to the same row.
+
+\begin{theorem}[Finite families]
+Suppose the support test has passed, and let $M$ have the retained rows and
+$r$ be the vector of their ratios. For $\F$ finite, choose integer unimodular
+matrices $U,V$ with $UMV$ in Smith normal form, whose nonzero diagonal entries
+are $d_1,\ldots,d_s>0$. Put $\rho_j=\prod_i r_i^{U_{ji}}$.
+A graded matching map over $K$ exists exactly when
+\[
+  \rho_j\in (K^\times)^{d_j}\quad (1\le j\le s),
+  \qquad \rho_j=1\quad(j>s).
+\]
+\end{theorem}
+\begin{proof}
+After the support test, the unresolved coefficient equations are exactly
+$\prod_{w\in W}a_w^{M_{iw}}=r_i$ with $a_w\in K^\times$. Unimodular row
+operations replace equations by products and inverses, and unimodular
+column operations are invertible monomial changes of variables on
+$(K^\times)^W$. The diagonal system has the indicated criterion, and any
+choice of roots gives coefficients for a map.
+\end{proof}
+
+Over $\Q$, a diagonal test requires the appropriate sign if $d_j$ is even,
+and $d_j\mid\ord_p(\rho_j)$ at every prime $p$. Equivalently, solve the
+original matrix system over $\mathbb F_2$ for the signs and over $\Z$ for each
+relevant prime valuation. Over $\R$, only the even-pivot sign test remains
+in addition to the zero rows. Over $\C$, only the zero rows remain.
+Lin and Pierson set up the scalar equations and exhibit an inconsistent
+instance \cite[\S7.2]{LP}; the support reduction and the diagonal test
+decide the full system rather than just counting equations.
+
+\section{Two combinatorial consequences}
+
+\begin{theorem}[Connected induced subgraphs]
+Suppose $\F$ is closed under taking nonempty connected induced subgraphs.
+A matching Hopf map exists if and only if each weight $w$ occurring on
+connected graphs in $\F$ supports only noncliques, or only cliques of one
+fixed vertex cardinality. The assertion holds even if the map need not
+be graded.
+\end{theorem}
+\begin{proof}
+For a connected $H$ of total weight $w$, comparison modulo the square of the
+augmentation ideal gives
+\[
+ [z]\chi_H(z)\,\phi(p_w)=
+ \begin{cases}
+ y_w &\text{if $H$ is complete},\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+Here a Hopf map sends $p_w$ to a linear form even without grading. For a
+$k$-clique the scalar on the left is $(-1)^{k-1}(k-1)!$; the signed values
+are distinct across $k$. This proves necessity. Conversely, put $a_w=0$ at
+nonclique weights and $a_w=(-1)^{k-1}/(k-1)!$ at $k$-clique weights.
+Every term in \eqref{eq:c} is then either killed by a nonclique block or
+mapped to a clique-partition contribution of $1$ in \eqref{eq:b}. This is
+the sufficient direction of \cite[Proposition 1.9]{LP}.
+\end{proof}
+
+For the unweighted hereditary case this says precisely that the family is
+triangle-free or consists of disjoint unions of cliques. If neither condition
+holds, closure supplies $K_3$ and the three-vertex path at weight three.
+The latter occurs in every graph not a disjoint union of cliques, by taking
+the first three vertices of a shortest path between nonadjacent vertices
+in some component. This recovers the dichotomy in the corresponding setup
+of \cite[Proposition 6.4.1]{LP}.
+
+\begin{theorem}[Unweighted families, not necessarily closed]
+For any family of unweighted graphs, the relevant coefficients are uniquely
+determined after normalizing $a_1=1$. If there is a matching Hopf map over
+a characteristic-zero field, there is a graded one over $\Q$. An exact test is
+as follows: for each $k\ge 2$ occurring as the size of some connected induced
+subgraph, use any $G$ on $n$ vertices with such a subgraph to set
+\[
+ a_k=\frac{B_{G,(k,1^{n-k})}}{C_{G,(k,1^{n-k})}}.
+\]
+Test the resulting scalars against all coefficient identities.
+\end{theorem}
+\begin{proof}
+For any nonempty $G$ on $n$ vertices, its top generator-degree gives
+$\phi(p_1)^n=y_1^n$, so $\phi(p_1)=\eta y_1$ with $\eta^n=1$. Induct on
+$k$. In generator-degree $n-k+1$, the only possible type with a part at
+least $k$ is $(k,1^{n-k})$. Its coefficient is nonzero if $G$ has a
+connected induced $k$-vertex subgraph. Every other type has all parts
+smaller than $k$ and thus has homogeneous image of weight $n$ by induction.
+The target's weight is also $n$, so $\phi(p_k)y_1^{n-k}$ has weight $n$,
+which forces $\phi(p_k)$ to be a scalar multiple of $y_k$ (possibly zero).
+Each smaller positive size occurs whenever such a connected $k$-set
+occurs, by growing a connected subset inside it. Unused primitives can be
+sent to zero. Replacing $a_k$ by $\eta^{-k}a_k$ preserves all prescriptions
+and normalizes $a_1=1$. Coefficient comparison now gives the claimed ratios
+and test. The empty family or family of empty graphs has no constraint.
+\end{proof}
+
+\section{Arithmetic obstructions}
+
+Lin and Pierson already give a three-vertex complex-but-not-real example
+\cite[Example 7.2.2]{LP}. The next construction instead separates $\R$
+from $\Q$ and forces algebraic degree to grow.
+
+\begin{theorem}[Unbounded extension degree on one graph]
+Let $G_r$ consist of a unit-weight triangle and $r\ge1$ isolated vertices
+of weight $3$. A matching Hopf map over $K$ exists exactly when
+$K$ contains some $a$ with $a^{3(r+1)}=2^r$, even allowing ungraded maps.
+If $3\nmid r$, the least possible extension degree over $\Q$ is $3(r+1)$.
+\end{theorem}
+\begin{proof}
+The source and target polynomials are
+\[
+ p_3^r(p_1^3-3p_1p_2+2p_3),
+ \qquad
+ y_3^r(y_1^3+3y_1y_2+y_3).
+\]
+At top generator-degree, unique factorization gives scalar multiples of
+$y_1$ and $y_3$ as the respective images of $p_1$ and $p_3$, unless they
+are swapped when $r=3$. The swap is impossible in the next generator-degree:
+the nonzero image would be divisible by $y_1^3$, whereas the target term
+$3y_3^3y_1y_2$ is not. In the unswapped case this same comparison forces the
+$p_2$ image to be a scalar multiple of $y_2$. With $a=a_1$, the three equations
+reduce to $a_2=-a^2$, $a_3=a^3/2$, and $a^{3(r+1)}=2^r$.
+
+Now set $d=3(r+1)$. If $3\nmid r$, then $(d,r)=1$. Choose integers $u,v$
+with $ru+dv=1$. For any solution $a$, the element $a^u 2^v$ is a root of
+$x^d-2$, which is Eisenstein at $2$. Conversely, if $b^d=2$, then $a=b^r$
+is a solution in $\Q(b)$ of degree at most $d$. This proves sharpness.
+\end{proof}
+
+The $r=1$ case has four vertices and gives a real but no rational matching
+map. Four is minimal: for a graph on at most three vertices, assign
+$1$ at vertex weights, and $-1$ at the weight of each edge viewed as a
+proper connected block. For a connected whole graph on three vertices,
+its strictly larger total has coefficient $0$ for a path and $1/2$ for a
+triangle. These values satisfy the equations unless an edge sum equals
+the remaining vertex's weight $w$. In that case the relevant source term
+of generator-degree two is $-p_w^2$; a graded real map would require
+$a_w^2=-1$. Even for an ungraded map, the top-degree monomial forces the
+distinct vertex primitives to separate coordinate variables up to
+permutation and scaling, by unique factorization. The negative square
+in degree two cannot be canceled: every other edge leaves a singleton
+of smaller weight whose image is a different coordinate variable.
+The target has no negative coefficients.
+
+\begin{theorem}[Failure of rational finite-subfamily compactness]
+There is a family of positively integer-weighted graphs with a common
+graded matching map over $\R$ and such that every finite subfamily has
+a common graded matching map over $\Q$, but the whole family has none
+over $\Q$ even without requiring a graded map.
+\end{theorem}
+\begin{proof}
+For each odd prime $p$, choose an integer $b_p$ so that the intervals
+$[b_p-1,(p+1)b_p]$ are pairwise disjoint and avoid $1$. Write
+$s_p=b_p-1$ and $w_p=(p+1)b_p$. Include the clique $K_{p+1}$ with all weights
+$b_p$, and the edgeless graph with one vertex of weight $1$, $p$ vertices
+of weight $s_p$, and one vertex of weight $w_p$. The clique's primitive
+term forces $\phi(p_{w_p})=a_{w_p}y_{w_p}$ with $a_{w_p}=-1/p!$.
+Canceling this factor in the edgeless identity forces the remaining
+primitive images to be $a_1y_1$ and $a_{s_p}y_{s_p}$, by unique factorization
+and the unequal multiplicities $1$ and $p$. Thus the edgeless graph forces
+\[
+                         a_1 a_{s_p}^{p} a_{w_p}=1.
+\]
+In a rational solution this implies $\ord_p(a_1)\equiv1\pmod p$ for every odd
+prime $p$, an impossibility for a nonzero rational number.
+
+For a finite set of primes $p$, assign $a_{j b_p}=(-1)^{j-1}/(j-1)!$ for
+$1\le j\le p+1$, which satisfies the clique. For each prime $q$ dividing
+any selected $p!$, choose $\ord_q(a_1)\equiv\ord_q(p!)\pmod p$ simultaneously
+by the Chinese remainder theorem. Choose zero valuations at other primes
+and $a_1>0$. Then each $a_{s_p}=(-p!/a_1)^{1/p}$ is rational. These choices
+solve any finite subfamily by including both of its graphs for every
+selected $p$. Over $\R$ take $a_1=1$ and all the indicated odd roots.
+\end{proof}
+
+For completeness, the support test also applies globally to infinite
+families. The rational equations are exactly the sign system and the
+integer valuation systems at all primes, with the additional requirement
+that the prime support at each weight is finite. The last theorem shows
+why one cannot simply run the finite Smith test on each finite subfamily.
+Over $\R$ and $\C$ finite-subfamily solvability does suffice: a global
+support obstruction has a finite witness, and the remaining conditions
+are precisely the finite row relations on the sign rows modulo two and on
+the integral rows (absolute ratios for $\R$, signed ratios for $\C$).
+For $\R$, extend the sign functional over $\mathbb F_2$ and the log-magnitude
+functional over $\Q$ from their row spans. For $\C$, the row relations
+define a homomorphism on a subgroup of a free abelian group into
+$\C^\times$. It extends by adjoining standard basis elements successively,
+taking a root when a least positive multiple is already in the subgroup.
+This argument is for the ordinary chromatic symmetric function; no
+Kromatic or completed Hopf classification is asserted.
+
+\par\medskip\noindent\textit{AI disclosure.} Proof development, drafting, and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\begin{thebibliography}{1}
+\bibitem{LP} S.~Y. Lin and L.~Pierson.
+\newblock Hopf algebra maps taking chromatic symmetric functions to their
+graph complements. \href{https://arxiv.org/abs/2509.16318}{arXiv:2509.16318v1},
+2025.
+\end{thebibliography}
+\end{document}

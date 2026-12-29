@@ -67,6 +67,30 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [The first truncated eigenvalue is determined by the circumradius](truncated-laplacian-circumradius/paper.pdf) · [LaTeX](truncated-laplacian-circumradius/paper.tex) · [release and prior work](truncated-laplacian-circumradius/README.md).
+- [The sharp unitary bound for five pentagonal minors](unitary-five-pentagonal-minors/paper.pdf) · [LaTeX](unitary-five-pentagonal-minors/paper.tex) · [release and prior work](unitary-five-pentagonal-minors/README.md).
+- [Two pieces do not suffice to mirror almost every tetrahedron](tetrahedron-mirror-three-pieces/paper.pdf) · [LaTeX](tetrahedron-mirror-three-pieces/paper.tex) · [release and prior work](tetrahedron-mirror-three-pieces/README.md).
+- [Rooted-copy domination does not control heat traces](lyons-rooted-heat/paper.pdf) · [LaTeX](lyons-rooted-heat/paper.tex) · [release and prior work](lyons-rooted-heat/README.md).
+- [Ellipsoids refute Błocki’s complex isoperimetric conjecture](blocki-levi/paper.pdf) · [LaTeX](blocki-levi/paper.tex) · [release and prior work](blocki-levi/README.md).
+- [The exact simplex–diamond dilation scales](passer-simplex-diamond/paper.pdf) · [LaTeX](passer-simplex-diamond/paper.tex) · [release and prior work](passer-simplex-diamond/README.md).
+- [The circle minimizes the planar Euclidean photon-number integral](planar-photon-number/paper.pdf) · [LaTeX](planar-photon-number/paper.tex) · [release and prior work](planar-photon-number/README.md).
+- [A counterexample to the Cameron–Mol edge-addition conjecture](cameron-mol-refutation/paper.pdf) · [LaTeX](cameron-mol-refutation/paper.tex) · [release and prior work](cameron-mol-refutation/README.md).
+- [The fully leafed complete bipartite graph is not extremal for the permutation Tutte polynomial](csikvari-permutation-tutte/paper.pdf) · [LaTeX](csikvari-permutation-tutte/paper.tex) · [release and prior work](csikvari-permutation-tutte/README.md).
+- [Recognizing lattice-path flag diagrams](lattice-path-flag-diagrams/paper.pdf) · [LaTeX](lattice-path-flag-diagrams/paper.tex) · [release and prior work](lattice-path-flag-diagrams/README.md).
+- [When can a Hopf map take chromatic symmetric functions to graph complements?](hopf-chromatic-complements/paper.pdf) · [LaTeX](hopf-chromatic-complements/paper.tex) · [release and prior work](hopf-chromatic-complements/README.md).
+- [Large fragments at prescribed growth in unlabelled bridge-alterable graph classes](mcdiarmid-fragments-finite-growth/paper.pdf) · [LaTeX](mcdiarmid-fragments-finite-growth/paper.tex) · [release and prior work](mcdiarmid-fragments-finite-growth/README.md).
+- [Hamiltonian bull-free chordal graphs are fully cycle extendable](bull-free-cycle-extension/paper.pdf) · [LaTeX](bull-free-cycle-extension/paper.tex) · [release and prior work](bull-free-cycle-extension/README.md).
+- [The geometric Turán density of five-cycle crossing matchings](c5-crossing-matchings/paper.pdf) · [LaTeX](c5-crossing-matchings/paper.tex) · [release and prior work](c5-crossing-matchings/README.md).
+- [Face nonrevisiting from two-dimensional faces](hersh-face-nonrevisiting/paper.pdf) · [LaTeX](hersh-face-nonrevisiting/paper.tex) · [release and prior work](hersh-face-nonrevisiting/README.md).
+- [Crossings are unavoidable in order-type graphs](crossing-free-order-types/paper.pdf) · [LaTeX](crossing-free-order-types/paper.tex) · [release and prior work](crossing-free-order-types/README.md).
+- [Treewidth and positive semidefinite forcing of Steiner triple incidence graphs](steiner-incidence-treewidth/paper.pdf) · [LaTeX](steiner-incidence-treewidth/paper.tex) · [release and prior work](steiner-incidence-treewidth/README.md).
+- [Vekua domains in every higher connectivity](vekua-higher-connectivity/paper.pdf) · [LaTeX](vekua-higher-connectivity/paper.tex) · [release and prior work](vekua-higher-connectivity/README.md).
+- [A set of integers with both kinds of minimal additive complement and no co-minimal partner](no-cominimal-partner/paper.pdf) · [LaTeX](no-cominimal-partner/paper.tex) · [release and prior work](no-cominimal-partner/README.md).
+- [A syndetic minimal additive complement robust under sparse edits](syndetic-complement/paper.pdf) · [LaTeX](syndetic-complement/paper.tex) · [release and prior work](syndetic-complement/README.md).
+- [Diameter six is sharp for domination-root density in trees](ordinary-domination-root-density/paper.pdf) · [LaTeX](ordinary-domination-root-density/paper.tex) · [release and prior work](ordinary-domination-root-density/README.md).
+- [Transposition Gray codes for the union of two odd-order posets](two-odd-posets-gray-code/paper.pdf) · [LaTeX](two-odd-posets-gray-code/paper.tex) · [release and prior work](two-odd-posets-gray-code/README.md).
+- [Quasi-flag face vectors need not be flag](quasi-flag-face-vectors/paper.pdf) · [LaTeX](quasi-flag-face-vectors/paper.tex) · [release and prior work](quasi-flag-face-vectors/README.md).
+
 - [Nine-coin systems with nonorderly intermediate prefixes and the prefix patterns of ten-coin systems](vancott-zhang-nine-ten/paper.pdf) · [LaTeX](vancott-zhang-nine-ten/paper.tex) · [release and prior work](vancott-zhang-nine-ten/README.md).
 - [Periodic symplectic billiards in Hexhouses and special octagons](symplectic-hexhouse-octagon/paper.pdf) · [LaTeX](symplectic-hexhouse-octagon/paper.tex) · [release and prior work](symplectic-hexhouse-octagon/README.md).
 - [Derandomized sunflowers and a square-root lower bound for monotone real circuits](derandomized-sunflowers/paper.pdf) · [LaTeX](derandomized-sunflowers/paper.tex) · [release and prior work](derandomized-sunflowers/README.md).

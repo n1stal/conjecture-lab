@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\frag}{\operatorname{frag}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Large fragments at prescribed growth in\\unlabelled bridge-alterable graph classes}
+\author{Jaime Nistal\\[2pt]\small Mathematics preprint}
+\date{29 December 2026}
+\linespread{0.97}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kang's superexponential example disproved the bounded-fragment
+conjectures for unlabelled bridge-addable classes. We show that a finite growth constant cannot rescue either
+conjecture. For each \(\gamma>1\) and each \(h(N)\to\infty\), we construct
+a decomposable, bridge-alterable class with unlabelled growth constant
+exactly \(\gamma\) and expected fragment at least \(N/h(N)\) along a
+subsequence.
+\end{abstract}
+
+For a graph \(G\), write \(\frag(G)\) for its order minus the order of
+its largest component. A class is \emph{decomposable} if a graph is in
+the class exactly when all its components are. It is
+\emph{bridge-alterable} if, whenever \(e\) is a bridge of \(G\),
+membership of \(G\) and \(G-e\) is equivalent. This implies
+bridge-addability: any edge joining different components can be
+added without leaving the class. In the unlabelled model one samples
+uniformly from the isomorphism types of the specified order.
+
+McDiarmid asked whether the expected fragment stays bounded for each
+unlabelled decomposable bridge-addable class
+\cite[Conjectures 3 and 4]{mcdiarmid}. Kang disproved both conjectures
+using superexponentially many isomorphism types along a subsequence
+\cite{kang}. We keep the staged cyclic-layer strategy, add an
+interchangeable bulk to the large atoms, and use it to count bridge
+attachments at finite exponential cost. This does not
+address McDiarmid's separate conjectures about connectivity.
+
+\begin{theorem}
+For every real \(\gamma>1\) and every \(h:\mathbb N\to(0,\infty)\) with
+\(h(N)\to\infty\), there is a decomposable, bridge-alterable class of
+finite simple graphs whose unlabelled counts \(c_N\) are positive for
+all sufficiently large \(N\) and satisfy
+\[
+  \lim_{N\to\infty} c_N^{1/N}=\gamma.
+\]
+At infinitely many even orders \(N\), a uniform unlabelled member
+\(R_N\) satisfies \(\EE[\frag(R_N)]\ge N/h(N)\). In fact at those
+orders the probability of exactly two components of size \(N/2\)
+is at least \(2/h(N)\).
+\end{theorem}
+
+\section*{1. Many bridge-free graphs with interchangeable vertices}
+We call a connected graph with no bridges an atom. Following the cyclic-layer strategy in \cite{kang}, fix integers
+\(p,g\ge3\), and take \(p\) vertices \(t_0,\dots,t_{p-1}\), called tags,
+forming a clique. Layer \(A_i=\{(i,x):x\in\mathbb Z/g\mathbb Z\}\)
+has every vertex adjacent to \(t_i\) and no other tag. Put the cyclic
+\(g\)-cycle in \(A_0\) and, for \(i>0\), match \((i,x)\) to \((0,x)\).
+The remaining choices are, independently for each
+\(1\le i<j<p\) and \(\delta\in\mathbb Z/g\mathbb Z\), to include either
+all edges \((i,x)(j,x+\delta)\) or none.
+
+Each resulting graph is a connected atom.
+The tag edges and anchor spokes lie in triangles. For \(i>0\) its
+spokes and matching edges lie on cycles through \(t_i\), two consecutive
+points of \(A_0\) and their matching partners. The other fixed edges
+lie on the anchor cycle, and adding edges to a connected graph
+preserves the absence of bridges. Common cyclic shift acts
+transitively within each layer and fixes the tags.
+
+Write \(m=p(g+1)\). The \(2^{g\binom{p-1}{2}}\) labelled choices
+give \(U\) unlabelled types, where
+\[
+ U\ge\frac{2^{g\binom{p-1}{2}}}{2g\,m^p}.
+ \tag{1}
+\]
+To see (1), note that to specify an isomorphism to a fixed target
+one may guess the ordered images of the \(p\) tags, determining the
+layer images as their neighbourhoods outside the tags. The first
+anchor vertex and direction specify the cycle image in at most \(2g\)
+ways. The unique anchor neighbour of each nonanchor layer vertex
+determines every remaining image. Each such specification therefore
+allows at most one graph on the original labels.
+
+For an integer \(K\ge1\), add \(Km\) new universal vertices forming
+a clique. The new vertices are called \emph{bulk} and the original
+vertices are called \emph{core}. The bulk is exactly the set of
+universal vertices, since each tag misses the other layers and each
+layer vertex misses other tags. The new graphs are still atoms, and
+two are isomorphic exactly when their cores are. They have
+\(n=(K+1)m\) vertices and at most \(2p+1\) vertex orbits. Every
+permutation of the bulk fixes the core and is an automorphism.
+For fixed \(p,K\), the logarithm of the number of types divided by
+\(n\) tends, as \(g\to\infty\), to
+\[
+  \frac{\binom{p-1}{2}\log 2}{(K+1)p}.
+  \tag{2}
+\]
+This follows from (1) and the upper bound given by the number of
+labelled choices. Thus for any fixed \(K\) the available exponential
+rate can be made arbitrarily large by increasing \(p\).
+
+\section*{2. Counting forests of atoms}
+Given any set of allowed unlabelled atom types, let \(\mathcal C\)
+be the class of graphs whose components after deletion of all
+bridges have those types. Contracting the atoms gives a forest;
+conversely, gluing atoms by edges following a forest gives exactly
+that bridge decomposition. Hence \(\mathcal C\) is decomposable and
+bridge-alterable. Give each atom \(A\) a fixed representative with
+a labelled core of size \(m(A)\) and an interchangeable bulk, as
+above. For a clique atom the core can be empty. Let \(n(A)\) be its
+order and put
+\[
+  C=4096,\qquad W(z)=\sum_A C\,4^{m(A)}z^{n(A)}.
+\]
+The following bound counts possible descriptions, not distinct graphs:
+\[
+  c_N \ \le\ [z^N]\frac1{1-W(z)}.
+  \tag{3}
+\]
+
+To prove (3), take a graph with \(k\) atoms. For each vertex used as
+a bridge endpoint insert one port node at its atom node, and connect
+the appropriate port nodes by the original bridges. Thus repeated
+use of a physical vertex gives just one port. The result is a forest
+with \(k\) atom nodes and at most \(2k\) port nodes. Root each
+component at an atom node, add one dummy root adjacent to all these
+roots and impose a plane order. Each non-dummy node has one of three
+colours: atom, core port, or bulk port. For \(k\ge1\) the number of
+coloured shapes is at most
+\(\sum_{s\le3k}4^s3^{3k}\le4096^k\).
+
+For each atom, its child core ports can be sorted in increasing
+label order and their labels stored by a subset. Its parent port,
+if a core port, needs only one additional label. This costs at most
+\(2^{m(A)}\max(1,m(A))\le4^{m(A)}\) choices. A port's owning atom
+is its unique atom neighbour in the description. Assigning distinct
+bulk ports of an atom to any distinct bulk vertices recovers the
+same unlabelled graph, so no bulk labels are needed. Every graph has
+a description of this form; every valid description determines a
+graph up to isomorphism. Reading the atom types in preorder bounds
+the contributions with \(k\) atoms by \([z^N]W(z)^k\), proving (3).
+
+If a new pool consists of \(T\) types of common order \(n\) and core
+size \(m\), set \(w=C T4^m\) and let \(W_{\mathrm{old}}\) count the
+previous pools. Exactly one new atom can occupy any position in
+the ordered list; the old lists before and after it contribute
+\[
+  \#\{\text{exactly one new atom, order }N\}
+  \ \le\ [z^{N-n}]\,\frac{w}{(1-W_{\mathrm{old}}(z))^2}.
+  \tag{4}
+\]
+
+\section*{3. Sparse stages and the fragment event}
+Let \(a=\log\gamma\), \(\varepsilon_i=a4^{-i}\) for \(i\ge1\), and
+\[
+  x_i=e^{-a+2\varepsilon_i}.
+\]
+Start with the two clique atoms \(K_b,K_{b+1}\) for some \(b\ge3\)
+so large that \(C(\gamma^{-b/2}+\gamma^{-(b+1)/2})<1/8\).
+Their entire vertex sets are bulk. At stage \(i\), choose the integer
+\(K_i\) such that \(1/(K_i+1)\le\varepsilon_i/(8\log2)\), and
+then fix \(p_i\) so large that the rate in (2) exceeds \(a\).
+Increase \(g_i\) to obtain the requisite order
+\(n_i=(K_i+1)p_i(g_i+1)\), and retain
+\[
+  T_i=\left\lfloor e^{(a-\varepsilon_i)n_i}\right\rfloor
+\]
+of its types. Write \(m_i=p_i(g_i+1)\) and \(r_i=2p_i+1\).
+We require the following eventual inequalities in that fixed stage:
+\begin{align*}
+ &n_i>2n_{i-1}\ (i\ge2),\quad n_1>b+1,\quad
+   h(2n_i)\ge 2(2+r_i^2),\\
+ &C e^{-\varepsilon_i n_i/4}\le2^{-i-4},\qquad
+   16e^{-2\varepsilon_i n_i}+16C e^{-3\varepsilon_i n_i/4}\le1,\qquad
+   T_i\ge \tfrac12 e^{(a-\varepsilon_i)n_i}.
+\end{align*}
+These choices are possible by (2), \(h(N)\to\infty\) and \(g_i\to\infty\).
+Use the union of all pools for the single class \(\mathcal C\).
+
+Since \(4^{m_i}\le e^{\varepsilon_i n_i/4}\), stage \(j<i\)
+contributes at most \(Ce^{-\varepsilon_j n_j/4}\le2^{-j-4}\)
+to \(W_{\mathrm{old}}(x_i)\): use \(2\varepsilon_i\le\varepsilon_j/2\).
+The two initial clique contributions sum to less than \(1/8\)
+because \(x_i\le\gamma^{-1/2}\). In particular
+\(W_{\mathrm{old}}(x_i)<1/2\).
+
+Now take \(N=2n_i\). No later atom can occur. The unordered pairs of
+new atoms give \(D_i=T_i(T_i+1)/2\) distinct disjoint unions with
+fragment \(n_i\). A graph with two new atoms that is not one of
+these unions joins them by a single bridge. For each unordered pair
+there are at most \(r_i^2\) such types, by the separate vertex orbits
+of the two atoms. This counts also the equal-type case. The number
+of other graphs, with zero or one new atom, is bounded by (3) and (4)
+evaluated at \(x_i\), using nonnegative coefficients:
+\[
+  2x_i^{-2n_i}+4 C T_i 4^{m_i}x_i^{-n_i}
+  \ \le\ D_i.
+\]
+For the last inequality, divide by \(D_i\ge T_i^2/2\) and use the
+stage bounds to obtain at most
+\(16e^{-2\varepsilon_i n_i}+16 C e^{-3\varepsilon_i n_i/4}\).
+Thus the unions have probability at least \(1/(2+r_i^2)\),
+which is at least \(2/h(N)\). This yields the fragment assertion.
+
+\section*{4. The growth constant}
+At \(x=\gamma^{-1}\), the same estimates give \(W(x)<1\).
+Equation (3) implies \(c_N\le\gamma^N/(1-W(x))\), hence the desired
+upper growth bound.
+
+For the other direction fix a stage \(i\), and write
+\(N=q n_i+s\) with \(q=\lfloor (N-b(b-1))/n_i\rfloor\), so
+\(s\ge b(b-1)\) is bounded as \(N\) varies. Every such \(s\) is a
+nonnegative combination of \(b\) and \(b+1\): in
+\(s=tb+u\), \(0\le u<b\), one has \(t\ge u\), so
+\(s=(t-u)b+u(b+1)\).
+Arrange a word of \(q\) new atom types as a path of atoms and append
+a fixed path of the initial clique atoms on the remaining \(s\)
+vertices. The ordered word is recovered up to reversal from the
+bridge decomposition, since its atom sizes are distinct from the
+initial sizes. Consequently \(c_N\ge T_i^q/2\) for all sufficiently
+large \(N\), giving
+\(\liminf_{N\to\infty}c_N^{1/N}\ge T_i^{1/n_i}\).
+Letting \(i\to\infty\) gives the lower bound \(\gamma\) and completes
+the proof.
+
+\paragraph{Disclosure.}
+The derivation, writing and separate proof checks used AI assistance.
+This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{9}
+\bibitem{mcdiarmid}
+C.~McDiarmid, \emph{Connectivity for an unlabelled bridge-addable
+graph class}, \href{https://arxiv.org/abs/2001.05256v2}{arXiv:2001.05256v2}
+(2020).
+
+\bibitem{kang}
+M.~Kang, \emph{Unbounded mean fragment size in an unlabelled
+bridge-addable graph class}, version 1.0, 22 November 2026,
+\href{https://doi.org/10.5281/zenodo.24453890}{doi:10.5281/zenodo.24453890}.
+\end{thebibliography}
+\end{document}
+

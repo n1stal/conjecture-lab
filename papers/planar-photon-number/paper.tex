@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,microtype}
+\definecolor{ink}{HTML}{182634}
+\definecolor{slate}{HTML}{4B5F73}
+\definecolor{accent}{HTML}{12526A}
+\hypersetup{colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={The circle minimizes the planar Euclidean photon-number integral},pdfsubject={Mathematics preprint}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{\textcolor{slate}{MATHEMATICS PREPRINT}}}
+\rhead{\small\textsf{\textcolor{slate}{PHOTON-NUMBER INTEGRAL}}}
+\cfoot{\small\textsf{\textcolor{slate}{\thepage}}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\theoremstyle{plain}\newtheorem*{theorem}{Theorem}
+\newcommand{\D}{\mathbb D}
+\newcommand{\parc}{\mathbb T^2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\av}[1]{\left\langle#1\right\rangle}
+\DeclareMathOperator{\Arg}{arg}
+\author{Jaime Nistal}
+\begin{document}
+{\color{accent}\sffamily\small\bfseries COMPLEX ANALYSIS \enspace / \enspace MATHEMATICAL PHYSICS}\par
+\vspace{2mm}
+{\color{ink}\huge\bfseries
+The circle minimizes the planar\\[2pt]
+Euclidean photon-number integral\par}
+\vspace{2mm}
+{\small\color{slate} Jaime Nistal \enspace\textbullet\enspace 29 December 2026}
+
+\medskip
+\textbf{Abstract.}
+Ruijsenaars and Stodolsky conjectured that the circle minimizes their
+Euclidean photon-number integral among smooth simple closed planar curves.
+We prove the inequality and uniqueness. In a conformal parametrization,
+the excess above the circle is a positive sum of squared interior
+Grunsky coefficients.
+
+\section{Statement and conformal coordinate}
+Identify the plane with \(\mathbb C\). Let \(C\) be a \(C^\infty\) regular
+Jordan curve with periodic parametrization \(x(t)\), \(0\le t<2\pi\).
+Write \(\Delta=x(t)-x(s)\) for \(t\ne s\pmod{2\pi}\), and let \(v^\perp\)
+mean orthogonal projection of \(v\) onto the perpendicular to \(\Delta\).
+Equation (2) of Ruijsenaars--Stodolsky \cite{RS} is
+\begin{equation}
+ n_C=-2\int_{\parc}
+       \frac{x'(t)^\perp\cdot x'(s)^\perp}{|\Delta|^2}\dd t\dd s.
+ \label{def}
+\end{equation}
+This value is unchanged by reparametrization, including simultaneous
+orientation reversal in the two variables. Indeed, the velocity factors
+supply the two changes of variable in the integral. The authors computed
+\(n_C\) for ellipses and asked, after their equation (29), whether the circle
+minimizes it among \emph{all} such plane curves.
+
+\begin{theorem}
+For every smooth regular Jordan curve \(C\subset\mathbb C\),
+\(n_C\ge 2\pi^2\), with equality if and only if \(C\) is a circle.
+More precisely, if \(f:\D\to\operatorname{int} C\) is conformal, then
+\begin{equation}
+ n_C-2\pi^2=4\pi^2\sum_{m,n\ge 1}mn\,|c_{mn}|^2,
+ \quad
+ \log\!\left(\frac{f(z)-f(w)}{z-w}\right)
+   =\sum_{m,n\ge 0}c_{mn}z^m w^n ,
+ \label{sos}
+\end{equation}
+where the diagonal in the logarithm is defined by the derivative.
+\end{theorem}
+
+By the smooth-boundary Kellogg--Warschawski theorem \cite[Ch.~3]{P},
+\(f\) extends to a smooth bijection of the closed disk onto the closed
+Jordan domain, with \(f'\ne 0\) on the closed disk. Choose
+\(x(t)=f(e^{it})\). The divided difference \(D(z,w)\) is smooth on the
+closed bidisk: it equals \(\int_0^1 f'(w+u(z-w))\dd u\).
+Injectivity off the diagonal and \(f'\ne0\) on it show \(D\ne0\) there.
+The logarithm \(G=\log D\) is analytic on the bidisk, which is simply
+connected. It is also smooth up to the boundary: starting with any
+chosen \(\log D(0,0)\), integrate \(\mathrm dD/D\) along the radial segment
+from \((0,0)\) to \((z,w)\). The resulting integral is smooth on the closed
+bidisk because \(D\) is bounded away from zero there, and agrees with \(G\)
+in the interior.
+
+\newpage
+\section{From the transverse kernel to a positive sum}
+Away from the diagonal choose any local chord angle
+\(\theta=\Arg\Delta\). Differentiating gives
+\[
+  \theta_t=\frac{\det(\Delta,x'(t))}{|\Delta|^2},
+  \qquad
+  \theta_s=-\frac{\det(\Delta,x'(s))}{|\Delta|^2}.
+\]
+Thus the full integrand in \eqref{def} is \(2\theta_t\theta_s\);
+the minus sign comes from differentiation of the second endpoint.
+Define the smooth periodic function
+\(\phi(t,s)=\Im G(e^{it},e^{is})\). Since
+\(e^{it}-e^{is}=2i e^{i(t+s)/2}\sin((t-s)/2)\), differentiation of the
+angle locally gives
+\begin{equation}
+   \theta_t=\tfrac12+\phi_t,\qquad
+   \theta_s=\tfrac12+\phi_s.
+   \label{angle}
+\end{equation}
+In particular the kernel has a smooth extension across the diagonal
+in this parametrization. The linear terms integrate to zero by
+periodicity, leaving
+\[
+                 n_C=2\pi^2+2\int_{\parc}\phi_t\phi_s\dd t\dd s .
+\]
+
+Normalize Fourier coefficients on \(\parc\) by \((2\pi)^{-2}\).
+Analyticity of \(G\) implies its boundary Fourier support is in the
+nonnegative quadrant. To see the identification with \(c_{mn}\),
+first use its Taylor series at \(re^{it},re^{is}\), \(r<1\), and then
+take the uniform radial limit. For \(m,n>0\),
+\(\widehat\phi(m,n)=c_{mn}/(2i)\);
+reality gives the conjugate negative coefficients. There are no
+mixed-sign modes, and axis modes do not contribute. Parseval yields
+\[
+ \int_{\parc}\phi_t\phi_s\dd t\dd s
+ = (2\pi)^2\sum_{(m,n)\in\mathbb Z^2}mn\,|\widehat\phi(m,n)|^2
+ = 2\pi^2\sum_{m,n\ge1}mn\,|c_{mn}|^2 .
+\]
+This proves \eqref{sos}; no sign claim about the integrand at individual
+pairs of points is needed.
+
+\textbf{Equality.}
+If the sum vanishes then \(G(z,w)=G(z,0)+G(0,w)-G(0,0)\).
+Translate so \(f(0)=0\), and put \(a=f'(0)\ne0\). Exponentiation gives
+\[
+ \frac{f(z)-f(w)}{z-w}=\frac{f(z)f(w)}{a zw}.
+\]
+For distinct nonzero \(z,w\), both \(f(z)\) and \(f(w)\) are nonzero.
+Rearrangement shows \(a/f(z)-1/z=a/f(w)-1/w\).
+Hence \(f(z)=az/(1+bz)\) for a constant \(b\). This M\"obius map takes the
+unit circle to a circle, not a line, since it is finite on the closed
+disk. Conversely, for a circle take an affine \(f\), for which \(D\) is
+constant and the sum vanishes. \hfill\(\square\)
+
+\textbf{Bergman form and attribution.}
+Writing \(dA\) for unnormalized area, differentiation in both variables
+and orthogonality of disk monomials give
+\begin{equation}
+ n_C-2\pi^2
+ =4\!\int_{\D^2}\left|
+ \frac{f'(z)f'(w)}{(f(z)-f(w))^2}-\frac1{(z-w)^2}
+ \right|^2\dd A(z)\dd A(w).
+ \label{berg}
+\end{equation}
+The difference in this formula is the smooth mixed derivative of \(G\),
+including its extension across the diagonal. Indeed
+\(\int_{\D}|z|^{2m-2}\dd A(z)=\pi/m\).
+The equivalence of the Grunsky coefficient sum and the Bergman
+kernel norm is known (Takhtajan--Teo \cite[Lemma~3.5]{TT}, with normalizing
+factors of \(\pi\)). Here the new step of the argument is the direct
+identification of that nonnegative quantity with the excess in \eqref{def}.
+
+\newpage
+\section{An exact noncircular check}
+This check calculates the original integral by one-dimensional averages,
+without using the two-index identity \eqref{sos}. Take
+\(f(z)=z+az^2\), \(0<a<1/2\), real. The quotient \(1+a(z+w)\) is
+nonvanishing on the closed bidisk, so \(f\) is injective there with
+nonzero derivative. Let \(t=u+v,\ s=u-v\); this covering of the torus
+preserves normalized Haar measure. Put \(b(v)=2a\cos v\) and
+\(\psi(u,v)=\Im\log(1+b(v)e^{iu})\). From the chord-angle derivatives
+(or directly from the factorization of \(f(e^{it})-f(e^{is})\)),
+\[
+ 4\theta_t\theta_s=(1+\psi_u)^2-\psi_v^2.
+\]
+For each fixed \(v\), the geometric series for
+\(H=e^{iu}/(1+b e^{iu})\) has only strictly positive frequencies.
+In particular \(\psi_u=\Re(bH)\), \(\psi_v=\Im(b'H)\), and
+\[
+ \av{\psi_u}_u=0,\qquad
+ \av{\psi_u^2}_u=\frac{b^2}{2(1-b^2)},\qquad
+ \av{\psi_v^2}_u=\frac{(b')^2}{2(1-b^2)}.
+\]
+Averaging first in \(u\) and then \(v\) gives
+\[
+ \frac{n_C}{2\pi^2}
+ = (1-2a^2)\av{\bigl(1-4a^2\cos^2 v\bigr)^{-1}}_v
+ =\frac{1-2a^2}{\sqrt{1-4a^2}},
+\]
+where the last average follows by \(y=\tan v\) on \([0,\pi/2)\).
+For \(a=3/10\) the ratio is exactly \(41/40\), while \(a=0\) recovers
+the circle. The authors' independent ellipse formula
+\(\pi^2(\xi+\xi^{-1})\) \cite[eq.~(29)]{RS} has the same circle value.
+
+\textbf{Scope.}
+The theorem concerns the Euclidean integral for closed embedded planar
+curves. It does not assert minimization for arbitrary spatial curves or
+Minkowski-space trajectories. The occurrence of the Euclidean
+functional in the finite part of an abelian smeared Wilson loop was
+already noted by Lohmayer--Neuberger \cite[\S4]{LN}.
+
+\textbf{Provenance.}
+This is an AI-generated research draft with independent AI mathematical
+checks. It is not human-peer-reviewed or formally verified. No claim is
+made here about being the first proof. The noncircular check above was
+also derived separately in the detached review.
+
+\noindent\textit{AI disclosure.} Proof development, drafting and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{RS} S. Ruijsenaars and L. Stodolsky,
+\emph{On the Euclidean version of the photon number integral},
+J. Math. Phys. \textbf{49} (2008), 023502.
+\href{https://doi.org/10.1063/1.2836411}{DOI};
+\href{https://arxiv.org/abs/0710.4276}{arXiv:0710.4276}.
+\bibitem{P} C. Pommerenke, \emph{Boundary Behaviour of Conformal Maps},
+Springer, 1992. \href{https://doi.org/10.1007/978-3-662-02770-7}{DOI}.
+\bibitem{TT} L. A. Takhtajan and L.-P. Teo, \emph{Weil--Petersson metric on
+the universal Teichm\"uller space}, Mem. Amer. Math. Soc. \textbf{183}
+(2006), no.~861. \href{https://arxiv.org/abs/math/0406408}{Part II (preprint)};
+\href{https://doi.org/10.1090/memo/0861}{DOI}.
+\bibitem{LN} R. Lohmayer and H. Neuberger,
+\emph{Continuous smearing of Wilson loops}, PoS LATTICE2011 (2011), 249.
+\href{https://arxiv.org/abs/1110.3522}{arXiv:1110.3522}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.45in}
+\setlength{\oddsidemargin}{.03in}
+\setlength{\topmargin}{-.34in}
+\setlength{\textheight}{8.65in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tw}{\operatorname{tw}}
+\title{Treewidth and positive semidefinite forcing\\of Steiner triple incidence graphs}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+Let \(G\) be the point--block incidence graph of a Steiner triple system: its point set \(P\) has order \(v\), and every pair of points occurs in exactly one three-element block. Deaett and Hall asked whether the positive semidefinite zero forcing number \(Z_+(G)\) always equals \(v-2\) \cite[Question 5.1]{dh}. The same value is the ordinary treewidth.
+
+\begin{theorem}
+For every Steiner triple system with \(v\geq 7\), its incidence graph \(G\) satisfies
+\[
+\tw(G)=Z_+(G)=v-2.
+\]
+The three-point system also satisfies the formula.
+\end{theorem}
+
+\begin{proof}
+By Barioli et al.\ \cite[Corollary 2.52]{zero}, \(\tw(G)\leq Z_+(G)\). To prove \(Z_+(G)\leq v-2\), initially color every point except \(x,y\) blue and no block blue. Let \(L=\{x,y,z\}\) be the unique block containing \(x,y\). In the white component containing \(x,y\), the only neighbor of blue \(z\) is \(L\), by uniqueness of the blocks of pairs \(zx,zy\). Hence \(z\) forces \(L\). The remaining white components containing \(x,y\) are now distinct, because no other block contains both points. The blue block \(L\) forces both, each in its own component. All remaining block vertices are isolated in the white graph, so each can be forced by a point.
+
+For the lower bound, suppose there is a tree decomposition with bags of size at most \(v-2\). Contract any decomposition-tree edge with nested adjacent bags, until none remains. Call the subtree of bags containing a point its \emph{point subtree}. Orient every tree edge toward the side containing more whole point subtrees, ignoring subtrees that cross that edge; break ties arbitrarily. Let \(t\) be a sink and \(X\) its bag. The \(m\) points outside \(X\) have whole subtrees in individual branches at \(t\); write \(n_i\) for the nonzero counts in those branches. It suffices to find \(m-1\) block vertices in \(X\), since \(X\) already contains \(v-m\) points. The case \(m\leq 1\) is immediate.
+
+First, suppose a branch contains \(a\geq m/2\) outside points. At the corresponding edge, at least \(a\) point subtrees lie wholly on the opposite side, by the sink condition. The unique block of any pair of points on opposite sides has a subtree crossing this edge, and so belongs to \(X\). A triple covers at most two cross pairs. Thus at least \(\lceil a^2/2\rceil\) blocks lie in \(X\), which is at least \(m-1\) except possibly when \(a=2,m=4\). In that case there are at least two points on either side. If there are exactly two on each side, their four cross pairs cannot be covered by only two triples: these would partition \(K_{2,2}\) into two wedges, whose centers lie on the same side, so both triples use the same pair on the other side. This contradicts pair uniqueness. If there are more than two on the opposite side the pair count already gives three blocks.
+
+\newpage
+Now suppose all \(n_i<m/2\). The \(S=(m^2-\sum_i n_i^2)/2\) pairs from distinct branches have blocks in \(X\); each block covers at most three. For \(m\geq10\), \(S\geq m^2/4\) and \(S/3>m-2\). For \(m=8,9\), the bounds \(n_i\leq3,4\) give \(S\geq20,23\), respectively. In each case there are at least \(m-1\) blocks.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item At \(m=4\) all four branches are singletons. Two triples would have to cover six pairs without repetition, but any two triples on these four points share a pair.
+\item At \(m=5\), the case \((2,1,1,1)\) has nine cross pairs and they cannot split into three triangles, since the points in the size-two branch have odd cross degree. The case \((2,2,1)\) has eight cross pairs, so covering them with three blocks requires two triples each covering three cross pairs. Those triples both contain the singleton, hence use disjoint endpoints in each size-two branch. Their two edges between these branches form a matching, leaving the complementary matching, whose two disjoint edges do not fit into the third block. The all-singleton case follows by pair count.
+\item At \(m=6\) the pair count suffices unless the partition is \((2,2,2)\). At \(m=7\) the only insufficient count is \(S=15\) for \((3,3,1)\). Five blocks would all cover three cross pairs, so all would use the singleton, which can be in at most three such triples by uniqueness of its six pairs.
+\end{itemize}
+The only cases not yet excluded are \((1,1,1)\) and \((2,2,2)\). In either, the size bound on \(X\) and the cross-pair count force every block in \(X\) to contain one outside point from each of the three branches. Its subtree therefore extends into each branch. Every point in \(X\) also has its subtree extending into each branch: otherwise its pair with a point wholly in that branch would force a block of \(X\) containing a point of \(X\). Consequently \(X\) is contained in the adjacent bag in any of the three branches, contradicting reduction. This proves the lower bound.
+\end{proof}
+
+A direct upper-bound decomposition can also be obtained from \(L=\{x,y,z\}\). Take the central bag \((P\setminus\{x,y\})\cup\{L\}\) with children \((P\setminus\{x,y,z\})\cup\{x,L\}\) and \((P\setminus\{x,y,z\})\cup\{y,L\}\). Give each other block a leaf bag with its three points, attached to the child for \(x\) or \(y\) if it contains that point, and otherwise to the center. Any other block through \(x\) or \(y\) avoids \(z\) and the other of \(x,y\), so the decomposition has width \(v-2\).
+
+\noindent\textbf{Disclosure.} AI assisted this proof and its independent checks. No human peer review or formal verification is claimed.
+
+\noindent\textit{AI disclosure.} Proof development, drafting and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{9}
+\bibitem{dh} L. Deaett and H. T. Hall, Orthogonal representations of Steiner triple system incidence graphs, \emph{Discrete Math.} 340 (2017), 3044--3054. arXiv:1708.07741.
+\bibitem{zero} F. Barioli et al., Parameters related to tree-width, zero forcing, and maximum nullity of a graph, \emph{J. Graph Theory} 72 (2013), 146--177. doi:10.1002/jgt.21637.
+\end{thebibliography}
+\end{document}
+

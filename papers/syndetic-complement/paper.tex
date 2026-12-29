@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{A syndetic minimal additive complement robust under sparse edits}
+\author{Jaime Nistal}\date{28 December 2026}\begin{document}\maketitle
+\subsection{Abstract}\label{abstract}
+
+We construct a computable set \(A\subseteq\mathbb Z\) of density
+\(3/4\), with gaps at most two, such that every set differing from \(A\)
+on a set of symmetric lower asymptotic density zero belongs to a
+co-minimal pair. The other member may be chosen positive and with
+arbitrarily rapid successive growth. In particular, this answers the
+syndetic existence clause of Burcroff and Luntzlara's Question 2.
+
+\subsection{1. Definitions and
+statement}\label{definitions-and-statement}
+
+For sets \(B,W\subseteq\mathbb Z\), a \emph{co-minimal pair} has
+\(B+W=\mathbb Z\), and deleting any single member of either set destroys
+coverage. A sufficient certificate of this is a uniquely represented sum
+involving each member of each set. A set is a robust minimal additive
+complement if each of its finite modifications is a minimal additive
+complement to some set, which may depend on the modification.
+
+\textbf{Theorem.} There is a computable \(A\subseteq\mathbb Z\)
+containing at least one of every two consecutive integers and of
+symmetric asymptotic density \(3/4\) such that whenever \[
+\liminf_{N\to\infty}\frac{|(A\triangle B)\cap[-N,N]|}{2N+1}=0,
+\] there is a co-minimal pair \((B,W)\) with
+\(W=\{w_1<w_2<\cdots\}\subseteq\mathbb Z_{>0}\). For any prescribed
+integer-valued function \(G(i,w)\), one can require \(w_{i+1}>G(i,w_i)\)
+for every \(i\ge1\).
+
+\subsection{2. Patterns at opposite ends of the
+integers}\label{patterns-at-opposite-ends-of-the-integers}
+
+Call a finite prescription of zeros and ones \emph{legal} if its zero
+positions contain no two consecutive integers. Unspecified positions are
+unconstrained. We first build \(A\) so that, for each pair of legal
+prescriptions, the set of positive centers \(t\) where they occur
+simultaneously at \(-t\) and \(t\) has positive lower density.
+
+Take a computable base-four normal digit sequence \((d_n)_{n\ge1}\),
+such as the concatenation of the base-four representations of the
+positive integers {[}2{]}. Write each digit as \(d_n=u_n+2v_n\), with
+binary tracks \(u,v\). Put \(0\) in \(A\). For \(n\ge1\), omit \(n\)
+when \((u_n,u_{n+1})=(1,0)\), and omit \(-n\) when
+\((v_n,v_{n+1})=(1,0)\). Each track has no adjacent starts of \(10\),
+and these starts have frequency \(1/4\) by normality. Thus \(A\) has the
+claimed gaps and density.
+
+In the positive prescription, offset \(j\) from \(t\) tests the track at
+index \(t+j\); in the negative prescription, offset \(j\) from \(-t\)
+tests the other track at index \(t-j\). On each track put a bit 1 at the
+start required for each prescribed hole and a bit 0 at every other index
+of a common finite enclosing interval, including the successor of every
+start. Nonadjacency guarantees that the successor of every prescribed
+hole is 0. A prescribed membership site has starting bit 0. This fixes a
+base-four word whose occurrences, with the relevant fixed shift of the
+word's starting index, give the desired simultaneous prescriptions.
+Normality gives positive lower density of these centers.
+
+Write \(D=A\triangle B\) and take \(N_j\to\infty\) with
+\(|D\cap[-N_j,N_j]|=o(N_j)\). For any fixed pair of prescriptions,
+centers \(1\le t\le N_j\) where an inspected site belongs to \(D\) are
+at most a finite sum of bounds \(|D\cap[-N_j,N_j]|+O(1)\), one for each
+fixed offset and sign. Their total is \(o(N_j)\). The positive lower
+frequency just proved therefore leaves arbitrarily large centers that
+realize each fixed pair in \(B\). The same subsequence suffices for each
+finite pair; no bound uniform over all prescriptions is needed.
+
+\subsection{3. Covering while keeping unique
+representations}\label{covering-while-keeping-unique-representations}
+
+Say a finite set is separated if no two members differ by one. At each
+stage maintain a finite separated set \(W_0\) of positive shifts and a
+finite separated set \(P\) of protected sums, each with a unique
+representation in \(B+W_0\). Start both sets empty. Dovetail the
+following two kinds of requests, once for each integer \(n\) and once
+for each element \(b\in B\). At every insertion take the new shift \(t\)
+arbitrarily large, in particular beyond the required growth bound and at
+least two larger than the last shift.
+
+\textbf{Cover \(n\).} If already covered, do nothing. Otherwise
+\(n\notin P\). Choose a large \(r\ne n\), at distance at least two from
+\(P\), with \(r-W_0\) outside \(B\). This is a legal positive-tail
+prescription because \(W_0\) is separated. Next use a negative-tail
+prescription to choose \(t\) such that \(P-t\) lies outside \(B\) but
+\(n-t\) and \(r-t\) belong to \(B\). This prescription is legal since
+\(P\) is separated and excludes \(n,r\). Add \(t\) and protect \(r\).
+This covers \(n\), gives \(r\) a unique representation using \(t\), and
+preserves all old protected sums.
+
+\textbf{Give \(b\) a unique sum.} Choose \(t\) such that both \(P-t\)
+and \(b+t-W_0\) lie outside \(B\). This uses a pair of legal
+prescriptions at opposite centers; their hole offsets are separated on
+each side. Take \(t\) large enough that \(b+t\) has distance at least
+two from \(P\). Add \(t\) and protect \(b+t\), which now has exactly the
+representation \(b+t\). Again all old protected sums retain their
+representations.
+
+Every integer is eventually covered, every \(b\in B\) appears in a
+protected sum, and every inserted shift appears in one. A second
+representation of any protected sum in the limiting pair would already
+occur at a finite stage, contrary to its invariant. Hence \((B,W)\) is
+co-minimal. The set \(B\) is infinite by its pattern property, and each
+request of the second kind adds a shift, so \(W\) is infinite. This
+proves the theorem.
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A. Burcroff and N. Luntzlara, \emph{Sets arising as minimal additive
+  complements in the integers}, Journal of Number Theory 247 (2023),
+  15--34.
+  \href{https://doi.org/10.1016/j.jnt.2022.12.001}{doi:10.1016/j.jnt.2022.12.001};
+  \href{https://arxiv.org/abs/2006.12481}{arXiv:2006.12481}, Section 6,
+  Question 2.
+\item
+  A. H. Copeland and P. Erd\H{o}s, \emph{Note on normal numbers}, Bulletin
+  of the American Mathematical Society 52 (1946), 857--860.
+  \href{https://combinatorica.hu/~p_erdos/1946-01.pdf}{Article}.
+\end{enumerate}
+
+\par\medskip\noindent\textbf{AI disclosure.} Proof development, drafting and independent AI-agent reviews used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\end{document}

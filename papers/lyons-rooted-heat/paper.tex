@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Rooted-copy domination does not control heat traces}
+\author{Jaime Nistal\\[2pt]\small Mathematics preprint}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lyons asked whether rooted-copy domination between finite graphs
+forces an inequality between their mean continuous-time return
+probabilities. The inequality fails by an arbitrarily large factor
+at every fixed positive time, along a single sequence of pairs.
+The dominated graphs are hypercubes, the dominating graphs have
+asymptotically the same order, and all rooted embeddings can be
+induced. We give one counterexample with an integer certificate
+and a variant in which both graphs are regular.
+\end{abstract}
+
+For a finite simple graph \(J\), let \(L_J\) be its combinatorial
+Laplacian and write
+\[
+  Z_J(t)=\frac{1}{|V(J)|}\tr(e^{-tL_J}).
+\]
+This is the probability that a continuous-time random walk started
+from a uniform vertex is at its starting point at time \(t\), when
+each incident edge is crossed at rate one. We use Lyons's domination
+\(G\succeq H\): there are uniform roots \(X\) of \(G\) and \(Y\) of \(H\)
+on one probability space such that almost surely \((H,Y)\) embeds
+as a rooted subgraph of \((G,X)\) \cite[{\S}1]{lyons}.
+
+Lyons asked whether \(G\succeq H\) implies \(Z_G(t)\le Z_H(t)\) for
+all \(t>0\) \cite[{\S}4, Eq.~(4.1)]{lyons}. His Theorem~4.1 proves this
+under the stronger assumption that \(H\) fractionally tiles \(G\).
+A separate counterexample to the decreasing-convex trace question
+after Eq.~(4.7) uses the function \(s\mapsto(a-s)^+\)
+\cite{probxiv}, not the exponential in Eq.~(4.1).
+The following addresses the heat trace itself, and makes no claim
+about random environments on infinite Cayley graphs \cite{environments}.
+
+\begin{theorem}
+There is a sequence of connected simple pairs \(G_d\succeq H_d\),
+with \(H_d=Q_d\) a hypercube and domination even by induced
+embeddings, for which
+\[
+  \frac{|V(G_d)|}{|V(H_d)|}\longrightarrow1,\qquad
+  \frac{Z_{G_d}(t)}{Z_{H_d}(t)}\longrightarrow\infty
+  \quad\text{for every fixed }t>0.
+\]
+If one uses ordinary subgraph embeddings, both \(G_d\) and \(H_d\)
+can be required to be regular.
+\end{theorem}
+
+\section*{1. Disjoint sets with small boundary}
+For a graph \(J\) and pairwise disjoint nonempty vertex sets
+\(S_1,\dots,S_k\), put \(f_i=\mathbf1_{S_i}/\sqrt{|S_i|}\) in counting
+measure. The vectors \(f_i\) are orthonormal, and
+\[
+  \langle f_i,L_J f_i\rangle=\frac{|\partial_J S_i|}{|S_i|},
+\]
+where \(\partial_J S_i\) denotes the edge boundary. The diagonal
+entries of the positive semidefinite matrix \(e^{-tL_J}\) in a
+completed orthonormal basis are nonnegative. Scalar Jensen's
+inequality for the spectral probability measure of each \(f_i\)
+therefore gives
+\[
+  |V(J)|\, Z_J(t)
+    \ \ge\ \sum_{i=1}^k\langle f_i,e^{-tL_J}f_i\rangle
+    \ \ge\ \sum_{i=1}^k
+              \exp\!\left(-t\frac{|\partial_J S_i|}{|S_i|}\right).
+  \tag{1}
+\]
+In particular, edges between different sets do not invalidate this
+bound.
+
+\section*{2. Replacing well-separated cube vertices}
+Choose \(k\) vertices of \(H=Q_d\) at pairwise Hamming distances at
+least three. Replace each chosen vertex by \(r\) independent twins
+with the same neighbours. The chosen vertices are nonadjacent, so
+each neighbourhood in this prescription consists of unchanged
+vertices. The resulting graph \(G\) is connected and simple, and
+\(|V(G)|=2^d+(r-1)k\). Choosing one twin for each replaced vertex
+gives an induced copy of \(H\). Through every vertex of \(G\) there
+is such a copy. Given any roots \(x\) of \(G\) and \(y\) of \(H\),
+take a copy through \(x\) and use vertex transitivity of \(H\) to send
+\(y\) to the preimage of \(x\). In particular independent uniform
+roots witness the domination.
+
+At each replaced vertex take the set consisting of all its twins
+and its \(d\) original neighbours. These sets are disjoint by distance
+three. Each has \(r+d\) vertices. Every twin has all neighbours
+inside its set, and every unchanged neighbour has at most \(d-1\)
+edges leaving it, because it is not adjacent to any other replaced
+vertex. Thus (1) gives
+\[
+ Z_G(t)\ \ge\
+ \frac{k}{2^d+(r-1)k}
+       \exp\!\left(-t\frac{d(d-1)}{r+d}\right).
+ \tag{2}
+\]
+On the other hand, the cube has binary characters as eigenvectors,
+with eigenvalue \(2j\) for the \(\binom dj\) characters of weight \(j\).
+Consequently
+\[
+  Z_H(t)=\left(\frac{1+e^{-2t}}{2}\right)^d.
+  \tag{3}
+\]
+
+Greedy deletion of balls of radius two supplies at least
+\(2^d/(1+d+\binom d2)\) eligible centres. For large \(d\), take
+\(k=2\lfloor 2^d/(2d^3)\rfloor\) of them and \(r=d^2\).
+Then \(2^d/(2d^3)\le k\le 2^d/d^3\), giving
+\[
+  1\le \frac{|V(G)|}{|V(H)|}\le 1+\frac1d,\qquad
+  Z_G(t)\ge\frac{e^{-t}}{4d^3}.
+\]
+Equation (3) decays exponentially for every fixed \(t>0\) and proves
+the divergence of the ratio. This is a relative reversal; it does not
+assert an additive gap bounded away from zero.
+
+This construction does not admit a fractional tiling by the cube
+when \(d\ge3\) and \(r>1\). In any cube copy containing a twin, all
+its \(d\) neighbours must be present, since the twin has degree
+\(d\). At most one twin in the fibre can be used, since distinct
+cube vertices have at most two common neighbours. A uniform positive
+cover of the \(r\) twins by cube copies would therefore cover every
+one of their common neighbours at least \(r\) times as often.
+
+\section*{3. An exact finite witness}
+Take \(d=9\) and let the replaced vertices form the kernel over
+\(\mathbb F_2\) of the matrix with the nine distinct nonzero four-bit
+columns \(1,2,\ldots,9\). The columns \(1,2,4,8\) show rank four, and
+nonzero distinct columns exclude kernel words of weights one and two.
+There are therefore \(32\) centres at pairwise distances at least
+three. Set \(r=121\), so \(|V(G)|=4352\), and set \(t=\log 6\).
+Equations (2) and (3) now give
+\[
+ Z_G(t)\ge\frac{6^{-36/65}}{136},\qquad
+ Z_H(t)=\left(\frac{37}{72}\right)^9.
+\]
+Since \(36/65<5/9\) and \(11^9>4^9\,6^5\), the first quantity is
+greater than \(4/(11\cdot136)=1/374\). Finally
+\(374\cdot37^9=48605690683358798<51998697814228992=72^9\),
+so \(Z_G(t)>Z_H(t)\).
+
+\section*{4. Both graphs regular}
+For the asymptotic construction, make each \(r\)-twin fibre a clique.
+Every vertex in one of the \(k\) disjoint sets now has degree
+\(D=d+r-1\), and its edge boundary is unchanged. The \(M=2^d-k(d+1)\)
+outside vertices still have degree \(d\); \(M\) is even since \(k\)
+is even. Split them in two equal parts and add \(r-1\) successive
+perfect matchings of previously absent crossing edges. Before any
+addition the available crossing degree is at least
+\(M/2-d-(r-2)\ge M/4\) for large \(d\).
+Hall's condition follows: a set of size at most \(M/4\) has at
+least its size in neighbours, and a larger set meets the
+neighbourhood of every opposite vertex. These additions make \(G\)
+\(D\)-regular and do not change the boundaries in (2).
+The original cube copies survive as subgraphs, not necessarily
+induced. Thus the same heat and size comparisons hold in this
+separate subclass.
+
+
+\par\medskip\noindent\textit{AI disclosure.} Proof development, drafting, and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\begin{thebibliography}{9}
+\bibitem{lyons}
+R.~Lyons, \emph{Comparing graphs of different sizes},
+Combinatorics, Probability and Computing \textbf{26} (2017), 681--696.
+\href{https://doi.org/10.1017/S096354831700013X}{doi:10.1017/S096354831700013X}.
+\bibitem{probxiv}
+ProbXiv, \emph{Comparing Graphs of Different Sizes}, record 3,
+model counterexample to the decreasing-convex trace question,
+17 August 2026.
+\href{https://probxiv.com/problems/comparing-graphs-of-different-sizes-3}{ProbXiv record}.
+\bibitem{environments}
+R.~Lyons, \emph{Monotonicity of average return probabilities for random
+walks in random environments}, Contemporary Mathematics \textbf{719}
+(2018), 1--9.
+\href{https://arxiv.org/abs/1705.07451}{arXiv:1705.07451}.
+\end{thebibliography}
+\end{document}
+
