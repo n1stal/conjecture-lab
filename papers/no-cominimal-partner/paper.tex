@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{A set of integers with both kinds of minimal additive complement and no co-minimal partner}
+\author{Jaime Nistal}\date{28 December 2026}\begin{document}\maketitle
+\textbf{Abstract.} A set can have a minimal additive complement and can
+itself arise as a minimal additive complement without belonging to a
+co-minimal pair. We give an eventually periodic example of period
+fifteen, answering Question 3 of Burcroff and Luntzlara and its proposed
+eventually periodic specialization. The example persists under all
+finite changes within the four infinite residue classes. The proof
+distinguishes three finite residue tests in the presence of a single
+exceptional element, using known one-sided criteria and a simultaneous
+exposure condition.
+
+\subsection{1. Statement}\label{statement}
+
+Write \(A+W=\{a+w:a\in A,\ w\in W\}\). A minimal complement to \(A\) is
+a \(W\) such that \(A+W=\mathbb Z\) and deleting any one element of
+\(W\) destroys this equality. Equivalently, each \(w\) occurs in some
+sum with a unique representation in \(A+W\). Interchanging \(A,W\) gives
+the notion of \(A\) \emph{arising as} a minimal complement. The pair is
+co-minimal when both conditions hold for the same partner.
+
+\textbf{Theorem.} Put \(X=\{4,6,7,8\}\), let
+\(\mathbb N_0=\{0,1,\ldots\}\), and let \(D\) be any subset of
+\(X+15\mathbb Z\) differing from \(X+15\mathbb N_0\) at finitely many
+integers. The set \(A=\{0\}\cup D\) has a minimal complement and arises
+as a minimal complement, but has no co-minimal partner.
+
+Distinct partners matter. In the unmodified example, one partner is
+\(5\mathbb Z\); another is \[
+W=(\{0,1,2,3,6\}+15\mathbb Z_{\le 0})\cup\{9,14\}.
+\] The theorem is not a claim of stability under arbitrary modifications
+outside the four specified classes.
+
+\subsection{2. A common finite test}\label{a-common-finite-test}
+
+Let \(\pi:\mathbb Z\to G=\mathbb Z/m\mathbb Z\) be projection, let
+\(\varnothing\ne X\subseteq G\setminus\{0\}\), and \(A=\{0\}\cup D\)
+where \(D\) is bounded below, belongs to \(\pi^{-1}(X)\), and contains
+every sufficiently large integer in each of these classes. For
+\(Y\ne\varnothing\) put \(H=G\setminus(X+Y)\). Call
+\(Z\subseteq G\setminus Y\) \emph{exposing} if for each \(x\in X\) there
+is some \(z\in Z\) such that \(x+z\in H\) and \((x,z)\) is the only
+ordered pair in \(X\times Z\) with that sum.
+
+\textbf{Proposition.} In this setting: 1. \(A\) has a minimal complement
+iff some \(Y\) satisfies \(Y=H\). 2. \(A\) arises as a minimal
+complement iff some \(Y\) satisfies \(H\subseteq Y\) and has an exposing
+\(Z\). 3. \(A\) belongs to a co-minimal pair iff some \(Y\) satisfies
+\(Y=H\) and has an exposing \(Z\).
+
+Part 1 is the singleton-exception case of Kiss--S\'{a}ndor--Yang {[}2,
+Corollary 2{]}. For Part 2 compare Burcroff--Luntzlara {[}1, Section 5,
+especially Lemma 6{]} and their earlier public one-exceptional-residue
+criterion {[}3, slides 55--56{]}; we give direct arguments for the
+precise tests used here. We do not assert priority for the two one-sided
+classifications.
+
+\emph{Necessity.} Given any complement \(U\), take \(Y\) to be the set
+of residue classes on which \(U\) is unbounded below. It is nonempty
+since \(A\) is bounded below. In every class of \(X+Y\), each integer
+has infinitely many representations: subtract sufficiently negative
+shifts from the relevant \(Y\)-class to obtain arbitrarily large
+summands in a single \(X\)-class. The elements of \(U\) with class
+outside \(Y\) have a common lower bound \(M\) (if none exist there are
+no such sums). Thus sufficiently negative integers whose classes are in
+\(H\) can only be covered via \(0+U\). This yields \(H\subseteq Y\).
+
+If \(U\) is minimal, there is no \(y\in Y\cap(X+Y)\): for \(w\in U\)
+with that class, all sums \(w+0\) and \(w+D\) would lie in classes of
+\(X+Y\), so none would be private. This gives \(H=Y\).
+
+If \(A\) is minimal to \(U\), put \(Z=\pi(U)\setminus Y\). For each
+\(z\in Z\) fix one lift \(f_z\in U\). For any \(x\in X\), arbitrarily
+large core elements \(a\) of class \(x\) have private sums \(n=a+w\).
+Necessarily \(\pi(n)\in H\) and \(\pi(w)\in Z\); hence \(n\ge a+M\)
+tends to infinity with \(a\). Take \(a\) so large that for every pair
+\((x',z')\in X\times Z\) with \(x'+z'=\pi(n)\), the integer \(n-f_{z'}\)
+belongs to \(D\). One fixed cutoff works for all possible residue pairs
+by finiteness. Two different pairs produce two different shifts, since
+the same \(z'\) determines the same \(x'\). So privacy implies the pair
+\((x,\pi(w))\) is the only pair in \(X\times Z\) giving \(\pi(n)\). This
+proves exposure and all the asserted necessities.
+
+\emph{Sufficiency.} For Part 1 use \(U=\pi^{-1}(Y)\). Every integer
+outside the \(Y\)-classes is covered by \(D+U\); every integer in the
+\(Y\)-classes is private via \(0+U\).
+
+For Parts 2 and 3 select one witnessing \(z\) for each \(x\) and discard
+unselected shifts from \(Z\); uniqueness is preserved. Let \(F\) contain
+one integer representative of each remaining class of \(Z\), and set \[
+U=F\;\cup\;\bigl(\pi^{-1}(Y)\setminus(F+D)\bigr).
+\] Since \(F+D\) is bounded below, \(U\) contains all sufficiently
+negative elements of each \(Y\)-class. All classes in \(X+Y\) are thus
+covered infinitely often. Every remaining target has class in
+\(H\subseteq Y\), and belongs to \(F+D\) or is included in \(U\). Take
+\(a\in D\) of class \(x\), and \(f\in F\) representing its designated
+\(z\). The target \(a+f\) has class in \(H\). No shift of class \(Y\)
+represents it with a core element; no other pair from \(D+F\) can
+represent it, by exposure and the one lift per class. It cannot be
+\(0+U\): it was removed from the \(Y\)-fibers, and \(F\) has no
+\(Y\)-class. This target is private for both \(a\) and \(f\). There is
+at least one class in \(H\), by exposure and nonempty \(X\). Any
+sufficiently negative target there is private for 0. Thus \(A\) is
+minimal. With \(H=Y\), in addition every \(w\in U\setminus F\) is
+private via \(0+w\) (not in \(D+F\) by construction, nor in
+\(D+(U\setminus F)\) by residue); every \(f\in F\) was selected as a
+witness. This gives co-minimality. \(\square\)
+
+\subsection{3. The period-fifteen
+example}\label{the-period-fifteen-example}
+
+For \(X=\{4,6,7,8\}\bmod 15\) the four classes cover each nonzero class
+modulo five once. Consequently \(A+5\mathbb Z=\mathbb Z\), and each
+element of \(5\mathbb Z\) is private via \(0\), the only multiple of
+five in \(A\).
+
+To see that \(A\) arises, take \(Y=\{0,1,2,3,6\}\), so
+\(H=\{0,1,2,3\}\subseteq Y\). For \(Z=\{9,14\}\), the only \(X+Z\) pairs
+reaching \(H\) are \((6,9),(7,9),(8,9),(4,14)\), with respective
+residues \(0,1,2,3\). Thus \(Z\) exposes every \(x\). In the unmodified
+case the simpler displayed partner in Section 1 also works: in each of the four
+\(H\) classes, targets \(15j+h\) with \(j\le0\) have unique zero-summand
+representations, and those with \(j\ge1\) have the unique core
+representation given by the indicated pair. In the edited case use the
+partner given in Section 2, which may change with the edits.
+
+Finally suppose \(Y=H\). Then \(Y\) is nonempty and proper and no pair
+in \(Y\) differs by an element of \(X\) or \(-X\). Choose \(y\in Y\)
+with \(y-1\notin Y\). Since \(y-1\in X+Y\), one of \(y-5,y-7,y-8,y-9\)
+belongs to \(Y\). Only \(y-5\) is possible: the differences
+\(7,8,9=-6\bmod 15\) are forbidden. Also \(y-6\notin Y\). Repeating the
+same step at \(y-5\) forces \(y-10\in Y\). These three elements are an
+entire class modulo five; adding \(X\) covers all twelve other residues.
+Thus \(|H|=|Y|=3\). Exposure, however, requires a distinct target class
+for each of the four \(x\)'s: a target exposed for two different \(x\)'s
+would not be uniquely represented in \(X\times Z\). This contradiction
+proves the theorem. \(\square\)
+
+\subsection{References}\label{references}
+
+{[}1{]} A. Burcroff and N. Luntzlara, \emph{Sets arising as minimal
+additive complements in the integers}, J. Number Theory 247 (2023),
+15--34,
+\href{https://doi.org/10.1016/j.jnt.2022.12.001}{doi:10.1016/j.jnt.2022.12.001};
+\href{https://arxiv.org/abs/2006.12481}{preprint}, Section 6, Question 3.
+
+{[}2{]} S. Z. Kiss, Cs. S\'{a}ndor, and Q.-H. Yang, \emph{On minimal
+additive complements of integers},
+\href{https://arxiv.org/abs/1703.03242}{arXiv:1703.03242}, Corollary 2.
+
+{[}3{]} A. Burcroff and N. Luntzlara, \emph{Sets Arising as Minimal
+Additive Complements in the Integers},
+\href{https://public.websites.umich.edu/nluntzla/pdf_files/misc/MACS_CANT_2020_handout.pdf\#page=55}{CANT
+2020 handout}, especially slides 53, 55--56.
+
+\par\medskip\noindent\textbf{AI disclosure.} Proof development, drafting and independent AI-agent reviews used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\end{document}

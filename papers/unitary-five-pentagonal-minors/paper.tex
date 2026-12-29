@@ -1,0 +1,290 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\UU}{\mathrm U(5)}
+\newcommand{\av}{\mathcal R}
+\newcommand{\sq}{\sqrt{-15}}
+\title{The sharp unitary bound for five pentagonal minors}
+\author{Jaime Nistal}
+\hypersetup{pdftitle={The sharp unitary bound for five pentagonal minors},pdfauthor={Jaime Nistal}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a complex unitary matrix of order five, sum the five squared second
+minors with row pairs $\{i-1,i+1\}$ and column pairs $\{i-2,i+2\}$, with
+indices modulo five. Wu and Peng exhibited the value $27/25$ and proved it
+optimal among circulants. We show it is optimal without any symmetry
+hypothesis. The upper bound is an exact degree-six sum-of-squares
+certificate modulo unitarity: a finite polynomial identity and positivity
+of its rational Gram blocks are verifiable using integer arithmetic alone.
+The equality constraints also recover all maximizers up to diagonal row
+and column phases and complex conjugation.
+\end{abstract}
+
+\section{The five-minor functional}
+
+Use $\F$ to index both rows and columns, and set
+\[
+ L_i=\{i-1,i+1\},\qquad R_i=\{i-2,i+2\},\qquad
+ W(X)=\sum_{i\in\F}|\det X[L_i,R_i]|^2.
+\]
+The order chosen within each pair is immaterial. The five numbers form a
+linear test of the array of squared second minors, even though their sum
+is a quartic polynomial in the real and imaginary parts of $X$.
+Wu and Peng \cite{WP} gave the orthogonal bound $1$ and exhibited a
+complex circulant attaining $27/25$, the sharp value within the circulant
+class. They also proved that the unrestricted maximum is strictly less
+than $5/4$. Chen \cite[Section~3.1, Proposition~3.2]{Chen} improved the
+unrestricted upper bound to $5/4-1/648$ and left the exact value open.
+We determine the maximum over all complex unitaries of order five and
+classify the extremizers. The result concerns this five-minor functional,
+not the general Marcus--de Oliveira conjecture.
+
+\begin{theorem}\label{main}
+For every $U\in\UU$, $W(U)\le27/25$, and equality is attained.
+\end{theorem}
+
+For the lower bound, let $\chi$ denote the quadratic character of $\F$,
+extended by $\chi(0)=0$, and put
+\[
+ H_{ij}=\frac{3-5\delta_{ij}+\sq\,\chi(i-j)}{10}.
+\]
+This is the Wu--Peng witness \cite{WP}. For completeness, if $E_{ij}=
+\chi(i-j)$ and $J$ is the all-ones matrix, then $E^*=E$, $EJ=JE=0$
+and $E^2=5I-J$ (the cyclic row of $E$ is $(0,1,-1,-1,1)$). Thus
+$(3J-5I)^2+15E^2=100I$ and $H$ is unitary. Each target determinant,
+up to a sign, is
+$\big((3+\sq)^2-(3-\sq)^2\big)/100$, so its squared modulus is
+$2160/10000=27/125$.
+
+\section{A certificate for the unrestricted upper bound}
+We describe a finite, computer-assisted proof. The data and integer
+verifier specified below are part of the proof. No assumption that a
+maximizer is circulant, or that a semidefinite relaxation is exact, is
+needed to check the certificate.
+
+\paragraph{Orbit polynomials.}
+Treat $u_{ij}$ and $\overline{u}_{ij}$ as separate formal variables,
+interchanged by an involution. Encode them by $5i+j$ and $25+5i+j$
+respectively, with indices represented by $0,\dots,4$. For a signed word
+$w$ write $m_w$ for its commutative monomial. The group $G$ consists of
+the following forty operations: select an affine bijection $x\mapsto
+ax+b$ of $\F$ and apply it simultaneously to the two matrix indices;
+transpose if $a$ is nonsquare; optionally conjugate every entry.
+These operations preserve unitarity and $W$. Indeed, square multipliers
+preserve the two pair types $L,R$, and nonsquare multipliers interchange
+them, which the transpose compensates. Write $\av p=|G|^{-1}\sum_{g\in
+G}g p$. Averages of two monomials on the same orbit coincide, whether
+or not they have a nontrivial stabilizer. Their lexicographically least
+sorted word is used as their common key.
+
+Let the elementary unitarity polynomials be
+\begin{equation}\label{eq:g}
+ g^{(0)}_{ij}=\sum_k u_{ik}\overline u_{jk}-\delta_{ij},\qquad
+ g^{(1)}_{ij}=\sum_k u_{ki}\overline u_{kj}-\delta_{ij}.
+\end{equation}
+Both sets vanish on $\UU$. For any monomial list $z$, write $z(U)$ for
+its column of values.
+
+\begin{lemma}[Frozen certificate]\label{cert}
+There exist 58 monomial lists $z_b$ of degrees at most three,
+integer matrices $K_b$, positive definite real rational symmetric
+matrices $Y_b$, and 262 rational monomial multiples of \eqref{eq:g} such
+that, identically as an averaged polynomial,
+\begin{equation}\label{certificate}
+ \frac{27}{25}-W
+ =\sum_{b=1}^{58}\av\!\left[(K_bz_b)^*Y_b(K_bz_b)\right]
+  +\sum_{\nu=1}^{262}c_\nu\av\!\left[
+     m_\nu g^{(a_\nu)}_{i_\nu j_\nu}\right].
+\end{equation}
+The sum of the orders of the matrices $Y_b$ is 301.
+\end{lemma}
+
+\begin{proof}[Proof by exact computation]
+The companion file \texttt{certificate.json.gz} specifies all terms.
+Here is the complete verification procedure, independent of how the data
+were found.
+
+\begin{enumerate}
+\item Reconstruct the positive integer $h=2\,\texttt{rootDen}\,
+\texttt{roundDen}$. For block $b$, form the symmetric integer matrix
+$T_b$ from its lower triangle: multiply each entry of \texttt{rounded}
+by \texttt{rootDen}, then add the listed sparse integer corrections.
+Put $Y_b=T_b/h$. The block also gives the monomial list, $K_b$, and a
+lower triangular integer matrix $V_b$. With $\ell=\texttt{Lscale}$, form
+\[
+ B_b=\ell^2T_b-h V_b V_b^{\mathsf T}.
+\]
+For each row verify $(B_b)_{jj}>\sum_{k\ne j}|(B_b)_{jk}|$. Thus $B_b$
+is positive definite by diagonal dominance, and so is $Y_b$. All 301
+strict inequalities hold. This uses no floating-point eigenvalue test.
+\item Expand the difference between the two sides of \eqref{certificate}.
+Use \eqref{eq:g} term by term. For block $b$ the coefficient matrix before
+averaging is $K_b^{\mathsf T}T_b K_b/h$. Derive each $c_\nu$ from its
+stored integer divided by $25h\,\texttt{unitDen}$. For every monomial,
+sum its signed integer coefficient (after clearing this common
+denominator) under its orbit key. The dictionary has 339 keys and
+every accumulated coefficient is zero.
+\end{enumerate}
+These steps are implemented by \texttt{verify.py} using only the Python
+standard library. The data are pinned in Table~\ref{tab:pin}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $U\in\UU$ the second sum in \eqref{certificate} vanishes at every
+group image of $U$. The first is nonnegative, as an average of positive
+semidefinite Hermitian quadratic forms. This proves the upper bound;
+$H$ supplies equality.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}\toprule
+File & SHA-256 (each digest wraps over two lines)\\\midrule
+\texttt{certificate.json.gz} (60,219 B)&
+\texttt{992a8beabd63048e85c00a76de070bc7}\\
+&\texttt{560aec319eb5f4c36cd5a87e85eebc2c}\\
+Uncompressed JSON (169,941 B)&
+\texttt{e5ed43cc846a8082fa52525602ed253a}\\
+&\texttt{0d9f44543d7b7b6e6297c06856d4998c}\\
+\texttt{verify.py}&\texttt{d8447906849d92a097354cf6bc31ae4b}\\
+&\texttt{a6a2f096f4455b509c30e4f48bc274bd}\\\bottomrule
+\end{tabular}
+\caption{Frozen data and verifier. Run
+\texttt{python3 verify.py certificate.json.gz}.}\label{tab:pin}
+\end{table}
+
+\paragraph{How the certificate was found.}
+Row and column phase invariance groups monomials of degree at most three
+by their ten integer phase exponents. Within one such group, products
+$z_i\overline z_j$ are invariant under these phases. The affine group
+and conjugation further reduce the number of independent coefficients.
+A degree-six moment calculation suggested the value $27/25$.
+At $H$, each square in an exact certificate has to vanish. We accordingly
+restricted its coefficient rows $K_b$ to exact kernels computed on the
+symmetry orbit of $H$. Numerical projection produced candidate positive
+definite forms on those kernels. Rounding followed by an exact linear
+correction gave the rational forms in the certificate.
+These search steps are not invoked by the verifier. In particular, a
+value returned by a numerical optimizer is not being rounded to a bound.
+
+\appendix
+\section{Equality cases}\label{app:eq}
+The upper-bound argument above does not depend on this appendix.
+Positive \emph{definiteness} of the reduced blocks gives additional
+information: equality forces
+\begin{equation}\label{eq:ker}
+ K_bz_b(gU)=0\qquad\text{for every }b,\ g\in G.
+\end{equation}
+The finite ranks needed here can be checked independently by
+\begin{quote}\texttt{python3 equality.py certificate.json.gz}.\end{quote}
+
+\begin{lemma}\label{pair}
+Suppose $W(U)=27/25$. Then $|U_{ij}|=|H_{ij}|$ for every $i,j$.
+For each pair $i\ne j$, the vector
+$z=(U_{ia}\overline{U}_{ja})_{a\in\F}$ is a unit scalar times either
+$z^H=(H_{ia}\overline{H}_{ja})_{a\in\F}$ or its conjugate.
+\end{lemma}
+\begin{proof}
+One block of \eqref{eq:ker} acts on the 26 entries $(1,|U_{ij}|^2)$.
+Its coefficient matrix has rank 25 and annihilates the corresponding
+vector for $H$. The entry $1$ determines the common proportionality
+factor. This gives the squared moduli $1/25$ on the diagonal and $6/25$
+off it.
+
+For each ordered pair $i\ne j$ one group image of the blocks acts on
+the five entries of $z$. Its coefficient matrix has rank three and
+annihilates $\Re z^H$ and $\Im z^H$. These are exact rank and
+annihilation checks on the frozen $K_b$, not a numerical observation.
+At $a=(i+j)/2$ in $\F$, the entry of $100z^H$ is 24; at $a=i,j$ its
+two entries are $-6\pm2i\sqrt{15}$. Thus the real and imaginary
+columns are independent, and the complex kernel is their span.
+Write $z=r\,\Re z^H+s\,\Im z^H$. The midpoint fixes $|r|=1$.
+Equality of the two endpoint magnitudes implies $\Re(r\overline{s})=0$,
+and either endpoint then gives $|s|=1$. Hence $s=\pm i r$, as claimed.
+\end{proof}
+
+\begin{theorem}\label{ext}
+The maximizers form precisely two distinct orbits for left and right
+diagonal unitary multiplication, represented by $H$ and $\overline H$.
+\end{theorem}
+\begin{proof}
+Let $p_{ia},h_{ia}$ be the unit phases of $U_{ia}, H_{ia}$.
+Rephase columns so $p_{0a}=h_{0a}$. By Lemma~\ref{pair}, after
+rephasing each other row we have
+\[
+ \frac{p_{ia}}{h_{0a}}=\left(\frac{h_{ia}}{h_{0a}}\right)^{\epsilon_i},
+ \qquad \epsilon_i\in\{-1,1\}.
+\]
+If $\epsilon_i=1$ and $\epsilon_j=-1$ for two nonreference rows, their
+phase ratio equals $(h_{ia}/h_{0a})(h_{ja}/h_{0a})$.
+But Lemma~\ref{pair} says that this equals a fixed unit scalar times
+$h_{ia}/h_{ja}$ or its inverse. One of $(h_{ia}/h_{0a})^2$ and
+$(h_{ja}/h_{0a})^2$ must therefore be independent of $a$. The midpoint
+and endpoint values in Lemma~\ref{pair} rule this out. All signs agree.
+For positive signs we recover $H$; for negative signs a further
+column rephasing yields $\overline H$. The same two phases show that
+these two matrices cannot be diagonally equivalent. Conversely,
+diagonal phases and conjugation preserve $W$.
+\end{proof}
+
+\section{A consequence for contractions}
+Wu and Peng \cite{WP} proved that this functional has the same maximum
+on $5\times5$ contractions as on unitaries of order five. Thus the
+value in the next corollary follows from Theorem~\ref{main} and their
+reduction. We include the reduction to establish the equality statement.
+
+\begin{corollary}
+Every complex $5\times5$ contraction $X$ satisfies $W(X)\le27/25$,
+with equality only for the unitary extremizers in Theorem~\ref{ext}.
+In particular a five-coordinate corner of a larger unitary satisfying
+equality has no coupling to the complementary coordinates.
+\end{corollary}
+\begin{proof}
+Write $X=P\,\operatorname{diag}(s_1,\ldots,s_5)\,Q$ with $P,Q$ unitary
+and $0\le s_k\le1$. Its vector of five target determinants is holomorphic
+in the diagonal entries. Maximizing its squared norm on successive unit
+disks reduces the bound to the unitary case.
+
+Suppose equality holds with some $s_k<1$. Keeping this coordinate fixed,
+move all other coordinates to the unit circle without decreasing the
+norm. With one disk now left, the vector of minors attains its maximum
+norm at an interior point, so the vector is constant on the disk
+(for instance, apply the scalar maximum principle to its projection
+onto the maximizing vector). On its boundary the matrices are
+$U(t)=U_0+(t-1)uv^*$, where $|t|=1$, $u=U_0 v$, and $u,v$ are unit
+vectors. Every $U(t)$ is a unitary maximizer. By Lemma~\ref{pair} each
+entry has constant modulus. Since $|a+bt|$ is constant on the unit
+circle only if $a\overline b=0$, the rectangle
+$\operatorname{supp}(u)\times\operatorname{supp}(v)$ in $U_0$
+coincides with $uv^*$.
+No $2\times2$ minor of $H$ vanishes: for any pair of rows the five
+phase ratios have distinct arguments, as seen from $100z^H$ with entries
+$24,-6\pm2i\sqrt{15},-6\pm6i\sqrt{15}$.
+By Theorem~\ref{ext} the same holds for $U_0$. Hence at least one of the
+two supports is a singleton, so the circle simply rotates one row or one
+column. Two of the five nonzero target determinants involve that row or
+column and cannot be constant. This is a contradiction. Finally, a
+unitary square corner exhausts the squared norms of its rows and
+columns, forcing both adjacent rectangular blocks to vanish.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{WP} Peiwei Wu and Qian Peng, \emph{Clifford Obstructions to
+Orthogonal Squared-Minor Lifting and Nested Pl\"ucker Couplings for the
+Marcus--de Oliveira Conjecture}, preprint, version~1.0.0, 11 December 2026.
+\href{https://doi.org/10.5281/zenodo.25078398}{DOI: 10.5281/zenodo.25078398}.
+\bibitem{Chen} Shiwei Chen, \emph{Clifford Minor Inequalities, Eriksson's
+Conjectures, and the Marcus--de Oliveira Conjecture},
+\href{https://hexagonmath.org/2612.05896v2}{Hexagon 2612.05896v2},
+26 December 2026. See Section~3.1, p.~5.
+\end{thebibliography}
+\par\medskip\noindent\textbf{AI disclosure.} This manuscript was AI-authored under Jaime Nistal's research direction. Proof development, certificate construction, drafting, and separate AI-agent reviews used OpenAI GPT-6.2 Astra Ultra. The certificate is checked by exact integer arithmetic. These checks are not human peer review or proof-assistant verification.
+\end{document}

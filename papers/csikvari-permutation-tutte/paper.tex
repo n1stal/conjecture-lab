@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ax}{\widetilde T}
+\title{The fully leafed complete bipartite graph is not extremal for the permutation Tutte polynomial}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Csikv\'ari conjectured in 2026 that attaching one leaf to each vertex of $K_{k,k}$ minimizes the product of the $(2,0)$ and $(0,2)$ permutation Tutte evaluations among bipartite graphs on $4k$ vertices without isolates. We disprove this conjecture. Replacing a small positive fraction of the leafed core pairs by twice as many unleafed core pairs decreases the exponential rate of both evaluations. The construction gives connected, balanced counterexamples for every $k\ge 10^9$ by an elementary argument. An exact finite certificate gives a counterexample already at $k=1500$.
+\end{abstract}
+
+\section{Construction}
+Write $H(r,s)$ for $K_{r+s,r+s}$ with one new pendant leaf at each of $s$ distinct core vertices on each side. Its order is $2r+4s$, it is connected with no isolated vertices when $r+s>0$, and an automorphism exchanges its two bipartite classes. In particular it has equal positive axis evaluations. The graph proposed in \cite[Conjecture~7.4]{Csi} is $H(0,k)$.
+
+\begin{theorem}
+Let $m=\lfloor k/1000\rfloor$. For $k\ge10^9$ the graph $H(2m,k-m)$ has strictly smaller $\ax_H(2,0)\ax_H(0,2)$ than $H(0,k)$. The inequality also holds for $H(2,1499)$ versus $H(0,1500)$.
+\end{theorem}
+
+This is an extremal comparison, not a new violation of the separate minimum-degree inequality \cite[Conjecture~7.3]{Csi}, for which see Chen \cite{Chen}, and not a statement about the ordinary Tutte polynomial.
+
+\section{Exact axis integral}
+Give all vertices independent uniform labels in $[0,1]$. A vertex is active if its label exceeds those of all its neighbors. The order of the labels is a uniformly random permutation, so $\ax_H(2,0)$ is the expectation of $2^{A}$ times the indicator that there are no active vertices on the right, where $A$ counts active vertices on the left \cite{BCKP,Csi}. Condition on the core labels, with left maximum $t$ and right maximum $u$. Assign type $i=0$ to bare core vertices and type $i=1$ to those with a leaf. The leaf of a left core vertex lies on the right, and conversely. Integrate out each leaf separately. The resulting factors associated to individual core vertices are
+\[
+ a_i(x,u)=x^i(1+\mathbf{1}_{x>u}),\qquad
+ b_i(y,t)=
+ \begin{cases}
+ 1,&i=0,\\
+ 2-y,&i=1
+ \end{cases}
+ -
+ \mathbf{1}_{y>t}y^i.
+\]
+Here $z^0=1$, including at zero. For a left vertex of label $x$, a right leaf must be below $x$ to be inactive, contributing $x$ when present; the left vertex is then active exactly if $x>u$. For a right vertex with $y<t$, its left leaf contributes $y+2(1-y)=2-y$ when present. For $y>t$, a right core vertex without a leaf cannot be inactive; with a leaf it requires that leaf above $y$, leaving just the contribution $2(1-y)$. Ties have zero measure.
+
+For fixed maxima, all nonmaximal left and right core vertices can now be integrated independently up to their respective cap. Their factors are
+\begin{align*}
+ X_i(t,u)&=\int_0^t a_i(x,u)\,dx
+   =\frac{t^{i+1}+(t^{i+1}-u^{i+1})_+}{i+1},\\
+ Y_i(t,u)&=\int_0^u b_i(y,t)\,dy
+   =\frac{2^{i+1}-(2-u)^{i+1}-(u^{i+1}-t^{i+1})_+}{i+1}.
+\end{align*}
+Let $c_0=r,c_1=s$. For each choice of which left and right vertices are maximal, of types $\alpha,\beta$, its contribution is
+\begin{equation}
+ \int_{[0,1]^2} a_\alpha(t,u)b_\beta(u,t)
+ \prod_{i=0}^1 X_i(t,u)^{c_i-\mathbf{1}_{i=\alpha}}
+                  Y_i(t,u)^{c_i-\mathbf{1}_{i=\beta}}\,dt\,du.\tag{1}
+\end{equation}
+Each choice is one region of the full label integral; there is no additional factor for the distribution of maxima. Summing over the $(r+s)^2$ choices gives the axis evaluation.
+
+There is also a one-dimensional polynomial formula for the exact computation. With $x$ the remaining integration variable, set
+\[
+ U=(2-x)^r(2-x^2)^s,\quad V=x^{r+2s},\quad
+ W=x^r(4x-x^2)^s,\quad Z=x^r(2+x^2)^s.
+\]
+Then
+\begin{equation}
+ \ax_{H(r,s)}(2,0)=2^{-2s}\int_0^1[(U-V)W'+V'(Z-W)]\,dx.\tag{2}
+\end{equation}
+Indeed, on $u<t$ the sum over left maximum choices is the $t$-derivative of $\prod_i X_i^{c_i}$, while the sum over right choices is the $u$-derivative of $\prod_i Y_i^{c_i}$, which is independent of $t$. Integrating $t$ from $u$ to $1$ yields $(U-V)W'$ after extracting $2^{-2s}$. On $t<u$ the left factor is independent of $u$ and integrating $u$ from $t$ to $1$ similarly yields $V'(Z-W)$. Thus the finite check uses only integer polynomial coefficients and rational integration.
+
+\section{Strict separation}
+Put
+\[
+ F(x)=(1-x^2/2)(2x-x^2/2),\qquad G(x)=[x(2-x)]^2,
+ \qquad M=\max_{[0,1]} F.
+\]
+On $u\le t$, each $Y_i$ is independent of $t$, and $X_i$ is nondecreasing in $t$, so $X_1Y_1\le F(u)$ and $(X_0Y_0)^2\le G(u)$ by evaluation at $t=1$. On $t\le u$, both products are maximized at $(1,1)$ (the factors are nondecreasing in both permitted increases, first in $u$ then in $t$); there $X_1Y_1=3/4$ and $X_0Y_0=1$. These are also $F(1),G(1)$ in the first region. In particular both pair-products are at most one.
+
+The unique maximizer $x_*$ of $F$ lies between $a=149/200$ and $b=373/500$: the derivative $F'=2-x-3x^2+x^3$ changes sign there, and $F''\le-1$ on $[0,1]$. In contrast,
+\[
+ F(x)-G(x)=\tfrac{x}{4}(8-18x+12x^2-3x^3).
+\]
+The parenthesized polynomial $h$ is decreasing on $[0,1]$. Direct rational arithmetic gives $ah(b)/4>7/8000$ and $0<G'(x_*)\le4b(1-a)(2-a)<1$. Thus the bare factor is strictly smaller at the decisive fully leafed maximum. Quantitatively, for $0.00099\le\theta\le0.001$, let $Q=(1-\theta)F+\theta G$. We have $G''\le8$ and so $Q''\le-0.991$. The tangent parabola at $x_*$ gives
+\[
+ F^{1-\theta}G^\theta\le Q
+ \le M-\frac{7\theta}{8000}+\frac{\theta^2}{2(0.991)}
+ < M-\delta,qquad \delta=3\cdot10^{-7}.
+\tag{3}
+\]
+Here the first inequality is weighted AM--GM. This accounts for a shift of the maximizing label, not just for the change at $x_*$.
+
+For $r=2m,s=k-m$, set $m'=m-1,k'=k-2$. In each term of (1) at least $2m'$ factors of type 0 and $k'-m'$ factors of type 1 remain on each side. Pair them. Any remaining \emph{paired} factors are at most one; at most two unpaired factors remain since each side originally has the same type counts and loses only one maximal vertex. The two unpaired factors are each at most 2, as are both maximum-label factors. Since $\theta=m'/k'\in[0.00099,0.001]$ for $k\ge10^9$, (3) and $(r+s)^2\le(2k)^2$ give
+\[
+ \ax_{H(r,s)}(2,0)\le 64k^2 (M-\delta)^{k-2}.
+\]
+In the all-leaf graph, keep just one term in (1) and integrate over $1-10^{-9}\le t\le1$, $x_*\le u\le x_*+10^{-9}$. Both maximum-label factors are at least one, and $X_1Y_1=(t^2-u^2/2)(2u-u^2/2)$ differs from $M$ by at most $8\cdot10^{-9}<\delta/2$, using absolute partial derivatives bounded by 4 on the rectangle. This yields
+\[
+ \ax_{H(0,k)}(2,0)\ge 10^{-18}(M-\delta/2)^k.
+\]
+Since $4/5<M-\delta<M\le1$, the ratio of the two axes is at most $10^{20}k^2\exp(-1.5\cdot 10^{-7}k)$, which decreases for $k\ge10^9$ and is strictly less than one there. Squaring proves the product claim. Formula (3) identifies the change in exponential rate that drives the construction.
+
+For the bounded certificate, integrating (2) exactly gives the ratio of the two axis values at $(k,m)=(1500,1)$ in the strict rational interval $(0.99966,0.99967)$. The supplied verifier reproduces this calculation, tests both axes by brute permutation enumeration on three small graphs, and tests the opposite sign at $(1000,1)$. The finite check is independent of the analytic comparison for $k\ge10^9$. No claim is made about the smallest counterexample or about the true minimizer.
+
+\paragraph{Disclosure.} AI systems assisted with finding the construction and producing and checking the proof and code. Neither human peer review nor formal proof-assistant verification is implied.
+
+\begin{thebibliography}{3}
+\bibitem{BCKP} C.~Beke, G.~K.~Cs\'aji, P.~Csikv\'ari and S.~Pituk, Permutation Tutte polynomial, \emph{European J. Combin.} \textbf{120} (2024), 104003.
+\bibitem{Csi} P.~Csikv\'ari, Around the Merino--Welsh conjecture: improving Jackson's inequality, \emph{European J. Combin.} \textbf{137} (2026), 104402. \href{https://arxiv.org/abs/2502.19196v2}{arXiv:2502.19196v2}.
+\bibitem{Chen} J.~Chen, Highly connected counterexamples to the permutation Tutte inequality (2026). \href{https://hexagonmath.org/2610.00433v1}{Hexagon 2610.00433v1}.
+\end{thebibliography}
+\end{document}

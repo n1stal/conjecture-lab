@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\diagcore}{\operatorname{core}}
+\renewcommand{\abstractname}{Summary}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\allowdisplaybreaks
+\author{Jaime Nistal}
+\begin{document}
+\begin{center}
+{\small\textsf{MATHEMATICS PREPRINT \quad\textbullet\quad DECEMBER 29, 2026}}\\[11pt]
+{\LARGE\bfseries Recognizing lattice-path flag diagrams}\\[5pt]
+{\large An answer to Benedetti--Knauer's Problem 44}\\[3pt]{\small Jaime Nistal}
+\end{center}
+
+\begin{abstract}
+A lattice-path flag diagram uniquely determines its flag of matroids. We give an intrinsic test for a proposed set of lattice points: recover the constituent boundaries from slice extrema, check the quotient relations, and compare with the vertices on complete paths in the resulting bands. This also proves that every complete monotone grid path in a diagram is a flag of bases. Both statements hold for arbitrary rank jumps.
+\end{abstract}
+
+\section*{1. Statement and recognition rule}
+
+An ordered ground set is \([n]=\{1,\ldots,n\}\). For two equal-size subsets \(U,L\subseteq[n]\) with \(U\leq_G L\) in componentwise sorted (Gale) order, let \(M[U,L]\) be the matroid with bases \(B\) satisfying \(U\leq_G B\leq_G L\). A lattice-path flag matroid is a sequence \(M_0\leq_Q\cdots\leq_Q M_k\) of such matroids in quotient order; here \(M_0\) has rank zero and \(M_k\) is free. Let \(d_j>0\) be the rank jump at step \(j\), with \(R_j=\sum_{i\le j}d_i\). A flag of bases \(B_0\subseteq\cdots\subseteq B_k\) gives a path from \(0\) to \(\dd=(d_1,\ldots,d_k)\): at time \(t\), take the step \(e_j\) if \(t\in B_j\setminus B_{j-1}\). The diagram is the set of all lattice points on such paths. Problem 44 of \cite{bk} asks which sets are diagrams and which paths are flags.
+
+\begin{theorem}
+Fix \(\dd\) with positive integer coordinates and \(\sum_j d_j=n\). Let \(S\) be a subset of the integer box \([0,\dd]\). For \(x\) in the box put \(|x|=\sum_i x_i\) and \(p_j(x)=\sum_{i\le j}x_i\). Then \(S\) is a lattice-path flag diagram if and only if the following tests succeed.
+\begin{enumerate}
+\item Every slice \(S_t=\{x\in S:|x|=t\}\), \(0\le t\le n\), is nonempty. The functions
+\[
+a_j(t)=\min_{x\in S_t}p_j(x),\qquad
+b_j(t)=\max_{x\in S_t}p_j(x)
+\]
+have increments in \(\{0,1\}\). Let \(L_j\) be the increment positions of \(a_j\) and \(U_j\) those of \(b_j\); put \(L_0=U_0=\varnothing\).
+\item The recovered matroids satisfy \(M[U_{j-1},L_{j-1}]\le_Q M[U_j,L_j]\) for \(1\le j\le k\).
+\item In the integer box form
+\[
+\mathcal B=\{x:a_j(|x|)\le p_j(x)\le b_j(|x|)\text{ for every }j\}.
+\]
+Give it arcs \(x\to x+e_i\) whenever both endpoints lie in \(\mathcal B\). Then \(S=\diagcore(\mathcal B)\), where the core is the vertices reachable from \(0\) and from which \(\dd\) is reachable.
+\end{enumerate}
+When the tests succeed, the recovered flag is unique and every complete directed path in \(S\) is a flag of bases.
+\end{theorem}
+
+\newpage
+\section*{2. Proof}
+
+\begin{lemma}
+For a quotient \(N\le_Q M\), every \(N\)-basis extends to an \(M\)-basis and every \(M\)-basis contains an \(N\)-basis. Consequently a prescribed basis of any one member of a quotient chain occurs in a flag of bases of the entire chain.
+\end{lemma}
+\begin{proof}
+Every \(N\)-flat is an \(M\)-flat, so \(\operatorname{cl}_M(A)\subseteq\operatorname{cl}_N(A)\) for every \(A\). If a set independent in \(N\) contained an \(M\)-circuit, some member would belong to its \(M\)-closure after deleting that member and hence to its \(N\)-closure, a contradiction. Thus an \(N\)-basis is \(M\)-independent and extends to an \(M\)-basis. An \(M\)-basis spans \(N\) by the same closure inclusion, and so contains an \(N\)-basis. Apply the two constructions successively, above and below the prescribed member.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+For two equal-size subsets \(A,B\), the Gale inequality \(A\leq_G B\) is equivalent to \(|A\cap[t]|\geq |B\cap[t]|\) for every \(t\). The forward implication follows by comparing their sorted entries; if the Gale inequality fails at the \(i\)th entry, taking \(t\) equal to the \(i\)th entry of \(B\) disproves the prefix inequality. Hence the bases of \(M[U,L]\) are exactly the sets of its rank satisfying
+\[
+|L\cap[t]|\leq |B\cap[t]|\leq |U\cap[t]|\qquad(0\leq t\leq n).
+\]
+
+A directed path \(x(0),\ldots,x(n)\) from \(0\) to \(\dd\), with steps from the \(e_i\), determines \(B_j\) as the set of times whose step index is at most \(j\). The \(B_j\) are nested, have sizes \(R_j\), and satisfy
+\[
+|B_j\cap[t]|=p_j(x(t)).
+\]
+Thus for prescribed constituent boundaries the path is a flag of bases exactly when all its vertices obey the corresponding band inequalities. In particular every complete directed path through the vertices of a genuine diagram is a flag of bases. The union of vertices on all complete directed paths in a band is exactly its reachability core: concatenate a path from \(0\) to the vertex and a path from the vertex to \(\dd\). Time strictly increases along arcs.
+
+Now let \(S\) be a genuine diagram. Membership in the bands bounds the observed extrema. Both extrema are attained, since \(U_j\) and \(L_j\) are bases of their own constituent and each occurs in some whole flag by the lemma. Thus \(b_j(t)=|U_j\cap[t]|\) and \(a_j(t)=|L_j\cap[t]|\) for every \(j,t\), which recovers the boundaries, proves the first two conditions, and identifies the band in the third condition. The core rule then proves necessity and uniqueness. Conversely, for a proposed \(S\) passing the tests, the first test supplies \(U_j\le_G L_j\) of size \(R_j\); the second supplies the quotient chain and the third identifies its diagram.
+\end{proof}
+
+The quotient test is explicit. In a proposed parent \(M[U,L]\), write \(U=(u_h)\) and \(L=(\ell_i)\) in increasing order. Require that the child's two boundaries are subsets of the parent's, then pair the omitted \(\ell_i\) and \(u_h\) in their respective increasing orders. For each pair require \(i\le h\) and \(u_h-\ell_i\le h-i\) in the parent indexing \cite[Definition 11 and Theorem 19]{bk}. Earlier greedy removals subtract the same integer from both indices, leaving the test unchanged.
+
+\begin{corollary}
+For diagrams with the same rank jumps, containment is equivalent to containment of the basis families at each constituent. Every directed subpath of a diagram extends to a complete flag of bases.
+\end{corollary}
+\begin{proof}
+Containment implies the appropriate inequalities between the slice extrema, hence containment of the basis intervals. The converse follows by sending every flag of the smaller constituents into the larger ones. For a subpath, concatenate any band path to its start and any band path from its end; the resulting complete path lies in the core.
+\end{proof}
+
+\newpage
+\section*{3. Why the tests are needed}
+
+\textbf{The band can have extra points.}
+On \([3]\), take \(M_1=M[\{2\},\{3\}]\) and
+\(M_2=M[\{1,2\},\{1,3\}]\), between the rank-zero and free endpoints. The pair removed from \(M_2\) is \((\ell_1,u_1)=(1,1)\), which is good. Its two flag words are \(213\) and \(231\), with the digits giving the step indices. At time two the point \(x=(1,0,1)\) satisfies every band inequality. But it would force \(B_1=\{2\}\) and \(B_2=\{1,3\}\), which are not nested. Adding \(x\) to the true diagram changes none of the slice extrema and is rejected precisely by the core test.
+
+\textbf{A band core need not have the quotient property.}
+Take instead the set of vertices on the two words \(213\) and \(312\). Its extrema recover \(M_1\) with sole basis \(\{2\}\) and \(M_2=U_{2,3}\) with bounds \(\{1,2\},\{2,3\}\). This is the first nonflag interval noted after Theorem 32 of \cite{bk} (its reversed-value word convention gives \([132,231]\)). Its band core is exactly the proposed set: the only full words with color \(1\) at time two are these two. The loop-set flat \(\{1,3\}\) of \(M_1\) is not a flat of \(M_2\), so the second test fails. The required deletion pair \((\ell_2,u_1)=(3,1)\) also fails the explicit good-pair condition.
+
+\section*{4. Provenance and exact checks}
+
+The basis-interval description and the quotient criterion are from \cite{bk}, and its Theorems 32 and 34 treat the related full-flag Bruhat-interval description. The criterion here takes a set of grid points as input and reconstructs the constituents, including when ranks are skipped. The earlier tennis-ball family in \cite{dm} already has the all-path property in the three-direction setting addressed there; see its proof after Lemma 3.1 for the pointwise condition and its concluding Figure 6 for an obstruction to arbitrary diagrams. The results here concern Problem 44, not the separate rank-unimodality question or the enumeration of tennis-ball configurations.
+
+The accompanying script compares literal nested Gale bases and independent flat-by-flat quotient decisions against reconstructed boundaries, greedy quotients, and exact path counts in the band. It tests all partial and full chains on ground sets through size six, including nonconsecutive rank jumps. These checks are illustrations, not assumptions in the proof.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(n\)& All chains & Full chains & Total flags of bases\\
+\midrule
+1&1&1&1\\
+2&4&3&5\\
+3&30&17&61\\
+4&359&152&1,531\\
+5&6,180&1,949&70,603\\
+6&143,837&33,774&5,521,959\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{Appendix. Alcoved time slices}
+
+The preceding recognition rule does not require the following geometric refinement. For a genuine diagram \(D\) and fixed time \(t\), put \(D_t=\{x\in D:|x|=t\}\), \(p_0(x)=0\), and define the tight directed bounds
+\[
+m_{ij}(t)=\max_{x\in D_t}\bigl(p_j(x)-p_i(x)\bigr),\qquad 0\le i,j\le k .
+\]
+
+\begin{theorem}
+The convex hull of \(D_t\) consists of the real points of coordinate sum \(t\) satisfying \(p_j(x)-p_i(x)\le m_{ij}(t)\) for all \(i,j\). Moreover \(D_t\) consists of \emph{all} integer points in that polytope. The polytope is both alcoved and an integral polymatroid base polytope.
+\end{theorem}
+
+The origin-prefix band uses only some of these inequalities. In the first example in Section 3, at time two the slice also imposes \(x_2=1\), excluding the point \((1,0,1)\).
+
+\begin{proof}
+Refine the given flag to any full lattice-path flag using \cite[Theorem 19 and Proposition 21]{bk}. Every partial flag of bases extends inside this \emph{fixed} refinement: between each consecutive fixed pair the smaller basis is independent and the larger basis is spanning for every intermediate matroid. Successive basis extensions inside the larger basis give the required nested choices. Passing from full to partial flags therefore exactly merges labels in consecutive blocks \(E_i=(R_{i-1},R_i]\).
+
+For the full refinement let \(\pi_U,\pi_L\) be the permutations whose first \(j\) entries as sets are the upper and lower boundaries, respectively. These permutations exist because both boundary sequences are nested by the quotient criterion. The sorted-prefix criterion for Bruhat order says the Gale permutations of full flags of bases form the interval \([\pi_U,\pi_L]\). The step words are their inverses, so the step words form the Bruhat interval \([u,v]=[\pi_U^{-1},\pi_L^{-1}]\). These statements also follow from \cite[Theorem 32 and Corollary 33]{bk}, after accounting for the value-reversal convention for its Bruhat permutation.
+
+For \(0<t<n\), the sets \(w([t])\) for \(w\in[u,v]\) are the bases of a positroid \(Q_t\). Indeed, the coordinate flags in the closed Richardson variety \(X_u^v\) are the permutations in \([u,v]\), and its projection to \(\mathrm{Gr}(t,n)\) is a positroid variety \cite[\S4.1 and Theorem 5.17]{kls}. Every coordinate \(t\)-plane in this image has a coordinate flag lift. Its nonempty projective fiber is invariant under the diagonal torus, so taking the limit under a diagonal one-parameter subgroup with pairwise distinct weights yields an invariant, hence coordinate, flag in the fiber. Conversely a coordinate flag projects to a coordinate plane. The coordinate planes of the positroid variety are exactly its positroid bases by its Pl\"ucker-coordinate equations \cite[Corollary 5.12]{kls}. For \(t=0,n\), take the rank-zero and free matroids. Thus the original \(D_t\) is the collection of block counts of the bases of \(Q_t\).
+
+For every \(0\le a,b\le n\), write
+\[
+\delta(a,b)=\max_{B\text{ basis of }Q_t}
+  \bigl(|B\cap[b]|-|B\cap[a]|\bigr).
+\]
+Its triangle inequalities follow by summing the corresponding differences at a fixed basis before maximizing. For \(a<b\) this is the rank of the interval \((a,b]\); for \(a>b\) it is the rank of its forward cyclic interval minus \(t\). Let \(H=\{R_0,\ldots,R_k\}\). Given a proposed coarse point \(x\) of sum \(t\), assign \(y_{R_i}=p_i(x)\). The asserted bounds are exactly \(y_b-y_a\le\delta(a,b)\) on \(H\), since the observed slice is the projection onto block counts. Extend the coarse prefix values by
+\[
+z_v=\min_{a\in H}\bigl(y_a+\delta(a,v)\bigr)\qquad(0\le v\le n).
+\]
+On \(H\) this agrees with the prescribed values, by the inequalities and \(\delta(v,v)=0\). For any \(u,v\), choose a minimizer \(a\) at \(u\). The triangle inequality gives
+\[
+z_v\le y_a+\delta(a,v)\le y_a+\delta(a,u)+\delta(u,v)
+=z_u+\delta(u,v).
+\]
+The increments \(z_v-z_{v-1}\) lie in \([0,1]\) and sum to \(t\). The differences express all cyclic interval rank constraints, which describe the full positroid polytope \cite[Proposition 5.6]{arw}. Thus any admissible coarse point lifts to this polytope, and any integer coarse point lifts to a \(0/1\) basis vector. This gives both the convex hull assertion and lattice saturation.
+
+The block-count projection of a matroid base polytope is the base polytope of the polymatroid
+\[
+r(I)=\operatorname{rk}_{Q_t}\Bigl(\bigcup_{i\in I} E_i\Bigr).
+\]
+Indeed \(r\) is nondecreasing, integral, and submodular. A linear objective in the block variables lifts to constant weights within each \(E_i\); the matroid greedy algorithm in descending block-weight order uses exactly \(r(I)\) elements in each prefix union of blocks, giving the same support function as the base polytope for \(r\). The projection is therefore an integral polymatroid base polytope, and the difference inequalities prove it is alcoved.
+\end{proof}
+
+The separate slice checker enumerates every point in each diagram's terminal box, compares it with the literal sets of points on flags of bases, and checks all the tight directed inequalities above. It made \(6{,}898{,}795\) exact comparisons over the ground sets of orders \(1\) through \(6\), with no mismatch. No computation replaces any step of the proof.
+
+\par\medskip\noindent\textit{AI disclosure.} Proof development, drafting, and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\begin{thebibliography}{9}
+\bibitem{bk} C.~Benedetti-Vel\'asquez and K.~Knauer.
+\emph{Lattice Path Matroids and Quotients}.
+Combinatorica \textbf{44} (2024), 621--650. Problem 44, \S6.2, p.~646.
+\href{https://doi.org/10.1007/s00493-024-00085-4}{doi:10.1007/s00493-024-00085-4}.
+\bibitem{dm} A.~de Mier.
+\emph{A Natural Family of Flag Matroids}.
+SIAM J.\ Discrete Math.\ \textbf{21} (2007), 130--140.
+\href{https://doi.org/10.1137/050627873}{doi:10.1137/050627873}.
+\bibitem{kls} A.~Knutson, T.~Lam, and D.~E. Speyer.
+\emph{Positroid varieties: juggling and geometry}.
+Compositio Math.\ \textbf{149} (2013), 1710--1752.
+\href{https://arxiv.org/abs/0903.3694}{arXiv:0903.3694}.
+\bibitem{arw} F.~Ardila, F.~Rinc\'on, and L.~Williams.
+\emph{Positroids and non-crossing partitions}.
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), 337--363.
+\href{https://arxiv.org/abs/1308.2698}{arXiv:1308.2698} (latest version, Proposition 5.6).
+\end{thebibliography}
+\end{document}

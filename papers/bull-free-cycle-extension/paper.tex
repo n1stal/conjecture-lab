@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\pc}{\pi}
+\newcommand{\NN}{N}
+\title{Hamiltonian bull-free chordal graphs\\are fully cycle extendable}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 2.9 of Lafond, Seamone and Sherkati affirmatively: every nonspanning cycle in a Hamiltonian bull-free chordal graph admits a cycle on its vertices plus one more. The main auxiliary result is a one-vertex extension theorem for bounded path-cover number. It lets us replace a module by the number of paths needed to cover it and lift cycle extension from a simpler graph.
+\end{abstract}
+
+\section{Statement}
+
+A \emph{bull} is a triangle with pendant edges at two different vertices. A graph is chordal if it has no induced cycle of length greater than three. In a cycle extension, the new cycle need only preserve the \emph{vertex set} of the old one; it may change all its edges. A graph is \emph{fully} cycle extendable if, in addition, every vertex lies in a triangle.
+
+Hendry's conjecture for all Hamiltonian chordal graphs was disproved by Lafond and Seamone \cite{LS}; even strong chordality is insufficient \cite{LSS,Rong}. Lafond, Seamone and Sherkati \cite[Question~2.9]{LSS} asked whether the conjecture nevertheless holds with the bull excluded. We prove that it does.
+
+\begin{theorem}\label{t:main}
+Every Hamiltonian bull-free chordal graph is fully cycle extendable.
+\end{theorem}
+
+The earlier affirmative theorem \cite[Theorem~3.7]{LS} additionally forbids either $K_{1,5}$ or $K_2\vee P_5$, in which $\vee$ denotes join. Theorem~\ref{t:main} applies even when both occur. For example, take the join of $K_4$ with the tree whose five arms have lengths $1,1,1,1,3$. The tree has a four-path cover, so the join is Hamiltonian; it is chordal and bull-free, and contains both of the extra forbidden graphs as induced subgraphs.
+
+\section{Path covers and modules}
+
+Write $\pc(H)$ for the minimum number of vertex-disjoint paths covering $V(H)$, allowing singletons and with $\pc(\varnothing)=0$. Adding a vertex changes $\pc$ by at most one: a new vertex can stand alone, and removing one from a path splits it into at most two paths. Say $H$ has the \emph{path-cover extension property} if, whenever
+\[
+ S\subsetneq V(H)\quad\text{and}\quad \pc(H)\leq\pc(H[S]),
+\]
+there is a $v\notin S$ with $\pc(H[S+v])\leq\pc(H[S])$.
+
+\begin{lemma}\label{l:module}
+Let $M$ be a module in $H$ with clique exterior neighborhood. Replace $H[M]$ by $\pc(H[M])$ independent vertices, with the same exterior neighborhood. This preserves $\pc(H)$. If at least three vertices remain after the replacement, it also preserves Hamiltonicity.
+\end{lemma}
+\begin{proof}
+A module is a vertex set such that every exterior vertex is adjacent to either all or none of it. In a path cover, the maximal consecutive visits to $M$ partition it into at least $\pc(H[M])$ paths. Keep that many visits as independent vertices; shortcut each other interior visit between its two exterior neighbors, truncate each omitted end visit, and discard any path made wholly of an omitted visit. The clique boundary provides every shortcut. This never increases the number of paths. Conversely, substitute the paths of a minimum cover of $H[M]$ for the independent vertices, in any bijection. The same operations work for a spanning cycle: the trimmed cyclic order remains simple when at least three vertices survive, and the reverse substitution gives a spanning cycle of $H$.
+\end{proof}
+
+The lemma also applies to the induced graph on any selected set, with only the selected vertices of $M$ and of its boundary. Deleting any one of the independent vertices cannot increase the path-cover number: shortcut or truncate its own visit. Pairwise nonadjacent such modules may be treated simultaneously. We also use that an extra true twin of a selected vertex can be inserted adjacent to its twin on a path or cycle without increasing the number of paths.
+
+\section{Clique blow-ups of forests}
+
+A \emph{thickened forest} replaces each vertex of a forest $T$ by a nonempty clique (its bag), and joins two bags completely precisely when their skeleton vertices are adjacent in $T$.
+
+\begin{lemma}\label{l:treespath}
+Every thickened forest has the path-cover extension property.
+\end{lemma}
+\begin{proof}
+Suppose no vertex can be added to $S$ without increasing its path-cover number. No bag is partially selected, by true-twin insertion. Call each connected component of selected bags, and each connected component of unselected bags, a \emph{region}; their adjacency graph is a forest.
+
+Choose a minimum path cover $\mathcal F$ of the whole graph $H$ minimizing its number of edges between bags. Any skeleton edge $e$ is traversed by at most one path of $\mathcal F$. Indeed, if two paths cross its cut, cut one crossing edge on each and reconnect the two pairs of same-side endpoints, using the clique on each side of the interface. This gives two paths with two fewer interbag edges. On one path there cannot be three crossings of the cut: cut the first and third of three consecutive crossings, reverse the middle fragment, and reconnect the same-side endpoints. This leaves the second crossing and lowers the interbag count by two. Each cut of a skeleton edge is crossed only across its own interface, so these surgeries use only edges within its two bags.
+
+Delete the traversal edges between regions. An interregion skeleton edge used twice has both endpoints of its crossing path on the same side of its cut. Join its two crossing endpoints on that side by an edge in their interface bag. The shortcut bypasses a path interval wholly outside the region containing the shortcut. For a fixed region and original path, the bypassed intervals of its shortcuts have disjoint interiors: each starts and ends in that region and has no other vertex of the region in its interior. Thus shortcuts concatenate consecutive fragments in their original order. Each region now has a spanning linear forest. If $a$ denotes the number of used interregion skeleton edges, the total number of components over the regions is exactly $\pc(H)+a$: a single traversal deletes one edge, and a double traversal deletes two and adds one.
+
+Any selected region incident to such a used edge contains a nonminimal path cover after the shortcuts. If the edge was crossed once, or was crossed twice with the shortcut in the unselected region, one of its lost incidences in the selected region is not restored. Each other shortcut restores only its own crossing incidences, so a selected endpoint of that incidence now has degree at most one. A neighboring unselected vertex can be appended there. If instead the shortcut is in the selected region, a neighboring unselected vertex can subdivide that shortcut. In either case, were the regional forest minimal, combining this insertion with minimum covers in all other selected regions would contradict the choice of $S$.
+
+Let $s$ count the selected regions incident to used edges and let $u$ count all unselected regions. The used edges form a forest on a subset of those $s+u$ regions. Since $S$ is proper, $u\geq1$ and $a\leq s+u-1$. The preceding component counts give
+\[
+ \pc(H)+a\ \geq\ \pc(H[S])+s+u,
+\]
+hence $\pc(H)>\pc(H[S])$, as required.
+\end{proof}
+
+\begin{lemma}\label{l:treescycle}
+Every Hamiltonian thickened tree is cycle extendable.
+\end{lemma}
+\begin{proof}
+A thickened tree with at least three vertices is Hamiltonian exactly when each bag has at least as many vertices as its skeleton degree. Necessity follows because a spanning cycle crosses the cut of each skeleton edge at least twice, using two incidences in each interface bag. The total at a bag is bounded by twice its size. For sufficiency, double the skeleton edges and traverse an Euler tour. Assign a different bag vertex to each visit to its skeleton vertex, which is visited its degree many times in the cyclic list. Insert extra vertices consecutively at any visit. A one-bag tree is a clique and is immediate.
+
+A partial bag on a nonspanning cycle extends by a true twin. Otherwise its full bags have connected support. Add one vertex in any adjacent omitted bag. In the new support the old bags satisfy the degree condition by Hamiltonicity of the full graph, and the new bag has one vertex and degree one. So the extended set supports a cycle.
+\end{proof}
+
+\section{Normalization of bull-free chordal graphs}
+
+A connected graph on at least two vertices is a substitution of smaller nonempty induced modules into a connected quotient $Q$ that is complete or prime, by modular decomposition \cite{Gallai}. Selecting one vertex from each module yields an induced copy of $Q$. A house contains an induced four-cycle, so a bull-free chordal graph is bull- and house-free. Olariu's structural theorem \cite{Olariu,BDHP} implies that a prime such quotient is triangle-free or co-bipartite. This consequence also follows directly from \cite[Theorem~1.3]{BH}. The first case gives a tree because $Q$ is connected and chordal. In the second, write its vertices as two cliques $A,B$. The neighborhoods in $B$ of vertices in $A$ are nested, since two incomparable ones give an induced four-cycle. Order $B=b_1,\ldots,b_m$ so that every such neighborhood is a prefix. Giving $b_j$ the interval $[j,m+1]$ and a vertex with prefix length $k$ the interval $[0,k+\frac12]$ realizes $Q$ as an interval graph. A complete quotient is interval as well.
+
+Every nonclique module lies at a simplicial vertex of $Q$, and every neighboring module is a clique. Otherwise a nonadjacent pair in the nonclique module and a nonadjacent pair among its exterior neighbors induce a four-cycle. In particular these nonclique modules are pairwise nonadjacent. Use Lemma~\ref{l:module} on all of them. In a tree quotient each such module lies at a leaf; replace it by separate singleton leaves, giving a thickened tree. In an interval quotient place the independent replacement intervals in a small private region of that simplicial vertex's unique maximal clique, keeping all other adjacency unchanged. In detail, order the maximal cliques consecutively, put them at the integer points, and represent each vertex by the span of its clique points expanded by $\varepsilon<1/4$ at both ends. The $\varepsilon/2$-neighborhood of a clique point is private to the vertices in that clique. Use disjoint intervals within this neighborhood for replacements, and identical intervals for clique bags. Nonadjacent simplicial vertices use different clique points. The resulting graph is interval.
+
+The same construction works for every selected set, using the minimum path-cover count of each selected nonclique module. Cycle extendability of Hamiltonian interval graphs is known \cite[Theorem~1.2]{CFGJ}. Interval graphs also have the path-cover extension property. Indeed, given $S$ and $k=\pc(H[S])$ with $\pc(H)\leq k$, join a universal clique of size $k$ to $H$. This is still interval; when there are at least three vertices, the join of a graph with a $k$-clique is Hamiltonian iff the graph can be covered by at most $k$ paths. Cutting, or assembling, the cycle at the universal clique proves this equivalence. Apply it to $H$ and $H[S]$. Extending the cycle in the join on $S$ and the whole added clique produces a set $S+v$ with $\pc(H[S+v])\leq k$. If $S$ is a singleton with $k=1$, use that $\pc(H)\leq 1$ implies connectivity, so the vertex has an outside neighbor; the empty case is vacuous. We have thus verified both required properties in each normalized graph.
+
+\begin{theorem}\label{t:path}
+Every bull-free chordal graph has the path-cover extension property. In particular, if such a graph and an induced proper subgraph each have a spanning path, then one can enlarge the selected vertex set by a single vertex while preserving a spanning path.
+\end{theorem}
+\begin{proof}
+Induct on order. For disconnected graphs, the component path-cover numbers add; under no one-vertex extension, every partially selected component has strict increase by induction and each entirely omitted component adds at least one path. For a connected graph, use the normalization above and assume no one-vertex extension of $S$ preserves or decreases its path-cover number. Each occupied clique module is fully occupied. In a partially occupied nonclique module, every single addition increases the child path-cover number, since otherwise the normalized graph gains no vertices (and potentially loses one independent vertex), and Lemma~\ref{l:module} contradicts the assumption. By induction the full child has strictly larger path-cover number than its selected part. For an absent module, its first vertex contributes one. Thus normalized $S$ identifies with a proper induced subset of the full normalized graph and each normalized one-vertex addition is equivalent to an actual one-vertex addition, using indistinguishability of clones. It must increase the normalized path-cover number. The property in the normalized graph forces a strict increase from selected to full path-cover number, and Lemma~\ref{l:module} transfers it back.
+\end{proof}
+
+\section{Proof of Theorem~\ref{t:main}}
+
+Let $S$ be the vertex set of a nonspanning cycle. If it lies within one module, insert any exterior neighbor of the module into a cycle edge. Also, a partly occupied clique module extends by a true twin.
+
+Suppose that the cycle meets several modules, but the normalized $S$ has only two vertices. Since the cycle has at least three actual vertices, one normalized vertex represents a traceable selected part of a nonclique module $M$; the remainder is a single exterior vertex $u$. Two nonclique modules could not be the only occupied modules, since they are nonadjacent. If any other vertex $v$ lies in the clique exterior neighborhood of $M$, it is outside $S$ and can be inserted on an edge between $u$ and $M$. Otherwise this neighborhood is $\{u\}$. By Hamiltonicity, $u$ cannot be a cut vertex, so the full graph is $M\cup\{u\}$ and $M$ is traceable. Theorem~\ref{t:path} extends the selected path vertex set within $M$; closing the longer path through $u$ gives the desired cycle.
+
+Now suppose the normalized selected graph has at least three vertices. It is Hamiltonian by Lemma~\ref{l:module}. If some partially selected nonclique module allows an addition that does not increase its selected path-cover number, make that addition. It removes at most one clone from the normalized graph, and shortcutting that clone through its two neighbors preserves the cycle. This cannot leave fewer than three vertices: a normalized triangle cannot contain two independent vertices of the same bag, so a selected bag of a normalized triangle cannot lose a clone. Lift the cycle to the extended actual vertex set.
+
+Otherwise Theorem~\ref{t:path} forces a larger full path-cover number in every partially occupied nonclique module. Now the normalized selected graph is a proper induced subgraph of the full normalized graph. Both are Hamiltonian and each additional clone corresponds to an actual one-vertex addition increasing the relevant child path-cover number by one. Extend the cycle in the normalization, by Lemma~\ref{l:treescycle} or the interval theorem, and lift to the corresponding actual addition. This treats every nonspanning cycle. Finally, a shortest cycle through any vertex exists by Hamiltonicity and is a triangle by chordality. This proves full cycle extension. \(\square\)
+
+\section*{Exact checks and scope}
+
+The proof is not computational. Accompanying exact checks cover every graph in the unlabeled atlas on at most seven vertices and 1,637 clique blow-ups of small trees. A separate checker tested 397,804 unlabeled hosts, including 586,670 cycle subsets in its Hamiltonian bull-free chordal hosts. Both checkers use the published $15$-vertex graph of \cite{LSS} as a negative control when bulls are allowed. The work has received detached AI proof audits and exact computational checks, not human peer review or formal kernel verification.
+
+\noindent\textit{AI disclosure.} Proof development, drafting and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{9}
+\bibitem{LSS} M. Lafond, B. Seamone, and R. Sherkati, \emph{Further results on Hendry's Conjecture}, Discrete Math. Theor. Comput. Sci. 24(2), no.~1 (2022), \href{https://doi.org/10.46298/dmtcs.6700}{doi:10.46298/dmtcs.6700}.
+\bibitem{LS} M. Lafond and B. Seamone, \emph{Hamiltonian chordal graphs are not cycle extendable}, SIAM J. Discrete Math. 29 (2015), 877--887, \href{https://doi.org/10.1137/13094551X}{doi:10.1137/13094551X}.
+\bibitem{Rong} G. Rong, W. Li, J. Wang, and Y. Yang, \emph{Cycle extendability of Hamiltonian strongly chordal graphs}, SIAM J. Discrete Math. (2021), \href{https://doi.org/10.1137/20M1369920}{doi:10.1137/20M1369920}.
+\bibitem{Gallai} T. Gallai, \emph{Transitiv orientierbare Graphen}, Acta Math. Acad. Sci. Hungar. 18 (1967), 25--66.
+\bibitem{Olariu} S. Olariu, \emph{On the homogeneous representation of interval graphs}, J. Graph Theory 15 (1991), 65--80, \href{https://doi.org/10.1002/jgt.3190150108}{doi:10.1002/jgt.3190150108}.
+\bibitem{BDHP} A. Brandst\"adt, K. K. Dabrowski, S. Huang, and D. Paulusma, \emph{Bounding the clique-width of $H$-free chordal graphs}, J. Graph Theory 86 (2017), 42--77, \href{https://arxiv.org/abs/1502.06948}{arXiv:1502.06948}.
+\bibitem{BH} M. Belavadi and C. T. Ho\`ang, \emph{Structural description of (bull, house)-free graphs} (2026), \href{https://arxiv.org/abs/2604.27594}{arXiv:2604.27594}.
+\bibitem{CFGJ} G. Chen, R. J. Faudree, R. J. Gould, and M. S. Jacobson, \emph{Cycle extendability of Hamiltonian interval graphs}, SIAM J. Discrete Math. 20 (2006), 682--689, \href{https://doi.org/10.1137/S0895480104441450}{doi:10.1137/S0895480104441450}.
+\end{thebibliography}
+\end{document}

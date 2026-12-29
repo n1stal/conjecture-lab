@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\newcommand{\gr}{C_{22}^{2}}
+\newcommand{\ZZ}{\mathbb Z}
+\author{Jaime Nistal}
+\begin{document}
+\begin{center}
+{\LARGE\bf A counterexample to the Cameron--Mol\\[3pt] edge-addition conjecture}\par
+\vspace{3pt}
+{\large Jaime Nistal}\par
+29 December 2026
+\end{center}
+
+\begin{abstract}\noindent
+Cameron and Mol conjectured that every connected noncomplete graph admits a missing edge whose addition increases the mean order of a subtree. We disprove this conjecture: for the square of the 22-cycle, every single edge addition strictly decreases the mean. Every single edge deletion decreases it as well. This gives a nonglobal strict local maximum on the graph of one-edge changes. The proof is a finite integer calculation, with an explicit recurrence and reproducible code.
+\end{abstract}
+
+A subtree of a simple graph $H$ is a nonempty connected acyclic subgraph: it need not be induced, and singletons count. Write $N(H)$ for the number of subtrees, $S(H)$ for the sum of their orders, and $\mu(H)=S(H)/N(H)$.
+
+\textbf{Theorem.} Let $G=\gr$, the graph on $\ZZ/22\ZZ$ in which vertices are adjacent exactly when their circular distance is $1$ or $2$. If $H$ is obtained by toggling any single unordered pair of distinct vertices, then $\mu(H)<\mu(G)$.
+
+In particular, $G$ is simple, connected and not complete but admits no improving edge addition. This refutes Cameron--Mol [1, Conjecture 1.2], restated by Cambie, Jooken and Wagner [2, Conjecture 1.6(ii)]. The latter authors gave graphs with exactly one improving orbit [2, Theorem 1.5]; Schubr [3] proved the conjectured existence for complete bipartite graphs and reported positive exhaustive tests up to nine vertices. Neither the tree case in [1] nor the separate edge-deletion question in [2, Conjecture 1.6(i)] is contradicted.
+
+\textbf{Certificate.} Rotations and reflection take every unordered pair to $\{0,d\}$ with $1\le d\le11$. Let $H_d$ toggle this pair: $d=1,2$ give deletions and $d=3,\ldots,11$ give additions. The unmodified counts are
+\[
+N(G)=40\,370\,596\,618,\qquad S(G)=815\,417\,356\,732.
+\]
+The recurrence on page 2 yields the following integers. In the last column $D_d=N(G)S(H_d)-S(G)N(H_d)$; its strict negativity gives the theorem.
+\begin{center}\small
+\begin{tabular}{r r r r}
+\toprule
+$d$ & $N(H_d)$ & $S(H_d)$ & $D_d$ \\
+\midrule
+1 &24401635930&490998866656&$-75600284312652011352$\\
+2 &21110159119&424739594908&$-66599295283311017964$\\
+\midrule
+3 &69109246409&1395822573376&$-2688972506040533020$\\
+4 &75207489873&1517507015918&$-62828994079835409712$\\
+5 &81602248758&1644715899396&$-141727859908504096128$\\
+6 &86632918435&1744772468616&$-204479835558053413732$\\
+7 &90913794550&1829818672344&$-261814537153170878008$\\
+8 &94187363672&1894864836048&$-305187181251328154240$\\
+9 &96547415726&1941742026886&$-337154426968032095884$\\
+10&97956380677&1969731654046&$-356090955475907051136$\\
+11&98428370446&1979105858320&$-362517385958048780712$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{Exact enumeration}
+Fix the graph $H$ in advance. Process its vertices in the order $0,1,\ldots,n-1$, considering each edge once when its later endpoint is introduced. After step $t$, retain in a boundary precisely those processed vertices with an unprocessed neighbor. A state records the absent/present boundary vertices, the partition of the present ones into forest components, and a flag indicating that a single component has closed. A closed component can no longer be joined to any future vertex; the only valid extension then selects nothing further.
+
+For each state store a pair $(c,s)$, its number of partial choices and the sum of their selected-vertex counts. Initially the empty, unclosed state has $(1,0)$. Add pairs componentwise when transitions coincide.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Introduce vertex $t$ as absent with weight $(c,s)$, or, if not closed, as a new singleton component with $(c,s+c)$.
+\item For each edge $at$ with $a<t$, always allow omission. Allow inclusion only when both vertices are present and in different components; then merge the two blocks. Both branches retain $(c,s)$.
+\item Forget all boundary vertices with no remaining neighbor to be processed. If a whole component disappears, discard the branch unless exactly one disappears, no other component remains, and none was already closed; otherwise mark that single component closed. Here a branch in which no component disappears simply keeps its previous flag.
+\end{enumerate}
+At the end take the value of the closed empty-boundary state. Indeed, step 2 prevents cycles, and the test in step 3 rejects exactly those closed components that cannot be part of a single final tree. Each subtree gives a unique set of vertex- and edge-selection decisions, and conversely every accepted branch is a subtree. The invariant defining $(c,s)$ now follows by induction. This proves that the final counters are exactly $(N(H),S(H))$. The full executable recurrence is supplied as \texttt{verify.py}; it uses only integer arithmetic for all counts and sign decisions.
+
+\textbf{Checks and scope.} The program compares the recurrence to direct edge-set enumeration on every labelled graph on four vertices and to Cayley's counts for $K_1,\ldots,K_7$. On $C_{21}^{\,2}$, the distance-three addition produces a \emph{positive} cross-product $12\,352\,752\,852\,138\,720$. An independent implementation in the supplement counts trees on prescribed vertex sets by Laplacian cofactors and counts trees using the changed edge by splitting them at that edge. It gives the same table. We make no minimality or infinite-family claim. The local maximum is not global: the complete graph uniquely maximizes $\mu$ at fixed order [2, Corollary 3.6; 4]. Thus starting at $G$, every edge-addition path to $K_{22}$ must initially move downhill.
+
+\textbf{Disclosure.} AI systems assisted with finding the example, drafting the note, and implementing and checking the finite proof. Those checks are not human peer review or proof-assistant verification.
+
+\small
+\begin{thebibliography}{4}\setlength{\itemsep}{0pt}
+\bibitem{CM} B. Cameron and L. Mol, On the mean subtree order of graphs under edge addition, \emph{J. Graph Theory} \textbf{96} (2021), 403--413. \href{https://arxiv.org/abs/1911.05794}{arXiv:1911.05794}.
+\bibitem{CJW} S. Cambie, J. Jooken and S. Wagner, On the extrema of the mean subtree order of graphs. \href{https://arxiv.org/abs/2508.20593v2}{arXiv:2508.20593v2}.
+\bibitem{S} S. Schubr, The Cameron--Mol edge-addition conjecture and order comparisons for random subtrees, LO-2026-0204, ed. 5 (25 Dec 2026). \href{https://doi.org/10.5281/zenodo.25640723}{doi:10.5281/zenodo.25640723}.
+\bibitem{CJLM} J. Chen, X. Jin, Z. Li and H. Ma, Subtree Counts and the Maximum Mean Subtree Order. \href{https://arxiv.org/abs/2609.14355}{arXiv:2609.14355}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Two pieces do not suffice to mirror almost every tetrahedron},pdfsubject={Mathematics preprint},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\disj}{\mathbin{\dot\cup}}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.2em}
+\author{Jaime Nistal}
+\begin{document}
+\begin{center}
+  {\small\scshape Mathematics preprint\par}
+  \vspace{9pt}
+  {\LARGE\bfseries Two pieces do not suffice to mirror\\[3pt]
+  almost every tetrahedron\par}
+  \vspace{7pt}
+  {\small Jaime Nistal \quad 29 December 2026}
+\end{center}
+
+\noindent\textbf{Abstract.}
+For Lebesgue-almost every tetrahedron, no dissection into two finite
+polyhedral pieces can be reassembled into its mirror image using
+rotations and translations. The proof does not assume that the pieces
+are connected or convex. An additive signed area measure on oriented
+affine planes forces the two reversing isometries of a hypothetical
+dissection to be reflections in two planes containing a common axis, outside a null
+family. The extreme faces along this axis then give an obstruction.
+
+\section{Statement and context}
+A direct motion means an orientation-preserving Euclidean isometry.
+For a nondegenerate tetrahedron \(T\subset\R^3\), let \(m(T)\) be the
+least number of polyhedral pieces with connected interiors into which
+\(T\) can be dissected and whose images by direct motions dissect its
+mirror image. The question is independent of the chosen mirror plane.
+Gerling's work, communicated to Gauss in 1844, concerned
+equidecomposability; Jessen's insphere construction gives \(m(T)\le6\)
+\cite[p.~242]{Jessen}. For planar triangles, a two-piece obstruction
+was proved by Skopenkov \cite{Skopenkov}. Our conclusion is about the
+spatial problem.
+
+\begin{theorem}\label{thm:main}
+For Lebesgue-almost every ordered nondegenerate tetrahedron \(T\)
+in \((\R^3)^4\), \(m(T)\ge3\). A two-piece dissection is impossible
+even when each piece is an arbitrary finite polyhedral solid
+without a connectedness requirement.
+\end{theorem}
+
+\noindent
+This answers the explicit existence question in item 2 of Section 6
+of \emph{Forgotten Open Questions} \cite[p.~14]{FAQ}. It does not
+determine the greatest possible value of \(m(T)\), or address
+the higher-dimensional question in that section.
+
+\section{A signed measure on affine planes}
+An oriented plane is represented by \((n,h)\) with \(|n|=1\)
+and equation \(\inner{n}{x}=h\); write its opposite as
+\(\overline{(n,h)}=(-n,-h)\). A finite polyhedral solid \(X\) has
+a finitely supported signed measure \(\mu_X\) on this space:
+each outward boundary patch of area \(A\) in an oriented plane
+\(p\) contributes \(A(\delta_p-\delta_{\bar p})\).
+Refining the boundary of a polyhedral partition proves additivity:
+on an interior interface the outward orientations are opposite,
+and lower-dimensional cells have zero area.
+One may take the closure of the interior of each piece without
+affecting either partition or this measure.
+An isometry \(x\mapsto Lx+t\) acts on these plane identifiers by
+\[
+  (n,h)\longmapsto (Ln,h+\inner{Ln}{t}),
+\]
+and its pushforward acts in the same way on the measure.
+
+If there is a two-piece dissection to a mirror, compose the two
+direct motions with the inverse of the global mirror. There are then
+improper isometries \(F,G\) and a polyhedral partition
+\(T=P\disj Q=F(P)\disj G(Q)\), where the notation allows shared
+boundaries. Set \(H=F^{-1}G\), a proper isometry. Additivity gives
+\begin{equation}\label{eq:measure}
+ (F^{-1})_*\mu_T-\mu_T=H_*\mu_Q-\mu_Q.
+\end{equation}
+
+Write \(A_i,n_i,h_i\), \(i=1,\ldots,4\), for the areas, outward unit
+normals and offsets of the tetrahedron. We may assume that
+\begin{equation}\label{eq:ind}
+ \sum_{i=1}^4 c_iA_i=0,\quad c_i\in\{-2,-1,0,1,2\}
+ \quad\Longrightarrow\quad c_1=c_2=c_3=c_4=0.
+\end{equation}
+Indeed, by equilibrium \(\sum_i A_i n_i=0\),
+the area vector is a nonzero multiple of the vector of signed maximal
+minors of the \(3\times4\) normal matrix. A nonzero combination of
+these minors with fixed coefficients \(c_i\) is not identically zero
+on \((S^2)^4\): choose \(i\) with \(c_i\ne0\), take
+\(n_i=\pm n_j\) for \(j\ne i\), and choose the other two normals
+independent with \(n_j\). Only the \(i,j\) minors can be nonzero,
+and the sign can be chosen to avoid cancellation. Nontrivial analytic
+zero sets have measure zero, and only finitely many \(c\)'s occur.
+
+Throughout, null sets of normal quadruples give null sets of vertex
+quadruples. The outward normals range over the open set of
+\((S^2)^4\) on which their convex hull contains \(0\) in its interior.
+An ordered tetrahedron is determined smoothly by these normals,
+its incenter and its positive inradius: intersect triples of the
+planes at that radius from the incenter. Conversely the normals and
+the incenter data depend smoothly on a nondegenerate ordered
+tetrahedron. These coordinates justify the passage between null sets.
+
+\section{The isometries must share an axis}
+Let \(U\) and \(R\) be the linear parts of \(F^{-1}\) and \(H\).
+If \(R=I\), project \eqref{eq:measure} to unit normals. The right
+side becomes zero. By \eqref{eq:ind}, the contribution of each
+\(A_i\) must vanish at each atom, so \(Un_i=n_i\) for all \(i\).
+This is incompatible with \(\det U=-1\).
+
+Otherwise \(R\) rotates through a nonzero angle \(\theta\) about
+a unit direction \(a\). On pushing \eqref{eq:measure} forward
+under \((n,h)\mapsto\inner{n}{a}\), the right side is again zero.
+Condition \eqref{eq:ind} gives \(\inner{Un_i}{a}=\inner{n_i}{a}\)
+for each \(i\): two signed measures \(\delta_x-\delta_{-x}\)
+are equal only if their scalar parameters are equal, also at zero.
+Hence \(U\) fixes \(a\), and is a reflection on \(a^\perp\).
+Choose an origin on the screw axis of \(H\), so
+\(H(x)=Rx+sa\) for some \(s\in\R\); write \(F^{-1}(x)=Ux+f\).
+Put \(z_i=\inner{n_i}{a}\).
+
+Sum \eqref{eq:measure} on any orbit of \(H\) acting on oriented
+planes. The right side vanishes and \eqref{eq:ind} determines each
+facet's signed contribution separately. If \(p_i=(n_i,h_i)\)
+and \(\bar p_i\) are in distinct orbits, then \(F^{-1}p_i\)
+lies in the orbit of \(p_i\). There is an integer \(k_i\) with
+\begin{equation}\label{eq:orbit}
+  Un_i=R^{k_i}n_i,\qquad
+  \inner{Un_i}{f}=k_i s z_i .
+\end{equation}
+If instead they are in the same orbit, then \(z_i=0\), a power
+of \(R\) sends \(n_i\) to \(-n_i\), and \(h_i=0\)
+(the offset shift is \(k s z_i\)). In particular, this exception
+requires that \(\theta/(2\pi)\) be rational.
+
+\subsection*{Exceptional normal quadruples}
+Work in a local smooth orthonormal frame for \(a^\perp\).
+Write \(\alpha\) for the angle of the reflection line of \(U\),
+and \(\phi_i\) for the projected azimuth of a nonpolar \(n_i\)
+(\(n_i\ne\pm a\)). For a facet obeying \eqref{eq:orbit},
+its azimuth satisfies
+\[
+   \phi_i=\alpha-k_i\theta/2\pmod{\pi}.
+\]
+For fixed rational \(\theta/(2\pi)\) and fixed integer and branch
+choices, the two axis coordinates and one reflection angle,
+together with at most one scalar per facet, parametrize the normals.
+An ordinary nonpolar facet has its height coordinate \(z_i\);
+a facet whose oriented plane shares its opposite's orbit has
+\(z_i=0\) and may use a free azimuth instead; a polar facet uses
+only the choice of sign. The image has dimension at most seven,
+so the countable union is null in the eight-dimensional normal
+space. Here and below the charts can be exhausted by compact sets
+on which the smooth maps are Lipschitz.
+
+We may therefore suppose that \(\theta/(2\pi)\) is irrational,
+so all facets obey \eqref{eq:orbit}. Allowing \(\theta\) as one
+extra scalar still leaves a parameter set of dimension at most
+seven if any facet is polar, any \(z_i=0\), or any two \(z_i\)'s
+are equal. We discard these null families as well.
+
+\subsection*{Nonzero screw displacement is exceptional}
+Multiplying the offset equations in \eqref{eq:orbit} by \(A_i\)
+and summing proves \(s\sum_i A_i k_i z_i=0\).
+If \(s\ne0\), the cofactor area relation makes the following
+determinant vanish. Its \(i\)-th column, after division by
+\(\sqrt{1-z_i^2}\), is
+\begin{equation}\label{eq:det}
+   (\cos\phi_i,\ \sin\phi_i,\ t_i,\ k_i t_i)^{\top},
+   \qquad t_i=z_i/\sqrt{1-z_i^2}.
+\end{equation}
+For fixed axis, reflection angle and rotation angle, this
+determinant is a polynomial in the four \(t_i\)'s. Its
+\(t_it_j\) coefficient, up to sign, is
+\[
+   (k_j-k_i)\sin(\phi_\ell-\phi_m),
+   \qquad \text{where }(\ell,m)\text{ are the complementary labels.}
+\]
+The four integers admit two complementary unequal pairs.
+Indeed, all equal integers would put the normals in one meridian
+plane. A multiplicity pattern \(3+1\) gives two distinct azimuth
+lines in \(a^\perp\), one occupied by only one projected normal,
+contradicting positive-weight equilibrium. Every remaining
+pattern admits the two pairs. Irrationality now makes the
+corresponding coefficient nonzero. Its polynomial zero set in
+the \(t_i\) coordinates is null. Fubini, followed by the same
+local Lipschitz parametrizations and countable unions, gives a
+null set of normal quadruples also for \(s\ne0\).
+
+Thus we may assume \(s=0\). By \eqref{eq:orbit} the vector \(f\)
+is orthogonal to the spanning normals \(Un_i\), so \(f=0\).
+Consequently \(F\) and \(G\) are two distinct reflections in
+planes containing the same axis. In each horizontal plane
+(perpendicular to \(a\)) they preserve distance from the axis,
+and their product is a rotation through an irrational multiple
+of \(2\pi\).
+
+\section{Extreme faces obstruct both reflections}
+Further generic assumptions are that the six edge lengths are
+distinct and that the twelve squared cosines of angles between
+incident edge rays are distinct. These are polynomial
+nonequalities after clearing denominators. They hold, for
+example, at the ordered vertices
+\[
+  (0,0,0),\quad (3,1,1),\quad (1,5,2),\quad (2,1,6),
+\]
+and thus their failures are null. Each vertex tangent cone has
+three extreme rays. The angle condition implies that no
+nonidentity orthogonal map preserves the cone at a vertex and
+that cones at different vertices are not isometric.
+
+The maximum and minimum faces for height \(\inner{a}{x}\)
+are each a vertex or edge: a triangular face would require
+\(z_i=\pm1\), already excluded. We use the fact that every
+\(x\in T\) must be sent into \(T\) by at least one of the
+two candidate reflections.
+
+\paragraph{A singleton extreme.}
+If the extreme face is a vertex \(v\), at least one reflection
+fixes \(v\), since both preserve height. If \(v\) is off the
+axis, only one fixes it. The other sends a whole neighborhood
+of \(v\) outside \(T\), so only the fixing reflection can be
+used near \(v\). Its image of the tangent cone is contained
+in the cone, and involutivity gives equality. This contradicts
+the angle condition. Thus any singleton extreme lies on the
+axis. There cannot be two such extremes: their connecting edge
+would run along the axis, making the two incident facet
+height coordinates zero.
+
+\paragraph{An edge extreme.}
+Let the extreme face be an edge \(e\). At least one of the
+reflections preserves the line of \(e\): a different image of
+the line can intersect it in at most one point. Both cannot
+preserve this line, since their product on its height plane is
+an irrational rotation. The line-preserving reflection \(J\)
+must send all but at most one point of \(e\) into \(e\); hence
+\(J(e)=e\) by continuity and equal lengths.
+At a relative interior point \(x\) of \(e\) not mapped into
+\(e\) by the other reflection, \(J\) must work throughout a
+neighborhood in \(T\). The dihedral tangent wedges at \(x\)
+and \(Jx\) are the same, and the linear part of \(J\) takes
+this wedge into itself. It is an involution, so it preserves
+the wedge and permutes its two facet normals. These have
+distinct \(z_i\)'s, so both normals are fixed individually.
+The mirror plane therefore is perpendicular to \(e\);
+since \(J(e)=e\), it is precisely the perpendicular bisector.
+
+\paragraph{Completing the cases.}
+If one extreme is a vertex and the other an edge, the former
+lies on the common axis and hence in that edge's perpendicular
+bisector. This would give two equal edge lengths.
+
+If both extremes are edges \(e,e'\), they are opposite and
+nonparallel. Their perpendicular bisectors are therefore the
+two different mirror planes. The reflection in the bisector
+of \(e'\) cannot fix an endpoint of \(e\) (equal edge lengths),
+and cannot send it to the other endpoint of \(e\) (it would
+be the reflection in the bisector of \(e\)). Since the
+endpoints of \(e\) have equal distance to the axis, strict
+convexity of squared distance along the horizontal segment
+shows that they are the only points of \(e\) at that distance.
+Therefore near either endpoint only the reflection in the
+bisector of \(e\) can work. It swaps the two endpoints, so
+the two induced tangent-cone inclusions, one in each direction,
+make their cones isometric. This also is impossible.
+
+All extreme-face configurations have been excluded. A one-piece
+dissection would in particular give an improper self-isometry,
+already incompatible with the generic cone conditions. This
+proves Theorem~\ref{thm:main}.
+
+
+\paragraph{An exact two-piece exception.}
+Take \(A=(-1,0,0)\), \(B=(2,0,0)\), \(C=(0,1,0)\),
+\(D=(0,0,2)\) and \(M=(0,0,0)\).
+The plane \(x=0\) cuts the tetrahedron into \(AMCD\) and \(BMCD\).
+The reflections \((x,y,z)\mapsto(-y,-x,z)\) and
+\((x,y,z)\mapsto(z,y,x)\) preserve the respective pieces, so composing
+each with a fixed global mirror gives a direct two-piece dissection
+to the mirror. The unique squared edge lengths \(AB^2=9\),
+\(AC^2=2\), and \(BD^2=8\) force every self-isometry of the
+whole tetrahedron to fix all four vertices. Thus \(m(T)=2\).
+
+\smallskip
+\noindent\textbf{Scope of the literature check.}
+Na's nearby results concern planar polygon self-rearrangements
+\cite{NaA,NaB}. Their registered abstracts were inspected; the full
+texts and any appendices were not available in the priority check.
+Targeted searches through 29 December 2026 found no directly
+matching result. This is not a first-resolution claim.
+
+\enlargethispage{4.0\baselineskip}
+\par\smallskip\noindent\textit{AI disclosure.} Proof development, drafting, and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{FAQ} F.~Alderliefste (coord.),
+  \emph{Forgotten Open Questions from Classical Works of Mathematics}
+  (Christmas 2026), Section~6, p.~14, item~2.
+  \href{https://hexagonmath.org/pdf/2612.07480v1\#page=14}{Source booklet}.
+\bibitem{Jessen} B.~Jessen, \emph{The algebra of polyhedra and the
+ Dehn--Sydler theorem}, Math.\ Scand.\ \textbf{22} (1968), 241--256.
+ \href{https://doi.org/10.7146/math.scand.a-10888}{DOI: 10.7146/math.scand.a-10888}.
+\bibitem{Skopenkov} M.~Skopenkov, \emph{Packing a cake into a box},
+ Amer.\ Math.\ Monthly \textbf{118} (2011), 424--433.
+ \href{https://doi.org/10.4169/amer.math.monthly.118.05.424}{DOI: 10.4169/amer.math.monthly.118.05.424};
+ \href{https://arxiv.org/abs/1003.2101}{arXiv:1003.2101}.
+\bibitem{NaA} S.~Na, \emph{Two-piece self-rearrangements of triangles and of polygons in general position}, preprint, 5 October 2026.
+ \href{https://doi.org/10.5281/zenodo.23145323}{DOI: 10.5281/zenodo.23145323}.
+\bibitem{NaB} S.~Na, \emph{Two-piece self-rearrangements of convex polygons: decision theorems}, preprint, 5 October 2026.
+ \href{https://doi.org/10.5281/zenodo.23152943}{DOI: 10.5281/zenodo.23152943}.
+\end{thebibliography}
+\end{document}

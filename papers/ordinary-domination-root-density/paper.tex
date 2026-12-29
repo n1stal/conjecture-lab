@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\title{Diameter six is sharp for domination-root density in trees}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Beaton and Brown asked whether the real zeros of the ordinary domination polynomials of trees are dense in the nonpositive real axis. We answer affirmatively for trees of every fixed diameter $d\ge6$. For each of these diameters the complex zeros are also dense in the entire plane. Both thresholds are sharp: all trees of diameter at most five have no zero in $0<|z|\le1/10$.
+\end{abstract}
+
+A subset of vertices of a graph $G$ is dominating if each vertex belongs to the subset or has a neighbor in it. The \emph{ordinary domination polynomial} $D(G,z)$ counts such subsets with weight $z^{|S|}$. In particular, a selected vertex need not itself have a selected neighbor. Brown and Tufts proved complex-root density for unrestricted graphs \cite{BT}. Beaton and Brown proved real-root density in $(-\infty,0]$ for unrestricted graphs and asked whether it already holds for trees \cite[Section 3]{BB}. A complex root approaching the real axis need not itself be real, so the two density assertions for trees are proved separately below.
+
+\begin{theorem}\label{main}
+For every integer $d\ge6$, the union of the zero sets of $D(T,z)$ over all trees $T$ of diameter exactly $d$ is dense in $\C$. The union of their actual real zeros is dense in $(-\infty,0]$ and has no points outside that ray. No tree of diameter at most five has a zero in $0<|z|\le1/10$.
+\end{theorem}
+
+\section{Rooted states}
+We use the standard approach of splitting at a small boundary; see Kotek et al.~\cite{KPS}. The special identities needed here follow directly by conditioning on the roots.
+Use $(A,B,C)$ for the generating polynomials of selections dominating all nonroot vertices, with the root respectively selected, absent but dominated internally, and absent and not dominated. From the states of the children,
+\begin{equation}\label{states}
+ A=z\prod_i(A_i+B_i+C_i),\quad
+ B=\prod_i(A_i+B_i)-\prod_i B_i,\quad C=\prod_i B_i.
+\end{equation}
+The first identity permits a child root to be dominated by its parent; for the second there must be a selected child and no child requiring external domination; the third requires all child roots absent and internally dominated. For a leaf the states are $(z,0,1)$, and for a tree with no external parent the polynomial is $A+B$. When an edge joins two disjoint rooted trees at their roots, the resulting polynomial is
+\begin{equation}\label{edge}
+ (A+B)(A'+B')+AC'+CA'.
+\end{equation}
+Indeed, an internally undominated root must be paired with a selected root across the edge.
+
+For $s\ge1$ put $a(z)=1+1/z$ and $f_s(z)=1+za(z)^s$. A rooted star with $s$ leaves has states $(z(1+z)^s,z^s,0)$ and polynomial $z^s f_s(z)$. A root with no direct leaf children but with a list of child stars of leaf counts $s_i\ge1$ has states
+\begin{equation}\label{branch}
+ M(zp,p-1,1),\qquad M=z^{\sum_i s_i},\quad p=\prod_i f_{s_i}(z).
+\end{equation}
+Empty products are allowed, giving the leaf states. If instead it also has $\ell\ge1$ direct leaves, its states are $Mp\cdot(z(1+z)^\ell,z^\ell,0)$. These formulas follow directly from \eqref{states}. Two halves of type \eqref{branch} joined at their roots have domination polynomial $MM'$ times
+\begin{equation}\label{F}
+ F_z(p,q)=1-p-q+(1+z)^2pq.
+\end{equation}
+
+Call the member of \eqref{branch} with $k\ge1$ child stars of the same size $s\ge1$ a branch of type $(s,k)$. Its state sum $U=A+B+C$ and ratio $\alpha=(A+B)/U$ are
+\[
+ U=(1+z)(z^s f_s(z))^k,\qquad
+ \alpha_{s,k}(z)=1-\frac1{(1+z) f_s(z)^k}.
+\]
+If a new hub has two direct leaves and $m,n$ branches of two selected types, its domination polynomial is
+\begin{equation}\label{hub}
+ z\prod_i U_i\big[(1+z)^2+z\,\alpha_1(z)^m\alpha_2(z)^n\big].
+\end{equation}
+When the hub is selected both leaves are optional; when it is absent they must both be selected, leaving every branch internally dominated. If $m,n\ge1$, the tree has diameter exactly six.
+
+We use the following common observation. Each $\alpha_{s,k}$ has a simple pole at $z=-1$, because $f_s(-1)=1$. For any two of these rational functions and any $r>0$, the rational function $\alpha_1'/\alpha_1+r\alpha_2'/\alpha_2$ is not identically zero: its residue at $-1$ is $-1-r$. Thus local logarithms of the two functions cannot have a constant such combination, even on a real open interval where both functions are real and nonzero and the logarithms are taken of their absolute values.
+
+\section{Actual real roots at diameter six}
+We write $z=-t$, $t>0$. First fix $1<t_1<t_2$ in either $(1,2)$ or $(2,\infty)$. Put $\lambda_i=1-1/t_i$, and for large $s$ set
+\[
+ k_s=\left\lfloor (\lambda_1\lambda_2)^{-s/2}\right\rfloor,
+ \qquad p_s(t)=f_s(-t)^{k_s}.
+\]
+Then $p_s(t_1)\to1$ and $p_s(t_2)\to0$. Indeed $f_s(-t_i)=1-t_i\lambda_i^s\in(0,1)$ eventually, and the products $k_st_i\lambda_i^s$ tend respectively to $0$ and $\infty$. The bounds $1-(1-u)^k\le ku$ and $(1-u)^k\le e^{-ku}$ give the two limits.
+
+For $t_2<2$ take both halves of type $(s,k_s)$ and use \eqref{F} with $p=q=p_s(t)$. The limiting sign at $t_1$ is negative since $(1-t_1)^2-1<0$, and the limit at $t_2$ is $1$. For $t_1>2$ use on the other side just one star with one leaf, so $q=f_1(-t)=2-t$; the two limits are $q(t_1)((1-t_1)^2-1)<0$ and $1-q(t_2)>0$. The monomial factors in \eqref{F} never vanish on these intervals, and the intermediate value theorem gives actual real zeros. Both halves have height two and the joined tree has diameter five. To reach diameter six, take a support vertex of a depth-two leaf on one side and attach a fresh $K_2$ by a bridge to one of its vertices. The old support has eccentricity four. Each endpoint of the bridge has a private leaf on its own side, so a selection dominating that leaf already dominates the endpoint without help across the bridge. Therefore the bridge preserves the product of the two domination polynomials and the new diameter is six.
+
+Now fix $0<t_0<1$ outside $\tau=(3-\sqrt5)/2$. For the first type take $s=1$ and $k$ large enough that $\alpha_1(-t_0)\in(0,1)$, using $f_1(-t_0)=2-t_0>1$. For the second type use $s=2$; here $f_2(-t)=3-t-1/t$. If $t_0<\tau$ take $k=1$, giving $\alpha_2(-t_0)>1$; if $t_0>\tau$ take $k$ sufficiently large, giving $\alpha_2(-t_0)<-1$ since $0<f_2(-t_0)<1$. Shrink to a real interval around $t_0$ where both denominators are nonzero and $0<|\alpha_1(-t)|<1<|\alpha_2(-t)|$.
+
+On this interval
+\[
+ r(t)=-\frac{\log|\alpha_1(-t)|}{\log|\alpha_2(-t)|}
+\]
+is positive and cannot be constant on any open subinterval, by the observation following \eqref{hub}. Choose two arbitrarily close endpoints with different values of $r(t)$ and positive integers $m,n$ with $n/m$ strictly between them. The combination $m\log|\alpha_1(-t)|+n\log|\alpha_2(-t)|$ then has opposite signs at the two endpoints. Multiply $m,n$ by a sufficiently large common even integer. The opposite signs persist after subtracting the finite value $\log((1-t)^2/t)$ at either endpoint. At some interior point this difference vanishes. The even exponents ensure $\alpha_1(-t)^m\alpha_2(-t)^n=(1-t)^2/t$, which is precisely the zero condition of \eqref{hub}. The finitely many omitted points are covered by closure; $0$ itself is a root and every positive argument has positive polynomial value.
+
+\section{Complex roots at diameter six}
+Consider points $z\in\C\setminus\{0,-1\}$ where $a(z)$ and every $f_s(z)$ are nonzero with arguments irrational multiples of $\pi$. These points form a dense set. The nonconstant holomorphic functions $a,f_s$ on this domain (use $f_s(z)=z+s+1+O(1/z)$ at infinity) have relatively closed, nowhere-dense preimages of each closed ray of rational-$\pi$ argument by the open mapping theorem. Baire's theorem allows these countably many preimages, including the zeros, to be removed.
+
+Fix such a point $z_0$. Since the phases of $a(z_0)^s$ are dense, choose $s\ge1$ with $\operatorname{Re}(z_0a(z_0)^s)>0$, so $|f_s(z_0)|>1$. The numbers
+\[
+ e_k=\big[(1+z_0) f_s(z_0)^k\big]^{-1}
+\]
+tend to zero in modulus and have dense phases, even if an initial segment is removed. Choose large $k,j$ with $\operatorname{Re} e_k\ge |e_k|/2$ and $\operatorname{Re}e_j\le-|e_j|/2$. For sufficiently large choices, $|1-e_k|^2=1-2\operatorname{Re}e_k+|e_k|^2<1$ and $|1-e_j|>1$. Thus the resulting $\alpha_1,\alpha_2$ satisfy $0<|\alpha_1(z_0)|<1<|\alpha_2(z_0)|$.
+
+Take local holomorphic logarithms $L_1,L_2,L_c$ of $\alpha_1,\alpha_2,c(z)=-(1+z)^2/z$ in a disk about $z_0$ that avoids all zeros and poles of those functions and the $U_i$. Set $r=-\operatorname{Re}L_1(z_0)/\operatorname{Re}L_2(z_0)>0$ and $i\eta=L_1(z_0)+rL_2(z_0)$. As $m$ tends to infinity, choose $n=\lfloor mr\rfloor$ and an integer $\ell$ nearest $m\eta/(2\pi)$. Then
+\[
+ L_1+(n/m)L_2-(L_c+2\pi i\ell)/m
+ \ \,\longrightarrow\,\ L_1+rL_2-i\eta
+\]
+uniformly on compact subdisks. The limit vanishes at $z_0$ and is not constant by the observation following \eqref{hub}. On arbitrarily small circles about $z_0$ the limit is nonzero on the boundary; Rouch\'e's theorem gives zeros of the approximants inside. Exponentiating their equations gives $\alpha_1^m\alpha_2^n=c$, precisely the root condition in \eqref{hub}. We obtain roots arbitrarily close to each $z_0$ of a dense set using only diameter-six trees.
+
+\section{Sharpness and exact larger diameters}
+In the punctured disk $0<|z|\le1/10$ we have $|1+z|\ge9/10$, $|a(z)|\ge9$ and
+\[
+ |f_1|=|2+z|\ge19/10,\qquad
+ |f_s|\ge |1+z|\,|a(z)|^{s-1}-1\ge71/10\quad(s\ge2).
+\]
+Any nonsingleton tree of diameter at most five splits into two rooted halves of height at most two: use the central edge when there are two centers, and an edge incident to the center otherwise. Thus each half is of the form already treated, with or without direct leaves, and each product of its $f_s$ factors is either empty or has modulus at least $19/10$. A singleton has no nonzero root.
+
+If both halves have direct leaves, $C=C'=0$ and \eqref{edge} gives a product of two nonzero polynomials at these $z$ (each factors into monomials and $f_s$ factors). With direct leaves on just one side, say $\ell\ge1$ on the first, the polynomial, up to nonzero factors, is $(1+z)f_\ell q-1$, by \eqref{edge}. It cannot vanish since $|(1+z)f_\ell q|\ge171/100$. If neither side has direct leaves, use \eqref{F}. For $p=1$ or $q=1$ it equals the other factor times $z(2+z)$, nonzero. Otherwise
+\[
+ \frac{F_z(p,q)}{pq}=(1+z)^2-1+(1-1/p)(1-1/q).
+\]
+The first term has modulus at most $21/100$, the second at least $(9/19)^2>21/100$. This proves the claimed exclusion for both root types.
+
+Finally, in any diameter-six tree take the support of an endpoint of a diametral path: its eccentricity is five. Join it by a bridge to the root of a fresh rooted tree of height $d-6$ for $d>6$, chosen as a path from the root with a private leaf also at the root if necessary. The two attachment vertices have private leaves so the old polynomial remains a factor, and the new diameter is exactly $d$. This proves Theorem~\ref{main}.
+
+\paragraph{Disclosure.}
+AI systems assisted with finding the constructions, writing and checking the proofs, and running verification code. These checks are not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{3}
+\bibitem{BB} I. Beaton and J. I. Brown, On the real roots of domination polynomials, \emph{Contributions to Discrete Mathematics} \textbf{16}(3) (2021), 175--182. \href{https://doi.org/10.55016/ojs/cdm.v16i3.72075}{doi:10.55016/ojs/cdm.v16i3.72075}.
+\bibitem{BT} J. I. Brown and J. Tufts, On the roots of domination polynomials, \emph{Graphs and Combinatorics} \textbf{30}(3) (2014), 527--547. \href{https://doi.org/10.1007/s00373-013-1306-z}{doi:10.1007/s00373-013-1306-z}.
+\bibitem{KPS} T. Kotek, J. Preen, F. Simon, P. Tittmann and M. Trinks, Recurrence relations and splitting formulas for the domination polynomial, \emph{Electron. J. Combin.} \textbf{19}(3) (2012), \#P47. \href{https://doi.org/10.37236/2475}{doi:10.37236/2475}.
+\end{thebibliography}
+\end{document}

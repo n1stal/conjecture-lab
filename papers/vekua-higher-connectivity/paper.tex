@@ -1,0 +1,248 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Vekua domains in every higher connectivity},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\newcommand{\supp}{\operatorname{supp}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\begin{document}
+
+\title[Vekua domains in every higher connectivity]{Vekua domains in every higher connectivity}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{abstract}
+For each \(N\geq5\) we construct a bounded planar domain with exactly \(N\) real-analytic Jordan boundary components carrying a nonconstant harmonic function with separately constant Dirichlet and nonzero constant Neumann data on every component. The construction extends Zixuan He's four-connected example: a regular polygon of small holes and a central hole reduce all conformal periods to one real scalar. The period is closed at an explicit nondegenerate balance.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+
+For a bounded planar domain \(\Omega\), the Vekua problem asks for a real nonconstant harmonic \(u\) such that, on each boundary component \(\Gamma\), both \(u|_\Gamma\) and its outward normal derivative \(\partial_\nu u|_\Gamma\) are constant. The constants may vary with the component, and their signs are not prescribed. This is the harmonic branch of the problem in \cite[Section 5, pp.\ 30--32]{KSV}, discussed as problem (V) in \cite[Section 5.2]{BK} and recorded as AIM problem 702 \cite{AIM}.
+
+\begin{theorem}
+For every integer \(N\geq5\) there is a bounded connected open set \(\Omega\subset\mathbb C\) with exactly \(N\) disjoint real-analytic Jordan boundary components and a real harmonic \(u\) on a neighborhood of \(\overline\Omega\) such that \(u\) and \(\partial_\nu u\) are constant on each boundary component, with every normal derivative nonzero. The outer boundary values can be normalized to \(u=0\) and \(\partial_\nu u=1\).
+\end{theorem}
+
+He \cite{He} already constructed a four-connected example, disproving the general nonexistence conjecture. His proof uses a reflected logarithmic potential, a holomorphic correction of the logarithmic speed, one real conformal period, and a short-detour injectivity argument. We use that construction, replacing the pair of satellite holes by a regular polygon and solving the revised balance explicitly. He's \S3 leaves existence at all higher connectivities open. The proof below also works for \(N=4\), which is included only to explain the common mechanism. The disk is excluded by the maximum principle at \(N=1\); annuli give existence at \(N=2\). The three-connected case is separately excluded in Colbrook's preprint \cite{Colbrook}. The complete list of possible connectivities is therefore \(N=2\) and \(N\geq4\); this does not classify the shapes of all such domains. The enclosing free boundary distinguishes the setting from stationary exterior hollow vortices \cite{CWW}.
+
+\section{A Fourier correction on a perforated disk}
+
+Set \(m=N-2\), fix \(r=1/10\), and put \(x=r^m\) and
+\(\omega=e^{2\pi\ii/m}\). Let \(J=\{*,0,\ldots,m-1\}\), with centers
+\[
+a_*=0,\qquad a_j=r\omega^j\quad(0\leq j<m).
+\]
+For \(0<\rho\) small let \(D_\rho\) be the open unit disk with the \(m+1\) disjoint closed disks \(\overline{B(a_j,\rho)}\) removed. Each estimate below is for fixed \(m\); the permitted small radius can depend on \(m\). On the inner boundary centered at \(a_j\) use the coordinate \(w=a_j+\rho\xi\), \(|\xi|=1\). For \(k\geq1\) write
+\[
+ P_{jk}(w)=\left(\frac{\rho}{w-a_j}\right)^k,\qquad
+ P_{jk}^{*}(w)=\left(\frac{\rho w}{1-\overline a_jw}\right)^k.
+\]
+For an array \(Z=(Z_{jk})\) define the real-linear layer operator
+\[
+ \mathcal L_\rho(Z)=\sum_{j\in J}\sum_{k\geq1}
+       \bigl(Z_{jk}P_{jk}-\overline{Z_{jk}}P_{jk}^{*}\bigr).
+\]
+The real part of this function vanishes on the outer circle, since
+\(P_{jk}^{*}=\overline{P_{jk}}\) there. On arrays use
+\(\|Z\|_R=\sum_{j,k}|Z_{jk}|R^k\) for \(R>1\).
+These series are holomorphic on \(D_\rho\) and on collars of its boundary: at a given hole the local principal series converges for
+\(|\xi|>1/R\), and every other term extends through the entire small disk.
+The reflected poles lie outside the closed unit disk.
+
+For a real boundary trace on each hole, let \(\Pi\) retain twice its strictly positive Fourier coefficients in the \(\xi\) variable. This determines the whole nonconstant trace, since the negative coefficients are conjugates. The local principal term contributes \(Z\mapsto \overline Z\) to \(\Pi\Ree\mathcal L_\rho\). In fact
+\begin{equation}
+ \Pi\Ree\mathcal L_\rho=\mathcal C+E_\rho,\qquad
+ \mathcal C Z=\overline Z,\qquad
+ \|E_\rho\|_{R\to R}=O(\rho^2), \label{eq:layers}
+\end{equation}
+and the right side is real-analytic in \(\rho\) down to \(\rho=0\).
+Here and below this parameter analyticity concerns the scaled boundary coordinates, not a varying-domain function space.
+
+To verify \eqref{eq:layers}, consider the nonlocal principal kernels and all reflected kernels at \(w=a_j+\rho\xi\). For \(|\xi|\le 2R\) and \(|\rho|\) small enough their denominators stay uniformly away from zero. The first \(\xi\)-derivative of a kernel of order \(k\) is bounded by \(k C^k|\rho|^{k+1}\) for a fixed \(C\), because differentiating in \(\xi\) supplies one extra factor of \(\rho\). Subtracting the value at \(\xi=0\) bounds the nonconstant analytic part of each such kernel by \(2R k C^k|\rho|^{k+1}\). If \(F(\xi)=\sum_{k\ge0}f_k\xi^k\) is analytic on this disk, the norm of the strictly positive coefficients of \(F-F(0)\) at radius \(R\) is at most \(\sup_{|\xi|=2R}|F(\xi)-F(0)|\), by the Cauchy estimate and \(\sum_{k\ge1}2^{-k}=1\). For \(\Ree F\) the operator \(\Pi\) gives just those coefficients. Summing the estimates with the input norm gives \eqref{eq:layers}. The geometric expansions of the denominators and these bounds converge in operator norm for sufficiently small complex \(\rho\) before taking real parts and conjugations. Thus the Fourier operator is real-analytic for real \(\rho\). Its inverse is real-analytic by the convergent Neumann series after composition with \(\mathcal C\).
+
+\section{The harmonic potential and boundary speed}
+
+Take the real charges \(c_*=B\) and \(c_j=1\) for the satellite holes, with \(B\) close to a strictly negative value to be chosen. The disk Blaschke factor \(b_a(w)=(w-a)/(1-\overline a w)\) has modulus one on the unit circle. Use \eqref{eq:layers} with \(R=4\) to find a unique array \(A\) in that space such that
+\begin{equation}
+ v(w)=\sum_{j\in J} c_j\log |b_{a_j}(w)|+\Ree\mathcal L_\rho(A)(w) \label{eq:v}
+\end{equation}
+has constant trace on each inner circle. The outer value is zero. In applying \(\Pi\) the constant \(c_j\log|\rho|\) on hole \(j\) drops out. The remaining logarithms in its scaled coordinate come from nonvanishing analytic factors. Taylor expansions hence give real-analytic right sides in \((\rho,B)\) at \(\rho=0\), in the \(R=4\) norm. Both \(v\) and its complex gradient
+\[
+ q_\rho=2\partial_w v=\sum_j c_j\, b_{a_j}'/b_{a_j}
+              +\bigl(\mathcal L_\rho(A)\bigr)'
+\]
+extend across the boundary circles. Write \(q_0=\sum_j c_j b'_{a_j}/b_{a_j}\), and let \(L_j\) denote the regular constant in the expansion
+\(q_0(w)=c_j/(w-a_j)+L_j+O(w-a_j)\).
+The nonconstant part of the logarithmic background on hole \(j\) is
+\(\Ree(\rho L_j\xi)+O(\rho^2)\). By \eqref{eq:layers},
+\[
+ A_{j1}=-\rho\overline L_j+O(\rho^2),\qquad A_{j,k\ge2}=O(\rho^2)
+\]
+in the weighted array norm. On fixed compact collections away from the centers and reflected poles, \(q_\rho-q_0=O(\rho^2)\).
+On the local circle, in the two-sided Laurent norm
+\(\sum_{\ell\in\mathbb Z}|f_\ell|2^{|\ell|}\), one instead has
+\begin{equation}
+ \rho\xi\, q_\rho(a_j+\rho\xi)
+ =c_j+\rho\bigl(L_j\xi+\overline L_j\xi^{-1}\bigr)+O(\rho^2).
+ \label{eq:qscaled}
+\end{equation}
+Indeed, the local differentiated layer adds \(-\sum_{k\ge1}k A_{jk}\xi^{-k}\) after multiplication by \(\rho\xi\); the \(R=4\) bound controls this derivative in the radius-2 Laurent norm since \(k2^k\le C\,4^k\). The nonlocal terms use the same fixed collars as in \eqref{eq:layers}.
+
+The inner gradients do not vanish for small positive \(\rho\). The rescaled logarithmic speeds extend real-analytically in \((\rho,B)\) across zero in this Laurent norm: apply the analytic power series for \(\log(1+\eta)\) near the nonzero \(c_j\) in \eqref{eq:qscaled}, and take real parts. As the first variation in \eqref{eq:qscaled} is real on \(\T\), the expansion on each hole is
+\begin{equation}
+ \log|\rho q_\rho|
+ =\log|c_j|+\frac{\rho}{c_j}
+     \bigl(L_j\xi+\overline L_j\xi^{-1}\bigr)+O(\rho^2).
+ \label{eq:innerlog}
+\end{equation}
+
+The limiting outer speed, denoted \(|q_0|\) on \(\T\), is strictly positive in a neighborhood of the \(B\) used below. This follows from the factorization in \eqref{eq:outer} below; it also gives a fixed zero-free collar of the outer circle for \(q_0\) and for \(q_\rho\) after shrinking the parameter range. Let \(H_{\rm out,\rho}\) be the holomorphic Schwarz extension in \(\D\) with real part \(\log|q_\rho|\) on \(\T\), normalized by \(\Imm H_{\rm out,\rho}(0)=0\). It extends through a fixed collar. To see parameter dependence and its order, extend the logarithm of \(q_\rho/q_0=1+O(\rho^2)\) using its convergent series on that collar and take boundary real parts. The outer Schwarz extension uses the mean and twice the positive Fourier coefficients, so \(H_{\rm out,\rho}=H_{\rm out,0}+O(\rho^2)\) holomorphically on a fixed disk strictly larger than \(\D\), with real-analytic parameter dependence.
+
+Now use \eqref{eq:layers} with \(R=2\) to solve for \(C\) so that
+\begin{equation}
+ H=H_{\rm out,\rho}+\mathcal L_\rho(C)
+ \quad\text{has}\quad
+ \Ree H-\log|\rho q_\rho|\text{ constant on each inner circle}.
+ \label{eq:H}
+\end{equation}
+We match only nonconstant coefficients. There is no prescribed relation between the mean speeds of distinct holes. Put \(D_j=H_{\rm out,0}'(a_j)\). From \eqref{eq:innerlog} and the outer expansion,
+\begin{equation}
+ C_{j1}=\rho(2\overline L_j/c_j-\overline D_j)+O(\rho^2),
+ \qquad C_{j,k\ge2}=O(\rho^2).
+ \label{eq:Cfirst}
+\end{equation}
+The factor \(2\) in the \(L_j\) term comes from twice the positive Fourier coefficient of the logarithmic speed.
+
+\section{All periods reduce to one real equation}
+
+Uniqueness of each Fourier solution in \eqref{eq:layers}, rotation of the local coordinates, and conjugation symmetry give
+\begin{equation*}
+ v(\omega w)=v(w),\quad v(\overline w)=v(w),\qquad
+ H(\omega w)=H(w),\quad H(\overline w)=\overline{H(w)}.
+\end{equation*}
+For the layers, rotation relabels satellite centers and multiplies corresponding principal and reflected local kernels by opposite unit phases \(\omega^{-k}\) and \(\omega^k\); thus it preserves the correction class. Conjugation relabels \(j\) by \(-j\bmod m\) and conjugates coefficients. The log-speed data inherit these symmetries from \(v\), and the normalization of \(H_{\rm out,\rho}\) preserves them.
+
+Let \(\delta>0\) be fixed smaller than a quarter of both the center separation and the distance from the centers to \(\T\). The periods around the holes, divided by \(2\pi\ii\), are
+\[
+ \mathcal R_j(\rho,B)=\frac{1}{2\pi\ii}
+   \int_{|w-a_j|=\delta}e^{H(w)}\,dw ,
+\]
+where the contours are counterclockwise. Then \(\mathcal R_*=0\) and
+\(\mathcal R_j=\omega^j\mathcal R_0\) by rotation. The period \(\mathcal R_0\) for the hole at \(r\) is real by conjugation. We solve only \(\mathcal R_0=0\).
+On its fixed contour the terms in \(H-H_{\rm out,\rho}\) first occur at order \(\rho^2\); at that order the only singularity inside the contour is the principal \(k=1\) term at \(r\). Terms with \(k\ge2\) are \(O(\rho^4)\) there by \eqref{eq:Cfirst}. Holomorphic terms, including \(H_{\rm out,\rho}\) and reflected terms, do not contribute to the leading residue. Expanding the exponential thus gives
+\begin{equation}
+ \frac{\mathcal R_0(\rho,B)}{\rho^2}\quad
+ \text{real-analytic through zero, with value}\quad
+ e^{H_{\rm out,0}(r)}(2L_0-D_0)\ \text{at zero}. \label{eq:period}
+\end{equation}
+Here \(L_0,D_0\) are real, and the satellite charge is \(1\).
+
+\section{The explicit polygon balance}
+
+Multiplying the satellite Blaschke factors and differentiating yields
+\[
+ q_0(w)=\frac{B}{w}+
+        \frac{m w^{m-1}}{w^m-x}+
+        \frac{m xw^{m-1}}{1-xw^m}.
+\]
+On \(|w|=1\) this gives
+\begin{equation}
+ w q_0(w) = B+\frac{m(1-x^2)}{|1-xw^m|^2}
+          = K\,\frac{|1-sw^m|^2}{|1-xw^m|^2}, \label{eq:outer}
+\end{equation}
+where the coefficient identities are \(Ks=Bx\) and
+\(K(1+s^2)=B(1+x^2)+m(1-x^2)\).
+Put
+\[
+ t=\frac{m-1}{m+1},\qquad
+ s_0=-t x,\qquad
+ B_0=-\frac{(m-1)(1-x^2)}{2(1+t x^2)},\qquad K_0=\frac{B_0 x}{s_0}.
+\]
+Then \(-1<s_0<0\), \(B_0<0<K_0\), and both coefficient identities hold. In fact, if \(T(s)=x/s+xs-1-x^2\), then the two identities reduce to
+\(BT(s)=m(1-x^2)\) and \(K=Bx/s\). At \(s_0\),
+\[
+ T(s_0)=-(1+t)(1/t+x^2),\qquad
+ \frac{mt}{1+t}=\frac{m-1}{2}.
+\]
+Since \(T'(s)=x(1-s^{-2})<0\) there, \(s=s(B)\) is real-analytic near \(B_0\) and \(s'=-T/(B T')>0\). For this neighborhood, \(K>0\), \(|s|<1\), and \eqref{eq:outer} is the promised positive outer speed. Its holomorphic logarithmic extension, normalized at the origin, is
+\[
+ H_{\rm out,0}(w)=\log K+2\log(1-sw^m)-2\log(1-xw^m).
+\]
+The logs with argument \(1\) at the origin use that branch. At \(r\), expanding the simple pole of \(m w^{m-1}/(w^m-x)\) gives regular part \((m-1)/(2r)\). Therefore
+\begin{align*}
+ L_0 &= \frac{B}{r}+\frac{m-1}{2r}+\frac{m x r^{m-1}}{1-x^2},\\
+ D_0 &= -\frac{2m s r^{m-1}}{1-sx}+\frac{2m x r^{m-1}}{1-x^2},\\
+ 2L_0-D_0 &= \frac{2}{r}\left(B+\frac{m-1}{2}
+                                        +\frac{m s x}{1-sx}\right).
+\end{align*}
+At \(B=B_0\), the bracket vanishes because
+\(B_0+(m-1)/2=m t x^2/(1+t x^2)\). Its derivative with respect to \(B\) is
+\(1+m x s'(B)/(1-sx)^2>1\). The positive multiplier in
+\eqref{eq:period} now gives a simple real zero. The real-analytic implicit function theorem produces \(B(\rho)\to B_0\) with
+\(\mathcal R_0(\rho,B(\rho))=0\) for sufficiently small positive \(\rho\). All conformal periods vanish for these parameters.
+
+\section{Injectivity and the physical boundary conditions}
+
+For such \(\rho>0\), let
+\(\Phi\) be the single-valued primitive of \(e^H\) on \(D_\rho\). The hole contours generate all periods, so \(\Phi\) is well defined, and it extends holomorphically across the boundary collars. Its derivative never vanishes. It is also uniformly close to a positive constant on \(\overline{D_\rho}\): from \eqref{eq:Cfirst} and \(|P_{jk}|\leq1\) there, the layer tends uniformly to zero. The outer Schwarz extension converges uniformly to \(H_{\rm out,0}\) at \(B_0\). Since \(0<x\le1/100\) and \(t<1\),
+\[
+ \left|\frac{1+t x w^m}{1-xw^m}-1\right|
+ \leq\frac{(1+t)x}{1-x}<\frac{2}{99}\qquad(|w|\le1).
+\]
+Its square differs from \(1\) by less than \(1/20\); hence, after decreasing \(\rho\),
+\(\sup_{\overline{D_\rho}}|\Phi'-K_0|<K_0/4\).
+
+For any two points in \(\overline{D_\rho}\), replace each part of the connecting segment lying in a deleted disk by the shorter boundary arc joining the two endpoints. The disks are disjoint, and the ratio of a shorter circular arc to its chord is at most \(\pi/2\). Thus the detoured path has length at most \((\pi/2)|w-z|\). Integrating the derivative difference on this path yields
+\[
+ |\Phi(w)-\Phi(z)-K_0(w-z)|
+ \leq(\pi/2)\sup_{\overline{D_\rho}}|\Phi'-K_0|\,|w-z|
+ <K_0|w-z|
+\]
+for \(w\ne z\). Thus \(\Phi\) is injective on the closure and is univalent on some neighborhood of it: otherwise distinct preimages in shrinking collars would converge to the same point of the closure, contradicting local invertibility there. Its image \(\Omega=\Phi(D_\rho)\) is bounded and has \(N\) disjoint real-analytic Jordan boundary components.
+
+Set \(u=v\circ\Phi^{-1}\). It is harmonic across the image boundary collars and has constant Dirichlet data by \eqref{eq:v}. Along each component its gradient magnitude is \(|q_\rho|e^{-\Ree H}\). This equals \(1\) on the outer component and a nonzero constant on each inner component by \eqref{eq:H}. The gradient is normal to the boundary, and because it is nonzero and continuous its sign is fixed on each component. The outer sign is positive, as \(wq_\rho(w)\) is real and uniformly close to the positive function \eqref{eq:outer} on \(\T\); this proves the normalization \(\partial_\nu u=1\). In particular \(u\) is nonconstant, completing the proof.
+
+\medskip
+\noindent\textit{AI disclosure.} Proof development, drafting and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{AIM}
+
+\bibitem{AIM} S.\ Brunton, M.~J.\ Colbrook, M.~V.\ de Hoop, G.\ Stepaniants, A.\ Townsend, and R.\ Ward,
+\textit{Vekua's harmonic boundary problem in connectivity at least three},
+AIM Open Applied Problems, problem 702, 2026.
+\href{https://clopen.solutions/OP-01263/}{Registry entry OP-01263}.
+
+\bibitem{BK} C.\ B\'en\'eteau and D.\ Khavinson,
+\textit{The isoperimetric inequality via approximation theory and free boundary problems},
+Comput.\ Methods Funct.\ Theory 6 (2006), 253--274.
+\href{https://doi.org/10.1007/BF03321614}{DOI: 10.1007/BF03321614}.
+
+\bibitem{CWW} R.~M.\ Chen, S.\ Walsh, and M.~H.\ Wheeler,
+\textit{Desingularization and global continuation for hollow vortices},
+\href{https://arxiv.org/abs/2303.03570}{arXiv:2303.03570};
+\href{https://doi.org/10.1007/s40818-025-00229-9}{DOI: 10.1007/s40818-025-00229-9}.
+
+\bibitem{Colbrook} M.~J.\ Colbrook,
+\textit{Vekua boundary data in triply connected domains},
+preprint, 7 November 2026, AIM commit \texttt{b2ec0fa}.
+\href{https://clopen.solutions/submissions/aim-702-vekua-s-harmonic-boundary-problem-in-connectivity-at-main/v1/}{Version record}.
+
+\bibitem{He} Z.\ He, \textit{A bounded four-connected Vekua domain},
+13 December 2026, WRS-P008724-v1.
+\href{https://worldresearchstate.com/research/papers/WRS-P008724/v/1/}{Author's full-text archive};
+archived version DOI \href{https://doi.org/10.5281/zenodo.25145365}{10.5281/zenodo.25145365}.
+
+\bibitem{KSV} D.\ Khavinson, A.~Yu.\ Solynin, and D.\ Vassilev,
+\textit{Overdetermined boundary value problems, quadrature domains and applications},
+Comput.\ Methods Funct.\ Theory 5 (2005), 19--48.
+\href{https://doi.org/10.1007/BF03321084}{DOI: 10.1007/BF03321084}.
+
+\end{thebibliography}
+\end{document}

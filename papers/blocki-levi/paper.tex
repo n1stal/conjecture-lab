@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref,fancyhdr,microtype}
+\definecolor{ink}{HTML}{182634}
+\definecolor{slate}{HTML}{4B5F73}
+\definecolor{accent}{HTML}{12526A}
+\hypersetup{colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent,pdftitle={Ellipsoids refute Blocki's complex isoperimetric conjecture},pdfsubject={Mathematics preprint}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\textsf{\textcolor{slate}{MATHEMATICS PREPRINT}}}
+\rhead{\small\textsf{\textcolor{slate}{TOTAL LEVI CURVATURE}}}
+\cfoot{\small\textsf{\textcolor{slate}{\thepage}}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\theoremstyle{plain}\newtheorem*{theorem}{Theorem}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\author{Jaime Nistal}
+\begin{document}
+{\color{accent}\sffamily\small\bfseries SEVERAL COMPLEX VARIABLES \enspace / \enspace CONVEX GEOMETRY}\par
+\vspace{2mm}
+{\color{ink}\huge\bfseries
+Ellipsoids refute B{\l}ocki's complex\\[2pt]
+isoperimetric conjecture\par}
+\vspace{2mm}
+{\small\color{slate} Jaime Nistal \enspace\textbullet\enspace 29 December 2026}
+
+\medskip
+\textbf{Abstract.}
+B{\l}ocki conjectured that the total Levi curvature of the smooth boundary
+of a strongly pseudoconvex domain is at least that of a ball of equal
+volume. Every nonspherical Hermitian ellipsoid gives the strict reverse
+inequality, in every complex dimension \(n\ge2\). At fixed volume the
+normalized total Levi curvature takes every positive value on real
+ellipsoids. In particular no positive universal lower constant exists.
+
+\section{Conjecture and result}
+For a smooth real defining function \(\rho\) of
+\(\Omega=\{\rho<0\}\subset\CC^n\), let \(K\) be the determinant of the Hermitian
+form \(2(\rho_{j\bar k})/|\nabla\rho|\) restricted to the complex tangent
+space, computed in an orthonormal complex basis. On a sphere of radius \(r\)
+it is \(r^{1-n}\). Write \(\omega_d\) for the volume of the Euclidean unit
+\(d\)-ball and \(d\sigma\) for Euclidean surface measure. The conjecture at
+the end of B{\l}ocki \cite[\S10, p.~476]{B2014}, repeated in
+\cite[pp.~2--3]{B2024}, says that
+\begin{equation}
+ \mathcal R(\Omega)
+ :=\frac{\displaystyle\int_{\partial\Omega}K\,d\sigma}
+         {2n\sqrt{\omega_{2n}|\Omega|}}\ \ge\ 1
+ \label{conjecture}
+\end{equation}
+for smooth bounded strongly pseudoconvex domains, with equality only on balls.
+
+\begin{theorem}
+Let \(n\ge2\). On Hermitian ellipsoids
+\(E_A=\{z:z^*Az<1\}\), where \(A\) is positive definite Hermitian,
+\(\mathcal R(E_A)\le1\), with equality only when \(A\) is scalar.
+The infimum is zero even if a positive volume is prescribed.
+Over all real ellipsoids in \(\CC^n\) of any prescribed
+positive volume the attained range of \(\mathcal R\) is \((0,\infty)\).
+The value \(1\) is attained by nonspherical examples as well.
+\end{theorem}
+
+\section{Why Hermitian ellipsoids give the strict reverse}
+Use \(\rho(z)=z^*Az-1\). On the boundary the complex tangent
+is \(\nu^\perp\), where \(\nu=Az/|Az|\), and
+\(|\nabla\rho|=2|Az|\).
+The determinant of the compression of \(A\) to \(\nu^\perp\)
+is \((\det A)\nu^*A^{-1}\nu\), by the bottom-right cofactor identity
+in an orthonormal basis ending with \(\nu\). Since \(z^*Az=1\),
+\begin{equation}
+           K(z)=\frac{\det A}{|Az|^{n+1}} .
+ \label{curvature}
+\end{equation}
+Here and below \(\det A\) is the complex determinant.
+
+\newpage
+Under \(z=A^{-1/2}u\), \(|u|=1\), the real volume Jacobian is
+\((\det A)^{-1}\). The surface Jacobian has the additional factor
+\(|A^{1/2}u|\): for a real linear transformation \(T\) the surface factor
+is \(|\det_{\mathbb R}T|\,|T^{-\mathsf t}u|\) at sphere normal \(u\),
+as follows by taking the cofactor on the normal. Multiplying by
+\eqref{curvature} gives
+\[
+  \int_{\partial E_A}K\,d\sigma
+     =\int_{S^{2n-1}}(u^*Au)^{-n/2}\,d\sigma(u).
+\]
+On the other hand, the radial function of \(E_A\) is
+\((u^*Au)^{-1/2}\), so integration in polar coordinates gives
+\[
+ |E_A|=\omega_{2n}\,\EE (u^*Au)^{-n},
+\]
+where \(\EE\) is uniform averaging on the sphere. The unit sphere has area
+\(2n\omega_{2n}\). Therefore, putting \(X=(u^*Au)^{-n/2}\),
+\begin{equation}
+        \mathcal R(E_A)=\frac{\EE X}{\sqrt{\EE X^2}}\le1 .
+ \label{moments}
+\end{equation}
+Cauchy--Schwarz is strict unless \(u^*Au\) is constant on the sphere,
+which means \(A\) is scalar.
+
+To approach zero at fixed volume, take
+\(A_t=\operatorname{diag}(t^{n-1},t^{-1},\dots,t^{-1})\), \(t\to\infty\).
+The volume is \(\omega_{2n}\), since \(\det A_t=1\).
+For \(X_t=(u^*A_tu)^{-n/2}\), polar integration gives \(\EE X_t^2=1\).
+Also \(X_t\to0\) for almost every \(u\), since \(u_1\ne0\) almost everywhere.
+For \(M>0\), the contribution of \(X_t>M\) to \(\EE X_t\) is at most
+\(1/M\); the truncated contribution tends to zero by dominated convergence.
+Thus \(\mathcal R(E_{A_t})\to0\). Dilation preserves \(\mathcal R\), so any
+positive volume can be used.
+
+\section{All positive values occur on real ellipsoids}
+Identify \(\CC^n=\mathbb R^{2n}\) and stretch a single real axis:
+\[
+  F_L=\{x:x_1^2/L^2+x_2^2+\cdots+x_{2n}^2<1\}, \qquad L\ge1.
+\]
+Let \(\rho_L\) be the left side minus one, with \(x_1\) and \(x_2\) the
+real and imaginary coordinates of \(z_1\). Its complex Hessian is
+\(\operatorname{diag}((1+L^{-2})/2,1,\dots,1)\ge I/2\), and
+\(|\nabla\rho_L|\le2\) on the boundary. All Levi eigenvalues are
+therefore at least \(1/2\), giving \(K\ge2^{-(n-1)}\).
+The orthogonal projection onto a coordinate hyperplane containing the long
+axis has volume \(L\omega_{2n-1}\), and each of the two graph sheets has
+area at least its projection. Using \(|F_L|=L\omega_{2n}\), we obtain
+\[
+ \mathcal R(F_L)\ \ge\
+   \frac{2^{2-n}\omega_{2n-1}}{2n\omega_{2n}}\sqrt L
+       \ \longrightarrow\ \infty.
+\]
+Every such ellipsoid is strongly pseudoconvex. The functional is
+continuous in its positive semiaxes (pull back to the sphere) and
+unchanged by volume normalization. Combined with \eqref{moments} and the
+two limits, this gives the full attained range.
+
+In fact choose Hermitian semiaxes \((2,2,1,\dots,1)\), and a
+single-real-axis stretch \((L,1,\dots,1)\) with \(\mathcal R(F_L)>1\).
+Geometrically interpolate the semiaxes:
+\((2^{1-\tau}L^\tau,2^{1-\tau},1,\dots,1)\), \(0\le\tau\le1\).
+The first axis exceeds the unchanged third axis throughout,
+even after volume normalization. The intermediate value theorem gives
+a nonspherical ellipsoid with \(\mathcal R=1\).
+
+\newpage
+\section{An explicit counterexample in complex dimension two}
+Take the ellipsoid with complex semiaxes \((L,1)\).
+For a direct computation that does not use \eqref{moments}, parametrize
+its boundary by
+\[
+ z=(L\cos\theta\,e^{i\alpha},\,\sin\theta\,e^{i\beta}),
+ \qquad 0<\theta<\pi/2,\quad \alpha,\beta\in[0,2\pi).
+\]
+Put \(N=(L^2\sin^2\theta+\cos^2\theta)^{1/2}\).
+A unit complex tangent vector is
+\(N^{-1}(L\sin\theta\,e^{i\alpha},-\cos\theta\,e^{i\beta})\).
+The complex Hessian of \(\rho=|z_1|^2/L^2+|z_2|^2-1\) on it is
+\(1/N^2\), and \(|\nabla\rho|=2N/L\), giving \(K=L/N^3\).
+The parameter vectors are orthogonal with lengths
+\(N,L\cos\theta,\sin\theta\). Thus
+\begin{align*}
+ \int_{\partial E_A}K\,d\sigma
+ &=4\pi^2L^2\int_0^{\pi/2}
+      \frac{\cos\theta\sin\theta}{L^2\sin^2\theta+\cos^2\theta}
+      \,d\theta \\
+ &=\frac{2\pi^2 L^2\log(L^2)}{L^2-1}\qquad(L>1).
+\end{align*}
+The right side in \eqref{conjecture} before normalization is
+\(2\pi^2 L\). In particular
+\[
+   \mathcal R\!\left(\{|z_1|^2/4+|z_2|^2<1\}\right)
+   =\frac43\log 2 \ <\ 1.
+\]
+The strict inequality follows from
+\(\log2=\int_1^2 dx/x<\tfrac12(1+\tfrac12)=\tfrac34\),
+the strict trapezoid bound for the convex function \(1/x\).
+
+\textbf{Scope and attribution.}
+The case \(n=1\), in which the empty determinant gives \(K=1\), remains
+the classical planar isoperimetric inequality. The conjecture
+\eqref{conjecture} uses the unweighted integral of the top Levi curvature.
+The separate \(K^{1/(n+1)}\) inequality in \cite[eq.~(4)]{B2024}
+and the Talenti comparison on a ball are different statements.
+Martino--Montanari \cite{MM,MME} study a different inequality involving
+inverse powers of Levi curvatures; their examples already use real
+ellipsoids obtained by pluriharmonic perturbation of a ball's defining
+function.
+
+\textbf{Provenance.}
+This is an AI-generated preprint with independent AI
+mathematical checks, not human peer review or formal verification.
+No claim of absolute priority is made.
+
+\noindent\textit{AI disclosure.} Proof development, drafting and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{B2014} Z. B{\l}ocki, \emph{Cauchy--Riemann meet Monge--Amp\`ere},
+Bull. Math. Sci. \textbf{4} (2014), 433--480.
+\href{https://doi.org/10.1007/s13373-014-0058-2}{DOI};
+\href{https://gamma.im.uj.edu.pl/~blocki/publ/cr-ma.pdf\#page=44}{original conjecture, p.~476}.
+\bibitem{B2024} Z. B{\l}ocki, \emph{Rearrangements and the Monge--Amp\`ere
+equations}, Math. Z. \textbf{308} (2024), article 17.
+\href{https://doi.org/10.1007/s00209-024-03557-x}{DOI}.
+\bibitem{MM} V. Martino and A. Montanari, \emph{Integral formulas for a
+class of curvature PDE's and applications to isoperimetric inequalities
+and to symmetry problems}, Forum Math. \textbf{22} (2010), 255--267.
+\href{https://doi.org/10.1515/forum.2010.014}{DOI}.
+\bibitem{MME} V. Martino and A. Montanari, \emph{Corrigendum}, Forum Math.
+\textbf{35} (2023), 1469--1470.
+\href{https://doi.org/10.1515/forum-2023-0136}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\author{Jaime Nistal}
+\begin{document}
+\begin{center}
+{\Large\bfseries Face nonrevisiting from two-dimensional faces}\par
+\vspace{4pt}\small Jaime Nistal
+\end{center}
+
+\begin{theorem}
+Let \(P\) be a convex polytope with an acyclic orientation of its graph. Suppose every nonempty face has a unique source and a unique sink, the oriented graph is the Hasse diagram of a lattice \(L\), and each pair of edges leaving a vertex lies in a common two-dimensional face. Then a directed path with endpoints in any face stays in that face.
+\end{theorem}
+
+\begin{proof}
+For a nonempty face \(F\) write \(t_F\) for its sink. Call an edge \(a\to x\) an \emph{exit} for \(F\) if \(a\in F\), \(x\notin F\), and \(x\le t_F\) in \(L\). Any path that leaves and returns to a face gives such an exit: its return vertex can reach \(t_F\) within the face. Suppose an exit exists. In a fixed topological ordering choose the latest possible tail \(a\) of an exit, considering \emph{all} faces. Fix a corresponding \(F\) and \(a\to x\).
+
+Since \(a<x\le t_F\), there is an edge \(a\to b\) within \(F\). The two edges \(ab,ax\) lie in a two-dimensional face \(G\). Its source is \(a\), and \(F\cap G=ab\): the intersection is a proper face of \(G\) containing that edge. Write \(s\) for the sink of \(G\) and \(j=b\vee x\). The two directed boundary chains of \(G\) from \(a\) to \(s\) start through \(b\) and \(x\), respectively, and meet only at \(a\) and \(s\). In particular \(j\le s\); also \(b,x\) are distinct covers of \(a\) and hence incomparable.
+
+If \(j=s\), then \(s\le t_F\) because \(b,x\le t_F\). Since \(b\ne s\), the next edge from \(b\) along the boundary chain to \(s\) leaves \(F\). Its head is below or equal to \(t_F\), so this is a later exit for \(F\).
+
+If \(j<s\), choose \(y\) from \(\{b,x\}\) on the other boundary chain than \(j\) when \(j\) lies in \(G\), and choose either when \(j\) lies outside \(G\). A directed path from \(y\) through \(j\) to \(s\) must leave \(G\). Its first exit from \(G\) is a later exit, since its tail is at least \(y>a\). Both cases contradict maximality.
+\end{proof}
+
+\textbf{Scope and credit.} This proves Hersh's Conjecture~1~\cite{Hersh}, since the orientation of a simple polytope by a generic linear objective meets the face and two-edge hypotheses. The proof globalizes the exit-pushing step in Hersh's proof of Theorem~4.6. It also removes the separate non-revisiting assumption in Gaetz and Hersh's Remark~1.2~\cite{GaetzHersh} for directionally simple facial orientations. In the simple case it recovers the \(n-d\) bound on directed path lengths already proved by Preu\ss{} in~\cite[Appendix]{Hersh}; that bound alone does not give face nonrevisiting.
+
+\noindent\textit{AI disclosure.} Proof development, drafting and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{2pt}
+\bibitem{Hersh} P. Hersh, \emph{Posets arising as 1-skeleta of simple polytopes, the nonrevisiting path conjecture, and poset topology}, Discrete Comput. Geom. 72 (2024), 1463--1492. \href{https://doi.org/10.1007/s00454-023-00588-9}{doi:10.1007/s00454-023-00588-9}.
+\bibitem{GaetzHersh} C. Gaetz and P. Hersh, \emph{Poset topology, moves, and Bruhat interval polytope lattices}, Bull. Lond. Math. Soc. 58 (2026), e70309. \href{https://doi.org/10.1112/blms.70309}{doi:10.1112/blms.70309}.
+\end{thebibliography}
+\end{document}

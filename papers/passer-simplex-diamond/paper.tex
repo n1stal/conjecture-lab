@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[top=.65in,bottom=.61in,left=.83in,right=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Wmax}{\mathcal W^{\mathrm{max}}}
+\newcommand{\Wmin}{\mathcal W^{\mathrm{min}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1pt}
+\title{\vspace{-1.25em}The exact simplex--diamond dilation scales}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Passer's simplex--diamond tuples are exactly the positive vectors
+\(a\) satisfying \(\sum_j a_j^{-1}\leq1\). In particular, the uniform
+constant is \(k\). The necessary bound comes from
+mutually unbiased bases in arbitrarily large prime dimensions and applies
+even to signed joint outcomes. More generally, for unconditional
+outer bodies the sharp worst-case scale for arbitrary blocks on one
+space is a weighted sum. We contrast this with a pointwise exact
+dilation law for blocks on independent tensor factors joined by
+anticommuting symmetries.
+\end{abstract}
+
+\section{Passer's question}
+Write \(\Delta_n=\conv(0,e_1,\ldots,e_n)\) and
+\(\diamond_n=\conv(\pm e_1,\ldots,\pm e_n)\) in \(\mathbb R^n\).
+For compact convex \(K\), the maximal matrix range \(\Wmax(K)\) consists
+of selfadjoint matrix tuples whose scalar expectations in all unit
+vectors belong to \(K\). The minimal matrix range \(\Wmin(K)\) consists of
+tuples given by the coordinate integrals of a normalized positive
+operator-valued measure on \(K\), equivalently compressions of
+commuting selfadjoints with joint spectrum in \(K\).
+
+A positive \(k\)-tuple \(a=(a_1,\ldots,a_k)\) is an \emph{SD-tuple}
+\cite[Definition 2.5]{passer} if, for every \(n\geq1\) and at all
+matrix levels,
+\[
+  \Wmax(\Delta_n^k)\subseteq
+  \Wmin\!\left(\prod_{j=1}^k a_j\diamond_n\right).
+\]
+The uniform constant \(\mathcal U(k)\) is the infimum of \(a>0\) for
+which \((a,\ldots,a)\) is an SD-tuple. Passer proved that
+\(\sum_j a_j^{-1}\leq1\) suffices and \(\sum_j a_j^{-2}\leq1\) is
+necessary, and suggested that the latter condition might characterize
+SD-tuples \cite[(2.26)--(2.27)]{passer}. Instead, the sufficient
+condition is exact.
+
+\begin{theorem}\label{thm:sd}
+A positive \(k\)-tuple is an SD-tuple if and only if
+\(\sum_{j=1}^k a_j^{-1}\leq1\). Hence \(\mathcal U(k)=k\).
+\end{theorem}
+
+\begin{proof}
+Membership in \(\Wmax(\Delta_n^k)\) means that
+\(P_{ji}\succeq0\) and \(\sum_i P_{ji}\preceq I\) in each block. If
+\(\sum_j a_j^{-1}\leq1\), put the effect \(P_{ji}/a_j\) at the point
+\(a_j e_i\) in block \(j\) with all other blocks zero.
+Put the positive leftover effect at the origin. This realizes every
+moment \(P_{ji}\).
+
+For necessity let \(p\geq k\) be an arbitrary odd prime. There are \(k\)
+orthonormal bases \(\{u_{ji}\}_{i\in\mathbb F_p}\) of \(\mathbb C^p\)
+with \(\abs{\langle u_{ji},u_{\ell h}\rangle}=p^{-1/2}\) when
+\(j\ne\ell\). For completeness, choose distinct \(j\in\mathbb F_p\),
+a primitive \(p\)-th root \(\zeta\), and set
+\[
+ u_{ji}(x)=p^{-1/2}\zeta^{jx^2+ix}\qquad(x\in\mathbb F_p).
+\]
+Orthonormality in each basis follows by summing a character. Between
+distinct bases, on squaring the unnormalized correlation sum use
+\(x=y+t\); the sum over \(y\) vanishes except at \(t=0\), since
+\(2(j-\ell)\ne0\). Thus the squared modulus of the unnormalized sum is
+\(p\), as claimed. The rank-one projections
+\(P_{ji}=u_{ji}u_{ji}^*\) give an admissible input with \(n=p\).
+
+For \(x\in\prod_j a_j\diamond_p\) put
+\(F(x)=\sum_{j,i}(x_{ji}/a_j)P_{ji}\).
+At a vertex of the product, this sums one signed projection from each
+basis. Dropping the minus signs only increases it in the positive
+semidefinite order. The sum of the unsigned projections has norm equal
+to that of the Gram matrix of the selected unit vectors. Its absolute
+row sums are \(1+(k-1)/\sqrt p\). By affinity in \(x\),
+\[
+             F(x)\preceq \bigl(1+(k-1)/\sqrt p\bigr)I
+             \quad\text{on the whole product.}
+\]
+If \(E\) is a normalized joint measure with moments \(P_{ji}\), trace
+against these same projections:
+\[
+ p\sum_j a_j^{-1}
+   =\sum_{j,i}a_j^{-1}\tr(P_{ji}^2)
+   =\int\tr\bigl(F(x)\,E(dx)\bigr)
+   \leq \bigl(1+(k-1)/\sqrt p\bigr)p .
+\]
+Here the integral inequality follows from positivity of the trace of
+a product of two positive matrices, first for simple functions and then by
+uniform approximation. Taking \(p\) arbitrarily large gives the
+necessary bound. If \(\delta=\sum_j a_j^{-1}-1>0\), any odd prime
+\(p\geq k\) with \(p>((k-1)/\delta)^2\) already witnesses failure. In particular,
+\(p=7\) disproves the candidate scale \(a_1=a_2=\sqrt2\), since
+\(1+1/\sqrt7<7/5<\sqrt2\).
+\end{proof}
+
+The proof transfers the known projector-sum witness for generalized
+measurement incompatibility to Passer's setting
+\cite[Appendix E, (165)]{dfk}\cite[Appendix E.1, (69)]{df};
+see also \cite{designolle,jewel}. Each normalized diamond outcome
+\(y\) can first be randomized to the signed axes with probabilities
+\(\max(\pm y_i,0)+(1-\norm{y}_1)/(2n)\). Forgetting the signs then
+produces an ordinary parent POVM whose \(ji\)-marginal dominates
+\(P_{ji}/a_j\), since negative outcomes now add rather than subtract. The known trace witness applies with these blockwise
+visibilities. A different earlier obstruction follows from
+\(q\)-commuting unitary dilation scales \cite{gs} and
+\cite[Corollary 2.18]{passer}; that does not classify SD-tuples.
+Neither argument determines the optimal scale for a fixed choice of disks.
+
+\section{Arbitrary blocks on one Hilbert space}
+For a compact origin-symmetric spanning subset
+\(K\subset\mathbb R^m\) and a selfadjoint bounded tuple \(T\), let
+\(c_K(T)\) be the infimum of \(c>0\) for which a unital completely
+positive (UCP) map \(C(K)\to B(H)\) sends the coordinates to \(T_i/c\).
+The equivalent commuting normal dilation formulation follows from
+Stinespring's theorem. The quantity is finite: select a basis in
+\(K\) from spanning, rewrite \(T_i\) in those coordinates, and use
+small selfadjoint perturbations of equal positive effects at the
+paired basis points. Every scale strictly greater than the infimum
+is feasible by mixing any smaller feasible realization with the
+zero-moment state from an antipodal pair. A block has cost zero
+exactly when it is zero, by boundedness of the coordinate functions.
+For nonconvex \(K\), its convex hull gives the same moments:
+one can extend the restriction map on the affine function system by
+the Arveson extension theorem, since an affine matrix pencil
+positive on \(K\) is positive on its convex hull.
+
+Let \(A\subset\mathbb R^k\) be an unconditional compact convex body
+(invariant under coordinate sign changes, with nonempty interior).
+For \(A_+=A\cap[0,\infty)^k\), write
+\[
+ K_A=\{(a_1 x_1,\ldots,a_k x_k):a\in A_+,\ x_j\in K_j\},
+ \qquad b_j=\max_{a\in A_+}a_j>0 .
+\]
+
+\begin{theorem}\label{thm:unrestricted}
+For arbitrary blocks \(T^{(j)}\) on the same Hilbert space, with
+\(c_j=c_{K_j}(T^{(j)})\), one has
+\[
+   c_{K_A}((T^{(j)})_j)\leq \sum_j c_j/b_j .
+\]
+For each prescribed nonnegative vector \((c_j)_j\) this is the exact
+supremum over all choices of blocks, dimensions and tuples having
+those individual costs.
+\end{theorem}
+\begin{proof}
+With feasible scales \(c_j'>c_j\), set \(r=\sum_j c_j'/b_j\).
+The point \(b_j e_j\) belongs to \(A_+\) by convexity and
+unconditionality. Push the realizing measure of block \(j\) to the
+axis copy of \(b_j K_j\) in \(K_A\), and mix these normalized measures
+with weights \(c_j'/(rb_j)\). The result realizes \(T^{(j)}/r\).
+For sharpness take \(K_j=\diamond_p\) and \(T_{ji}=c_jP_{ji}\) from
+Theorem~\ref{thm:sd}. Their individual scales equal \(c_j\) by the
+spectral realization at \(e_i\) and the scalar bound
+\(\abs{\sum_i x_i}\leq1\) on \(\diamond_p\). Now the test
+\(\sum_{ji}(x_{ji}/b_j)P_{ji}\) on \(K_A\) is bounded above by
+\((1+(k-1)/\sqrt p)I\): for fixed \(a\) this is the same signed Gram
+argument with coefficients \(a_j/b_j\in[0,1]\). The trace against a
+joint measure realizing \(T/r\) gives
+\(r\geq(\sum_j c_j/b_j)/(1+(k-1)/\sqrt p)\). Let \(p\) increase.
+\end{proof}
+
+\section{Clifford-joined blocks on independent factors}
+Let each \(T^{(j)}\) now act on a separate Hilbert space \(H_j\).
+On their tensor product, understand each block as acting on its own
+factor. Fix real symmetric selfadjoint unitaries \(\Gamma_j\) on
+a finite-dimensional space \(G\) with
+\(\Gamma_j\Gamma_\ell=-\Gamma_\ell\Gamma_j\) for \(j\ne\ell\).
+For example choose \(\Gamma_j=Z^{\otimes(j-1)}\otimes X
+\otimes I^{\otimes(k-j)}\), where
+\(Z=\mathrm{diag}(1,-1)\) and \(X\) exchanges the two standard
+basis vectors. Form \(R_{ji}=T^{(j)}_i\otimes\Gamma_j\), with the
+identities on other factors omitted. Define
+\[
+ B_A=\conv\{(a_j t_j)_j:a\in A_+,\ \norm{t}_2\leq1\},
+ \qquad
+ \gamma_{B_A}(c)=\inf\{r>0:c\in r B_A\}.
+\]
+This convex body is unconditional, with support function
+\(h_{B_A}(g)=\max_{a\in A_+}\norm{(a_jg_j)_j}_2\).
+
+\begin{theorem}\label{thm:clifford}
+For \(c_j=c_{K_j}(T^{(j)})\) one has the pointwise identity
+\[
+                 c_{K_A}(R)=\gamma_{B_A}((c_j)_j).
+\]
+In particular, for a product outer body \(A=[-1,1]^k\) the scale is
+\(\sqrt{\sum_j c_j^2}\).
+\end{theorem}
+\begin{proof}
+For the upper bound choose feasible \(c_j'>c_j\) and
+\(r=\gamma_{B_A}(c')\). Express \(c'/r\) as a convex combination
+of points \((a_j t_j)_j\) in the definition of \(B_A\). For each
+such point, tensor the individual realizing maps with the finite
+sign measure with effects
+\[
+ E_\epsilon=2^{-k}\left(I+\sum_j \epsilon_jt_j\Gamma_j\right),
+ \qquad \epsilon\in\{-1,1\}^k.
+\]
+These effects are positive since the signed linear combination
+squares to \(\norm{t}_2^2 I\). They sum to \(I\), with
+\(j\)-th sign moment \(t_j\Gamma_j\). Map the joint outcomes to
+\((a_j\epsilon_j x_j)_j\in K_A\) and take the indicated convex
+combination of the maps. The realized moments are \(R_{ji}/r\).
+Continuity of the gauge gives the upper estimate.
+
+We recall the homogeneous matrix-pencil formula for symmetric \(K\):
+\[
+ c_K(T)=
+ \sup\left\{
+   \left\|\sum_i D_i\otimes T_i\right\|:
+   D_i=D_i^*\text{ finite matrices},   \sup_{x\in K}\left\|\sum_i x_iD_i\right\|\leq1
+ \right\}.
+\]
+Necessity follows by amplification of the realizing map. Conversely,
+if \(D_0+\sum_i x_iD_i\succeq0\) on \(K\), symmetry gives
+\(D_0\succeq0\); regularize by adding \(\eta I\) and conjugate by
+\((D_0+\eta I)^{-1/2}\). The new homogeneous part has norm at most
+one on \(K\), by evaluating at \(x\) and \(-x\).
+The assumed homogeneous bounds thus prove complete positivity on the
+operator system of affine functions, by letting \(\eta\downarrow0\)
+and then extending by Arveson's theorem.
+
+For each block choose a normalized pencil \(L_j(x_j)\) from this
+formula with operator evaluation having an expectation arbitrarily
+close to \(c_j\); change the overall sign if necessary. For any
+\(g\in[0,\infty)^k\), use the pencil
+\(\sum_j g_j L_j(a_jx_j)\otimes\Gamma_j\) on the independent pencil
+factors. Its norm is at most \(h_{B_A}(g)\) on \(K_A\), by
+squaring and using anticommutation. Evaluated at \(R\), it has an
+expectation arbitrarily close to \(\sum_j g_jc_j\): take the
+product of the chosen block vectors and the maximally entangled vector
+\(\Omega=(\dim G)^{-1/2}\sum_i e_i\otimes e_i\) on the two
+Clifford factors, for which
+\((\Gamma_j\otimes\Gamma_j)\Omega=\Omega\).
+Duality between support and gauge proves the lower estimate.
+Only \(g\geq0\) is needed because \(B_A\) is unconditional and
+\(c\geq0\).
+\end{proof}
+
+\begin{corollary}
+For \(A=B_p^k\), the unit \(\ell_p\) ball with \(1\leq p\leq\infty\),
+the structured scale is \(\norm{c}_{q}\), where
+\(q=\max\{1,2p/(p+2)\}\) and \(q=2\) at \(p=\infty\).
+\end{corollary}
+\begin{proof}
+For \(p\leq2\), \(\max_{a\in A_+}\norm{a\odot g}_2=\norm{g}_\infty\).
+For \(p>2\), H\"older's inequality and its equality case give
+\(\norm{g}_{2p/(p-2)}\), interpreted as \(\norm{g}_2\) at infinity.
+Dual norms give the formula.
+\end{proof}
+
+The signed POVM and doubled Clifford witness have precedents in
+singleton and binary-outcome dilation problems
+\cite[(5.4) and Theorem 6.6]{pss} and
+\cite[Theorem 8.8]{diamond}. He already gives the Euclidean
+join law in the strict graph--Clifford compatibility setting
+\cite[Section 1]{he}. Theorem~\ref{thm:clifford} treats
+arbitrary selfadjoint blocks and outer bodies, not just individual
+Clifford generators. Theorems~\ref{thm:unrestricted}
+and~\ref{thm:clifford} have different quantifiers: one is a sharp
+worst-case comparison and the other a pointwise identity.
+
+\smallskip\noindent
+\textit{Disclosure.} Proof development, drafting, and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{passer}
+B. Passer, \emph{Shape, scale, and minimality of matrix ranges},
+Trans. Amer. Math. Soc. \textbf{372} (2019), 1451--1484,
+\href{https://doi.org/10.1090/tran/7665}{doi:10.1090/tran/7665};
+\href{https://arxiv.org/abs/1803.09212}{arXiv:1803.09212}.
+\bibitem{designolle}
+S. Designolle, P. Skrzypczyk, F. Fr\"owis, and N. Brunner,
+\emph{Quantifying measurement incompatibility of mutually unbiased bases},
+Phys. Rev. Lett. \textbf{122} (2019), 050402,
+\href{https://doi.org/10.1103/PhysRevLett.122.050402}{doi:10.1103/PhysRevLett.122.050402}.
+\bibitem{dfk}
+S. Designolle, M. Farkas, and J. Kaniewski, \emph{Incompatibility robustness of quantum measurements:
+a unified framework}, New J. Phys. \textbf{21} (2019), 113053,
+\href{https://arxiv.org/abs/1906.00448}{arXiv:1906.00448}.
+\bibitem{df}
+S. Designolle and M. Farkas, \emph{\(k\)-fold unbiased measurements and maximal incompatibility},
+\href{https://arxiv.org/abs/2609.20728}{arXiv:2609.20728}.
+\bibitem{jewel}
+A. Bluhm and I. Nechita,
+\emph{Compatibility of quantum measurements and inclusion constants for the matrix jewel},
+\href{https://arxiv.org/abs/1809.04514}{arXiv:1809.04514}.
+\bibitem{gs}
+M. Gerhold and O. Shalit, \emph{Dilations of \(q\)-commuting unitaries},
+\href{https://arxiv.org/abs/1902.10362}{arXiv:1902.10362}.
+\bibitem{pss}
+B. Passer, O. Shalit, and B. Solel, \emph{Minimal and maximal matrix convex sets},
+\href{https://arxiv.org/abs/1706.05654}{arXiv:1706.05654}.
+\bibitem{diamond}
+A. Bluhm and I. Nechita, \emph{Joint measurability of quantum effects and the matrix diamond},
+J. Math. Phys. \textbf{59} (2018), 112202,
+\href{https://doi.org/10.1063/1.5049125}{doi:10.1063/1.5049125}.
+\bibitem{he}
+Z. He, \emph{Join laws and realization dependence for quantum compatibility graphs},
+\href{https://worldresearchstate.com/research/papers/WRS-P003714/v/1/}{WRS-P003714, version 1}
+(5 December 2026).
+\end{thebibliography}
+\end{document}
