@@ -1,5 +1,5 @@
 import { date, escape as esc, icon, link, renderList } from './html.mjs'
-import { citationPath, sourceLabels } from './reference-index.mjs'
+import { citationPath, registerPath, sourceLabels } from './reference-index.mjs'
 
 // The plate uses one point per work and one curve per distinct citation pair.
 // Order the right-hand points by first appearance, with the two arcs opposed.
@@ -39,10 +39,11 @@ function heading({ papers, workCount, checked }) {
         <time datetime="${esc(checked)}">Checked ${date(checked)}</time>
         <details>
           <summary>How we count ${icon('chevron', 14)}</summary>
-          <p>We count each of the ${papers.length - manuscripts} papers and preprints and ${manuscripts} repository manuscripts once, even when it cites several results or appears on several sites. The cited works include research notes and preprints outside the catalogue. A citation does not imply peer review.</p>
+          <p>The total covers ${papers.length - manuscripts} papers and preprints plus ${manuscripts} repository manuscripts. We count each title once across editions and hosts. Separately titled follow-ups count individually. The cited works include research notes and preprints outside the catalogue. A citation does not imply peer review.</p>
           <p>MathWorld articles, proof credits, reviews and other records appear separately. Each result’s own citation count includes papers, manuscripts and MathWorld articles.</p>
           ${link('/citations/', 'Selected examples and follow-up work', 'arrow')}
         </details>
+        <a class="inline-link" href="${registerPath}" download="conjecture-lab-citations.json">Full data (JSON) ${icon('download', 15)}</a>
       </div>
     </div>
     ${plate(papers)}
@@ -52,13 +53,12 @@ function heading({ papers, workCount, checked }) {
 function filters(groups) {
   const total = groups.reduce((sum, group) => sum + group.records.length, 0)
   const options = [['', 'All records', total], ...groups.map(g => [g.id, g.title, g.records.length])]
-  return `<nav class="citation-types" aria-label="Browse by source type">
+  const nav = `<nav class="citation-types" aria-label="Browse by source type">
     <h2 class="eyebrow">Source type</h2>
     ${renderList(options, ([id, title, count]) => `<a data-type="${id}" href="#${id || 'sources'}"${id ? '' : ' aria-current="true"'}>
       ${esc(title)} <span>${count}</span></a>`)}
-  </nav>
-  <div class="citation-results">
-    <form class="citation-search script-only" role="search" aria-label="Citation index" autocomplete="off">
+  </nav>`
+  const search = `<form class="citation-search script-only" role="search" aria-label="Citation index" autocomplete="off">
       <label>${icon('search', 20)}<input type="search" name="q" aria-label="Search citations"
         placeholder="Search by author, title or result" spellcheck="false"></label>
       <select aria-label="Source type" name="type">
@@ -69,6 +69,7 @@ function filters(groups) {
         <button type="button">Clear filters ${icon('close', 14)}</button>
       </div>
     </form>`
+  return { nav, search }
 }
 
 function workLinks(source) {
@@ -117,13 +118,16 @@ function section(group) {
 
 export function citationPage({ citationIndex: index }) {
   const { groups } = index
+  const { nav, search } = filters(groups)
   return {
     path: citationPath, title: 'Citations', className: 'citations', styles: ['reference-index'], scripts: ['reference-index'],
     description: 'Find papers and manuscripts that cite work by Jaime Nistal, alongside MathWorld articles, proof credits, reviews and discussions.',
     body: `<div class="wrap citation-index">
       ${heading(index)}
       <div class="citation-body" id="sources">
-        ${filters(groups)}
+        ${nav}
+        <div class="citation-results">
+          ${search}
           ${renderList(groups, section)}
           <div class="citation-empty" hidden><h2>No matching records</h2>
             <p>Try a shorter name or clear the filters to search all sources.</p></div>

@@ -1,6 +1,7 @@
 import { origin, resultPath } from './html.mjs'
 
 export const citationPath = '/catalogue/citations/'
+export const registerPath = citationPath + 'records.json'
 
 // A paper may cite two different notes. A listing may point back at a paper
 // without citing it. Only the first group contributes to the paper count.
@@ -34,7 +35,9 @@ export function linkCitations(data, evidence, entries, notes) {
   for (const [id, work] of Object.entries(works)) {
     const entry = work.result ? byId.get(id) : null
     if (work.result && !entry?.track) throw Error('Unknown cited release: ' + id)
-    if (work.notebook && !byId.has(work.notebook)) throw Error('Unknown notebook: ' + work.notebook)
+    if (work.notebook && (!byId.has(work.notebook) || byId.get(work.notebook).track || entry)) {
+      throw Error('Unknown or ambiguous notebook: ' + work.notebook)
+    }
     if (work.url) checkURL(work.url)
     if (!entry && (!work.title || !work.url)) throw Error('Incomplete cited work: ' + id)
     if (entry && work.url?.startsWith('https://aixiv.online/abs/')) {
@@ -53,6 +56,7 @@ export function linkCitations(data, evidence, entries, notes) {
     const group = sourceGroups.find(g => g.types.includes(type))?.id
     if (!group || !/^[A-Z]\d+$/.test(id) || ids.has(id)) throw Error('Invalid citation record: ' + id)
     ids.add(id)
+    if (source.cited_source) checkURL(source.cited_source)
     const links = evidence[id] ?? []
     for (const target of [url, ...links.map(l => l.url)]) {
       checkURL(target)
@@ -96,5 +100,22 @@ export function otherSources(entry) {
 }
 
 export function citationKeywords(entry) {
-  return entry.received.flatMap(s => [s.title, s.author, s.site])
+  return entry.received.flatMap(s => [s.title, s.author, s.site,
+    s.url.startsWith('https://github.com/') ? new URL(s.url).pathname.split('/')[1] : ''])
+}
+
+// Keep the curated citations.json format stable. This companion download
+// includes every category, permanent source location and additional link.
+export function referenceData({ checked, groups, papers, workCount }) {
+  return {
+    asOf: checked, citingPapers: papers.length, citedWorks: workCount,
+    groups: groups.map(({ id, title, records }) => ({
+      id, title, records: records.map(({ references, cites, group, checked, ...record }) => ({
+        ...record, permalink: origin + citationPath + '#' + record.id,
+        works: references.map(({ id, title, url, edition }) => ({
+          id, title, url: new URL(url, origin).href, edition: edition !== url ? edition : undefined,
+        })),
+      })),
+    })),
+  }
 }

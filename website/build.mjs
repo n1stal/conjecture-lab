@@ -12,7 +12,7 @@ import { citationData, citationPath, citationSummary, citationsPage, citationTit
 import { figuresPage, notebooksPage } from './lib/library.mjs'
 import { cataloguePage } from './lib/index-page.mjs'
 import { citationPage } from './lib/citation-page.mjs'
-import { citationPath as referencePath } from './lib/reference-index.mjs'
+import { citationPath as referencePath, referenceData, registerPath } from './lib/reference-index.mjs'
 import { paperContents } from './lib/paper-contents.mjs'
 import { proofNotes, readingNotes } from './lib/guide.mjs'
 import { readerPage } from './lib/reader.mjs'
@@ -110,6 +110,7 @@ write('images/questions.webp',await directions.clone().webp({quality:91}).toBuff
 write('images/questions-small.webp',await directions.clone().resize(420).webp({quality:88}).toBuffer())
 
 const references = citationData(corpus)
+write(registerPath.slice(1), JSON.stringify(referenceData(corpus.citationIndex), null, 2) + '\n')
 write('citations.json', JSON.stringify(references, null, 2) + '\n')
 const pages = [
   homePage(corpus), cataloguePage(corpus), figuresPage(corpus), notebooksPage(corpus), aboutPage(corpus),

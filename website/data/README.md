@@ -34,6 +34,8 @@ refresh formal records. The generator preserves earlier version links in the
 catalogue seeds. The website adds preprints and notebook links when it builds.
 The [overview](citations.json) remains an editorial selection with its own
 stable anchors. Count each direct paper and manuscript once across both pages.
+The build writes the entire register, including the supporting links, to
+`/catalogue/citations/records.json`. The selection uses `/citations.json`.
 
 ## Adding a preprint
 
