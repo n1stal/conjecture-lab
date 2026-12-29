@@ -1,0 +1,279 @@
+% Complete single-file manuscript. Run XeLaTeX twice or tectonic paper.tex.
+% Figures are located in figures/. No external .bib file is required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=23pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,array,tabularx,caption,fancyhdr,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{122E44}
+\definecolor{blue}{HTML}{145D92}
+\definecolor{green}{HTML}{006D61}
+\definecolor{faint}{HTML}{D5E2E7}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=green,urlcolor=blue,
+ pdftitle={Half the local staggering},pdfauthor={Jaime Nistal},
+ pdfsubject={One-sided prediction of nuclear mass excess with experimental AME data}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{green}CONJECTURE LAB\quad / \quad NUCLEAR PHYSICS}
+\fancyhead[R]{\sffamily\small\color{ink}Computational conjecture\quad 20 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Jaime Nistal\quad / \quad Half the local staggering}
+\fancyfoot[R]{\sffamily\bfseries\color{green}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{faint}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength\parindent{0pt}\setlength\parskip{5.2pt}
+\setlength\emergencystretch{1.6em}
+\setlength{\tabcolsep}{5.4pt}
+\renewcommand{\arraystretch}{1.10}
+\captionsetup{hypcap=false,font={small,sf},labelfont={bf,color=green},justification=raggedright,
+ singlelinecheck=false,labelsep=quad,skip=4pt}
+\newcommand{\topic}[1]{\par\noindent{\sffamily\bfseries\color{ink}\LARGE #1\par}\smallskip}
+\newcommand{\subtopic}[1]{\par\smallskip{\sffamily\bfseries\large\color{green}#1\par}\nopagebreak}
+\newcommand{\chart}[2]{\par\smallskip\begin{minipage}{\linewidth}
+ \includegraphics[width=\linewidth]{figures/#1.png}
+ \captionof{figure}{#2}\end{minipage}\par}
+\newcommand{\DATA}[2]{\href{https://www-nds.iaea.org/amdc/#1}{#2}}
+\newcommand{\R}{\mathrm{RMSE}}
+\newcommand{\Hh}{\mathrm{half}}
+\newcommand{\gk}{\mathrm{GK}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\raggedbottom
+\title{Half the local staggering}
+\author{Jaime Nistal}
+\date{2026-12-20}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{30}{33}\selectfont Half the local staggering\par}
+{\sffamily\large\color{green}A one-sided mass rule reduces large errors in heavy nuclei\\
+but loses to a global curve on newly measured masses\par}
+{\bfseries Jaime Nistal}\enspace\textperiodcentered\enspace Conjecture Lab\enspace\textperiodcentered\enspace Revised after independent AI review
+
+\subtopic{Abstract}
+We estimate atomic mass excess from eight measured neighbors by averaging a global parity term with a local proton--neutron contrast. On 606 heavy AME2020 targets held back from fitting, the rule gave 121.25 keV root-mean-square error (RMSE), versus 145.66 for one transverse Garvey--Kelson (GK) prediction. It was closer on 323 targets. Gold supplied 35.7\% of the squared-error gain. Three-neighbor averages from Fu and Jiao already clear the proposed 10\% threshold. The half rule's 6.18 and 7.84 keV margins come entirely from odd mass numbers.
+
+Removing the local term reduced error in both edition-transfer tests. On 24 gaps with new experimental values in AME2026, the half rule scored 154.63 keV, the global term alone 142.51, and AME2020 extrapolations 148.53. We narrowed the conjecture to single GK after seeing these outcomes. They cannot independently confirm the retained claim.
+\chart{chart}{Blue marks smaller absolute errors for the half rule and orange for single GK. Of the 62 circled AME2020 gaps, 24 subsequently acquired experimental masses. The two-sided average uses additional neighbors.}
+
+\subtopic{What would count as a successful prediction?}
+The reduction in heavy RMSE was 16.76\%, but the 95\% spatial interval of 6.99--24.22\% crosses the 10\% threshold. Only 6 heavy targets were available across both edition transfers. The next test needs new measurements, with predictions fixed before the results are known.
+
+\smallskip\noindent{\color{faint}\rule{\linewidth}{.8pt}}\par
+\textbf{Retained conjecture.} For new heavy ground states with $Z\ge68$, $N-Z\ge5$, $A\ge42$ and all eight inward masses measured, pooled $\R_{\Hh}/\R_{\gk}\le0.90$ for a single transverse GK corner prediction. A pass cannot by itself select the half weight.
+
+\newpage
+\topic{1\quad What can three squares tell us?}
+Use atomic mass excess in keV. On the inward side of a target $(Z,N)$ define $M_{ij}=M(Z+i,N-j)$ for $0\le i,j\le2$ and $A=Z+N$. Each step toward larger $i$ or $j$ decreases neutron excess. Four unit squares fit in this grid. Write
+\begin{align}
+D_{ij}&=M_{ij}-M_{i+1,j}-M_{i,j+1}+M_{i+1,j+1},\qquad i,j\in\{0,1\},\\
+C&=D_{11}-\tfrac12(D_{10}+D_{01}),\qquad P=(-1)^{A+1}/\sqrt{A},\qquad S=\frac{60000-90000A^{-1/3}}{A}.\notag
+\end{align}
+A unit square compares the mass cost of a neutron in two adjacent elements. Linear rest-mass terms and functions of one coordinate cancel. In the positive-binding convention $D_{00}$ is the unit difference at $(Z+1,N)$, hence the parity of $A+1$ \cite{odd,wu}. Define $B=M_{10}+M_{01}-M_{11}$. The proposed rule is
+\begin{equation}
+\boxed{\ \widehat M_{00}=B+1.06S+1500P+\tfrac14 C\ }.
+\end{equation}
+If each square has a common background $S_0$, with $D_{11}=S_0+u$ and $D_{10}=D_{01}=S_0-u$, then $C/2=u$. The rule averages this local estimate with $3000P$. It generalizes to local weight $w$ by replacing the last two terms by $(1-w)3000P+wC/2$. We fixed $w=1/2$ empirically. Global-only and local-only estimates correspond to $w=0$ and $w=1$, respectively.
+
+\subtopic{Mass coefficients and calibration}
+The mass part of observed minus predicted is $\sum_{ij}W_{ij}M_{ij}$, where
+\[
+ W=\frac18\begin{pmatrix}8&-7&-1\\-7&4&3\\-1&3&-2\end{pmatrix}.
+\]
+All row and column sums vanish. The remaining offsets are $-1.06S-1500P$. We check the expansion for every scored grid. The form of $S$ uses the SkP symmetry coefficients in Stoitsov et al., Eq.~3 \cite{stoitsov}. Its scale on unit squares is empirical. We explored powers $1/2,2/3,1$, mass cuts and local differences on the light region. A least-squares fit of $(S,P,C)$ there gave $(1.06390, 1444.10978, 0.25308)$. We rounded the coefficients and recorded them in \texttt{work/lock.md} before heavy scoring. This internal record has no independent timestamp.
+
+\subtopic{Measured inputs}
+The \DATA{ame2020/mass_1.mas20.txt}{AME2020} and \DATA{ame2020/nubase_4.mas20.txt}{NUBASE2020} tables \cite{ame20,nub20} share their evaluation. We require ground-state index zero, unflagged mass and uncertainty, and positive standard uncertainty in both. From 3,558 entries, 1,008 estimates and the zero-uncertainty reference are excluded, leaving 2,549. We impose $Z\ge8$, $A\ge42$, $N-Z\ge5$ and eight eligible neighbors. These cuts keep all squares on the neutron-rich side. The 1,658 complete grids contain 2,112 distinct masses. The 1,007 development targets have $Z\le65$ and inputs through $Z=67$. We leave a buffer of 45 targets with $Z=66,67$. No raw mass used for calibration occurs in the heavy grids. Heavy targets can provide measured inputs to other heavy grids.
+
+\newpage
+\topic{2\quad The choice of comparator matters}
+Transverse GK predicts $\widehat D_{00}=D_{11}$ \cite{gk,morales}. It is the only single six-mass relation in this orientation that contains the corner of our inward grid. On the same measured nuclei, the Barea et al. average \cite{barea} uses both sides. For Eqs.~1 and 2 of Morales et al., we solve for the target at each of six positions and average all solutions with five measured inputs. The mean is 10.5 estimates per target and the resulting error is only 67.35 keV. The one-sided comparison applies where outward neighbors are missing.
+
+\subtopic{Heavy AME2020 holdout}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & RMSE & MAE & Bias & RMSE / GK \\
+\midrule
+Single transverse GK & 145.66 & 109.69 & $-$8.59 & 1.000 \\
+Fu average & 127.44 & 99.13 & $-$5.73 & 0.875 \\
+Jiao, both parities & 129.09 & 100.53 & $-$12.27 & 0.886 \\
+Smooth curve & 134.61 & 109.68 & $-$14.38 & 0.924 \\
+Global parity only & 133.71 & 108.60 & $-$16.54 & 0.918 \\
+Local parity only & 127.50 & 97.37 & $-$18.80 & 0.875 \\
+Three squares & 140.61 & 105.53 & $-$16.71 & 0.965 \\
+Calibrated diagonal & 123.17 & 97.37 & $-$12.45 & 0.846 \\
+Unrestricted four-term & 121.22 & 94.99 & $-$17.69 & 0.832 \\
+Contrast refit & 120.73 & 94.47 & $-$16.80 & 0.829 \\
+Frozen half rule & 121.25 & 95.20 & $-$17.67 & 0.832 \\
+Two-sided GK average & 67.35 & 48.30 & $-$0.13 & 0.462 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+Errors are in keV. Bias is prediction minus evaluation. The last row allows more information. The three-term smooth fit uses $(1/A,A^{-4/3},P)$ and the calibrated diagonal uses $(S,P,D_{11})$. The unrestricted fit uses $S,P,D_{11},(D_{01}+D_{10})/2$. Each fit uses least squares on the development region. The frozen rule and calibrated diagonal have nearly equal heavy errors. Fitting one coefficient in $g+\lambda(D_{11}-g)$, $g=1.06S+3000P$, gives $\lambda=0.3124$ and 123.50 keV.
+
+\subtopic{Three measured neighbors suffice for a strong baseline}
+We added two fixed comparisons after review. Each predicts $B+\widehat D_{00}$. In keV,
+\[
+\widehat D_\mathrm{Fu}=\begin{cases}74&A\ \mathrm{even}\\74+69861/(A+1)&A\ \mathrm{odd},\end{cases}
+\quad
+\widehat D_\mathrm{Jiao}=\begin{cases}13000/A&A\ \mathrm{even}\\82900/A&A\ \mathrm{odd}.\end{cases}
+\]
+We use the Fu et al. average \cite{fu} as quoted in Jiao, Eq.~2 \cite{jiao}. We checked both coefficients against Arima and Zhao, Fig.~2 and p.~4 \cite{arima}. Their negative interaction at mass $A'=A+1$ changes sign in our convention and reverses target parity. We could not verify the subscription text directly. Jiao's Eqs.~3 and 7 use target $A$ itself. Neither comparison includes additional shell corrections.
+
+Fu applies for $A\ge100$ and Jiao for even $A\ge42$ or odd $A>100$. All heavy cases qualify. Their published calibrations included the heavy region, while ours excluded it. Refitting Jiao's two inverse-mass constants only on development gives 140.79 keV. The published ratios, 0.875 and 0.886, already satisfy the conjecture's threshold.
+
+The two parity groups contain 303 targets each. For odd $A$, the half rule gives 130.98 keV against 145.20 and 146.67 for Fu and Jiao. For even $A$, the ordering reverses. The corresponding errors are 110.67, 106.75 and 108.71 keV. We therefore restrict the interpretation of the advantage over these published formulas to odd $A$.
+
+\newpage
+\topic{3\quad Where the improvement comes from}
+The half rule reduced pooled heavy RMSE by 16.76\% (95\% tile interval 6.99--24.22\%). The interval crosses 10\%. The median absolute error decreased only 5.1\%, from 85.21 to 80.90 keV. The rule was closer on 323 of 606 targets. The largest ten gains account for 43.9\% of the net squared-error reduction.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Protons & Targets & Half & GK & Ratio & Gain share \\
+\midrule
+68–69 & 41 & 119.93 & 129.75 & 0.924 & 2.5\% \\
+70–74 & 102 & 107.46 & 124.54 & 0.863 & 10.2\% \\
+75–79 & 123 & 147.91 & 200.19 & 0.739 & 56.7\% \\
+80–84 & 142 & 121.87 & 143.92 & 0.847 & 21.1\% \\
+85–89 & 137 & 116.33 & 119.28 & 0.975 & 2.4\% \\
+90–94 & 47 & 91.92 & 115.70 & 0.794 & 5.9\% \\
+95–98 & 14 & 80.42 & 98.81 & 0.814 & 1.2\% \\
+\bottomrule
+\end{tabular*}
+\end{center}
+Gain share is the band's sum of GK squared error minus half-rule squared error, divided by the corresponding full sum. Gold alone ($Z=79$, 25 targets) supplies 35.7\%. Without gold the ratio is 0.870. Bands 68--69 and 85--89 miss the target. Grouping by residues $(Z\bmod 3,N\bmod 3)$ makes the mass inputs disjoint within each group. Ratios span 0.66--1.07, with 5 of nine groups meeting the threshold.
+
+\subtopic{Paired inference}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Comparator & Saved (keV) & 95\% interval & $p$ & BH $q$ & Tiles won\\
+\midrule
+Single transverse GK & 24.41 & 8.86 to 40.36 & 0.0044 & 0.0103 & 18 \\
+Smooth curve & 13.35 & 5.12 to 23.50 & 0.0021 & 0.0075 & 23 \\
+Calibrated diagonal & 1.91 & $-$2.61 to 6.40 & 0.4242 & 0.4242 & 19 \\
+Global parity only & 12.45 & 4.85 to 21.81 & 0.0018 & 0.0075 & 23 \\
+Local parity only & 6.25 & $-$0.59 to 12.20 & 0.1239 & 0.1445 & 13 \\
+Fu average & 6.18 & 0.70 to 12.78 & 0.0462 & 0.0647 & 17 \\
+Jiao, both parities & 7.84 & 2.23 to 14.54 & 0.0137 & 0.0240 & 17 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+We resampled the 28 nonempty $(\lfloor Z/5\rfloor,\lfloor N/8\rfloor)$ tiles with replacement 50,000 times, paired by method. Saved RMSE is comparator minus half. Intervals use percentiles of recomputed pooled differences. Two-sided sign flips act on each tile's summed squared-loss difference, with 50,000 draws and a plus-one correction. Benjamini--Hochberg adjustment covers the seven comparisons above, including two post-review additions. It does not account for the exploratory search.
+
+At a 5\% false discovery rate, the comparison with Jiao passes the adjusted threshold and the comparison with Fu misses it. The interval against the calibrated diagonal includes zero. All of these tests concern equal error. They cannot establish a reduction of at least 10\% against GK.
+
+The count of tiles won against GK gives two-sided binomial $p=0.185$. The size of each win matters. Overlap and common calibration links can compromise independence and sign symmetry. A separate check shuffled $C$ within parity and 20-unit mass bands. The median RMSE over 5,000 draws was 137.73 keV ($p=0.0002$). Shuffling disrupts spatial dependence as well as local matching.
+
+\newpage
+\topic{4\quad What survives spatial masking?}
+\chart{tests}{Left, the eight mass coefficients in the prediction. Center, the global and local estimates each enter at full weight in their respective bars. Right, recursive masks across the whole chart. For heavy masks alone, half and GK nearly tie at 299.25 and 299.11 keV.}
+
+\subtopic{Blocks and islands}
+We hide $[Z-5,Z]\times[N,N+5]$ and score its inward corner. A second design hides six consecutive values of $N-Z$ and scores the smallest. Every scored input is exterior. We exclude any training grid touching the mask or test inputs and refit the three contrast coefficients. Across 1,658 cases, refitted RMSE was 150.84 keV for rectangles and 151.62 for strips versus 187.48 for GK. These tests reuse the choice of functional form. Only the separate heavy test excludes coefficient development entirely.
+
+We also hide nine masses in the outward corner of each complete $5\times5$ patch. Each method starts with 16 measured boundary values and feeds back its own predictions in increasing neutron excess. The 1,218 overlapping masks yield 10,962 target occurrences. The half rule, single GK and calibrated diagonal give 303.79, 382.14 and 297.18 keV. Repeated occurrences are dependent. The one-step result does not extend to arbitrary missing regions.
+
+\subtopic{Parity and measurement precision}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Heavy subset & $n$ & Half & Fu & Jiao & GK & Half / GK\\
+\midrule
+Even--even & 163 & 105.80 & 101.77 & 103.69 & 132.16 & 0.801 \\
+Even--odd & 154 & 125.22 & 142.26 & 143.86 & 145.14 & 0.863 \\
+Odd--even & 149 & 136.69 & 148.18 & 149.53 & 162.04 & 0.844 \\
+Odd--odd & 140 & 116.07 & 112.28 & 114.28 & 142.79 & 0.813 \\
+$\sigma\le50$ keV & 476 & 120.89 & 122.47 & 123.98 & 150.99 & 0.801 \\
+$\sigma\le10$ keV & 98 & 146.96 & 147.37 & 151.34 & 162.32 & 0.905 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+Both published averages win on even totals. The advantage comes from odd totals. The 10~keV cut applies to all nine masses and misses the 10\% target.
+
+\newpage
+\topic{5\quad Predicting real gaps}
+\chart{transfer}{Twenty-four earlier forecasts compared with new experimental evaluations. Lines connect absolute errors for the same target. The full rows below retain out-of-range comparator values for matched samples.}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Editions & $n$ & Half & GK & Global & Local & Fu & Jiao & AME \#\\
+\midrule
+2016--20 & 11 & 164.43 & 284.02 & 133.53 & 222.73 & 184.06 & 194.37 & 194.46 \\
+2020--26 & 24 & 154.63 & 224.96 & 142.51 & 192.68 & 144.71 & 136.46 & 148.53 \\
+Heavy only & 6 & 90.60 & 111.48 & 79.79 & 121.98 & 96.22 & 101.71 & 146.11 \\
+$A\ge100$ & 16 & 136.58 & 176.46 & 127.68 & 163.31 & 137.10 & 132.70 & 129.09 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Only earlier experimental neighbors enter each prediction. Flagged (\#) AME target estimates enter solely as competing forecasts after selection. All outcomes have positive experimental uncertainties. We used \DATA{ame2016/mass16.txt}{AME2016} \cite{ame16}, AME2020 \cite{ame20,nub20} and \DATA{ame2026/mass_1.mas26.txt}{AME2026} matched to \DATA{ame2026/nubase_1.mas26.txt}{NUBASE2026} \cite{ame26,nub26}. The first test overlaps development. Fu is outside range on 6 earlier and 8 later cases, Jiao on 2 and 3.
+
+Global parity alone beat the half rule in both transfers. The local endpoint was the worst non-GK variant in each. Only 6 of 35 cases are heavy. On the later gaps, averaging available GK estimates gave 218.05 keV against 224.96 for one. The half rule beat single GK on 17 of 24 targets and won 12 of 17 tiles. Its paired gain was 70.33 keV (95\% interval 37.04 to 101.57, $p=0.0050$, $q=0.0402$). The later family contains the seven heavy comparisons plus AME.
+
+The rule beat the AME forecast on 15 targets. AME minus half RMSE was $-$6.10 keV (95\% interval $-$77.84 to 59.76). The comparison is inconclusive. After seeing AME2026, we kept the GK comparison that passed and dropped the smooth criterion that failed (141.70 versus 154.63 keV). These observations selected the claim.
+
+The half rule's mean signed error on the 24 later targets was $-$50.38 keV, against $-$3.79 for AME. Requiring eight inputs also costs coverage. With three neighbors, 78 earlier gaps were addressable, including 28 later measured. With eight, the corresponding counts are 62 and 24.
+
+\newpage
+\topic{6\quad Limits and a prospective test}
+\subtopic{An empirical interpolation check}
+The classical relations, their generalizations and their use in extrapolation have a long history \cite{gk,bao,corr,cheng,modgk,bentley}. The candidate contribution is the specified one-sided mixture, with its separately restored background. We found no exact match in the sources inspected. The result establishes neither priority nor an optimal half weight. A scan from 0 to 1 by 0.05 minimized error at 0.50 in development, 0.60 in the heavy holdout and 0.00 in pooled edition transfer.
+
+The gain is consistent with damping extreme errors. The squared coefficient norms are $101/32$ for the half rule and 6 for GK, suggesting lower noise under independent, equal-variance errors. We propagate printed standard uncertainties as $\sqrt{\sum_i W_i^2\sigma_i^2}$ under independence. We also use AMDC primary correlations where all nine masses are covered. With common weights $1/(50^2+\sigma_{\Hh}^2)$, half and GK score 121.85 and 147.20 keV on all 606 heavy cases. The ordering reverses on the 19 fully covered heavy cases using correlated uncertainties (152.95 versus 140.47 keV). The subset also reverses unweighted. No AME2020 target here reaches $Z=104$.
+
+\subtopic{Forecasts with 2026 inputs}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Nuclide & $Z$ & $N$ & Half (keV) & Input $\sigma$ & Upper bound & Single GK\\
+\midrule
+$^{252}$Bk & 97 & 155 & 78,537.41 & 12.39 & 22.36 & 78,615.15 \\
+$^{205}$Pt & 78 & 127 & $-$13,167.23 & 13.63 & 30.30 & $-$13,308.21 \\
+$^{230}$Rn & 86 & 144 & 42,018.95 & 14.87 & 33.51 & 42,074.43 \\
+$^{207}$Au & 79 & 128 & $-$10,918.83 & 16.68 & 29.87 & $-$11,069.55 \\
+$^{209}$Hg & 80 & 129 & $-$8,515.50 & 17.73 & 27.62 & $-$8,645.95 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+These five heavy gaps have the smallest propagated input uncertainties after excluding ambiguous ordering. We omit the target from the variance and use $\sum_{i\ne0}|W_i|\sigma_i$ as the upper bound on the input standard deviation under arbitrary correlations. Neither value includes model error. The development 90th percentile absolute error was 271.86 keV. This is a reference scale without guaranteed coverage.
+
+Only 25 of 64 refreshed forecasts are heavy. With six heavy resolutions in the last interval, collecting 30 new heavy targets could take several cycles. Freeze eligibility and predictions before measurement, identify ground states and separate isomers where possible \cite{rh}, and report every eligible result. At 30 unique targets across at least six tiles, an RMSE ratio above 0.90 misses the target. An interval crossing 0.90 leaves the test inconclusive. Report the smooth, published and evaluator comparisons too.
+
+\subtopic{Reproduction and responsibility}
+Run \texttt{python3 reproduce.py} with the pinned files and package versions in \texttt{metrics.json} and \texttt{data\_manifest.json}. The Colab CPU replay took 11.73 s. Jaime Nistal is the project author. OpenAI Codex designed and executed the analysis and drafted the text and media. An independent AI audit (\texttt{claude-fable-5-2}) returned \texttt{PASS\_WITH\_REVISIONS}. This revision addresses M1--M7 without a second sign-off. There has been no human peer review or new laboratory measurement.
+
+\newpage
+\begingroup
+\fontsize{9.3}{11.25}\selectfont
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{\sffamily\color{ink}References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3.8pt plus .5pt}
+\bibitem{gk} G. T. Garvey, W. J. Gerace, R. L. Jaffe, I. Talmi, I. Kelson. Set of Nuclear-Mass Relations and a Resultant Mass Table. \textit{Rev. Mod. Phys.} \textbf{41}, S1--S80 (1969). \doi{10.1103/RevModPhys.41.S1}.
+\bibitem{barea} J. Barea, A. Frank, J. G. Hirsch, P. Van Isacker, S. Pittel, V. Velázquez. Garvey-Kelson relations and the new nuclear mass tables. \textit{Phys. Rev. C} \textbf{77}, 041304 (2008). \doi{10.1103/PhysRevC.77.041304}.
+\bibitem{morales} Irving O. Morales, J.C. López Vieyra, J.G. Hirsch, A. Frank. How good are the Garvey–Kelson predictions of nuclear masses? \textit{Nucl. Phys. A} \textbf{828}, 113--124 (2009). \doi{10.1016/j.nuclphysa.2009.07.001}. \href{https://arxiv.org/abs/0904.0419}{arXiv:0904.0419}.
+\bibitem{stoitsov} M. Stoitsov, R. B. Cakirli, R. F. Casten, W. Nazarewicz, W. Satuła. Empirical Proton-Neutron Interactions and Nuclear Density Functional Theory: Global, Regional, and Local Comparisons. \textit{Phys. Rev. Lett.} \textbf{98}, 132502 (2007). \doi{10.1103/PhysRevLett.98.132502}. \href{https://arxiv.org/abs/nucl-th/0611047}{arXiv:nucl-th/0611047}.
+\bibitem{fu} G. J. Fu, Y. Lei, H. Jiang, Y. M. Zhao, B. Sun, A. Arima. Description and evaluation of nuclear masses based on residual proton-neutron interactions. \textit{Phys. Rev. C} \textbf{84}, 034311 (2011). \doi{10.1103/PhysRevC.84.034311}.
+\bibitem{arima} Akito Arima, Yu-Min Zhao. The empirical p-n interactions and atomic masses. \textit{J. Phys. Conf. Ser.} \textbf{403}, 012045 (2012). \doi{10.1088/1742-6596/403/1/012045}.
+\bibitem{bao} M. Bao, Z. He, Y. Lu, Y. M. Zhao, A. Arima. Generalized Garvey-Kelson mass relations. \textit{Phys. Rev. C} \textbf{88}, 064325 (2013). \doi{10.1103/PhysRevC.88.064325}.
+\bibitem{corr} Y. Y. Cheng, Y. M. Zhao, A. Arima. Strong correlations of the Garvey-Kelson mass relations. \textit{Phys. Rev. C} \textbf{89}, 061304 (2014). \doi{10.1103/PhysRevC.89.061304}.
+\bibitem{cheng} Y. Y. Cheng, Y. M. Zhao, A. Arima. Reconstitution of local mass relations. \textit{Phys. Rev. C} \textbf{90}, 064304 (2014). \doi{10.1103/PhysRevC.90.064304}.
+\bibitem{odd} Y. Y. Cheng, Y. M. Zhao, A. Arima. Odd-even staggering in the neutron-proton interaction and nuclear mass models. \textit{Phys. Rev. C} \textbf{91}, 024314 (2015). \doi{10.1103/PhysRevC.91.024314}.
+\bibitem{wu} Zheying Wu, S. A. Changizi, Chong Qi. Empirical residual neutron-proton interaction in odd-odd nuclei. \textit{Phys. Rev. C} \textbf{93}, 034334 (2016). \doi{10.1103/PhysRevC.93.034334}. \href{https://arxiv.org/abs/1603.07290}{arXiv:1603.07290}.
+\bibitem{modgk} Y. Y. Cheng, H. Jiang, Y. M. Zhao, A. Arima. Improved mass extrapolations by the Garvey–Kelson relations. \textit{J. Phys. G} \textbf{44}, 115102 (2017). \doi{10.1088/1361-6471/aa8a25}.
+\bibitem{jiao} Baobao Jiao. Description and prediction of even-A nuclear masses based on residual proton–neutron interactions. \textit{Mod. Phys. Lett. A} \textbf{33}, 1850156 (2018). \doi{10.1142/S0217732318501560}. \href{https://arxiv.org/abs/1706.08686}{arXiv:1706.08686}.
+\bibitem{ame16} Meng Wang, G. Audi, F. G. Kondev, W.J. Huang, S. Naimi, Xing Xu. The AME2016 atomic mass evaluation (II). Tables, graphs and references. \textit{Chin. Phys. C} \textbf{41}, 030003 (2017). \doi{10.1088/1674-1137/41/3/030003}.
+\bibitem{ame20} Meng Wang, W.J. Huang, F.G. Kondev, G. Audi, S. Naimi. The AME2020 atomic mass evaluation (II). Tables, graphs and references. \textit{Chin. Phys. C} \textbf{45}, 030003 (2021). \doi{10.1088/1674-1137/abddaf}.
+\bibitem{nub20} F.G. Kondev, M. Wang, W.J. Huang, S. Naimi, G. Audi. The NUBASE2020 evaluation of nuclear physics properties. \textit{Chin. Phys. C} \textbf{45}, 030001 (2021). \doi{10.1088/1674-1137/abddae}.
+\bibitem{ame26} W.J. Huang, R. Chakma, Meng Wang, F.G. Kondev, S. Naimi. The AME2026 Atomic Mass Evaluation (II). Tables, graphs, and references. \textit{Chin. Phys. C} \textbf{50}, 120003 (2026). \doi{10.1088/1674-1137/aebceb}.
+\bibitem{nub26} F. G. Kondev, R. Chakma, W. J. Huang, M. Wang, S. Naimi. The NUBASE2026 Evaluation of Fundamental Nuclear Physics Properties. \textit{Chin. Phys. C} \textbf{50}, 120001 (2026). \doi{10.1088/1674-1137/aebced}.
+\bibitem{rh} M. Hukkanen et al. Odd-odd neutron-rich rhodium isotopes studied with the double Penning trap JYFLTRAP. \textit{Phys. Rev. C} \textbf{107}, 014306 (2023). \doi{10.1103/PhysRevC.107.014306}. \href{https://arxiv.org/abs/2210.10674}{arXiv:2210.10674}.
+\bibitem{bentley} I. Bentley, A. Fiorito III, M. Gebran, W. S. Porter, A. Aprahamian. Combined Garvey Kelson Relations for Mass Determinations and Machine Learning. \href{https://arxiv.org/abs/2603.07015}{arXiv:2603.07015} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
+
