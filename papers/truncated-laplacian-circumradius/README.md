@@ -1,6 +1,6 @@
 # The first truncated eigenvalue is determined by the circumradius
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2612.12290](https://aixiv.online/abs/2612.12290)
 
 **Result.** Proves the generalized positive-LSC principal eigenvalue formula for minus the largest Hessian eigenvalue on bounded convex domains. The fixed-perimeter and fixed-diameter claims follow; this is not about the ordinary Laplacian.
 

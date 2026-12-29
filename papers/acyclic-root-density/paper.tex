@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\C}{\mathbb C}
+\title{Density of acyclic roots on trivially perfect graphs}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+Barton, Brown, and Pike asked for the closure of the roots of the graph acyclic polynomial and the closure of its real roots. We prove that these closures are, respectively, \(\C\) and \((-\infty,0]\), already among connected trivially perfect graphs of diameter two. Diameter two is best possible for both conclusions.
+\end{abstract}
+
+For a finite simple graph \(G\), write \(A(G,z)=\sum_S z^{|S|}\), where the sum is over vertex sets \(S\subseteq V(G)\) for which the induced subgraph \(G[S]\) is a forest. The empty set contributes \(1\). In Question~3.6 of \cite{BBP}, Barton, Brown, and Pike ask whether some open set is free of acyclic roots, what their complex closure is, and whether the closure of the real roots is the nonpositive real axis. We answer all three parts.
+
+\begin{theorem}
+Let \(\mathcal{G}\) consist of the graphs \(K_r\vee(mK_s)\), where \(r\ge1\), \(m\ge2\), \(s\ge2\) are integers and \(\vee\) denotes join. Then
+\[
+\overline{\{\,z\in\C:A(G,z)=0,\ G\in\mathcal{G}\,\}}=\C,\qquad
+\overline{\{\,x\in\mathbb R:A(G,x)=0,\ G\in\mathcal{G}\,\}}=(-\infty,0].
+\]
+The graphs in \(\mathcal{G}\) are connected and trivially perfect, of diameter two. Neither conclusion holds for the class of connected graphs of diameter at most one.
+\end{theorem}
+
+\begin{proof}
+Write \(B_s(z)=1+sz\) and \(D_s(z)=1+sz+\binom{s}{2}z^2\). Selecting no vertex from the central \(K_r\) allows an independent choice of up to two vertices from each outside clique. Selecting one central vertex allows up to one vertex from each outside clique; selecting more would form a triangle. A pair of central vertices forbids any outside vertex, and three central vertices already form a triangle. Consequently,
+\begin{equation}\label{eq:formula}
+  A(K_r\vee(mK_s),z)=D_s(z)^m+rz B_s(z)^m+\binom{r}{2}z^2 .
+\end{equation}
+This follows also from the general join formula of \cite[Theorem~1.3]{BBP}.
+The fixed case \(r=s=2\) is the family \(K_{1,m}[K_2]\) of \cite[Theorem~2.23]{BBP}, whose root limits form a circle and a truncated lima\c{c}on. The crucial step below is to allow \(r\) to grow with \(m\) and choose \(s\) for the target \(z_0\). The graphs in question can be built from singletons by disjoint unions and additions of universal vertices, so are trivially perfect. Vertices in different outside cliques have distance two via a central vertex; all other pairs are adjacent.
+
+Fix \(z_0\ne0\). As \(s\to\infty\) through integers,
+\[
+ |B_s(z_0)|/s\longrightarrow |z_0|,
+ \qquad
+ |D_s(z_0)|/s^2\longrightarrow \tfrac12 |z_0|^2 .
+\]
+Choose and fix \(s\ge2\) such that \(a:=|B_s(z_0)|>1\) and \(|D_s(z_0)|<a^2\). For \(m\ge2\), put
+\[
+r_m=\left\lceil \frac{2a^m}{|z_0|}\right\rceil,\qquad
+z_m(w)=z_0+w/m,\qquad
+\lambda=s/B_s(z_0)\ne0 .
+\]
+For any fixed \(R<\infty\) and any fixed \(\rho\) strictly between \(|D_s(z_0)|/a^2\) and 1, the inequality \(|D_s(z_m(w))|\le\rho a^2\) holds uniformly for \(|w|\le R\) and all sufficiently large \(m\). Therefore
+\[
+ \sup_{|w|\le R}|D_s(z_m(w))^m/r_m^2|\le |z_0|^2\rho^m/4.
+\]
+For the second term, the exact identity
+\[
+ B_s(z_m(w))^m=a^m \xi_m(1+\lambda w/m)^m,\qquad
+ \xi_m=(B_s(z_0)/a)^m ,
+\]
+shows that the factor depending on \(w\) other than \(z_m(w)\) tends locally uniformly to \(e^{\lambda w}\). Indeed, the analytic logarithm near 1 gives \(m\log(1+\lambda w/m)=\lambda w+O_R(m^{-1})\), uniformly for \(|w|\le R\) once \(m>2|\lambda|R\).
+
+Choose a subsequence along which \(\xi_m\to\xi\) with \(|\xi|=1\). Because \(a^m/r_m\to |z_0|/2\) and \(\binom{r_m}{2}/r_m^2\to1/2\), \eqref{eq:formula} yields the locally uniform limit
+\[
+ \frac{A(K_{r_m}\vee(mK_s),z_m(w))}{r_m^2}
+   \longrightarrow
+ F(w):=\frac{z_0^2}{2}+\frac{z_0|z_0|\xi}{2}e^{\lambda w}.
+\]
+The exponential equation \(e^{\lambda w}=-z_0/(|z_0|\xi)\) has a solution, and at every solution \(F'(w)=-\lambda z_0^2/2\ne0\). On a sufficiently small circle about one such solution \(F\) is bounded away from zero. By Rouch\'e's theorem the normalized polynomials have a zero inside that fixed circle for all sufficiently large indices in the subsequence. In the original coordinate those zeros tend to \(z_0\). This proves the first closure, including 0 by closedness.
+
+If \(z_0<0\) is real, take \(s\) sufficiently large that also \(B_s(z_0)<-1\). Along the even \(m\) the phase factor is always 1, and \(\lambda<0\) is real. The limit becomes
+\[
+ F(w)=\tfrac12 z_0^2(1-e^{\lambda w}).
+\]
+It is strictly negative at \(w=-1\), and strictly positive at \(w=1\). Since convergence holds at both points and the normalization is positive real, the actual polynomials have these signs at \(z_0-1/m\) and \(z_0+1/m\), respectively, for all sufficiently large even \(m\). Each therefore has a real zero in the intervening interval. No nonnegative real number is a root of an acyclic polynomial, by its nonnegative coefficients and constant term 1. This proves the second closure.
+
+The connected graphs of diameter at most one are cliques. For \(n\ge3\), \(A(K_n,z)=1+nz+\binom n2 z^2\) has negative discriminant \(n(2-n)\), and its roots have modulus \(\sqrt{2/(n(n-1))}\), tending to 0. For \(n=1,2\) the only root is \(-1\). This proves the diameter claim.
+\end{proof}
+
+\paragraph{Disclosure.}
+AI systems developed the construction, drafted the proof and checker, and independently checked the argument. These checks are not human peer review or proof-assistant verification.
+
+\begin{thebibliography}{1}
+\bibitem{BBP}
+C.~Barton, J.~I.~Brown, and D.~A.~Pike.
+\newblock Acyclic polynomials of graphs.
+\newblock \emph{Australas. J. Combin.}, 82(2):146--181, 2022.
+\newblock \href{https://ajc.maths.uq.edu.au/pdf/82/ajc_v82_p146.pdf}{Journal PDF}; \href{https://arxiv.org/abs/2011.01735}{arXiv:2011.01735}.
+\end{thebibliography}
+\end{document}

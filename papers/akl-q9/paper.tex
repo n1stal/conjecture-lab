@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\title{\textbf{The fourth-root scale for maximal supplements}\\[-1mm]{\large A uniform answer in asymptotic order to Alon--Kravitz--Larson's Question 9}}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a finite abelian group \(G\), a set is solid if it cannot be enlarged without changing its difference set. We prove that the smallest cardinality of a nonempty solid set which is not a maximal additive supplement is \(\Theta(|G|^{1/4})\), with absolute constants for every sufficiently large finite abelian group, not only in the worst group of each order. A deterministic seed covers exceptional targets before a random independent set completes the construction. Conversely, a thin difference basis and a bounded number of outsiders force too many missing targets into a single translate of a packing set.
+\end{abstract}
+
+Write \(D(S)=S-S\) and \(n=|G|\). A \emph{supplement} \(C\) for a nonempty \(W\) makes every sum \(c+w\) distinct, and is maximal if it cannot be enlarged with \(W\) fixed. We call \(C\) a maximal supplement if such a \(W\) exists. It is \emph{solid} if no proper superset has the same difference set. By translating neither criterion changes. For nonempty \(C,W\) the characterization is
+\[
+       D(C)\cap D(W)=\{0\},\qquad C+D(W)=G .
+\]
+Indeed the first condition is injectivity of addition; the second means no outside element has its translate of \(W\) disjoint from all current translates. Solidity means \((x-C)\setminus D(C)\ne\varnothing\) for all \(x\notin C\).
+\begin{theorem}
+There are absolute \(a,b>0\) such that for every sufficiently large finite abelian \(G\), of order \(n\), the smallest size \(s(G)\) of a nonempty solid non-maximal-supplement satisfies \(a n^{1/4}\le s(G)\le b n^{1/4}\). More precisely,
+\[
+ \liminf_{n\to\infty}\min_{|G|=n}\frac{s(G)}{n^{1/4}}\ge\frac1{\sqrt2},
+ \qquad
+ s(\Z/n\Z)\le 2n^{1/4}+O(1).
+\]
+\end{theorem}
+The optimal guaranteed integer cutoff in a particular group is \(s(G)-1\). This gives its order, not its exact value or optimal leading constant. Alon--Kravitz--Larson [1, Thm.~5 and Question~9] prove a universal guarantee of order \((n/\log n)^{1/4}\). Their Theorem~6 uses safe-pair insertion in infinite groups; the finite seed and random completion here avoid the logarithmic loss. Their Question~10 concerns random sets and is not settled here.
+
+\newpage
+\section*{1. A partner for every sufficiently small solid set}
+Put \(k=|C|\), \(D=D(C)\), \(d=|D|\le k^2\), and fix \(0<\theta<1\). Call \(x\notin C\) exceptional if fewer than \(\theta k\) members of \(x-C\) lie outside \(D\). There are at most \(d/(1-\theta)\) exceptional \(x\), since \(\sum_x|(x-C)\cap D|=kd\). For each exceptional target choose a legal nonzero difference \(\delta\in(x-C)\setminus D\) by solidity. Greedily form \(W_0\), adding a pair \(y,y+\delta\) for each target unless already covered. At any step it suffices to avoid
+\[
+       (W_0+D)\ \cup\ (W_0+D-\delta)
+\]
+as possible \(y\). The seed always has at most \(2d/(1-\theta)\) elements, so a choice exists for \(n>4d^2/(1-\theta)\). Its internal differences remain legal, and \(C+D(W_0)\) covers every exceptional target.
+
+Let \(U=G\setminus(W_0+D)\) and form a graph on \(U\) by joining vertices whose difference belongs to \(D\setminus\{0\}\). Draw a random independent set \(I\), with probability proportional to \(z^{|I|}\), \(z=(d+2k+1)^{-1}\). Then \(W=W_0\cup I\) has no nonzero forbidden difference. Consider a nonexceptional \(x\notin C\). For each \(\delta\in(x-C)\setminus D\) at least \(n-2|G\setminus U|\) ordered pairs \((u,u+\delta)\) survive in \(U\). Distinct unordered pairs with such a difference number at least
+\[
+       M=\tfrac12\bigl(n-4d^2/(1-\theta)\bigr)\theta k.
+\]
+Each unordered pair has at most two orientations, also in the presence of elements of order two.
+
+Test these candidate edges one by one. Conditional on none of the preceding pairs being occupied at both ends, the law of \(I\) is the same hard-core measure on the graph with those edges inserted. Its degree is at most \(d-1+2k\): only differences in \(\pm(x-C)\) were inserted. The next pair \(u,v\) is a nonedge. In this graph \(H\), with partition function \(Z\),
+\[
+ \Pr(u,v\in I)=\frac{z^2 Z(H-(N[u]\cup N[v]))}{Z(H)}
+          \ge \frac{z^2}{(1+z)^{2(d+2k)}}\ge e^{-2}z^2.
+\]
+The first inequality bounds all extensions of each independent set in the remaining graph by allowing arbitrary choices in the deleted neighborhoods. Therefore the probability that any nonexceptional target remains uncovered is at most \(n\exp(-e^{-2}z^2M)\).
+
+For any fixed \(\epsilon>0\), assume \(n\ge(4+\epsilon)k^4\) and choose \(\theta>0\) so small that \(4/(1-\theta)<4+\epsilon\). Then \(z^2 M\gg_\epsilon n/k^3\gg_\epsilon n^{1/4}\). The probability bound is less than one for large \(n\), proving the lower bound. Coverage of a target outside \(C\) forces \(W\ne\varnothing\); elements of \(C\) are covered by difference zero. The case \(C=G\) is trivial.
+
+\newpage
+\section*{2. A packing obstruction and a cyclic example}
+\begin{lemma}
+Let \(A,P\subseteq G\), \(h=|P|\ge1\), \(D(P)\subseteq D(A)\). If \(h-|A\cap P|>|A\setminus P|n/h\), then \(A\) is not a maximal supplement.
+\end{lemma}
+\begin{proof}
+For a supplement partner \(W\) the translates \(w+P\) are disjoint. Thus \(|W|\le n/h\). For every \(z\), the set \((P-z)\cap D(W)\) has at most \(|W|\) elements: for each fixed \(w\in W\), at most one other choice \(w'\in W\) gives \(w'-w\in P-z\), since \(w-z+P\) contains at most one member of \(W\) (the choice \(w'=w\) is allowed). In covering \(P\) by \(A+D(W)\), each \(a\in P\) can cover only itself, and each \(a\notin P\) covers at most \(|W|\) points. This contradicts the hypothesis.
+\end{proof}
+For a cyclic example at \emph{every} large order, set \(k=\lceil n^{1/4}\rceil+2\), \(h=k^2\), \(P=[0,h]\), and
+\[
+ S=[0,k-1]\cup\{0,k,2k,\ldots,k^2\},\qquad A=S\cup\{4h\}
+ \quad\text{in }\Z/n\Z .
+\]
+We have \(|S|=2k\) and \(D(S)=[-h,h]\), by rounding up to a multiple of \(k\). For large orders \(n>12h\), so the three bands \(D(S)\), \(4h-S\), \(S-4h\) do not wrap into one another. An addable \(x\) must lie in a band since \(0\in A\). In the central band \(x-4h\in D(A)\) forces \(x\in S\); in the negative outer band \(x-4h\notin D(A)\). In the positive outer band write \(x=4h-s\); then \(x-S\subseteq D(A)\) forces \(s+S\subseteq S\), hence \(s=0\). Thus \(A\) is solid. The lemma applies because \(|P|-|S|=(k-1)^2>n/(k^2+1)\).
+
+\section*{3. A construction in every group}
+We record elementary tools for the uniform upper bound. A group \(H\) of order \(v\) has a difference basis \(U\), i.e.\ \(D(U)=H\), of size \(\le4\sqrt v\) (see also [2]). For \(v>1\), cut a composition series where \(|J|<\sqrt v\le|J'|\) and \(J'/J\) has prime order \(p\), generated by \(u+J\). Take \(b=\lceil\sqrt v/|J|\rceil\), \(X=J+[0,b-1]u\), and \(Y\) a transversal of \(H/J'\) plus \([0,\lceil p/b\rceil-1]bu\). Then \(X+Y=H\) and \(|X|,|Y|\le2\sqrt v\). Take \(U=X\cup(-Y)\); the trivial group is immediate.
+
+Write \(\Stab(S)=\{w:w+S=S\}\). An inclusion-minimal basis \(S\subseteq U\) has \(|\Stab(S)|\le2\): larger stabilizers give at least three representations of each difference, while deletion of one point destroys at most two. Translate to contain zero. Given an involution \(s\mapsto a-s\) of \(H\), we can instead take a symmetric basis \(S=a-S\), containing zero, of size \(\le8\sqrt v\) and \(|\Stab(S)|\le4\): start from \(U\cup(a-U)\) with \(0\in U\), and remove unprotected reflection orbits while preserving the basis property and zero. If the period group has order \(\ge5\), every difference has at least five representations, and any one orbit removes at most four; an orbit disjoint from \(0,a\) must exist since \(|S|\ge5\). Contradiction.
+
+\newpage
+Let \(T=8\sqrt n\). Cut a composition series of \(G\) where \(|H_0|<T\le|H_1|\) and \(H_1/H_0\) has prime order \(q\).
+
+\textbf{Comparable subgroup.} If \(|H_1|\le200T\), take \(P=H_1\), \(h=|P|\), \(y\notin P\) (possible for large \(n\)). Choose the preceding thin basis \(S\subseteq P\) with stabilizer of size at most two, except when \(y+P\) has order two: in that case use the symmetric basis with \(S=2y-S\), of stabilizer size at most four. In either case \(0\in S\). Enlarge \(S\cup\{y\}\) maximally without changing its difference set \(D=P\cup(y-S)\cup(S-y)\); the resulting \(A\) is solid.
+
+Every \(x\in A\) belongs to \(D\). For \(x\in P\), \(x-y\in D\) forces \(x\in S\); when the two outer cosets coincide this uses \(2y-S=S\). In the \(y+P\) coset \(x-S\subseteq y-S\), whence \(x-y\in\Stab(S)\). When distinct, the opposite outer coset additionally allows only centers \(x+y-S=S\), a single stabilizer coset if nonempty. Thus \(|A\cap P|=|S|=O(\sqrt h)\) and \(|A\setminus P|\le4\). Because \(h\ge8\sqrt n\), the packing lemma applies for large \(n\).
+
+\textbf{Large jump.} Otherwise take \(t=\lceil T/|H_0|\rceil\ge2\), a generator \(u+H_0\) of \(H_1/H_0\), and \(P=H_0+[0,t-1]u\). Here \(h=|P|\in[T,2T]\) and \(q>100t\). Let \(U\subseteq H_0\) be a thin basis containing zero with \(|\Stab(U)|\le2\), and \(V\subseteq[0,t-1]\) a difference basis for \([1-t,t-1]\) of size \(O(\sqrt t)\) containing zero. To obtain \(V\) take the first \(\lceil\sqrt{t-1}\rceil\) nonnegative integers, the multiples of this step through \(t-1\), and the endpoint \(t-1\). Put \(S=U+Vu\), \(y=4tu\); then \(D(S)=D(P)\), \(|S|=O(\sqrt h)\), and \(\Stab(S)=\Stab(U)\): its image would otherwise stabilize the nonempty proper subset \(V\) of a prime cyclic quotient.
+
+Again enlarge \(S\cup\{y\}\) maximally keeping its differences. It stays inside \(H_1\). The three difference bands have quotient coordinates respectively in \([1-t,t-1]\), \([3t+1,4t]\), and \([-4t,-3t-1]\). Our choice of \(q\) prevents aliasing. As before \(x-y\in D\) forces every central element into \(S\) and excludes the negative band. In the positive band \(x-S\subseteq y-S\) forces \(x-y\in\Stab(S)\). Thus at most two outsiders and \(O(\sqrt h)\) insiders suffice; the packing lemma finishes the proof. \hfill\(\square\)
+
+\small
+\textbf{Sources.} [1] N. Alon, N. Kravitz and M. Larson, \emph{Inverse problems for minimal complements and maximal supplements}, J. Number Theory 223 (2021), 307--324. \href{https://doi.org/10.1016/j.jnt.2020.10.009}{doi:10.1016/j.jnt.2020.10.009}; \href{https://arxiv.org/abs/2006.00534}{arXiv:2006.00534}. [2] T. Banakh and V. Gavrylkiv, \emph{Difference bases in finite Abelian groups}, \href{https://arxiv.org/abs/1704.02471}{arXiv:1704.02471}.
+
+\textbf{Verification.} OpenAI GPT-6.2 Astra Ultra was used to develop the proofs, draft the exposition, and run independent AI-agent reviews under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification. The theorem rests on the arguments above, not on bounded enumeration.
+\end{document}

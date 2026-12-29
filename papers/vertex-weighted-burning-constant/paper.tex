@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cstar}{C^*}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\title{The sharp asymptotic constant for vertex-weighted graph burning}
+\author{Jaime Nistal\\[-2pt]\small Conjecture Lab}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(b_w(G)\) denote the time to burn an \(n\)-vertex connected graph when one source may be ignited each round and each vertex transmits with its own positive integral delay, at most \(W\). We give a computer-assisted upper bound
+\(b_w(G)\le\ceil{(4/\sqrt{15})\sqrt{nW}}+95\).
+With Yu's family of uniformly weighted trees this determines his extremal constant exactly. The new ingredient is a reduction from one time-dependent list of available radii to independent local cover distributions. Two successive linear-program rounding steps charge only a bounded number of extra ignitions even when the vertex degrees are unbounded. A finite atlas certifies the small integer radii, while a continuous metric-tree covering theorem of Wu and Lu handles all sufficiently large radii. The additive constant is not claimed to be sharp.
+\end{abstract}
+
+\section{The question and the reduction to balls}
+In the model of Abdoli Masinan, Ataiy, Mehrabiun and Rahmani~\cite{weighted}, a vertex first activated at time \(t\) transmits simultaneously to its neighbours at time \(t+w(v)\); at most one inactive source is chosen in each round. Write \(W=\max w(v)\). Yu~\cite[Theorem 1.3 and Question 5.1]{yu} proved a lower bound of \(4/\sqrt{15}\) for the worst asymptotic ratio \(b_w(G)/\sqrt{nW}\) as \(n,W\to\infty\), and an upper bound of \((\sqrt 7+1)/3\). His obstruction comes from a two-layer distribution of available radii, not from large-radius asymptotics. We prove that no distribution of radii costs more in the limit.
+\begin{theorem}\label{main}
+For every finite nonempty connected graph and all positive integer transmission delays,
+\[
+ b_w(G)\le \ceil{\frac4{\sqrt{15}}\sqrt{nW}}+95.
+\]
+Consequently the limsup over all such connected graphs, with \(n,W\to\infty\), equals \(4/\sqrt{15}\).
+\end{theorem}
+The matching lower bound is Yu's, not a result of this paper. This does not resolve the finite classical burning number conjecture at \(W=1\), or classify any individual weighted extremal graph.
+
+Work on a spanning tree and replace each delay by \(W\). Any ignition plan in this slower process gives no later first-arrival times in the original graph: a prescribed center already active need not be ignited. With uniform delay \(W\), time \(T\) suffices precisely when centers can be assigned so that balls of radii \(\floor{(T-i)/W}\), \(1\le i\le T\), cover the tree~\cite[Proposition 2.1]{yu}. Covering is equivalent even if a center is repeated, by the skip rule above. Write \(T=qW+h\), \(0\le h\le W\). The list has \(W\) copies of each radius \(0,\ldots,q-1\), and \(h\) copies of \(q\). A list of requests fits a list of available radii if and only if, for each threshold, the number of requests at or above it does not exceed the corresponding supply. Necessity is clear; for sufficiency match the largest outstanding request first.
+
+\section{Local covers at integral horizons}
+A menu entry is a \emph{full vertex-centered cover} by graph-metric balls. On one tree, a lottery is a probability distribution over such entries, not a fractional cover of individual vertices. Its tail at \(r\) is the expected number of balls of radius at least \(r\). Say \((D,M)\) is valid at phase \(j\) if every tree on \(s\ge M\) vertices has a lottery with radii \(0,\ldots,j-1\) whose tail at \(r\) is at most \((j-r)s/D\) for each \(0\le r<j\). Larger radii may substitute for smaller ones. For instance, a distribution bounded by \(s/D\) in each separate coordinate meets this definition.
+
+\begin{proposition}[Local phase atlas]\label{atlas}
+With \(a=15/16\), phase \(j\) admits \(D_j=aj^2\) at the following certified order cutoffs:
+\[
+\begin{array}{c|rrrrrrrrrrrrrrr}
+ j&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\ \hline
+ M_j&1&3&8&6&8&10&12&12&14&16&18&20&20&22&24 .
+\end{array}
+\]
+For \(j\ge16\) take \(M_j=2j\). The computational proof for \(3\le j\le15\) is described in the appendix and supplied in the supplement. Some intermediate phases use the stronger \(D_3=35/4\), not merely \(135/16\).
+\end{proposition}
+\begin{proof}[The two smallest phases]
+At \(j=1\) use all singleton centers. At \(j=2\), let \(t=4s/15\). Root a tree at a centroid. If one branch has at least three vertices, both sides of that edge contain at least three and we may use strong induction; concatenating covers adds their expected budgets. Otherwise the tree is a hub, \(u\) one-edge arms and \(v\) two-edge arms, with \(s=1+u+2v\). For \(s=3\), mix one radius-one center with three singleton centers, with probabilities \(3/4,1/4\). For \(s\ge4\), \(t\ge1\). If \(v\le t\), use one hub ball and \(v\) singletons. Otherwise consider two covers, of respective costs (singletons, radius-one balls)
+\[
+(v,1),\qquad (0,v+\mathbf{1}_{u>0}).
+\]
+The second uses the \(v\) arm midpoints and, if necessary, the hub. Choose the first with probability \(t/v\). The mean singleton cost is \(t\); when \(u>0\) the other cost is \(v+1-t\le t\) because \(v+1\le 2t\). When \(u=0\) we have \(v\ge2\) and \(v^2\le(2v-1)t\), since this reduces to \(v^2\ge4\). Again the other cost is at most \(t\).
+\end{proof}
+\begin{proof}[Large integral phases]
+Regard the tree as a metric tree of total length \(s-1\). Theorem 1.3 of Wu and Lu~\cite{wl} gives, for \(0<R\le(s-1)/2\), a random full metric-ball cover whose expected radius-count measure is bounded by \((s-1)\,dr/R^2\) on \([0,R]\). Set \(R=j-\tfrac12\). Move each center to a nearest vertex, at distance at most \(\tfrac12\), and replace radius \(r\) by \(\floor{r+\tfrac12}\). Every previously covered vertex remains covered, by integrality of distances between vertices. The undesired last type \(j\) occurs only at the endpoint \(R\), almost surely never. Each remaining bin has width at most one, so its expected count is at most \((s-1)/R^2\). For \(j\ge16\), \(R^2-aj^2=(j^2-16j+4)/16>0\).
+\end{proof}
+
+\section{Rounding two successive families of covers}
+Root a tree arbitrarily and fix \(L\ge2\). Repeatedly cut off a deepest rooted subtree of order at least \(L\), until fewer than \(L\) vertices remain. Each block consists of its root, called a hub, and connected child branches of order at most \(L-1\); these branches are called twigs. The residual tree also has order at most \(L-1\). Block orders and degrees need not be bounded above.
+
+\begin{lemma}[Two rounding steps]\label{round}
+Suppose every block has a lottery over full covers using at most \(K\) distinct integral radius types, with largest type \(p\). If their summed expected tails fit an integer inventory, then all blocks and the residual tree can be covered using that inventory and \(2K+1\) additional radius-\(p\) balls, provided every twig and the residue have radius at most \(p\).
+\end{lemma}
+\begin{proof}
+Discard repeated balls with identical centers and radii, so every block has a finite menu. Intersect the product of the menu simplices with the \(K\) global inventory-tail inequalities. At a vertex of the resulting nonempty polytope, at most \(K\) blocks have nonintegral choices: with \(B\) simplex-sum equalities and at most \(K\) tight tail inequalities, more than \(B+K\) positive coordinates would give a nonzero feasible two-sided perturbation.
+
+Freeze every integral block. Put one extra \(p\)-ball at each nonintegral hub. In each realized full cover, a target farther than \(p\) from a hub can only be covered from within its own twig. Therefore the restriction to that twig is always a physical cover of its remaining targets. Taken over all exceptional twigs, the marginal lotteries demand no more than the leftover tails; no source is charged twice, and no independence assumption is needed. Apply the same extreme-point argument to all these twig menus \emph{in one polytope}. At most \(K\) twigs globally are fractional; replace each by one extra \(p\)-ball. One last \(p\)-ball covers the residual tree. Integer demands of the retained choices fit the original inventory by descending matching.
+\end{proof}
+If a twig instead has at most \(L-1\) vertices, use singletons for that twig and the residue. The same proof gives \(K+(K+1)(L-1)\) additional ignitions of any radius at least \(p\). These extra calls are made \emph{before} the nominal calls: after prepending \(d\) rounds, every nominal source keeps its old age while every prepended source has age at least \(T\).
+
+\section{Horizon interpolation and uniform bound}
+Let \(x=\sqrt{n/W}\), \(\alpha=1/\sqrt a\). If \(x\le1\), direct ignition of all vertices works. Suppose \(1<x<44\); set \(T=\ceil{\alpha xW}\) and write \(T=qW+h\) with \(1\le h\le W\). Then \(1\le q\le45\) and
+\[
+ n\le aT^2/W\le (W-h)D_q+hD_{q+1}
+\]
+by convexity of the square. Use blocks at cutoff \(L=\max(2,M_q,M_{q+1})\). On each block mix its phase \(q+1\) lottery, with probability \(\theta=\min(1,hD_{q+1}/n)\), and its phase \(q\) lottery otherwise. Define \(X=(1-\theta)n/D_q,\ Y=\theta n/D_{q+1}\). If \(\theta<1\), the displayed inequality gives \(X+Y\le W\); if \(\theta=1\), then \(X=0\) and \(Y\le h\). In both cases \(Y\le h\). The summed tail at \(r\), ignoring the residual's positive order, is thus bounded by
+\[
+ (q-r)(X+Y)+Y\le(q-r)W+h \quad(0\le r\le q).
+\]
+This is exactly the required inventory. For \(q\ge3\), \(L\le2q+2\), so any twig and residue have radius at most \(\floor{(L-1)/2}\le q\) by the tree diameter bound. Lemma~\ref{round} uses at most \(2(q+1)+1\le93\) extra ignitions. For \(q=1,2\), the singleton alternative costs at most \(31\). Each prepended ball may have radius at least \(q\) because \(T\ge qW\).
+
+For \(x\ge44\), using one constraint per radius would lose a uniform additive constant. Fix instead \(K=47\), \(\delta=x/K\), take \(L=\ceil{2x}+1\), and apply Wu--Lu on each block with \(R=x\). A radius in \(((j-1)\delta,j\delta]\) is assigned the integer type \(p_j=\floor{j\delta+1/2}\), \(1\le j\le K\), after moving each center to a nearest vertex. Radius 0 and bin-boundary atoms have zero expected count. The summed tail from bin \(j\) upwards is at most \(W(x-(j-1)\delta)\), since the combined intensity is at most \(n/x^2=W\). At nominal horizon \(T'=\ceil{W(x+\delta+1/2)}\), there are \(T'-Wp_j\) slots of radius at least \(p_j\), which is at least that demand. If \(p_j\) is repeated use the earliest bin with its value. Every twig and residue has radius at most \(\floor{\ceil{2x}/2}\le p_K\). Each extra source can supply radius \(p_K\). Lemma~\ref{round} thus costs at most \(2K+1=95\) new rounds. Finally
+\[
+ 1+\frac1{47}+\frac1{2x}\le\frac{4271}{4136}<\frac4{\sqrt{15}}
+\]
+(the squared integer difference is \(16\cdot4136^2-15\cdot4271^2=82321\)).
+Thus \(T'\le\ceil{\alpha\sqrt{nW}}\), proving the upper bound. Letting \(n,W\to\infty\) and applying Yu's lower bound proves Theorem~\ref{main}.
+
+\appendix
+\section{Finite certificate: definitions, coverage, and reproduction}
+The finite part is a proof over all trees, not a statistical test on trees up to a chosen size. Here we specify its coverage invariant. For a phase with cutoff \(M\), strong induction at a centroid splits any twig of order at least \(M\) into two eligible smaller trees. Every irreducible tree is therefore a hub with twigs of order at most \(M-1\), but with \emph{unbounded} multiplicities. There are two ways the certificate handles these multiplicities: finitely generated extraction menus at small phases, and an analytic large-order bound plus an exhaustive finite interval at later phases.
+
+\paragraph{Exact physical entries.}
+For a rooted twig \(A\), let \(f_A(h,r)\) be the number of radius-\(r\) centers needed to cover all targets at hub-depth \(>h\). Take a deepest remaining target \(v\) and place a center \(r\) ancestors above it, stopping at the twig root. Every remaining target \(v'\) within distance \(2r\) of \(v\) lies in this center's ball: if its branch separates above the center, its distance to that center is at most \(2r-r=r\); otherwise use \(\operatorname{depth}(v')\le\operatorname{depth}(v)\). Thus the greedy algorithm yields a cover paired with a witness set at pairwise distances \(>2r\); its count is optimal. A primary radius-\(s\) ball at hub-depth \(s-h\) covers every other-twig target of depth \(\le h\). After fixing a legal center in its own twig, apply the same greedy algorithm to its uncovered targets there. With \(A_0\) the supplying twig and \(g_{A_0}\) its residual count, the resulting physical budget has one \(s\)-ball and at most
+\[
+ g_{A_0}+\sum_{A\ne A_0} f_A(h,r)
+\]
+balls of radius \(r\). Choosing the primary center at the hub gives \(\sum_A f_A(s,r)\) residual demands. Host or twig menus from an already certified smaller phase may also be used: they are genuine lotteries on the \emph{same} tree, not hypothetical physical actions. Replacing a type by harder componentwise bounds is one-sided: a positive certificate still certifies the original type.
+
+For the smallest phases the supplement constructs complete Pareto lists directly: condition on the greatest external reach \(h=\max(r-d(\mathrm{center},\mathrm{hub}))\) and a center attaining it, or use no external influence if the hub is not a target. Combine twig covers, delete dominated budgets and repeat. Greedy ancestor counts are not needed for this exact list. To remove an extractable group of twigs, charge its vertices only; the hub may be a center but stays in the remainder. The minimal useful patterns are generated by increasing all multiplicities while pruning supersets of useful patterns. Exhaustion of the remaining finite frontier, not a bound on degrees, certifies its complement. At phase three this gives 80 partial patterns, 467 sufficient-order hard whole residuals, and 8,345 mixed cases. An independent direct set-cover implementation cross-checks the physical Pareto menus on 971 rooted target modes.
+
+\paragraph{Feasibility and the unbounded tail.}
+For each tested family, vectors \(c_i\) give its certified menu costs, using either per-radius or tail coordinates. A rational certificate is \(u_i\ge0\) with expected costs within the stated capacities. Equivalently assign masses to cover options using a unit budget of each radius so total mass is at least \(D/s\), then normalize. The linear optimizer proposes weights or a basis; the decision uses an inequality check, not a floating-point objective. The supplement documents the conservative charges used in family-pruning tests. A family that fails a coarse test is split or checked directly; no failed family is counted as a proof.
+
+For example, place a radius-\((q-1)\) ball at the hub. For a nonempty deep twig with optimal residual counts \(m_r\ge1\), \(0\le r<q-1\), select the radius-\(r\) cover with probability proportional to \(1/m_r\). Its expected cost per light radius is \(c_A=(\sum_r 1/m_r)^{-1}\). An extra heavy ball covers the whole twig when its radius is at most \(q-1\). For \(n\ge D\), using spare expected heavy budget \(n/D-1\) therefore suffices whenever
+\[
+ \sum_A c_A\le(qn/D-1)/(q-1),
+\]
+since every replaced nonempty twig saves at least \(1/(q-1)\). If there are fewer nonempty twigs, replace them all. For \(n<D\), mix a full previous-phase lottery of efficiency \(d\) with the primary construction, with probability \(n/D\) on the latter: \(\sum_Ac_A\le(n+d-D)/d\) suffices. Explicit bounds by twig mass and a linear inequality in \(n\) handle the infinite range; e.g., the heavy-surplus bound begins at 195 for phase 14 and at 211 for phase 15. The order 210 is strictly below \(D_{15}=210+15/16\), so no heavy surplus is available there: use the metric-tree bound below instead.
+
+\paragraph{Independent controls and replay.}
+The accompanying archive contains primary phases, independent menu tests, a fail-closed replay runner, highest-phase native output, and a manifest. For phase 14 the native integer-grid checker passed all 173 orders from 22 through 194; for phase 15 it passed all 186 from 24 through 209. Thus there are no interval gaps. Harmonic charges in this checker are rounded \emph{up} on a \(10^{12}\) integer grid; active-column proposals are tested against exact budgets. An independent all-subset physical checker on 486 small rooted trees made 40,285 comparisons, detecting 6,042 deliberately understated residuals. For \(q=15\) the metric-tree bound also overlaps the finite atlas: on \(30\le n\le306\), the Wu--Lu estimate is \((n-1)/(14.5)^2\le n/(3375/16)\); in particular this explicitly bridges order 210. For orders 30 through 209 it independently overlaps the native grid. More counts and individual mathematical reductions appear alongside each checker. This is a computer-assisted argument, not a Lean formalization or human peer review.
+
+\paragraph{Authorship and assistance.} This preprint was prepared for Jaime Nistal's Conjecture Lab using OpenAI AI systems for the derivations, code, exposition and internal mathematical reviews. Attribution of the matching lower bound and the metric-tree cover theorem remains with their original authors. No external referee, endorsement or publication is implied.
+\begin{thebibliography}{9}
+\bibitem{weighted} A. Abdoli Masinan, A. Ataiy, H. Mehrabiun, and M. R. Rahmani, \emph{Vertex-Weighted Graph Burning: Bounds and Algorithms}, arXiv:2612.02839 (2026).
+\bibitem{yu} T. Yu, \emph{Disproving the Vertex-Weighted Graph Burning Conjecture and Tighter General Upper Bounds}, \href{https://arxiv.org/abs/2612.24508}{arXiv:2612.24508v1} (2026), Theorem 1.3, Proposition 2.1 and Question 5.1.
+\bibitem{wl} Q. Wu and Y. Lu, \emph{Exact random covers of metric trees: balanced rounding, duality, and sharp thresholds}, \href{https://arxiv.org/abs/2608.18967}{arXiv:2608.18967v1} (2026), Theorem 1.3.
+\end{thebibliography}
+\end{document}

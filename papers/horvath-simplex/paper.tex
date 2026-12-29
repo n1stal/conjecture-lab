@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\R}{\mathbb R}
+\title{The maximizing supporting hyperplane for a regular simplex and its reflection}
+\author{Jaime Nistal}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Horv\'ath asked which supporting hyperplane maximizes the volume of the convex hull of a regular simplex and its orthogonal projection. The cases through dimension five were known. We obtain the exact maximum and identify the unique maximizing hyperplane up to simplex symmetries in every dimension. The key is that, after the positive coordinates of a normal are equalized, its negative coordinates take only two values at an optimum. The remaining discrete choice is the number of positive coordinates, which in dimension $n\ge3$ is exactly $\lceil(n+\sqrt{n+3})/2\rceil$.
+\end{abstract}
+\section{Result and the wall attaining it}
+For a regular $n$-simplex $S$ and a supporting hyperplane $H$ in its affine span, let $\pi_H$ and $\rho_H$ denote orthogonal projection to $H$ and reflection in $H$. Write $P(H)$ for $\vol_n(\conv(S\cup\pi_H S))/\vol_n(S)$ and $C(H)$ for the corresponding ratio with $\rho_H S$ in place of $\pi_H S$. Problem 1 of Horv\'ath \cite{horvath} asks for the maximum of $P(H)$, not for the volume of the projection alone. Horv\'ath determined the optimal positions through dimension five and showed that the altitude direction ceases to be optimal from dimension five onward.
+\begin{theorem}\label{th:main}
+For $n\ge2$, put $N=n+1$ and
+\[
+ L=\min\!\left\{n,\left\lceil\frac{n+\sqrt{n+3}}{2}\right\rceil\right\}.
+\]
+The maximum reflected-hull ratio is
+\[
+ \max_H C(H)=L+1+\sqrt{(L-1)^2+\frac{n^2 L(n-L)}{n+1}}.
+\]
+The maximum projection-hull ratio is half this number. In either formulation there is exactly one maximizing wall up to the symmetries of $S$.
+\end{theorem}
+Here are coordinates for the wall. Realize $S$ as the convex hull of the $N$ coordinate vectors in the affine space $\sum x_i=1$. Put $k=N-L$. An inward normal of the wall through the first vertex is $(-1,1/L,\ldots,1/L)$ when $k=1$. Otherwise set
+\[
+ A=L-1,\quad h=\sqrt{L(k-1)/N},\quad
+ z=\frac{nh}{A+\sqrt{A^2+n^2h^2}},\quad a=\frac{1+(k-1)z/h}{k}.
+\]
+In this case take the vector with entries $-a$ once, $-(1-a)/(k-1)$ repeated $k-1$ times, and $1/L$ repeated $L$ times. The first entry is its unique minimum, so the wall meets $S$ at just the first vertex.
+
+The reflected ratio is $2n$ for $n=2,3,4$ and $5+\sqrt{77/3}$ when $n=5$, recovering the known values. The first subsequent case gives $6+\sqrt{292/7}$ when $n=6$. In dimension one the respective ratios are $2$ and $1$.
+\section{From projected facets to two coordinates}
+Let $u$ be an inward unit normal in $\sum u_i=0$. The support plane is given by $u\cdot x=m$, where $m=\min_i u_i$. For a point $p\in\pi_H S$ let $f(p)$ be the largest height above $H$ of a simplex point projecting to $p$. This nonnegative roof is concave. The projection hull has fibers $[0,f(p)]$: the endpoints belong to the hull, and the region between the graph and the base is convex. The reflected hull similarly has fibers $[-f(p),f(p)]$. In particular $C(H)=2P(H)$ for every wall.
+
+The upper facets are those opposite vertices $i$ with $u_i<0$. Their projections partition the base up to sets of measure zero. Indeed, the upper endpoint of a generic fiber belongs to the relative interior of one upper facet; lower-dimensional faces and facets parallel to $u$ project to null sets. The outward unit normal to facet $i$ is $-(e_i-\mathbf1/N)/\sqrt{n/N}$, and the altitude from the opposite vertex is $\sqrt{N/n}$. Projecting its area multiplies it by $-u_i/\sqrt{n/N}$. The mean roof height over this facet is its height at the centroid, namely $-u_i/n-m$. Dividing the projected-area integral by simplex volume (facet area times altitude divided by $n$) gives
+\[
+ P(H)=\sum_{u_i<0}(-u_i)(-u_i-nm).
+\]
+
+Divide positive and negative magnitudes by $T=\sum_{u_i>0}u_i$, so each group now sums to one. Write $a$ for the largest resulting negative magnitude and $Q,P$ for the sums of squared negative and positive magnitudes, respectively. Since $T^2(Q+P)=1$, we obtain
+\begin{equation}\label{eq:ratio}
+ P(H)=\frac{Q+na}{Q+P}.
+\end{equation}
+At fixed negative magnitudes this decreases strictly in $P$. Any zero coordinates can be combined with the positive coordinates and the positive mass distributed equally among the enlarged group, strictly reducing $P$; the normal is then renormalized to unit length. Thus no maximizing normal has zeros, and its $\ell$ positive coordinates have equal magnitude $1/\ell$ in the scaled variables.
+
+Put $k=N-\ell$. At fixed $a$, the right side of \eqref{eq:ratio} is nonincreasing in $Q$, since $na\ge n/k\ge1/\ell$. Equality in this comparison requires $\ell=1$, $k=n$, $a=1/n$; then the ratio is $1$, not maximal since the choice $k=1$ gives $P(H)=n$. If $k\ge2$, the unique least $Q$ (up to permutation) is $a^2+(1-a)^2/(k-1)$: the remaining negative mass must split equally. The case $k=1$ has no further freedom.
+
+\section{The continuous and discrete maxima}
+For $k\ge2$, write $a=(1+(k-1)t)/k$, where $0\le t<1$, and put $h=\sqrt{(k-1)\ell/N}$, $z=ht$. Substitution in \eqref{eq:ratio} yields
+\[
+ P(H)=\frac{\ell+nhz+z^2}{1+z^2}.
+\]
+On the full real line its maximum is the larger eigenvalue of
+$\bigl(\begin{smallmatrix}\ell&nh/2\\nh/2&1\end{smallmatrix}\bigr)$.
+It follows that the reflected ratio is at most
+\begin{equation}\label{eq:score}
+ F(\ell)=\ell+1+\sqrt{(\ell-1)^2+n^2\ell(n-\ell)/N}.
+\end{equation}
+For $2\le\ell\le n-1$ this bound is attained in the allowed interval. Indeed the derivative with respect to $a$ at $a=1/k$ is strictly positive (there $Q'=0$), and at $a=1$ its sign is that of $n(1+1/\ell)-2(n-1/\ell)<0$. The top eigenvalue has just one positive eigenvector direction, giving $z=nh/(\ell-1+\sqrt{(\ell-1)^2+n^2h^2})$. For $\ell=n$, formula \eqref{eq:score} again holds since $k=1$. The upper bound for $\ell=1$ is $2+n\sqrt{(n-1)/(n+1)}<2n$ for $n\ge2$, so it never wins. This settles $n=2$ as well.
+
+Suppose $n\ge3$. The discrete maximization has no ties; we give the integer comparison explicitly. Write
+\[
+ q_j=N(j-1)^2+n^2 j(n-j),\quad D=n^2-n-1,\quad r=2j-n .
+\]
+For $1\le j<n$, we compare $F(j+1)$ with $F(j)$ by comparing $\sqrt N+\sqrt{q_{j+1}}$ with $\sqrt{q_j}$. Squaring once gives the threshold $d=q_j-q_{j+1}-N=Dr-n$: the difference is positive if $d<0$. Otherwise its sign is the sign of
+\[
+ 4Nq_{j+1}-d^2
+  =n^2\big[(n+2)(n^2-2)-2r-Dr^2\big].
+\]
+For $r\ge0$ the bracket is strictly decreasing. At $r=\sqrt{n+2}$ it is $(n-1)(n+2)-2\sqrt{n+2}>0$, and at $r=\sqrt{n+4}$ it is $-n(n-3)-2\sqrt{n+4}<0$. For $r\ge\sqrt{n+4}$ we also have $d>0$; for $r<0$ we have $d<0$. The only square of an integer that could lie strictly between $n+2$ and $n+4$ is $n+3$, but $r^2\equiv r\equiv n\pmod2$. Consequently $F(j+1)>F(j)$ precisely when $2j-n<\sqrt{n+3}$ and the reverse strict inequality holds afterwards. This gives the unique sign count of Theorem~\ref{th:main}. The strict equalization conditions and the unique positive eigenvector direction (or $k=1$) prove uniqueness of the wall up to permutation.\hfill$\square$
+
+\paragraph{Verification and disclosure.}
+The accompanying checker triangulates sample actual hulls and evaluates their simplex determinants over the rationals; the argument above is independent of these checks. This work was developed and drafted with OpenAI AI assistance under Jaime Nistal's research direction and independently checked in separate AI review runs. These are not human peer review or formal proof verification.
+\begin{thebibliography}{9}
+\bibitem{horvath} \'A. G. Horv\'ath, An extremal problem of regular simplices: the five-dimensional case, \emph{J. Geom.} \textbf{110}, art. 17 (2019), \href{https://doi.org/10.1007/s00022-019-0472-4}{doi:10.1007/s00022-019-0472-4}; \href{https://arxiv.org/abs/1811.12399}{arXiv:1811.12399}, Problem~1.
+\end{thebibliography}
+\end{document}

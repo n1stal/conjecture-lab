@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.3in}\setlength{\oddsidemargin}{.1in}\setlength{\textheight}{9.05in}\setlength{\topmargin}{-.65in}
+\setlength{\parskip}{.36em}\setlength{\parindent}{0pt}\emergencystretch=2em\raggedbottom
+\newcommand{\C}[2]{\binom{#1}{#2}}\newcommand{\Om}{\Omega}
+\author{Jaime Nistal}
+\begin{document}
+\noindent\textbf{Jaime Nistal}\par\smallskip
+{\small EXTREMAL GRAPH THEORY\hfill RESEARCH ARTICLE}\\[.35em]
+{\LARGE\bfseries The diameter-three Wiener deficit}\\[.18em]
+{\large Uniform bounds under simultaneous edge and clique constraints}\\[.3em]
+{\small 28 December 2026 \hfill AI-assisted draft; not human peer reviewed}
+
+\section*{1. The phase diagram}
+For a connected simple graph $G$ of diameter exactly three, let $W$ be the sum of distances over unordered distinct vertex pairs. Put $D=3\C n2-W=m+J$, where $m=|E(G)|$ and $J$ is the number of unordered pairs at distance one or two. Let $D_*(n,m,p)$ minimize $D$ among such graphs of order $n$, size exactly $m$, and clique number at most $p$. Assume $n\ge4$ and $2\le p\le n$. Write $T_p(N)$ for the balanced complete $p$-partite edge count (empty parts allowed). Precisely the integer budgets
+\[
+ n-1\le m\le T_p(n-2)+n-2
+\]
+are feasible. Put $g=m-n+1$, $h=m-2n$, $h_\pm=\max(\pm h,0)$, and
+$\kappa=\min(p,\max\{k\ge2:\C{k-1}{2}\le g\})$.
+
+\textbf{Theorem.} Uniformly over all feasible $(m,p)$ as $n\to\infty$, with absolute multiplicative constants,
+\[
+ D_*(n,m,p)\asymp\max\!\left\{m,\ n^{3/2},\
+ {h_-^2\over\kappa},\
+ {n^2\over\sqrt{n^{4/5}\kappa^{2/5}+h_+}}\right\}.
+\tag{1}
+\]
+There are sharp leading constants in two separated windows:
+\begin{align}
+ D_*&\sim {n^2\over2\sqrt{2h}}
+ &&\text{if }n^{4/5}p^{2/5}\ll h\ll n; \tag{2}\\
+ D_*&=\left(2+{1\over p-1}+o(1)\right)m
+ &&\text{if }m\gg n^{3/2}. \tag{3}
+\end{align}
+Here $\ll,\gg$ in the hypotheses denote little-$o$ separation. In particular, at exactly $2n$ edges and fixed clique cap the optimum has order $n^{8/5}$. Formula (1) does not give its leading constant. None of these statements identifies all unrestricted maximizers in Plesn\'ik's problem.
+
+\textbf{Feasibility.} The neighborhoods of two vertices at distance three are disjoint; removing them leaves at most $T_p(n-2)$ edges, by Tur\'an. Conversely take the balanced core and attach two nonadjacent endpoints, each core vertex assigned to just one endpoint. Pick distinct nonempty classes $P,Q$, give $P$ to the first and $Q$ to the second, assigning remaining whole classes arbitrarily. Neither endpoint sees all classes (use the number of nonempty classes if $p>n-2$). The host contains a spanning double star with centers in $P,Q$, to which the two endpoints attach on opposite sides. Retain its edges and add any desired number of the other edges; the endpoint distance stays three. Finally a $k$-clique uses $\binom{k}2$ edges and extending to a connected graph needs at least $n-k$ more, giving the effective cap $\kappa$.
+
+\newpage
+\section*{2. Two counting inequalities}
+Put $A=n+2J$, the ordered near-pair count including the diagonal. Let
+$q=\max_{H\subseteq V}(e(H)-2|H|)$, where $e(H)$ counts induced edges; $q\ge0$. Then
+\[
+ 0\le q-h\le 2\sqrt{5\kappa A}. \tag{4}
+\]
+Take a maximizing $H$, write $L=V\setminus H$. For $U\subseteq L$, comparison with $H\cup U$ gives $e(U)+e(U,H)\le2|U|$. Assign each edge outside $G[H]$ to one of two available slots at an endpoint in $L$. Hall applies: a family of edges with candidate endpoints $U$ has size at most this same bound. Orient each assigned edge out of its assignee. Every edge crossing the cut points into $H$. The unused capacity is $q-h$; the set $B$ of vertices in $L$ with at most one outgoing edge consequently has size at least $(q-h)/2$.
+
+On $B$ join $x,y$ if their unique out-neighbors exist and are adjacent in $G$. Clique number is at most $\kappa$. At least $|B|^2/\kappa$ ordered pairs, including the diagonal, are unjoined. Of these, at most $A$ are near. For one of the others let $x-a-b-y$ be a geodesic. Either $a\to x$ or $b\to y$. In the first case $a\in L$ and each near pair $(a,y)$ has at most two choices of $x$; the other case gives the same bound in reverse. Thus $|B|^2/\kappa\le5A$.
+
+For $m\le3n$, fix $K\ge1$, and let $H_K=\{d_v>K\}$. If $(2K+1)A\le n^2/8$, then
+\[
+ q\ \ge\ {n^4\over18432 A^2}-{12n\over K+1}. \tag{5}
+\]
+Indeed at least $7n/13$ vertices have degree at most twelve; call this set $X$. Among their ordered pairs, at most $(2K+1)A$ are near or admit a geodesic with a low-degree internal vertex. Charge to the ordered near pair between the first endpoint and the low penultimate vertex, with at most $K$ continuations; reverse when necessary. At least $n^2/8$ ordered $X$-pairs therefore need an oriented $H_K$ edge in the middle. With $w_v=|N(v)\cap X|$ one has $\sum_v w_v^2\le12A$ by counting common neighbors of $X$-pairs. Cauchy--Schwarz on the adjacency matrix gives
+\[
+ n^2/8 \le \sum_{ab\in E(H_K),\ \mathrm{oriented}}w_aw_b
+       \le \sqrt{2e(H_K)}\sum_v w_v^2.
+\]
+Use $|H_K|\le6n/(K+1)$ to obtain (5).
+
+\textbf{Consequences.} $D\ge m$, and Cambie's diameter bound [3] gives $D=\Omega(n^{3/2})$. From (4), $A\ge h_-^2/(20\kappa)$. Set $K=\lceil n^{1/5}\rceil$ and $Z=n^{4/5}\kappa^{2/5}+h_+$. If the premise of (5) fails, $A=\Omega(n^{9/5})$. Otherwise (4)--(5) imply $n^4/(18432 A^2)\le12 n^{4/5}+h_++2\sqrt{5\kappa A}$. If $A\ge n^{8/5}\kappa^{-1/5}$ then $A\ge n^2/\sqrt Z$; if it is smaller the right side is $O(Z)$, giving $A=\Omega(n^2/\sqrt Z)$ again. Since $A=n+2J$, this proves all lower bounds in (1) for $m\le3n$. For $m>3n$, $h>n$ and the last two terms are redundant.
+
+\newpage
+\section*{3. Constructions at every integer budget}
+Use $k\ge2$ blocks with two nonadjacent ports $L_i,R_i$ and $t_i\ge1$ private terminals adjacent to both. Put the edge $R_iL_j$ whenever $i<j$. Add a $z$-clique of hubs ($z\ge2$), partitioned into two nonempty sets: each hub sees all ports on its assigned side. Attach $s$ leaves, distributed as evenly as possible among the hubs. Write $N=\sum(t_i+2)=n-z-s$. Then
+\[
+ h=H(k,z)-s,\quad
+ H(k,z)=\C k2+(z-4)k+\C z2-2z .
+\tag{6}
+\]
+The clique number is $z$: opposite-side joined ports share no hub. Diameter is three: hubs connect port sides, and between foreign blocks one directed cross-port edge serves each terminal pair. Every terminal sees its own ports and has exactly one foreign port per block within two steps. Counting pairs (with balanced terminal groups) therefore gives
+\[
+ D=O(n^2/k+nk+zn+s^2/z);
+\tag{7}
+\]
+here $k\le n$, and contributions between leaves and ports are $O(sk)$; a leaf and any terminal are distance three, leaves with different hubs also distance three.
+
+\textbf{Low budgets:} $m<7n/4$. In this range $\kappa=O(\sqrt n)$ and (1) is of order $n^2/\kappa$. For $\kappa\ge3$ take a $\kappa$-clique, distribute the other vertices as balanced groups of pendant neighbors, and add exactly $g-\binom{\kappa-1}2$ edges within those groups. A bipartite graph within each group suffices: total capacity is $\Omega(n^2/\kappa)\gg n$; the clique cap is preserved. The only changed distances are between the new adjacent leaf pairs. The resulting $D=O(n^2/\kappa+n\kappa+g)$. When $\kappa=2$ any feasible graph gives the required $O(n^2)$.
+
+\textbf{Transition:} $7n/4\le m\le3n$. Take $z=\min(\kappa,\lfloor\sqrt n/64\rfloor)\asymp\kappa$ and $k_0=\lceil(zn^2)^{1/5}/8\rceil$. Uniformly for large $n$, $z\le k_0$ and $k_0^2<n/100$. Let $k$ be the least integer $\ge k_0$ with $H(k,z)\ge h$, and use $s=H(k,z)-h$. If $k=k_0$, then $s\le h_-+O(k_0^2)<n/2$ and positive balanced groups fit. The cost (7) is $O(n^{8/5}z^{-1/5}+h_-^2/z)$, since $k_0^4/z=O(n^{8/5}z^{-1/5})$ and $h_+=O(k_0^2)$. If $k>k_0$, $k\asymp\sqrt h$ and $0\le s<H(k,z)-H(k-1,z)=O(k+z)$. Thus $k^2=O(n)$ and the cost is $O(n^2/\sqrt h)$, with $h=\Omega(k_0^2)$. This realizes every integer $m$ in the transition.
+
+\textbf{Larger budgets:} $3n\le m\le n^2/100$. Use $z=2$, $k=\lfloor\sqrt n/2\rfloor$, and $\ell=\lceil2\sqrt m\rceil$ satellites on \emph{each} hub. Add $j=h-H(k,2)+2\ell$ arbitrary edges between the two satellite classes; $0\le j\le\ell^2$ for large $n$. At least $n/2$ vertices remain for balanced blocks. Triangle-freeness and the far terminal pairs are preserved. The new near-pair cost is $O(\ell^2+\ell k+n^{3/2})=O(m+n^{3/2})$. Above $n^2/100$ any feasible graph has $D\le m+\binom n2=O(m)$. This finishes (1).
+
+\newpage
+\section*{4. Two sharp limits}
+\textbf{The transition (2).} Take $z=2$ in (6) and choose the least $k$ with $H(k,2)\ge h$. Then $k\sim\sqrt{2h}$, $s=O(k)$, and only terminal pairs in the same block contribute to leading order: $D\sim n^2/(2k)$. Indeed $nk=o(n^2/k)$ because $h=o(n)$.
+
+For a competing graph assume $D=O(n^2/\sqrt h)$ by this construction. Then (4) gives $q\le h+O(\sqrt{pA})=(1+o(1))h$ under the stated hypothesis. Choose $n/h\ll K\ll h^{1/4}$, possible since $h\gg n^{4/5}$. Only $O(n/K)=o(h)$ vertices have degree $>K$, so $e(H_K)\le q+2|H_K|\le(1+o(1))h$. Among the $n-o(n)$ low vertices consider a largest set of $f$ vertices mutually at distance three. Their open neighborhoods are disjoint. For every pair of neighborhoods, the middle edge of a geodesic links them, giving distinct edges. Of these links at most $fK^2$ touch a low vertex, since each of the $f$ neighborhoods contains at most $K$ low vertices of degree at most $K$. Thus $\binom f2\le e(H_K)+fK^2$ and $f\le(1+o(1))\sqrt{2h}$. Tur\'an's theorem on the graph of far pairs among low vertices gives at least $(n-o(n))^2/f$ near ordered pairs including diagonal. This proves the lower bound in (2).
+
+\textbf{The dense limit (3).} For degree $d_v$ and distance-two sphere $S_2(v)$,
+\[
+ d_v|S_2(v)|\ge \sum_{u\sim v}d_u-d_v-2e(G[N(v)]) .
+\]
+Apply Tur\'an inside $N(v)$ of clique number $\le p-1$ and sum after division by $d_v$. The sum of $d_v/d_u+d_u/d_v$ over edges is at least $2m$. Hence $\sum_v |S_2(v)|\ge 2m/(p-1)-n$, yielding the lower bound.
+
+For the upper bound use $z=\min(p,\lfloor\log n\rfloor)$, $k=\lfloor\sqrt n\rfloor$. Put $s$ satellites in balanced classes on the $z$ hubs. Add exactly $j=h-H(k,z)+s$ edges between satellite classes, choosing the smallest $s$ with $T_z(s)\ge j$. Thus $s=\Theta(\sqrt m)$ and $T_z(s)-j=O(s)$. If $s\le n-z-3k$, construct as before. Satellite-to-terminal pairs remain far; satellite-to-port and hub costs are $O(s(k+z)+zn)$; block cost is $O(n^{3/2})$. Satellite-to-satellite cost is at most $j+\binom s2$. As $j\sim m$ and $T_z(s)=(1-1/z)s^2/2+O(z)$ this yields $(2+1/(z-1)+o(1))m$. Otherwise $s>n-O(\sqrt n)$ implies $m\ge(1-o(1))T_z(n)$; the trivial bound $m+\binom n2$ suffices. Finally $1/(z-1)-1/(p-1)=o(1)$.
+
+\textbf{Prior work.} \href{https://dml.cz/handle/10338.dmlcz/132387}{[1] \v{L}ubom\'ir \v Solt\'es (1991)} treats fixed size without the present simultaneous constraints. \href{https://doi.org/10.1016/j.amc.2019.03.025}{[2] Sun, Ikica, \v Skrekovski and Vuka\v sinovi\'c (2019)} study diameter-constrained extremizers. \href{https://doi.org/10.1016/j.jctb.2020.06.003}{[3] S. Cambie (2020)} proves the unrestricted order of the deficit. \href{https://arxiv.org/abs/2611.41641}{[4] Cambie, Jooken and Nadjafi-Arani (2026)} formulate a structural conjecture which remains open. The present note claims no publication priority; computational checks complement, not replace, the proofs.
+\par\medskip\noindent\textbf{AI disclosure.} Proof development, drafting and independent AI-agent reviews used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\end{document}
+
