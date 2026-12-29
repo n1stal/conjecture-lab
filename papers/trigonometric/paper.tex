@@ -1,0 +1,665 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\title{Volume optimality of the regular trigonometric cyclic polytope}
+\author{Jaime Nistal}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every even dimension \(d\ge4\), the equally spaced trigonometric moment
+polytope on the unit sphere maximizes volume within its cyclic type exactly
+when \(d+1\le n\le d+4\), where \(n\) is the number of vertices. Throughout
+this range it is the unique maximizer, up to congruence. At \(d+3\) and
+\(d+4\), even single-vertex local optimality forces this same configuration.
+At every larger count the harmonic realization remains strictly optimal in
+each vertex separately but admits an explicit simultaneous motion increasing
+volume. At \(n=d+3\) the sharp bound also excludes cyclic unrestricted
+maximizers in every even dimension \(d\ge4\). The proofs combine a signed
+area Pfaffian, Gale duality and oscillation of weighted cycles.
+\end{abstract}
+
+\section{Statement and context}
+Write \(d=2k\), \(n\ge d+1\), and use the vertex labels \(j=0,\ldots,n-1\).
+Define
+\[
+ x_j^*=\frac1{\sqrt{k}}
+   \bigl(\cos(2\pi h j/n),\sin(2\pi h j/n)\bigr)_{h=1}^{k},
+ \qquad P_*=\conv\{x_0^*,\dots,x_{n-1}^*\}.
+\]
+A polytope is \emph{cyclic} here if its face lattice is that of the
+convex hull of \(n\) points on the ordinary moment curve in \(\R^d\);
+we do not prescribe a parametrization of its vertices. An inscribed
+polytope has \emph{Property Z} if, for each vertex separately, an
+open spherical neighborhood exists on which moving that vertex with
+all others fixed cannot increase the volume.
+
+\begin{theorem}[Harmonic cutoff]\label{cutoff}
+For \(d=2k\ge4\), \(P_*\) satisfies Property Z for all \(n\).
+It is a global volume maximum among inscribed cyclic \(d\)-polytopes
+if and only if \(n\le d+4\). When this holds it is unique up to isometry
+of the sphere; for \(n\ge d+5\) it is not a local maximum.
+\end{theorem}
+The cases \(d+1,d+2\) follow by the full-rank argument below and are
+consistent with the known unrestricted maximizers~\cite{HL}. We prove
+vertexwise rigidity in each of the next two cases, beginning with \(d+3\).
+
+\begin{theorem}\label{thm}
+Let \(P\) be a cyclic \(d\)-polytope with \(d+3\) vertices on the
+unit sphere. Then
+\[
+ d!\vol_d(P)\le M_{d,n}:=
+       \left(\frac nd\right)^k\frac{\sqrt n}{2\sin(\pi/n)} .
+\]
+Equality holds precisely for the orthogonal images of \(P_*\).
+In fact \(P\) has Property Z if and only if it is such an image.
+\end{theorem}
+
+\begin{corollary}\label{global}
+For every even \(d\ge4\), no maximum-volume inscribed \(d\)-polytope
+with \(d+3\) vertices is cyclic. The global maximizers are exactly
+the balanced orthogonal free sums of three regular unit simplices.
+\end{corollary}
+
+The two assertions of Theorem~\ref{thm} are distinct: a global
+volume bound alone does not identify all single-vertex local maxima.
+They address the cyclic volume and Property Z questions in
+Horv\'ath--L\'angi~\cite[Problem~1]{HL}, in the even-dimensional
+setting leading to that problem. We specify the full-circle model
+above explicitly: the half-angle expression in the arXiv version's
+Remark~5 does not give the equally spaced dihedrally symmetric model
+described there. Corollary~\ref{global} answers their Problem~2 in
+its nontrivial even dimensions; for \(d=2\) all pentagons have cyclic
+type and the regular pentagon is optimal. Their Remark~4 already gives equality of one orbit of edge lengths 
+for a Property Z realization, not congruence of the entire configuration.
+The classification of
+noncyclic maximizers in even dimension, and the unrestricted
+odd-dimensional classification, are due to Horv\'ath and L\'angi,
+Theorem~3. In dimension four Medgyes~\cite{M7} already excluded
+cyclic unrestricted maximizers by the bound \(2/5\); the sharp
+cyclic volume here is approximately \(0.3890545563\). The
+unrestricted four-dimensional value \(\sqrt3/4\) is not new.
+
+\section{A finite signed-volume formula}
+Choose labels on \(P\) carried by a face-lattice isomorphism from
+the ordered moment-curve model. Let \(V\) be the \(d\)-by-\(n\)
+matrix of vertices. With indices modulo \(n\), set
+\(J_{j,j+1}=1,\ J_{j+1,j}=-1\), all other entries zero.
+\begin{lemma}\label{volume}
+For every \(n\ge d+1\) and these labels,
+\[
+ d!\vol_d(P)=|\Pf(VJV^{\mathsf T})|.
+\]
+\end{lemma}
+\begin{proof}
+Expanding the \(k\)-th exterior power of the alternating form gives
+\[
+ \Pf(VJV^{\mathsf T})=\sum_{|F|=d}\Pf(J_F)\det V_F ,
+\]
+using increasing orders within minors. The induced cycle graph on
+the proper subset \(F\) is a disjoint union of paths. It has a
+perfect matching if and only if every run has even length; that
+matching is unique. By Gale evenness these \(F\) are exactly the
+facets. The edge signs and order contribute \(+1\) unless the
+matching uses the wrap edge \(n-1\to0\), in which case the sign is
+\(-1\). Indeed the matched adjacent pairs have no crossings; the
+increasing-order entry of the wrap edge is \(-1\).
+
+To match boundary orientations, first work on the moment curve:
+increasing augmented affine determinants have fixed sign by the
+Vandermonde formula. For \(i\notin F\) the sign attached to the
+increasingly ordered facet is therefore, up to one common sign,
+\((-1)^{\#\{s\in F:s<i\}}\). Evenness makes this independent of the
+choice of omitted vertex. Its parity is odd exactly when the
+initial run starting at zero has odd length, equivalently when the
+wrap edge is used. The oriented simplicial boundary is transported
+by a face-lattice isomorphism up to one overall orientation. Coning
+that chain gives the claimed determinant sum. This is valid without
+assuming the origin is interior: the origin can first be translated
+into the interior, since \(J\one=0\) makes the left-hand matrix of
+the Pfaffian translation invariant.
+\end{proof}
+
+\section{Sharp spectral inequality}
+For any real \(d\)-by-\(n\) matrix \(U\) of rank \(d\), write
+\(T=(UU^{\mathsf T})^{-1/2}U\); then \(TT^{\mathsf T}=I_d\). For
+any real skew matrix \(H\),
+\[
+ |\Pf(UHU^{\mathsf T})|
+ =\sqrt{\det(UU^{\mathsf T})}\,|\Pf(THT^{\mathsf T})|,
+ \qquad
+ |\Pf(THT^{\mathsf T})|^2
+ \le\|\mathord{\bigwedge}^d H\|.
+\]
+For the second inequality write the determinant of the compression
+as \(\langle t,(\bigwedge^d H)t\rangle\), where \(t\) is the unit
+exterior product of the rows of \(T\). The norm is the product of
+the \(d\) largest singular values. When the \(d\)-th and
+\((d+1)\)-st singular values differ, equality requires the rows to
+span the unique top \(d\)-dimensional right singular subspace.
+Equality holds if this subspace is used, since for a real skew
+matrix it is invariant.
+
+For either \(n=d+1\) or \(n=d+2\), \(\rank J=d\). The real harmonic
+row plane of \(V_*\) is exactly \(\operatorname{im}J\), and
+\(V_*V_*^{\mathsf T}=(n/d)I_d\). For arbitrary unit columns we have
+\(\tr(VV^{\mathsf T})=n\). Determinant AM--GM and the exterior-power
+bound give the global maximum at \(V_*\), and equality forces both the
+same row plane and the same scalar covariance. Hence \(V=QV_*\) for
+\(Q\in O(d)\). Cyclicity of \(V_*\) follows from the determinant below.
+
+Now set \(n=d+3\) through the comparison of free sums below.
+For \(H=J\) the Fourier modes \(j\mapsto e^{2\pi ihj/n}\) have
+eigenvalues \(2i\sin(2\pi h/n)\). Apart from the constants there
+are conjugate pairs \(h=1,\ldots,k+1\), and the last of these has
+strictly smallest positive magnitude \(2\sin(\pi/n)\). The product
+of the positive singular values, one per pair, is \(\sqrt n\):
+squaring the product reduces to
+\(\prod_{h=1}^{n-1}|1-e^{4\pi ih/n}|=n\), since \(n\) is odd.
+For unit columns, \(\tr(VV^{\mathsf T})=n\), so determinant AM--GM
+yields the factor \((n/d)^k\). This proves the asserted bound,
+indeed for the Pfaffian of \emph{any} unit-column matrix, not only
+cyclic ones; rank-deficient matrices give Pfaffian zero.
+
+The frame \(V_*\) with columns \(x_j^*\) has
+\(V_*V_*^{\mathsf T}=(n/d)I_d\) and uses exactly the top Fourier
+plane. It has cyclic type: up to a fixed nonzero factor, the
+increasing augmented determinants at ordered angles
+\(0\le t_0<\cdots<t_d<2\pi\) are
+\(\prod_{a<b}\sin((t_b-t_a)/2)\). This follows by converting sine
+and cosine to powers of \(z=e^{it}\) and applying the Vandermonde
+formula; the phase factors cancel. Thus the affine determinant signs
+are those of the moment curve, and the facet criterion agrees.
+Conversely equality forces both scalar row covariance and this very
+row plane, so \(V=QV_*\) for some \(Q\in O(d)\).
+
+\section{A one-vertex maximum forces the top spectral plane}
+Suppose \(P\) has Property Z, and fix a cyclic labeling. The signed
+formula of Lemma~\ref{volume} continues to hold with the same sign
+in a neighborhood. Indeed each simplex facet is supported with
+strict slack on every other vertex, hence persists under sufficiently
+small perturbations. These continuing facets already form the entire
+simplicial boundary: their ridges have both incident facets and the
+facet adjacency graph of a polytope is connected. Set
+\(A=VJV^{\mathsf T}\); it is invertible by positive volume.
+Differentiating \(\log|\Pf A|\) gives the column gradient
+\[
+ G=A^{-1}VJ,\qquad GV^{\mathsf T}=I_d,\quad G\one=0 .
+\]
+For example this follows from
+\(d\log|\Pf A|=\tfrac12\tr(A^{-1}dA)\).
+Each column of \(G\) is nonzero since it is the image under
+\(A^{-1}\) of the difference between two distinct neighboring
+vertices. For each vertex, the signed Pfaffian is affine in that
+vertex (by the minor expansion). A nonconstant affine function
+restricted to a sphere has its local maximum at a positive multiple
+of its gradient. The local sign is fixed and the volume is positive,
+so \(G=V\Lambda\), with \(\Lambda=\operatorname{diag}(\lambda_j)>0\).
+In particular
+\[
+ V\Lambda V^{\mathsf T}=I_d,\qquad V\Lambda\one=0,\qquad
+ \sum_j\lambda_j=d .
+\]
+Let
+\[
+ Y=V\Lambda^{1/2},\quad K=\Lambda^{-1/2}J\Lambda^{-1/2},\quad
+ g=\Lambda^{1/2}\one .
+\]
+Then \(YY^{\mathsf T}=I_d,\ YK=AY,\ Yg=0,\ Kg=0\). The row space
+of \(Y\) and its orthogonal complement are \(K\)-invariant.
+The kernel of \(K\) is exactly the line through \(g\), by the
+Fourier rank of \(J\). Consequently the missing two-plane
+\(M=\ker Y\cap g^\perp\) is invariant with an orthogonal eigenbasis
+over \(\C\) given by \(u,\bar u\). Choose one of this pair and write
+\(Ku=i\sigma u\), \(\sigma\in\R\setminus\{0\}\).
+The vectors with plane coordinates
+\(z_j=\sqrt{\lambda_j}\,u_j\in\C\) are a genuine affine Gale
+transform: the real and imaginary parts of \(\Lambda^{1/2}u\)
+form a basis of the null space of the matrix obtained by appending
+\(\one^{\mathsf T}\) to \(V\).
+
+\paragraph{Gale winding.}
+For a facet \(F\) with complementary triple \(T\), the \(z_j\),
+\(j\in T\), have a strictly positive dependence, supplied by its
+supporting functional's slack vector. They span the plane: a
+failure to span would give a nonzero vector in the affine null space
+supported on \(F\), impossible because \(F\) is a simplex.
+Thus in cyclic order the three oriented pair determinants have the
+same nonzero sign. Every triple of consecutive indices is
+complementary to a facet; successive such triples force all
+adjacent determinants to share their sign. Conjugate \(u\) if
+necessary to make it positive. For a forward odd step \(r\),
+\(1\le r\le n-2\), the triple \(i,i+r,i+r+1\) also has all three
+cyclic gaps odd, hence is complementary to a facet. It follows that
+\(\det(z_i,z_{i+r})>0\). For a forward even step the reverse step
+is odd, and the sign is negative. Positive coordinate scales have
+no effect on these signs.
+
+Rotate \(u\) so \(u_0>0\) is real, and put \(h_j=(-1)^ju_j\),
+continuing \(u_n=u_0\). For \(0<j<n\), \(h_j\) lies strictly
+in the lower half-plane; for \(0<i<j<n\),
+\(\det(h_i,h_j)<0\). Hence the angles \(\alpha_j=\arg h_j\) in
+\((-\pi,0)\) decrease strictly, between \(\alpha_0=0\) and
+\(\alpha_n=-\pi\). The forward angles of \(u\) are therefore
+\(\pi+\alpha_{j+1}-\alpha_j\in(0,\pi)\); their sum is
+\((n-1)\pi\).
+
+\paragraph{An eigenplane cannot exchange winding.}
+Write \(a_j=K_{j,j+1}>0\). More generally, for any positive
+edge weights on an odd oriented cycle the eigenvalue equation
+\(a_j u_{j+1}-a_{j-1}u_{j-1}=i\sigma u_j\) becomes, after
+\(u_j=i^jx_j\),
+\[
+ a_jx_{j+1}+a_{j-1}x_{j-1}=\sigma x_j,\qquad
+ x_{j+n}=i^{-n}x_j .
+\]
+The twist is nonreal. No coordinate of a nonzero eigenvector can
+vanish: rotate its next coordinate to the real axis and the real
+recurrence would force every coordinate real, contrary to the twist.
+In particular all eigenvalues are simple, since a multiple
+eigenspace of this normal matrix would contain an eigenvector
+vanishing at a prescribed coordinate.
+Taking real parts in the original recurrence shows that
+\(a_j\Re(\bar u_j u_{j+1})\) is independent of \(j\).
+It cannot be zero: otherwise each edge angle is
+\(\pm\pi/2\) modulo \(2\pi\), which cannot sum to a multiple of
+\(2\pi\) around an odd cycle.
+
+For the above Gale eigenvector this real constant is negative,
+because the edge angles lie in \((0,\pi)\) and have mean
+\((n-1)\pi/n>\pi/2\). Continuously deform the positive edge weights
+to all ones. The simple eigenvalue and eigenvector continue along
+the interval, and the constant remains negative. Each edge angle
+therefore has a continuous representative in \((\pi/2,3\pi/2)\).
+The sum is a multiple of \(2\pi\), so stays equal to \((n-1)\pi\).
+At the unweighted cycle the Fourier eigenvector must then have
+frequency \((n-1)/2=k+1\): all its represented edge increments
+are equal. It has the smallest positive eigenvalue of \(-iJ\).
+Simplicity and absence of any crossing, including through the
+one-dimensional kernel, now show that \(M\) was exactly the
+smallest nonzero singular pair of \(K\). Thus the row plane of
+\(Y\) consists of its top \(d\) singular directions.
+
+\paragraph{Global certificate from the local multipliers.}
+For any competing matrix \(V'\) of unit columns,
+\(Y'=V'\Lambda^{1/2}\) satisfies \(\tr(Y'Y'^{\mathsf T})=d\).
+The spectral inequality of Section~3 gives
+\[
+ |\Pf(V'JV'^{\mathsf T})|
+ =|\Pf(Y'KY'^{\mathsf T})|
+ \le\|\mathord{\bigwedge}^d K\|^{1/2}.
+\]
+Our \(V\) attains that bound since \(YY^{\mathsf T}=I_d\) and
+its row plane is the top invariant plane. Thus \(V\) also attains
+the unweighted global maximum characterized in Section~3, and
+\(V=QV_*\). Conversely the global \emph{labeled Pfaffian} maximum
+at \(V_*\) implies Property Z because its simplicial face structure
+persists locally. This completes Theorem~\ref{thm}.
+
+\section{Comparison with the noncyclic candidate}
+Let \(a_1,a_2,a_3\) be positive integers summing to \(d\) and
+differing by at most one. For the free sum in orthogonal subspaces
+of three centered regular unit simplices of those dimensions, the
+square of \(d!\) times volume, meaning \((d!\vol)^2\), is
+\[
+ B^2=\prod_{\ell=1}^3
+ \frac{(a_\ell+1)^{a_\ell+1}}{a_\ell^{a_\ell}}.
+\]
+Indeed a regular unit simplex has squared factorial-normalized
+volume \((a+1)^{a+1}/a^a\) by its edge Gram matrix, and the
+factorial-normalized volumes multiply for orthogonal free sums:
+cone each boundary from the origin and combine the resulting
+simplices in orthogonal subspaces.
+
+Put \(m=\lfloor d/3\rfloor\ge1\),
+\(f(x)=(x+1)\log(x+1)-x\log x\), and
+\(C=\exp(3f(d/3))=n^n/(27d^d)\).
+Because \(f''(x)=-1/[x(x+1)]\) and
+\(\sum_\ell(a_\ell-d/3)^2\le2/3\), Taylor's theorem on
+\([m,m+1]\) yields
+\(B^2/C\ge \exp[-1/(3m(m+1))]\ge e^{-1/6}>5/6\).
+On the other hand,
+\[
+ \frac{M_{d,n}^2}{C}=\frac{27}{4n^2\sin^2(\pi/n)}<\frac34 .
+\]
+Here \(n\sin(\pi/n)\) increases for \(n\ge2\), and already
+\(6\sin(\pi/6)=3\), while \(n\ge7\). The strict comparison
+eliminates every cyclic configuration. Horv\'ath--L\'angi
+Theorem~3 now gives Corollary~\ref{global}.
+
+\section{The even cycle: four more vertices than dimension}
+\begin{theorem}\label{thm:even}
+Let \(n=2h=d+4\), where \(d\ge4\) is even, and \(k=d/2=h-2\).
+If a cyclic \(d\)-polytope with \(n\) vertices on the unit sphere satisfies
+Property Z, it is congruent to the full-angle harmonic realization
+\[
+v_j^*=\frac{1}{\sqrt{k}}\bigl(\cos(2\pi mj/n),\sin(2\pi mj/n)\bigr)_{m=1}^k .
+\]
+Conversely this realization satisfies Property Z. Its volume is the
+largest within the cyclic type and is
+\[
+\frac{1}{d!}\left(\frac nd\right)^k\frac{h}{2\sin(2\pi/n)}.
+\]
+\end{theorem}
+\begin{proof}
+Keep the cyclically labeled vertex matrix \(V\) and oriented cycle \(J\).
+The signed-volume proof (Lemma~\ref{volume}) and one-vertex derivative
+work unchanged: for \(A=VJV^{\mathsf T}\) there is a positive diagonal
+\(\Lambda=\operatorname{diag}(\lambda_j)\) with
+\(A^{-1}VJ=V\Lambda\), \(V\Lambda V^{\mathsf T}=I\),
+\(V\Lambda\one=0\) and \(\sum_j\lambda_j=d\).
+Thus \(Y=V\Lambda^{1/2}\), \(K=\Lambda^{-1/2}J\Lambda^{-1/2}\)
+satisfy \(YY^{\mathsf T}=I,\ YK=AY\).
+Writing \(s_j=(-1)^j\), \(g_j=\sqrt{\lambda_j}\) and \(q_j=s_jg_j\),
+we have \(\ker K=\operatorname{span}(g,q)\subseteq\ker Y\); the
+inclusion follows from invertibility of \(A\).
+The orthogonal complement of this span in \(\ker Y\) is a
+\(K\)-invariant real two-plane. It is spanned by the real and imaginary
+parts of a complex vector \(u\) satisfying \(Ku=i\sigma u\),
+\(\sigma\in\R\setminus\{0\}\).
+
+\paragraph{Gale reorientation.}
+Put \(c=\sum_js_j\lambda_j/d\), so \(|c|<1\). The triples
+\[
+ B_j=\bigl(\lambda_j(s_j-c),\sqrt{\lambda_j}\Re u_j,\sqrt{\lambda_j}\Im u_j\bigr)
+\]
+are an affine Gale transform: their three coordinate columns are
+\(\Lambda^{1/2}\) times \(q-cg,\Re u,\Im u\), respectively, with
+coordinate sums zero. Reorienting and rescaling each row by
+\(1/[\lambda_j(s_j-c)]\) gives \((1,p_j)\), with
+\(p_j=s_ju_j/[\sqrt{\lambda_j}(1-s_jc)]\in\C\).
+
+A quadruple with all four cyclic gaps odd is complementary to a facet.
+Its four Gale vectors have a positive dependence by the facet slack
+vector, and span dimension three because the facet is a simplex.
+They therefore form a circuit. After the reorientation its coefficients
+alternate in sign, so the four points \(p_j\), in the same cyclic order,
+form a strictly convex quadrilateral: their opposite open diagonals intersect.
+For each \((i,i+1)\), all other points are strictly on the same side
+of its line. Indeed, lift indices forward from \(i\). For an odd step
+\(\ell-i\ge3\) use the quadrilateral \((i,i+1,i+2,\ell)\); for
+an even step use \((i,i+1,\ell,i-1)\), the last index taken modulo \(n\).
+The consecutive quadruple \((i-1,i,i+1,i+2)\) puts the two reference
+points \(i+2,i-1\) on the same side. Thus the \(p_j\) are
+the successive vertices of a strictly convex polygon. Orthogonality
+\(q^{\mathsf T}u=0\) gives \(\sum_j\lambda_j(1-s_jc)p_j=0\).
+All coefficients are positive, so its origin is interior.
+
+Conjugate \(u\) to orient this polygon clockwise. Its successive
+central angles are \(-\alpha_j\), with \(0<\alpha_j<\pi\) and
+\(\sum\alpha_j=2\pi\). The corresponding forward arguments of the
+nonzero \(u_j\) are \(\delta_j=\pi-\alpha_j\in(0,\pi)\) with
+\(\sum\delta_j=n\pi-2\pi\). Put \(a_j=K_{j,j+1}>0\).
+Then \(\sigma\|u\|^2=2\sum_j a_j\Im(\bar u_j u_{j+1})>0\).
+Taking real parts in the recurrence for \(Ku=i\sigma u\), multiplied
+by \(\bar u_j\), shows that \(a_j\Re(\bar u_j u_{j+1})\) is constant.
+The mean of the \(\delta_j\) exceeds \(\pi/2\); thus the constant is
+negative and every \(\delta_j\) lies in \((\pi/2,\pi)\).
+
+\paragraph{The even-cycle spectral index.}
+Put \(x_j=i^{-j}u_j\). Then
+\[
+a_jx_{j+1}+a_{j-1}x_{j-1}=\sigma x_j,\qquad
+x_{j+n}=i^{-n}x_j=\pm x_j .
+\]
+This is a real symmetric Jacobi matrix \(T\) with periodic or
+antiperiodic boundary, unitarily equivalent to \(-iK\).
+The arguments of consecutive \(x_j\) increase by \(\delta_j-\pi/2\)
+strictly between zero and \(\pi/2\). Thus \(\Re x,\Im x\) are independent
+real eigenvectors and \(\sigma\) is double; the order-two recurrence
+bounds the multiplicity by two. Rotate \(x\) to make \(x_0>0\) real.
+The argument of \(x_n\) on this lift is \((h-2)\pi\).
+Consequently \(y_j=\Im x_j\) vanishes at \(0,n\) and on the
+interior vertices has \(h-3\) changes of sign after deleting zeros.
+Indeed it visits all \(h-2\) successive open sine lobes and cannot
+skip one. The principal matrix obtained by deleting vertex zero is
+a Dirichlet path with positive edge weights: its eigenvalues are
+simple, and the eigenvector for its \(r\)-th eigenvalue in descending
+order has \(r-1\) sign changes (discrete Sturm oscillation).
+Thus its eigenvalue of rank \(h-2\) is \(\sigma\).
+Interlacing forces the repeated occurrence of \(\sigma\) in the
+ordered spectrum of \(T\) to occupy ranks \(h-2,h-1\):
+a double pair in positions \(r,r+1\) pins the Dirichlet eigenvalue at \(r\).
+There are \(h-1\) positive eigenvalues by the skew symmetry and two
+null modes. Therefore the omitted pair is of minimum positive magnitude.
+
+\paragraph{Global certificate and the tied endpoint.}
+The row space of \(Y\) attains the top \(d\)-singular-value
+determinant bound of \(K\). For every unit-column \(V'\),
+\(Y'=V'\Lambda^{1/2}\) has \(\tr(Y'Y'^{\mathsf T})=d\).
+The determinant AM--GM and the exterior-power bound give
+\[
+|\Pf(V'JV'^{\mathsf T})|\le \|\mathord{\bigwedge}^d K\|^{1/2},
+\]
+with equality at our \(V\). In particular \(V\) is a global
+maximizer of the labeled Pfaffian.
+Unweighted \(J\) has positive eigenfrequencies \(m=1,\ldots,h-1\)
+with magnitudes \(2\sin(\pi m/h)\). Their product is \(h\);
+the tied least pair is \(m=1,h-1\). The standard frame retaining
+\(1,\ldots,h-2\) is cyclic by the trigonometric Vandermonde determinant.
+Its scalar row covariance and top row plane attain the bound in
+the theorem. Conversely at our maximizer the unweighted trace
+and exterior inequalities are equalities. In particular
+\(VV^{\mathsf T}=(n/d)I\) and the row plane is \(J\)-invariant
+(the row wedge and its transform are parallel by Cauchy--Schwarz).
+It contains every strictly higher direction; it omits, besides
+the nullspace, one complex line at the tied positive endpoint.
+The normalized associated eigenvector may be written as
+\[
+u'_j=a z^j+b(-1)^j z^{-j},\qquad z=e^{2\pi i/n}.
+\]
+The row-plane projection has constant diagonal \(d/n\), and the
+null-plane projection has constant diagonal \(2/n\). Hence the
+remaining real two-plane projection has constant diagonal too.
+That diagonal is \(2|u'_j|^2/\|u'\|^2\) (real and imaginary parts of a
+nonzero skew eigenvector are orthogonal and equally long). Therefore
+\(\Re(a\bar b(-1)^j z^{2j})\) is constant. Its character has order
+strictly exceeding two for \(n\ge8\), so \(a\bar b=0\).
+The original multiplier is now \(\Lambda=(d/n)I\): \(J\)-invariance
+and \(VV^{\mathsf T}=(n/d)I\) give \(A^{-1}VJ=(d/n)V\).
+The convex Gale polygon above must thus reorient this pure frequency;
+frequency \(1\) gives a nonconvex star traversing \(h-1\) turns in
+absolute value, whereas frequency \(h-1\) gives the ordinary regular
+polygon. Hence \(m=h-1\) is omitted. The row plane and scalar
+covariance give \(V=QV_*\) for some \(Q\in O(d)\). Conversely this
+global maximum satisfies Property Z by local persistence of its
+simplicial boundary.
+\end{proof}
+
+\section{Sharpness of the vertex-count range}
+We now exhibit the first joint instability and show that it persists for every larger vertex count.
+\begin{theorem}\label{thm:loss}
+For every even \(d\ge4\) and \(n\ge d+5\), the equally spaced
+full-angle harmonic cyclic \(d\)-polytope satisfies Property Z
+but is not a local volume maximizer under simultaneous spherical
+variation of the vertices.
+\end{theorem}
+\begin{proof}
+First take \(k=d/2\ge4,\ n=2k+5,\ x=\pi/n,\ z=e^{2ix}\), and
+\(b=(4,-2,-1,-1,0,\ldots,0)\in\R^k\). For each \(j\) let
+\[
+ v_j(t)=\frac{(z^{rj}+t b_r z^{(r+k)j})_{r=1}^k}{\sqrt{k+22t^2}}
+ \in\C^k=\R^{2k}.
+\]
+These vertices lie on the unit sphere since \(\sum b_r=0\) and
+\(\sum b_r^2=22\). At zero they give the standard cyclic frame.
+Its row plane is \(J\)-invariant and \(VV^{\mathsf T}=(n/d)I\);
+hence \(A^{-1}VJ=(d/n)V\). These identities hold for the base frame at every \(n\ge d+1\). Since the positive signed Pfaffian
+is affine in each vertex, this positive normal gradient gives a
+strict one-vertex maximum, and therefore Property Z. For sufficiently
+small \(t\) the simplicial cyclic type and orientation do not change.
+
+Let \(V_0\) and \(W\) be the real coordinate matrices of the
+unscaled constant and linear terms in the numerator.
+The Fourier modes of \(W\), for both sine and cosine rows, are
+\(k+1,\ldots,k+4\) modulo \(n\), disjoint from \(\pm1,\ldots,\pm k\).
+Thus \(V_0JW^{\mathsf T}=WJV_0^{\mathsf T}=0\).
+The matrix \(A_0=V_0JV_0^{\mathsf T}\) is a direct sum of oriented
+skew two-blocks of magnitude \(n\sin(2rx)\). The corresponding
+diagonal blocks of \(WJW^{\mathsf T}\) are signed by
+\(n b_r^2\sin(2(r+k)x)\), with the same orientation convention.
+Off-block terms between opposite perturbing frequencies are harmless
+in \(\tr(A_0^{-1}WJW^{\mathsf T})\).
+Writing \(\mathcal V(t)=\vol(\conv_j v_j(t))\), we obtain
+\[
+\begin{split}
+\log\frac{\mathcal V(t)}{\mathcal V(0)}
+&=t^2\left(\frac12\tr(A_0^{-1}WJW^{\mathsf T})-22\right)+O(t^4)\\
+&=t^2\sum_{r=1}^4b_r^2\left(\frac{\sin(2(r+k)x)}{\sin(2rx)}-1\right)+O(t^4).
+\end{split}
+\]
+Indeed the normalizer contributes \(-k\log(1+22t^2/k)\).
+Since \(2kx=\pi-5x\), the four ratios are
+\[
+ \frac{\sin 3x}{\sin 2x},\qquad \frac{\sin x}{\sin4x},
+ \qquad -\frac{\sin x}{\sin6x},\qquad
+ -\frac{\sin3x}{\sin8x}.
+\]
+For \(0<a<b\), the function \(\sin(au)/\sin(bu)\) increases on
+\(0<u<\pi/b\), by strict decrease of \(t\cot t\) on \((0,\pi)\).
+Using \(x<\pi/12\), and comparing with \(0\) or \(\pi/12\),
+the four ratios are respectively at least
+\(\sqrt2>7/5,\ 1/4,\ -\sin(\pi/12)>-1/3,\)
+and \(-\sqrt{2/3}>-5/6\). The coefficient of \(t^2\) is therefore
+greater than \(32/5-3-4/3-11/6=7/30>0\).
+This proves the required strict increase for \(k\ge4,\ n=2k+5\).
+
+\paragraph{The two small dimensions at \(n=d+5\).}
+For \(k=2,3\) replace the perturbation above by
+\(v_j(t)=(U_j+tW_j)/\|U_j+tW_j\|\), where
+\(U_j=(z^j,\ldots,z^{kj})\). Each formula below satisfies
+\(\Re\langle U_j,W_j\rangle=0\).
+The individual radial normalizations contribute
+\(-n^{-1}\sum_j\|W_j\|^2\) to the coefficient of \(t^2\) in log volume:
+indeed their extra second-order displacement from \((U_j+tW_j)/\sqrt k\)
+is \(-\|W_j\|^2 v_j(0)/(2k)\), and the column gradient at zero
+is \((d/n)v_j(0)\).
+
+For \(n=9\), take
+\[
+ W_j=(z^{3j}-z^{-j}/6,\,-z^{4j}/2-1/3).
+\]
+The coefficient of \(\cos(2j\theta)\), \(\theta=2\pi/9\), in
+the tangency test is \(1-1/6-1/2-1/3=0\).
+The single internal frequency \(z^{-j}\) is the traceless symmetric
+conjugation operator on the first plane; its linear cross
+term in \(A\) vanishes since \(TJ_2+J_2T^{\mathsf T}=0\) for
+a traceless real two-by-two \(T\). Its quadratic contribution
+before normalization is \(-1/36\), due to its reversed orientation.
+All other spurs are external. Writing
+\(\rho_1=\sin(3\theta)/\sin\theta,\ 
+\rho_2=\sin(4\theta)/\sin(2\theta)\), the log-volume coefficient is
+\[
+(\rho_1-1)-2/36+(\rho_2-1)/4-1/9
+=\tfrac52\bigl(\sin(\pi/18)-1/6\bigr)>0.
+\]
+Here \(\rho_1=1+2\sin(\pi/18),\ \rho_2=2\sin(\pi/18)\);
+the triple-angle identity gives \(3\sin(\pi/18)>1/2\).
+
+For \(n=11\), take
+\[
+ W_j=(z^{4j},\,-2z^{5j}/5,\,-z^{6j}/5-2/5).
+\]
+Tangency follows from \(1-2/5-1/5-2/5=0\); all spurs are external.
+With \(x=\pi/11\) set
+\(\rho_1=\sin3x/\sin2x,\ \rho_2=\sin x/\sin4x,\ 
+\rho_3=-\sin x/\sin5x\).
+As \(\cos x>19/20\) (e.g. by \(\cos x\ge1-x^2/2\)),
+\(\rho_1-1=2\cos x-(2\cos x)^{-1}-1>71/190\).
+Furthermore \(\rho_2>1/4,\ \rho_3>-1\). The coefficient is at least
+\[
+\rho_1-1+(4/25)(\rho_2-1)+(1/25)(\rho_3-1)-4/25
+>71/190-3/25-2/25-4/25=13/950.
+\]
+Therefore the endpoint \(n=d+5\) holds for every even \(d\ge4\).
+
+\paragraph{Every larger vertex count.}
+In fact the same conclusion holds for any \(n\ge d+6\), \(d=2k\ge4\).
+Put \(\theta=2\pi/n,\ z=e^{i\theta},\ b=(1,-1,0,\ldots,0)\)
+and use the original perturbation with denominator \(\sqrt{k+2t^2}\).
+The two spur frequencies \(k+1,k+2<n/2\) are external. The
+second-order log-volume coefficient is
+\[
+ Q_n=\frac{\sin((k+1)\theta)}{\sin\theta}
+       +\frac{\sin((k+2)\theta)}{\sin 2\theta}-2 .
+\]
+At \(n=2k+6\) it equals \(c+1/c-2>0\), \(c=2\cos\theta>1\).
+Both sine ratios increase as \(n\) increases, by the same
+\(t\cot t\) test. Thus \(Q_n>0\) for all \(n\ge d+6\).
+Together with the two small dimensions this proves: for every even
+\(d\ge4\) and \emph{every} \(n\ge d+5\) the standard harmonic
+cyclic frame has Property Z but is not even a simultaneous local
+volume maximum among inscribed cyclic realizations. In combination
+with the rigidity results at \(d+3,d+4\) and the two full-rank cases, this proves Theorem~\ref{cutoff}. Nothing
+here identifies all simultaneous local maxima beyond the cutoff, nor
+does the \(d+4\) result optimize over noncyclic polytopes.
+\end{proof}
+
+\section*{Related work and scope}
+Am\'endola, Lee and Meroni~\cite[Theorem~4.4]{ALM} express the
+volume of a cyclic curve using the skew blocks of its signed-area matrix.
+For a closed polygonal path twice that matrix is \(VJV^{\mathsf T}\)
+with a choice of orientation. Nudelman's discrete isoperimetric
+problem~\cite{Nud} fixes segment lengths, not individual circumradii.
+Karp~\cite{Karp} identifies the distinguished positive cyclic-shift
+fixed plane; the hypothesis here is one-vertex volume optimality, not
+shift invariance. Lemma~\ref{volume} gives the
+specific finite, signed boundary formula needed here; no priority
+is asserted for the underlying area--volume principle.
+Medgyes~\cite{M9} uses Fourier area estimates in a different
+nine-vertex four-dimensional problem. There is also recent work on
+maximal orthogonal projections of a regular simplex in codimension
+two~\cite{Fang,Eriksson,Ye}. That is a different feasible set from
+arbitrary spherical vertices or single-vertex optima. In dimensions
+divisible by three the balanced orthogonal projection has equal
+column norms; combining that projection result with determinant
+AM--GM also gives the unrestricted spherical maximum in those
+dimensions. The local Property Z assertion is not a consequence
+of a bound on projection volume.
+
+\begin{thebibliography}{10}
+\bibitem{HL} \'A. G. Horv\'ath and Z. L\'angi,
+\emph{Maximum volume polytopes inscribed in the unit sphere},
+\href{https://arxiv.org/abs/1402.6496}{arXiv:1402.6496}, 2014.
+\bibitem{ALM} C. Am\'endola, D. Lee and C. Meroni,
+\emph{Convex Hulls of Curves: Volumes and Signatures},
+\href{https://arxiv.org/abs/2301.09405}{arXiv:2301.09405}, 2023.
+\bibitem{M7} C. Medgyes,
+\emph{Inscribed \(4\)-polytopes of maximal volume with seven and eight vertices},
+\href{https://arxiv.org/abs/2610.26886}{arXiv:2610.26886}, 2026.
+\bibitem{M9} C. Medgyes,
+\emph{The inscribed \(4\)-polytope of maximal volume with nine vertices},
+\href{https://arxiv.org/abs/2611.10078}{arXiv:2611.10078}, 2026.
+\bibitem{Fang} Hexagon preprint submitted by C. Fang,
+\emph{Maximum-volume projections of a regular simplex in codimension two},
+\href{https://hexagonmath.org/2612.09050v2}{Hexagon 2612.09050v2}, 2026.
+\bibitem{Eriksson} L. Eriksson,
+\emph{Maximal codimension-two projections of the regular simplex},
+\href{https://doi.org/10.5281/zenodo.25650988}{Zenodo 25650988}, 2026.
+\bibitem{Ye} Z.-N. Ye,
+\emph{The maximum volume of a codimension-two projection of the regular simplex},
+\href{https://doi.org/10.5281/zenodo.25595337}{Zenodo 25595337}, 2026.
+\bibitem{Nud} A. A. Nudelman,
+\emph{Isoperimetric problems for the convex hulls of polygonal lines
+and curves in multidimensional spaces},
+Math. USSR-Sb. 25 (1975), 276--294,
+\href{https://doi.org/10.1070/SM1975v025n02ABEH002209}{doi:10.1070/SM1975v025n02ABEH002209}.
+\bibitem{Karp} S. N. Karp, \emph{Moment curves and cyclic symmetry for
+positive Grassmannians}, \href{https://arxiv.org/abs/1805.06004}{arXiv:1805.06004}.
+\end{thebibliography}
+\par\medskip\noindent\textbf{AI disclosure.} Proof development, drafting and independent AI-agent reviews used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\end{document}
+

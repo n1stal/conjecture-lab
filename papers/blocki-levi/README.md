@@ -1,6 +1,6 @@
 # Ellipsoids refute Błocki’s complex isoperimetric conjecture
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2612.12296](https://aixiv.online/abs/2612.12296)
 
 **Result.** Refutes the inequality for the integral of the unpowered Levi curvature on complex ellipsoids. It also specifies the full positive range of the normalized ratio among fixed-volume real ellipsoids in complex dimension at least two.
 

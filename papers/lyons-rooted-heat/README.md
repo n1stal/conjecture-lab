@@ -1,6 +1,6 @@
 # Rooted-copy domination does not control heat traces
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2612.12297](https://aixiv.online/abs/2612.12297)
 
 **Result.** Refutes the finite rooted-copy domination inequality for normalized continuous-time return probability, with an exponential reversal at each fixed positive time. The infinite Cayley question is distinct.
 

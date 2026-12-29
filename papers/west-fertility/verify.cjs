@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const mode=process.argv[2]??'quick', N=Number(process.argv[3]??(mode==='quick'?900:1000000));
+assert(Number.isSafeInteger(N)&&N>=24&&N<=1000000,'supported cutoff 24..1000000');
+let raw=fs.readFileSync(path.join(__dirname,'not-fertile-to-1000000.csv'),'utf8'),expected=raw.split(',').map(Number);
+assert.equal(crypto.createHash('sha256').update(raw).digest('hex'),'40ad6912cb8907c8c272f14853a1f5fc32a03838bf97f11137ac74a4b85f8e22');
+const sieve=new Uint8Array(1000001); for(let i=2;i*i<=1000000;i++)if(!sieve[i])for(let j=i*i;j<=1000000;j+=i)sieve[j]=1;
+assert.equal(expected.length,675); assert.equal(expected.filter(i=>!sieve[i]).length,454); assert.equal(expected.at(-1),765467); expected=expected.filter(x=>x<=N);
+if(!['quick','ascending','descending'].includes(mode))throw Error('quick | ascending | descending');
+if(mode!=='descending')assert.deepEqual(require('./ascending.cjs')(N).missing,expected);
+if(mode!=='ascending')assert.deepEqual(require('./descending.cjs')(N).gap,expected);
+const lengths=require('./lengths.cjs')(24).slice(1,24).map(x=>x>23?null:x);
+assert.deepEqual(lengths,[1,2,null,4,3,6,null,7,5,6,null,9,7,4,null,9,9,8,null,6,11,7,null]);
+console.log(JSON.stringify({mode,cutoff:N,absent:expected.length,maxGap:expected.at(-1),sevenMinima:[2,4,6,7,6,9,9],result:'PASS'}));

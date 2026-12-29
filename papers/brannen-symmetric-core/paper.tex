@@ -1,0 +1,371 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[expansion=false]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{booktabs}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{0}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The symmetric core of a simplex does not maximize projection-body volume},
+  pdflang={en},
+  colorlinks=true,
+  linkcolor={NavyBlue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={NavyBlue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The symmetric core of a simplex does not maximize projection-body
+volume}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Exact centrally symmetric counterexamples in every dimension
+\(d\ge 4\)}
+\author{Jaime Nistal}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+AI systems assisted with proof development, drafting, and independent mathematical review under Jaime Nistal's direction. The finite Python verifier uses exact rational arithmetic. This is not human peer review or proof-assistant verification.
+
+\textbf{Abstract.} Write \(P_d(K)=|\Pi K|/|K|^{d-1}\), where the
+projection body has support function equal to ordinary brightness. For
+every \(d\ge4\) there is a centrally symmetric polytope \(K\) with
+\(P_d(K)>P_d(C_d)\), where \(C_d\) is a maximum-volume centrally
+symmetric subset of a \(d\)-simplex. The counterexamples in dimensions
+four and five are regular crosspolytopes. Dimensions six through nine
+admit uniform, two-equation sections of a cube. In all higher dimensions
+products of previously known reference bodies suffice. This concerns the
+\emph{centrally symmetric} prediction in Brannen (1996), not his
+different prediction that the simplex maximizes the same functional
+without symmetry. We do not identify the true maximizers.
+
+\subsection{1. Statement and scope}\label{statement-and-scope}
+
+Brannen made distinct predictions for arbitrary convex bodies and for
+the origin-symmetric subclass. His proposed reference body in the second
+prediction is a maximum-volume symmetric subset of a simplex. Take the
+simplex in the hyperplane \(\sum_{i=1}^{d+1}x_i=0\), given by
+\(x_i\ge-1\). The intersection with its negative is \(\max_i |x_i|\le1\)
+in that hyperplane; call it \(C_d\). To see it is the intended body,
+given any symmetric body in the simplex, take the Minkowski average of
+its images under the permutations of the simplex vertices (without
+translating the body first). The average of its centers is the simplex
+barycenter. This average is centered at zero and, by Brunn--Minkowski,
+its volume is at least that of the initial body; it is contained in
+\(C_d\). If the initial body already has maximum volume,
+Brunn--Minkowski equality makes the averaged summands translates, so all
+maximum-volume candidates are translates of \(C_d\) in this realization.
+This argument uses a regular realization; affine invariance transports
+it to every simplex.
+
+\textbf{Theorem.} For every \(d\ge4\), \(C_d\) does not maximize \(P_d\)
+on centrally symmetric convex bodies.
+
+The all-dimensional conjecture was already incompatible with Henk's
+product lower bound in sufficiently large dimensions. In fact that bound
+beats \(C_d\) exactly for \(d\ge27\) among \(d\ge2\). Proper products of
+the reference cores themselves beat \(C_d\) starting at \(d=10\) and in
+no smaller dimension. Thus the principal constructive point here is the
+low-dimensional range, especially dimensions four through nine. These
+statements compare specific families, not publication priority. In
+dimension two \(P_2\) is constant on centrally symmetric bodies; we make
+no claim in dimension three. The unrestricted simplex conjecture in
+dimensions four through eight is not addressed; nor do we determine
+Schneider's optimal symmetric upper constant.
+
+\subsection{2. Two evaluation rules}\label{two-evaluation-rules}
+
+Under an invertible linear change of coordinates \(T\),
+\(\Pi(TK)=|\det T|T^{-t}\Pi K\); translations do not affect \(\Pi K\).
+Both the numerator and denominator of \(P_d\) therefore acquire the same
+factor \(|\det T|^{d-1}\), so using a nonorthonormal lattice chart is
+legitimate.
+
+In any affine coordinates, for a centrally symmetric polytope with one
+facet of area \(S_i\) and outward unit normal \(u_i\) taken from each
+opposite pair, Cauchy's projection formula and the zonotope determinant
+formula give \[
+ P_d(K)=\frac{2^d}{|K|^{d-1}}\sum_{|I|=d}
+       |\det(w_i:i\in I)|,\qquad w_i=S_i u_i.
+\] If a facet is specified by a primitive integral form
+\(n_i\cdot x=1\), its area vector is its lattice-normalized
+\((d-1)\)-volume \(U_i\) times \(n_i\). Here normalized means Euclidean
+area divided by the covolume of the tangent lattice, \emph{not} area
+multiplied by \((d-1)!\). This convention is equally usable in any
+unimodular chart.
+
+For \(C_d\) eliminate the last coordinate. The chart volume and
+reference value are \[
+ V_d=\frac1{d!}\sum_{j=0}^{\lfloor(d+1)/2\rfloor}(-1)^j {d+1\choose j}(d+1-2j)^d,
+ \qquad P_d(C_d)=(d+1)\left(\frac d{d+1}\right)^d V_d.
+\] Indeed \(V_d\) is the value at zero of the \((d+1)\)-fold convolution
+of the indicator of \([-1,1]\), given by inclusion-exclusion. The
+\(d+1\) opposite facet-pairs are permutationally symmetric in their
+lattice measures. Decomposing into pyramids gives \(2(d+1)U=dV_d\);
+omitting any one normal leaves a unimodular basis. In particular
+\(P_4(C_4)=1472/75\) and \(P_5(C_5)=6875/162\).
+
+For products, \(P_{p+q}(A\times B)=P_p(A)P_q(B)\). Facets are products
+of a facet and a whole factor, so
+\(\Pi(A\times B)=|B|\Pi A\times |A|\Pi B\) in the two coordinate
+subspaces. This includes a one-dimensional interval, with \(P_1=2\).
+
+\subsection{3. Crosspolytopes in dimensions four and
+five}\label{crosspolytopes-in-dimensions-four-and-five}
+
+For \(B_1^d\), take one representative from each pair of sign vectors by
+making its first sign \(+1\). Its area vector is the sign vector divided
+by \((d-1)!\); the body volume is \(2^d/d!\). The following are the
+complete lists of unsigned determinants (value : multiplicity): -
+\(d=4\): \(0:12,\ 8:56,\ 16:2\), from all 70 subsets. Thus
+\(P_4(B_1^4)=20>1472/75\), with exact excess \(28/75\). - \(d=5\):
+\(0:1360,\ 16:2672,\ 32:320,\ 48:16\), from all 4,368 subsets. Thus
+\(P_5(B_1^5)=21875/512>6875/162\), with excess \(11875/41472\).
+
+\textbf{A hand calculation for the primary witness.} Form the
+\(8\times4\) sign matrix \(S\) of the cube vertices with a first column
+of ones. Every four-row minor is divisible by eight (subtract the first
+row from the other three) and has modulus at most sixteen (Hadamard).
+Modulus sixteen requires four orthogonal rows, i.e.~four three-bit
+vertices at pairwise Hamming distance two. These are precisely the two
+parity classes. Since \(S^t S=8I_4\), Cauchy--Binet gives sum of squared
+minors \(8^4=4096\). Hence exactly \((4096-2\cdot16^2)/8^2=56\) minors
+have modulus eight. Thus \[
+ P_4(B_1^4)=
+ \frac{2^4(56\cdot8+2\cdot16)}{6^4(2/3)^3}=20.
+\] On the core side \(V_4=(5^4-5\cdot3^4+10)/24=115/12\), whence
+\(P_4(C_4)=5(4/5)^4(115/12)=1472/75<20\). This four-dimensional
+counterexample has no computer-dependent step.
+
+The attached checker evaluates determinants by the Leibniz formula,
+independently of a separate fraction-free determinant computation. These
+values do not require treating random or rounded determinants as exact.
+
+\subsection{4. Small cube sections in dimensions six through
+nine}\label{small-cube-sections-in-dimensions-six-through-nine}
+
+Let \(K(a,b,c)\) be the section of \([-1,1]^{a+b+c}\) obtained by
+equating the sums in three disjoint blocks of lengths \(a,b,c\). Its
+dimension is \(d=a+b+c-2\). Delete one coordinate from each of the first
+two blocks to give a lattice chart. Setting a deleted pair in distinct
+blocks solves a unimodular linear system; deleting two coordinates in
+the same block does not. Thus every \(d\)-tuple of coordinate normals
+has determinant \(0\) or \(\pm1\), with the latter case precisely when
+the two omitted coordinates lie in distinct blocks. Indeed the matrix
+for the two equations may be chosen with its three column types
+\((1,0),(0,1),(-1,-1)\); the complementary minors give the stated rule.
+The signed inequalities with the identity rows added form a totally
+unimodular system, so its cube sections and cube facets are integral
+lattice polytopes. All the indicated facets are genuine (also clear from
+the positive lattice volumes below).
+
+Write \(V=|K|\) in this chart, and \(U_1,U_2,U_3\) for the lattice facet
+volumes at coordinate \(+1\) in each block. With \(a_1=a,a_2=b,a_3=c\),
+\[
+ P_d(K)=\frac{2^d\prod_{i=1}^3 U_i^{a_i}}{V^{d-1}}
+                 \sum_{i<j}\frac{a_i a_j}{U_iU_j}.
+\] The following rational certificates alone determine both sides of
+each strict inequality, by the two displayed formulas:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\((a,b,c)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(V\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\((U_1,U_2,U_3)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(P_d(K)/P_d(C_d)\), descriptive only
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+6 & (2,3,3) & 1477/60 & (35/4, 1127/120, 1127/120) & 1.0163166 \\
+7 & (3,3,3) & 1536/35 & (256/15, 256/15, 256/15) & 1.0584075 \\
+8 & (3,3,4) & 33569/420 & (9908/315, 9908/315, 13753/420) & 1.0896888 \\
+9 & (3,4,4) & 828169/5670 & (73471/1260, 151939/2520, 151939/2520) &
+1.1254355 \\
+\end{longtable}
+
+Here are two independent exact methods for these certificates. For
+integration let \(g_k={\bf1}_{[-1,1]}^{*k}\). Then
+\(V=\int g_a(t)g_b(t)g_c(t)\,dt\); for \(U_1\) replace \(g_a(t)\) with
+\(g_{a-1}(t-1)\), and permute for the other two. All factors are
+piecewise polynomials. For independent lattice certification define
+\(L_{t,k}(s)\) as the coefficient of \(z^s\) in
+\((\sum_{m=-t}^t z^m)^k\). Then the lattice count in \(tK\) is
+\(\sum_s L_{t,a}(s)L_{t,b}(s)L_{t,c}(s)\); the count on the positive
+first-block facet replaces \(L_{t,a}(s)\) with \(L_{t,a-1}(s-t)\).
+Ehrhart's theorem identifies volume as the \(d\)-th forward difference
+of the body count divided by \(d!\), and similarly in degree \(d-1\) on
+each facet. This provides a compact certificate without vertex
+triangulation. For example in dimension seven the body counts at
+\(t=0,\ldots,7\) are
+\(1,831,27761,287503,1657809,6730031,21625825,58809183\). Every
+tabulated case satisfies the independent identity \(2\sum_i a_iU_i=dV\).
+Negative controls: the analogous sections \((2,2,2)\) and \((2,2,3)\)
+\emph{lose} in dimensions four and five.
+
+\subsection{5. Old products cover dimensions ten and
+higher}\label{old-products-cover-dimensions-ten-and-higher}
+
+For dimensions 10--26 one needs only \(C_j\) with \(5\le j\le8\). The
+following row lists one strictly winning dimension partition per
+dimension, evaluated by the exact reference formula: - \(10\)--\(16\):
+\(5+5,5+6,6+6,6+7,7+7,7+8,8+8\). - \(17\)--\(22\):
+\(5+6+6,6+6+6,6+6+7,6+7+7,7+7+7,7+7+8\). - \(23\)--\(26\):
+\(7+8+8,6+6+6+6,6+6+6+7,6+6+7+7\).
+
+The short checker also verifies exhaustively that no proper product of
+smaller cores surpasses \(C_d\) for \(2\le d\le9\), via the recurrence
+\(M_1=2,\ M_d=\max\{P_d(C_d),\max_{1\le i<d} M_iM_{d-i}\}\).
+
+For completeness Henk's prior symmetric product lower bound is
+\(H_d=2^d(9/8)^{\lfloor d/3\rfloor}\), realized by products of octahedra
+and intervals. A finite rational check gives \(H_d>P_d(C_d)\) for
+\(27\le d\le29\), and \(H_d\le P_d(C_d)\) for \(2\le d\le26\). For all
+\(d\ge30\), Ball's cube-slicing bound on the central hyperplane section
+yields \(V_d\le 2^d\sqrt{2/(d+1)}\); the conversion from induced
+Euclidean measure to our chart divides by \(\sqrt{d+1}\). Put
+\(k=\lfloor d/3\rfloor\). Then \[
+ \frac{P_d(C_d)}{2^d}\le\left(\frac d{d+1}\right)^d\sqrt{2(d+1)}
+ <\frac{19}{50}\sqrt{6(k+1)} <(9/8)^k .
+\] For the middle bound, the first factor decreases in \(d\) and
+\((30/31)^{30}<19/50\). For the last, square both sides at \(k=10\);
+then the square-root factor grows by at most \(\sqrt{12/11}<9/8\) at
+each subsequent \(k\). This finishes the theorem. Dimensions \(10\) and
+higher should thus not be marketed as if the phenomenon required new
+individual polytopes throughout.
+
+\subsection{References and prior-art
+scope}\label{references-and-prior-art-scope}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  N. S. Brannen, \emph{Volumes of projection bodies}, Mathematika
+  \textbf{43} (1996), 255--264.
+  \href{https://doi.org/10.1112/S002557930001175X}{DOI} . The abstract
+  explicitly separates the two upper-bound predictions.
+\item
+  C. Saroglou, \emph{Volumes of projection bodies of some classes of
+  convex bodies}, Mathematika \textbf{57} (2011), 329--353.
+  \href{https://doi.org/10.1112/S0025579311001860}{DOI} . Proves
+  three-dimensional subclasses, not an unrestricted symmetric upper
+  bound in all dimensions.
+\item
+  C. Saroglou, \emph{On the shape of a convex body with respect to its
+  second projection body}, Adv. Appl. Math. \textbf{67} (2015), 55--74.
+  \href{https://doi.org/10.1016/j.aam.2015.03.004}{DOI} . Introduction
+  explicitly separates the simplex and symmetric-core predictions.
+\item
+  M. Henk, \emph{Note on projection bodies of zonotopes with \(n+1\)
+  generators}, Acta Math. Sci. \textbf{45} (2025), 96--103.
+  \href{https://doi.org/10.1007/s10473-025-0107-9}{DOI} .
+\item
+  Y. Feng, S. Hu, W. Liu, L. Xu, \emph{On the Reverse Projection
+  Inequality},
+  \href{https://arxiv.org/abs/2610.13953}{arXiv:2610.13953}.
+  Introduction and Theorem 1.3 concern a \emph{different} extremizer,
+  the simplex among all bodies, in \(d\ge9\). Their discussion also
+  explicitly states Henk's origin-symmetric lower bound.
+\item
+  K. Ball, \emph{Cube slicing in \(\mathbb R^n\)}, Proc. Amer. Math.
+  Soc. \textbf{97} (1986), 465--473.
+\item
+  For context on the distinct unrestricted conjecture, OpenAI, \emph{A
+  product counterexample to the simplex maximum for projection-body
+  volume}, September 2026,
+  \href{https://aixiv.online/abs/2610.00950}{aiXiv:2610.00950}.
+\end{enumerate}
+
+The prior-art search did not identify this comparison in dimensions four through nine. The older papers were not all available in full; we make no claim of absolute priority. No conclusion is asserted in dimension three.
+
+\textbf{Forward-citation audit.} OpenAlex listed 40 records citing
+Brannen (W1977110195) and one indexed citation to Henk (W4406744081);
+Cambridge listed 23 Crossref citations, MaRDI 27. Titles were screened,
+with relevant available texts/abstracts inspected. He--Leng--Li (2006)
+solves a modified invariant; Saroglou (2011) treats three-dimensional
+subclasses; Feng et al.~(2026) treats the unrestricted simplex. The 2026
+Zenodo record 10.5281/zenodo.23227125, including its priority correction
+crediting Zhang, treats products of simplices, not products of the
+centrally symmetric cores. No overlapping low-dimensional theorem
+surfaced. Neither 1996 nor 2025 is listed with an open full text by
+OpenAlex: the official Cambridge PDF redirected to the abstract, and the
+Springer route did not yield the text. This search does not establish absolute novelty.
+
+\end{document}

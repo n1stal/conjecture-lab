@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{The order of a uniform tree subgraph near the complete graph}
+\author{Jaime Nistal}\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix the number of edges deleted from a complete graph. For sufficiently large $n$ and at most $\varepsilon n$ deletions, with $\varepsilon>0$ an absolute constant, deleting a matching uniquely maximizes the probability that a uniformly chosen tree subgraph spans, and deleting a star uniquely minimizes it. At every individual nonspanning order the inequalities go the other way. The proof compares forest inclusion probabilities and locates the normalizing constant between the two largest ratios of subtree counts. This answers a near-complete case of the fixed-order, fixed-size extremal question of Chin, Gordon, MacPhee and Vincent, not the unrestricted problem.
+\end{abstract}
+
+A tree subgraph is a nonempty connected acyclic subgraph, not necessarily induced. Single vertices count, and different tree edge sets on the same vertices count separately. Write $p_G(k)$ for the probability that a tree subgraph chosen uniformly from all such subgraphs of $G$ has exactly $k$ vertices. Put $G_H=K_n-E(H)$, identifying missing-edge patterns up to relabeling and ignoring isolated vertices of $H$.
+
+\begin{theorem}\label{main}
+There are absolute constants $\varepsilon>0$ and $n_0$ with the following property. Let $n\ge n_0$, $2\le m\le\varepsilon n$, and $|E(H)|=m$. Let $M$ and $S$ be the $m$-edge matching and star, respectively. Then
+\[
+p_{G_S}(n)\le p_{G_H}(n)\le p_{G_M}(n),\qquad
+p_{G_M}(k)\le p_{G_H}(k)\le p_{G_S}(k)\quad(1\le k<n).
+\]
+In each comparison the inequality is strict unless the two missing-edge patterns are isomorphic. In particular $G_M$ uniquely maximizes, and $G_S$ uniquely minimizes, mean subtree order and spanning probability.
+\end{theorem}
+
+The optimal-graphs question in \cite[Section  7, list item 4]{chin} fixes both the number of vertices and the number of edges. Its density statistic is mean subtree edge count divided by $n-1$, so Theorem~\ref{main} applies to it. Cambie, Jooken and Wagner distinguish this question from fixing the order alone \cite[Section  3]{cjw}. Chen, Jin, Li and Ma compare normalized subtree counts to those of the complete graph \cite{chen}; their comparator does not have the prescribed edge count. The classical fixed-forest extension formula, the complete-graph deficit law and edge correlations \cite{luo}, and extremizers of the \emph{number} of spanning trees \cite{counts} are not new here. Single-edge addition results, including those for near-complete graphs and star-supported complements \cite{schubr,star}, do not compare graphs with the same number of edges. Our conclusion concerns normalized probabilities at that same size.
+
+\paragraph{Forest inclusions.}
+Choose a uniform $k$-set in $[n]$ and a uniform labeled tree on that set. Write $f_H(k)$ for the probability of using no edge of $H$, so the order-$k$ count is $\binom nk k^{k-2}f_H(k)$, with the usual singleton convention. If $B$ is a nonempty forest of $t$ edges on $v$ nonisolated vertices, with component sizes $c_i$, its inclusion probability is
+\[
+g_B(k)=\frac{(k)_v}{(n)_v k^t}\prod_i c_i .
+\]
+Here $(x)_v=x(x-1)\cdots(x-v+1)$. Indeed all incident vertices must be chosen; given this event, contracting components and summing the weighted Cayley tree extensions gives the factor $k^{-t}\prod_i c_i$. A cyclic $B$ has inclusion probability zero. Thus $f_H(k)=1+\sum_{\varnothing\ne B\subseteq E(H)}(-1)^{|B|}g_B(k)$.
+
+Uniformly for integer $1\le k\le n$, $0\le g_B(k)\le(2/n)^t$: the expression is zero if $k<v$, and otherwise $(k)_v/(n)_v\le(k/n)^v$, $v\ge t$ and $\prod_i c_i\le 2^t$. The same bound holds on the real interval $I=[3n/4,n]$ for the displayed rational extensions when $m\le n/100$. There $v\le 2m$ and logarithmic differentiation gives $|g'_B(k)|\le 5t g_B(k)/n$. Binomial summation now gives $f_H=1+O(m/n)$ everywhere under consideration, and $f'_H=O(m/n^2)$ on $I$. All error constants below are absolute, and $\varepsilon$ may be decreased.
+
+\paragraph{Comparisons before normalization.}
+We compare an upper pattern $U$ to a lower one $L$: either $(U,L)=(M,H)$ or $(H,S)$, in the sense of spanning probability. Let $b$ count adjacent edge pairs in $H$ in the first comparison, disjoint pairs in the second. Identify the $m$ edge labels in the two patterns arbitrarily. Singleton inclusion terms agree; the pair contribution to $f_U-f_L$ is $bD(k)$, where
+\[
+D(k)=\frac{4(k)_4}{k^2(n)_4}-\frac{3(k)_3}{k^2(n)_3}
+=\frac{(k-1)(k-2)(4k-3n-3)}{k(n)_4}.
+\]
+Thus $D\le0$ at integers $k\le 3n/4$, and $D(n)=1/n^2$. On $I$, $D'(k)=n^{-3}(8k/n-3+O(1/n))$ by differentiation.
+
+For $(M,H)$ an edge subset can differ in type only if it contains an adjacent pair of $H$. For $(H,S)$ a subset of pairwise intersecting edges is either a star or exactly a triangle. For $m\ge4$ the number of triangles in $H$ is at most $2bm/(m-3)\le8b$: mark a triangle and an outside edge, and select a disjoint triangle side. Given the ordered pair of disjoint edges thus selected, there are at most $m$ choices of the remaining triangle vertex, by inspecting neighbors of one fixed endpoint of the side. For $m=3$, any disjoint pair rules out a triangle. Hence, when $b>0$, among $t$-subsets ($t\ge3$) at most
+\[
+b\binom{m-2}{t-2}+8b\binom{m-3}{t-3}
+\]
+can differ, taking impossible terms as zero. Summing the previous bounds on $g_B$ and its derivative against these counts gives
+\[
+f_U-f_L=bD+O\bigl(b(m+1)/n^3\bigr),\qquad
+(f_U-f_L)'=bD'+O\bigl(b(m+1)/n^4\bigr)\quad(k\in I),
+\]
+with the value estimate also valid at every integer $1\le k\le n$.
+
+Set $r=f_U/f_L$ and $\eta=(m+1)/n$. For $b>0$, on $I$ we have
+\[
+r'(k)=\frac b{n^3}\left(8k/n-3+O(\eta)\right).
+\]
+This is positive. Furthermore $r(n-1)=1+(b/n^2)(1+O(\eta))$, whereas at every integer $k\le3n/4$, $r(k)\le1+O(\eta b/n^2)$. Thus the largest $r(k)$ for $k<n$ is $r(n-1)$.
+
+The only nonequivalent pair with $b=0$ is $(H,S)=(K_3,K_{1,3})$. Here the pair sums coincide; the triangle cannot occur in a tree and the three star edges can. Exactly,
+\[
+f_U-f_L=\frac{4(k)_4}{k^3(n)_4}.
+\]
+Using $(k)_4/k^3=k-6+11/k-6/k^2$ gives $n^3(r(k)-1)=4k/n+O(1/n)$ uniformly on the integer range and $r'(k)=n^{-4}(4+O(1/n))$ on $I$. Thus here too $r(n-1)$ is the largest proper-order ratio.
+
+\paragraph{The normalization is decisive.}
+Let $K$ have law $p_{G_L}$ and set $J=n-K$. Under the clique law the relative weight of $J=j$ compared with $J=0$ is
+\[
+c_j=\frac{(n)_j}{n^j j!}(1-j/n)^{n-j-2}\qquad(0\le j<n).
+\]
+For $j\le n-2$ this is at most $1/j!$; the last term is $n^{3-n}$. For fixed $j$ it tends to $e^{-j}/j!$. Dominated convergence, followed by the uniformly $1+O(m/n)$ tilt by $f_L$, gives $\E_L J=e^{-1}+O(m/n)+o(1)$ and $\E_L J^2=O(1)$. The $o(1)$ is independent of $H$. The probability that $J>n/4$ is smaller than any power of $1/n$ uniformly.
+
+Put $a=5b/n^3$ in the ordinary case and $a=4/n^4$ in the exceptional one. Integration of the endpoint derivative in the relevant comparison gives, for $0\le j\le n/4$,
+\[
+r(n)-r(n-j)=aj\left(1+O\bigl(\eta+j/n\bigr)\right).
+\]
+Since $r$ is uniformly bounded and $a\ge n^{-4}$, the tail contributes $o(a)$. Consequently
+\[
+r(n)-\E_L r(K)=a(e^{-1}+O(\eta)+o(1)),\qquad
+\E_L r(K)-r(n-1)=a(1-e^{-1}+O(\eta)+o(1)).
+\]
+Both are positive for an absolute sufficiently small $\varepsilon$ and all sufficiently large $n$. Finally, \[p_{G_U}(k)/p_{G_L}(k)=r(k)/\E_Lr(K).\] The sign changes strictly between $n-1$ and $n$, proving the point-mass inequalities. For any nonconstant nondecreasing $\phi$ on $[n]$, the gain in $\E\phi(K)$ is the sum over $k<n$ of $(\phi(n)-\phi(k))(p_{G_L}(k)-p_{G_U}(k))>0$ for nonequivalent patterns. This includes $\phi(k)=k$.\hfill$\square$
+
+\paragraph{Limits.}
+There is no assertion of a globally increasing likelihood ratio or an extremal characterization at arbitrary edge densities. The qualification on $n$ cannot simply be removed: with $n=4$ and two deleted edges, the raw counts in orders $1,2,3,4$ are $(4,4,5,3)$ for a deleted star and $(4,4,4,4)$ for a deleted matching. In particular the first two normalized masses agree.
+
+\begin{thebibliography}{9}
+\bibitem{chin} A. J. Chin, G. Gordon, K. J. MacPhee and C. Vincent, \emph{Subtrees of graphs}, \href{https://doi.org/10.1002/jgt.22359}{doi:10.1002/jgt.22359}, Section  7, item 4.
+\bibitem{cjw} S. Cambie, J. Jooken and S. Wagner, \emph{On the extrema of the mean subtree order of graphs}, \href{https://arxiv.org/html/2508.20593v2}{arXiv:2508.20593v2}, Section  3.
+\bibitem{luo} Z. Luo, K. Xu and J. Tian, \emph{Random subtrees and unimodal sequences in graphs}, Discrete Mathematics 347 (2024), 113654, \href{https://doi.org/10.1016/j.disc.2023.113654}{doi:10.1016/j.disc.2023.113654}.
+\bibitem{chen} J. Chen, X. Jin, Z. Li and H. Ma, \emph{Subtree counts and the maximum mean subtree order}, \href{https://arxiv.org/abs/2609.14355}{arXiv:2609.14355}.
+\bibitem{counts} D. R. Shier, \emph{Maximizing the number of spanning trees in a graph with $n$ nodes and $m$ edges}, \href{https://nvlpubs.nist.gov/nistpubs/jres/78B/jresv78Bn4p193_A1b.pdf}{J. Res. Nat. Bur. Standards, 78B (1974), 193 ff.}
+\bibitem{schubr} S. Schubr, near-complete single-edge comparisons, \href{https://doi.org/10.5281/zenodo.25640723}{doi:10.5281/zenodo.25640723}, edition 5.
+\bibitem{star} S. Schubr, \href{https://research.luminaryoddities.org/LO-2026-0245/v/1}{LO-2026-0245, edition 1} (star-supported complements).
+\end{thebibliography}
+\par\medskip\noindent\textbf{AI disclosure.} Proof development, drafting and independent AI-agent reviews used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\end{document}

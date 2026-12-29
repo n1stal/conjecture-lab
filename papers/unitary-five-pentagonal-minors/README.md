@@ -1,6 +1,6 @@
 # The sharp unitary bound for five pentagonal minors
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2612.12292](https://aixiv.online/abs/2612.12292)
 
 **Result.** Proves the exact maximum 27/25 and identifies two equality orbits under diagonal phases. It does not settle the six-dimensional or general Marcus–de Oliveira questions.
 

@@ -67,11 +67,23 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
-- [The first truncated eigenvalue is determined by the circumradius](truncated-laplacian-circumradius/paper.pdf) · [LaTeX](truncated-laplacian-circumradius/paper.tex) · [release and prior work](truncated-laplacian-circumradius/README.md).
-- [The sharp unitary bound for five pentagonal minors](unitary-five-pentagonal-minors/paper.pdf) · [LaTeX](unitary-five-pentagonal-minors/paper.tex) · [release and prior work](unitary-five-pentagonal-minors/README.md).
+- [Density of acyclic roots on trivially perfect graphs](acyclic-root-density/paper.pdf) · [LaTeX](acyclic-root-density/paper.tex) · [release and prior work](acyclic-root-density/README.md).
+- [The symmetric core of a simplex does not maximize projection-body volume](brannen-symmetric-core/paper.pdf) · [LaTeX](brannen-symmetric-core/paper.tex) · [release and prior work](brannen-symmetric-core/README.md).
+- [The sharp asymptotic constant for vertex-weighted graph burning](vertex-weighted-burning-constant/paper.pdf) · [LaTeX](vertex-weighted-burning-constant/paper.tex) · [release and prior work](vertex-weighted-burning-constant/README.md).
+- [A sharp, unattained volume bound for inscribed cyclic three-polytopes](cyclic-three/paper.pdf) · [LaTeX](cyclic-three/paper.tex) · [release and prior work](cyclic-three/README.md).
+- [Volume optimality of the regular trigonometric cyclic polytope](trigonometric/paper.pdf) · [LaTeX](trigonometric/paper.tex) · [release and prior work](trigonometric/README.md).
+- [The order of a uniform tree subgraph near the complete graph](near-complete/paper.pdf) · [LaTeX](near-complete/paper.tex) · [release and prior work](near-complete/README.md).
+- [The diameter-three Wiener deficit](diameter-three-wiener-deficit/paper.pdf) · [LaTeX](diameter-three-wiener-deficit/paper.tex) · [companion proofs, release and prior work](diameter-three-wiener-deficit/README.md).
+
+- [The fourth-root scale for maximal supplements](akl-q9/paper.pdf) · [LaTeX](akl-q9/paper.tex) · [release and prior work](akl-q9/README.md).
+- [The maximizing supporting hyperplane for a regular simplex and its reflection](horvath-simplex/paper.pdf) · [LaTeX](horvath-simplex/paper.tex) · [release and prior work](horvath-simplex/README.md).
+- [Short witnesses and exact recognition of West stack-sorting fertilities](west-fertility/paper.pdf) · [LaTeX](west-fertility/paper.tex) · [release and prior work](west-fertility/README.md).
+
+- [The first truncated eigenvalue is determined by the circumradius](truncated-laplacian-circumradius/paper.pdf) · [LaTeX](truncated-laplacian-circumradius/paper.tex) · [release and prior work](truncated-laplacian-circumradius/README.md) · [aiXiv:2612.12290](https://aixiv.online/abs/2612.12290).
+- [The sharp unitary bound for five pentagonal minors](unitary-five-pentagonal-minors/paper.pdf) · [LaTeX](unitary-five-pentagonal-minors/paper.tex) · [release and prior work](unitary-five-pentagonal-minors/README.md) · [aiXiv:2612.12292](https://aixiv.online/abs/2612.12292).
 - [Two pieces do not suffice to mirror almost every tetrahedron](tetrahedron-mirror-three-pieces/paper.pdf) · [LaTeX](tetrahedron-mirror-three-pieces/paper.tex) · [release and prior work](tetrahedron-mirror-three-pieces/README.md).
-- [Rooted-copy domination does not control heat traces](lyons-rooted-heat/paper.pdf) · [LaTeX](lyons-rooted-heat/paper.tex) · [release and prior work](lyons-rooted-heat/README.md).
-- [Ellipsoids refute Błocki’s complex isoperimetric conjecture](blocki-levi/paper.pdf) · [LaTeX](blocki-levi/paper.tex) · [release and prior work](blocki-levi/README.md).
+- [Rooted-copy domination does not control heat traces](lyons-rooted-heat/paper.pdf) · [LaTeX](lyons-rooted-heat/paper.tex) · [release and prior work](lyons-rooted-heat/README.md) · [aiXiv:2612.12297](https://aixiv.online/abs/2612.12297).
+- [Ellipsoids refute Błocki’s complex isoperimetric conjecture](blocki-levi/paper.pdf) · [LaTeX](blocki-levi/paper.tex) · [release and prior work](blocki-levi/README.md) · [aiXiv:2612.12296](https://aixiv.online/abs/2612.12296).
 - [The exact simplex–diamond dilation scales](passer-simplex-diamond/paper.pdf) · [LaTeX](passer-simplex-diamond/paper.tex) · [release and prior work](passer-simplex-diamond/README.md).
 - [The circle minimizes the planar Euclidean photon-number integral](planar-photon-number/paper.pdf) · [LaTeX](planar-photon-number/paper.tex) · [release and prior work](planar-photon-number/README.md).
 - [A counterexample to the Cameron–Mol edge-addition conjecture](cameron-mol-refutation/paper.pdf) · [LaTeX](cameron-mol-refutation/paper.tex) · [release and prior work](cameron-mol-refutation/README.md).

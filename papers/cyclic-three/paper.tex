@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\setlength{\parindent}{1.1em}
+\title{A sharp, unattained volume bound for inscribed cyclic three-polytopes}
+\author{Jaime Nistal}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each \(n\ge6\), we determine the exact supremum of ordinary volume over the sphere-inscribed realizations of the cyclic three-polytope with \(n\) vertices. A one-variable strictly log-concave optimization determines the answer; it is algebraic for every finite \(n\). No realization in this combinatorial type is stationary. A maximizing sequence approaches a configuration with a square facet.
+\end{abstract}
+
+\section{The answer}
+Let \(C_n\) denote the supremum of the Euclidean volumes of full-dimensional convex polytopes with \(n\) vertices on the unit sphere in \(\mathbb R^3\) and the face lattice of the cyclic polytope \(C(n,3)\). This is a combinatorial condition, not a condition that the vertices lie on any particular parameterized curve.
+
+\medskip\noindent\textbf{Theorem.} For \(n\ge6\) and \(L=n-3\),
+\begin{equation}\label{eq:main}
+ C_n=\frac13\max_{\pi/2\le s\le\pi}\sin s\,\big[L\sin(2s/L)-\sin(2s)\big].
+\end{equation}
+The maximizing parameter is unique and interior. The supremum is not attained in the cyclic type; in fact volume has no stationary point in the open set of its labeled inscribed realizations, as a function of their spherical vertex coordinates. With \(U_j\) the Chebyshev polynomial of the second kind, define
+\[
+ P_L(x)=\tfrac13(1-x^2)U_{L-1}(x)\,[\,2Lx-U_{2L-1}(x)\,].
+\]
+Then \(C_n=P_L(x_L)\), where \(x_L\) is the unique zero of \(P_L'\) in \((\cos(\pi/L),\cos(\pi/(2L)))\).
+
+For example, if \(y=(9+\sqrt{33})/24\), then
+\[
+ C_6=\tfrac{32}{3}y^{3/2}(1-y)^2(4y-1)=1.11331472794\ldots .
+\]
+The sequence \(C_n\) increases strictly to \(\frac13\max_{\pi/2\le s\le\pi}\sin s(2s-\sin 2s)=1.45927972088\ldots\).
+The five-vertex triangular bipyramid is an exception: its maximum \(\sqrt3/2\) is attained.
+
+\section{The chord shadow}
+In the cyclic order name the endpoints \(p,q\), and write the intervening vertices as \(x_1,\ldots,x_m\), where \(m=n-2\).
+The facets are \(p x_i x_{i+1}\) and \(q x_i x_{i+1}\) for \(1\le i<m\), together with \(p q x_1\) and \(p q x_m\). This follows from Gale evenness (or the signs of the cubic with roots at any three chosen moment-curve parameters).
+Write \(e=(p-q)/|p-q|\), \(E=e^\perp\), and \(p,q=b\pm h e\), where \(b\in E\), \(r=|b|<1\), and \(h=\sqrt{1-r^2}\). Let \(y_i\) be the projection of \(x_i\) onto \(E\).
+
+We claim that the shadow \(Q\) is the strictly convex polygon with vertices \(b,y_1,\ldots,y_m\) in that order, up to reversal. Along \(x_ix_{i+1}\), the two supporting triangular facet planes have outward normals with strictly opposite \(e\) components: each excludes the opposite endpoint strictly. A positive combination of these normals lies in \(E\) and its supporting face in the original polytope is exactly the common edge. The projection of that edge is nondegenerate: a line parallel to \(e\) could not lie in either facet plane. Similarly the two facets through \(pq\) expose the two edges of the shadow incident with \(b\); the edge \(pq\) itself can be strictly exposed by a normal in \(E\). These exposed edge relations, and strict nonincidence of the remaining vertices, give the asserted polygon.
+
+Coning from \(p\) to the facets missing \(p\) gives the tetrahedra \(pqx_ix_{i+1}\), whose doubled base determinants in \(E\) describe the fan from \(b\) over \(Q\). In particular
+\begin{equation}\label{eq:volume}
+  6\Vol(P)=|p-q|\cdot 2\,\mathrm{area}(Q).
+\end{equation}
+This identity does not require the intervening vertices to lie in \(E\).
+
+\section{A two-variable envelope}
+Extend every \(y_i\) from \(b\) along its ray until it meets the unit circle. The new hull contains the old one. The original rays are distinct, and a linear functional strictly exposing \(b\) continues to do so. Tangency strictly exposes every new circle point. The boundary order is unchanged: the ray directions from \(b\) keep their order in an open half-plane. The circle points themselves occur in circular order. Deleting \(b\) therefore leaves a single closing chord, with \(b\) strictly outside that chord in the side not containing the intervening arc vertices.
+
+Let the intervening arc have angular length \(2s\), \(0<s<\pi\), and let \(u\) be the unit midpoint direction of the complementary arc. The closing chord is \(\langle z,u\rangle=-\cos s=:c\); in particular \(\langle b,u\rangle>c\). If the \(L=m-1\) intervening gaps are \(d_i>0\), then \(\sum d_i=2s\). The twice-area formula is \(\sum_i\sin d_i+2\langle b,u\rangle\sin s\). At fixed total the sum is largest at equal gaps: averaging distinct \(a,b\ge0\) increases their sine sum strictly, since \(0<a+b<2\pi\) and \(\sin a+\sin b=2\sin((a+b)/2)\cos((a-b)/2)\). Apply this to a maximizer on the compact simplex. No individual gap restriction \(d_i\le\pi\) is needed.
+
+Consequently an upper bound for the volume at these parameters is
+\begin{equation}\label{eq:H}
+ H(r,s)=\tfrac13\sqrt{1-r^2}\,[L\sin(2s/L)+2r\sin s],\qquad
+ 0\le r<1,\quad 0<s<\pi,\quad r>-\cos s.
+\end{equation}
+Conversely for each such pair take \(b=ru\) and equally spaced equatorial vertices on the arc. The closing chord is strictly visible from \(b\), and no circle vertex can disappear from the hull because its tangent exposes it. Thus precisely that chord is replaced by the two edges to \(b\). Lifting \(b\) to \(b\pm he\) gives the stated cyclic facets: each arc edge supports one triangle with each lifted endpoint (the plane through the edge and one pole strictly excludes the opposite pole); the two end facets through the poles are vertical. The resulting cyclic polytope attains \(H(r,s)\).
+
+\section{Where the maximum lies}
+The continuous envelope on the compact closure of \eqref{eq:H} has no interior critical point with \(r>0\). Indeed writing \(\delta=2s/L\), the two first-derivative equations are
+\[
+ \cos\delta=r c,\qquad rL\sin\delta=2(1-2r^2)\sin s.
+\]
+The second gives \(r<1/\sqrt2\); since \(c<r\), also \(s<3\pi/4\), hence \(0<\delta<\pi/2\). The first implies \(c>0\) and \(0<\cos\delta<r^2<1/2\), so \(\delta>\pi/3\). If \(r\ge1/2\), the left side of the second equation exceeds \(3\sqrt3/4>1\) whereas its right side is at most 1. Thus \(r<1/2\), \(s<2\pi/3\). For \(L\ge4\) this contradicts \(\delta>\pi/3\).
+
+For \(L=3\), \(\cos\delta<1/4\), so \(\sin\delta>\sqrt{15}/4\). If \(r\ge4/9\), the left side exceeds \(\sqrt{15}/3\), while the right side is at most \(98/81<\sqrt{15}/3\). Hence \(r^2<1/5\). With \(x=\cos\delta<r^2\), the triple-angle identity now gives
+\[
+ c^2=\cos^2(3\delta/2)=(1+4x^3-3x)/2>(1-3r^2)/2>r^2,
+\]
+contrary to \(0<c<r\).
+
+At \(r=1\) or \(s=0\) the envelope is zero; \(s=\pi\) requires \(r=1\) in the closure. At \(r=0,s>0\) increasing \(r\) gives strictly positive derivative. The remaining face is \(r=c=-\cos s\), \(s\in[\pi/2,\pi]\), where \eqref{eq:H} equals \eqref{eq:main}. The bracket in \eqref{eq:main} is positive and strictly concave on the open interval: its second derivative is \(-4\sin(2s/L)/L+4\sin(2s)<0\). Its product with \(\sin s\) is strictly log-concave there. The right derivative of the product is positive at \(\pi/2\), and the product tends to zero at \(\pi\). This proves uniqueness and strict nonattainment, since every actual cyclic polytope has been bounded by an \emph{admissible} interior or \(r=0\) value. All boundary values with \(s\) interior are approached from \(r>c\). At \(r=c\) the two equatorial arc endpoints and the two poles form a supporting square with diagonals of length \(2\sin s\) and midpoint \(b\). The limiting configuration is therefore outside the simplicial type.
+
+Substitute \(x=\cos(s/L)\) and use \(\sin(jt)=\sin t\,U_{j-1}(\cos t)\) to get \(P_L\) and the unique critical root. At \(L=3\), this polynomial is \(\frac{32}{3}x^3(1-x^2)^2(4x^2-1)\); its derivative inside the required interval vanishes exactly when \(12x^4-9x^2+1=0\). Finally \(L\sin(2s/L)\) is strictly increasing with \(L\) and converges uniformly to \(2s\) on the compact interval, proving the limit statement.
+
+\section{Exclusion of stationary configurations}
+A simplicial polytope with strict support inequalities retains its facets under all sufficiently small vertex perturbations. Thus we can differentiate in the full product of spheres. With \(p,q\) fixed, \eqref{eq:volume} and the shoelace formula give an ambient gradient in each \(x_i\) equal, up to a fixed nonzero factor, to the quarter-turn in \(E\) of the difference between its two projected neighbors. This vector is nonzero. At a stationary point it must be parallel to \(x_i\); consequently every \(x_i\) lies in \(E\) and its projection is on the unit circle. Vary an interior arc vertex angularly: the cosines of the two adjacent gaps must agree. Both gaps are positive and their sum is less than \(2\pi\), so they agree. Thus all gaps are equal.
+
+Holding these points fixed, vary both poles together via \(b\mapsto b\pm\sqrt{1-|b|^2}\,e\). At \(b=0\) the differential along \(u\) is nonzero. At \(r>0\) an angular variation makes \(b\) parallel or antiparallel to \(u\) at stationarity. In the antiparallel case increasing \(r\) strictly decreases both the height and the positive area factor. In the parallel case, independently varying \(r\) and \(s\) in the equal-gap family is legitimate by strict support and forces an interior critical point of \eqref{eq:H}, excluded above. This completes the proof.
+
+\paragraph{Scope and prior work.} We do not classify unrestricted maximizing \(n\)-vertex polyhedra. Berman and Hanes \cite[Section 5]{BH} asked whether each combinatorial type has exactly one relative volume maximum. Already at \(n=6\), Horv\'ath and L\'angi's Theorem 3 \cite{HL} forces every Property-Z configuration to be a regular octahedron, excluding the cyclic type. Indeed in a simplicial realization volume is locally affine in each individual vertex. Moving that vertex toward an interior point strictly reduces the volume (the new hull is a strict full-dimensional subset). Hence, if the affine gradient is parallel to the unit vertex, it is a \emph{positive} multiple of it. A stationary configuration thus satisfies the vertexwise local-maximum condition Property Z. We make no claim to be the first to negate the general existence question. Hoehner and Ledford's nine-vertex trivalent-vertex bound \cite[Lemma 3.7 and Section 3.6]{HLe} addresses unrestricted maximizers, not the sharp value for this type.
+
+\begin{thebibliography}{9}
+\bibitem{BH} J.~D. Berman and K.~Hanes, Volumes of polyhedra inscribed in the unit sphere in \(E^3\), \emph{Math. Ann.} \textbf{188} (1970), 78--84.
+\bibitem{HL} \'A.~G.~Horv\'ath and Z.~L\'angi, Maximum volume polytopes inscribed in the unit sphere, \href{https://arxiv.org/abs/1402.6496}{arXiv:1402.6496}, Theorem 3.
+\bibitem{HLe} S.~Hoehner and J.~Ledford, The maximum volume polytope with nine vertices inscribed in the sphere, \href{https://arxiv.org/abs/2608.04392}{arXiv:2608.04392}.
+\end{thebibliography}
+\par\medskip\noindent\textbf{AI disclosure.} Proof development, drafting and independent AI-agent reviews used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
+\end{document}
