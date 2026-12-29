@@ -67,7 +67,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
-- [A hexagonal counterexample to the four-point relative-distance conjecture](langi-lassak-four-point/paper.pdf) · [LaTeX](langi-lassak-four-point/paper.tex) · [release and prior work](langi-lassak-four-point/README.md).
+- [Ordering the images of arbitrary linear forms on a common integer set](nathanson-ordering-linear-form-images/paper.pdf) · [LaTeX](nathanson-ordering-linear-form-images/paper.tex) · [release and prior work](nathanson-ordering-linear-form-images/README.md).
+- [A hexagonal counterexample to the four-point relative-distance conjecture](langi-lassak-four-point/paper.pdf) · [LaTeX](langi-lassak-four-point/paper.tex) · [release and prior work](langi-lassak-four-point/README.md) · [aiXiv:2612.12713](https://aixiv.online/abs/2612.12713).
 - [Trees with the same distinct positive eigenvalues and unbounded order ratios](csikvari-almost-integral-trees/paper.pdf) · [LaTeX](csikvari-almost-integral-trees/paper.tex) · [release and prior work](csikvari-almost-integral-trees/README.md).
 - [A type-three counterexample to log-concavity of ternary pure O-sequences](pure-o-sequence-type-three/paper.pdf) · [LaTeX](pure-o-sequence-type-three/paper.tex) · [release and prior work](pure-o-sequence-type-three/README.md).
 
