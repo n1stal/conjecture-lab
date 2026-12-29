@@ -67,7 +67,11 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
-- [Equal pair sums without a translate-doubling predecessor](chen-lev-equal-pair-sums/paper.pdf) · [LaTeX](chen-lev-equal-pair-sums/paper.tex) · [release and prior work](chen-lev-equal-pair-sums/README.md).
+- [A hexagonal counterexample to the four-point relative-distance conjecture](langi-lassak-four-point/paper.pdf) · [LaTeX](langi-lassak-four-point/paper.tex) · [release and prior work](langi-lassak-four-point/README.md).
+- [Trees with the same distinct positive eigenvalues and unbounded order ratios](csikvari-almost-integral-trees/paper.pdf) · [LaTeX](csikvari-almost-integral-trees/paper.tex) · [release and prior work](csikvari-almost-integral-trees/README.md).
+- [A type-three counterexample to log-concavity of ternary pure O-sequences](pure-o-sequence-type-three/paper.pdf) · [LaTeX](pure-o-sequence-type-three/paper.tex) · [release and prior work](pure-o-sequence-type-three/README.md).
+
+- [Equal pair sums without a translate-doubling predecessor](chen-lev-equal-pair-sums/paper.pdf) · [LaTeX](chen-lev-equal-pair-sums/paper.tex) · [release and prior work](chen-lev-equal-pair-sums/README.md) · [aiXiv:2612.12711](https://aixiv.online/abs/2612.12711).
 - [Density of acyclic roots on trivially perfect graphs](acyclic-root-density/paper.pdf) · [LaTeX](acyclic-root-density/paper.tex) · [release and prior work](acyclic-root-density/README.md).
 - [The symmetric core of a simplex does not maximize projection-body volume](brannen-symmetric-core/paper.pdf) · [LaTeX](brannen-symmetric-core/paper.tex) · [release and prior work](brannen-symmetric-core/README.md).
 - [The sharp asymptotic constant for vertex-weighted graph burning](vertex-weighted-burning-constant/paper.pdf) · [LaTeX](vertex-weighted-burning-constant/paper.tex) · [release and prior work](vertex-weighted-burning-constant/README.md).

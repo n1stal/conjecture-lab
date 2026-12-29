@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Jaime Nistal},pdftitle={A type-three counterexample to log-concavity of ternary pure O-sequences}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A type-three counterexample to log-concavity of ternary pure $O$-sequences}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a pure monomial order ideal in three variables with three maximal monomials whose rank sequence is not log-concave. The divisors of $x^{14}y^{10}z^{10}, x^6y^7z^{21},x^4y^4z^{26}$ have consecutive rank sizes $122,111,101$; the middle square falls short by one. This counterexample supplies the missing case in the codimension--type classification posed by Zanello. For every fixed pair where failure is possible, we construct arbitrarily long runs of strict failures with arbitrarily large additive defects. In three variables and each fixed type $t\ge3$, a positive fraction of generator sets exhibit a linearly long run of such failures.
+\end{abstract}
+\section{Statement}
+An order ideal of monomials is a finite set closed under taking divisors; it is pure of type $t$ and socle degree $e$ if it has exactly $t$ maximal monomials, all of degree $e$. Its codimension $r$ counts occurring variables. Its pure $O$-sequence $h$ counts its monomials by degree. Put $D_i=h_{i-1}h_{i+1}-h_i^2$ for $0<i<e$.
+\begin{theorem}\label{main}
+For every feasible pair $(r,t)$ of positive integers, all pure $O$-sequences of codimension $r$ and type $t$ are log-concave if and only if $r\le2$, $t=1$, or $(r,t)=(3,2)$. In each remaining pair, given integers $m,M\ge1$, there exists a pure $O$-sequence of exactly this codimension and type having $D_i\ge M$ at $m$ consecutive interior indices.
+\end{theorem}
+The contribution to the classification is the negative answer at $(3,3)$. Codimension two is covered by Iarrobino's theorem for level Hilbert functions (as recorded in \cite{zan}); type one follows from products of interval polynomials \cite[Proposition 7]{zan}. AlphaProof Nexus proved the positive $(3,2)$ case (P5 in \cite{ap}). Zanello's Theorem 8 supplies failures at $(3,4)$ and for $r\ge4$, $2\le t\le r+1$. His Question 9(3) asks for the least eventual failure type in each codimension and whether there are gaps \cite[pp.\ 12--13]{zan}.
+
+For clarity, the larger types already follow from prior work. AlphaProof Nexus P7 gives a ternary example of each type $u\ge5$ with final three ranks $u+5,u+2,u$; P8 gives existence of an eventual threshold. For exact codimension $r\ge3$ and $t\ge r+2$, take $u=t-r+3$ and adjoin $r-3$ pure powers of the common top degree, each in a fresh variable. Each adds one top generator and one divisor to each positive rank; the new last three ranks are $t+5,t+2,t$, with defect $(t+5)t-(t+2)^2=t-4>0$. Together with Zanello's lower range this already gives the threshold in every $r\ge4$. A later exposition is due to Brahimi Mahdi Tahar \cite{tahar}. Our constructions below also prescribe the length and size of the failures. They concern monomial level Hilbert functions, not arbitrary level Hilbert functions or unimodality; Boyle's unimodality theorem for the ternary type-three case \cite{boyle} is compatible with the example.
+\section{A rectangle at the top}
+Write $T(k)=\binom{k+2}{2}$ for the ternary rank at unrestricted deficit $k=e-i$. The constant-plus-triangular rank profile and its determinant test build on Zanello \cite[Lemma 3 and Theorem 8]{zan}. Direct expansion gives
+\[
+(T(k-1)+W)(T(k+1)+W)-(T(k)+W)^2 = W-T(k).
+\tag{1}
+\]
+\begin{proof}[Proof of the negative cases of Theorem \ref{main}]
+First suppose $r=3$. For integer $s\ge1$, put $e=150s$ and take the three degree-$e$ monomials represented by
+\[
+F=(66s,42s,42s),\quad B=(30s,30s,90s),\quad C=(20s,20s,110s).
+\]
+Fix $40s\le k\le41s+1$. Exactly $T(k)$ divisors of $F$ have degree $e-k$: arbitrary nonnegative deficits summing to $k$ fit its exponents. A divisor of $B$ or $C$ in that degree projects to $(a,b)\in[0,30s]^2$, and the degree fixes its remaining exponent $c=e-k-a-b$, nonnegative on the whole square. Conversely, if $a+b\ge60s-k$, then $c\le90s$ and $(a,b,c)$ divides $B$. Otherwise $a+b<60s-k\le20s$, while $c\le110s$ because $k\ge40s$. Thus it divides $C$. These $(30s+1)^2=W$ projected divisors are disjoint from those of $F$: their last exponent is at least $49s-1>42s$.
+Any additional degree-$e$ monomial $(a,b,e-a-b)$ with $(a,b)$ in the same square has all its divisors projected inside that square. Thus adding any subset of the remaining $W-2$ top monomials changes none of these displayed ranks and permits all types $3,\ldots,W+1$. Distinct degree-$e$ generators are incomparable and all three variables occur. On $40s+1\le k\le41s$ equation (1) gives
+\[
+D_{e-k}= W-T(k)\ge (119s^2-3s)/2.
+\]
+There are $s$ consecutive such indices; choosing $s$ large gives the assertion for any fixed $t,m,M$.
+
+For $r\ge4$, choose a positive integer $L$ and put $V=rL+1$, $e=6rL+6$. Take
+\[
+F=(V,V,e-2V,0,\ldots,0),\qquad B=(L,\ldots,L,e-(r-1)L).
+\]
+For $(r-1)L\le k\le rL+1$, $F$ gives $T(k)$ divisors by ternary deficits. The divisors of $B$ project onto the whole $(r-1)$-dimensional box $[0,L]^{r-1}$. Indeed their last exponent $e-k-\sum_{j<r}a_j$ is at most $e-(r-1)L$, and is strictly positive even at the largest $k$ and largest possible sum. Thus the box is disjoint from the $F$ part, whose last exponent is zero. Any degree-$e$ lift of a point in the box can be inserted without altering these ranks. This realizes types $2,\ldots,W+1$ for $W=(L+1)^{r-1}$, in exact codimension $r$. Equation (1) yields $D_{e-k}\ge W-T(rL)$ on $L$ consecutive interior indices. As $r\ge4$ is fixed, this lower bound tends to infinity. Taking $L$ sufficiently large proves the claim.
+\end{proof}
+Consequently the sharp threshold is $t_0(3)=3$ and $t_0(r)=2$ for $r\ge4$; there are no gaps above either one. In the concrete instance from the abstract, in degrees $24,25,26$ the last two generators fill the $7\times8$ rectangle in the first two exponents: to see this put $k=34-d$, and note that $a+b<13-k$ implies $a,b\le4$ while $k\ge8$. The first generator contributes $T(10),T(9),T(8)$ disjoint elements, since throughout the rectangle the last exponent is at least $24-13=11>10$. The resulting defect is $122\cdot101-111^2=1$.
+\section{Stability under perturbation}
+\begin{corollary}
+Fix $t\ge3$. When $t$ distinct degree-$e$ monomials in three variables are sampled uniformly without replacement, the probability of at least $e/1000$ consecutive ranks each satisfying $D_i\ge e^2/1000$ is bounded below by a positive constant depending on $t$ as $e\to\infty$.
+\end{corollary}
+\begin{proof}
+Let $s=e/150$ be real. Place the first two coordinates of the first three sampled generators within $s/20$ (in each coordinate) of $(66s,42s)$, $(30s,30s)$ and $(20s,20s)$, respectively. Restrict any remaining first-coordinate pairs to $[10s,15s]^2$. Each indicated rectangle contains $\Theta(e^2)$ lattice points; removing the at most $t-1$ earlier draws leaves a joint probability bounded below away from zero since the full simplex contains $T(e)$ points. An ordered sample induces the uniform distribution on unordered generator sets.
+
+Write the first generators $F,B,C$. For $40.4s\le k\le40.8s$, all exponents of $F$ exceed $k$. A degree-$e-k$ lift of a point in $[0,B_1]\times[0,B_2]$ has third exponent at least $49.1s>F_3$. Either it divides $B$, or its first two exponents sum to less than $B_1+B_2-k\le19.7s$, hence are each at most both small coordinates of $C$. Since $k>C_1+C_2$, it divides $C$. As before the last $t-3$ generators do not alter the box. Now $W=(B_1+1)(B_2+1)\ge(29.95s)^2$. When $k,k\pm1$ lie in the stated interval, (1) gives $D_{e-k}\ge(29.95s)^2-(40.8s+2)^2/2>60s^2$ for large $s$. There are at least $0.3s$ such consecutive integers eventually. Since $0.3/150>1/1000$ and $60/150^2>1/1000$, the conclusion follows.
+\end{proof}
+This probability is over generator sets, not over distinct Hilbert vectors. We make no analogous positive-density claim for the high-codimension construction, in which $F$ has prescribed zero coordinates.
+\paragraph{Verification and disclosure.} The type-three witness was found by AI-assisted computational search and checked by an independent direct enumeration of integer exponents. The families and corollary are proved above, not inferred from such checks. AI systems authored the manuscript under the research direction of Jaime Nistal. Three independent AI reviews checked the construction, proof and scope. This paper is not human peer-reviewed or Lean-formalized. The Lean files cited below establish earlier results, not this theorem.
+\begin{thebibliography}{9}
+\bibitem{zan} F. Zanello, Log-concavity of level Hilbert functions and pure $O$-sequences, J. Commut. Algebra 16 (2024), 245--256. \url{https://arxiv.org/abs/2210.09447}.
+\bibitem{ap} G. Tsoukalas et al., Advancing Mathematics Research with AI-Driven Formal Proof Search, 2026, section on log-concavity of Hilbert sequences. \href{https://arxiv.org/abs/2605.22763}{arXiv:2605.22763}. AlphaProof Nexus, pinned Lean sources: \href{https://github.com/google-deepmind/alphaproof-nexus-results/blob/0647711a71183c1ea492ad60860776617ce1ea88/APNOutputs/AICollaborator/AlgebraicGeometry/hilbert_functions_5.lean}{P5}, \href{https://github.com/google-deepmind/alphaproof-nexus-results/blob/0647711a71183c1ea492ad60860776617ce1ea88/APNOutputs/AICollaborator/AlgebraicGeometry/hilbert_functions_7.lean}{P7}, \href{https://github.com/google-deepmind/alphaproof-nexus-results/blob/0647711a71183c1ea492ad60860776617ce1ea88/APNOutputs/AICollaborator/AlgebraicGeometry/hilbert_functions_8.lean}{P8}.
+\bibitem{tahar} Brahimi Mahdi Tahar, \href{https://www.academia.edu/179277886/Pure_O_Sequences_in_Co_dimension_Three}{Pure $O$-Sequences in Codimension Three: A Dependency-Ordered Formal Exposition}, preprint.
+\bibitem{boyle} B. Boyle, The unimodality of pure $O$-sequences of type three in three variables, Illinois J. Math. 58 (2014), 757--778. \url{https://doi.org/10.1215/ijm/1441790389}.
+\end{thebibliography}
+\end{document}
