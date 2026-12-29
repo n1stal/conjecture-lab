@@ -15,7 +15,7 @@
 \newcommand{\one}{\mathbf 1}
 \title{Volume optimality of the regular trigonometric cyclic polytope}
 \author{Jaime Nistal}
-\date{28 December 2026}
+\date{30 December 2026}
 \begin{document}
 \maketitle
 
@@ -31,6 +31,11 @@ volume. At \(n=d+3\) the sharp bound also excludes cyclic unrestricted
 maximizers in every even dimension \(d\ge4\). The proofs combine a signed
 area Pfaffian, Gale duality and oscillation of weighted cycles.
 \end{abstract}
+\noindent\textbf{Correction, 30 December 2026.} The 28 December version inferred an unrestricted value and equality
+classification at \(n=d+3\) from the 2016 Theorem~3. Its authors corrected that theorem on 27 December.
+We withdraw that inference. The sharp within-cyclic results and exclusion
+of cyclic unrestricted maximizers are unchanged.
+
 
 \section{Statement and context}
 Write \(d=2k\), \(n\ge d+1\), and use the vertex labels \(j=0,\ldots,n-1\).
@@ -70,8 +75,7 @@ In fact \(P\) has Property Z if and only if it is such an image.
 
 \begin{corollary}\label{global}
 For every even \(d\ge4\), no maximum-volume inscribed \(d\)-polytope
-with \(d+3\) vertices is cyclic. The global maximizers are exactly
-the balanced orthogonal free sums of three regular unit simplices.
+with \(d+3\) vertices is cyclic.
 \end{corollary}
 
 The two assertions of Theorem~\ref{thm} are distinct: a global
@@ -85,13 +89,22 @@ described there. Corollary~\ref{global} answers their Problem~2 in
 its nontrivial even dimensions; for \(d=2\) all pentagons have cyclic
 type and the regular pentagon is optimal. Their Remark~4 already gives equality of one orbit of edge lengths 
 for a Property Z realization, not congruence of the entire configuration.
-The classification of
-noncyclic maximizers in even dimension, and the unrestricted
-odd-dimensional classification, are due to Horv\'ath and L\'angi,
-Theorem~3. In dimension four Medgyes~\cite{M7} already excluded
-cyclic unrestricted maximizers by the bound \(2/5\); the sharp
-cyclic volume here is approximately \(0.3890545563\). The
-unrestricted four-dimensional value \(\sqrt3/4\) is not new.
+The 2016 classification of noncyclic Property Z configurations relied
+on an inference corrected by Horv\'ath and L\'angi~\cite{HLC} after a gap
+was identified by Gabriel Jarry-Bolduc. Their corrected Corollary~1.3
+establishes the three-simplex description when the contracted Gale diagram
+is triangular, not in general. Corollary~\ref{global} does not use this
+description and does not determine the unrestricted volume or its equality cases.
+In dimension four Medgyes~\cite[v1, Theorem~4.1 and Corollary~4.2]{M7}
+already excluded cyclic maximizers by the bound \(2/5\); the sharp
+within-cyclic value here is approximately \(0.3890545563\).
+The proof of Corollary~4.3 in v1, like that of Corollary~7.5 in v2,
+invokes the 2016 structural theorem. The 28 December v2 also supplies
+an independent route to the unrestricted \((d,n)=(4,7)\) result:
+Corollary~5.2 gives the optimum and equality within the triangle--square
+join type, and Section~11, Tables~1--2, reports exact certificates
+bounding all four other simplicial types by \(41/100<\sqrt3/4\).
+This four-dimensional result does not give the all-dimensional classification.
 
 \section{A finite signed-volume formula}
 Choose labels on \(P\) carried by a face-lattice isomorphism from
@@ -337,8 +350,9 @@ On the other hand,
 \]
 Here \(n\sin(\pi/n)\) increases for \(n\ge2\), and already
 \(6\sin(\pi/6)=3\), while \(n\ge7\). The strict comparison
-eliminates every cyclic configuration. Horv\'ath--L\'angi
-Theorem~3 now gives Corollary~\ref{global}.
+excludes every cyclic configuration from attaining the unrestricted maximum.
+This proves Corollary~\ref{global}; no classification of the competing
+noncyclic polytopes is needed.
 
 \section{The even cycle: four more vertices than dimension}
 \begin{theorem}\label{thm:even}
@@ -639,7 +653,9 @@ of a bound on projection volume.
 \href{https://arxiv.org/abs/2301.09405}{arXiv:2301.09405}, 2023.
 \bibitem{M7} C. Medgyes,
 \emph{Inscribed \(4\)-polytopes of maximal volume with seven and eight vertices},
-\href{https://arxiv.org/abs/2610.26886}{arXiv:2610.26886}, 2026.
+\href{https://arxiv.org/abs/2610.26886v1}{arXiv:2610.26886v1}; revised as
+\emph{Inscribed \(4\)-polytopes of maximal volume with seven to ten vertices},
+\href{https://arxiv.org/abs/2610.26886v2}{arXiv:2610.26886v2}, 28 December 2026.
 \bibitem{M9} C. Medgyes,
 \emph{The inscribed \(4\)-polytope of maximal volume with nine vertices},
 \href{https://arxiv.org/abs/2611.10078}{arXiv:2611.10078}, 2026.
@@ -659,6 +675,9 @@ Math. USSR-Sb. 25 (1975), 276--294,
 \href{https://doi.org/10.1070/SM1975v025n02ABEH002209}{doi:10.1070/SM1975v025n02ABEH002209}.
 \bibitem{Karp} S. N. Karp, \emph{Moment curves and cyclic symmetry for
 positive Grassmannians}, \href{https://arxiv.org/abs/1805.06004}{arXiv:1805.06004}.
+\bibitem{HLC} \'A. G. Horv\'ath and Z. L\'angi,
+\emph{Corrigendum to Maximum volume polytopes inscribed in the unit sphere},
+\href{https://arxiv.org/abs/2612.43501}{arXiv:2612.43501}, 27 December 2026.
 \end{thebibliography}
 \par\medskip\noindent\textbf{AI disclosure.} Proof development, drafting and independent AI-agent reviews used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
 \end{document}
