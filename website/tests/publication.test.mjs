@@ -10,6 +10,27 @@ import { origin, resultPath } from '../lib/html.mjs'
 
 const root = new URL('../dist/', import.meta.url)
 const read = file => readFileSync(new URL(file, root),'utf8')
+
+test('the citation index separates manuscripts from coverage and resolves each cited work', () => {
+  const { groups } = JSON.parse(read('citations.json'))
+  const direct = groups.filter(g => ['papers', 'manuscripts'].includes(g.id)).flatMap(g => g.records)
+  const all = groups.flatMap(g => g.records)
+  const page = read('citations/index.html')
+  const titles = direct.map(r => r.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''))
+  assert.equal(new Set(titles).size, direct.length)
+  assert.equal(new Set(all.map(r => r.url.split('#')[0])).size, all.length)
+  const works = new Set(direct.flatMap(r => r.works.map(w => w.url)))
+  assert(page.includes(`${direct.length} papers and manuscripts cite ${works.size} works`))
+  for (const r of direct) assert(r.author && r.location && r.note, r.id)
+  for (const r of all) {
+    assert(r.works.length && page.includes(`id="${r.id}"`), r.id)
+    for (const {title,url} of [r, ...r.works]) {
+      assert(title && url.startsWith('https://'), r.id)
+      assert(page.includes(`href="${url.replaceAll('&','&amp;')}"`), url)
+    }
+  }
+})
+
 function inspect(file) {
   const links = [], ids = new Set(), metadata = new Map(), errors = []
   const page = '/' + file.replace(/index\.html$/, '')
@@ -48,6 +69,9 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
   const files = new Set(readdirSync(root, {recursive:true}))
   const pages = Array.from(files).filter(f => f.endsWith('.html')).map(inspect)
   const byPath = new Map(pages.map(doc => [doc.page,doc]))
+  // The GitHub introduction links directly into the interactive figures.
+  const readme = readFileSync(new URL('../../README.md', import.meta.url), 'utf8')
+  const readmeLinks = Array.from(readme.matchAll(/\]\((https:\/\/[^)\s]+)\)/g), m => new URL(m[1]))
   const failures = []
   const cards = new Set()
   for (const { page, links, metadata } of pages) {
@@ -69,6 +93,9 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
       assert.equal(metadata.get('og:image:height'), String(card.height))
       assert(!links.some(link => link.href === url.href), 'The browser should not need social artwork for ' + page)
     }
+  }
+  const github = { page: 'README.md', links: readmeLinks.filter(url => url.origin === origin) }
+  for (const { page, links } of [...pages, github]) {
     for (const { pathname, hash } of links) {
       if (hash && !byPath.get(pathname)?.ids.has(decodeURIComponent(hash.slice(1))) &&
           !(pathname.endsWith('.pdf') && /^#page=[1-9]\d*$/.test(hash))) {

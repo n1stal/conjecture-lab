@@ -38,6 +38,7 @@ function footer(revision) {
       <div class="footer-brand">${brand}<p>Research led by <a href="https://nist.al/">Jaime Nistal</a><br>with Codex from OpenAI.</p></div>
       <div><h2 class="eyebrow">Explore</h2>${navLinks('')}</div>
       <div><h2 class="eyebrow">Resources</h2>
+        <a href="/citations/">Citations and follow-up work</a>
         <a href="/results.json">Result data</a><a href="/CITATIONS.bib">BibTeX</a>
         <a href="/llms.txt">Agent index</a><a href="/feed.xml">RSS feed</a>
       </div>

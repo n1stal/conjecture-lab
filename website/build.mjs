@@ -8,6 +8,7 @@ import { loadCorpus } from './lib/corpus.mjs'
 import { escape as esc, origin, renderList, resultPath, mark } from './lib/html.mjs'
 import { layout } from './lib/layout.mjs'
 import { homePage } from './lib/home.mjs'
+import { citationData, citationPath, citationSummary, citationsPage, citationTitle } from './lib/citations.mjs'
 import { figuresPage, notebooksPage } from './lib/library.mjs'
 import { cataloguePage } from './lib/index-page.mjs'
 import { paperContents } from './lib/paper-contents.mjs'
@@ -106,8 +107,11 @@ const directions = sharp(await cube.encode('png'))
 write('images/questions.webp',await directions.clone().webp({quality:91}).toBuffer())
 write('images/questions-small.webp',await directions.clone().resize(420).webp({quality:88}).toBuffer())
 
+const references = citationData(corpus)
+write('citations.json', JSON.stringify(references, null, 2) + '\n')
 const pages = [
   homePage(corpus), cataloguePage(corpus), figuresPage(corpus), notebooksPage(corpus), aboutPage(corpus),
+  citationsPage(references),
   { path:'/notebooks/hutter-prize/', title:'A smaller model, a longer message', className:'compression',
     description:'A Hutter Prize experiment on the cost of shrinking Brainfreeze, with measured results and interactive figures.',
     scripts:['study'], styles:['study'], body:renderStudy(corpus.revision) },
@@ -150,6 +154,8 @@ write('search.json', JSON.stringify([
     id:e.id, title:e.shortTitle, summary:e.summary, area:e.area, statusLabel:e.statusLabel, url:resultPath(e.id),
     keywords:[e.id,e.title,e.problem !== e.title ? e.problem : '',e.essay?.title,e.essay?.deck,e.kind,...e.credits.map(c => c.name)].filter(Boolean).join(' '),
   })),
+  { id:'citations', title:citationTitle, summary:citationSummary, area:'Research',
+    keywords:'references citations Wolfram MathWorld follow-up Open Quantum Problems AI Proof Watch', statusLabel:'References', url:citationPath },
   { id:'bell-game', title:gameTitle, summary:gameSummary, area:'Quantum information',
     keywords:'Bell game graph entanglement nonlocal magic square color facet equality', statusLabel:'Illustrated argument', url:gamePath },
   { id:'notebook-hutter-prize', title:'A smaller model, a longer message', summary:'Hutter Prize experiments with Brainfreeze and enwik9.',

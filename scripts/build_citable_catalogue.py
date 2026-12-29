@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
+from check_publication import table_cell
 from sync_index_sources import fetch, search, REPOS, ID
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,10 +142,10 @@ def bib(x):
 
 
 def row(x):
-    title=x["title"].replace("|","\\|")
+    title = table_cell(x["title"])
     status = f"[{x['verification_label']}]({x['palomar']['url']})" if x["palomar"] else x["verification_label"]
     paper = f"[PDF](papers/{x['id']}/paper.pdf) · [LaTeX](papers/{x['id']}/paper.tex)" if x.get("paper_pdf_url") else "—"
-    return f"| [{title}](catalogue/{x['id']}.md) | {x['kind']} | {status} | {paper} |"
+    return f"| [{title}](catalogue/{x['id']}.md) | {table_cell(x['kind'])} | {status} | {paper} |"
 
 
 def render_landing(x):
@@ -213,8 +214,8 @@ def group_row(g, by_id):
         statuses.append(f"[Proof {j}](catalogue/{x['id']}.md): {label}")
         if x.get("paper_pdf_url"):
             papers.append(f"[PDF {j}](papers/{x['id']}/paper.pdf) · [LaTeX {j}](papers/{x['id']}/paper.tex)")
-    title = g["title"].replace("|", "\\|")
-    return f"| [{title}](catalogue/problems/{g['id']}.md) | {g['scope']} | {'<br>'.join(statuses)} | {'<br>'.join(papers) or '—'} |"
+    title = table_cell(g["title"])
+    return f"| [{title}](catalogue/problems/{g['id']}.md) | {table_cell(g['scope'])} | {'<br>'.join(statuses)} | {'<br>'.join(papers) or '—'} |"
 
 
 def group_landing(g, by_id):
@@ -256,16 +257,16 @@ def output(items, seeds):
             status += "; editorial unavailable"
         elif x["verification_status"] == "production_mechanical_pass":
             status += "; editorial pending"
-        elif not x["palomar"]:
+        elif x["preflight_url"] and not x["palomar"]:
             status += "; not registered"
         paper = f"[PDF](papers/{x['id']}/paper.pdf) · [LaTeX](papers/{x['id']}/paper.tex)" if x.get("paper_pdf_url") else "—"
-        featured_rows.append(f"| [{f['title']}](catalogue/{x['id']}.md) | {f['summary']} | {status} | {paper} |")
+        featured_rows.append(f"| [{table_cell(f['title'])}](catalogue/{x['id']}.md) | {table_cell(f['summary'])} | {status} | {paper} |")
     featured_table = "| Selected result | Main mathematical result | Verification | Paper |\n| --- | --- | --- | --- |\n" + "\n".join(featured_rows)
-    front="\n".join([START,"","## Featured and citable research results","",
-        "A curated selection of substantial results with standalone mathematical manuscripts. See each proof for its exact scope, prior work and limitations.",
-        "",featured_table,"",
-        f"[Full research catalogue] (results-index.md)".replace("] (","](") + f" ({len(groups)} problem records; {len(items)} proof records, including incomplete and prior-work formalizations).",
-        "",END])
+    front = "\n".join([START, "", "## Research catalogue", "",
+        f"The [full catalogue](results-index.md) groups {len(items)} proof records by {len(groups)} problems. "
+        "It includes partial results and formalizations of earlier work.",
+        "", "<details>", "<summary>Browse selected papers and verification records</summary>",
+        "", featured_table, "", "</details>", "", END])
     old=(ROOT/"README.md").read_text()
     if START in old:
         before,rest=old.split(START,1); _,after=rest.split(END,1); readme=before+front+after

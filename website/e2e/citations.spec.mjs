@@ -1,0 +1,35 @@
+import { test, expect } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+test('citations link to both papers and evidence, with author and topic filtering', async ({ page }) => {
+  await page.goto('/citations/')
+  const references = page.locator('.reference:visible')
+  const search = page.getByRole('searchbox', { name:'Find a reference' })
+  const total = await references.count()
+  await expect(page.locator('#kang .ref-title')).toHaveAttribute('href', /penthouse_paper\.pdf#page=21$/)
+  await expect(page.locator('#kang .ref-target')).toHaveAttribute('href', /symplectic-hexhouse-octagon\/$/)
+  await expect(page.locator('body')).toHaveJSProperty('scrollWidth', await page.evaluate(() => document.documentElement.clientWidth))
+  await search.fill('MARTINEVSKI covering')
+  await expect(references).toHaveCount(1)
+  await expect(references.first()).toHaveAttribute('id','martinevski')
+  await search.fill('no-such-reference')
+  await expect(references).toHaveCount(0)
+  await page.getByRole('button', {name:'Clear search'}).click()
+  await expect(search).toBeFocused()
+  await expect(references).toHaveCount(total)
+  await search.fill('MathWorld')
+  await page.locator('.citation-examples a[href="#kang"]').click()
+  await expect(page.locator('#kang')).toBeInViewport()
+  await expect(search).toHaveValue('')
+  const report = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
+  expect(report.violations).toEqual([])
+})
+
+test('the reference list and jump links work without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled:false })
+  await page.goto('/citations/#mathworld')
+  await expect(page.locator('#mathworld')).toBeInViewport()
+  await expect(page.locator('#mathworld .reference').first()).toBeVisible()
+  await expect(page.locator('#ref-search')).toBeHidden()
+  await page.close()
+})
