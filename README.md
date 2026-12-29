@@ -18,7 +18,7 @@ D. Blair independently found a counterexample. [Scott Schubr](https://doi.org/10
 
 ## Where the work appears
 
-The [citation index](https://conjectures.nist.al/citations/) links 31 papers and manuscripts to 26 works by Jaime Nistal as of 29 December 2026. A separate [Wolfram MathWorld index](https://conjectures.nist.al/citations/#mathworld) covers nine articles citing ten results.
+The [citation index](https://conjectures.nist.al/citations/) links 33 papers and manuscripts to 27 works by Jaime Nistal as of 29 December 2026. The [full catalogue](https://conjectures.nist.al/catalogue/citations/) also covers proof credits, reviews and discussions, including [nine Wolfram MathWorld articles](https://conjectures.nist.al/citations/#mathworld) citing ten results.
 
 - [Sungwoo Kang, p. 21](https://zenodo.org/records/25634257/files/penthouse_paper.pdf#page=21) credits Nistal with the first proof for [lattice Hexhouses](papers/symplectic-hexhouse-octagon/README.md) and extends periodicity to all real parameters.
 - [Rong-Hua Wang and Michael X. X. Zhong, Theorem 1](https://arxiv.org/pdf/2612.26140#page=3) give a different proof of Nistal’s [permutation result](https://aixiv.online/abs/2612.05117) and settle the other case of the conjecture.

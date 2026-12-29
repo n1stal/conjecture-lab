@@ -128,6 +128,7 @@ function citationSource(url) {
   const { hostname, pathname } = new URL(url)
   if (hostname === 'mathworld.wolfram.com') return 'MathWorld'
   if (hostname === 'github.com') return 'GitHub'
+  if (hostname.endsWith('.github.io')) return 'GitHub Pages'
   if (hostname === 'hexagonmath.org') return 'Hexagon'
   if (hostname === 'airr.science') return 'AIRR'
   if (hostname === 'aixiv.online') return 'aiXiv'

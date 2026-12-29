@@ -24,6 +24,10 @@ A registry listing is not independent human peer review.
 ## Earlier verified versions
 - Canonical public Lean proof and manuscript before hosted independent registry port: [proof](https://github.com/n1stal/conjecture-lab/blob/66de2cbfa4dbd6b045b879dca874a4daf89ad6c9/research/c19-joint-choi/README.md)
 
+## External citations received
+- [Complete collision classes for hidden rank-five spectra in Born-weighted qubit ensembles, Jinfu Gu](https://gjf-web.github.io/Jinfu-Gu-Research/papers/rank-five-collisions.pdf#page=6) (verified 2026-12-29). pp. 1, 6 · reference [6]. Gu cites Nistal’s joint-channel collisions as motivation for the rank-five classification. [Original citation target](https://openquantumproblems.com/p/C19).
+- [Sixteen copies of a conditional qubit resolve a nearly uniform five-point spectrum, Jinfu Gu](https://gjf-web.github.io/Jinfu-Gu-Research/papers/rank-five-collisions-extension-20261215-11.pdf#page=1) (verified 2026-12-29). p. 1 · prior work on C19. Gu credits Nistal’s joint collisions and stability rate, linking directly to the original manuscript. [Original citation target](https://github.com/n1stal/conjecture-lab/blob/81b7001b346f567ea73bf98c7a86cf895082091a/PalomarPackages/JointChoiCollision/paper.pdf).
+
 ## Lean declarations
 
 - `C19.palomar_main_result`

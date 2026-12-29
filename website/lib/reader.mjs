@@ -235,7 +235,7 @@ function receivedSources(sources, entry) {
       <p>${esc(citation && citation.verified_on !== s.checked ? citation.note : s.note)}</p>
       <div class="reader-links">
         <span>Checked ${date(s.checked)}</span>
-        ${version && version !== origin + resultPath(entry.id) ? link(version, 'Cited version') : ''}
+        ${version && version !== origin + resultPath(entry.id) ? link(version, 'Original link') : ''}
         ${link(citationPath + '#' + s.id, 'View in citation index', 'arrow')}
       </div>
     </li>`
