@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\radset}{\mathcal R}
+\newcommand{\ord}{\lvert V}
+\title{Trees with the same distinct positive eigenvalues and unbounded order ratios}
+\author{Jaime Nistal}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Csikv\'ari asked whether a canonical tree maximizes the number of vertices among trees with a prescribed set of distinct positive square-root eigenvalues. We disprove this conjecture: for radicands $\{2,4,6\}$ the canonical tree has 17 vertices, while another tree has 21. In fact no constant factor holds, even when both trees have the largest diameter compatible with their spectrum. A padded subdivision realizes the shifted adjacency spectrum of a seed tree as squared singular values. An elementary variant also determines precisely when the top two positive radicands can be consecutive. The separate conjecture prescribing integer eigenvalues rather than integer radicands is not resolved.
+\end{abstract}
+
+\section{A small counterexample}
+All trees are finite and simple. Set $\radset(T)=\{\lambda^2:\lambda>0\text{ is an adjacency eigenvalue of }T\}$, with no multiplicities. Call $T$ \emph{almost integral} if $\radset(T)\subset\mathbb Z$. Conjecture 3.2 of Csikv\'ari's short note \cite[p.~4]{note} asserts that his canonical tree is largest among trees with the same prescribed positive radicands. This is different from Conjecture 3.1, which restricts the positive eigenvalues themselves to integers.
+
+We recall the construction \cite[Definition 2.1, Lemma 2.4 and Theorem 2.9]{original}. For $s\ge1$, $r_1\ge2$ and $r_i\ge1$, start at a star with $r_1$ leaves and make its leaves the active color class. At step $i$ attach $r_i$ leaves to each vertex of the active class, then switch the active class. Denote the result by $C(r_1,\ldots,r_s)$. Its color-class sizes are $Q_{s-1},Q_s$, where
+\[
+Q_{-1}=0,\quad Q_0=1,\quad Q_i=r_iQ_{i-1}+Q_{i-2}.
+\]
+Its radicands are the $s$ suffix sums of $(r_1,\ldots,r_s)$. Indeed, if $B$ is a biadjacency matrix indexed by the active vertices in the rows, adding $r$ leaves per row adds $rI$ to $BB^\mathsf{T}$. The shifted eigenvalues include the new radicand $r$ because the active class is strictly larger than the other class. Finally the diameter is $2s$: every vertex is at most $s$ steps from the initial center, and two branches from distinct initial leaves reach distance $s$.
+
+\begin{lemma}
+For a tree $G$ on $p\ge2$ vertices and an integer $D\ge \Delta(G)$, there is a tree $L_D(G)$ of order $Dp+1$ whose positive radicands are precisely the positive eigenvalues of $DI+A(G)$.
+\end{lemma}
+\begin{proof}
+Subdivide every edge once. At each original vertex $v$ attach $D-\deg_G(v)$ private leaves. This constructs a tree. The subdivision inserts $p-1$ vertices and the padding adds $Dp-2(p-1)$, giving the count. In the bipartition with the originals on one side, their biadjacency rows all have $D$ ones. Two different rows have scalar product one when the original vertices were adjacent and zero otherwise. Thus $BB^\mathsf{T}=DI+A(G)$. The positive adjacency eigenvalues are the positive singular values of $B$.
+\end{proof}
+
+\begin{proposition}
+For $\radset=\{2,4,6\}$ the canonical tree has order 17 and a competing tree has order 21. Both have diameter six.
+\end{proposition}
+\begin{proof}
+The canonical increments are $(2,2,2)$, with color classes $5$ and $12$. The four-leaf star has adjacency spectrum $-2,0,0,0,2$. Apply the lemma to this star with $D=4$. The new tree has $4\cdot5+1=21$ vertices and squared positive eigenvalues $2,4,4,4,6$. Two pendant tips at different distal star vertices are at distance six. Rooted at its center, this witness is the generalized Bethe tree with successive offspring counts $4,1,3$. Its spectrum falls within the established theory of level-regular rooted trees \cite{robbiano,medina}; the key point here is the comparison with the canonical order.
+\end{proof}
+
+\section{No constant factor, even at maximum diameter}
+\begin{theorem}
+For every $k\ge1$, put $D=4k^2+1$ and
+\[
+R_k=\{D-2k,D-2k+2,\ldots,D+2k\}.
+\]
+Let $C_k$ be the canonical tree for $R_k$. There is an almost-integral tree $H_k$ with $\radset(H_k)=R_k$ and
+\[
+\frac{|V(H_k)|}{|V(C_k)|}\ \ge\ \frac{D}{D+1}(4/9)^k k!.
+\]
+Both trees have diameter $4k+2$, the maximum possible for this set of radicands.
+\end{theorem}
+\begin{proof}
+Use Csikv\'ari's construction itself to form a seed tree $G_k$ with positive eigenvalues $2,4,\ldots,2k$. Its inputs are $4(2k-1),4(2k-3),\ldots,4$, the descending differences of successive prescribed squared values and the smallest such value. Its two color classes have different sizes, so zero occurs. Bipartite symmetry gives its complete distinct spectrum $\{-2k,-2k+2,\ldots,2k\}$. Because each diagonal entry of $A^2$ is a vertex degree, $\Delta(G_k)\le\rho(G_k)^2=4k^2$. The lemma therefore gives $H_k=L_D(G_k)$ with precisely $R_k$ as asserted. The size recurrence gives
+\[
+ |V(G_k)|\ge\prod_{j=1}^k4(2j-1)\ge4^k k!.
+\]
+By contrast $C_k$ has $2k$ increments of two followed by $D-2k$. For the initial steps, $Q_j\le3^j$ by induction. Hence
+\[
+ |V(C_k)|=(D-2k+1)Q_{2k}+Q_{2k-1}\le(D+1)9^k.
+\]
+Together with $|V(H_k)|=D|V(G_k)|+1$, these inequalities give the claimed bound, which tends to infinity.
+
+The seed has diameter $2k$. Subdivision doubles it; since $D>\Delta(G_k)$, padding increases it by exactly two. The canonical diameter for $2k+1$ inputs is likewise $4k+2$. Finally any connected graph of diameter $d$ has at least $d+1$ distinct adjacency eigenvalues: restricted to an endpoint of a diametral path and coordinates along that path, the vectors $e,Ae,\ldots,A^d e$ are triangular and independent. There are at most $2(2k+1)+1$ distinct eigenvalues here.
+\end{proof}
+
+\section{Consecutive radicands}
+Csikv\'ari also asks whether an almost-integral tree can have the two largest eigenvalues $\sqrt{n}$ and $\sqrt{n-1}$ \cite[p.~4]{note}. We consider the nondegenerate case of two positive eigenvalues.
+\begin{proposition}
+Such a tree exists for each $n\ge4$ and for no $n\in\{2,3\}$.
+\end{proposition}
+\begin{proof}
+Put $b=n-1$. Subdivide each edge of a three-vertex path once, then pad its original endpoint degrees to $b$ and its original middle degree to $b-1$. This requires $b\ge3$. The biadjacency Gram on these three vertices is
+\[
+ \begin{pmatrix}b&1&0\\1&b-1&1\\0&1&b\end{pmatrix}.
+\]
+The antisymmetric line has eigenvalue $b$, and on symmetric vectors the remaining two roots satisfy $(y-b)(y-b+1)-2=0$. Thus the radicands are $b-2,b,b+1$. The case $n=4$ is the classical affine Dynkin tree $\widetilde D_8$; no claim of novelty attaches to this graph or to its spectrum.
+
+For $n=2,3$ the maximum degree is at most $n$. An occurrence of degree three when $n=3$ gives a $K_{1,3}$ subgraph with spectral radius $\sqrt3$. It must be the full tree by strict Perron monotonicity for a proper connected extension, and it has no second positive eigenvalue. Otherwise the tree is a path, with spectral radius $2\cos(\pi/(m+1))$ on $m$ vertices. The only paths of radius $\sqrt2,\sqrt3$ are $P_3,P_5$, respectively, with distinct positive radicands $\{2\}$ and $\{1,3\}$.
+\end{proof}
+
+\smallskip\noindent\textit{Scope and disclosure.} The vertex-order comparison uses classical spectral tools and existing families, not a claim that the individual small trees are new. No sharp maximum for an individual radicand set, or conclusion about the distinct-integer-eigenvalue conjecture, is asserted. This paper was AI-authored under the research direction of Jaime Nistal. Three independent AI reviews checked the mathematical argument. No human peer review or formal proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{original} P. Csikv\'ari, Integral trees of arbitrarily large diameters, \emph{J. Algebraic Combin.} 32 (2010), 371--377. \url{https://doi.org/10.1007/s10801-010-0218-8}.
+\bibitem{note} P. Csikv\'ari, Short note on the integrality of some trees, author-hosted note, Section 4, p. 4. \url{https://csikvarip.web.elte.hu/shortintegrality.pdf}.
+\bibitem{robbiano} O. Rojo and M. Robbiano, On the spectra of some weighted rooted trees and applications, \emph{Linear Algebra Appl.} 420 (2007), 310--328. \url{https://doi.org/10.1016/j.laa.2006.07.011}.
+\bibitem{medina} O. Rojo and L. Medina, Spectra of generalized Bethe trees attached to a path, \emph{Linear Algebra Appl.} 430 (2009), 483--503. \url{https://doi.org/10.1016/j.laa.2008.08.009}.
+\end{thebibliography}
+\end{document}

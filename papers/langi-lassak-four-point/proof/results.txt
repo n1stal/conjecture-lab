@@ -1,0 +1,51 @@
+-- sharp_triangles.py --
+sharp strict survivors: [48, 245, 120, 0]
+non-strict positive-control survivors (no open-halfplane prune): [48, 433, 584, 176]
+PASS: closed-domain D4=16/13; six witness distances [16/13]*3+[2]*3
+-- r3_graph.py --
+0 18 (99, (0, 3, 8, 11)) (126, (0, 1, 5, 6))
+1 72 (991, None) (1051, (0, 1, 21, 38))
+R3 independent exact graph exclusion with equality control passed, ratio 8/21.
+-- verify.py --
+PASS: all 17496 branches, 1092 exact upper-bound certificates: maximum <= 16/13 < sqrt(5)-1
+-- dual_independent.py --
+1092 17496 unique coverage; 10 affine evaluations x 1092 certificates; two corruptions rejected.
+-- check_controls.py --
+PASS: sharp lower witness; three distances 2, three distances 16/13; any smaller upper bound fails.
+PASS: all vertices and all facet midpoints of the explicit 12-vertex half-difference body have unit gauge.
+PASS: missing proof rejected.
+PASS: corrupt proof rejected.
+-- boxes.py --
+1 35
+2 210
+3 604
+4 6882
+5 14452
+6 5408
+7 1860
+8 848
+9 144
+10 0
+PASS: no four unrestricted points at 247/200.
+-- boxes.cpp --
+1 35
+2 210
+3 604
+4 6882
+5 14452
+6 5408
+7 1860
+8 848
+9 144
+10 0
+PASS: no four continuum points at mutual distances >=247/200 < sqrt(5)-1
+-- triangles.js --
+247/200 [48,433,584,176,16,176,16,0]
+1231/1000 [48,433,584,176,16,176,192,320,144,0]
+16/13 [48,433,584,176,192,512,192,320,192,176]
+square-2-positive [35,16,16,16]
+-- r2_smt.py --
+facets C and C-C: [(-4, 3, 32), (-4, 5, 40), (-1, -8, 8), (1, -8, 8), (4, 3, 32), (4, 5, 40)] [(-4, -5, 72), (-4, -3, 64), (-4, 3, 64), (-4, 5, 72), (-1, -8, 72), (-1, 8, 72), (1, -8, 72), (1, 8, 72), (4, -5, 72), (4, -3, 64), (4, 3, 64), (4, 5, 72)]
+>= 16 13 omit -1 sat smt_sha256 fc403f8af29633cb7a5c7a94e489e92a97518bff503db958b4713a8615193a38
+> 16 13 omit 0 sat smt_sha256 6102e4e774e303d619774f9c56ba3a3364066253b43c0f800839ac15319c155c
+> 16 13 omit -1 unsat smt_sha256 abbe381e2b822ae781ffaa89cf3af8f48b103e1be03d991e192b3473ad428ab9

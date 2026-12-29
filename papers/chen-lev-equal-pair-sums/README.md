@@ -2,7 +2,7 @@
 
 Jaime Nistal · 29 December 2026 · Number theory
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Verifier](verify.py) · [Expected output](receipt.json) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Verifier](verify.py) · [Expected output](receipt.json) · [Release checksums](SHA256SUMS) · [aiXiv:2612.12711](https://aixiv.online/abs/2612.12711)
 
 **Result.** Two disjoint infinite sets of nonnegative integers have the same number of representations of every integer as a sum of two distinct elements. Yet their union cannot be partitioned into pairs at any one fixed positive distance. This answers [Chen and Lev, Problem 3, p. 4](https://math.haifa.ac.il/seva/Papers/RepFun.pdf) affirmatively and refutes [Kiss and Sándor, Conjecture 2, p. 4](https://math.colgate.edu/~integers/t66/t66.pdf). It does not answer Chen and Lev’s questions about pairs that cover all nonnegative integers.
 
