@@ -24,6 +24,8 @@ A registry listing is not independent human peer review.
 
 ## External citations received
 - [Inverse Z-Polynomial, Wolfram MathWorld](https://mathworld.wolfram.com/InverseZ-Polynomial.html) (verified 2026-12-02). The entry reports the rank-four Lean result and cites the immutable original audit; this is an external reference, not a human peer-review determination. [Original citation target](https://github.com/RokaSwK/conjecture-lab/blob/fba1c28396deea5482f5f38f077c6117c49dbf8e/results/inverse-z-rank-four/audit.md).
+- [Strict log-concavity of inverse Z-polynomials under free extension and in odd rank with short circuits, Scott Schubr](https://zenodo.org/records/25597126/files/inverse_z_free_extension_log_concavity_ed3.pdf#page=2) (verified 2026-12-29). Edition 3 · pp. 2, 19 · [10]. Credits the result through rank four and the Lean formalization. [Catalogue record](https://conjectures.nist.al/results/inverse-z-rank-four/).
+- [Log-concavity of inverse Z-polynomials of paving matroids, Luis Iansen](https://zenodo.org/records/25091351/files/ZInverse-I-Zenodo-Preprint-v0.8.pdf#page=8) (verified 2026-12-29). p. 8 · [9]. Acknowledges the rank-four result and explicitly says the present argument does not depend on it. [Catalogue record](https://conjectures.nist.al/results/inverse-z-rank-four/).
 
 ## Lean declarations
 

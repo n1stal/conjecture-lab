@@ -4,6 +4,7 @@ import { figureIds, renderFigure } from '../figures/index.mjs'
 import { bellId } from '../figures/models.mjs'
 import { path as gamePath } from '../visual/page.mjs'
 import { guideIndex, readingRoom } from './guide.mjs'
+import { citationPath, otherSources, sourceLabels } from './reference-index.mjs'
 
 const links = items => `<div class="reader-links">${renderList(items, ([url, label]) => link(url, label))}</div>`
 const section = (id, label, content, type = 'record') => ({ id, label, content, type })
@@ -220,14 +221,26 @@ function references(entry) {
       ${link(c.url, c.name)}
       <p>${esc(c.role)}${c.note ? `. ${esc(c.note)}` : ''}</p>
     </li>`)}</ul>` : ''
-  const citations = entry.citations.length ? `
-    <h3>Citations received</h3>
-    <ul class="reader-list">${renderList(entry.citations, c => `<li>
-      ${link(c.url, c.title)}
-      <p>${esc(c.note)}</p>
-      <p>Checked ${date(c.verified_on)} · ${link(c.cited_source, 'Cited version')}</p>
-    </li>`)}</ul>` : ''
-  return sources + credits + citations
+  return sources + credits
+}
+
+function receivedSources(sources, entry) {
+  const rows = renderList(sources, s => {
+    const citation = entry.citations.find(c => c.url === s.url)
+    const version = citation?.cited_source
+    return `<li>
+      <p class="eyebrow">${esc([sourceLabels[s.type], s.site].join(' · '))}</p>
+      ${link(s.url, s.title)}
+      <p>${esc(s.author)} · ${esc(s.location)}</p>
+      <p>${esc(citation && citation.verified_on !== s.checked ? citation.note : s.note)}</p>
+      <div class="reader-links">
+        <span>Checked ${date(s.checked)}</span>
+        ${version && version !== origin + resultPath(entry.id) ? link(version, 'Cited version') : ''}
+        ${link(citationPath + '#' + s.id, 'View in citation index', 'arrow')}
+      </div>
+    </li>`
+  })
+  return `<ul class="reader-list reader-received">${rows}</ul>`
 }
 
 function previousVersions(versions) {
@@ -302,6 +315,10 @@ function articleSections(entry, corpus, hasFigure) {
   sections.push(section('verification', 'Proof and verification', evidence(entry)))
   const refs = references(entry)
   if (refs) sections.push(section('references', 'Sources and credits', refs))
+  const citations = entry.received.filter(s => s.group === 'papers' || s.group === 'mathworld')
+  const mentions = otherSources(entry)
+  if (citations.length) sections.push(section('citations', 'Citations received', receivedSources(citations, entry)))
+  if (mentions.length) sections.push(section('mentions', 'Other mentions', receivedSources(mentions, entry)))
   if (entry.versions.length) sections.push(section('versions', 'Previous versions', previousVersions(entry.versions)))
   sections.push(section('cite', 'Cite this result', citation(entry)))
   sections.push(section('related', 'Related results', related(entry, corpus)))

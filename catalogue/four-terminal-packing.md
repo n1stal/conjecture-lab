@@ -17,6 +17,9 @@ A registry listing is not independent human peer review.
 - [Triameter, distance packings, and vertex connectivity](https://arxiv.org/abs/2611.17259v1) (Theorem 1.1 and Section 7, Question 3)
 - [The average distance and the independence number](https://doi.org/10.1002/jgt.3190120213) (Journal of Graph Theory 12 (1988), 229–235)
 
+## External citations received
+- [Graph Triameter, Wolfram MathWorld](https://mathworld.wolfram.com/GraphTriameter.html) (verified 2026-12-29). Text and bibliography · Nistal 2026. The article credits Nistal with the sharp bound on the six distances between four prescribed vertices. [Original citation target](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000051&version=1).
+
 ## Lean declarations
 
 - `TriameterQ3Attainment.four_terminal_unweighted_exact`

@@ -5,6 +5,7 @@ import { cumulative, number } from '../compression/index.mjs'
 import { route, title as pairTitle } from '../compression/storage/index.mjs'
 import { saving } from '../compression/storage/measure.mjs'
 import { figureIds, figureTitles, renderThumbnail } from '../figures/index.mjs'
+import { citationPath } from './reference-index.mjs'
 
 const captions = {
   'amnesiac-flooding': 'Vary the number of sources and follow a message through the network round by round.',
@@ -122,6 +123,13 @@ function experiment() {
   </a>`
 }
 
+function notebookSources(note) {
+  const count = note.received.length
+  if (!count) return ''
+  const url = citationPath + '?work=' + note.id + '#' + note.received[0].id
+  return link(url, count === 1 ? '1 reference' : `${count} references`, 'arrow', 'library-references')
+}
+
 function workingNote(note) {
   return `<li id="${esc(note.id)}">
     <a class="library-note" href="${esc(note.url)}">
@@ -130,6 +138,7 @@ function workingNote(note) {
       <p>${esc(note.summary)}</p>
       ${icon('external', 21)}
     </a>
+    ${notebookSources(note)}
   </li>`
 }
 
@@ -144,6 +153,7 @@ function provisionalNotes(archive) {
           <a href="${esc(item.url)}"><span class="eyebrow" aria-hidden="true">${numeral(i + 1)}</span>
             <span>${esc(item.title)}</span>${icon('external', 16)}
           </a>
+          ${notebookSources(item)}
         </li>`)}
       </ol>
       ${link(archive.url, 'Collection index on GitHub', 'external', 'text-link')}

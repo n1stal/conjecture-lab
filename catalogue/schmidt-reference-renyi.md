@@ -22,6 +22,10 @@ A registry listing is not independent human peer review.
 - [Cao et al.](https://arxiv.org/abs/2403.07056v4) — Prior α=2 computational basis sorting. Theorem 4 and Appendix D.1; credited and generalized only within paired permutations.
 - [Green–Ruzsa and Rains](https://arxiv.org/abs/math/0303244) — Prior Fourier-majorant mechanisms. Prior non-even-exponent majorant failure credited in mathematical manuscript.
 
+## External citations received
+- [Dimension-independent estimates for nonlocal stabilizer entropy at Schmidt rank seven, Heming Xiao](https://zenodo.org/records/25129492/files/rank7_supplement.pdf#page=35) (verified 2026-12-29). pp. 35–36 · [14]. Credits the ordering result for computational labels and distinguishes its scope. [Catalogue record](https://conjectures.nist.al/results/schmidt-reference-renyi/).
+- [Marginal XOR-Convolution Domination and One-Sided Schmidt Optimality at Every Integer Rényi Order, Ximing Wang](https://github.com/vexpaer/justsomepaper/blob/6e8c610c9cb57b97cf269861a9041a53df14efc6/papers/e27-nonlocal-magic-constant/integer-renyi-one-sided/paper.tex#L127) (verified 2026-12-29). paper.tex · lines 127, 161. Credits the earlier integer-order result and the argument behind it, excluding those claims from the new contribution. [Catalogue record](https://conjectures.nist.al/results/schmidt-reference-renyi/).
+
 ## Lean declarations
 
 - `E27.actual_cb_order_iff`

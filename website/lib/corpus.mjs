@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { catalogue } from '../data/catalogue.mjs'
 import { archive, bibliography, companions, releases } from '../data/manuscripts.mjs'
+import { linkCitations } from './reference-index.mjs'
 
 const root = new URL('../../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8')
@@ -384,7 +385,7 @@ function workingNotes(revision) {
  *   featured, impactReason (string or null), commit, citationKey, bibtex,
  *   groupId, groupScope, relatedIds[], theorems[], companions[{title,pdf,tex}],
  *   sources[{url,title?,location?,relationship?}], credits[{name,role,note,url}],
- *   citations[{title,url,note,cited_source,verified_on}],
+ *   citations[{title,url,note,cited_source,verified_on}], received[] (including reviews and mentions),
  *   versions[{title,commit,proof,lean,paper,check,source,theorems}],
  *   links {pdf,tex,proof,lean,source,check,registry,catalogue,aixiv} (missing = null).
  * groups[] and counts.groups refer only to original catalogue problem records.
@@ -428,8 +429,11 @@ export function loadCorpus({ revision = revisionOfCheckout() } = {}) {
     entry.featured = Object.hasOwn(highlights, entry.id)
     entry.impactReason = highlights[entry.id] ?? null
   }
+  const notes = workingNotes(revision)
+  const citationIndex = linkCitations(json('docs/received-citations.json'), json('website/data/citation-links.json'),
+    entries, [...notes.notebooks, ...notes.notebookArchive.items])
   return {
-    entries, groups, repository, revision,
+    entries, groups, repository, revision, citationIndex,
     areas: [...new Set(entries.map(r => r.area))].sort(),
     counts: {
       entries: entries.length, catalogue: records.length, groups: groups.length,
@@ -439,6 +443,6 @@ export function loadCorpus({ revision = revisionOfCheckout() } = {}) {
       preprints: preprints.length, archive: Object.keys(archive).length,
     },
     impactNote: 'The lab puts broad classifications, sharp bounds and counterexamples to original questions first. The order reflects editorial judgment. Verification and registration are reported separately.',
-    ...workingNotes(revision),
+    ...notes,
   }
 }

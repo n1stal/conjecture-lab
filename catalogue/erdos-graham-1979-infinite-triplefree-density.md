@@ -19,6 +19,9 @@ A registry listing is not independent human peer review.
 ## Statement and platform acknowledgements
 - [Original source and credited prior work](https://users.renyi.hu/~p_erdos/1979-07.pdf#page=12) — Original statement and attribution. Erdős–Graham, Old and new problems and results in combinatorial number theory (1979), printed p.336; 1980 monograph p.20; see manuscript bibliography and proof-package credits.
 
+## External citations received
+- [The cost of a common choice in arithmetic averages and Dirichlet series, Alexandr Martinevski](https://hexagonmath.org/pdf/2612.10583v1#page=18) (verified 2026-12-29). p. 18 and [10] (p. 23). Martinevski extends the weighted covering argument in Nistal’s Lemma 2 and Theorems 1 and 3. [Catalogue record](https://conjectures.nist.al/results/erdos-graham-1979-infinite-triplefree-density/).
+
 ## Lean declarations
 
 - `ErdosGraham1979.erdos_graham1979_infinite_density_questions`

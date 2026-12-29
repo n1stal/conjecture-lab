@@ -16,6 +16,9 @@ A registry listing is not independent human peer review.
 ## Original source and attribution
 - [Section 1.2, final paragraph](https://arxiv.org/abs/2606.10176)
 
+## External citations received
+- [Sharp Schur support bounds for complete multipartite graphs: Extending Newton's answer to Kravitz's nonhook Schur question, Haobo Ma & Wenlin Zhang](https://zenodo.org/records/25436754/files/note-v1.pdf#page=4) (verified 2026-12-29). p. 4 · [6]. Compares Nistal’s proof of the nonhook result with the other known arguments. [Catalogue record](https://conjectures.nist.al/results/kravitz-schur-nonhooks/).
+
 ## Lean declarations
 
 - `Kravitz.kravitz_nonhook_schur_negative`
