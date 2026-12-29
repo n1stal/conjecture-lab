@@ -48,6 +48,9 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
   const files = new Set(readdirSync(root, {recursive:true}))
   const pages = Array.from(files).filter(f => f.endsWith('.html')).map(inspect)
   const byPath = new Map(pages.map(doc => [doc.page,doc]))
+  // The GitHub introduction links directly into the interactive figures.
+  const readme = readFileSync(new URL('../../README.md', import.meta.url), 'utf8')
+  const readmeLinks = Array.from(readme.matchAll(/\]\((https:\/\/[^)\s]+)\)/g), m => new URL(m[1]))
   const failures = []
   const cards = new Set()
   for (const { page, links, metadata } of pages) {
@@ -69,6 +72,9 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
       assert.equal(metadata.get('og:image:height'), String(card.height))
       assert(!links.some(link => link.href === url.href), 'The browser should not need social artwork for ' + page)
     }
+  }
+  const github = { page: 'README.md', links: readmeLinks.filter(url => url.origin === origin) }
+  for (const { page, links } of [...pages, github]) {
     for (const { pathname, hash } of links) {
       if (hash && !byPath.get(pathname)?.ids.has(decodeURIComponent(hash.slice(1))) &&
           !(pathname.endsWith('.pdf') && /^#page=[1-9]\d*$/.test(hash))) {
