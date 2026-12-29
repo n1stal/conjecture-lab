@@ -4,7 +4,7 @@
 
 **Result.** Lángi and Lassak conjectured in 2003 that every planar convex body contains four points with all six relative distances at least √5−1. For the hexagon with consecutive vertices (−8,0), (0,−1), (8,0), (5,4), (0,8), (−5,4), the largest possible minimum is **exactly 16/13**, less than √5−1. The conclusion covers arbitrary points, not just points on the boundary. The corresponding optimal ratio for four translates of a common positive dilate inside this hexagon is 8/21; rotations are not allowed. The sharp universal infimum remains open here.
 
-[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Solver-free sharpness proof](proof/SHARP-PROOF.md) · [Independent cell-graph proof and smooth corollary](proof/GRAPH-AND-SMOOTHING.md) · [Checksums](SHA256SUMS)
+[Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Solver-free sharpness proof](proof/SHARP-PROOF.md) · [Independent cell-graph proof and smooth corollary](proof/GRAPH-AND-SMOOTHING.md) · [Checksums](SHA256SUMS) · [aiXiv:2612.12713](https://aixiv.online/abs/2612.12713)
 
 **Why this works.** Three vertices and one interior point attain the value. To prove they cannot be beaten, the paper covers the continuum of possible placements with exact inequalities and supplies verifiable rational certificates for the sharp upper bound. An independent proof instead subdivides the hexagon into triangles and uses the possible separating directions of widely spaced pairs to rule out every better configuration. A smooth, positively curved example also violates the proposed bound: for that body the certified number 257/208 is an **upper bound**, not an exact optimum.
 
