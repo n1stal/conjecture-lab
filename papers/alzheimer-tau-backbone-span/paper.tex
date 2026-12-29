@@ -1,0 +1,435 @@
+% Standalone manuscript. From this directory run latexmk -pdf paper.tex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,booktabs,tabularx,fancyhdr}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=16pt,headsep=9mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{122D40}
+\definecolor{teal}{HTML}{00718B}
+\definecolor{slate}{HTML}{465F70}
+\definecolor{pale}{HTML}{EFF6F7}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={The KDR arc in the Alzheimer tau fold},pdfauthor={Jaime Nistal},
+  pdfsubject={Computational conjecture in structural biology}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{teal}\bfseries CONJECTURE LAB}
+\rhead{\sffamily\small\color{slate}Structural biology \quad / \quad Tau filaments}
+\lfoot{\sffamily\footnotesize\color{slate}Jaime Nistal \quad / \quad 20 December 2026}
+\rfoot{\sffamily\footnotesize\color{slate}Computational conjecture \quad \textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+\newcommand{\ang}{\,\text{\AA}}
+\newcommand{\ca}{C$\alpha$}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\Large\color{ink}#1\par}\smallskip}
+\newcommand{\minor}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\legendline}[2]{\par\nobreak{\sffamily\small\color{slate}\textbf{\color{teal}#1}\hspace{0.7em}#2\par}}
+\newcommand{\feature}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\chart}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/#1.png}\par}
+\newcommand{\pdb}[1]{\href{https://www.rcsb.org/structure/#1}{\texttt{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\title{The KDR arc in the Alzheimer tau fold}
+\author{Jaime Nistal}
+\date{2026-12-20}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont The KDR arc in the Alzheimer tau fold\par}
+{\sffamily\large\color{slate}A paired analysis of human brain cryo-EM reconstructions\par}
+\medskip
+{\sffamily\bfseries Jaime Nistal}\hfill{\sffamily 20 December 2026\par}
+{\sffamily\small\color{slate}Computational conjecture \enspace / \enspace Awaiting human peer review\par}
+\minor{Abstract}
+In the Alzheimer tau fold, two protofilaments can form a paired helical filament
+(PHF) or a straight filament (SF). In all eleven comparisons of deposited human
+brain models, the span from the turn at residues 347--349 (KDR) to residues
+368--370 was longer in SFs. The estimated shift was $+3.525\ang$ across nine
+study groups (two-sided sign-flip $p=0.00390625$) and $+3.555\ang$ across
+three laboratory groups ($p=0.25$). In the corresponding density maps, local
+registration improved the fit substantially more at KDR than at the reference.
+The original models used angle restraints at precisely this turn. Most PHFs
+also had a symmetry operation absent from SFs. These shared modeling choices
+limit biological inference. We propose a blinded replication in new specimens.
+
+\minor{A prediction for new reconstructions}
+Let $x_i$ denote a \ca{} position on one tau chain, numbered as in the
+441-residue isoform. Define the centroid $c_j$ and its within-chain span $D$ by
+\[
+ c_j=\tfrac13(x_{j-1}+x_j+x_{j+1}),\qquad
+ D=\lVert c_{348}-c_{369}\rVert_2 .
+\]
+Take the median over eligible chains within each reconstruction. For a specimen
+with both assemblies let $\Delta=D_{\mathrm{SF}}-D_{\mathrm{PHF}}$ denote the
+difference of these medians.
+\feature{\textbf{Conjecture.} In at least nine of the next ten independent human
+brain specimens with both Alzheimer-fold assemblies, the KDR arc will lie at
+least $2.5\ang$ farther from the 368--370 reference in the SF model than in the
+PHF model. Two misses refute this batch prediction.}
+
+\minor{Why this comparison matters}
+The two assemblies share a core but differ in how strands contact one another
+\cite{r1,r2,r3}. The KDR turn lies in repeat R4, downstream of the R3
+interfaces. If the shift persists after removing inherited local restraints and
+extra symmetry, it would link the interface arrangement to the position of a
+specific turn on the same chain. These static structures cannot reveal
+a path of motion, assign an individual diagnosis or establish a clinical effect.
+
+\newpage
+\topic{1 \quad From a fold screen to one fixed span}
+\chart{01_backbone}
+\legendline{Figure 1.}{The highlighted marks denote the KDR arc and the NKK reference.
+Panels A and B show representative chains. Panel C uses entry medians, omitting the separate triple filament.}
+
+\minor{Structural panel}
+The 20 December 2026 RCSB query for accession P10636 and electron microscopy
+returned 253 entries. We required the first model to contain K347--D348--R349
+and N368--K369--K370 on the same chain. Of 208 measurable entries, 95 of the 96
+curated human brain models qualified (764 chains). The incomplete model was
+9GG6. We classified by deposited structure and provenance, including
+tissue-derived fractions and ligand exposures. We kept six records with
+uncertain tissue origin outside this panel. The query can miss unlinked
+fragments. A PDB entry need not represent an independent donor.
+
+\minor{How the endpoint was chosen}
+Using 15 Alzheimer-fold and 15 other models released in 2017--2021 with complete
+306--378 cores, we scanned 1,891 pairs of three-residue centroids with centers
+307--377 at least ten residues apart. We maximized the gap between chain ranges
+in either orientation. The 348/369 pair gave an $11.116\ang$ gap
+($32.874$ to $43.991\ang$). Its midpoint, $38.433\ang$, failed for the distinct
+P301L fold 9GG0 at $35.399\ang$ \cite{r10,r11,r12}. The $34\ang$ boundary in
+Figure 1 is post hoc. We then examined the PHF--SF split while retaining the
+same two centers. Later measurements were already visible during that pivot.
+
+\newpage
+\topic{2 \quad Paired results and dependence}
+The 31 PHF entry medians ranged from 27.268 to 30.109~\AA{} and the 13 SF
+medians from 31.761 to 32.874~\AA. Their gap was 1.652~\AA. A midpoint of
+30.605674~\AA{} from the early extremes separated 15/15 early and 29/29 later
+entries (later AUROC 1.000). This temporal split was retrospective.
+
+\legendline{Table 1.}{Matched series \cite{r1,r2,r4,r5,r6,r7,r8,r9}. All lengths in \AA.
+Worst is the smallest SF span minus the largest PHF span. Map uses a 6~\AA{} radius.}
+{\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrlrrrr@{}}
+\toprule
+Series & PHF & $D$ & SF & $D$ & $\Delta$ & Worst & Map\\
+\midrule
+AD 2017 & 5O3L & 28.125 & 5O3T & 31.852 & 3.727 & 3.727 & 3.100\\
+AD 2018 & 6HRE & 28.846 & 6HRF & 32.871 & 4.024 & 4.024 & 3.126\\
+PrP-CAA & 7MKF & 28.629 & 7MKG & 32.114 & 3.485 & 3.162 & 2.986\\
+PART & 7NRQ & 29.140 & 7NRS & 32.180 & 3.040 & 2.973 & 3.076\\
+APN-1607 & 7NRV & 29.056 & 7NRX & 32.664 & 3.608 & 3.304 & 3.211\\
+Down syndrome I & 8SEH & 28.107 & 8SEI & 31.761 & 3.654 & 3.420 & 2.638\\
+Down syndrome II & 9BXI & 28.609 & 9BXO & 32.535 & 3.926 & 3.818 & 3.598\\
+Down syndrome III & 9BXQ & 29.536 & 9BXR & 32.830 & 3.294 & 3.211 & 3.467\\
+Inherited AD & 9CZI & 28.597 & 9CZL & 32.200 & 3.603 & 3.591 & 3.550\\
+V337M & 9EO7 & 28.804 & 9EO9 & 31.776 & 2.972 & 2.564 & 1.997\\
+Football series & 9R8A & 29.415 & 9R8D & 32.742 & 3.327 & 2.995 & 3.036\\
+\bottomrule
+\end{tabular*}\par}
+We removed 6VHL/6VI3 from inference because 6VI3 and 6HRF use EMD-0260.
+The remaining pairs match study context. A shared donor is not established for
+every pair. Within the Shi and Ghosh series we averaged two contrasts apiece
+before weighting study groups equally.
+
+\minor{Nine study groups come from three laboratory groups}
+\legendline{Table 2.}{Exact two-sided tests on the mean, flipping each indicated unit as a whole.}
+{\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Unit & $n$ & Mean $\Delta$ (\AA) & Extreme / total & $p$\\
+\midrule
+Study group & 9 & 3.525 & 2/512 & 0.00390625\\
+Laboratory group & 3 & 3.555 & 2/8 & 0.25\\
+Study group without 9R8 & 8 & 3.550 & 2/256 & 0.0078125\\
+\bottomrule
+\end{tabular*}\par}
+We grouped the Fitzpatrick, Falcon, Shi, Qi and 9R8 series as Cambridge LMB
+(mean 3.475~\AA), Hallinan, Fernandez and Hoq as Indiana (3.581~\AA), and
+Ghosh as UCSF/Gladstone (3.610~\AA). Equal weighting of the three laboratory
+means gives the second row. These are proxies for dependence based on
+research teams. Collaborations and templates can cross these boundaries.
+
+The football series \pdb{9R8A}/\pdb{9R8D} lists Qi C., Scheres H.W.S. and
+Goedert M., investigators shared with Qi et al.\ \cite{r9}. Its citation was
+\emph{To Be Published} with no article DOI at retrieval. Omitting it has little
+effect on the estimate. Only the first and third rows assume study groups
+can change sign independently. Three laboratories give limited inferential power.
+
+\newpage
+\topic{3 \quad Locating the difference in the maps}
+\chart{02_pairs}
+\legendline{Figure 2.}{A study pair contributes two entry medians. The map estimate uses
+the same data as the coordinate fits and provides a check on their interpretation.}
+
+\minor{Landmark registration}
+We used 22 distinct EMDB primary maps. In each, we selected the eligible chain
+whose 306--378 centroid lay nearest the map center. We fitted a proper rigid
+transform to the two cores, excluding 344--352 and 365--373. At each source
+centroid we sampled a sphere on a 1~\AA{} grid and maximized normalized
+cross-correlation (CC) with trilinearly interpolated target density. Integer
+translations within a 4~\AA{} radius seeded continuous Nelder--Mead refinement.
+For the two transferred centers we measured the change in separation. We
+averaged the forward change and the negative of the reverse change.
+
+\minor{A relative displacement of the KDR arc}
+At radius 6~\AA{}, local translation improved mean forward CC by
+\textbf{+0.626 at the KDR arc and +0.019 at the reference}. After alignment
+the reference already matched well. For each of the 45 distinct pairs within
+369--378, we also compared the chain-median \ca{} distances. The mean absolute
+change was 0.423 and 0.155~\AA{} in the first two comparisons, and
+0.052--0.423~\AA{} over all eleven. This supports a relatively stable reference
+in the fitted frame. Internal rigidity alone cannot exclude translation as a unit.
+CC measures the agreement of density patterns. A gain in CC has no distance units.
+
+\newpage
+\topic{4 \quad Sensitivity to the measurement}
+\legendline{Table 3.}{Changes in map separation in \AA{} and mean forward CC gains.
+All three minima occur in the V337M comparison.}
+{\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+Radius (\AA) & Positive & Min & Median & Max & Gain at 348 & Gain at 369\\
+\midrule
+5 & 11/11 & 0.824 & 3.184 & 3.671 & +0.630 & +0.023\\
+6 & 11/11 & 1.997 & 3.100 & 3.598 & +0.626 & +0.019\\
+7 & 11/11 & 1.761 & 3.132 & 3.513 & +0.605 & +0.016\\
+\bottomrule
+\end{tabular*}\par}
+We display the middle radius of 5, 6 and 7~\AA{} as in the original analysis.
+The choice was exploratory, with no external calibration, and 6~\AA{} gives
+the largest minimum. In 9EO7 to 9EO9, the 348 patch began anticorrelated
+($-0.532$) and reached $+0.840$ after fitting at 6~\AA. This is the least
+trustworthy registration. Rigid alignment preserves lengths but determines
+where the search starts. The fit might select a neighboring feature, including
+one near an adjacent rung roughly 4.7~\AA{} away. The 0.824~\AA{} minimum
+at 5~\AA{} illustrates why agreement in direction cannot validate the
+coordinate threshold.
+
+\minor{Choice of chain}
+V337M also has the smallest median contrast (2.972~\AA). Its PHF 9EO7
+contains one eligible chain at 28.804~\AA. The two SF chains in 9EO9 have
+spans of 31.369 and 32.183~\AA{}, differing by 0.815~\AA{} before rounding.
+Neither chain has the median span of 31.776~\AA.
+\feature{\textbf{Smallest chain margin.} Taking the shorter SF chain reduces the
+difference to 2.564~\AA{}, just 0.064~\AA{} above the proposed 2.5~\AA{} minimum.
+A future reconstruction containing only one protofilament might miss it.}
+
+\minor{A larger contrast with the interface strand}
+\legendline{Table 4.}{Change in median distance from the single \ca{} at D348 to each
+listed \ca{} in \AA. These are distinct from the triplet-centroid spans.}
+{\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+PHF / SF & 313 & 314 & 315 & 316 & 369\\
+\midrule
+5O3L / 5O3T & 4.408 & 3.110 & 3.593 & 2.874 & 3.557\\
+6HRE / 6HRF & 4.715 & 4.157 & 4.978 & 4.714 & 4.313\\
+\bottomrule
+\end{tabular*}\par}
+Residues 313--317 form one strand of the SF interface \cite{r1}. The largest
+increase among residues 313--316 was 4.408~\AA{} at 313 for the first pair and
+4.978~\AA{} at 315 for the second. We retained the original 348/369 centers
+chosen for a different, between-fold question. Substituting the larger
+within-fold contrast would have selected the endpoint a second time.
+
+\newpage
+\topic{5 \quad What the controls can establish}
+\chart{03_controls}
+\legendline{Figure 3.}{The shaded region marks common resolution support. The null is
+conditional on independent study-level sign changes. Laboratory clustering weakens that assumption.}
+
+\minor{Multiplicity and sampling}
+We applied the same sign assignment to all 1,891 contrasts in each study
+group, then took the largest absolute mean in each assignment. The nine-group
+maximum-statistic $p$ was 0.00390625 (Benjamini--Hochberg $q=0.0102736$ for
+the selected span), alongside $p=0.25$ for the three-laboratory test of that
+span. In all, 710 spans increased in every group. A percentile bootstrap of
+50,000 samples of nine whole groups, seed 348369, gave 3.338--3.705~\AA{}
+for the 95\% interval. This interval omits dependence within laboratories.
+The five later groups alone gave $p=0.0625$. Neither the family correction
+nor the later subset accounts for the retrospective change in question.
+
+\minor{Resolution, scale and other specifications}
+All 40 entries in the common 2.68--3.55~\AA{} resolution interval retained
+the split. The seven pairs within 0.21~\AA{} of each other in resolution
+had a minimum increase of 3.040~\AA. Scaling distances by 3.8~\AA{} divided
+by the median adjacent \ca{} step in each chain preserved all 44 labels and
+a minimum increase of 2.953~\AA. Leaving out each study group gave mean
+changes of 3.463--3.594~\AA. The unsmoothed D348--K369 contrast ranged
+from 2.860 to 4.313~\AA. Substituting the alternative PART conformation or
+the pronase-treated PHF gave 3.040 and 2.795~\AA{}, respectively.
+
+\newpage
+\topic{6 \quad Two specific sources of reconstruction bias}
+\minor{The measured turn was restrained}
+Fitzpatrick et al.\ \cite{r1} reported that \textquotedblleft{}$\phi/\psi$ angle restraints were
+imposed for \ldots{} the three-residue $\beta$-arc, \( {}_{347}\mathrm{KDR}_{349} \).\textquotedblright{}
+The dihedrals came from \pdb{1QRE}, a crystal structure of
+$\gamma$-carbonic anhydrase. The restraints guided local angles at exactly
+the measured turn. They did not directly fix its distance from residue 369.
+Starting later fits from these coordinates can propagate the local geometry.
+Hallinan et al.\ \cite{r4}, for example, fitted 5O3L to their PHF maps.
+
+\minor{Symmetry and local order differ by assembly}
+The original PHF reconstruction imposed an additional approximate $2_1$ screw
+operation relating its strands. SFs lacked this operation, and the second SF
+protofilament showed greater disorder in the $\beta$-helix containing the
+turn \cite{r1}. In all three laboratory groups, assumptions about symmetry
+track the assembly label closely.
+
+The deposited helical parameters indicate roughly half a rung and nearly
+a half-turn in 10/11 PHFs and 0/11 SFs, using a rise of 2.0--2.7~\AA{}
+and an absolute twist of $170$--$190^\circ$. The
+\href{https://files.rcsb.org/validation/view/7mkf_full_validation.pdf}{7MKF
+validation report} gives a full 4.77~\AA{} rise and $-1.20^\circ$ twist.
+Its SF partner 7MKG gives 4.79~\AA{} and $-1.07^\circ$ \cite{r4}. The
+3.485~\AA{} contrast in this exception weakens a symmetry-only explanation
+but leaves template inheritance unresolved.
+
+Within-entry chain spreads were 0.0006--0.0011~\AA{} for PHFs 5O3L, 6HRE
+and 8SEH, versus 0.023--0.815~\AA{} for SFs 7NRS, 7NRX, 9CZL, 9BXO, 8SEI,
+9R8D and 9EO9. These examples have exceptions. The SF spreads in 5O3T
+and 6HRF were below 0.001~\AA{}, and the PHF 7NRV spread was 0.433~\AA.
+Symmetry copies are not independent observations.
+
+\minor{Relation to prior work}
+Falcon et al.\ \cite{r2} found little structural variation across individuals
+with AD. Repeated fits may therefore sample the same conformations. Sugiyama
+et al.\ \cite{r13,r14} identified consistent differences in side-chain
+orientation relative to the backbone at contacts and highlighted R3 in their
+PHF--SF analysis. Local structural preferences and energetic profiles are
+also established \cite{r15,r16}. The narrower proposal here is a signed,
+within-chain \ca{} criterion for an R4 turn against a downstream reference,
+with a local map check. The novelty assessment is provisional.
+
+\newpage
+\topic{7 \quad Scope and prospective test}
+\minor{Controls outside the paired series}
+The shortest of 50 other human fold models was P301L at 35.399~\AA.
+The separate triple filament 9EOE gave 28.114~\AA. The laboratory PHF
+7QL4 measured 28.588~\AA{} and CTE-like 7QJW measured 45.030~\AA{}
+\cite{r17,r18}. In contrast to the V337M tissue PHF, recombinant V337M 9EOH \cite{r9} and the seeded murine neuron PHF \pdb{33WM} gave 32.252 and 31.433~\AA{}, both on the SF side. A universal interpretation fails.
+
+\legendline{Table 5.}{Across 26 selected control entries, each continuous 24-residue
+window of the first eligible chain contributed a span between its first and
+last triplets. Adjacent steps had to be below 4.5~\AA. Overlapping windows
+show geometric coincidences and are dependent.}
+{\small\sffamily
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Panel & Windows & Below 34~\AA & Within 27--33~\AA\\
+\midrule
+Amyloid-$\beta$ \cite{r23} & 44 & 23 & 2\\
+$\alpha$-Synuclein & 163 & 88 & 23\\
+TDP-43 & 302 & 233 & 37\\
+Globular & 785 & 732 & 24\\
+Solenoid & 1,347 & 1,300 & 155\\
+\bottomrule
+\end{tabular*}\par}
+
+For GTP-1 (8FUG), MK-6240 (8UQ7) and flortaucipir (8BYN), nearest ligand
+heavy atoms were respectively 11.454, 11.739 and 19.940~\AA{} from the KDR
+centroid, and 17.011, 15.811 and 19.379~\AA{} from the reference
+\cite{r19,r20,r21,r22}. The measurement supplies no direct evidence for
+ligand bridging or tracer specificity.
+
+\minor{Blinded test in ten specimens}
+Register ten consecutive independent donors with both assemblies in an
+appropriately consented archive. Require unambiguous landmarks. Mask the test
+windows for interface-based labeling. Lock one reconstruction per assembly
+using a prespecified map-quality criterion. Have two blinded teams fit independent
+half-maps without inherited turn templates or 1QRE-derived restraints. Use
+matched full-rise processing as primary and repeat with conventional symmetry.
+Record exclusions, individual protofilament spans and team disagreements.
+
+Average the two teams' paired differences per donor. Two or more donors below
+$+2.5\ang$ refute the prediction. Nine or ten passes support it provisionally.
+If the result depends on starting templates or symmetry, the physical
+interpretation remains unresolved even if the coordinate rule passes.
+
+\newpage
+\topic{8 \quad Reproduction and independent audit}
+\minor{Reproducibility receipt}
+The released \texttt{reproduce.py} ran end to end on the Google Colab CPU
+session \texttt{lts-v2} on 20 December 2026. The same execution produced
+the released numerical tables, metrics, figures and animations. Cached raw
+downloads were reparsed. Runtime was 57.678 seconds excluding queue
+and transfer. Run \texttt{python3 reproduce.py} with the packages below.
+The default Colab output directory is
+\path{/content/conjecture_lab_science/lane2_alzheimers/result/}.
+The environment variable \texttt{TAU\_ROOT} changes the working directory.
+
+\smallskip
+{\small\sffamily
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Component & Execution record\\
+\midrule
+Hardware & AMD EPYC 7B12, 8 logical CPUs, Linux x86\_64\\
+Computation & Python 3.13.18, NumPy 2.4.6, SciPy 1.16.3, Biopython 1.89\\
+Retrieval and rendering & Requests 2.34.2, Matplotlib 3.10.0, Pillow 13.0.0, imageio-ffmpeg 0.8.2\\
+Inputs & 253 tau-linked structures, 26 other PDB controls and 22 EMDB maps\\
+\bottomrule
+\end{tabularx}\par}
+The data manifest pins accessions, retrieval URLs and SHA-256 digests.
+The structural data files contain the per-chain coordinates at the two
+landmarks, entry summaries, all sign-flip contrasts and bidirectional map fits.
+Full precision is available in \texttt{metrics.json}. Tables round only for display.
+
+\minor{Independent computational review}
+A separate AI reviewer (Claude Opus 5.5) assessed the earlier version on 20 December 2026. Its verdict was \texttt{PASS\_WITH\_REVISIONS}. An independent parser
+checked 41 entries locally and 18 on Colab with overlap. The largest reported
+span discrepancy was $2.8\times10^{-14}\ang$. The reviewer checked 24 map
+assignments and all 23 article DOIs. The audit did not reconstruct maps
+from particles.
+
+The review prompted the laboratory-level analysis, explicit treatment of
+the unpublished series, chain extremes, localization, reconstruction biases
+and full radius sensitivity. Recalculation places the second interface maximum
+at residue 315 and identifies a full-rise PHF exception in 7MKF. The supplied
+catalog of 270 conjecture titles contained no matching topic. The full audit
+and literature search record accompany this manuscript.
+
+\minor{Authorship and disclosure}
+Jaime Nistal is the project-designated author. OpenAI Codex analyzed public
+data, developed the code, prepared the figures and drafted this paper. The
+independent review was computational. Human peer review is pending.
+
+\newpage
+\begingroup
+\small
+\renewcommand{\refname}{\sffamily References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt}
+\setlength{\parskip}{0pt}\raggedright
+\bibitem{r1} Fitzpatrick, A.W.P. et al. Cryo-EM structures of tau filaments from Alzheimer's disease. \emph{Nature} \textbf{547}, 185--190 (2017).\newline \doi{10.1038/nature23002}.
+\bibitem{r2} Falcon, B. et al. Tau filaments from multiple cases of sporadic and inherited Alzheimer's disease adopt a common fold. \emph{Acta Neuropathologica} \textbf{136}, 699--708 (2018).\newline \doi{10.1007/s00401-018-1914-z}.
+\bibitem{r3} Arakhamia, T. et al. Posttranslational Modifications Mediate the Structural Diversity of Tauopathy Strains. \emph{Cell} \textbf{180}, 633--644.e12 (2020).\newline \doi{10.1016/j.cell.2020.01.027}.
+\bibitem{r4} Hallinan, G.I. et al. Structure of Tau filaments in Prion protein amyloidoses. \emph{Acta Neuropathologica} \textbf{142}, 227--241 (2021).\newline \doi{10.1007/s00401-021-02336-w}.
+\bibitem{r5} Shi, Y. et al. Cryo-EM structures of tau filaments from Alzheimer's disease with PET ligand APN-1607. \emph{Acta Neuropathologica} \textbf{141}, 697--708 (2021).\newline \doi{10.1007/s00401-021-02294-3}.
+\bibitem{r6} Fernandez, A. et al. Cryo-EM structures of amyloid-$\beta$ and tau filaments in Down syndrome. \emph{Nature Structural \& Molecular Biology} \textbf{31}, 903--909 (2024).\newline \doi{10.1038/s41594-024-01252-3}.
+\bibitem{r7} Ghosh, U. et al. Cryo-EM structures reveal tau filaments from Down syndrome adopt Alzheimer's disease fold. \emph{Acta Neuropathologica Communications} \textbf{12}, 94 (2024).\newline \doi{10.1186/s40478-024-01806-y}.
+\bibitem{r8} Hoq, M.R. et al. Cryo-EM structures of cotton wool plaques' amyloid $\beta$ and of tau filaments in dominantly inherited Alzheimer disease. \emph{Acta Neuropathologica} \textbf{148}, 20 (2024).\newline \doi{10.1007/s00401-024-02786-y}.
+\bibitem{r9} Qi, C. et al. Tau filaments with the Alzheimer fold in human MAPT mutants V337M and R406W. \emph{Nature Structural \& Molecular Biology} \textbf{32}, 1297--1304 (2025).\newline \doi{10.1038/s41594-025-01498-5}.
+\bibitem{r10} Falcon, B. et al. Novel tau filament fold in chronic traumatic encephalopathy encloses hydrophobic molecules. \emph{Nature} \textbf{568}, 420--423 (2019).\newline \doi{10.1038/s41586-019-1026-5}.
+\bibitem{r11} Shi, Y. et al. Structure-based classification of tauopathies. \emph{Nature} \textbf{598}, 359--363 (2021).\newline \doi{10.1038/s41586-021-03911-7}.
+\bibitem{r12} Schweighauser, M. et al. Distinct tau filament folds in human MAPT mutants P301L and P301T. \emph{Nature Structural \& Molecular Biology} \textbf{32}, 1470--1478 (2025).\newline \doi{10.1038/s41594-025-01575-9}.
+\newpage\topic{References, continued}
+\bibitem{r13} Sugiyama, M. et al. Mathematical topology and geometry-based classification of tauopathies. \emph{Scientific Reports} \textbf{14}, 7560 (2024).\newline \doi{10.1038/s41598-024-58221-5}.
+\bibitem{r14} Sugiyama, M. et al. Geometry based prediction of tau protein sites and motifs associated with misfolding and aggregation. \emph{Scientific Reports} \textbf{15}, 10283 (2025).\newline \doi{10.1038/s41598-025-93304-x}.
+\bibitem{r15} Louros, N. et al. Local structural preferences in shaping tau amyloid polymorphism. \emph{Nature Communications} \textbf{15}, 1028 (2024).\newline \doi{10.1038/s41467-024-45429-2}.
+\bibitem{r16} Duran-Romaña, R. et al. Energetic profiling reveals thermodynamic principles underlying amyloid fibril maturation. \emph{Nature Communications} \textbf{16}, 10081 (2025).\newline \doi{10.1038/s41467-025-65035-0}.
+\bibitem{r17} Lövestam, S. et al. Assembly of recombinant tau into filaments identical to those of Alzheimer's disease and chronic traumatic encephalopathy. \emph{eLife} \textbf{11}, e76494 (2022).\newline \doi{10.7554/elife.76494}.
+\bibitem{r18} Lövestam, S. et al. Disease-specific tau filaments assemble via polymorphic intermediates. \emph{Nature} \textbf{625}, 119--125 (2024).\newline \doi{10.1038/s41586-023-06788-w}.
+\bibitem{r19} Merz, G.E. et al. Stacked binding of a PET ligand to Alzheimer's tau paired helical filaments. \emph{Nature Communications} \textbf{14}, 3048 (2023).\newline \doi{10.1038/s41467-023-38537-y}.
+\bibitem{r20} Kunach, P. et al. Cryo-EM structure of Alzheimer's disease tau filaments with PET ligand MK-6240. \emph{Nature Communications} \textbf{15}, 8497 (2024).\newline \doi{10.1038/s41467-024-52265-x}.
+\bibitem{r21} Shi, Y. et al. Cryo-EM Structures of Chronic Traumatic Encephalopathy Tau Filaments with PET Ligand Flortaucipir. \emph{Journal of Molecular Biology} \textbf{435}, 168025 (2023).\newline \doi{10.1016/j.jmb.2023.168025}.
+\bibitem{r22} Angehrn, F.N. et al. Binding Sites of a PET Ligand in Tau Fibrils with the Alzheimer's Disease Fold from \textsuperscript{19}F and \textsuperscript{13}C Solid-State NMR. \emph{Biochemistry} \textbf{64}, 1624--1635 (2025).\newline \doi{10.1021/acs.biochem.5c00016}.
+\bibitem{r23} Yang, Y. et al. Cryo-EM structures of amyloid-$\beta$ 42 filaments from human brains. \emph{Science} \textbf{375}, 167--172 (2022).\newline \doi{10.1126/science.abm7285}.
+\end{thebibliography}
+\endgroup
+\end{document}
