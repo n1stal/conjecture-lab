@@ -2,7 +2,7 @@
 
 [Jaime Nistal](https://nist.al/) investigates open problems in mathematics with OpenAI Codex. Start with five results you can explore in a browser. Each has a written proof and a Lean 4 formalization.
 
-[Explore the lab](https://conjectures.nist.al/) · [Papers](papers/README.md) · [Proof catalogue](results-index.md) · [Research notebooks](research/README.md) · [Cite a result](docs/provenance.md)
+[Explore the lab](https://conjectures.nist.al/) · [Papers](papers/README.md) · [Proof catalogue](results-index.md) · [Citations](https://conjectures.nist.al/citations/) · [Research notebooks](research/README.md) · [Cite a result](docs/provenance.md)
 
 ## A broadcast that stops one round early
 
@@ -15,6 +15,14 @@ Four people start a broadcast on this 24-vertex network. Each recipient forwards
 [Run the broadcast](https://conjectures.nist.al/results/amnesiac-flooding/#figure) · [Read the paper](papers/amnesiac-flooding/paper.pdf) · [Check the proof](catalogue/amnesiac-flooding.md) · [See the family on MathWorld](https://mathworld.wolfram.com/AmnesiacFlooding.html)
 
 D. Blair independently found a counterexample. [Scott Schubr](https://doi.org/10.5281/zenodo.24578019) credits both efforts and determines the largest possible radius for each feasible source count and flooding time.
+
+## Where the work appears
+
+The [citation index](https://conjectures.nist.al/citations/) links 31 papers and manuscripts to 26 works by Jaime Nistal as of 29 December 2026. A separate [Wolfram MathWorld index](https://conjectures.nist.al/citations/#mathworld) covers nine articles citing ten results.
+
+- [Sungwoo Kang, p. 21](https://zenodo.org/records/25634257/files/penthouse_paper.pdf#page=21) credits Nistal with the first proof for [lattice Hexhouses](papers/symplectic-hexhouse-octagon/README.md) and extends periodicity to all real parameters.
+- [Rong-Hua Wang and Michael X. X. Zhong, Theorem 1](https://arxiv.org/pdf/2612.26140#page=3) give a different proof of Nistal’s [permutation result](https://aixiv.online/abs/2612.05117) and settle the other case of the conjecture.
+- [Christopher D. Long, p. 5](https://hexagonmath.org/pdf/2612.06955v1#page=5) uses the [trace comparison](research/frankl-trace-entropy-20261203/README.md) to study entropy in union-closed families.
 
 ## Four more questions
 

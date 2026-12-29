@@ -7,6 +7,20 @@ short titles, summaries and fields. [manuscripts.mjs](manuscripts.mjs) holds
 historical versions, separately released proof packages, companion papers and
 selected references from manuscript bibliographies.
 
+## Citations and follow-up work
+
+[citations.json](citations.json) lists public sources that refer to Jaime
+Nistal’s work. For a paper or repository manuscript, check the text and
+bibliography. Record the page or source lines, link to that version and
+describe how the authors use or acknowledge the result. Update a record
+when a paper moves or changes editions. Preserve its ID for incoming links.
+
+Use the result ID in `works` for catalogue entries. For a separate preprint
+or research note, put the title and public source in `other` and reuse that
+key for every citation. Count distinct manuscripts and cited works separately.
+Keep encyclopedia entries, problem listings and assessments in their own
+groups. Update `asOf` and the dated README snapshot when reviewing new sources.
+
 ## Adding a preprint
 
 Follow the [research and release standard](../../docs/research-release-standard.md)

@@ -17,6 +17,8 @@ export function aboutPage({ counts, impactNote }) {
         <h2>What the catalogue counts</h2>
         <p>The ${link('/catalogue/','catalogue','')} groups ${counts.catalogue} formal proof records under ${counts.groups} original problems. An entry can cover a partial result, a correction, a new bound or a formalization of earlier work. Several proofs can address the same problem.</p>
         <p>${esc(impactNote)}</p>
+        <h2>Where the work appears</h2>
+        <p>The <a href="/citations/">citation index</a> pairs each reference with the work it cites. Read how later authors extended a proof, arrived at a result independently or credited an earlier construction.</p>
         <h2>Reading verification labels</h2>
         <p>A Lean check confirms that a formal statement follows from its assumptions. The reader can inspect the precise declarations and source revision. A hosted check records a separate run. Palomar registration means that the proof has a public registry record. These checks do not establish priority or human peer review.</p>
         <p>AI-reviewed preprints have written proofs and a separate AI audit. Their review and any computational evidence are described in the release notes. The ${link('/notebooks/','notebooks','')} keep experiments and unfinished lines of inquiry separate, including approaches that failed.</p>

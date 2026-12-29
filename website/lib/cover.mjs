@@ -12,7 +12,7 @@ export function cover() {
     </div>
     <div class="frontispiece">
       <h1 id="publication-title">Conjecture Lab</h1>
-      <p>Jaime Nistal and OpenAI Codex investigate open questions in mathematics. This catalogue collects their proofs and counterexamples alongside the original problems and a record of how each result was checked.</p>
+      <p>Jaime Nistal and OpenAI Codex investigate open questions in mathematics. Explore the proofs, try the interactive examples and follow the results into <a href="/citations/">research papers and Wolfram MathWorld</a>.</p>
       <div class="cover-links">
         ${link('/catalogue/','Explore the catalogue','arrow','paper-button')}
       </div>

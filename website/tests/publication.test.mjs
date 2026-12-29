@@ -10,6 +10,27 @@ import { origin, resultPath } from '../lib/html.mjs'
 
 const root = new URL('../dist/', import.meta.url)
 const read = file => readFileSync(new URL(file, root),'utf8')
+
+test('the citation index separates manuscripts from coverage and resolves each cited work', () => {
+  const { groups } = JSON.parse(read('citations.json'))
+  const direct = groups.filter(g => ['papers', 'manuscripts'].includes(g.id)).flatMap(g => g.records)
+  const all = groups.flatMap(g => g.records)
+  const page = read('citations/index.html')
+  const titles = direct.map(r => r.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''))
+  assert.equal(new Set(titles).size, direct.length)
+  assert.equal(new Set(all.map(r => r.url.split('#')[0])).size, all.length)
+  const works = new Set(direct.flatMap(r => r.works.map(w => w.url)))
+  assert(page.includes(`${direct.length} papers and manuscripts cite ${works.size} works`))
+  for (const r of direct) assert(r.author && r.location && r.note, r.id)
+  for (const r of all) {
+    assert(r.works.length && page.includes(`id="${r.id}"`), r.id)
+    for (const {title,url} of [r, ...r.works]) {
+      assert(title && url.startsWith('https://'), r.id)
+      assert(page.includes(`href="${url.replaceAll('&','&amp;')}"`), url)
+    }
+  }
+})
+
 function inspect(file) {
   const links = [], ids = new Set(), metadata = new Map(), errors = []
   const page = '/' + file.replace(/index\.html$/, '')
