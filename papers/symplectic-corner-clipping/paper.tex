@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A corner cut creates a horseshoe in polygonal symplectic billiards},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\title{A corner cut creates a horseshoe in polygonal symplectic billiards}
+\author{Jaime Nistal}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+All regular symplectic billiard orbits in a triangle are periodic. Cut off one corner at fractions $\eps$ and $r\eps$ of the adjacent sides. For each fixed $r>1$ and every sufficiently small $\eps$, we construct a compact uniformly hyperbolic subsystem whose return map is the full two-shift, with return times 10 and 22. Its entropy per bounce is the positive root of $e^{-10h}+e^{-22h}=1$, independent of the triangle and of $r$. We give the exact range of cut depths for this particular symbolic subsystem. Equal clipping fractions give a trapezoid, for which periodicity is known. Exponential side-word growth requires four side directions: with at most three, the complexity is $O_P(n^2)$. One explicit integer-coordinate quadrilateral has cubic ordinary billiard complexity and exponential symplectic billiard complexity on the same table.
+\end{abstract}
+\section{The question and the cut}
+Label the sides of a convex polygon $P$ separately. Let $p_P(n)$ count the distinct length-$n$ words in the side itineraries of bi-infinite regular symplectic billiard orbits. Tabachnikov asks for the growth of this function \cite{question}. For an ordinary billiard in a rational convex polygon the analogous complexity is bounded above and below by constant multiples of $n^3$ \cite{cht}. How small a change to a table with periodic symplectic dynamics can produce exponential growth?
+
+For symplectic billiards, three consecutive impacts $X,Y,Z$ satisfy a parallelism law: the chord $XZ$ is parallel to the side containing $Y$. The map sends $(X,Y)$ to $(Y,Z)$, where $Z$ is the other boundary hit of the line through $X$ in that direction. We only use open sides, transverse directions, and chords missing the vertices. Orient the boundary counterclockwise and take the phase sector with positive determinant of consecutive side tangents. The other sector gives the time-reversed coding. The parallelism law is affine invariant; an affine map reversing the phase orientation can be followed by time reversal.
+
+Fix a vertex of a triangle and remove the corner cut off by a line meeting the two adjacent sides at fractions $\eps,r\eps$ of their full lengths, measured from that vertex. Interchange the sides, if necessary, so $r\ge1$ and $0<r\eps<1$.
+\begin{theorem}\label{main}
+If $r>1$ and
+\begin{equation}\label{cut}
+      0<\eps<\eps_*(r):=\frac{(r-1)^2}{r(r^3-r+1)},
+\end{equation}
+the symplectic billiard of the clipped triangle contains a compact uniformly hyperbolic invariant set. Its dynamics is the discrete tower over the full two-sided binary shift with heights 10 and 22, and the side coding distinguishes all points of this tower. In particular
+\[
+  \liminf_{n\to\infty}\frac{\log p_P(n)}n\ge h_*,
+  \qquad e^{-10h_*}+e^{-22h_*}=1,\qquad h_*=0.0456359652\ldots .
+\]
+Condition \eqref{cut} is necessary for the complete two-block language constructed below. It is not asserted to be necessary for positive entropy.
+\end{theorem}
+The entropy bound is uniform; the hyperbolicity constants need not be uniform as $r\downarrow1$. For $r=1$ the new side is parallel to the opposite side. Albers and Tabachnikov proved full periodicity on trapezoids and on triangles \cite[Cor.~3.1, Thm.~9]{at}. Thus, for a corner cut of fixed relative slope, equality of the clipping fractions distinguishes full periodicity from the conclusion of Theorem~\ref{main} for all sufficiently shallow cuts.
+\begin{theorem}\label{few}
+If the sides of a convex polygon have at most three distinct unoriented directions, then $p_P(n)=O_P(n^2)$. Four directions therefore suffice, and are necessary, for exponential side-word growth in a convex polygon.
+\end{theorem}
+Earlier polygonal results include a fully periodic quadrilateral, hyperbolic periodic points after perturbation, and a local-isometry statement for hexagons with parallel opposite sides \cite{poly}. Albers, Lander and Westermann exhibit an isolated period-six orbit for an open family of single quadrilaterals \cite[\S4]{alw}. An isolated orbit does not give a horseshoe: here arbitrary pasts and futures of two branches coexist, and the side labels resolve the symbolic dynamics even between returns. Baracco, Bernardi and Gaiv\~ao prove generic positive topological entropy in the distinct setting of smooth strongly convex tables \cite{bbg}. We study single polygonal tables, not pairs of tables or smooth perturbations. No claim concerns entropy with respect to the ambient area measure.
+\section{Two exact return branches}\label{branches}
+Set $T=\eps^{-1}$. In affine coordinates the triangle has vertices $(0,0),(T,0),(0,T)$, and the quadrilateral left after clipping has vertices
+\[
+   (0,r),\quad (1,0),\quad (T,0),\quad (0,T)
+\]
+in positive cyclic order. Label its sides $0,1,2,3$ in that order. The following coordinates need not increase with the boundary orientation.
+\begin{center}
+\begin{tabular}{cclc}
+\toprule
+side & point of coordinate $z$ & range of $z$ & constant along its parallels\\
+\midrule
+0 & $(z,r(1-z))$ & $(0,1)$ & $rX+Y$\\
+1 & $(z,0)$ & $(1,T)$ & $Y$\\
+2 & $(T-z,z)$ & $(0,T)$ & $X+Y$\\
+3 & $(0,z)$ & $(r,T)$ & $X$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the chart $01$ write the initial coordinates as $x,v$ and put $u=v/T$.
+Write the two blocks as
+\[
+ U=\texttt{0123123123},\qquad V=\texttt{0123123123012312312312}.
+\]
+Either word is followed by $01$ in a return; the terminal $01$ is not counted in the height. Put $a=1/r$, $b=(r-1)/r^2=a(1-a)$.
+\begin{lemma}\label{branch}
+Suppose $T>r+r^2$. The full open domains of the itineraries $U01,V01$, in coordinates $(x,v)$, are respectively
+\[
+ (1-a,1)\times(r,T-r),\qquad (1-b,1)\times(r,T-r^2).
+\]
+In coordinates $(x,u)$ their returns are
+\begin{align}
+ F_U(x,u)&=((1-x)/a,\ a(1-u)),\label{u}\\
+ F_V(x,u)&=((1-x)/b,\ a+b(1-u)).\label{v}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set $d=r(1-x)$, $s=(T-v)/r$ and $e=r(1-d)$. At step $i,j,k$, the functional belonging to side $j$ has equal values on sides $i,k$. This determines the candidate point on side $k$ uniquely. For example, the first two parallelisms give side-$2$ coordinate $d$ and side-$3$ coordinate $v$. The entire computation is as follows. In each row the coordinates are read left to right with the side labels.
+\[
+\begin{array}{c|c|l}
+ \text{indices}&\text{sides}&\text{coordinates}\\\hline
+ 0\text{--}5 & 012312 & x,\ v,\ d,\ v,\ T-d,\ v\\
+ 6\text{--}11&312301 & T-d,\ T-v,\ T-d,\ T-v,\ d,\ s\\ \hline
+ 12\text{--}17&231231 & e,\ s,\ T-e,\ s,\ T-e,\ T-s\\
+ 18\text{--}23&231201 & T-e,\ T-s,\ e,\ T-s,\ d/(1-a),\ T(a+b)-bv
+\end{array}
+\]
+The top two rows describe $U01$ and are shared by $V01$. For the longer word, the passage from side 2 through side 0 to side 1 at the end uses $rX+Y$ as parallel functional. Dividing the returned side-$1$ coordinate by $T$ gives \eqref{u}--\eqref{v}; the returned side-$0$ coordinates are $d$ and $d/(1-a)$.
+
+The terminal side-$0$ coordinates must lie in $(0,1)$, yielding the respective $x$ bounds. At index 3 we need $v>r$, at index 9 we need $T-v>r$, and for $V$ the side-$3$ hit at index 13 requires $s>r$. These give the stated necessary bounds. Conversely on the shorter rectangle we have $0<d<1$, both $v,T-v$ in $(r,T-r)$, and $1<s<T$. On the longer one $0<d<1-a$, $1<e<r$, $r<s<T-r$, and $T-e>r$. The last returned side-$1$ coordinate equals $aT+b(T-v)$; it lies strictly between $1$ and $T$ since $T>r$ and $a+b<1$. Substitution now places each hit in its open side. Consecutive oriented side directions have positive determinant at every listed transition: besides consecutive polygon sides the transitions are $3\to1$ and $2\to0$, with positive determinants since $r>1$. Convexity identifies each candidate hit as the unique other boundary point.
+\end{proof}
+The normalization $u=v/T$ removes the clipping scale from both return formulas. The parameter $T$ limits the domain only. This gives an explicit depth criterion rather than a qualitative small-perturbation argument.
+\section{The invariant set and its coding}
+The inverse maps in the expanding coordinate are
+\[
+ f_U(x)=1-ax,\qquad f_V(x)=1-bx .
+\]
+They preserve the interval $I=[(1-a)/(1-ab),(1-b)/(1-ab)]\subset(0,1)$. The right endpoint of $f_U(I)$ and the left endpoint of $f_V(I)$ differ, in the latter minus former order, by
+\[
+ \frac{(a-b)(1-a-b)}{1-ab}>0.
+\]
+Thus every one-sided future selects a unique $x$ by nested contractions. In fact $f_U(I)\subset(1-a,1)$ and $f_V(I)\subset(1-b,1)$.
+
+For the contracting coordinate write $g_U(u)=a(1-u)$ and $g_V(u)=a+b(1-u)$. The convex hull of their attractor is $J=[l,h]$ where
+\begin{equation}\label{hull}
+ l=g_U(h)=\frac{(r-1)^2}{r^3-r+1},\qquad
+ h=g_V(l)=1-r l.
+\end{equation}
+Indeed $0<l<h<1$ and $g_U(l)<a<g_V(h)$: the two images are disjoint, with outer endpoints $l,h$, respectively. Past addresses determine the vertical coordinate uniquely. To have the entire interval $J$ inside the common vertical domain of both rectangles it suffices to have
+\[
+          r/T<l,\qquad h<1-r^2/T .
+\]
+By \eqref{hull} these strict inequalities are equivalent, and say precisely $T>r/l$. This implies the hypothesis of Lemma~\ref{branch} since
+\[
+             \frac r l-(r+r^2)=\frac{r^3}{(r-1)^2}.
+\]
+For each two-sided sequence $(w_j)_{j\in\mathbb Z}\in\{U,V\}^{\mathbb Z}$, let $x_j$ have future address $(w_j,w_{j+1},\ldots)$ under the $f$'s and let $u_j$ have past address $(w_{j-1},w_{j-2},\ldots)$ under the $g$'s, with the first listed map outermost. Then $F_{w_j}(x_j,u_j)=(x_{j+1},u_{j+1})$. All such points form a compact product of two Cantor sets on the base chart. The separated images make the address map injective.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\textwidth]{strips.pdf}
+\caption{At $r=2$, $T=15$, the clipped side is marked at the lower left. In return coordinates $I=[4/7,6/7]$ and $J=[1/7,5/7]$. The vertical rectangles $f_U(I)\times J$ and $f_V(I)\times J$ map to the horizontal rectangles $I\times g_U(J)$ and $I\times g_V(J)$ under their respective branches. The coded set is a Cantor product inside these rectangles, not their full area.}
+\end{figure}
+
+The depth bound is sharp for this language. Consider the alternating schedule $UVUV\ldots$. Its vertical coordinate immediately before $V$ has to equal the fixed value $l$ of $g_Ug_V$: a bounded two-sided orbit of the contracting two-step map can have no other value there. On its third step the side-$3$ coordinate would be $v=Tl$. At $T=r/l$ it is the vertex $(0,r)$; for smaller $T$ it is not on the required open side. Thus even the alternating schedule fails, not merely a sufficient covering test. This argument uses the affine parallelism identities outside the admissible region only as necessary conditions, not as actual continuations of a billiard trajectory.
+
+It remains to pass from the base to the actual bounce map. Stack the successive images of the two compact address strips up to, but not including, their next returns. These intermediate levels are regular by Lemma~\ref{branch} and compactness. No two distinct tower states represent the same phase point. Indeed a genuine block start is characterized in the two-sided side itinerary as a zero whose distance to the next zero is 10; the internal zero of $V$ has next gap 12. A gap 10 followed by a gap 12 starts $V$; otherwise it starts $U$. This parsing recovers both the block sequence and the level, including for constant sequences. A visit to the chart $01$ need not be a visit to the coded base. The resulting continuous bijection from the compact tower is a conjugacy onto its image. On returns the horizontal coordinates expand by at least $1/a>1$ and the vertical coordinates contract by at most $a<1$. Transport their lines to the intermediate levels. There are finitely many nonsingular affine intermediate maps and the heights are bounded, so the resulting splitting is uniformly hyperbolic.
+
+Finally the tower is the edge shift of two directed loops of lengths 10 and 22 sharing a vertex. The positive Perron root $\lambda>1$ satisfies $\lambda^{-10}+\lambda^{-22}=1$ (equivalently, count successive concatenations ending at the vertex). Its entropy is $\log\lambda$. The itinerary coding is continuous and injective on the compact tower and hence conjugates it to a subshift of the side codes. Its word counts have exponential rate $\log\lambda$, even though both loop lengths are even. This proves Theorem~\ref{main}.
+\section{Why three directions are not enough}
+We extend the trapezoid guide construction of Albers and Tabachnikov \cite[proof of Thm.~9]{at}. Choose three distinct line directions containing all directions of the sides; if only two occur, add any third direction. At each point in an open side there are exactly two transverse directions in this list. Form the disjoint union $\mathcal G$ of interval copies indexed by the side and a choice of one of these two directions.
+\begin{lemma}\label{guide}
+There are $O_P(m)$ possible labelled guide windows of radius $m$ on $\mathcal G$ away from their cuts. A label specifies the side and the outgoing direction.
+\end{lemma}
+\begin{proof}
+From $(X,d)$ project along $d$ to the other boundary point $Z$, then choose at $Z$ the transverse direction other than $d$. This defines $G$ except at finitely many rays through vertices. It is piecewise affine and strictly monotone on each interval of continuity (the target side is transverse). Its inverse is single-valued wherever regular: from the new outgoing direction and side recover the other transverse direction, retrace to the old side, and use that direction as its outgoing label. Both $G$ and $G^{-1}$ have finitely many primary cuts, including component endpoints.
+
+For forward itineraries of length $m$, subdivide successively wherever the next step meets a primary cut or changes interval label. At step $j$ only interior preimages of finitely many primary cuts under $G^j$ can be new; through the preceding regular steps each such preimage is unique by injectivity. Already created endpoints persist without creating extra interior pieces. Thus only $O_P(m)$ cuts are introduced. The same holds for the inverse, and the union of the two lists of cuts still splits the initial intervals into $O_P(m)$ pieces. Throughout each piece the two-sided labelled guide window is fixed. Extra collinear side labels, if used, are included by declaring their endpoints primary cuts.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{few}]
+Choose a lift to $\mathcal G$ for each of the initial billiard points $X_0,X_1$. Each lifted point has two incident guide edges, one forward and one backward under $G$, using the two different transverse directions. To locate $X_{j+2}$ from $X_j$, take the edge whose direction is parallel to the side containing $X_{j+1}$. This determines which neighboring guide label to read. Consequently the even and odd impacts are separate walks along their respective guides, possibly retracing, with each walk's choice of step determined by the other walk's current side. Inductively the two labelled windows of radius $n$ determine the entire side word up to time $n-1$. There are $O_P(n)$ choices for each window. If an unused part of a guide would hit a vertex, slightly perturb the two initial side coordinates: a finite regular billiard itinerary persists on an open rectangle, which cannot be covered by the finitely many auxiliary guide cuts. This proves the claimed upper bound. The quadrilaterals of Theorem~\ref{main} have four directions and show sharpness of the direction count.
+\end{proof}
+
+\section{A rational-angle table for both laws}
+Take $r=2$, $T=15$, so $\eps=1/15<\eps_*(2)=1/14$. The affine transformation
+\[
+ (X,Y)\longmapsto (2-Y,\,2X+Y-2)
+\]
+sends our clipped triangle to the quadrilateral with successive vertices
+\[
+          (0,0),\quad (2,0),\quad (2,28),\quad (-13,13).
+\]
+Its side vectors are $(2,0),(0,28),(-15,-15),(13,-13)$. Therefore its angles are rational multiples of $\pi$. The ordinary mirror billiard in this \emph{image polygon} has complexity $\Theta(n^3)$ by Cassaigne, Hubert and Troubetzkoy \cite[Cor.~1.2]{cht}; no affine invariance for ordinary billiards is used. On precisely the same polygon the symplectic side words have exponential growth by Theorem~\ref{main}. The example does not require the polygon to tile the plane.
+
+The construction decides the possibility of exponential growth, but does not classify the complexity on all four-direction tables. In particular, failure of either of our two branches does not determine the growth of the full language.
+
+\paragraph{Verification and disclosure.}
+This manuscript was AI-authored under the research direction of Jaime Nistal. Three separate AI proof reviews examined the stated results; they are neither human peer review nor a proof-assistant certification. The accompanying exact rational checks reproduce finite orbits and a failing threshold control. The proofs above, not finite tests, supply the assertions for all parameters and all itineraries.
+
+\begin{thebibliography}{9}
+\bibitem{at} P.~Albers and S.~Tabachnikov, Introducing symplectic billiards, \emph{Adv. Math.} \textbf{333} (2018), 822--867. \href{https://doi.org/10.1016/j.aim.2018.05.037}{doi:10.1016/j.aim.2018.05.037}.
+\bibitem{poly} P.~Albers, G.~Banhatti, F.~Sadlo, R.~Schwartz and S.~Tabachnikov, Polygonal symplectic billiards, \href{https://doi.org/10.56994/JXM.001.001.001}{doi:10.56994/JXM.001.001.001}; \href{https://arxiv.org/abs/1912.09404}{arXiv:1912.09404}.
+\bibitem{alw} P.~Albers, F.~Lander and J.~M.~Westermann, Symplectic billiards for pairs of polygons, \href{https://arxiv.org/abs/2402.12244v2}{arXiv:2402.12244v2} (2026), \S4.
+\bibitem{bbg} L.~Baracco, O.~Bernardi and J.~P.~Gaiv\~ao, Generic properties of planar symplectic billiards, \href{https://arxiv.org/abs/2607.21223}{arXiv:2607.21223} (2026).
+\bibitem{cht} J.~Cassaigne, P.~Hubert and S.~Troubetzkoy, Complexity and growth for polygonal billiards, \emph{Ann. Inst. Fourier} \textbf{52} (2002), 835--847. \href{https://doi.org/10.5802/aif.1903}{doi:10.5802/aif.1903}.
+\bibitem{question} S.~Tabachnikov, Complexity of polygonal symplectic billiards, in B.~Albach et al., \emph{Open problems in billiards and quantitative symplectic geometry}, \href{https://arxiv.org/html/2602.12896v1}{arXiv:2602.12896v1} (2026).
+\end{thebibliography}
+\end{document}

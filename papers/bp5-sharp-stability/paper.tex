@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Sharp stability of section-cone data for symmetric convex bodies},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S^{n-1}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\BM}{d_{\rm BM}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Sharp stability of section-cone data for symmetric convex bodies}
+\author{Jaime Nistal}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an origin-symmetric convex body in dimension $n\ge3$, consider the maximal volume of a cone with base a central hyperplane section, as a function of its normal. In covariance-isotropic position, a relative $L^p$ error $D_p$ from constant cone volume bounds the Banach--Mazur distance from the ball minus one by $C_{n,p}D_p^{2p/(2p+n-1)}$. The endpoint $p=\infty$ is linear. The local estimate uses the contraction lemma of Alfonseca, Nazarov, Ryabogin and Yaskin and two successive averages over thickened equators. Shao's global exact rigidity theorem extends the estimate by compactness. Symmetric spikes show that every exponent is optimal even after the best ellipsoid is fitted.
+\end{abstract}
+
+\section{The observable and the distance}
+Let $B$ be the Euclidean unit ball in $\R^n$, $n\ge3$. Give $\Sph$ its rotation-invariant probability measure $\sigma$, denote integration against it by $\av{\cdot}$, and write $R$ for the spherical averaging operator
+\[
+ Rf(u)=\int_{\Sph\cap u^\perp}f(v)\,d\sigma_{u^\perp}(v)
+\]
+with probability measure on each equator. For $K=-K$ a convex body with nonempty interior, let $\rho(u)=\max\{r:ru\in K\}$ and $h(u)=\max_{x\in K}x\cdot u$. Put $m=n-1$ and
+\[
+ q(u)=h(u) R(\rho^m)(u), \qquad D_p=\norm{q/\av q-1}_{L^p(\sigma)} .
+\]
+In fact $\kappa_m R(\rho^m)(u)=\operatorname{vol}_{m}(K\cap u^\perp)$, where $\kappa_m$ is unit $m$-ball volume. Consequently $(\kappa_m/n)q(u)$ is the largest volume of a cone with that base and vertex in $K$. Busemann and Petty's fifth problem \cite[p.~91]{BP} asks about constancy of these cone volumes, not about the two-body section comparison in their first problem.
+
+We put $K$ in \emph{normalized isotropic position}: the covariance of the uniform law on $K$ is scalar, and $\av\rho=1$. This is achieved by covariance whitening followed by a dilation; it is unique up to rotation among linear images. Set $t=\norm{\rho-1}_\infty$ in this position. Define $\BM(K,B)$ as the infimum of $\lambda$ for which $E\subset K\subset\lambda E$ with $E$ a centered ellipsoid. For symmetric bodies allowing translates does not improve the value, by Minkowski symmetrization of the inclusions.
+
+\begin{theorem}\label{main}
+Fix $n\ge3$ and $1\le p\le\infty$. Let
+\[
+ \gamma_{n,p}=\frac{2p}{2p+n-1}\quad(p<\infty),\qquad \gamma_{n,\infty}=1.
+\]
+There are $C_{n,p}<\infty$ and $\varepsilon_n>0$ such that if $t\le\varepsilon_n$, then
+\[
+ t\le C_{n,p}D_p^{\gamma_{n,p}},\qquad \BM(K,B)-1\le C_{n,p}D_p^{\gamma_{n,p}}.
+\]
+The exponents cannot be increased, even in the second inequality. Using the exact rigidity conclusion in Shao \cite[Theorem~1.1]{Shao}, both inequalities hold on the entire normalized class, with possibly larger constants.
+\end{theorem}
+
+Alfonseca, Nazarov, Ryabogin and Yaskin (ANRY) proved local exact rigidity \cite{ANRY}. Their $L^2$ contraction lemma already yields the exponents for $1\le p\le2$ by a cap estimate below. The further issue is to obtain a sharp uniform inverse bound, and thereby the exponents for $p>2$, despite equatorial averaging over a singular measure. Shao \cite[Theorem~1.2]{Shao} gives a different, explicit local estimate on the squared $L^2$ deviation of $\rho^{n-1}$ in terms of oscillation for $n\ge6$. We do not obtain its constants or prescribed neighborhood. Our local proof does not use Shao's exact theorem; the global corollary invokes it, without independently verifying the computer-assisted parts. No boundary smoothness is required.
+
+\paragraph{The angular measure matters.}
+For a nonsingular $T$, the support and section transformation laws give
+\begin{equation}\label{transform}
+ q_{TK}(u)=|\det T|\,q_K(T^{\mathsf T}u/|T^{\mathsf T}u|).
+\end{equation}
+This also follows by transforming the cone itself. In original coordinates let $C=\operatorname{Cov}(\mathrm{Unif}(K))$. The deficit measured after whitening is exactly the relative $L^p$ deviation from the mean for the probability law
+\[
+ d\nu_K(u)=\sqrt{\det C}\,(u^{\mathsf T}Cu)^{-n/2}\,d\sigma(u).
+\]
+Indeed this is the pushforward of $\sigma$ by $v\mapsto C^{-1/2}v/|C^{-1/2}v|$, by the angular Jacobian (equivalently, take the direction of a centered Gaussian of covariance $C^{-1}$). Dilation cancels in $D_p$. Thus Theorem~\ref{main} gives an intrinsic finite-$p$ statement too. With ordinary unweighted angular measure in arbitrary coordinates it would be false: stretch a fixed symmetric nonellipsoid by $\operatorname{diag}(b,1,\dots,1)$ as $b\to\infty$. For almost every normal the direction on the right of \eqref{transform} tends to $e_1$ or $-e_1$, which have equal $q_K$. Dominated convergence drives the relative finite-$p$ deficit to zero, with the distance unchanged. The extreme ratio $\max q/\min q$ is invariant without changing measure; a supremum deviation normalized by the \emph{ordinary mean} need not be.
+
+\section{The local inverse estimate}
+Constants in this section depend on $n$ only unless indicated. Assume $t$ small. The inclusion $(1-t)B\subset K\subset(1+t)B$ gives $c:=\av q=1+O(t)$ and $\norm{h-1}_\infty\le t$.
+
+\begin{lemma}\label{bridge}
+$\norm{\rho-1}_2\le C\norm{q-c}_2$.
+\end{lemma}
+\begin{proof}
+Set $f=\rho-1$. Positivity and $L^2$ contraction of $R$ give
+\[
+ [R(\rho^m)]^{-1}=1-mRf+e,\qquad \norm e_2\le Ct\norm f_2.
+\]
+Indeed the Taylor remainder for the power is bounded by $Ct|f|$ and that of the reciprocal by $Ct|R(\rho^m)-1|$. Isotropy makes the degree-two harmonic projection of $\rho^{n+2}$ vanish: polar integration of each traceless quadratic form over $K$ gives zero. Expanding this power yields $\norm{P_2 f}_2\le Ct\norm f_2$. Also $\av f=0$ and $f$ is even.
+
+Let $M$ equal $-mR$ on even harmonics of degrees at least four and zero elsewhere. Its largest multiplier modulus is $3/(n+1)<1$, and the multipliers tend to zero; see \cite[Section 9]{ANRY}. Since $h=c/[R(\rho^m)]+(q-c)/[R(\rho^m)]$, subtracting the constant harmonic gives
+\[
+ \norm{h-\av h-cMf}_2\le C\big(t\norm f_2+\norm{q-c}_2\big).
+\]
+For nonconstant $\rho$, the left side exceeds $\delta_n\norm f_2$ by the contrapositive of \cite[Lemma~3]{ANRY} for this strong contraction: its hypotheses are the annulus and $|c-1|<\delta_n$. Absorb the $t$ term. For the ball there is nothing to prove.
+\end{proof}
+
+\paragraph{Geometry at the scale \texorpdfstring{$\sqrt t$}{sqrt(t)}.}
+If $x=\rho(u)u$ has outer unit normal $v$, then $u\cdot v=h(v)/\rho(u)\ge(1-t)/(1+t)$. Hence its radial direction lies within spherical distance $C\sqrt t$ of the normal. At differentiability points of $h$, the tangential gradient is the tangential part of a support point, so $\Lip(h)\le C\sqrt t$. Equivalently one can restrict $h$ to a great circle and integrate its a.e.\ derivative. The polar body satisfies a comparable annulus condition; $h_{K^\circ}=1/\rho$ gives $\Lip(\rho)\le C\sqrt t$. Rotating equators shows $\Lip(Rg)\le\Lip(g)$. We obtain
+\begin{equation}\label{lip}
+ \Lip(q)\le C\sqrt t .
+\end{equation}
+
+For $1\le p\le 2$, a spherical cap of radius $c_n\sqrt t$ about an extremum of $|f|$ gives $\norm f_2^2\ge c_n t^{2+m/2}$. By Lemma~\ref{bridge} and the annulus bound $\norm{q-c}_\infty\le Ct$,
+\[
+ c_n t^{2+m/2}\le C\norm{q-c}_2^2
+       \le C (Ct)^{2-p}\norm{q-c}_p^p.
+\]
+This proves the claimed exponent in this range from the ANRY estimate. We next prove the endpoint which the $L^2$ argument alone does not give.
+
+\begin{lemma}\label{uniform}
+There are $C_n$ and $\varepsilon_n>0$ with $t\le C_n\norm{q-c}_\infty$ whenever $t\le\varepsilon_n$.
+\end{lemma}
+\begin{proof}
+If not, take a sequence of nonballs with $t\to0$ and $\norm{q-c}_\infty/t\to0$. Suppress the sequence index. Write
+\[
+ F=(\rho-1)/t,\quad G=(h-1)/t,\quad s=\sqrt t,\quad b=(c-1)/t.
+\]
+We have $\norm F_\infty=1$, $\norm G_\infty\le1$, $\av F=0$, and $\norm F_2\to0$ by Lemma~\ref{bridge}. Both $F$ and $G$ are $C/s$-Lipschitz. Uniform Taylor expansion of $q$ yields
+\begin{equation}\label{eq}
+ G+mRF=b+o(1)
+\end{equation}
+in the supremum norm.
+
+First, $G\to0$ in measure. For each fixed $\eta>0$, $G<-\eta$ implies $F<-\eta$ because $\rho\le h$. At a point $u$ with $G(u)>\eta$, a support point $\rho(v)v$ has $d(v,u)\le Cs$ and $F(v)\ge G(u)>\eta$. On $B(v,c_n\eta s)$ we have $F>\eta/2$. For $0<\eta<1$, this ball occupies a fixed positive fraction (depending on $n,\eta$) of $B(u,(C+1)s)$. Integrating the resulting inequality for the cap average of $\mathbf{1}_{\{F>\eta/2\}}$ and using rotation invariance shows $\sigma(G>\eta)\le C_{n,\eta}\sigma(F>\eta/2)\to0$. Boundedness gives $\av G\to0$. Integrating \eqref{eq}, and using $\av{RF}=0$, now gives $b\to0$.
+
+For positive $F(u)$ use $F(u)\le G(u)$; for negative $F(u)$ use a supporting normal $v$ at $\rho(u)u$, where $h(v)=\rho(u)(u\cdot v)\le\rho(u)$. These give, by \eqref{eq},
+\[
+ |F(u)|\le m\sup_{d(u,v)\le Cs} R|F|(v)+o(1).
+\]
+To represent the moving equator by a fixed band, take $L>C+2$ and set
+\[
+ T_sg(u)=s^{-1}\int_{|u\cdot y|\le Ls}g(y)\,d\sigma(y).
+\]
+This positive operator has uniformly bounded mass $T_s1$. For $0<\beta\le1$, write $y_a=(1-a^2)^{1/2}y+av$ for $y\perp v$ on the unit sphere and $|a|\le\beta s$. The $C/s$ Lipschitz bound gives $|F(y)|\le |F(y_a)|+C\beta$. The latitude density is a dimensional constant times $(1-a^2)^{(n-3)/2}$ and is bounded above and below on this small interval. For $d(u,v)\le Cs$, the whole smeared band lies in $|u\cdot y_a|\le Ls$. Averaging therefore bounds $R|F|(v)$ by $C\beta+C\beta^{-1}T_s|F|(u)$. In particular, for each fixed $\eta>0$ there is $A_\eta<\infty$ such that
+\begin{equation}\label{iter}
+ |F|\le\eta + A_\eta T_s|F|+o(1)
+\end{equation}
+uniformly along the sequence.
+
+We claim $\norm{T_s^2|F|}_\infty\to0$. Its kernel at $(u,y)$, with $\theta=d(u,y)$, is
+\[
+ K_s(u,y)=s^{-2}\sigma\{v:|u\cdot v|\le Ls,\ |y\cdot v|\le Ls\}
+       \le\frac{C_n}{\max(s,\sin\theta)} .
+\]
+The constant may depend on the fixed $L$. If $\sin\theta\ge8Ls$, write $y=u\cos\theta+w\sin\theta$ in an orthonormal pair $(u,w)$. The two strip constraints on $(x,z)=(u\cdot v,w\cdot v)$ form a parallelogram of area $4L^2s^2/\sin\theta$ with $|x|\le Ls$ and $|z|\le 1/4$. The joint spherical density is proportional to $(1-x^2-z^2)^{(n-4)/2}$ on the unit disk, bounded on this region even for $n=3$. For $\sin\theta<8Ls$, one strip has mass $O(s)$, giving the other case of the bound. Compare \cite[Section 21.3]{Shao} for the unthickened double Funk kernel; here the width must accommodate the moving support normal.
+
+Integrate the kernel in two caps of angular radius $r<1/2$ about $\pm u$, and separately on their complement. Since the polar density is proportional to $\sin^{n-2}\theta$ and $|F|\le1$,
+\[
+ \norm{T_s^2|F|}_\infty \le C r^{n-2} + C\norm{F}_1/r .
+\]
+Let the sequence index go to infinity first, then $r\downarrow0$; $n\ge3$ is used here. Finally apply \eqref{iter} with $\eta=1/8$ and substitute its version with $\eta'>0$ chosen so that $A_\eta\eta'\sup_s\norm{T_s1}_\infty\le1/8$. The two-step term vanishes, and the bounded mass controls both uniform $o(1)$ errors. This contradicts $\norm F_\infty=1$.
+\end{proof}
+
+By Lemma~\ref{uniform}, $|q-c|\ge c_n t$ at some normal. By \eqref{lip} it is at least $c_n t/2$ on a cap of radius $c'_n\sqrt t$. Thus $\norm{q-c}_p\ge c_{n,p} t^{1+m/(2p)}$ for every finite $p$, and $c$ is bounded above and below. Finally $(1-t)B\subset K\subset(1+t)B$ bounds $\BM(K,B)-1$ by $2t/(1-t)$. This completes the local upper bound.
+
+\section{Spikes that survive the best ellipsoid fit}
+For $0<a<\sqrt n-1$, consider
+\[
+ K_a=\operatorname{conv}\big(B\cup\{\pm(1+a)e_i:1\le i\le n\}\big).
+\]
+Signed permutations give scalar covariance. Its support is $h_a(u)=\max(1,(1+a)\norm u_\infty)$ and $1\le\rho_a\le h_a\le1+a$. The set where $h_a>1$ is contained in $2n$ caps of angular radius $\arccos((1+a)^{-1})=O(\sqrt a)$. Hence for small $a$, both $h_a-1$ and $\rho_a^m-1$ have $L^p$ norm at most $C_{n,p}a^{1+m/(2p)}$, with $1/\infty=0$. The probability operator $R$ is a contraction in every $L^p$ here. Using $q_a-1=(h_a-1)R\rho_a^m+R(\rho_a^m-1)$ gives $D_p(K_a)\le C_{n,p}a^{1+m/(2p)}$. This argument requires no localization of $R(\rho_a^m-1)$ on the original caps. Rescaling to radial mean one leaves both $D_p$ and $\BM$ unchanged.
+
+If $E\subset K_a\subset\lambda E$ then $h_a(u)^2/\lambda^2\le u^{\mathsf T}Mu\le h_a(u)^2$ for the positive definite support matrix $M$ of $E$. Average the inequalities over signed permutations of $u$. The quadratic form becomes the constant $\operatorname{tr}M/n$ on the sphere. The maximum of $h_a$ is $1+a$ and its minimum, attained at a diagonal, is $1$. Thus $\lambda\ge1+a$; the ball realizes equality. Any larger stability exponent would therefore give $a=o(a)$ as $a\downarrow0$.
+
+\section{From local to global}
+Normalized isotropic symmetric bodies form a compact family bounded between two dimensional multiples of $B$. Indeed, first use John's position $B\subset J\subset\sqrt n B$. Integrals over these balls bound the eigenvalues of $\operatorname{Cov}(\mathrm{Unif}(J))$ above and away from zero in terms of $n$. Whitening and the final dilation consequently preserve dimensional inner and outer radius bounds. Every normalized representative differs from the one so obtained only by an orthogonal map. Blaschke compactness now applies. In a family with fixed positive inradius, Hausdorff convergence implies uniform convergence of support and radial functions (use the inradius to turn Hausdorff inclusions into homothetic ones). Covariance, means, and cone functions converge as well.
+
+Suppose along a normalized sequence that $D_p\to0$. A limiting body's continuous cone datum is constant. By the exact conclusion of \cite[Theorem~1.1]{Shao} this body is a centered ellipsoid; its scalar covariance and mean radius force it to be $B$. Thus $t\to0$, and the local estimate applies for all sufficiently small $D_p$. For larger $D_p$, uniform boundedness of $t$ and of $\BM$ absorbs the remaining cases into the constant. This is the only use of global exact rigidity.
+
+\paragraph{Verification and scope.}
+The paper was AI-authored under Jaime Nistal's research direction and subjected to three independent AI proof reviews. These are not human peer review or formal verification. The local result concerns origin-symmetric bodies in dimensions at least three. Neither a dimension-uniform constant nor an explicit radius of applicability is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{BP} H. Busemann and C.~M. Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, Problem~5.
+\href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+\bibitem{ANRY} M.~A. Alfonseca, F. Nazarov, D. Ryabogin and V. Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small neighborhood of the Euclidean ball}, \href{https://arxiv.org/abs/2101.08384v1}{arXiv:2101.08384v1} (2021), Lemma~3 and Sections 7--9.
+\bibitem{Shao} S. Shao, \emph{Central sections, polarity, and the fifth problem of Busemann and Petty}, \href{https://arxiv.org/abs/2612.41854v1}{arXiv:2612.41854v1} (2026), Theorems~1.1--1.2 and Section 21.3.
+\end{thebibliography}
+\end{document}

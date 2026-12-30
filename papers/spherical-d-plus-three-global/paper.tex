@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The maximum volume of an inscribed polytope with three excess vertices},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\title{The maximum volume of an inscribed polytope\\ with three excess vertices}
+\author{Jaime Nistal}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among $d$-polytopes with $d+3$ vertices on the unit sphere, the maximum volume is attained precisely by the convex hull of three centered regular simplices in mutually orthogonal subspaces of dimensions as equal as possible. We prove this global statement without assuming a classification of one-vertex local maximizers. Whitening a spherical configuration produces a codimension-two simplex projection. Fang's quantitative transfer estimate separates all but the three-block sign patterns, even when the sharp projection bound alone loses too much under whitening. The remaining volume is a determinant of within-block differences. The argument applies for every $d\ge3$; its additional content concerns the unequal block sizes beyond the known low-dimensional cases.
+\end{abstract}
+
+\section{The spherical problem}
+Write $N=d+3$, and measure $d$-volume in units of $1/d!$. Put
+\[
+ H(a)=\left(\frac{(a+1)^{a+1}}{a^a}\right)^{1/2}\quad(a\ge1),\qquad H(0)=1.
+\]
+Thus $H(a)$ is $a!$ times the volume of a regular $a$-simplex of circumradius one.
+A triple of integers is \emph{balanced} if its largest and smallest entries differ by at most one.
+
+\begin{theorem}\label{main}
+Let $d\ge 3$, and let $P$ be the convex hull of $d+3$ points on $S^{d-1}\subset\R^d$. If $a_1,a_2,a_3$ form the balanced triple with sum $d$, then
+\[
+ d!\vol_d(P)\ \le\ B_d:=\prod_{j=1}^3 H(a_j).
+\]
+Equality holds exactly for the convex hull of three centered regular simplices of dimensions $a_1,a_2,a_3$ in mutually orthogonal subspaces. The maximizer is unique up to orthogonal transformations.
+\end{theorem}
+
+\paragraph{Scope and earlier work.}
+The proposed extremal shape is that of Horv\'ath and L\'angi~\cite{hl}; it is not proposed here for the first time.
+Their corrigendum~\cite{hlc}, prompted by a gap identified by G.~Jarry-Bolduc, establishes their three-centered-simplex conclusion for triangular contracted Gale diagrams, rather than for all the types previously claimed. It gives a seven-dimensional, nontriangular local maximizer. Theorem~\ref{main} concerns global maximizers only: we do not restore the superseded structural classification for Property~Z in odd dimensions or its noncyclic even-dimensional counterpart.
+
+The octahedral case $d=3$ is classical~\cite{bh}. For $d=4$, Medgyes~\cite{med} gives the regular triangle--square orthogonal join (the square is two orthogonal diameters). His v2 proof of Corollary~7.5 invokes the old structural theorem, but his sharp join result in Section~5 and the independent non-join upper certificates reported in Section~11, Tables~1--2, also give the conclusion: $41/100<\sqrt3/4$ in ordinary volume. We do not rerun those certificates.
+
+The maximum projection volume and its equality cases for the regular simplex in codimension two are due to Eriksson, Ye, and Fang~\cite{erik,ye,fang}; Fang credits the earlier two preprints. Filliman's transfer principle~\cite[Corollary~7]{fill} already gives the spherical conclusion when $3\mid d$: the maximizing projection then has equal vertex lengths. Our comparison addresses the rounding loss when $3\nmid d$, using the stronger estimate in Fang's Lemma~2. We claim neither the projection result nor its equal-block spherical application as new. This is a separate argument for the global statement, not a reinstatement of the former local proof.
+
+\section{Two-dimensional sign data}
+We record the reduction explicitly, since a sharp projection estimate need not remain sharp for spherical point sets. First take a configuration $x_1,\ldots,x_N$ in affine general position. The general case follows by continuity. Let $X$ have columns $x_i$, let $Y$ have columns $x_i-\bar x$, where $\bar x=N^{-1}\sum_i x_i$, and set $S=YY^t$. It is positive definite, and $V=S^{-1/2}Y$ has orthonormal rows perpendicular to $\one$. Its columns $v_i$ are the coordinates of the projected standard basis vectors in this row space. Thus
+\begin{equation}\label{white}
+ d!\vol(P)=\sqrt{\det S}\,d!\vol(\conv\{v_i\}),\qquad
+ \det S\le (N/d)^d,
+\end{equation}
+since $\tr S=N(1-\|\bar x\|^2)\le N$. Equality in the determinant bound is not being assumed.
+
+Let the rows of $U$ be an orthonormal basis for the complementary two-plane in $\one^\perp$, and write its columns as $u_i=(a_i',b_i')$. Thus $\sum_i u_i=0$ and $\tfrac12\sum_i\|u_i\|^2=1$. General position ensures no two Gale columns are linearly dependent: their determinant is, up to a nonzero constant, the complementary maximal minor of $(\one^t;V)$. Choose axes with all $b_i'\ne0$, order by decreasing $a_i'/b_i'$, and assign signs by $b_i'$. For any planar list $w$ with these fixed labels let
+\[
+ Q(w)=\sum_{i<j:\,+,-}[w_j,w_i],\qquad [u,v]=\det(u,v).
+\]
+Fang's projection identity~\cite[Lemma~1]{fang} reads
+\begin{equation}\label{volsign}
+ d!\vol(\conv\{v_i\})=\sqrt N Q(u).
+\end{equation}
+Here is a derivation. A projected point has a nonnegative barycentric lift $h$; all its lifts have form $h+(a_i's+b_i't)_i$. At the smallest feasible $s$, a lower bound on $t$ from a positive $i$ meets an upper bound from a negative $j$ with $[u_j,u_i]>0$. Such pairs are exactly the ordered pairs in $Q$: feasibility requires $[u_j,u_i]s\ge b_j'h_i-b_i'h_j$. A positive lower-bound coefficient exists, since the weighted mean slopes agree on the two signs and the Gale rows are independent. The extreme lift vanishes on $i,j$, so the simplices omitting each such pair cover the projection. A point common to two of these simplices must have the same extreme lift (the two active lines fix $s,t$); it has at least three zero entries, a null-volume condition. The normalized volume for a pair is the corresponding complementary minor of $(\one^t;V)$, of absolute value $\sqrt N|[u_j,u_i]|$, by orthogonality of $(\one^t/\sqrt N;V;U)$. This proves~\eqref{volsign}.
+
+A run is a maximal linear interval of identical signs. For an even number of runs, combine the lengths of its first and last runs and keep the intervening lengths. Otherwise keep the list unchanged. Call the resulting odd number of parts $m$. This convention concerns the sign calculation below, not literal adjacency of the original labels.
+
+\begin{lemma}[Fang's word relaxation~\cite{fang}]\label{word}
+Let $R$ be the maximum of $Q(w)$ over \emph{all} centered lists of energy $\frac12\sum_i\|w_i\|^2=1$, without sign or angle constraints on $w$. Then $R\ge Q(u)>0$. For $\tau=1/R$ the positive run lengths $\beta_1,\dots,\beta_m$ have sum $N$, with $m\ge3$, and satisfy
+\[
+ \tr\big(M(\tau\beta_m)\cdots M(\tau\beta_1)\big)=0,\qquad
+ M(t)=\begin{pmatrix}t&-1\\1&0\end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+Denote the quarter-turn by $J$. At a relaxed maximizer, the derivative of $Q-R\sum_i\|w_i\|^2/2$ vanishes on centered variations. Hence $Jv_i'-Rw_i=C$ independent of $i$, with $v_i'$ the sum of later negative vectors at a positive site, and minus the sum of earlier positive vectors at a negative site. Write $c=JC$, and, just before a site, let $x=c-\sum_{\rm earlier\ +}w_i$ and $y=c+\sum_{\rm remaining\ -}w_i$. A positive site has $w_i=\tau Jy$ and subtracts it from $x$; a negative site has $w_i=\tau Jx$ and subtracts it from $y$. Centering interchanges the initial and final coordinate pair. If necessary move the first run to the end, swapping its coordinate roles across this interchange, so it merges with the last: there are now $m$ alternating runs, with no change in total length. Recording the coordinate to be updated first gives the cyclic recurrence $z_{j+2}=z_j-\tau\beta_jJz_{j+1}$, the odd run count canceling the final interchange. This state is nonzero (otherwise all $w_i=0$), so $m=1$ is impossible. In complex coordinates $y_j=\mathrm i^j z_j$ obeys $y_{j+2}=\tau\beta_jy_{j+1}-y_j$. The transfer product, of determinant one, has eigenvalue $\mathrm i^m$ and the reciprocal eigenvalue $-\mathrm i^m$; its trace vanishes.
+\end{proof}
+\section{The three-block case}
+For $m=3$ the original word has three or four runs. Partition the labels into three groups, one per run for three runs, or the two middle runs and the union of the outer runs for four. Put $n_j$ for group sizes and $a_j=n_j-1$. The sum of the $a_j$ is $d$. This is precisely the triangular contracted Gale type in the generic case: a positive triple consists of one label in each group, because three distinct ordered slopes have a positive dependence exactly when their signs alternate. Horv\'ath--L\'angi's corrected Corollary~1.3~\cite{hlc} therefore applies to a Property~Z optimizer of this type. We give a determinant argument that does not require this local condition.
+
+Let $E$ have columns $e_i-e_{i_j}$, one for each nonbase label within group $j$ with fixed base $i_j$. Then
+\begin{equation}\label{edges}
+ d!\vol(P)=|\det(XE)|.
+\end{equation}
+Indeed, if $U_j$ is the sum of Gale vectors in group $j$, the signed sum $Q(u)$ equals $|[U_1,U_2]|$ by bilinearity and $U_1+U_2+U_3=0$. For runs $+,-,+,-$ with sums $A,B,C,D$ it is $[B,A]+[D,A+C]=-[B,C]$; starting with minus gives $[C,B]$. For three runs there is just one contributing pair of groups. Define $H$ to have orthonormal columns $\one_{I_j}/\sqrt{n_j}$. The columns of $E$ span the orthogonal complement of the column space of $H$, and $\det(E^tE)=n_1n_2n_3$. Complementary minors for the orthogonal row frames $V,(\one^t/\sqrt N;U)$ therefore give
+\[
+ |\det(VE)|=\sqrt{n_1n_2n_3}\,\big|\det((\one^t/\sqrt N;U)H)\big|
+ =\sqrt N\,|[U_1,U_2]|.
+\]
+For the last equality factor $1/\sqrt{n_j}$ from each column; the first row is then $(n_j/\sqrt N)_j$, and the other rows contain the three sums. Equation~\eqref{edges} follows by~\eqref{white}--\eqref{volsign} and $YE=XE$.
+
+Write $D_j$ for the group blocks of $XE$ and $c_j$ for the centroid of group $j$. For $a_j>0$,
+\[
+ \det(D_j^tD_j)\le n_j(n_j/a_j)^{a_j}(1-\|c_j\|^2)^{a_j}\le H(a_j)^2.
+\]
+Indeed the centered scatter of these $n_j$ unit vectors has trace $n_j(1-\|c_j\|^2)$ and rank at most $a_j$. The product of its $a_j$ eigenvalues on the group difference span (counted with zeros if deficient) is $\det(D_j^tD_j)/n_j$: in edge coordinates the centering factor is $I-\one\one^t/n_j$, of determinant $1/n_j$. Apply arithmetic--geometric mean. An empty block contributes~1. The block Gram determinant inequality now yields
+\[
+ |\det(XE)|\le\prod_j\sqrt{\det(D_j^tD_j)}\le\prod_j H(a_j)\le B_d.
+\]
+The last step is strict unless the integers are balanced, since $2\log H(t)=(t+1)\log(t+1)-t\log t$ is strictly concave, extended continuously at zero. At equality all three dimensions are positive. Each $c_j=0$ and each scatter matrix is scalar on its range; the vertex Gram matrix in that group is $(n_j/a_j)(I-\one\one^t/n_j)$, so the simplex is regular. Equality in the nonzero Gram determinant bound requires mutual orthogonality of the three spans, by successive orthogonal projections in Gram--Schmidt. Conversely these balanced orthogonal simplices attain $B_d$: cone from the origin to every choice of one facet per simplex, then sum the products of the three individual edge-determinant cone volumes. This gives the product of their normalized simplex volumes.
+
+\section{Excluding all longer words}
+\begin{lemma}[Fang~\cite{fang}, Lemma~2]\label{fangbound}
+For an odd $m\ge5$, a trace-zero product of the above matrices with arguments at least $t>0$ and total $s\le 107/20$ satisfies $s^2>27+5t^2$.
+\end{lemma}
+The quantitative margin $5t^2$, not merely strict inequality in the projection theorem, is needed. A proof of this input is recalled in the appendix. Apply it with $t=\tau$, $s=N\tau$. If its total bound fails, use $R=1/\tau<20N/107$ directly. Thus for $m\ge5$,
+\begin{equation}\label{M}
+ \frac{(d!\vol(P))^2}{(N/d)^d}\le N R^2\le M_N:=
+ \max\left\{\frac{400N^3}{11449},\frac{N^3-5N}{27}\right\}.
+\end{equation}
+
+Set $G_N=B_d^2(d/N)^d$. For the balanced dimensions put $W_N=\prod_j(a_j+1)$. Directly in the residue classes $0,1,2$ modulo three,
+$N^3-27W_N$ equals $0,3N-2,3N+2$, respectively.
+With $g(t)=t\log(1+1/t)$,
+\[
+ G_N=W_N\exp\left(\sum_jg(a_j)-3g(d/3)\right),\qquad
+ g''(t)=-\frac{1}{t(t+1)^2}.
+\]
+Write $l=\lfloor d/3\rfloor$. The squared deviations from $d/3$ sum to at most $2/3$, so Taylor's inequality bounds the exponent below by $-1/(3l(l+1)^2)$. For $N\ge20$, $l\ge N/4$ (check residues modulo three). Using $e^{-x}\ge1-x$ and $W_N\le N^3/27$,
+\[
+ G_N\ge W_N-64/81 >
+ (N^3-5N)/27.
+\]
+Indeed the margin is at least $(2N-2)/27-64/81>0$. Also $649N^2\ge57245$ for $N\ge10$, so the second term defining $M_N$ dominates its first. This excludes every $m\ge5$ for $N\ge20$.
+
+\paragraph{Finite comparison.}
+For $6\le N\le19$ except $7,8$, direct rational substitution gives $G_N-M_N>1/5$. To reproduce this without logarithms, take $a_j=\lfloor(d+j-1)/3\rfloor$, $1\le j\le3$, and compare
+\[
+ \left(\frac dN\right)^d\prod_{j=1}^3\frac{(a_j+1)^{a_j+1}}{a_j^{a_j}}
+ \quad\text{with}\quad M_N+1/5.
+\]
+For $N=7,8$ it suffices to show that no trace-zero run composition of odd length $m\ge5$ has $\tau^2\le N/G_N$, since this is necessary for $NR^2\ge G_N$. Put $z=\tau^2$. Multiplying $M(\beta_j\tau)$, dividing its trace by $\tau$, and choosing the sign positive at zero gives exactly these coefficient rows in increasing powers of $z$:
+\[
+\begin{array}{c|c|l}
+N&m&\text{distinct rows}\\\hline
+7&5&(7,-11,3),\ (7,-12,4),\ (7,-13,4)\\
+7&7&(7,-14,7,-1)\\
+8&5&(8,-14,4),\ (8,-16,6),\ (8,-18,6),\ (8,-18,8),\ (8,-20,8)\\
+8&7&(8,-20,12,-2).
+\end{array}
+\]
+This is a finite list over all positive compositions, not a sample: choose $m-1$ cuts among $1,\ldots,N-1$ and multiply in order, giving $16$ compositions for $7$ and $42$ for $8$. For $7$, $N/G_N=16807/27648<5/8$; all four polynomials decrease up to $5/8$ and have values $\ge7/16$ there. For $8$, $N/G_N=1048576/2278125<1/2$; all six polynomials dominate $8-20z+8z^2>0$ on $[0,1/2)$. Thus the longer words again fall strictly short of $B_d$.
+
+\paragraph{Completion and equality.}
+For fixed $N$ the longer-word upper bound is separated from $B_d$, uniformly over the generic configurations: for $7,8$ there are just finitely many possible words and their relaxed maxima are fixed. Every spherical $N$-tuple is a limit of tuples in affine general position, and volume of their convex hulls is continuous. General position is dense since each affine minor is a non-identically-zero real-analytic function on the product of spheres. If the limiting volume equals $B_d/d!$, only three-block words can occur eventually. Pass to a subsequence with the same partition of labels. The edge determinant identity~\eqref{edges} passes to the limit, and the same Gram and concavity equality conditions classify the limit. The attaining examples in Section~3 finish Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Why the projection theorem alone is insufficient.}
+For a balanced projection, the coordinate lengths in group $j$ are $\sqrt{1-1/n_j}$. They are equal for $3\mid d$; the scaled projection saturates~\eqref{white}, giving the regular free sum. This is precisely the case in which Filliman's transfer and the prior optimal-projection theorem directly settle the sphere problem. For $3\nmid d$ these lengths differ: $G_N<W_N$ by strict concavity of $g$. The unrestricted projection bound only yields $W_N$ on the squared scale of~\eqref{M}. The quantitative longer-word deficit and the three-block determinant estimate bridge that difference.
+
+\appendix
+\section{The short-total transfer bound}
+We include the argument for Lemma~\ref{fangbound}, due to Fang~\cite[Section~4]{fang}, in the notation above. Let $L=107/20$. Around a least argument $h$ write five consecutive arguments $b,x,h,y,a$ and put $X=x+y$, $u=X-hxy$. Since $hX\le h(L-3h)\le L^2/12<4$, one has $u\ge X(1-hX/4)>0$. Replace the five arguments by
+\[
+ p=b+yh/u,\qquad u,\qquad q=a+xh/u .
+\]
+Direct multiplication yields $M(a)M(y)M(h)M(x)M(b)=-M(q)M(u)M(p)$, so the vanishing trace is preserved. The total decreases by $\Delta=hxy(u-h)/u$. While the length is at least seven, $hX\le L^2/20<2$ gives $u>X/2\ge h$; iteration reaches five without increasing the sum or decreasing the lower bound.
+
+In the last replacement the triple satisfies $puq=p+u+q=:s'\ge3\sqrt3$. To control the decrease, put $v=p+q$. From $uv^2\ge4(u+v)$,
+$uv\ge 2+2\sqrt{1+u^2}\ge(16+8u)/5$. We also have $12uv\le(L+2u)^2$: for $u\ge h$ use $v\le L-u$ and $(L+2u)^2-12u(L-u)=(L-4u)^2$. For $u<h$, use $uv=u(s-h)+(h-u)X\le (L+2u)h-3h^2\le(L+2u)^2/12$, with $s$ the current five-term sum. The increasing function $(L+2u)^2-12(16+8u)/5$ is negative at $u=13/10$; hence $u>13/10>h$. From $(x-h)(y-h)\ge0$ one has $h(u-h)\le(1-h^2)xy$, thus $h<1$. Finally $(u-h)^2=(1-h^2)(u^2-1)+(uh-1)^2$ and $u^2-1>u/2$. Consequently
+\[
+ \Delta\ge \frac{h^2(u-h)^2}{u(1-h^2)}>h^2/2.
+\]
+It follows from $s=s'+\Delta$ that $s^2>27+5h^2\ge27+5t^2$. Earlier sums were no smaller.
+
+\paragraph{Reproducibility and authorship.}
+The supplementary program verifies the finite comparisons with integer and rational arithmetic; it is not a formalization of the geometric proof. This AI-authored manuscript was developed for Jaime Nistal using OpenAI GPT-6.2 Astra Ultra. Three separate AI proof reviews examined the theorem and its hypotheses. This does not constitute human peer review or Lean verification. Fang's formal supplement concerns his projection results, not Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{bh} J.~Berman and K.~Hanes, Volumes of polyhedra inscribed in the unit sphere in $E^3$, \emph{Math. Ann.} \textbf{188} (1970), 78--84.
+\bibitem{fill} P.~Filliman, Exterior algebra and projections of polytopes, \emph{Discrete Comput. Geom.} \textbf{5} (1990), 305--322, Corollary~7.
+\bibitem{hl} \'A.~G. Horv\'ath and Z.~L\'angi, Maximum volume polytopes inscribed in the unit sphere, \emph{Monatsh. Math.} \textbf{181} (2016), 341--354. \href{https://arxiv.org/abs/1402.6496v3}{arXiv:1402.6496v3}.
+\bibitem{hlc} \'A.~G. Horv\'ath and Z.~L\'angi, Corrigendum to Maximum volume polytopes inscribed in the unit sphere, \href{https://arxiv.org/abs/2612.43501v1}{arXiv:2612.43501v1} (2026).
+\bibitem{med} C.~Medgyes, Inscribed $4$-polytopes of maximal volume with seven to ten vertices, \href{https://arxiv.org/abs/2610.26886v2}{arXiv:2610.26886v2} (2026), Sections 5, 7, 11.
+\bibitem{erik} L.~Eriksson, Maximal codimension-two projections of the regular simplex: all-dimension resolution of Filliman's conjecture via skew-symmetric Gale contraction, \href{https://doi.org/10.5281/zenodo.25650988}{doi:10.5281/zenodo.25650988} (2026).
+\bibitem{ye} Z.-N.~Ye, The maximum volume of a codimension-two projection of the regular simplex, \href{https://doi.org/10.5281/zenodo.25595337}{doi:10.5281/zenodo.25595337} (2026).
+\bibitem{fang} C.~Fang, Maximum-volume projections of a regular simplex in codimension two, \href{https://hexagonmath.org/2612.09050v2}{Hexagon 2612.09050v2}, manuscript v1.0.1 (2026), Sections~2--4. Projection identity, sign-word reduction and short-total estimate used and recast here; original under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{thebibliography}
+\end{document}

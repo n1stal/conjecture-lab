@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One chord-midpoint level characterizes inner product norms},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb R/2\pi\mathbb Z}
+\newcommand{\Pp}{\mathrm P_{\rho}}
+\title{One chord-midpoint level characterizes inner product norms}
+\author{Jaime Nistal}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(0<\rho<1\). Suppose every chord of the unit sphere of a real normed space that supports the concentric ball of radius \(\rho\) meets its boundary at the midpoint. Then the norm comes from an inner product. This resolves the even-denominator case left in the midpoint conjecture of Ben\'itez, Mart\'in and Y\'a\~nez. Their contact-ellipse lemma provides two orbits of tangencies. When they form a finite grid, differentiating the signed endpoint sum controls the radial slope by discrepancies on the \emph{same} rotated grid. A uniqueness estimate propagates the contacts around the whole circle. As a consequence, a centrally symmetric planar convex body homothetic to its floating body at a single cap area strictly between zero and half its area is an ellipse.
+\end{abstract}
+
+\section{The single-level question}
+Let \(B\) and \(S\) be the unit ball and sphere of a real normed space \(X\). For a single fixed \(\rho\in(0,1)\), consider the implication
+\begin{equation}\label{eq:P}
+u,v\in S,\quad \min_{0\le t\le1}\|(1-t)u+tv\|=\rho
+\quad\Longrightarrow\quad
+\left\|\frac{u+v}{2}\right\|=\rho .
+\tag{\(\mathrm P_\rho\)}
+\end{equation}
+In a plane this says that each chord supporting \(\rho B\) touches it at the chord's midpoint. No smoothness assumption is part of the hypothesis.
+
+\begin{theorem}\label{th:main}
+For every \(0<\rho<1\), a real normed space satisfies \eqref{eq:P} if and only if its norm is induced by an inner product.
+\end{theorem}
+
+Ben\'itez and Y\'a\~nez proved the result for \(\rho=1/2\) and for \(\arccos(\rho)/\pi\) irrational \cite{byhalf,by}. Ben\'itez, Mart\'in and Y\'a\~nez proved it when this angle ratio has odd reduced denominator \cite[Theorem~11]{bmy}. Their question \cite[\S6]{bmy} is whether the existence of \emph{some} such level characterizes inner product spaces. The part left open there was the rational angle with even reduced denominator, including \(\rho=1/\sqrt2\).
+
+The critical distinction in the rational case is between finitely many contact points and a boundary composed of contacts. We use \cite[Lemma~7]{bmy} for the former. The local argument in Section~\ref{sec:continuation} yields the latter without any assertion about areas between consecutive vertices.
+\section{Two orbits on one ellipse}\label{sec:orbits}
+Work in an oriented real plane. Write \(e_\theta=(\cos\theta,\sin\theta)\) and \(e_\theta^\perp=(-\sin\theta,\cos\theta)\). For \(u\in S\), let \(u^*\in S\) be the unique endpoint for which \([u,u^*]\) supports \(\rho B\) and \(\det(u,u^*)>0\); this map exists by \cite[Lemma~1]{bmy}. Denote its forward orbit, starting with \(u\), by \(P_u\).
+
+By \cite[Lemma~2]{bmy}, \eqref{eq:P} implies that \(B\) is strictly convex and smooth. In particular its polar radius \(r(\theta)=1/\|e_\theta\|\) is positive and \(C^1\): the unique norming functional at any nonzero vector is continuous as a function of that vector, by compactness of the dual unit circle and uniqueness of subsequential limits. It is the derivative of the norm there. These properties persist under nonsingular linear changes of coordinates.
+
+\begin{lemma}\label{lem:grid}
+Let \(\alpha=\arccos\rho\). There are linear coordinates in which \(S\) is tangent to the Euclidean unit circle at every \(e_{j\alpha}\), \(j=0,1,2,\ldots\).
+\end{lemma}
+\begin{proof}
+Put \(w=(v+v^*)/(2\rho)\). The essential input is \cite[\S3, Lemma~7(2),(3)]{bmy}: there exists a \(v\) for which the centered ellipse \(C_v\) through \(v,w,v^*\) is tangent to \(S\) at \(v\), and \emph{that same ellipse} is then tangent to \(S\) at every point of \(P_v\cup P_w\). This part of their result holds for every \(0<\rho<1\), not only the odd-denominator scales of their main theorem.
+
+Use an orientation-preserving linear map to send \(C_v\) to the unit circle and \(v\) to \(e_0\). Since the midpoint of \(v,v^*\) is \(\rho w\) and \(|w|=1\), the positive angle from \(v\) to \(v^*\) is \(2\alpha\); hence \(w=e_\alpha\). Suppose \(e_{(j-1)\alpha}\) is an orbit point and \(e_{j\alpha}\) a contact. The tangent line to \(\rho B\) at \(\rho e_{j\alpha}\) is
+\(\{z:z\cdot e_{j\alpha}=\rho\}\), which contains \(e_{(j-1)\alpha}\). Its other endpoint must be
+\[
+ 2\rho e_{j\alpha}-e_{(j-1)\alpha}=e_{(j+1)\alpha}
+\]
+by \eqref{eq:P} and uniqueness of the touch point (strict convexity). Since \(\sin(2\alpha)>0\), this is the star successor of \(e_{(j-1)\alpha}\), hence a contact on the same ellipse. Starting with \(j=1\) proves the assertion, with the even and odd indices lying respectively in \(P_v\) and \(P_w\); the two orbits need not be distinct.
+\end{proof}
+
+If \(\alpha/\pi\) is irrational, the contacts are dense and continuity gives \(r\equiv1\). Otherwise put \(J=\{j\alpha\bmod 2\pi:j\ge0\}\). It is a finite set closed under shifts by \emph{both} signs of \(\alpha\). At each \(\gamma\in J\), contact says that \(r(\gamma)=1\) and \(r'(\gamma)=0\). For example \(\rho=1/\sqrt2\) gives the four vertices at multiples of \(\pi/2\) and the four intervening directions at odd multiples of \(\pi/4\). It does not yet say what happens between them.
+\section{Continuation from a finite contact grid}\label{sec:continuation}
+We show that every common rotation of \(J\) consists of contacts. Set \(L=\sin\alpha>0\). Around one grid angle \(\gamma\), consider the test lines
+\[
+  z(t)=c e_\theta+t(e_\theta^\perp+h e_\theta).
+\]
+At \((\theta,c,h)=(\gamma,\rho,0)\), the two endpoints have signed parameters \(t_\pm=\pm L\), with positions \(e_{\gamma\pm\alpha}\). A defining function near either is \(H(z)=|z|-r(\arg z)\); here \(|\cdot|\) is the auxiliary Euclidean norm. At a contact \(\nabla H(e_\beta)=e_\beta\). Consequently at our reference endpoints,
+\begin{equation}\label{eq:partial}
+ \partial_t H(z(t))=\pm L=t_\pm,\qquad
+ \partial_h H(z(t))=t_\pm\rho,\qquad
+ \partial_h t_\pm=-\rho .
+\end{equation}
+The last identity follows by implicit differentiation. In particular, both roots extend as \(C^1\) functions of \((\theta,c,h)\). They remain the two boundary intersections: the two transverse solutions persist, and strict convexity allows no third. For \(G=t_++t_-\), the signed sum, we obtain \(G_h=-2\rho\) at the reference line. We may choose neighborhoods on which \(|G_h|\ge\rho\) and \(|\partial_t H|\ge L/2\) on each endpoint branch and a surrounding \(t\)-interval. The constants can be taken uniformly over the finite grid.
+
+Rotate all grid angles by \(u\), write \(r_\gamma=r(\gamma+u)\), and let \(E(u)=\max_{\gamma\in J}|r_\gamma-1|\). At \(\theta=\gamma+u\), set \(c=\rho r_\gamma\) and first take \(h=0\). The trial endpoints \(t=\pm Lr_\gamma\) give exactly
+\[
+ z(\pm Lr_\gamma)=r_\gamma e_{\theta\pm\alpha},
+ \qquad H(z(\pm Lr_\gamma))=r_\gamma-r_{\gamma\pm\alpha}.
+\]
+Thus the two residuals have magnitude at most \(2E(u)\). For small \(|u|\) the trial parameters and the respective true roots lie in the same transverse intervals. By the mean value theorem,
+\[
+ |t_\pm(\theta,c,0)\mp Lr_\gamma|\le 4E(u)/L,\qquad
+ |G(\theta,c,0)|\le 8E(u)/L .
+\]
+There is no angular enlargement of the error: the neighboring radii are evaluated at the very same \(u\).
+
+The actual supporting line to \(\rho B\) at \(\rho r_\gamma e_\theta\) has \(h=r'(\theta)/r_\gamma\), by differentiation of the radial parametrization. The midpoint condition gives \(G(\theta,c,h)=0\); also \(h\) is small since \(r'(\gamma)=0\). Applying the mean value theorem in \(h\) and decreasing the neighborhood so \(r_\gamma\le2\) yields
+\begin{equation}\label{eq:diff}
+ |r'(\gamma+u)|\le \frac{16}{\rho L}\,E(u)\qquad(\gamma\in J).
+\end{equation}
+For \(u\ge0\), integration gives \(E(u)\le\frac{16}{\rho L}\int_0^u E(s)\,ds\); the same estimate holds for \(E(-u)\). Since \(E(0)=0\), Gr\"onwall's inequality gives \(E=0\) in a neighborhood of zero.
+Let \(U\subset\T\) consist of shifts at which \emph{all} grid positions have \(r=1,\ r'=0\). It contains zero and is closed by continuity. At any shift in \(U\) the translated grid has exactly the same reference radii, tangents and neighbor relation. Repeating \eqref{eq:partial}--\eqref{eq:diff} there shows that the radii stay one locally; their derivatives therefore vanish there too. Thus \(U\) is open. Connectedness gives \(U=\T\), and \(r\equiv1\). Undoing the linear normalization proves that the original \(S\) was an ellipse.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+The condition is inherited by every two-dimensional linear subspace, since it is stated entirely in the norm along a segment. Thus the parallelogram law holds for each pair of vectors, by the planar result (and trivially for a dependent pair). Real polarization gives an inner product inducing the norm; completeness is not needed. Conversely, in an inner product space the squared norm on a chord with both endpoints on the unit sphere is a quadratic polynomial symmetric about its midpoint. Its minimum is attained there.
+\end{proof}
+
+\section{One floating level in the symmetric plane}
+For a planar convex body \(K\) of area \(A\), let \(K_\delta\) be the intersection of the closed half-planes remaining after removal of all caps of area \(\delta\). For each unit outward normal, the cutting height is unique. By a homothet we mean \(b+\rho K\) for some \(\rho>0\), not a rotated copy.
+
+\begin{corollary}\label{cor:float}
+Let \(K\) be centrally symmetric with nonempty interior. If \(K_\delta\) is homothetic to \(K\) for one \(0<\delta<A/2\), then \(K\) is an ellipse. Conversely an ellipse is homothetic to \(K_\delta\) at every such level.
+\end{corollary}
+\begin{proof}
+Translate the center to zero. Symmetry gives \(K_\delta=-K_\delta\), so any homothety has \(b=0\); positive caps ensure \(\rho<1\). Meyer and Reisner \cite[Theorem~3(a),(b),(d)]{mr} give a strictly convex inner body whose every support line cuts area \(\delta\), and whose point of support is the centroid of the section of \(K\). The inner body equals \(K_\delta\): for each normal its support height is the unique cutting height in the definition. In the plane the section centroid is the chord midpoint. Thus \(K_\delta=\rho K\) gives \eqref{eq:P} for the norm with ball \(K\), and Theorem~\ref{th:main} applies.
+
+In fact the two hypotheses are equivalent: given \eqref{eq:P}, \cite[Lemma~4]{bmy} says that the supporting chords of \(\rho K\) cut off a common cap area \(\delta\). This area is positive and strictly less than \(A/2\), since each supporting line is strictly between the central parallel line and the outer support. Intersecting the inner half-planes therefore yields \(K_\delta=\rho K\). Finally, for an ellipse the assertion at every level follows from rotation invariance for a disk and affine covariance (areas scale by the determinant in absolute value).
+\end{proof}
+\paragraph{Scope and related results.}
+Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin \cite{anrsy} proved the one-level implication for origin-symmetric planar bodies sufficiently close to the disk at a prescribed density. They also produced nonsymmetric planar counterexamples, so central symmetry in Corollary~\ref{cor:float} cannot be dropped. Fish, Ryabogin, Sun and Yaskin \cite[Theorem~5.2]{fish} treat a common homothety center and an \emph{interval} of levels without imposing central symmetry in the plane. Stancu \cite{stancu} proves the single-level conclusion for centrally symmetric bodies of revolution in higher dimensions and for centrally symmetric planar bodies with an axis of symmetry; affine covariance includes their affine images. Corollary~\ref{cor:float} requires no reflection symmetry. It makes no higher-dimensional floating-body assertion: the midpoint property on planar sections of a norm is not a hyperplane-centroid property of a floating body.
+
+\paragraph{Authorship and verification.}
+This manuscript was AI-authored under the research direction of Jaime Nistal. Three independent AI reviews examined the analytic proof; numerical checks are supplementary. No human peer review or proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{anrsy} M.~A. Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu and V.~Yaskin, Two results on the homothety conjecture for convex bodies of flotation on the plane, \emph{Rev. Uni\'on Mat. Argentina} \textbf{69} (2026), 93--108. \href{https://doi.org/10.33044/revuma.5089}{doi:10.33044/revuma.5089}.
+\bibitem{bmy} C.~Ben\'itez, P.~Mart\'in and D.~Y\'a\~nez, Inscribed and circumscribed polygons that characterize inner product spaces, \emph{Aequationes Math.} \textbf{92} (2018), 529--541. \href{https://doi.org/10.1007/s00010-018-0540-0}{doi:10.1007/s00010-018-0540-0}; \href{https://arxiv.org/abs/1707.09171v1}{arXiv:1707.09171v1} (2017).
+\bibitem{by} C.~Ben\'itez and D.~Y\'a\~nez, Middle points and inner products, \emph{Bull. Lond. Math. Soc.} \textbf{39} (2007), 811--817. \href{https://doi.org/10.1112/blms/bdm068}{doi:10.1112/blms/bdm068}.
+\bibitem{byhalf} C.~Ben\'itez and D.~Y\'a\~nez, Middle points, medians, and inner products, \emph{Proc. Amer. Math. Soc.} \textbf{135} (2007), 1725--1734.
+\bibitem{fish} A.~Fish, D.~Ryabogin, W.~R.~Sun and V.~Yaskin, On determination of convex bodies by their section functions (2026), \href{https://arxiv.org/abs/2610.10229}{arXiv:2610.10229}.
+\bibitem{mr} M.~Meyer and S.~Reisner, A geometric property of the boundary of symmetric convex bodies and convexity of flotation surfaces, \emph{Geom. Dedicata} \textbf{37} (1991), 327--337. \href{https://doi.org/10.1007/BF00181409}{doi:10.1007/BF00181409}.
+\bibitem{stancu} A.~Stancu, The Homothety Conjecture for Centrally Symmetric Bodies of Revolution (2026), \href{https://arxiv.org/abs/2612.31613}{arXiv:2612.31613}.
+\end{thebibliography}
+\end{document}
