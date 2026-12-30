@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Strict Polya bounds on square annuli of every thickness},pdfauthor={Jaime Nistal}}
+% Preserve the short sector tables as units across page breaks.
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\area}{\lvert\Omega\rvert}
+\DeclareMathOperator{\dist}{dist}
+\title{Strict P\'olya bounds on square annuli of every thickness}
+\author{Jaime Nistal}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\Omega$ be the region between two concentric squares with parallel sides. For every inner-to-outer side ratio in $(0,1)$ and every $j\ge1$ we prove $\mu_j<4\pi j/|\Omega|<\lambda_j$, where $\mu_0=0$ and $\lambda_1>0$ start the Neumann and Dirichlet spectra respectively. No wall-thickness condition is required. We compare square lattice counts at high frequencies and split thin frames into mixed strips and corners. At low frequencies, direct subtraction is insufficient: a removed-mass estimate in a degenerate Dirichlet eigenspace and an exactly certified six-dimensional Neumann trial space close the remaining gaps. Angular test functions control the thin Neumann limit. All bounded parameter ranges are certified in integer arithmetic; independent implementations are supplied.
+\end{abstract}
+
+\section{A frame with no thickness restriction}
+Write $S_t=(-t/2,t/2)^2$. For $S>0$, $0<r<1$, put
+\[
+  \Omega=S_S\setminus\overline{S_{rS}},\qquad \area=S^2(1-r^2).
+\]
+We study each of the two uniform boundary conditions separately. Write $0=\mu_0<\mu_1\le\cdots$ for the Neumann eigenvalues with multiplicity. Let $\lambda_1\le\lambda_2\le\cdots$ denote the Dirichlet eigenvalues of $-\Delta$ on $\Omega$, repeated according to multiplicity; set $N(E)=\#\{j:\lambda_j\le E\}$, including equality.
+
+\begin{theorem}\label{th:main}
+For every such square annulus and every $k>0$,
+\[
+   \#\{j:\lambda_j\le k^2\}<\frac{\area k^2}{4\pi}<
+   \#\{j:\mu_j<k^2\}.
+\]
+Equivalently, $\mu_j<4\pi j/\area<\lambda_j$ for every $j\ge1$.
+\end{theorem}
+The Dirichlet count includes the threshold. Evaluating at $\lambda_j$ gives the indexed bound; conversely use the last eigenvalue counted, or positive area if none is counted. The Neumann count excludes the threshold but includes zero. At a positive eigenvalue $\mu_j$, at most $j$ eigenvalues lie strictly below it, even at a multiple eigenvalue. Conversely, if $n$ are strictly below $k^2$, then $\mu_n\ge k^2$, so the indexed inequality gives $n>\area k^2/(4\pi)$.
+
+P\'olya established his Dirichlet bound for tiling domains \cite{polya}. For a square with small square holes, the subtraction method of Jiang and Lin \cite[Definition 1.14 and Theorem 1.15]{jl} applies, in the present one-hole case, when $r\le 1/(2\sqrt{2}\,\pi)$. Blanchi's transverse estimate \cite[Theorem 3]{bl} gives strict bounds for rectangular holes when their total width is at most one thirtieth of the width of the enclosing rectangle. At the opposite end, Liu and Zhang \cite[Theorem 1.3]{lz} prove strict inequalities for sufficiently thin rectangular frames; their Dirichlet condition specializes here to $r\ge(18+6\sqrt2)/(22+6\sqrt2)$. Their Neumann sufficient condition specializes to $r\ge 50/51$. We use their decomposition into four strips and four corners. Our result removes the thickness restriction for the \emph{aligned concentric square} geometry. The circular-annulus theorem of Filonov, Levitin, Polterovich and Sher \cite{flps} and its Neumann counterpart of Dai and Sun \cite{ds} concern different domains. We do not infer a result for general punctured domains, or even for rotated square holes.
+
+Scale lengths by $k/\pi$, so that the spectral threshold is fixed at $\pi^2$. The new outer and inner side lengths and Weyl term are
+\[
+       s=Sk/\pi,\qquad u=rs,\qquad W=\pi(s^2-u^2)/4.
+\]
+We distinguish $u/s\le2/3$ and $u/s\ge2/3$. For the Dirichlet problem in the former range, \S\ref{sec:disk} proves the assertion for $s\ge21$ and \S\ref{sec:low} for smaller $s$. Section~\ref{sec:thin} handles the latter for all $s$. The Neumann proof starts in \S\ref{sec:neu}; it uses different trial spaces and a strict rather than inclusive lattice count.
+
+\section{Thick frames: subtract the missing square}\label{sec:disk}
+Define $Q(X)=\#\{(i,j)\in\N^2:i,j\ge1,\ i^2+j^2\le X\}$, counting ordered pairs. Extending by zero embeds the direct sum of the Dirichlet form domains of the frame and the hole isometrically, for both mass and energy, into the form domain of the outer square. The min--max principle therefore gives
+\begin{equation}\label{eq:sub}
+                N(k^2)\le Q(s^2)-Q(u^2).
+\end{equation}
+Both counts on the right are inclusive. Write $D(R)=\pi R^2/4-Q(R^2)$. It suffices to show $D(s)>D(u)$.
+
+\begin{lemma}\label{le:circle}
+For $R\ge2$, if $L(R)=\#\{m\in\Z^2:|m|\le R\}$, then $|L(R)-\pi R^2|\le12R^{2/3}$.
+\end{lemma}
+\begin{proof}
+Take $\delta=R^{-1/3}/2$ and let $\rho$ be uniform probability density on the radius-$\delta$ disk. The indicator of the closed radius-$R$ disk lies between the convolutions of $\rho$ with the indicators of disks of radii $b=R-\delta$ and $R+\delta$; tangency sets have zero area. In the $2\pi$ Fourier convention the transform of a radius-$b$ disk at $m\ne0$ is $bJ_1(2\pi b|m|)/|m|$.
+
+For $t\ge2$ the Bessel equation gives $v''+qv=0$ for $v=\sqrt t J_1(t)$, $q=1-3/(4t^2)$. Thus $(v'^2+qv^2)'=q'v^2\ge0$. The classical large-argument asymptotics of $J_1,J'_1$ give limiting energy $2/\pi$ \cite[\S10.17]{dlmf}; since $q\ge13/16$, $|J_1(t)|\le t^{-1/2}$. In particular the transform of $\rho$ is bounded by $\min\{1,(\pi\delta |m|)^{-3/2}\}$: for $2\pi\delta|m|\ge2$ use $2J_1(t)/t$, and otherwise use its probability mass. The other factor is bounded by $\sqrt{b/(2\pi)}|m|^{-3/2}$.
+
+Periodizing either continuous convolution gives an absolutely summable Fourier series. Sum by max-norm shells (each has $8n$ sites) and bound the decreasing majorant by its integral on $(0,\infty)$. The total nonconstant contribution is at most
+\[
+ 8\sqrt{b/(2\pi)}\int_0^\infty x^{-1/2}\min\{1,(\pi\delta x)^{-3/2}\}\dd x
+ =\frac{24\sqrt{b/(2\pi)}}{\sqrt{\pi\delta}}.
+\]
+Adding the disk-area error, $|L(R)-\pi R^2|/R^{2/3}$ is bounded by
+\[
+ \pi+\tfrac{\pi}{4}R^{-4/3}+\tfrac{24}{\pi}\sqrt{1+\tfrac12 R^{-4/3}}<12 .
+\]
+This bound decreases on $[2,\infty)$ and is already less than $12$ at $2$.
+\end{proof}
+The identity $L(R)=4Q(R^2)+4\lfloor R\rfloor+1$ now yields, for $u\le2s/3$ and $s\ge4200$,
+\[
+ D(s)-D(u)\ge s/3-3(1+(2/3)^{2/3})s^{2/3}-2>0 .
+\]
+For $u<2$ use $D(u)\le\pi u^2/4\le u+3u^{2/3}+1$ instead. For positivity divide by $s^{2/3}$ and use $s^{1/3}>16$ and $(2/3)^{2/3}<0.77$.
+
+\paragraph{The intermediate range $21\le s\le4200$.}
+Set $X=s^2$ and $d(y)=ay-bQ(y)$, $a=314159$ and $b=400000$, so $a/b<\pi/4$. We certify
+\begin{equation}\label{eq:sieve}
+                 d(X)>\sup_{0\le y\le 4X/9}d(y).
+\end{equation}
+Between consecutive outer eigenvalue jumps, the left side increases with slope $a$. The right side increases by at most $4a/9$ per unit of $X$, since all jumps of $d$ are downwards. Hence it suffices to check $X=441$ and every outer jump through $4200^2$. At each such integer $n$, the running inner maximum is the larger of the preceding integer left limits $ay-bQ(y-)$, $1\le y\le\lfloor4n/9\rfloor$, zero, and $a(4n/9)-bQ(4n/9)$. The left limits may be used even at integers with no jump.
+An exact sieve enumerates the ordered pairs defining the jumps. Over 3,434,609 thresholds the least value of nine times the difference in \eqref{eq:sieve} is $142506$, at $n=586$. Implementation and an independent exhaustive endpoint calculation are described in \S\ref{sec:cert}. This proves \eqref{eq:sub} is strictly below $W$ throughout the intermediate range.
+
+\section{Low frequencies: separating the four symmetries}\label{sec:low}
+When $s<1$ the outer square already has no eigenvalue below the threshold. For $1\le s\le21$, the inequality \eqref{eq:sieve} fails at some outer thresholds. The two coordinate reflections preserve the frame and commute. For each of their four parity sectors let $i,j\in\{0,1\}$, with even parity $0$ giving a Neumann condition on the corresponding axis, odd parity $1$ giving Dirichlet.
+
+Define $B(L,H;p,q)$ for $L,H>0$ and $p,q\in\{0,1,2\}$ as the number of ordered pairs $h,l\ge0$ of integers satisfying
+\[
+             ((2h+p)/(2L))^2+((2l+q)/(2H))^2\le1 .
+\]
+The three codes $0,1,2$ give respectively NN, mixed, and DD ends in a coordinate. A rectangle with a vanishing side contributes zero. Put $a_0=s/2$, $b_0=u/2$, $t=a_0-b_0$. With $a_0,b_0$ abbreviated by $a',b'$, the following are four upper bounds for the sector count:
+\begin{align*}
+ & B(a',a';1+i,1+j)-B(b',b';1+i,1+j),\\
+ & B(a',t;1+i,1)+B(b',t;j,2),\\
+ & B(a',t;1+j,1)+B(b',t;i,2),\\
+ & B(b',t;i,2)+B(b',t;j,2)+B(t,t;1,1).
+\end{align*}
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{0.8mm}
+\begin{picture}(124,41)
+\put(6,5){\begin{picture}(38,32)
+  \linethickness{0.65pt}
+  \put(0,14){\line(0,1){16}}\put(0,30){\line(1,0){30}}\put(30,0){\line(0,1){30}}\put(14,0){\line(1,0){16}}
+  \put(0,14){\line(1,0){14}}\put(14,0){\line(0,1){14}}
+  \multiput(14,14)(2,0){8}{\line(1,0){1}}
+  \put(4,4){\makebox(7,4){\scriptsize hole}}
+  \put(7,21){\makebox(15,4){\small top strip}}\put(16,5){\makebox(12,4){\small side}}
+\end{picture}}
+\put(63,5){\begin{picture}(38,32)
+  \linethickness{0.65pt}
+  \put(0,14){\line(0,1){16}}\put(0,30){\line(1,0){30}}\put(30,0){\line(0,1){30}}\put(14,0){\line(1,0){16}}
+  \put(0,14){\line(1,0){14}}\put(14,0){\line(0,1){14}}
+  \multiput(14,14)(2,0){8}{\line(1,0){1}}\multiput(14,14)(0,2){8}{\line(0,1){1}}
+  \put(4,4){\makebox(7,4){\scriptsize hole}}
+  \put(1,21){\makebox(12,4){\small strip}}\put(16,5){\makebox(12,4){\small strip}}\put(15,21){\makebox(14,4){\small corner}}
+\end{picture}}
+\end{picture}
+\caption{A single quadrant. Left: give the corner to the top strip. The lower face of that strip consists partly of the hole boundary and partly of a cut. Right: separate the corner. Dashed segments are artificial cuts; axis segments are symmetry boundaries.}
+\end{figure}
+The first bound is \eqref{eq:sub} within the symmetry space. For the second, split the quadrant L-shape into the full top strip and the shorter right strip; impose free cuts, relaxing the entire lower face of the top strip to Neumann. Its horizontal ends are the symmetry axis and the exterior. The two long sides of the shorter strip remain Dirichlet. Interchanging axes proves the third bound. Cutting the outer corner off both short strips proves the fourth; this corner has two Neumann cuts and two Dirichlet exterior faces. Each operation enlarges the form domain. Minimize the bounds \emph{before} summing over sectors.
+
+\begin{lemma}\label{le:mass}
+In the odd--odd sector the count is at most two if $r>1/6$ and
+\[
+                   s^2<20+12(r-1/6)(r-1/12).
+\]
+\end{lemma}
+\begin{proof}
+Use eigenvalues measured in units $\pi^2/S^2$ on the unpunctured square. The lowest odd--odd levels, with multiplicity, are $8,20,20,32$. In any three-dimensional trial space on the frame take a unit vector $f$, extended by zero, orthogonal to the $(2,2)$ and $(4,2)$ eigenmodes. Only the normalized $(2,4)$ eigenmode $\phi$ remains below $32$. Let $c$ be its mass in the hole. Cauchy--Schwarz on the frame gives $|\langle f,\phi\rangle|^2\le1-c$, hence the Rayleigh quotient of $f$ is at least $20+12c$. For even mode number $m$ the one-dimensional central mass is $r-\sin(m\pi r)/(m\pi)$. Taking the product for $m=2,4$ gives $c>(r-1/6)(r-1/12)$ when $r>1/6$. The min--max principle proves the claim.
+\end{proof}
+
+Certify rectangles $[s_-,s_+]\times[u_-,u_+]$ by evaluating the above count at $(s_+,u_-)$, including the cap of Lemma~\ref{le:mass} when applicable. It is the \emph{actual} frame count that is monotone: any admissible frame in the box lies within the comparison frame at this corner. No monotonicity of an algebraic surrogate is assumed. The Weyl term is bounded below by $\pi(s_-^2-u_+^2)/4$. Reject an empty intersection with $3u\le2s$; certify a box when the count is zero or strictly below $(314159/400000)(s_-^2-u_+^2)$. Starting with $[1,21]\times[0,14]$, bisect each coordinate of any uncertified box. All feasible boxes pass within eight levels. Removing Lemma~\ref{le:mass} leaves three boxes unresolved; a failed sufficient bound is not a counterexample.
+
+\section{Thin frames: strips and corners}\label{sec:thin}
+Now set $R=(s-u)/2$ and $\ell=u/R\ge4$. Cut the frame into four strips of length $\ell R$ and width $R$, and four corners of side $R$, imposing Neumann conditions on the cuts. Write $m=\lfloor R\rfloor$, $f(x)=\sqrt{R^2-x^2}$ and
+\[
+ I=\int_0^R f(x)\dd x=\pi R^2/4,\quad
+ S_m=\sum_{n=1}^m f(n),\quad
+ C=\#\{(i,j)\in\Z_{\ge0}^2:(i+1/2)^2+(j+1/2)^2\le R^2\}.
+\]
+A strip has DD transverse and NN longitudinal ends, so its count is
+$\sum_{n=1}^m(1+\lfloor\ell f(n)\rfloor)\le m+\ell S_m$. The mixed corner contributes $C$. Since $W=4(\ell+1)I$, it suffices that $\ell(I-S_m)>m+C-I$. The strictly decreasing arc has $I>S_m$, so the worst comparison is $\ell=4$. Thus we need
+\begin{equation}\label{eq:thin}
+                       F=5I-4S_m-m-C>0.
+\end{equation}
+For $R^2<1/2$ there is no mode in the corners or strips. For $1/2\le R^2\le65536$ use a closed interval enclosure in $R^2$, charging all modes at its upper endpoint and area at its lower endpoint. Specifically, on $[L/D,U/D]$, $D=1024$, round $Df(n)$ upwards there by
+$\lceil\sqrt{D(U-Dn^2)}\rceil$. Count the corners by the positive odd pairs of squares with sum at most $\lfloor4U/D\rfloor$. The corresponding integer lower bound for $400000D F$ is
+\[
+ 5(314159)L-1600000\sum_{n=1}^{\lfloor\sqrt{U/D}\rfloor}
+     \left\lceil\sqrt{D(U-Dn^2)}\right\rceil
+       -400000D\big(\lfloor\sqrt{U/D}\rfloor+C(U/D)\big),
+\]
+where $C(z)$ here denotes the corner count at squared radius $z$. Bisect at the integral midpoint (rounding down) until this is positive. All 2,929 accepted intervals pass strictly.
+
+\paragraph{The remaining tail $R\ge256$.}
+Trapezoids for the concave arc on $[0,m]$ and the nonnegative remaining integral give
+\[
+                 I-S_m\ge (R-f(m))/2\ge R/2-\sqrt{R/2}.
+\]
+For the shifted lattice columns, there are at most $R+1/2$ eligible half-integers $i+1/2$, each with at most $f(i+1/2)+1/2$ points. On any complete interval $[j,j+1]$ ending before $R$, the excess of the midpoint rule over its integral is at most $(f'(j)-f'(j+1))/8$: write the error as the integral of $2f(c)-f(c-x)-f(c+x)$, $0\le x\le1/2$, where $c=j+1/2$, and bound the integrand by $x(f'(j)-f'(j+1))$. Summing through the endpoint $m-1$ gives at most $\sqrt R/8$, since $|f'(m-1)|\le\sqrt R$. The at most two remaining midpoints each contribute at most $2\sqrt R$ (their abscissae are at least $m-1/2\ge R-3/2$). Consequently
+\[
+ C\le I+(4+1/8)\sqrt R+ R/2+1/4 .
+\]
+Substituting in \eqref{eq:thin} and using $m\le R$ gives
+\[
+            F\ge R/2-(2\sqrt2+4+1/8)\sqrt R-1/4>0
+                    \qquad(R\ge256).
+\]
+Together the three regimes cover every $s>0$ and $0<u<s$, including both sides of each cutoff. This proves the Dirichlet half of Theorem~\ref{th:main}.
+
+\input{neumann.tex}
+
+\section{Exact computation and independent checks}\label{sec:cert}
+The accompanying source distribution includes the original verifier (\texttt{certificate/source.js}), an entry point, and independent second implementations. No floating-point approximation to an eigenvalue enters the proof. A floating square root in the short verifier supplies only an initial guess for an integer root, corrected by the two defining integer inequalities. The medium sieve's largest individual scale is bounded by $9\cdot400000\cdot4200^2<2^{53}$; the thin enclosure's scaled area is bounded by $5\cdot314159\cdot65536\cdot1024<2^{53}$. Rectangle comparisons use arbitrary-precision integer products. The strict odd--odd test is evaluated after clearing positive denominators.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Certificate & Tested & Accepted leaves & Diagnostic\\
+\midrule
+Outer spectral thresholds & 3,434,609 & --- & minimum $142506$ at $586$\\
+Low-frequency boxes & 3,922 & 2,907 & max.\ depth $8$\\
+Thin-frame intervals & 5,857 & 2,929 & max.\ depth $19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, the rectangle test at dyadic scale $D=256$ and lengths $A/(2D),B/(2D)$ is
+\[
+ D^2(h^2B^2+l^2A^2)\le A^2B^2,
+ \quad h=p,p+2,\ldots,\quad l=q,q+2,\ldots .
+\]
+For Neumann use the strict rectangle test; its larger scaled ellipse and finite-element products are evaluated as arbitrary-precision integers. An independent implementation obtains each row count by integer square root rather than testing all pairs. A second sieve derives positive-pair multiplicities from the two-squares divisor identity, removes the four axis points at positive perfect squares, and checks all 17,639,560 integer endpoints, including those with no eigenvalue jump. It obtains the same minimum. Independent uniform subdivision of the low-frequency panel gives 34,585 feasible fine boxes, none unresolved; without the odd--odd control, the three failures have $256s\in[1136,1156]$ and $256u$ in $[532,546]$, $[546,560]$, $[560,574]$. A check quadrupling the denominator of the thin enclosure accepts 2,926 subintervals; deliberately charging the corner twice fails near $R^2=1/2$. Reproduction commands and the exact fingerprints are included with the paper.
+
+\paragraph{Authorship and verification.}
+This manuscript and the underlying argument were AI-authored under Jaime Nistal's research direction. Each of the two strict inequalities received three independent AI reviews; the supporting checks include independently written exact-arithmetic programs. These checks do not constitute human peer review or formal verification in a proof assistant.
+
+\begin{thebibliography}{9}\small
+\bibitem{bl} L. Blanchi, \emph{Lower bounds for Dirichlet eigenvalues by transverse Fourier multipliers}, preprint, 2026. \href{https://hexagonmath.org/pdf/2612.03994v2}{Hexagon 2612.03994v2}.
+\bibitem{ds} G. Dai and Y. Sun, \emph{P\'olya's conjecture for Neumann eigenvalues of annuli}, \href{https://arxiv.org/abs/2610.05146v2}{arXiv:2610.05146v2}, 2026.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.17}{\S10.17}, Asymptotic expansions for large argument.
+\bibitem{flps} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, \emph{P\'olya's conjecture for Dirichlet eigenvalues of annuli}, J. Lond. Math. Soc. \textbf{113} (2026), e70425. \href{https://doi.org/10.1112/jlms.70425}{doi:10.1112/jlms.70425}.
+\bibitem{jl} R. Jiang and F. Lin, \emph{P\'olya's conjecture up to $\epsilon$-loss and quantitative estimates for the remainder of Weyl's law}, \href{https://arxiv.org/abs/2507.04307v4}{arXiv:2507.04307v4}.
+\bibitem{lz} K. Liu and L. Zhang, \emph{P\'olya inequalities on thin planar networks}, \href{https://arxiv.org/abs/2611.19186}{arXiv:2611.19186}, 2026.
+\bibitem{polya} G. P\'olya, \emph{On the eigenvalues of vibrating membranes}, Proc. London Math. Soc. (3) \textbf{11} (1961), 419--433. \href{https://doi.org/10.1112/plms/s3-11.1.419}{doi:10.1112/plms/s3-11.1.419}.
+\end{thebibliography}
+\end{document}

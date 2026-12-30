@@ -6,6 +6,6 @@
 
 **Verification.** AI-authored under Jaime Nistal’s research direction. Three independent AI reviews examined the stated result. No human peer review or Lean formal verification is claimed.
 
-[Read the paper](paper.pdf) · [LaTeX source](paper.tex).
+[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [aiXiv:2612.12720](https://aixiv.online/abs/2612.12720).
 
 **Reproduction.** Run `python3 verify.py` and `python3 verify_bareiss.py` and compare stdout to `checks.json` and `bareiss-receipt.txt`. Typeset with a standard LaTeX distribution from this directory. Use `sha256sum -c SHA256SUMS` for the published bundle.
