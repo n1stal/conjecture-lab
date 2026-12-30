@@ -1,0 +1,361 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\detp}[2]{[#1,#2]}
+\newcommand{\pmin}{p_{\min}}
+\title{Shortest symplectic billiard periods on quadrilaterals}
+\author{Jaime Nistal\\[-1pt]\small Conjecture Lab}
+\date{30 December 2026}
+\hypersetup{pdftitle={Shortest symplectic billiard periods on quadrilaterals},pdfauthor={Jaime Nistal}}
+\emergencystretch=1em
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the least period of a nonsingular symplectic billiard orbit in every nondegenerate simple quadrilateral, with periods measured on a single table. Among convex tables without parallel sides the possible minima are \(3,6,7,9,10\); exactly one affine type has minimum \(10\). The extra values \(7,9,10\) occur on a single transition wall up to symmetry. The bound does not extend to trapezoids. In the two-dimensional affine moduli space of convex tables a full-measure open dense subset admits a hyperbolic orbit of period six or ten. A separate period-thirty certificate removes a resonance interval: apart from trapezoids, parallelograms and the previously known fully periodic Quad, a fully periodic convex table must lie on one explicit rationally parametrized arc. We do not decide full periodicity on that arc.
+\end{abstract}
+
+\section{The single-table question}
+For a polygon with straight sides the symplectic reflection law takes
+\((x,y)\) to \((y,z)\): the line through \(x\) parallel to the side containing \(y\)
+meets the boundary again at \(z\). In the nonconvex setting use the first
+intersection in the inward direction as in \cite[\S2]{ALW}. Only regular
+orbits are counted: all impact points are in open sides, the relevant
+chords are nonsingular, and consecutive tangent directions are not parallel.
+All periods below are least return times of \emph{ordered pairs} of points;
+we do not label alternating copies of the same table. By nondegenerate simple
+quadrilateral we mean a simple four-sided polygon with distinct vertices and
+no consecutive collinear sides. A table is \emph{fully periodic} when every
+orbit of the two-sided regular billiard map is periodic.
+
+Albers and Tabachnikov asked whether every convex polygon has a periodic
+symplectic billiard orbit \cite[Remark 3.2]{AT}. They treated parallelograms
+and trapezoids in Theorems 8--9. Friend \cite[\S\S3.2--3.3]{Friend}
+explicitly derived the \(4n-1\) trapezoid center and a three-side family
+of orbits; his computations in \S4.3 documented numerical coexistence of
+periodic trajectories and trajectories not returning within the cutoff.
+Albers, Lander and Westermann
+\cite[\S4, version 2]{ALW} found an isolated hexagon for ne-quadrilaterals and
+described its degeneration at the boundary, with numerical observations
+there. Albers, Banhatti, Sadlo, Schwartz and Tabachnikov
+\cite[Theorem 3.1 and Fig.~8]{ABSST} proved full periodicity for a particular
+quadrilateral (the Quad), including period-nine and period-ten centers, and
+exhibited a hyperbolic decagon for a small perturbation. Neither their Quad
+nor a nearby hyperbolic decagon is a new example here. Our main comparison is
+the least period across the entire nonparallel family and the extension of a
+hyperbolicity certificate across the exterior, including its resonant interval.
+The all-polygon question, reiterated in \cite[Question 7.1]{ABSST}, is not
+answered.
+
+\section{The least-period diagram}
+Affine maps preserve the reflection law. In a strictly convex table (in the
+polygonal sense: all corner angles are less than \(\pi\)), put a vertex
+of smallest ear area at the origin and use its two incident edges as basis.
+The ordered vertices are
+\begin{equation}\label{normal}
+ P_0=(0,0),\quad P_1=(1,0),\quad P_2=(a,b),\quad P_3=(0,1).
+\end{equation}
+The four doubled ear areas in these units are \(1,b,a+b-1,a\).
+Thus \(a,b\ge1\). Equality in \(a\) or \(b\) gives parallel opposite sides;
+otherwise the minimum ear is unique. Reflection and relabelling give
+\(1<a\le b\). This normalized ordered pair specifies the unlabelled affine
+type.
+
+\begin{theorem}\label{min}
+Every nondegenerate simple quadrilateral has a regular periodic orbit.
+For a convex quadrilateral without parallel sides its shortest period
+\(\pmin\), in the normalization \eqref{normal}, is
+\[
+\begin{array}{c|ccccc}
+\text{condition} & b>a+1 & b<a+1 & b=a+1,\ a<2 & (a,b)=(2,3) &
+ b=a+1,\ a>2\\ \hline
+\pmin&3&6&7&10&9 .
+\end{array}
+\]
+For a concave quadrilateral \(\pmin=3\); for a parallelogram it is \(4\).
+For a trapezoid with distinct parallel side lengths \(L>\ell\), it is
+\(4\lfloor L/(L-\ell)\rfloor-1\).
+\end{theorem}
+In particular the unique ten-minimum table is not the fully periodic Quad,
+which is at \((3,4)\) and has minimum nine. Families of trapezoids approaching
+a parallelogram have unbounded minima.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.96\linewidth]{periods.pdf}
+\caption{Left: the two open parameter regions and the three wall cases in the normalized half-plane. Right: all ten impacts of the extremal orbit in their actual table. The open marker is its first recorded impact.}
+\end{figure}
+
+\paragraph{Coding.}
+Let \(d_i=P_{i+1}-P_i\) (subscripts modulo four), and
+\([x,y]=x_1y_2-x_2y_1\).
+For a regular chord, the tangents at its two ends lie on opposite sides of its
+direction in the oriented crossing sense. Since \(x_{j+2}-x_j\) is
+parallel to \(d_{w_{j+1}}\), this shows that the signs of
+\([d_{w_j},d_{w_{j+1}}]\) and \([d_{w_{j+1}},d_{w_{j+2}}]\) agree.
+Time reversal exchanges the signs. For nonparallel convex tables the
+positive graph is
+\[
+ 0\longrightarrow1,\qquad 1\longrightarrow2,\qquad
+ 2\longrightarrow0,3,\qquad 3\longrightarrow0,1 .
+\]
+Every closed walk visits 2. Cutting immediately before each visit to 2
+decomposes it uniquely up to cyclic shift into the words
+\(A=201,\ B=231,\ C=2301\). Their lengths are \(3,3,4\).
+
+For a cyclic word \(w_0\ldots w_{n-1}\), write the impact points as
+\(P_{w_j}+s_jd_{w_j}\). For every consecutive triple \(i,j,k\) of side
+labels, impose
+\begin{equation}\label{step}
+ s_{\mathrm{next}}=
+ \frac{[d_i,d_j]s_{\mathrm{prev}}+[P_i-P_k,d_j]}{[d_k,d_j]} .
+\end{equation}
+These equations and \(0<s_j<1\) characterize a regular periodic orbit on
+a convex table for a walk in the graph: the denominators are nonzero, and
+an inward chord across two distinct open sides has no intervening boundary
+intersection. In particular a solution on a side endpoint is not a periodic
+orbit. Over an even number of steps the affine return map on two starting
+coordinates is diagonal; over an odd number they interchange.
+
+\paragraph{Off the wall.}
+The triangle \(A\) has side parameters
+\(\big(b/[2(b-1)], (b-a-1)/[2(b-1)],1/2\big)\); \(B\) has parameters
+\(\big(1/2,(a+b-1)/[2(a-1)],(a-2)/[2(a-1)]\big)\).
+They follow directly from the three equations \eqref{step}. On \(b\ge a\)
+the first is strict exactly when \(b>a+1\), the second never is.
+The quadrangle \(C\) requires \(s_0=b/(b-1)>1\); its two-step-coordinate
+return factors over four steps are \(ab/(a+b-1)\) and its reciprocal,
+neither equal to one. No closed walk has length 1, 2 or 5. For \(a\le b<a+1\),
+the known orbit \(AB\) \cite[\S4]{ALW} has six parameters with denominator
+\(D=2ab-a-b+1\) and numerators
+\[
+ ab,\quad a(1+b-a),\quad ab-b+1,\quad b(a-1),\quad
+ (b-1)(a+b-1),\quad(a-1)(b-1).
+\]
+They are strictly between 0 and \(D\) in this range. This proves both
+open-chamber minima, including the symmetry line \(a=b\).
+The period-three row is also an immediate specialization of
+Friend \cite[Theorem 3.3.1]{Friend}. In his BA coordinates \((u,v)\),
+renormalizing at the corner \((1,0)\) and swapping its neighbors gives
+\(a=1+(u-1)/v,\ b=1/v\). Conversely \(u=1+(a-1)/b,\ v=1/b\).
+Thus his condition \(u+2v<2\) is exactly \(b>a+1\).
+His twelve-step formula at the midpoint parameters \(s=t=1/2\) repeats
+after three steps. We make no novelty claim for this triangle or for the
+ne-quadrilateral hexagon.
+
+\paragraph{The wall.}
+Set \(a=t,\ b=t+1,\ t>1\). Table~\ref{table:wall} lists \emph{all} cyclic
+possibilities through length nine, not just primitive words. Index coordinates
+from zero in the displayed concatenation. For an odd word the one-coordinate
+return after two trips has derivative \(-1\): the product of successive
+determinant ratios in \eqref{step} telescopes to \((-1)^n\). Hence its
+center is unique. Over twice a triangle the two coordinate slopes are
+both \(-1\); over twice \(C\) they are \(((t+1)/2)^{\pm2}\). These facts
+justify using the repeated centers in the table.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{cll}
+\toprule
+Period & Word(s) & Boundary obstruction or strict range\\
+\midrule
+3 & \(A,B\) & \(s_1=0,\ s_1=t/(t-1)>1\), respectively\\
+4 & \(C\) & \(s_0=(t+1)/t>1\)\\
+6 & \(AA,BB,AB\) & repeated triangles; \(AB\) has \(s_4=1\)\\
+7 & \(AC,BC\) & \(AC:\ 1<t<2;\quad BC:\ s_1=(t^2+1)/(t^2-1)>1\)\\
+8 & \(CC\) & repeated inadmissible \(C\)\\
+9 & \(AAA,BBB\) & repeated triangles\\
+9 & \(AAB,ABB\) & \(AAB:\ t>2;\quad ABB:\ s_4=(t^2+1)/(t^2-1)>1\)\\
+\bottomrule
+\end{tabular}
+\caption{Thirteen side necklaces suffice. Strictness is required at every impact.}
+\label{table:wall}
+\end{table}
+
+For clarity the two winning odd words have the following fixed coordinates:
+\begin{align*}
+AC:\quad&\left(\frac{(2-t)(t+1)}{4t},\frac1{t+1},\frac{t+2}{4},
+ \frac12,\frac{2-t}{2},\frac t2,\frac t{2(t+1)}\right),\\
+AAB:\quad&\bigg(\frac{t+2}{2t},\frac1{t-1},\frac{t}{2(t+1)},
+ \frac{(t-2)(t+1)}{2t(t-1)},\frac1{t+1},\\
+ &\hspace{16mm}\frac t{2(t-1)},\frac12,\frac{t-2}{t-1},
+ \frac{t-2}{2(t-1)}\bigg).
+\end{align*}
+Substitution in \eqref{step} verifies both vectors. At the common endpoint
+\(t=2\), there is no shorter admissible word, but the decagon \(ABC\) gives
+\[
+  \left(\tfrac12,\tfrac79,\tfrac23,\tfrac16,\tfrac23,
+        \tfrac23,\tfrac56,\tfrac23,\tfrac13,\tfrac19\right).
+\]
+Thus every asserted wall minimum is achieved and no smaller ordered-state
+period is possible.
+
+\paragraph{Concave and parallel tables.}
+In a simple concave quadrilateral normalize the reflex vertex as
+\(P_2=(u,v)\) with \(u,v>0,\ u+v<1\), the other three vertices as in
+\eqref{normal}. At least one of \(u,v\) is below \(1/2\); reflect to
+assume \(u<1/2\). The two axes and the line \(P_1P_2\) enclose a triangle with
+vertices \((0,0),(1,0),(0,v/(1-u))\) contained in the quadrilateral.
+Its three side midpoints are strictly on original edges: the slanted one
+has abscissa \(1/2>u\). The open medial chords are interior and are
+parallel to the prescribed third side. Thus the first inward intersections
+indeed realize a regular three-cycle. A regular one- or two-cycle is
+excluded by nonsingularity.
+
+Parallelograms reduce to a square with the side cycle of least period four
+\cite[Theorem 8]{AT}. For a one-parallel-pair trapezoid we give an elementary
+recovery of the least center period in the setting of \cite[Theorem 9 and its
+proof]{AT}; the \(4n-1\) midpoint orbit is explicit in
+\cite[\S3.2, p.~14]{Friend}. Use \((a,b)=(1,b)\), \(b=L/\ell>1\), and set \(k=b-1,\ r=b/k\).
+A positive orbit passes through a bottom--right ordered pair:
+the graph is as above with \(3\to1\) removed, so every cycle contains \(01\).
+Write such a pair as \(( (u,0),(1,h))\) with \(0<u<1,\ 0<h<b\).
+When \(h<k\), its next \(01\) section point is
+\((1-h/k,1+ku)\) after three steps; for \(h>k\) it is
+\((u,h-k)\) after four. These follow by intersecting the vertical,
+horizontal and slope-\(k\) lines with the sides. The separating value
+\(h=k\) hits a vertex. The second branch repeatedly subtracts \(k\)
+until the first branch applies. On \(0<h<k\), in coordinates
+\(X=1-u,\ Y=h/k\), the induced map and elapsed time are
+\[
+ (X,Y)\longmapsto \big(Y,\{r-X\}\big),\qquad 3+4\lfloor r-X\rfloor .
+\]
+Each return costs at least \(4\lfloor r\rfloor-1\). The interior point
+\(X=Y=(1+\{r\})/2\) is fixed and attains that cost, including for integral
+\(r\). No earlier visit can restore the same ordered pair, as this is the
+first return to the lower section. This completes Theorem~\ref{min}.
+
+\section{Exterior hyperbolicity and a remaining arc}
+Write
+\[
+ H=b^2-(a^2-a+2)b-a+1,\qquad R=(a-2)(b-2)-2 .
+\]
+\begin{theorem}\label{hyp}
+For \(b\ge a+1\), the word \(ABC\) gives a strict ten-cycle exactly when
+\(H<0\), hyperbolic unless \(R=0\). The word \(AAC\) gives a hyperbolic
+ten-cycle exactly when \(H>0\). On \(R=0,\ H<0\) there is a hyperbolic
+thirty-cycle except at the known Quad, \((3,4)\).
+Consequently an open dense full-measure subset of the two-dimensional
+affine moduli space of convex quadrilaterals has a hyperbolic orbit of period
+six or ten. Up to affine equivalence and apart from the parallel tables
+and the known Quad, a fully periodic convex quadrilateral must lie on
+\[
+ (a,b)=(1+r-r^{-1},\,r+r^2),\qquad r>1 .
+\]
+This is a necessary condition, not a classification of the arc.
+\end{theorem}
+
+\paragraph{Two decagons.} Form the product around the word of the affine
+maps \((s,t)\mapsto(t,ms+c)\), with \(m,c\) given by \eqref{step}.
+At its fixed point, the return slopes are \(\mu,1/\mu\).
+Here are the only potentially nonpositive slacks among the coordinates
+\(s_i,1-s_i\) of the fixed point:
+\[
+\begin{array}{c|c|c}
+\text{word}&\mu&\text{exceptional slack}\\ \hline
+2012312301\ (ABC)&-(a-1)(b-1)/(a+b-1)&1-s_4=-H/(a^2b)\\[2pt]
+2012012301\ (AAC)&-ab/(a+b-1)&s_4=H/[(b-1)(ab+a+b-1)].
+\end{array}
+\]
+Here and below the rational sign computations can be checked using the
+explicit algorithm in the appendix. In particular the other nineteen
+slacks in \emph{each} row have positive-numerator and positive-denominator
+certificates after writing \(a=1+u,\ b=2+u+v\), \(u>0,\ v\ge0\);
+numerators and denominators remain nonzero on \(v=0\). Thus the sign of
+\(H\) decides admissibility. Both words are primitive, hence their strict
+cycles have least period ten. For \(AAC\), \(ab-(a+b-1)=(a-1)(b-1)>0\).
+For \(ABC\) the modulus of \(\mu\) equals one precisely on \(R=0\).
+
+On \(b=t+1\), \(a=t>1\), \(H=-t^2(t-1)<0\) and \(ABC\) has slopes
+\(-(t-1)/2\) and \(-2/(t-1)\). This gives a hyperbolic orbit all along
+the wall except \(t=3\), where the previously known Quad is fully periodic.
+This nonperiodicity result for the \emph{table} on the rest of the wall
+does not say that the decagon itself is aperiodic: it is periodic and
+hyperbolic.
+
+\paragraph{Resonance.}
+On \(R=0\) in the exterior we have \(a>2,\ b=2+2/(a-2)\);
+then \(b\ge a+1\) gives \(a\le3\), and
+\[
+ H=-\frac{a^2(a-1)(2a-5)}{(a-2)^2}.
+\]
+It remains to consider \(5/2<a<3\). Use the primitive word
+\[
+ w=012012012312012012312012012312.
+\]
+Its return is \((s,t)\mapsto(-2s+3-a,-t/2+1/2)\) with fixed point
+\(((3-a)/3,1/3)\). The sixty slacks produced by \eqref{step} are strictly
+positive: substituting \(a=(5/2+3u)/(1+u)\) gives positive-coefficient
+certificates for \(u>0\) in every case. The minimum slack at \(a=11/4\)
+is \(1/33\); this interior check is additional to the symbolic certificate.
+At the excluded endpoint \(a=3\), the first coordinate is zero.
+
+\paragraph{Confinement.}
+On the interior \(a\le b<a+1\), the hexagon of \cite[\S4]{ALW} is hyperbolic.
+Outside this chamber, the above cases exhaust all shapes except \(H=0\)
+and the known Quad. An affine hyperbolic periodic branch has a singleton
+two-sided itinerary tile: all positive and negative return iterates of any
+point in the tile must remain in a bounded phase rectangle, forcing both
+eigendirection deviations to vanish. The equivalence between a zero-area
+periodic tile and an isolated periodic orbit, and its incompatibility with
+full periodicity, are explained in \cite[\S\S2--3]{ALW}. Thus full
+periodicity cannot occur in the hyperbolic cases. Even omitting both algebraic
+curves \(R=0,H=0\) and the trapezoids still leaves a dense open set of full
+Lebesgue measure in affine parameters. Finally set \(r\) to be the positive
+root of \(r-r^{-1}=a-1\), so \(r>1\); \(b=r+r^2\) solves \(H=0\) and is
+its unique positive root since \(1-a<0\). This proves Theorem~\ref{hyp}.
+We claim neither positive entropy nor positive-area chaos.
+
+\appendix
+\section{Reproducing the exact certificates}
+For each of \(w=ABC,AAC\), or the thirty-letter word, start with the
+homogeneous matrix \(M=I_3\) and an empty row list. For each cyclically
+consecutive triple of side labels \(i,j,k\), save row 1 of \(M\), then
+perform the update
+\[
+ M\leftarrow
+ \begin{pmatrix}0&1&0\\ m&0&c\\0&0&1\end{pmatrix} M,\quad
+ m=\frac{[d_i,d_j]}{[d_k,d_j]},\qquad
+ c=\frac{[P_i-P_k,d_j]}{[d_k,d_j]} .
+\]
+Write \(M=\left(\begin{smallmatrix}D&e\\0&1\end{smallmatrix}\right)\);
+solve \((I_2-D)p=e\). The saved rows on \((p,1)\) are the exact side parameters.
+For the sign test, reduce each slack after the indicated substitution to
+\(N/Q\), expanding both polynomials. Up to a common sign, each coefficient
+is nonnegative and neither polynomial is zero; for the exterior test neither
+specialization at \(v=0\) is zero. Since \(u>0\), this proves strict
+positivity, not just a finite grid check. The same procedure enumerates all
+closed side walks through length nine directly from the graph and verifies
+the smaller-period exclusions in each region.
+
+The companion \texttt{verify.py} implements this recurrence in rational
+arithmetic in SymPy. It includes negative controls: the two adjacent winners
+are rejected at \((2,3)\), the decagon in the known Quad has multipliers
+\((-1,-1)\), and the thirty-cycle reaches a vertex at \(a=3\). Independent
+review calculations also used simultaneous cyclic linear systems instead of
+the homogeneous return product. Code results are reproducibility checks,
+not a Lean formalization.
+
+\paragraph{Contributions and review.} Jaime Nistal directed the work.
+AI assisted with the mathematics, the manuscript and computation. Three
+separate AI review passes examined the core results, including the strict
+endpoint cases and comparisons with the cited literature. These are not
+human peer review, and no claim of absolute priority is made.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AT} P. Albers and S. Tabachnikov,
+\emph{Introducing symplectic billiards}, Advances in Mathematics 333 (2018),
+822--867. \href{https://arxiv.org/abs/1708.07395}{arXiv:1708.07395} (2017),
+\S3.2, Theorems 8--9 and Remark 3.2.
+\bibitem{ABSST} P. Albers, G. Banhatti, F. Sadlo, R. Schwartz and S. Tabachnikov,
+\emph{Polygonal symplectic billiards}, Journal of Experimental Mathematics
+(2025), \href{https://doi.org/10.56994/JXM.001.001.001}{doi:10.56994/JXM.001.001.001};
+\href{https://arxiv.org/abs/1912.09404}{arXiv:1912.09404} (2019), \S3.
+\bibitem{Friend} R. Friend, \emph{Symplectic billiards}, Schreyer Honors
+College, Pennsylvania State University (2019), \S\S3.2--3.3, 4.3.
+\href{https://raymondtana.github.io/my_assets/documents/Undergraduate_Thesis.pdf}{Author's thesis PDF}.
+\bibitem{ALW} P. Albers, F. Lander and J. M. Westermann,
+\emph{Symplectic billiards for pairs of polygons},
+\href{https://arxiv.org/html/2402.12244v2}{arXiv:2402.12244v2}
+(2024; revised 2026), \S\S2--4.
+\end{thebibliography}
+\end{document}

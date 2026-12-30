@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black]{hyperref}
+\hypersetup{pdftitle={All orbit periods of symplectic billiards in a golden quadrilateral},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\pp}{\varphi}
+\title{All orbit periods of symplectic billiards in a golden quadrilateral}
+\author{Jaime Nistal\\[-1pt]\small Conjecture Lab}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit a convex quadrilateral with four distinct side directions that is not affinely equivalent to any rational-vertex polygon, yet every nonsingular symplectic billiard trajectory is periodic. In each orientation its phase space consists of five cycles of open rectangles. The five tile-center orbits have least periods \(3,9,39,59,98\); all other nonsingular trajectories have least periods \(12,36,156,196,236\). We give five exact seed rectangles whose 208 images account for the entire nonsingular phase space, including an explicit check that every omitted edge leads to a vertex. The order of the billiard map is \(1{,}352{,}988\).
+\end{abstract}
+\section{A fully periodic single table}
+In a convex polygon the symplectic billiard rule sends a pair of boundary points \((x,y)\) to \((y,z)\): the line through \(x\) parallel to the side of \(y\) meets the boundary again at \(z\). An impact at a vertex is singular; we consider two-sided orbits for which all impacts lie in open edges and consecutive edge directions are not parallel. Period means period of the ordered pair in the single polygon, without doubling an odd period.
+\begin{theorem}\label{t}
+Let \(Q\) have cyclically ordered vertices
+\[
+ (0,0),\qquad (1,0),\qquad (2,2+\sqrt5),\qquad (0,1).
+\]
+Its symplectic billiard is fully periodic. In each orientation there is exactly one center orbit of each least period \(3,9,39,59,98\). The complementary regular set consists of punctured open rectangles with least periods \(12,36,156,196,236\), all realized. The least common exponent is \(1{,}352{,}988\).
+\end{theorem}
+The third vertex cannot be normalized away: an affine map taking three noncollinear rational points to \((0,0),(1,0),(0,1)\) has rational coefficients. If \(Q\) were an affine image of a rational-vertex table, the fourth point would therefore have rational coordinates, a contradiction. No assertion about rational multiples of \(\pi\) is intended.
+
+The symplectic reflection law and examples with parallel edges are due to Albers and Tabachnikov~\cite{AT}. The finite tiling of the distinct, rational \emph{Quad} by Albers et al.~\cite[Theorem~3.1]{ABSST} is the direct precedent; our verifier recovers its periods as a control. Albers, Lander and Westermann studied full periodicity and itinerary tiles more generally~\cite[\S\S3--4]{ALW}. Our result concerns this particular nonparallel affine type, not a classification of quadrilaterals or a priority claim for irrational polygons.
+\newpage
+\section{Five rectangles and their first returns}
+Number the vertices \(v_0,\dots,v_3\) as in Theorem~\ref{t} and put \(e_i=v_{i+1}-v_i\) (subscripts modulo four). Write \(D_{ij}=\det(e_i,e_j)\). Chart \(ij\) denotes the ordered pair \((v_i+s e_i,v_j+t e_j)\) with \(0<s,t<1\). Work on the positive phase \(D_{ij}>0\); its six charts are \(01,12,20,23,30,31\). For any candidate next edge \(k\) with \(D_{jk}>0\), the next parameter is
+\begin{equation}\label{eq}
+ z=f_{ijk}(s)=
+ \frac{\det(v_i-v_k,e_j)+sD_{ij}}{D_{kj}},\qquad
+ F(ij,s,t)=(jk,t,z).
+\end{equation}
+Indeed, \(\det(v_i+s e_i-v_k-z e_k,e_j)=0\). A line meeting the interior of a convex polygon crosses its two boundary edges in opposite transverse directions; thus \(D_{kj}<0\), and positivity is preserved. Exactly one other open edge has \(0<z<1\) unless the endpoint is a vertex. Reversal \(R(x,y)=(y,x)\) exchanges signs, with \(RFR=F^{-1}\). The invariant area density in chart \(ij\) is \(D_{ij}\,ds\,dt\) since the Jacobian has determinant \(-D_{ij}/D_{kj}\). The total positive area is \(\sum_{D_{ij}>0}D_{ij}=10+3\sqrt5\).
+
+Let \(\pp=(1+\sqrt5)/2\), and abbreviate
+\[
+ a=2-\pp,\quad b=\pp-1,\quad c=2\pp-3,\quad
+ d=5-3\pp,\quad e=5\pp-8 .
+\]
+Each seed below is \(I\times J\) in chart \(01\). Iteration of \eqref{eq} carries it through \(m\) rectangles before its first setwise return. The first pointwise identity is at \(n\). The last four columns give times \(h\) at which each original face, continued via the open rectangle's affine branch, has a coordinate equal to zero or one in the chart reached after \(h\) steps.
+\begin{center}
+\begin{tabular}{ccrr|rrrr}
+\toprule
+\(I\)&\(J\)&\(m\)&\(n\)&\(s_-\)&\(s_+\)&\(t_-\)&\(t_+\)\\
+\midrule
+\((0,a)\)&\((a,b)\)&3&12&0&5&8&2\\
+\((a,1)\)&\((c,a)\)&9&36&5&0&14&6\\
+\((0,d)\)&\((e,d)\)&39&156&0&57&96&18\\
+\((0,d)\)&\((0,e)\)&98&196&0&57&0&96\\
+\((d,a)\)&\((0,e)\)&59&236&57&5&0&116\\
+\bottomrule
+\end{tabular}
+\end{center}
+A witness at time zero is a polygon vertex already. Otherwise it certifies a singularity by that time, not necessarily the first singular time for every point of the face.
+\begin{lemma}\label{boxes}
+The five forward cycles listed above have disjoint interiors. The closures of their \(208\) rectangles cover the closures of all six charts; every omitted face is singular.
+\end{lemma}
+\begin{proof}
+The following page gives the counts, and Section~\ref{verify} specifies an exact reproducible finite verification. In each chart the finite union of the closed rectangles has full unit coordinate area. Its complement, if nonempty, would be relatively open in the unit square and have positive area. Thus the complement of the \emph{open} rectangles is contained in their faces. On a face either the limiting side itinerary already hits a vertex or, by uniqueness of the other endpoint on every open side, the affine formulas agree with the true orbit up to the listed vertex witness. An image rectangle is in the same cyclic itinerary, so shifting the witness time by the pointwise return period gives a forward witness for its face as well. This excludes every missing edge and corner, not merely almost every point.
+\end{proof}
+\newpage
+\section{The complete spectrum}
+\begin{center}
+\includegraphics[width=.79\linewidth]{charts.pdf}\\[-2pt]
+\small The six positive charts; each square is \((0,1)^2\) in its own edge coordinates. Colors indicate the ordinary periods, not the periods at the centers. Thin strips count as separate tiles; boundaries are singular, not orbits of extra periods.
+\end{center}
+The exact count in each chart is as follows. Columns are grouped by pointwise return \(n\), not by the number of times a point revisits its edge pair:
+\begin{center}
+\begin{tabular}{c|rrrrr|r}
+\toprule
+chart & 12&36&156&196&236&total\\
+\midrule
+01&1&2&10&25&15&53\\
+12&1&3&12&30&18&64\\
+20&1&2&7&17&10&37\\
+23&0&1&5&13&8&27\\
+30&0&0&3&8&5&16\\
+31&0&1&2&5&3&11\\
+\midrule
+all&3&9&39&98&59&208\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}[Proof of Theorem~\ref{t}]
+By Lemma~\ref{boxes}, a return to the same point must first return it to its original rectangle. Hence its period is a multiple of \(m\). In unit-square coordinates on the seed, \(F^m\) is an orientation-preserving affine self-map carrying coordinate axes to coordinate axes, with positive Jacobian by \eqref{eq}. For odd \(m\) it exchanges their directions; it is one of the two quarter-turns. Its square is central inversion, whose sole fixed point is the center. All noncenter points then have least period \(4m\). For even \(m=98\) the axes are preserved individually: the map is either the identity or central inversion; the identity is excluded by the first pointwise return \(196\). The center gives one orbit around each tile cycle, not one orbit per tile. The common exponent is \(\mathrm{lcm}(12,36,156,196,236)=1{,}352{,}988\), minimal because every listed ordinary period occurs. Reversal gives the same conclusion on the negative phase.
+\end{proof}
+The distinguished centers are isolated in the fixed set of their \emph{own} least-period iterate, not isolated from periodic trajectories. Every nearby point inside the tile is periodic.
+\newpage
+\section{Reproducing the certificate}\label{verify}
+All field operations for the proof lie in \(\mathbb Q(\sqrt5)\); only the illustration uses floating point. We describe the finite checks to make the large period and the boundary argument reproducible without an orbit search.
+\begin{enumerate}
+\item Keep a box as \(ij; (u_0,u_1),(v_0,v_1)\), retaining the endpoint \emph{labels} even when their order reverses. For each seed, choose \(k\) by evaluating the other endpoint at \((u_0+u_1)/2\). Compute \(w_\ell=f_{ijk}(u_\ell)\) for \(\ell=0,1\); check both are in \([0,1]\) and distinct. Linearity and convexity certify that this whole open interval has branch \(k\). Return the labeled box \(jk;(v_0,v_1),(w_0,w_1)\).
+\item Store the setwise box key (chart and both sorted intervals) until the first repetition. Require the repeated key to be the original one; its repetition time is \(m\). Record the first even step at which \emph{both} ordered endpoint pairs and the chart are original: this is \(n\). Odd steps exchange coordinates and cannot act identically on an open rectangle. At time \(h\), a zero or one on endpoint \(e\) of coordinate \(p\in\{0,1\}\) witnesses original face \(((p+h)\bmod 2,e)\).
+\item Compare all box pairs within a chart by testing strict intersection on both coordinates. Require no such intersection, and sum the exact width times height to one in each chart. For integer triples \((A,B,C)\) representing \((A+B\sqrt5)/C\), \(C>0\), sign comparisons use the signs of \(A,B\) and, when they disagree, the comparison of \(A^2\) with \(5B^2\).
+\end{enumerate}
+The accompanying \texttt{verify\_seeds.py} performs these checks using heights perpendicular to the current side. A second implementation, \texttt{verify\_split.py}, starts instead from the six complete unit squares, partitions at every preimage of a vertex, and retires a branch only on an affine identity return to the starting chart. It visits \(26{,}497\) boxes counting internal nodes, obtains the same 208 terminal rectangles and multiplicities, and checks both sides of each interior cut hit a vertex. This provides a second way to rule out unexamined regular faces.
+
+For the rational reference table \(v_2=(3,4)\) the first verifier reconstructs its seeds from interior points and finds \(9,10,20,36\), as in~\cite{ABSST}. With \(v_2=(2,2+\sqrt5+1/1000)\), the state \(01;(1/53,1/31)\) has no return through 236 iterates. This tests that the computation is shape-specific, not that the perturbed table is aperiodic.
+
+\paragraph{Disclosure.} This preprint was prepared with AI assistance, including independent AI proof checks. Two exact-arithmetic verifiers accompany it. Neither human peer review nor proof-assistant verification is claimed.
+\begin{thebibliography}{3}\small
+\bibitem{AT} P.~Albers and S.~Tabachnikov, Introducing symplectic billiards, \emph{Adv. Math.} \textbf{333} (2018), 822--867. \href{https://doi.org/10.1016/j.aim.2018.05.037}{doi:10.1016/j.aim.2018.05.037}.
+\bibitem{ABSST} P.~Albers, G.~Banhatti, F.~Sadlo, R.~Schwartz and S.~Tabachnikov, Polygonal symplectic billiards, \href{https://arxiv.org/abs/1912.09404}{arXiv:1912.09404}, Theorem~3.1; \href{https://doi.org/10.56994/JXM.001.001.001}{published version}.
+\bibitem{ALW} P.~Albers, F.~Lander and J.~M.~Westermann, Symplectic billiards for pairs of polygons, \href{https://arxiv.org/abs/2402.12244v2}{arXiv:2402.12244v2}, \S\S3--4.
+\end{thebibliography}
+\end{document}
