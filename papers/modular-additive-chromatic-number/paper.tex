@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Modular additive chromatic number is unbounded on connected bipartite graphs}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a graph and $H$ a finite abelian group. An $H$-additive coloring labels vertices by elements of $H$ so that open-neighborhood sums differ across every edge. For each integer $K\ge2$ we construct a single connected bipartite graph admitting no such coloring for any group of order at most $K$. This resolves negatively the boundedness questions of Okamoto, Salehi and Zhang (2010), subsequently repeated in the modular coloring literature, and refutes the proposed bound $\chi(G)+1$ for group additive coloring. A bridge to an odd cycle gives an arbitrarily large separation even with $\omega(G)=2<\chi(G)=3$. The construction uses only a zero-sum pigeonhole lemma and a bipartite incidence graph. It concerns modular and group additive colorings, not additive colorings with positive integer labels and integer sums.
+\end{abstract}
+
+\section{Problem and result}
+
+All graphs here are finite and simple; the constructed graphs have no isolated vertices. For a finite abelian group $H$ written additively, an $H$-additive coloring is a map $f:V(G)\to H$ such that
+\[
+s_f(u):=\sum_{v\in N_G(u)}f(v)\ne s_f(w)\quad\text{whenever }uw\in E(G).
+\]
+The modular chromatic number $mc(G)$ is the least integer $k\ge2$ for which $H=\mathbb Z/k\mathbb Z$ works. Write $\chi^+(G)$ for the least order of a finite abelian group that works. Both minima exist: label distinct vertices by distinct powers of two and choose a cyclic modulus larger than all neighborhood sums. Adjacent vertices have different open neighborhoods, since each belongs to the other neighborhood but not its own. In binary encoding these sums are different. In particular,
+\[
+\chi(G)\le\chi^+(G)\le mc(G).
+\]
+
+Okamoto, Salehi and Zhang \cite[Problems 5.5--5.7]{OSZ} asked whether there is an absolute upper bound on $mc$ for bipartite graphs, whether some graph has $\omega<\chi<mc$, whether a gap of at least two above $\chi$ is possible, and whether $mc$ is bounded as a function of $\chi$. Andrews, Lumduanhom and Zhang \cite[Problems 2.6--2.8]{ALZ} reiterated these questions. The group-order generalization was posed by \.{Z}elazny \cite[Conjectures 1.7--1.8 and Questions 4.1, 4.3, 4.5]{Zelazny}, and was discussed in Grytczuk's 2012 seminar \cite{GrytczukSeminar}. Bartnicki et al. \cite[Section 6, Conjecture 2]{CGKKZ} conjectured that every graph admits an additive coloring modulo $\chi(G)+1$. Their Theorem 7 gives examples showing that order $\chi(G)$ need not suffice, but does not give unbounded modular chromatic number at fixed ordinary chromatic number.
+
+\begin{theorem}
+For every integer $K\ge2$ there is a connected bipartite graph $G_K$ such that, for every finite abelian group $H$ with $|H|\le K$, there is no $H$-additive coloring of $G_K$. Thus $\chi^+(G_K)>K$ and $mc(G_K)>K$, while $\omega(G_K)=\chi(G_K)=2$.
+\end{theorem}
+
+\section{A zero-sum position lemma}
+\begin{lemma}
+Let $H$ have order $h$, and let $(x_1,\ldots,x_n)$ be a sequence in $H$. Call an index good if it is in a nonempty set $I\subseteq[n]$ with $|I|\le h$ and $\sum_{i\in I}x_i=0$. At most $h-1$ indices are not good.
+\end{lemma}
+\begin{proof}
+If $h$ indices were not good, list these indices in any order. The $h+1$ partial sums of their entries, including the empty sum, take values in $H$, so two agree. The intervening nonempty consecutive block of indices has length at most $h$ and sum zero. Its indices were assumed not good, a contradiction.
+\end{proof}
+The argument works even if group elements repeat; the sets are of positions, not of distinct group elements.
+
+\section{The incidence construction}
+
+For $K\ge2$ and $n\ge2K-1$, put
+\[
+\mathcal S=\{T\subseteq[n]:1\le |T|\le K\}.
+\]
+Define $G(n,K)$ on two disjoint vertex sets
+\[
+\{L(i,T):i\in[n],\ T\in\mathcal S\},\qquad
+\{R(S,j):j\in[n],\ S\in\mathcal S\},
+\]
+with an edge exactly when
+\[
+L(i,T)R(S,j)\in E(G(n,K))\quad\Longleftrightarrow\quad i\in S,\ j\in T.
+\]
+There are no other edges. This graph has
+\[
+2n\sum_{t=1}^K\binom nt\quad\text{vertices},\qquad
+n^2\left(\sum_{t=0}^{K-1}\binom{n-1}{t}\right)^2\quad\text{edges}.
+\]
+Indeed, for each cell $(i,j)$ there are exactly $\sum_{t=0}^{K-1}\binom{n-1}{t}$ choices each of $S\ni i$ and $T\ni j$, and each edge has a unique cell $(i,j)$.
+
+The graph is connected. Each cell has the edge $L(i,\{j\})R(\{i\},j)$. Along a fixed row $i$, two such cells are connected using the vertex $L(i,\{j,j'\})$ between their two right singleton vertices. Along a fixed column $j$, two cells are connected using $R(\{i,i'\},j)$ between their left singleton vertices. These two-element subsets are allowed since $K\ge2$, and the cell grid is connected. Every left vertex has a right singleton neighbor (choose $j\in T$), and every right vertex has a left singleton neighbor (choose $i\in S$). The bipartite graph contains edges, so its chromatic and clique numbers are two.
+
+Now let $f$ be any labeling by a finite abelian group $H$ of order $h\le K$, and put
+\[
+A_{ij}=\sum_{S\in\mathcal S:\,i\in S}f(R(S,j)),\qquad
+B_{ij}=\sum_{T\in\mathcal S:\,j\in T}f(L(i,T)).
+\]
+The two neighborhood sums are exactly
+\[
+s_f(L(i,T))=\sum_{j\in T}A_{ij},\qquad
+s_f(R(S,j))=\sum_{i\in S}B_{ij}.
+\]
+Apply the lemma to each $A$-row and each $B$-column. At most $n(h-1)$ cells are not good in their $A$-row and at most $n(h-1)$ are not good in their $B$-column. Thus at least
+\[
+n^2-2n(h-1)=n(n-2h+2)>0
+\]
+cells are good in both, since $n\ge2K-1$ and $h\le K$.
+
+For such a cell $(i,j)$, choose nonempty sets $T$ in its row and $S$ in its column containing $j$ and $i$ respectively, with sizes at most $h$, such that the two corresponding sums are zero. Since $h\le K$, the vertices $L(i,T)$ and $R(S,j)$ exist. They are adjacent, and both of their neighborhood sums are zero. Hence $f$ is not an $H$-additive coloring. This works for every $H$ of order at most $K$ on the same graph. Taking $n=2K-1$ proves the theorem.
+
+\begin{corollary}
+There is a connected bipartite graph with 250 vertices and 3025 edges that has no additive coloring modulo three. Neither $mc(G)$ nor $\chi^+(G)$ is bounded by a function of $\chi(G)$.
+\end{corollary}
+\begin{proof}
+Take $K=3$ and $n=5$; the vertex and edge counts above give $2\cdot5(5+10+10)=250$ and $25(1+4+6)^2=3025$. Varying $K$ proves the unboundedness statements.
+\end{proof}
+
+\section{Separation from both ordinary clique and chromatic numbers}
+
+\begin{corollary}
+For every $K\ge3$ there is a connected graph with $\omega(G)=2$, $\chi(G)=3$, and $\chi^+(G)>K$ (in particular $mc(G)>K$).
+\end{corollary}
+\begin{proof}
+Take $G(2K+1,K)$ and attach a fresh $5$-cycle by a single bridge from one core vertex to one cycle vertex. The resulting graph is connected and triangle-free and has chromatic number three. For every labeling by $H$ of order $h\le K$, restrict the labels to the core. The proof of the theorem provides at least $n(n-2h+2)\ge3n$ doubly-good cells of the core. From each cell choose one conflicting edge in the core. Edges chosen from different cells are distinct. If the bridge endpoint in the core is left vertex $L(i_0,T_0)$, only cells in row $i_0$ can have a chosen edge incident to it; at most $n$ such cells exist. For a right endpoint the same statement holds with a column. There is therefore a conflicting edge not incident to the bridge. Its endpoint neighborhood sums are unchanged in the whole graph. This prevents an additive coloring by $H$, proving the claim.
+\end{proof}
+
+\section{Scope and attribution}
+
+The graph $G_K$ also excludes every common group order $K$ as a universal order for all bipartite graphs, even when the group of that order is allowed to depend on the input bipartite graph. This addresses the uniform quantification in \cite[Question 4.5]{Zelazny}; it is not a statement that a single fixed finite graph excludes infinitely many group orders. The graph is not claimed to be planar. In particular the planar problems in these sources and the original ordinary integer-label additive-coloring problem are not addressed here. In particular, Shitov \cite[Theorem 1]{Shitov} (26 September 2026) previously gave a bipartite graph on 13,134 vertices with no integer additive coloring using labels $1,2$ and ordinary sums, refuting $\eta(G)\le\chi(G)$. That result in particular excludes cyclic order two on its graph, but does not state the unbounded group-order theorem proved here. Neither the recent local modular constraint results (which impose proper labels and prescribed or nonzero neighborhood sums) nor the bounded-family modular coloring results are the same condition. No earlier matching unboundedness theorem was found in the accessible source and repository searches, but absolute priority is not asserted. Nor do we optimize graph size, the least modular number of a specific example, or its degree. Our construction answers the boundedness questions via a uniform obstruction, with all assertions about finite abelian groups interpreted in open-neighborhood sums.
+
+\paragraph{Verification and AI contribution.}
+Jaime Nistal is the sole human author and intended publisher. Asri, using OpenAI GPT-6.2 Astra Ultra in the research workflow, assisted with proof development, drafting and diagnostics; separate independent AI agents performed adversarial checks, and Codex assisted release work. The proof is analytic. No human peer review, formal proof verification or Lean certification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{OSZ}
+F. Okamoto, E. Salehi and P. Zhang,
+A checkerboard problem and modular colorings of graphs.
+\emph{Bulletin of the Institute of Combinatorics and its Applications} 58 (2010), 29--47.
+\href{https://salehi.faculty.unlv.edu/MC1.pdf}{Author-hosted manuscript}, Problems 5.5--5.7, manuscript final page.
+
+\bibitem{ALZ}
+E. Andrews, C. Lumduanhom and P. Zhang,
+From combinatorial problems to graph colorings.
+\emph{Journal of Combinatorial Mathematics and Combinatorial Computing} 90 (2014), 75--95 (publisher online archive lists 28 February 2015).
+\href{https://combinatorialpress.com/article/jcmcc/Volume%20090/vol-090-paper%206.pdf}{Publisher PDF}, pp. 80--81, Problems 2.6--2.8.
+
+\bibitem{Zelazny}
+W. \.{Z}elazny,
+Additive colourings of graphs.
+PhD thesis, Krak\'ow, 2012.
+\href{https://ruj.uj.edu.pl/server/api/core/bitstreams/3e4be9cd-d32c-4c52-b50a-1186e1f0040b/content}{University repository thesis}, Conjectures 1.7--1.8, Questions 4.3 and 4.5.
+
+\bibitem{GrytczukSeminar}
+J. Grytczuk, Additive coloring of graphs,
+UPC Combinatorics and Graph Theory seminar, 8 November 2012.
+\href{https://www.combgraph.upc.edu/en/Courses%20and%20seminars/seminar-2012-2013}{Seminar listing}.
+
+\bibitem{CGKKZ}
+T. Bartnicki, B. Bosek, S. Czerwi\'nski, J. Grytczuk, G. Matecki and W. \.{Z}elazny,
+Additive coloring of planar graphs.
+\emph{Graphs and Combinatorics} 30 (2014), 1087--1098, online 18 June 2013.
+\href{https://doi.org/10.1007/s00373-013-1331-y}{DOI:10.1007/s00373-013-1331-y}; preprint \href{https://arxiv.org/abs/1202.0667v1}{arXiv:1202.0667v1} (3 February 2012), Conjecture 13.
+
+\bibitem{Shitov}
+Y. Shitov, Demolishing the additive coloring conjecture with GPT-6 Astra.
+Preprint, 26 September 2026, \href{https://doi.org/10.13140/RG.2.2.18363.17449}{DOI:10.13140/RG.2.2.18363.17449}.
+\end{thebibliography}
+\end{document}

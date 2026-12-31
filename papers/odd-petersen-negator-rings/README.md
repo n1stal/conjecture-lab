@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13793](https://aixiv.online/abs/2612.13793)
 
 **Result.** For each odd k ≥ 5 the ring of k Petersen negators gives a nontrivial edge-chromatic 3-critical graph on 7k vertices with exactly k vertices of degree two. It cannot arise by vertex blowup, Hajós join or Meredith-type extension from smaller 3-critical graphs. The first example has 35 vertices and five degree-two vertices. The conjecture requires three.
 

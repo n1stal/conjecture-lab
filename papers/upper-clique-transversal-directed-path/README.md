@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13797](https://aixiv.online/abs/2612.13797)
 
 **Result.** Deciding whether a directed path graph has an inclusion-minimal transversal of its maximal cliques of size at least k is NP-complete. This holds even with a supplied representation by directed paths of at most two edges on a star with every arm subdivided once. The reduction gives the exact optimum as the number of source vertices plus the largest number of edges in a spanning star forest.
 

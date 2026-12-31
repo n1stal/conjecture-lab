@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+\title{The Linear Bound for One-Close Sperner Families over a Fixed Alphabet}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nagy and Patk\'os conjectured that every $\{1\}$-close Sperner family of words of length $n$ over a fixed alphabet of size $q$ has cardinality $O_q(n)$. We prove this for all $q$ by extracting a constant fraction of the family on which directed comparison counts equal one above the diagonal in weight order, and applying a rank bound. This establishes the order of growth, matching the known linear lower bound.
+\end{abstract}
+\section{Introduction}
+Let $n\ge1$, let $q\ge2$, and write $Q=\{0,1,\ldots,q-1\}$. Define $D(a,b)=|\{i\in[n]:a_i>b_i\}|$ for $a,b\in Q^n$.
+A family $\A\subseteq Q^n$ is called $\{1\}$-close Sperner if
+\begin{equation}\label{eq:close}
+ \min\{D(a,b),D(b,a)\}=1\qquad(a,b\in\A,\ a\ne b).
+\end{equation}
+This is the definition of Nagy and Patk\'os \cite{np} and implies that $\A$ is an antichain in coordinatewise order.
+The first two arXiv versions of \cite{np} posed the general extremal question and gave an upper bound of order $n^{2(q-1)}$. Version~3, dated 8 April 2020, improved the bound to $O_q(n^{q-1})$ and ended with the conjecture that a constant $C_q$ exists with $|\A|\le C_qn$ for every such family. The conjecture also appears in the 2021 journal version. Nagy reiterated the gap in the 14th Eml\'ekt\'abla Workshop (13--18 August 2023), in \emph{1-close Sperner sequences}, p.~14 of the booklet \cite{workshop}. We prove the conjecture in full.
+\begin{theorem}\label{thm:main}
+For every $q\ge2$, a $\{1\}$-close Sperner family $\A\subseteq Q^n$ satisfies
+\[
+ |\A|\le h B_q((q-1)n+1),\quad h=\max\{1,q-2\},\quad
+ B_q=(q+1)^2[q(q-1)]^q.
+\]
+In particular $|\A|=O_q(n)$.
+\end{theorem}
+The order of growth is sharp for every fixed $q\ge2$. For $2\le i\le n$ and $1\le t\le q-1$, take a word with entries $q-t$ in coordinate~1 and $t$ in coordinate $i$, and zero elsewhere. These $(q-1)(n-1)$ words have the required property: words supported on the same pair of coordinates have opposite comparisons there; words with different nonfirst support coordinates compare in both directions there and can have at most one additional comparison at coordinate~1. This is the construction of Nagy and Patk\'os \cite{np}, with $q-t$ in place of the printed $q-t+1$ to keep every entry in $Q$. For $q=1$ the family has at most one word. We do not determine the sharp coefficient of $n$ or the exact finite extremal number.
+\section{Extracting directed comparison count one}
+Set $w(a)=\sum_{k=1}^n a_k$. We first handle equal-weight layers.
+\begin{lemma}\label{lem:layer}
+Every nonempty weight layer $\A_u=\{a\in\A:w(a)=u\}$ can be partitioned into at most $B_q$ subfamilies in each of which every distinct pair $a,b$ satisfies $D(a,b)=D(b,a)=1$.
+\end{lemma}
+\begin{proof}
+Fix an anchor $x\in\A_u$ and let $S(a)=\{i:a_i\ne x_i\}$ be the modification support of $a$. For $a\ne x$, the total magnitude of the positive changes from $x$ equals that of the negative changes, because $w(a)=w(x)$. By \eqref{eq:close}, one of these directions has exactly one changed coordinate, so its total magnitude is at most $q-1$. Since every nonzero change has integer magnitude at least one, the other direction has at most $q-1$ changed coordinates. Thus $|S(a)|\le q$ for every word, including the anchor with empty support.
+
+Partition $\A_u$ initially by the counts $(p,m)$ of positive and negative changes relative to $x$. There are at most $(q+1)^2$ possible pairs. We partition each such class recursively.
+
+At a nonempty recursion node all words have identical specified modified values on a fixed set $J\subseteq S(a)$, and their residual supports $S(a)\setminus J$ have common counts $p',m'$ of positive and negative modifications from $x$. Initially $J=\varnothing$ and $(p',m')=(p,m)$. Write $r=p'+m'\le q$.
+
+If $r\ge2$, no two residual supports may be disjoint. Indeed, the corresponding words agree on $J$, and disjoint residual supports imply $D(a,b)=p'+m'=r=D(b,a)$, contrary to \eqref{eq:close}. Fix one representative residual support $T$ of size $r$. Every residual support meets $T$, including the representative itself. Order $T$ arbitrarily and partition the node by the first coordinate $j$ in this intersection and the actual value $a_j\ne x_j$ at that coordinate. There are at most $r(q-1)\le q(q-1)$ children. In each nonempty child, adjoin $j$ to $J$ and record the common modified value; the residual counts are again common, because the sign of the fixed change is known. The residual support size decreases by one.
+
+At $r=0$ the node contains at most one word. If $r=1$, all words have one residual change of the same sign. Distinct words cannot use the same residual coordinate: their common total weight and identical specified values on $J$ would then force them to be identical. Two words with distinct residual coordinates differ in precisely those two positions, with one comparison in each direction since the sign of the residual changes is common.
+
+The recursion has depth at most $q$, branching at most $q(q-1)$, and therefore at most $[q(q-1)]^q$ leaves in each initial class. These leaves partition the class and have the asserted pairwise property. Accounting for the initial classes proves the lemma.
+\end{proof}
+\begin{lemma}\label{lem:ordered}
+There exists a subfamily $\A'=\{a^1,\ldots,a^s\}\subseteq\A$ of size $s\ge|\A|/(hB_q)$, ordered by nondecreasing weight, such that $D(a^i,a^j)=1$ whenever $i<j$.
+\end{lemma}
+\begin{proof}
+From each nonempty weight layer retain one largest part in Lemma~\ref{lem:layer}. This retains at least a $1/B_q$ fraction in each layer, and hence overall. Among the resulting words keep a largest class of weights modulo $h=\max\{1,q-2\}$. At least a $1/h$ fraction is retained. Let $\A'$ be the resulting family and order it as stated, arbitrarily within ties.
+
+For $i<j$ of equal weight, the retained layer part gives $D(a^i,a^j)=1$. Otherwise $w(a^j)-w(a^i)\ge h$. If $D(a^i,a^j)\ge2$, then \eqref{eq:close} forces $D(a^j,a^i)=1$. The difference of weights in that case is at most $(q-1)-2=q-3<h$: the single increasing coordinate contributes at most $q-1$, while each of at least two decreasing coordinates contributes at most $-1$. This contradiction, together with $D(a^i,a^j)\ge1$, establishes the assertion.
+\end{proof}
+\section{The rank bound}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The empty family satisfies the assertion trivially. Otherwise take $\A'$ as in Lemma~\ref{lem:ordered}. Over $\mathbb Q$, form the $s\times s$ matrix
+\[
+ M_{ij}=D(a^i,a^j)-1.
+\]
+All entries above the diagonal are zero, while every diagonal entry is $-1$. Consequently $\operatorname{rank}(M)=s$.
+
+For any $a,b\in Q^n$ we also have the identity
+\[
+ D(a,b)=\sum_{k=1}^n\sum_{t=1}^{q-1}
+       \ind[a_k=t]\ind[b_k<t].
+\]
+On the index set $\A'\times\A'$, each summand gives a matrix of rank at most one. The all-ones matrix also has rank at most one. Subadditivity of rank therefore yields
+\[
+ s=\operatorname{rank}(M)\le (q-1)n+1.
+\]
+Combining this inequality with $s\ge|\A|/(hB_q)$ proves the theorem.
+\end{proof}
+\section{Scope and related results}
+For $q=2$ the classical $\{1\}$-close Sperner problem is already known, with sharp bound $n$ \cite{np}. The distinct problems of binary $L$-close or $L$-differencing families, including modular restrictions on set-difference cardinalities, are treated by Xu and Yip \cite{xy}; the recent work of Ge, Xu and Zhao \cite{gxz} concerns the Frankl conjecture for binary $L$-differencing families. Neither a modulus in a set-difference problem nor a restriction imposed on both directed counts is the alphabet condition considered here.
+
+There is also a connection with forbidden configurations in multivalued matrices \cite{adls,es}. Viewing words as columns, the condition that the two directed counts cannot both exceed one forbids every two-column configuration with two strictly increasing and two strictly decreasing rows. The additional condition of pairwise incomparability excludes comparable columns even when they avoid these configurations. In particular, avoidance of the mixed four-row patterns alone does not imply a linear bound: the binary family of sets $[i]\setminus\{j\}$ for $1\le j\le i\le n$ has quadratic size and any pair has at most one difference in some direction. The cited works treat general multivalued configuration avoidance, rather than stating the conjecture settled here; this comparison does not exclude other reductions. Searches of public literature and proof repositories found no earlier resolution of the specific linear-growth conjecture; the available workshop solution list does not include 2026 entries and some repository endpoints were inaccessible, so this is not an assertion of exhaustive priority.
+
+\paragraph{Verification and AI contribution.}
+Jaime Nistal is the sole human author. Proof development and manuscript drafting were assisted by Asri using OpenAI GPT-6.2 Astra Ultra in the research workflow, with separate independent AI proof checks and Codex release work. The finite diagnostic scripts accompanying the manuscript supplement rather than replace the analytic proof. No human peer review, formal proof verification, or Lean certification is claimed.
+\begin{thebibliography}{9}
+\bibitem{np} D. T. Nagy and B. Patk\'os,
+On $L$-close Sperner systems,
+\emph{Graphs and Combinatorics} \textbf{37} (2021), 789--796.
+\href{https://doi.org/10.1007/s00373-021-02280-2}{doi:10.1007/s00373-021-02280-2};
+\href{https://arxiv.org/abs/1908.01744v3}{arXiv:1908.01744v3} (8 April 2020).
+\bibitem{workshop} D. T. Nagy,
+1-close Sperner sequences,
+14th Eml\'ekt\'abla Workshop, 13--18 August 2023,
+problem booklet, p.~14 (PDF p.~16).
+\href{https://users.renyi.hu/~emlektab/Eml\%C3\%A9kt\%C3\%A1bla14\%281\%29.pdf}{Workshop booklet};
+\url{https://www.renyi.hu/~emlektab/main_booklet.html} (official index).
+\bibitem{xy} Z. Xu and C. H. Yip,
+Sperner systems with restricted differences,
+\href{https://arxiv.org/abs/2210.02409v4}{arXiv:2210.02409v4} (3 July 2026).
+\bibitem{gxz} G. Ge, Z. Xu and X. Zhao,
+Largest Sperner families with restricted differences,
+\href{https://arxiv.org/abs/2607.22298v1}{arXiv:2607.22298v1} (24 July 2026).
+\bibitem{adls} R. P. Anstee, J. Dawson, L. Lu and A. Sali,
+Multivalued matrices and forbidden configurations,
+\href{https://arxiv.org/abs/1710.00374}{arXiv:1710.00374} (published 2023).
+\bibitem{es} T. Dillon and A. Sali,
+Exponential multivalued forbidden configurations,
+\href{https://arxiv.org/abs/2006.16305}{arXiv:2006.16305}.
+\end{thebibliography}
+\end{document}
