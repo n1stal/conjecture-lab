@@ -1,19 +1,28 @@
-# Diameter six is sharp for domination-root density in trees
+# Diameter six is sharp for domination-root density in trees: an alternative proof
+
+Jaime Nistal · 29 December 2026, revised 31 December 2026 · Graph theory
 
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
 
-**Result.** The complex roots are dense in the plane and the actual real roots are dense in the nonpositive ray. Diameter six is the least fixed diameter that suffices for either assertion.
+**Priority correction · 31 December 2026.** The [sniper repository](https://github.com/FlareZ123/sniper/blob/049a73740d7b1130b13aec44d9dc3971b4f6ce43/problems/tree-domination-root-density/im-results/diameter-six-density-agent36.md) answered this question on 30 November 2026. It proves that the real domination roots of trees of diameter at most six are dense in the nonpositive real axis and that diameter five is not enough. A [companion note](https://github.com/FlareZ123/sniper/blob/32e48a820769ffe17bb6515836c0b0fddaab2a69/problems/tree-domination-root-density/im-results/complex-diameter-six-agent36.md) of the same day proves density of the complex roots in the plane. We missed this work in our 29 December edition.
 
-**Original question.** [Beaton–Brown, §3 ordinary domination roots of trees](https://doi.org/10.55016/ojs/cdm.v16i3.72075).
+**Result.** This is a second proof. It uses the same rooted states and largely the same method. The real case below −1 is argued differently. Its one addition is density for each exact diameter d > 6. A [third sniper note](https://github.com/FlareZ123/sniper/blob/bdfd7eb0482949e62de08469498bb78d6f9915a9/problems/tree-domination-root-density/im-results/sharp-small-diameter-spectrum-agent36.md) of 30 November already gives the sharp zero-free radius, 0.1167…, at diameter five.
 
-**Prior work and scope.** The known statements for arbitrary graphs or for related domination polynomials do not give this tree result. The exclusion at diameter at most five gives a certified punctured gap, not its sharp radius. The dated bibliography and comparisons in the manuscript delimit the claim; no assertion of absolute priority is made.
+**Original question.** [Beaton and Brown, §3, ordinary domination roots of trees](https://doi.org/10.55016/ojs/cdm.v16i3.72075).
 
-**Review and reproducibility.** Independent AI review checked the completed mathematical argument and its scope. Jaime Nistal directed the work; AI assisted with proof development, drafting and review. This preprint is not human peer-reviewed or Lean-formalized.
+**Version history.** This edition supersedes the [original preprint and sources](https://github.com/n1stal/conjecture-lab/tree/952d9f2dd66339675d3fd61f993eb0f433c37b0b/papers/ordinary-domination-root-density).
 
-Included reproducibility code: [`verify.py`](verify.py). Finite controls are not claims of formal verification; see the manuscript and script headers for exact scope and dependencies.
+**Review.** Independent AI reviewers checked the complete argument of the first edition and its scope. Claude Code (Claude Opus 5.6) compared this edition with the cited sources. The changes from the first edition are the title, the credits and the comparison with earlier work. The theorem and its proof are unchanged. An independent AI reader then compared the new credits with the cited sources, and we corrected the errors it found. The released TeX source has SHA-256 `6c6bc3fb9570c95ff5099d7fb293d89bad52063f9f20767a692ad059f410ec23`.
 
-Rebuild the manuscript in this directory (run twice):
+**Disclosure.** This is an AI-authored preprint. AI systems developed the argument and drafted the manuscript under Jaime Nistal’s direction. Claude Code (Claude Opus 5.6) prepared this edition. There has been no human peer review or Lean formalization. We make no priority claim for the theorem.
+
+## Reproduction
+
+The PDF was built with Tectonic 0.17.0. The finite checks in `verify.py` supplement the proof.
 
 ```sh
-pdflatex -halt-on-error -interaction=nonstopmode paper.tex
+set -eu
+shasum -a 256 -c SHA256SUMS
+mkdir -p build
+SOURCE_DATE_EPOCH=1798718400 tectonic --untrusted --outdir build paper.tex
 ```

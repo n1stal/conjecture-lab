@@ -6,7 +6,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \newcommand{\idp}{p_{\mathrm{ID}}}
-\title{Optimal vertex-separating and identifying path systems are NP-complete}
+\title{Optimal vertex-separating and identifying path systems are NP-complete: an alternative proof}
 \author{Jaime Nistal}
 \date{31 December 2026}
 \begin{document}
@@ -17,11 +17,14 @@ that each pair of distinct vertices is distinguished by membership in
 at least one path. For a graph on \(n\) vertices, the information bound
 is \(\ceil{\log_2 n}\). If coverage of every vertex is also required,
 the corresponding identifying path cover has lower bound
-\(\ceil{\log_2(n+1)}\). We prove that deciding attainment of either
-bound is NP-complete, even for connected chordal graphs formed from two
-split graphs joined by a single bridge. This resolves Conjecture~1 of
-Biniaz et al.\ (2025) and the general minimum identifying path cover
-complexity question of Foucaud and Kov\v{s}e (2013). The reduction from
+\(\ceil{\log_2(n+1)}\). Deciding attainment of either bound is
+NP-complete. This was proved on 1 December 2026 in the \emph{sniper}
+repository~\cite{sniper}, for strongly chordal graphs of diameter two,
+and it resolves Conjecture~1 of Biniaz et al.\ (2025) and the general
+minimum identifying path cover complexity question of Foucaud and
+Kov\v{s}e (2013). We give an alternative proof for another graph class,
+connected chordal graphs formed from two split graphs joined by a single
+bridge. The reduction from
 bipartite Hamilton circuit uses a padded split graph and an alternating
 Hamilton cycle of the Boolean lattice. The latter is a recent theorem
 of Dong and Mao (2026); we give a short adaptation of their construction
@@ -55,7 +58,7 @@ Theorem~2. Their Construction~7 and Theorem~8 already describe equality
 through realizability of binary-signature supports by paths, and
 Theorem~5 gives a general upper bound for connected graphs. Our use
 of saturated signatures and exact coordinate counts builds on these
-observations; the new step is the hardness reduction.
+observations; the main step is the hardness reduction.
 
 Biniaz, Bose, De Carufel, Maheshwari, Miraftab, Odak, Smid, Smorodinsky
 and Yuditsky study \(f\) and its tree-system analogue in
@@ -68,6 +71,16 @@ Foucaud and Kov\v{s}e introduced identifying path covers in
 \cite{foucaud}. They prove APX-completeness (Theorem~22) for every fixed vertex count per
 path of at least three, but leave the unrestricted minimum identifying path
 cover problem (MIN-IDPC) open in Section~5.
+
+\paragraph{Priority correction.} The first edition of this paper missed
+an earlier solution~\cite{sniper}, committed on 1 December 2026. It
+proves both parts of the theorem below on strongly chordal graphs of
+diameter two with a universal vertex, where the optimum is one of two
+consecutive values. It reduces from Hamiltonian Path. The two proofs
+share the observation that equality forces every path to contain exactly
+half of the signatures. The reduction, the graph class and the
+use of an alternating Hamilton cycle are different here. We make no
+priority claim for the NP-completeness of either problem.
 
 \begin{theorem}\label{thm:main}
 Each of the following decision problems is NP-complete, even on
@@ -494,5 +507,10 @@ line graphs and triangulations, report LO-2026-0240v1 (27 November 2026),
 S. Schubr, Recognising \(k\)-path identifiable graphs is NP-complete,
 report LO-2026-0241v1 (27 November 2026),
 \href{https://doi.org/10.5281/zenodo.24595440}{doi:10.5281/zenodo.24595440}.
+
+\bibitem{sniper}
+FlareZ123, \emph{NP-completeness of minimum vertex-separating path
+systems at the information bound}, \emph{sniper} repository,
+1 December 2026, \href{https://github.com/FlareZ123/sniper/blob/831cf91a452ae3f05ce65138d9a8498dad554991/problems/vertex-separating-path-np-completeness/im-results/information-bound-np-completeness-agent4.md}{commit \texttt{831cf91a45}}.
 \end{thebibliography}
 \end{document}

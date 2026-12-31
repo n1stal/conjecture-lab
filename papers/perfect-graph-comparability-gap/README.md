@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13821](https://aixiv.online/abs/2612.13821)
 
 **Result.** A comparability graph is a graph whose edges can be oriented transitively. For a graph G, let c(G) be the least number of comparability subgraphs that cover its edges, and let p(G) be the least number that partition them. We construct a perfect graph with 15,379 vertices and 122,863 edges for which c(G) = 2 and p(G) = 3. The construction starts from a grid of triangles whose rows and columns are cliques. Added simplicial vertices then force the same edge into two different parts of any two-part partition.
 

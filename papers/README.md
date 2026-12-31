@@ -69,7 +69,7 @@ These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries)
 
 - [The least eigenvalue of Shirazi's weighted perfect-matching matrix](shirazi-matching-spectrum/paper.pdf) · [LaTeX](shirazi-matching-spectrum/paper.tex) · [release and prior work](shirazi-matching-spectrum/README.md)
 
-- [Fixed-parameter recognition of proper color-line graphs](proper-color-line-graphs/paper.pdf) · [LaTeX](proper-color-line-graphs/paper.tex) · [release and prior work](proper-color-line-graphs/README.md)
+- [Fixed-parameter recognition of proper color-line graphs: an alternative exposition](proper-color-line-graphs/paper.pdf) · [LaTeX](proper-color-line-graphs/paper.tex) · [release and prior work](proper-color-line-graphs/README.md)
 
 - [Exact complexity of recognizing maximal-independent-set cardinality spectra](maximal-independent-set-sizes/paper.pdf) · [LaTeX](maximal-independent-set-sizes/paper.tex) · [release and prior work](maximal-independent-set-sizes/README.md)
 
@@ -81,7 +81,7 @@ These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries)
 
 - [Universal reachability of quantum Nim positions](quantum-nim-reachability/paper.pdf) · [LaTeX](quantum-nim-reachability/paper.tex) · [release and prior work](quantum-nim-reachability/README.md)
 
-- [Approximation hardness of symmetric numerical matching at every fixed arity](symmetric-numerical-matching/paper.pdf) · [LaTeX](symmetric-numerical-matching/paper.tex) · [release and prior work](symmetric-numerical-matching/README.md)
+- [Approximation hardness of symmetric numerical matching at every fixed arity: an alternative proof](symmetric-numerical-matching/paper.pdf) · [LaTeX](symmetric-numerical-matching/paper.tex) · [release and prior work](symmetric-numerical-matching/README.md)
 
 - [A Perfect Graph with Comparability Cover Number Two and Partition Number Three](perfect-graph-comparability-gap/paper.pdf) · [LaTeX](perfect-graph-comparability-gap/paper.tex) · [release and prior work](perfect-graph-comparability-gap/README.md)
 
@@ -95,13 +95,13 @@ These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries)
 
 - [Quantum violation of all proper bipartite Bell facets opposite at most four binary measurements](four-binary-bell-facets/paper.pdf) · [LaTeX](four-binary-bell-facets/paper.tex) · [release and prior work](four-binary-bell-facets/README.md)
 
-- [Deterministic Parity-Constrained Acyclic Orientations of Subcubic Graphs](subcubic-parity-orientations/paper.pdf) · [LaTeX](subcubic-parity-orientations/paper.tex) · [release and prior work](subcubic-parity-orientations/README.md)
+- [Deterministic Parity-Constrained Acyclic Orientations of Subcubic Graphs: An Alternative Exposition](subcubic-parity-orientations/paper.pdf) · [LaTeX](subcubic-parity-orientations/paper.tex) · [release and prior work](subcubic-parity-orientations/README.md)
 
 - [Odd rings of Petersen negators refute the odd-order half of Chen–Shan’s Conjecture 1.2](odd-petersen-negator-rings/paper.pdf) · [LaTeX](odd-petersen-negator-rings/paper.tex) · [release and prior work](odd-petersen-negator-rings/README.md)
 
 - [A Weighted Drisko Theorem for Bipartite Matchings](weighted-drisko-bipartite-matchings/paper.pdf) · [LaTeX](weighted-drisko-bipartite-matchings/paper.tex) · [release and prior work](weighted-drisko-bipartite-matchings/README.md)
 
-- [Upper Clique Transversal is NP-complete on directed path graphs](upper-clique-transversal-directed-path/paper.pdf) · [LaTeX](upper-clique-transversal-directed-path/paper.tex) · [release and prior work](upper-clique-transversal-directed-path/README.md)
+- [Upper Clique Transversal is NP-complete on directed path graphs: an alternative exposition](upper-clique-transversal-directed-path/paper.pdf) · [LaTeX](upper-clique-transversal-directed-path/paper.tex) · [release and prior work](upper-clique-transversal-directed-path/README.md)
 
 - [The weighted colorful Carathéodory question of Aharoni and Briggs has a linear obstruction](weighted-colorful-caratheodory-gap/paper.pdf) · [LaTeX](weighted-colorful-caratheodory-gap/paper.tex) · [release and prior work](weighted-colorful-caratheodory-gap/README.md)
 
@@ -115,7 +115,7 @@ These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries)
 - [The sharp elegant Bell bound for a prescribed pure two-qubit state](elegant-bell-pure-qubits/paper.pdf) · [LaTeX](elegant-bell-pure-qubits/paper.tex) · [release and prior work](elegant-bell-pure-qubits/README.md)
 - [A common vertex in optimal weighted path packings of P5-free graphs](weighted-p5-path-packings/paper.pdf) · [LaTeX](weighted-p5-path-packings/paper.tex) · [release and prior work](weighted-p5-path-packings/README.md)
 - [All-size polynomial-depth dualities for seven commuting Pauli lattice Hamiltonians](seven-pauli-lattice-dualities/paper.pdf) · [LaTeX](seven-pauli-lattice-dualities/paper.tex) · [release and prior work](seven-pauli-lattice-dualities/README.md)
-- [Optimal vertex-separating and identifying path systems are NP-complete](optimal-separating-path-systems/paper.pdf) · [LaTeX](optimal-separating-path-systems/paper.tex) · [release and prior work](optimal-separating-path-systems/README.md)
+- [Optimal vertex-separating and identifying path systems are NP-complete: an alternative proof](optimal-separating-path-systems/paper.pdf) · [LaTeX](optimal-separating-path-systems/paper.tex) · [release and prior work](optimal-separating-path-systems/README.md)
 
 - [The odd midpoint of the uniform witness problem and a sharp small-witness threshold](uniform-witness-midpoint/paper.pdf) · [LaTeX](uniform-witness-midpoint/paper.tex) · [release and prior work](uniform-witness-midpoint/README.md)
 - [A Polynomial-Time Algorithm for Tree 3-Spanners of Chordal Graphs](chordal-tree-3-spanners/paper.pdf) · [LaTeX](chordal-tree-3-spanners/paper.tex) · [release and prior work](chordal-tree-3-spanners/README.md)
@@ -134,8 +134,8 @@ These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries)
 
 - [Equal pair sums without a translate-doubling predecessor](chen-lev-equal-pair-sums/paper.pdf) · [LaTeX](chen-lev-equal-pair-sums/paper.tex) · [release and prior work](chen-lev-equal-pair-sums/README.md) · [aiXiv:2612.12711](https://aixiv.online/abs/2612.12711).
 - [Density of acyclic roots on trivially perfect graphs: an alternative proof](acyclic-root-density/paper.pdf) · [LaTeX](acyclic-root-density/paper.tex) · [release and prior work](acyclic-root-density/README.md).
-- [The symmetric core of a simplex does not maximize projection-body volume](brannen-symmetric-core/paper.pdf) · [LaTeX](brannen-symmetric-core/paper.tex) · [release and prior work](brannen-symmetric-core/README.md).
-- [The sharp asymptotic constant for vertex-weighted graph burning](vertex-weighted-burning-constant/paper.pdf) · [LaTeX](vertex-weighted-burning-constant/paper.tex) · [release and prior work](vertex-weighted-burning-constant/README.md).
+- [The symmetric core of a simplex does not maximize projection-body volume: further counterexamples](brannen-symmetric-core/paper.pdf) · [LaTeX](brannen-symmetric-core/paper.tex) · [release and prior work](brannen-symmetric-core/README.md).
+- [The sharp asymptotic constant for vertex-weighted graph burning with a bounded additive error](vertex-weighted-burning-constant/paper.pdf) · [LaTeX](vertex-weighted-burning-constant/paper.tex) · [release and prior work](vertex-weighted-burning-constant/README.md).
 - [A sharp, unattained volume bound for inscribed cyclic three-polytopes](cyclic-three/README.md) · **[30 December 2026 correction](cyclic-three/README.md):** the six-vertex priority citation is corrected; the paper’s proof and sharp bound stand. [Corrected PDF](https://conjectures.nist.al/papers/cyclic-three/paper.pdf?v=9297d201) · [repository copy](cyclic-three/paper.pdf) · [Corrected LaTeX](cyclic-three/paper.tex) · [first-edition PDF](https://github.com/n1stal/conjecture-lab/blob/d74a811176a2167991eab46828926e6d9fc73bcd/papers/cyclic-three/paper.pdf) · [Horváth–Lángi corrigendum](https://arxiv.org/abs/2612.43501).
 - [Volume optimality of the regular trigonometric cyclic polytope](trigonometric/README.md) · **[30 December 2026 correction](trigonometric/README.md):** the unrestricted value and equality classification are withdrawn; the sharp within-cyclic bound and exclusion of cyclic maximizers stand. [Corrected PDF](https://conjectures.nist.al/papers/trigonometric/paper.pdf?v=9297d201) · [repository copy](trigonometric/paper.pdf) · [Corrected LaTeX](trigonometric/paper.tex) · [first-edition PDF](https://github.com/n1stal/conjecture-lab/blob/d74a811176a2167991eab46828926e6d9fc73bcd/papers/trigonometric/paper.pdf) · [Horváth–Lángi corrigendum](https://arxiv.org/abs/2612.43501).
 - [The order of a uniform tree subgraph near the complete graph](near-complete/paper.pdf) · [LaTeX](near-complete/paper.tex) · [release and prior work](near-complete/README.md).
@@ -154,18 +154,18 @@ These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries)
 - [The circle minimizes the planar Euclidean photon-number integral](planar-photon-number/paper.pdf) · [LaTeX](planar-photon-number/paper.tex) · [release and prior work](planar-photon-number/README.md).
 - [A counterexample to the Cameron–Mol edge-addition conjecture](cameron-mol-refutation/paper.pdf) · [LaTeX](cameron-mol-refutation/paper.tex) · [release and prior work](cameron-mol-refutation/README.md).
 - [An exact 6,000-vertex comparison for the permutation Tutte product](csikvari-permutation-tutte/paper.pdf) · [LaTeX](csikvari-permutation-tutte/paper.tex) · [release and prior work](csikvari-permutation-tutte/README.md).
-- [Recognizing lattice-path flag diagrams](lattice-path-flag-diagrams/paper.pdf) · [LaTeX](lattice-path-flag-diagrams/paper.tex) · [release and prior work](lattice-path-flag-diagrams/README.md).
+- [Recognizing lattice-path flag diagrams: an alternative exposition](lattice-path-flag-diagrams/paper.pdf) · [LaTeX](lattice-path-flag-diagrams/paper.tex) · [release and prior work](lattice-path-flag-diagrams/README.md).
 - [When can a Hopf map take chromatic symmetric functions to graph complements?](hopf-chromatic-complements/paper.pdf) · [LaTeX](hopf-chromatic-complements/paper.tex) · [release and prior work](hopf-chromatic-complements/README.md).
 - [Large fragments at prescribed growth in unlabelled bridge-alterable graph classes](mcdiarmid-fragments-finite-growth/paper.pdf) · [LaTeX](mcdiarmid-fragments-finite-growth/paper.tex) · [release and prior work](mcdiarmid-fragments-finite-growth/README.md).
 - [Hamiltonian bull-free chordal graphs are fully cycle extendable](bull-free-cycle-extension/paper.pdf) · [LaTeX](bull-free-cycle-extension/paper.tex) · [release and prior work](bull-free-cycle-extension/README.md).
 - [The geometric Turán density of five-cycle crossing matchings](c5-crossing-matchings/paper.pdf) · [LaTeX](c5-crossing-matchings/paper.tex) · [release and prior work](c5-crossing-matchings/README.md).
 - [Face nonrevisiting from two-dimensional faces](hersh-face-nonrevisiting/paper.pdf) · [LaTeX](hersh-face-nonrevisiting/paper.tex) · [release and prior work](hersh-face-nonrevisiting/README.md).
 - [Crossings are unavoidable in order-type graphs](crossing-free-order-types/paper.pdf) · [LaTeX](crossing-free-order-types/paper.tex) · [release and prior work](crossing-free-order-types/README.md).
-- [Treewidth and positive semidefinite forcing of Steiner triple incidence graphs](steiner-incidence-treewidth/paper.pdf) · [LaTeX](steiner-incidence-treewidth/paper.tex) · [release and prior work](steiner-incidence-treewidth/README.md).
+- [Treewidth and positive semidefinite forcing of Steiner triple incidence graphs: an alternative proof](steiner-incidence-treewidth/paper.pdf) · [LaTeX](steiner-incidence-treewidth/paper.tex) · [release and prior work](steiner-incidence-treewidth/README.md).
 - [Vekua domains in every higher connectivity](vekua-higher-connectivity/paper.pdf) · [LaTeX](vekua-higher-connectivity/paper.tex) · [release and prior work](vekua-higher-connectivity/README.md).
 - [A set of integers with both kinds of minimal additive complement and no co-minimal partner](no-cominimal-partner/paper.pdf) · [LaTeX](no-cominimal-partner/paper.tex) · [release and prior work](no-cominimal-partner/README.md).
 - [A syndetic minimal additive complement robust under sparse edits](syndetic-complement/paper.pdf) · [LaTeX](syndetic-complement/paper.tex) · [release and prior work](syndetic-complement/README.md).
-- [Diameter six is sharp for domination-root density in trees](ordinary-domination-root-density/paper.pdf) · [LaTeX](ordinary-domination-root-density/paper.tex) · [release and prior work](ordinary-domination-root-density/README.md).
+- [Diameter six is sharp for domination-root density in trees: an alternative proof](ordinary-domination-root-density/paper.pdf) · [LaTeX](ordinary-domination-root-density/paper.tex) · [release and prior work](ordinary-domination-root-density/README.md).
 - [Transposition Gray codes for the union of two odd-order posets](two-odd-posets-gray-code/paper.pdf) · [LaTeX](two-odd-posets-gray-code/paper.tex) · [release and prior work](two-odd-posets-gray-code/README.md).
 - [Quasi-flag face vectors need not be flag](quasi-flag-face-vectors/paper.pdf) · [LaTeX](quasi-flag-face-vectors/paper.tex) · [release and prior work](quasi-flag-face-vectors/README.md).
 

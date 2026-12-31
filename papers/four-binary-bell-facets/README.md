@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Quantum information
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13817](https://aixiv.online/abs/2612.13817)
 
 **Result.** Give one party at most four measurements with two possible outcomes each. The other party may have any finite number of measurements and finite outcome sets. Every facet of the full bipartite local probability polytope except a positivity facet then has a strict quantum violation with two qubits. Marginal terms are allowed. A rank bound restricts how the classical strategies that attain equality can fit together.
 

@@ -9,19 +9,21 @@
 \newcommand{\Cstar}{C^*}
 \newcommand{\ceil}[1]{\lceil #1\rceil}
 \newcommand{\floor}[1]{\lfloor #1\rfloor}
-\title{The sharp asymptotic constant for vertex-weighted graph burning}
+\title{The sharp asymptotic constant for vertex-weighted graph burning with a bounded additive error}
 \author{Jaime Nistal\\[-2pt]\small Conjecture Lab}
-\date{28 December 2026}
+\date{28 December 2026, revised 31 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Let \(b_w(G)\) denote the time to burn an \(n\)-vertex connected graph when one source may be ignited each round and each vertex transmits with its own positive integral delay, at most \(W\). We give a computer-assisted upper bound
 \(b_w(G)\le\ceil{(4/\sqrt{15})\sqrt{nW}}+95\).
-With Yu's family of uniformly weighted trees this determines his extremal constant exactly. The new ingredient is a reduction from one time-dependent list of available radii to independent local cover distributions. Two successive linear-program rounding steps charge only a bounded number of extra ignitions even when the vertex degrees are unbounded. A finite atlas certifies the small integer radii, while a continuous metric-tree covering theorem of Wu and Lu handles all sufficiently large radii. The additive constant is not claimed to be sharp.
+Stone had already proved on 22 December 2026 that the extremal asymptotic constant asked for by Yu is \(4/\sqrt{15}\). The bound here has the same leading term and holds for all \(n\) and \(W\) with a fixed additive error. The main step is a reduction from one time-dependent list of available radii to independent local cover distributions. Two successive linear-program rounding steps charge only a bounded number of extra ignitions even when the vertex degrees are unbounded. A finite atlas certifies the small integer radii, while a continuous metric-tree covering theorem of Wu and Lu handles all sufficiently large radii. The additive constant is not claimed to be sharp.
 \end{abstract}
 
 \section{The question and the reduction to balls}
-In the model of Abdoli Masinan, Ataiy, Mehrabiun and Rahmani~\cite{weighted}, a vertex first activated at time \(t\) transmits simultaneously to its neighbours at time \(t+w(v)\); at most one inactive source is chosen in each round. Write \(W=\max w(v)\). Yu~\cite[Theorem 1.3 and Question 5.1]{yu} proved a lower bound of \(4/\sqrt{15}\) for the worst asymptotic ratio \(b_w(G)/\sqrt{nW}\) as \(n,W\to\infty\), and an upper bound of \((\sqrt 7+1)/3\). His obstruction comes from a two-layer distribution of available radii, not from large-radius asymptotics. We prove that no distribution of radii costs more in the limit.
+In the model of Abdoli Masinan, Ataiy, Mehrabiun and Rahmani~\cite{weighted}, a vertex first activated at time \(t\) transmits simultaneously to its neighbours at time \(t+w(v)\); at most one inactive source is chosen in each round. Write \(W=\max w(v)\). Yu~\cite[Theorem 1.3 and Question 5.1]{yu} proved a lower bound of \(4/\sqrt{15}\) for the worst asymptotic ratio \(b_w(G)/\sqrt{nW}\) as \(n,W\to\infty\), and an upper bound of \((\sqrt 7+1)/3\). Yu's obstruction comes from a two-layer distribution of available radii, not from large-radius asymptotics. Stone~\cite{stone} proved that no distribution of radii costs more in the limit. We give a bound with a fixed additive error.
+
+\paragraph{Priority correction.} The first edition of this paper missed Stone's answer to Yu's question~\cite{stone}, committed on 22 December 2026. It proves that the extremal asymptotic constant equals \(4/\sqrt{15}\), also by reducing to fractional covers of trees, using the metric-tree theorem of Wu and Lu for large radii and checking a finite family of radii exactly. What we add is the sharp leading constant together with a fixed additive error, \(95\), for every \(n\) and \(W\). Yu~\cite[Theorem 1.4(b)]{yu} had such a bound with leading constant \((\sqrt{66}+2\sqrt3)/9\approx1.2876\) and additive error \(1\). The family that gives the lower bound was found before Yu's paper in the \emph{sniper} repository~\cite{sniper}, committed on 5 December 2026. We make no priority claim for the value of the constant.
 \begin{theorem}\label{main}
 For every finite nonempty connected graph and all positive integer transmission delays,
 \[
@@ -29,7 +31,7 @@ For every finite nonempty connected graph and all positive integer transmission 
 \]
 Consequently the limsup over all such connected graphs, with \(n,W\to\infty\), equals \(4/\sqrt{15}\).
 \end{theorem}
-The matching lower bound is Yu's, not a result of this paper. This does not resolve the finite classical burning number conjecture at \(W=1\), or classify any individual weighted extremal graph.
+The matching lower bound is due to the \emph{sniper} repository~\cite{sniper} and, later, to Yu~\cite{yu}. This does not resolve the finite classical burning number conjecture at \(W=1\), or classify any individual weighted extremal graph.
 
 Work on a spanning tree and replace each delay by \(W\). Any ignition plan in this slower process gives no later first-arrival times in the original graph: a prescribed center already active need not be ignited. With uniform delay \(W\), time \(T\) suffices precisely when centers can be assigned so that balls of radii \(\floor{(T-i)/W}\), \(1\le i\le T\), cover the tree~\cite[Proposition 2.1]{yu}. Covering is equivalent even if a center is repeated, by the skip rule above. Write \(T=qW+h\), \(0\le h\le W\). The list has \(W\) copies of each radius \(0,\ldots,q-1\), and \(h\) copies of \(q\). A list of requests fits a list of available radii if and only if, for each threshold, the number of requests at or above it does not exceed the corresponding supply. Necessity is clear; for sufficiency match the largest outstanding request first.
 
@@ -118,5 +120,7 @@ The accompanying archive contains primary phases, independent menu tests, a fail
 \bibitem{weighted} A. Abdoli Masinan, A. Ataiy, H. Mehrabiun, and M. R. Rahmani, \emph{Vertex-Weighted Graph Burning: Bounds and Algorithms}, arXiv:2612.02839 (2026).
 \bibitem{yu} T. Yu, \emph{Disproving the Vertex-Weighted Graph Burning Conjecture and Tighter General Upper Bounds}, \href{https://arxiv.org/abs/2612.24508}{arXiv:2612.24508v1} (2026), Theorem 1.3, Proposition 2.1 and Question 5.1.
 \bibitem{wl} Q. Wu and Y. Lu, \emph{Exact random covers of metric trees: balanced rounding, duality, and sharp thresholds}, \href{https://arxiv.org/abs/2608.18967}{arXiv:2608.18967v1} (2026), Theorem 1.3.
+\bibitem{stone} B. Stone, \emph{The extremal asymptotic constant for vertex-weighted graph burning}, \texttt{blakestone-x/math} repository, 22 December 2026, \href{https://github.com/blakestone-x/math/blob/7e853d84c348cce0414ab1ce4905b31c104bdd4b/Weighted-Graph-Burning/exact-constant-1505/Exact-weighted-burning-asymptotic-constant.tex}{commit \texttt{7e853d84c3}}.
+\bibitem{sniper} FlareZ123, \emph{Conjecture 3.3 is false, even for uniformly weighted trees of maximum degree four}, \emph{sniper} repository, 5 December 2026, \href{https://github.com/FlareZ123/sniper/blob/8e7f42b0fd1883685224180aab0aba6f04540e52/problems/vertex-weighted-burning-conjecture/im-results/double-pendant-arms-agent46.md}{commit \texttt{8e7f42b0fd}}.
 \end{thebibliography}
 \end{document}

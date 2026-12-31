@@ -16,18 +16,20 @@
 \author{Jaime Nistal}
 \begin{document}
 \begin{center}
-{\small\textsf{MATHEMATICS PREPRINT \quad\textbullet\quad DECEMBER 29, 2026}}\\[11pt]
-{\LARGE\bfseries Recognizing lattice-path flag diagrams}\\[5pt]
-{\large An answer to Benedetti--Knauer's Problem 44}\\[3pt]{\small Jaime Nistal}
+{\small\textsf{MATHEMATICS PREPRINT \quad\textbullet\quad DECEMBER 29, 2026, REVISED DECEMBER 31, 2026}}\\[11pt]
+{\LARGE\bfseries Recognizing lattice-path flag diagrams:\\[2pt] an alternative exposition}\\[5pt]
+{\large On the answer to Benedetti--Knauer's Problem 44}\\[3pt]{\small Jaime Nistal}
 \end{center}
 
 \begin{abstract}
-A lattice-path flag diagram uniquely determines its flag of matroids. We give an intrinsic test for a proposed set of lattice points: recover the constituent boundaries from slice extrema, check the quotient relations, and compare with the vertices on complete paths in the resulting bands. This also proves that every complete monotone grid path in a diagram is a flag of bases. Both statements hold for arbitrary rank jumps.
+A lattice-path flag diagram uniquely determines its flag of matroids. Both parts of Benedetti--Knauer's Problem 44 were answered on 12 December 2026 in the \emph{sniper} repository \cite{sniper}, and this is an alternative exposition. We give an intrinsic test for a proposed set of lattice points: recover the constituent boundaries from slice extrema, check the quotient relations, and compare with the vertices on complete paths in the resulting bands. This also proves that every complete monotone grid path in a diagram is a flag of bases. Both statements hold for arbitrary rank jumps.
 \end{abstract}
 
 \section*{1. Statement and recognition rule}
 
 An ordered ground set is \([n]=\{1,\ldots,n\}\). For two equal-size subsets \(U,L\subseteq[n]\) with \(U\leq_G L\) in componentwise sorted (Gale) order, let \(M[U,L]\) be the matroid with bases \(B\) satisfying \(U\leq_G B\leq_G L\). A lattice-path flag matroid is a sequence \(M_0\leq_Q\cdots\leq_Q M_k\) of such matroids in quotient order; here \(M_0\) has rank zero and \(M_k\) is free. Let \(d_j>0\) be the rank jump at step \(j\), with \(R_j=\sum_{i\le j}d_i\). A flag of bases \(B_0\subseteq\cdots\subseteq B_k\) gives a path from \(0\) to \(\dd=(d_1,\ldots,d_k)\): at time \(t\), take the step \(e_j\) if \(t\in B_j\setminus B_{j-1}\). The diagram is the set of all lattice points on such paths. Problem 44 of \cite{bk} asks which sets are diagrams and which paths are flags.
+
+\textbf{Priority correction.} The first edition of this paper missed the solution in \cite{sniper}, committed on 12 December 2026. It recovers the boundaries from slice extrema, tests the quotient relations, proves that every complete monotone path in a diagram is a flag, and describes the slices by the same cyclic-interval inequalities. Its last test checks those inequalities and closure of each slice under unit transfers between coordinates. The last test below uses a reachability core instead. We make no priority claim for either part of the answer.
 
 \begin{theorem}
 Fix \(\dd\) with positive integer coordinates and \(\sum_j d_j=n\). Let \(S\) be a subset of the integer box \([0,\dd]\). For \(x\) in the box put \(|x|=\sum_i x_i\) and \(p_j(x)=\sum_{i\le j}x_i\). Then \(S\) is a lattice-path flag diagram if and only if the following tests succeed.
@@ -177,5 +179,8 @@ Compositio Math.\ \textbf{149} (2013), 1710--1752.
 \emph{Positroids and non-crossing partitions}.
 Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), 337--363.
 \href{https://arxiv.org/abs/1308.2698}{arXiv:1308.2698} (latest version, Proposition 5.6).
+\bibitem{sniper} FlareZ123.
+\emph{Exact cyclic-interval characterization of lattice-path flag matroid diagrams}.
+\emph{sniper} repository, 12 December 2026, \href{https://github.com/FlareZ123/sniper/blob/d7b37d3a5e69314bcf7816283ec0ec2e618a4ae8/problems/benedetti-knauer-lpfm-diagrams/im-results/proof-agent26.md}{commit \texttt{d7b37d3a5e}}.
 \end{thebibliography}
 \end{document}

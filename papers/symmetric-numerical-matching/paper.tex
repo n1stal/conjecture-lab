@@ -9,14 +9,14 @@
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\opt}{\operatorname{OPT}}
 \newcommand{\pos}[1]{(#1)_+}
-\title{Approximation hardness of symmetric numerical matching at every fixed arity}
+\title{Approximation hardness of symmetric numerical matching at every fixed arity: an alternative proof}
 \author{Jaime Nistal}
 \date{December 31, 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For every fixed integer \(k\ge4\), we prove that the maximum-cardinality version of symmetric numerical \(k\)-dimensional matching, even with unary numerical data, is APX-complete under PTAS-reductions. We give an \(L\)-reduction from degree-three Maximum Three-Dimensional Matching with constants \(\alpha=42k^2(k-1)+8\) and \(\beta=1\). This answers the higher-arity approximation question left open by Chen and Hall and by Jung. The reduction extends the one-live-port principle of Chen and Hall to arbitrary fixed arity by a \(k\)-uniform filler construction whose one-port shortage has an exact additive bound. We also obtain a constant perfect-completeness gap for every such arity.
+For every fixed integer \(k\ge4\), we prove that the maximum-cardinality version of symmetric numerical \(k\)-dimensional matching, even with unary numerical data, is APX-complete under PTAS-reductions. We give an \(L\)-reduction from degree-three Maximum Three-Dimensional Matching with constants \(\alpha=42k^2(k-1)+8\) and \(\beta=1\). This is an alternative proof. Stone answered the higher-arity approximation question of Chen and Hall and of Jung on 28 December 2026, for every fixed \(k\ge3\) and with a different gadget. Our reduction extends the one-live-port principle of Chen and Hall to arbitrary fixed arity by a \(k\)-uniform filler construction whose one-port shortage has an exact additive bound. We also give a second proof of a constant perfect-completeness gap, which Stone proved for every fixed \(k\ge3\).
 \end{abstract}
 
 \section{Introduction}
@@ -31,7 +31,9 @@ We use the usual notions of \(L\)-reduction and APX-completeness under PTAS-redu
 \]
 We do not claim hardness under \(L\)-reductions from every problem in APX. Separately, a perfect-completeness gap of width \(\varepsilon>0\) is an NP-hard promise distinction between a perfect matching of size \(m\), where \(m\) is the class size, and optimum at most \((1-\varepsilon)m\). Such a gap excludes a PTAS unless \(\mathrm P=\mathrm{NP}\). An \(L\)-reduction is stronger in controlling the error from the actual optimum.
 
-Chen and Hall's August 2 tutorial~\cite{CHaug} gives the exact affine \(L\)-reduction for \(k=3\), including their pair compiler and one-live-port separation. Their December 15 work~\cite{CHdec}, Sections 6.2--6.7, presents that construction and explicitly leaves approximation hardness open for \(k\ge4\). It also proves strong NP-completeness of the decision problem for a family of fixed arities. Jung~\cite{Jung} extended the exact decision theorem to every fixed \(k\ge3\), with a separate \(3\)-uniform construction and dummy padding. His preprint explicitly leaves higher-arity maximum-cardinality approximation hardness open (pp.~10--11). We make no novelty claim for the decision theorem or the \(k=3\) approximation theorem. We use Chen and Hall's earlier approximation mechanism, but require a new local one-port certificate at higher arity. The generic bounded-defect charging also provides a way to transfer a gap through Jung's exact construction; we do not claim that such a transfer requires our particular gadget.
+Chen and Hall's August 2 tutorial~\cite{CHaug} gives the exact affine \(L\)-reduction for \(k=3\), including their pair compiler and one-live-port separation. Their December 15 work~\cite{CHdec}, Sections 6.2--6.7, presents that construction and explicitly leaves approximation hardness open for \(k\ge4\). It also proves strong NP-completeness of the decision problem for a family of fixed arities. Jung~\cite{Jung} extended the exact decision theorem to every fixed \(k\ge3\), with a separate \(3\)-uniform construction and dummy padding. His preprint explicitly leaves higher-arity maximum-cardinality approximation hardness open (pp.~10--11). We make no novelty claim for the decision theorem or the \(k=3\) approximation theorem. We use Chen and Hall's earlier approximation mechanism, but need a local one-port certificate at higher arity. Stone~\cite{Stone} gave one first, for a different gadget. The generic bounded-defect charging also provides a way to transfer a gap through Jung's exact construction; we do not claim that such a transfer requires our particular gadget.
+
+\paragraph{Priority correction.} The first edition of this paper missed Stone's earlier theorem~\cite{Stone}, committed on 28 December 2026. It gives APX-completeness for every fixed \(k\ge3\), also with unary data, and it holds even when the target must equal the average tuple weight, which our proof does not show. A companion file in the same commit proves a constant perfect-completeness gap for every fixed \(k\ge3\). Stone's proof is based on an exact affine identity between the optimum of a grouped three-dimensional instance and that of its image. Its gadget is a prism with three subdivided rungs, with \(4k^2+3k-1\) local fillers in a canonical filling. Both proofs use the pair compiler and the one-live-port separation of Chen and Hall, a bound on the loss at one port and an exact identity between the optima. The gadgets differ. Ours is \(k\)-uniform, and Stone's is \(3\)-uniform with dummy padding. We make no priority claim for the theorem.
 
 \begin{theorem}
 \label{thm:main}
@@ -321,5 +323,8 @@ Viggo Kann.
 Maximum bounded 3-dimensional matching is MAX SNP-complete.
 \emph{Information Processing Letters}, 37(1):27--35, 1991.
 
+
+\bibitem{Stone}
+B.~Stone, \emph{APX-completeness of symmetric numerical matching in every fixed arity by an exact affine optimum identity}, \texttt{blakestone-x/math} repository, 28 December 2026, \href{https://github.com/blakestone-x/math/blob/5d9981e17ffff2e22d6d830e01ae4f36422eabb8/Algorithms/Chen-Hall-Symmetric-Numerical-Matching-All-Arity-APX-20261228/README.md}{commit \texttt{5d9981e17f}}.
 \end{thebibliography}
 \end{document}

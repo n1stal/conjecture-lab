@@ -6,7 +6,7 @@
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
 \newcommand{\CL}{\operatorname{CL}}
-\title{Fixed-parameter recognition of proper color-line graphs}
+\title{Fixed-parameter recognition of proper color-line graphs:\\an alternative exposition}
 \author{Jaime Nistal}
 \date{31 December 2026}
 \begin{document}
@@ -16,7 +16,8 @@ A proper $k$-color-line graph is the graph on the edges of a simple graph
 properly edge-colored with at most $k$ colors, where two vertices are
 adjacent if the corresponding edges meet or have the same color.
 Le and Pfender gave an XP recognition algorithm and asked whether
-recognition is fixed-parameter tractable in $k$. We prove that it is.
+recognition is fixed-parameter tractable in $k$. Stone proved on
+30 December 2026 that it is. We give an alternative exposition.
 A pairwise closed-neighborhood discriminator identifies whole forced
 color classes in polynomial time. This replaces the large-clique search
 in their algorithm; the residual partition enumeration and the final
@@ -41,7 +42,20 @@ recognition of proper $k$-color-line graphs. Both their revised preprint
 (Section 6, item (2), printed p.~18) and the final journal article
 (Section 6) explicitly ask whether this problem is fixed-parameter
 tractable in $k$, separately from the question of its unparameterized
-complexity. We answer the parameterized question.
+complexity.
+
+\paragraph{Priority correction.} The first edition of this paper missed
+Stone's manuscript~\cite{Stone}, committed on 30 December 2026. It
+answers this question with running time
+$2^{O(k^2\log(k+2))}(n+m+1)$, which has a better dependence on $n$ than
+the bound below. It uses the same idea: at a vertex of large degree,
+the number of common closed neighbors identifies a whole color class,
+and what remains is small enough for a search over partitions. Stone
+also proves that recognition is NP-complete when $k$ is part of the
+input, that recognition with an unrestricted number of colors is
+NP-complete, and that for each fixed $k$ the minimal forbidden induced
+subgraphs have bounded size. We make no priority claim for the
+fixed-parameter algorithm.
 
 \begin{theorem}\label{thm:main}
 Given a finite simple graph $G$ and an integer $k\geq 0$, let $n=|V(G)|$
@@ -252,7 +266,7 @@ The research argument, draft, computational diagnostics and independent
 mathematical challenge were developed with Asri (GPT-6.2 Astra Ultra),
 and Claude Code checked the proof again and prepared the release. This is
 AI-assisted work with independent AI checks, not human peer review or
-formal verification. No universal priority claim is made.
+formal verification. No priority claim is made.
 
 \begin{thebibliography}{9}
 \bibitem{LP}
@@ -271,5 +285,11 @@ A $\max\{m,n\}$ algorithm for determining the graph $H$ from its line graph $G$,
 P.~G.~H. Lehot,
 An optimal algorithm to detect a line graph and output its root graph,
 \emph{Journal of the ACM} \textbf{21} (1974), 569--575.
+
+\bibitem{Stone}
+B.~Stone,
+Recognition and obstruction theory for color-line graphs,
+\texttt{blakestone-x/math} repository, 30 December 2026,
+\href{https://github.com/blakestone-x/math/blob/476c032b9db41e68a16755d8517dbadcc320114e/Graph-Theory/LePfender-ColorLineGraphs-Q1-Q2-Q3-Q4-RecognitionAndObstructionTheory-20261230/manuscript.tex}{commit \texttt{476c032b9d}}.
 \end{thebibliography}
 \end{document}
