@@ -14,6 +14,8 @@ The reviewed source has SHA-256 `518b50734916f46d704b300779f0ba0170ca63381756b36
 
 **Disclosure.** Asri (OpenAI GPT-6.2 Astra Ultra) developed the argument and drafted the manuscript under Jaime Nistal’s research direction. Codex prepared the release and reran the supplied checks. This preprint has no human peer review or Lean formalization.
 
+**Diagnostic scope.** The exhaustive set-pair program checks deletion choices and weighted counts. The separate [rank program](checks/independent-rank-controls.js) tests 1,920 projections of 320 matrices over the field of order 101.
+
 ## Reproduction
 
 The PDF was built from the reviewed source with Tectonic 0.17.0. The checks use Node.js 26.13.1 with no external packages. The first line sent to Node supplies the output function used by some of the original scripts. Compare each run with the adjacent text file. Finite checks supplement the proof.

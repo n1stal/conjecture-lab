@@ -14,6 +14,8 @@ The reviewed source has SHA-256 `104c1f0cc0d314b6517d2b7c659be2a60922191edb0ea8a
 
 **Disclosure.** Asri (OpenAI GPT-6.2 Astra Ultra) developed the argument and drafted the manuscript under Jaime Nistal’s research direction. Codex prepared the release and reran the supplied checks. This preprint has no human peer review or Lean formalization.
 
+**Diagnostic scope.** The validation program reports the observed ratios and slack on its test grid. It does not assert numerical thresholds for those ratios. The analytic estimates and constants are in the paper.
+
 ## Reproduction
 
 The PDF was built from the reviewed source with Tectonic 0.17.0. The checks use Node.js 26.13.1 with no external packages. The first line sent to Node supplies the output function used by some of the original scripts. Compare each run with the adjacent text file. Finite checks supplement the proof.

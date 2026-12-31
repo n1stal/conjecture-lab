@@ -14,6 +14,8 @@ The reviewed source has SHA-256 `c75582d1123ce59a5a59476d8e4731f1db0b796af53dbf4
 
 **Disclosure.** Asri (OpenAI GPT-6.2 Astra Ultra) developed the argument and drafted the manuscript under Jaime Nistal’s research direction. Codex prepared the release and reran the supplied checks. This preprint has no human peer review or Lean formalization.
 
+**Diagnostic scope.** The original generator samples correlated rational inputs. An added deterministic sweep covers all 1,688 unordered tuples of lengths 3 to 7 over {0, 1/3, 1/2, 1, 2, 3}, including equality and product-one cases.
+
 ## Reproduction
 
 The PDF was built from the reviewed source with Tectonic 0.17.0. The checks use Node.js 26.13.1 with no external packages. The first line sent to Node supplies the output function used by some of the original scripts. Compare each run with the adjacent text file. Finite checks supplement the proof.

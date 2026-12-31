@@ -1,0 +1,549 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{The odd midpoint of the uniform witness problem and a sharp small-witness threshold}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Zixiang Xu (2026) asked whether, for some fixed \(s\geq2\), a
+\(2s\)-uniform family in which each member has a missing intersection
+trace of size \(s\) can be larger than a star for infinitely many
+ground-set sizes. We answer this question negatively. In fact, for
+each fixed \(r\), an \(r\)-uniform family on a sufficiently large
+ground set has size at most \(\binom{n-1}{r-1}\) if each member has
+some missing trace of size at most \(\lfloor r/2\rfloor\), without
+requiring these sizes to be equal. This cap on witness sizes is
+sharp for \(r\geq3\), by previously known constructions. The proof
+uses a private-face injection, extracts a dense class of a single
+witness label, and charges exceptional members to missing star
+extensions with an asymptotic factor of \(n\) to spare.
+\end{abstract}
+
+\section{Introduction}
+
+For \(n\geq r\geq1\), let \([n]=\{1,\ldots,n\}\) and write
+\(\binom{[n]}r\) for the family of its \(r\)-element subsets.
+Given \(\mathcal F\subseteq\binom{[n]}r\), a \emph{witness}
+for \(F\in\mathcal F\) is a subset \(B\subseteq F\) such that
+\[
+ F\cap G\ne B\qquad\text{for every }G\in\mathcal F.
+\]
+Every witness is proper, since \(F\cap F=F\).
+Such a witness certifies that \(F\) is not shattered by
+\(\mathcal F\). An \(s\)-witness family is one in which every member
+has a witness of size exactly \(s\). In the notation of \cite{Xu},
+let \(W_{d,s}(n)\) be the maximum size of an \(s\)-witness family of
+\((d+1)\)-sets.
+
+Chao, Zixiang Xu, Yip and Zhang \cite[Conjecture~1.5]{CXYZ}
+proposed the uniform witness conjecture, which asserts
+\(W_{d,s}(n)\leq\binom{n-1}d\) for \(0\leq s\leq d\) and
+\(n\geq2(d+1)\). A star attains this bound for every such \(s\).
+The case \(s=0\) is the Erd\H{o}s--Ko--Rado theorem, and
+\cite{CXYZ} established the case \(s=d\) and the eventual bound
+for \(s=1\). Subsequently, Chao, Zixuan Xu and Zakharov
+\cite[Theorem~1.4]{CXZ} proved the bound for fixed \(s\leq d/2\)
+and sufficiently large \(n\), with a star as the unique
+extremal family for \(1\leq s\leq d/2\).
+
+Zixiang Xu \cite[Theorem~1.2]{Xu} disproved the original conjecture
+when \(d\geq4\), \(\lceil(d+2)/2\rceil\leq s\leq d-1\), and
+\(n\geq2(d+1)\), constructing an \(s\)-witness family of size
+\[
+ \binom{n-1}{d}+
+ \binom{n-2(d+1-s)-2}{2s-d-2}.
+\]
+An independent formalization of this construction and theorem
+is available in \cite{LeanXu}. In view of these results, Xu
+\cite[Section~3]{Xu} asked whether there is a fixed \(s\geq2\)
+such that \(W_{2s-1,s}(n)>\binom{n-1}{2s-1}\) for infinitely
+many \(n\).
+
+\begin{theorem}\label{midpoint}
+For every fixed integer \(s\geq2\) and every sufficiently large
+\(n\) (depending on \(s\)),
+\[
+ W_{2s-1,s}(n)=\binom{n-1}{2s-1}.
+\]
+\end{theorem}
+
+We prove the stronger variable-size statement below. Here the
+bound on the size of the witness applies separately to each member;
+there need not exist one size that works for all members.
+
+\begin{theorem}\label{variable}
+For every fixed integer \(r\geq1\), there is an \(n_0(r)\) such
+that if \(n\geq n_0(r)\) and
+\(\mathcal F\subseteq\binom{[n]}r\) has for each \(F\in\mathcal F\)
+a witness \(B_F\) with \(|B_F|\leq\lfloor r/2\rfloor\), then
+\[
+ |\mathcal F|\leq\binom{n-1}{r-1}.
+\]
+The bound is attained by a star.
+\end{theorem}
+
+The midpoint is outside the previous domain \(s\leq d/2\)
+when \(d=2s-1\). We do not assert uniqueness of extremal families:
+in particular \cite[Theorem~1.5]{CXZ} gives nonstar families at
+the star size for \(d/2<s\leq d-1\). The conclusion here is
+eventual in \(n\) with fixed uniformity, not a reinstatement
+of the original finite-\(n\) conjecture. The separate question
+in \cite[Section~3]{Xu} on the optimal order of the excess above
+the midpoint is not addressed.
+
+\section{Witness classes and private faces}
+
+For \(r=1\), the only allowed witness is empty, so every pair
+of members must intersect and \(|\mathcal F|\leq1\).
+For \(r=2\), view \(\mathcal F\) as the edge set of a simple graph.
+A singleton witness of an edge means that its corresponding
+endpoint has degree one. Thus any edge whose endpoints both have
+degree at least two must have the empty witness, and consequently
+must intersect every edge. A cycle of length at least four has
+two disjoint edges with this property, which is impossible.
+If there is a triangle, every edge of the triangle must meet
+every edge of the graph. The only edges meeting all three triangle
+edges have both endpoints in the triangle; hence there are only
+three edges. Otherwise the graph is a forest, with at most \(n-1\)
+edges. The asserted bound therefore holds for \(r=2,n\geq4\).
+
+Assume from now on \(r\geq3\), and write
+\(d=r-1\) and \(h=\lfloor r/2\rfloor\). All asymptotic
+constants below depend only on \(r\), which is fixed, and all
+large-\(n\) requirements are uniform over admissible families and
+witness choices. In particular \(r-b-2\geq0\) for \(0\leq b\leq h\).
+Choose one admissible witness \(B_F\) for each \(F\in\mathcal F\).
+Write \(\mathcal W\) for the set of chosen witnesses and
+\(\mathcal F_B=\{F\in\mathcal F:B_F=B\}\).
+For \(B\in\mathcal W\) of size \(b\), consider its full link
+\[
+ \mathcal L_B=\{G\setminus B:G\in\mathcal F,\ B\subseteq G\}.
+\]
+This is nonempty since \(B\) is a chosen witness.
+For every \(F\in\mathcal F_B\), the petal \(F\setminus B\) intersects
+each member of \(\mathcal L_B\); otherwise the corresponding
+intersection is exactly \(B\).
+
+Call \(B\) labeled if \(\bigcap_{G'\in\mathcal L_B}G'\ne\varnothing\),
+and choose one label \(x_B\) in that intersection. Every member of
+\(\mathcal F\) containing \(B\) contains \(x_B\notin B\). Call all
+other witnesses unlabeled.
+
+\begin{lemma}\label{classbounds}
+A labeled witness \(B\) of size \(b\) satisfies
+\(|\mathcal F_B|\leq n^{r-b-1}\).
+An unlabeled witness of size \(b\) satisfies
+\(|\mathcal F_B|\leq r^2 n^{r-b-2}\).
+In particular, at most \(O_r(n^{r-2})\) members of
+\(\mathcal F\) have an unlabeled chosen witness.
+\end{lemma}
+\begin{proof}
+The first bound counts sets containing \(B\cup\{x_B\}\).
+For an unlabeled \(B\), fix \(H\in\mathcal F_B\).
+Each \(F\in\mathcal F_B\) contains a point \(v\in H\setminus B\),
+by the witness property of \(F\). For each such \(v\) choose a
+member \(G_v\in\mathcal F\) containing \(B\) but not \(v\), which
+exists because \(B\) is unlabeled. The petal of \(F\) also meets
+\(G_v\setminus B\), at some \(w\ne v\). There are at most \(r^2\)
+possibilities for the pair \(\{v,w\}\), both outside \(B\).
+Thus the class has size at most \(r^2\binom{n}{r-b-2}\).
+Summing over \(0\leq b\leq h\) and the at most \(\binom nb\)
+witnesses of each size proves the last assertion.
+\end{proof}
+
+Let \(\mathcal F_1\) denote the members with labeled chosen witnesses
+and \(\mathcal F_0=\mathcal F\setminus\mathcal F_1\).
+Use the following elementary version of the private-face modeling
+method of \cite[Section~2.1, Lemmas~2.2 and 2.4]{CXZ}.
+
+\begin{lemma}\label{private}
+For \(F\in\mathcal F_1\) with chosen witness \(B=B_F\), define
+\(E(F)=F\setminus\{x_B\}\). Then \(E(F)\) is a \(d\)-set
+contained in no other member of \(\mathcal F\); in particular
+\(F\mapsto E(F)\) is injective.
+Moreover, if a \(d\)-set \(E\) contains two labeled witnesses
+with distinct labels, both outside \(E\), no member of
+\(\mathcal F\) contains \(E\).
+\end{lemma}
+\begin{proof}
+Every member containing \(E(F)\) contains \(B\), and hence its label
+\(x_B\notin E(F)\). Because the uniformity is \(d+1\), that member
+must be \(F\). For the second assertion, a member containing \(E\)
+would have to contain both distinct labels outside \(E\), requiring
+at least \(d+2\) elements.
+\end{proof}
+
+Write \(\mathcal I=\{E(F):F\in\mathcal F_1\}\).
+Assume \(|\mathcal F|\geq\binom{n-1}d\), as otherwise the theorem
+already holds. Lemmas~\ref{classbounds} and \ref{private} give
+\begin{equation}\label{fewholes}
+ |\mathcal F_1|=\Omega_r(n^d),\qquad
+ \left|\binom{[n]}d\setminus\mathcal I\right|
+ \leq\binom{n-1}{d-1}+O_r(n^{r-2})=O_r(n^{d-1}).
+\end{equation}
+
+\section{Extracting a dense label class}
+
+By pigeonholing the sizes of chosen labeled witnesses in
+\eqref{fewholes}, some size \(t\in\{0,\ldots,h\}\) accounts for
+\(\Omega_r(n^d)\) members of \(\mathcal F_1\). The first bound
+of Lemma~\ref{classbounds} then implies that the family
+\(\mathcal W_t\) of labeled witnesses of this size has
+\(\Omega_r(n^t)\) members. If \(t=0\), the empty witness has a
+label, so every member of \(\mathcal F\) contains that point
+and the theorem follows immediately.
+
+\begin{lemma}\label{density}
+For \(t\geq1\) as above, some point \(x\) is the label of
+\(\Omega_r(n^t)\) witnesses in \(\mathcal W_t\).
+\end{lemma}
+\begin{proof}
+First suppose \(t=1\). Count ordered pairs of witnesses \(B,C\)
+with distinct labels \(x_B,x_C\). There are only \(O(n)\) exceptional
+pairs with \(x_B\in C\) or \(x_C\in B\), since for each singleton
+witness at most one other singleton can equal its label. Each
+nonexceptional pair consists of distinct singletons whose union
+extends to \(\binom{n-4}{d-2}=\Omega_r(n^{d-2})\) \(d\)-sets
+avoiding both labels. All are outside \(\mathcal I\) by
+Lemma~\ref{private}. Each \(d\)-set can account for at most
+\(d^2\) ordered singleton pairs. Thus \eqref{fewholes} shows
+that the total number of mixed-label pairs is \(O_r(n)\).
+Let \(a_z\) count the witnesses with label \(z\), and put
+\(a=\sum_z a_z=|\mathcal W_1|=\Omega_r(n)\).
+The number of mixed-label ordered pairs is
+\[
+ a^2-\sum_z a_z^2\geq a(a-\max_z a_z).
+\]
+It follows that \(\max_z a_z=\Omega_r(n)\), as desired.
+
+Now suppose \(t\geq2\). Count ordered pairs \(B,C\in\mathcal W_t\)
+which have different labels and \(B\cap C\ne\varnothing\).
+There are at most \(O_r(n^{2t-2})\) exceptional pairs with one
+label in the other witness. Indeed, given \(B\), if \(x_B\in C\)
+then \(C\) contains the label \(x_B\notin B\) and some point of
+\(B\), giving at most \(t\binom{n-2}{t-2}\) choices; the reverse
+direction is identical. For each nonexceptional pair the union
+has size \(u\leq2t-1\leq d\). It extends to
+\[
+ \binom{n-u-2}{d-u}=\Omega_r(n^{d-2t+1})
+\]
+\(d\)-sets avoiding both labels, all outside \(\mathcal I\).
+The displayed lower bound follows from \(d-u\geq d-2t+1\geq0\)
+and fixed \(r\), including the case \(u=d\) where there is
+one extension. Each \(d\)-set accounts for at most
+\(\binom dt^2\) ordered pairs. By \eqref{fewholes} the number
+of nonexceptional pairs, and therefore of all mixed-label
+intersecting pairs, is \(O_r(n^{2t-2})\).
+
+For each \(v\in[n]\), let \(a_z(v)\) count witnesses in
+\(\mathcal W_t\) containing \(v\) with label \(z\), and define
+\(a(v)=\sum_z a_z(v)\), \(m(v)=\max_z a_z(v)\), with value zero
+if no witness contains \(v\). Counting the mixed-label pairs
+with weight \(|B\cap C|\leq t\), we have
+\[
+ \sum_v\left(a(v)^2-\sum_z a_z(v)^2\right)=O_r(n^{2t-2}).
+\]
+Since \(\sum_z a_z(v)^2\leq m(v)a(v)\), the summand is at least
+\(a(v)(a(v)-m(v))\geq(a(v)-m(v))^2\). Cauchy--Schwarz gives
+\[
+ \sum_v(a(v)-m(v))=O_r(n^{t-1/2}).
+\]
+Give each vertex \(v\) a primary label attaining \(m(v)\),
+breaking ties arbitrarily. Remove witnesses which have a vertex
+whose primary label differs from the witness's own label.
+At most the last displayed number are removed, so
+\(\Omega_r(n^t)\) witnesses survive.
+
+Let \(q_z\) be the number of vertices with primary label \(z\),
+and \(b_z\) the number of surviving witnesses with label \(z\).
+Every surviving witness is wholly contained in its own primary
+class. Hence \(b_z\leq\binom{q_z}t\leq q_z^t\) and
+\(\sum_z b_z^{1/t}\leq\sum_z q_z=n\). We conclude
+\[
+ \Omega_r(n^t)=\sum_z b_z
+ \leq (\max_z b_z)^{(t-1)/t}\sum_z b_z^{1/t}
+ \leq n(\max_z b_z)^{(t-1)/t}.
+\]
+Therefore some label occurs on \(\Omega_r(n^t)\) witnesses.
+\end{proof}
+
+Because the range of \(t\) is finite for fixed \(r\), we may choose
+a positive constant \(c_r\) such that Lemma~\ref{density} supplies
+a point \(x\) and a family \(\mathcal L\) of at least \(c_r n^t\)
+labeled \(t\)-witnesses with label \(x\), all contained in
+\(V=[n]\setminus\{x\}\). Every family member containing any
+\(C\in\mathcal L\) contains \(x\).
+
+\section{Charging missing star extensions}
+
+For \(v\in V\) write \(\deg_{\mathcal L}(v)=|\{C\in\mathcal L:
+v\in C\}|\). Choose a positive constant \(\delta_r\leq t c_r/2\)
+uniformly over the finitely many possible \(t\), and let
+\[
+ R=\{v\in V:\deg_{\mathcal L}(v)\geq\delta_r n^{t-1}\},
+ \qquad T=V\setminus R .
+\]
+The sum of degrees is \(t|\mathcal L|\geq t c_r n^t\), and each
+degree is at most \(n^{t-1}\). Points outside \(R\) contribute
+at most \(\delta_r n^t\) to the sum, so \(|R|\geq\delta_r n\).
+For \(v\in R\), there are \(\Omega_r(n^{t-1})\) witnesses
+\(C\in\mathcal L\) containing \(v\) which avoid any specified
+set of \(O(r)\) points other than \(v\): for \(t\geq2\), each
+excluded point eliminates at most \(\binom{n-2}{t-2}\) choices,
+and for \(t=1\) none are eliminated. All such lower bounds
+are uniform over the specified finite exclusions.
+
+Let \(\mathcal A=\{F\in\mathcal F:x\notin F\}\) and split it into
+\(\mathcal A_i=\mathcal A\cap\mathcal F_i\) for \(i=0,1\).
+The missing star extensions are indexed by
+\[
+ \mathcal H=\{E\in\binom Vd:E\cup\{x\}\notin\mathcal F\}.
+\]
+The private faces of \(\mathcal A_1\) belong to \(\mathcal H\),
+because an extension by \(x\) would give another member
+containing the face, contrary to Lemma~\ref{private}.
+Let their image be \(\mathcal J=\{E(F):F\in\mathcal A_1\}\)
+and put \(\mathcal K=\mathcal H\setminus\mathcal J\).
+We know \(|\mathcal J|=|\mathcal A_1|\); it remains to show
+\(|\mathcal K|\geq|\mathcal A_0|\).
+
+Let \(\mathcal D\) be the set of chosen witnesses of
+\(\mathcal A_0\). They are all unlabeled, are subsets of \(V\),
+and can have different cardinalities. Fix for each \(B\in\mathcal D\)
+a reference \(F^B\in\mathcal A_0\) with \(B_{F^B}=B\).
+By Lemma~\ref{classbounds},
+\begin{equation}\label{defectbound}
+ |\mathcal A_0|\leq r^2\sum_{B\in\mathcal D} n^{r-|B|-2}.
+\end{equation}
+We will prove that for some constant \(\kappa_r>0\),
+\begin{equation}\label{holebound}
+ |\mathcal K|\geq\kappa_r\sum_{B\in\mathcal D}n^{r-|B|-1}.
+\end{equation}
+If \(\mathcal D=\varnothing\) the assertion is immediate, so
+assume otherwise. We partition \(\mathcal D\) into three categories.
+
+\subsection*{Category 1: a witness meets \(R\)}
+
+Write \(b=|B|\), and choose \(v\in B\cap R\). There are
+\(\Omega_r(n^{t-1})\) witnesses \(C\in\mathcal L\) containing
+\(v\) and avoiding \((B\setminus\{v\})\cup(F^B\setminus B)\).
+Their union \(B\cup C\) has size \(b+t-1\leq d\).
+Extend it to a \(d\)-set \(E\) using \(r-b-t\geq0\) further
+points outside \(F^B\cup C\cup\{x\}\). There are
+\(\Omega_r(n^{r-b-t})\) choices for this extension, with
+exactly one choice when no further point is needed.
+Now \(E\cap F^B=B\); since \(x\notin F^B\), adding \(x\)
+to \(E\) would realize the forbidden witness of \(F^B\).
+Hence \(E\in\mathcal H\). Also \(C\subseteq E\), so any
+family member containing \(E\) must contain \(x\).
+In particular \(E\notin\mathcal J\). Thus \(E\in\mathcal K\).
+
+For each \(B\) in this category we produced
+\(\Omega_r(n^{r-b-1})\) choices of pairs and extensions.
+Any particular \(E\) can arise from at most
+\[
+ \left(\sum_{j=0}^h\binom dj\right)\binom dt\leq4^d
+\]
+pairs \(B,C\), since both are contained in \(E\) and the additional
+points are then determined. The regular point was fixed for
+each \(B\). If \(\mathcal D_1\) denotes this category, this yields
+for a constant \(c_1>0\) depending only on \(r\)
+\begin{equation}\label{regularholes}
+ |\mathcal K|\geq c_1\sum_{B\in\mathcal D_1} n^{r-|B|-1}.
+\end{equation}
+
+\subsection*{Categories 2 and 3: a witness is contained in \(T\)}
+
+For each remaining \(B\subseteq T\) (including possibly \(B=\varnothing\))
+let
+\[
+ \mathcal E_B=\{B\cup X:X\subseteq R\setminus F^B,\ |X|=d-|B|\}.
+\]
+Because \(|R|\geq\delta_r n\), we have
+\(|\mathcal E_B|\geq c_2 n^{r-|B|-1}\) for a constant \(c_2>0\)
+depending only on \(r\), uniformly for sufficiently large \(n\).
+Every \(E\in\mathcal E_B\) belongs to \(\mathcal H\), by
+\(E\cap F^B=B\) and \(x\notin F^B\). Moreover \(E\cap T=B\),
+so the collections \(\mathcal E_B\) are disjoint for distinct
+\(B\), even of unequal sizes.
+
+Category 2 consists of those \(B\) for which at least half
+of \(\mathcal E_B\) is in \(\mathcal K\). By disjointness,
+\begin{equation}\label{freeholes}
+ |\mathcal K|\geq \frac{c_2}{2}
+     \sum_{B\in\mathcal D_2}n^{r-|B|-1}.
+\end{equation}
+For the remaining category, \(\mathcal D_3\), more than half of
+each \(\mathcal E_B\) is in \(\mathcal J=\mathcal H\setminus\mathcal K\).
+Let \(\mathcal O\) be the union of these occupied candidates.
+Disjointness gives
+\begin{equation}\label{occupied}
+ |\mathcal O|\geq\frac{c_2}{2}
+     \sum_{B\in\mathcal D_3}n^{r-|B|-1}.
+\end{equation}
+For each \(E\in\mathcal O\), there is a unique \(B\in\mathcal D_3\)
+with \(E\in\mathcal E_B\), and a unique \(F'\in\mathcal A_1\)
+with \(E(F')=E\). Let \(B'=B_{F'}\) be its actual chosen labeled
+witness of size \(b'\leq h\), with label \(z=x_{B'}\).
+Then \(B'\subseteq E\), \(z\notin E\), and \(z\ne x\), since
+\(F'\) avoids \(x\).
+
+Crucially \(B'\) is not a subset of \(B\). Otherwise every family
+member containing \(B\) would contain \(B'\) and therefore \(z\).
+As \(z\notin E\supseteq B\), that would give a common point of the
+full link of \(B\), contradicting that \(B\) is unlabeled.
+Since \(E\cap T=B\), it follows that \(B'\cap R\ne\varnothing\).
+
+Let \(\mathcal P\) be the distinct witnesses \(B'\) obtained
+from the members of \(\mathcal O\). Any one \(B'\) can account
+for at most \(\binom{n-|B'|}{d-|B'|}\leq n^{r-|B'|-1}\)
+occupied \(d\)-sets, all of which contain it. Hence
+\begin{equation}\label{secondaryweight}
+ \sum_{B'\in\mathcal P}n^{r-|B'|-1}\geq |\mathcal O|.
+\end{equation}
+For each \(B'\in\mathcal P\), fix \(w\in B'\cap R\), and put
+\(z=x_{B'}\). Choose \(C\in\mathcal L\) containing \(w\) and
+avoiding \((B'\setminus\{w\})\cup\{z\}\), in
+\(\Omega_r(n^{t-1})\) ways. The union \(B'\cup C\) has size
+\(b'+t-1\leq d\) and avoids \(x,z\). Complete it to
+a \(d\)-set \(E'\) avoiding \(x,z\) by adding \(r-b'-t\)
+points outside the union and \(\{x,z\}\). There are
+\(\Omega_r(n^{r-b'-t})\) choices. The two witnesses \(B',C\)
+have distinct labels \(z,x\), both outside \(E'\). By
+Lemma~\ref{private}, no family member contains \(E'\);
+in particular \(E'\in\mathcal K\).
+
+The same \(4^d\) multiplicity bound applies to each \(E'\)
+across all varying sizes of \(B'\), since the witness pair is
+contained in \(E'\) and the completion is determined. We obtain
+\[
+ |\mathcal K|\geq c_3\sum_{B'\in\mathcal P}n^{r-|B'|-1}
+ \geq c_3|\mathcal O|
+ \geq \frac{c_3c_2}{2}\sum_{B\in\mathcal D_3}n^{r-|B|-1}
+\]
+by \eqref{secondaryweight} and \eqref{occupied}, for a positive
+constant \(c_3\) depending only on \(r\).
+
+Together with \eqref{regularholes} and \eqref{freeholes}, this
+proves \eqref{holebound} with
+\(\kappa_r=\tfrac13\min(c_1,c_2/2,c_3c_2/2)>0\).
+Indeed the three lower bounds all apply to the same set
+\(\mathcal K\), whose size is at least the maximum, and hence
+the average, of those bounds. No disjointness between the
+three categories of resulting holes is assumed.
+
+\section{Conclusion and sharpness}
+
+For sufficiently large \(n\) depending only on \(r\), in particular
+\(n\geq r^2/\kappa_r\), the right-hand side of \eqref{holebound}
+dominates the right-hand side of \eqref{defectbound}.
+Thus \(|\mathcal K|\geq|\mathcal A_0|\). It follows that
+\[
+ |\mathcal H|=|\mathcal J|+|\mathcal K|
+ \geq|\mathcal A_1|+|\mathcal A_0|=|\mathcal A|.
+\]
+Exactly \(\binom{n-1}d-|\mathcal H|\) members of \(\mathcal F\)
+contain \(x\). Consequently
+\[
+ |\mathcal F|=\binom{n-1}d-|\mathcal H|+|\mathcal A|
+ \leq\binom{n-1}d.
+\]
+A star attains the bound, since the empty set is a missing
+trace for every one of its members. This completes
+Theorem~\ref{variable}. Taking \(r=2s\) proves
+Theorem~\ref{midpoint}: for the exact-size witness condition a star
+also works, because each member has an \(s\)-subset avoiding
+the star center, which cannot occur as an intersection of two
+star members.
+
+\begin{corollary}\label{sharp}
+For every fixed \(r\geq3\), the cap \(\lfloor r/2\rfloor\)
+in Theorem~\ref{variable} is the largest integer cap for which
+the universal eventual star bound holds. In fact, allowing
+witnesses of size at most \(\lfloor r/2\rfloor+1\) permits
+families larger than a star for every \(n\geq2r\).
+\end{corollary}
+\begin{proof}
+For \(r\geq5\), use Xu's construction
+\cite[Theorem~1.2]{Xu} with \(d=r-1\) and
+\(s=\lfloor r/2\rfloor+1\).
+Then \(d\geq4\), \(s=\lceil(d+2)/2\rceil\leq d-1\), and
+the stated excess is positive for every \(n\geq2(d+1)=2r\).
+For \(r=3,4\), this enlarged cap is \(r-1\), and the classical
+Ahlswede--Khachatrian family \cite{AK}, as restated in
+\cite[Section~1]{TX}, has VC-dimension at most \(r-1\) and size
+\[
+ \binom{n-1}{r-1}+\binom{n-4}{r-3}>\binom{n-1}{r-1}.
+\]
+No member of this family is shattered, so each has a missing
+trace of size at most \(r-1\). Thus it satisfies the enlarged
+cap. These are existing lower-bound constructions, used here to
+establish sharpness of the variable-size upper bound.
+\end{proof}
+
+The sharpness statement concerns the \emph{maximum allowed witness
+size}, not a claim that every larger fixed witness size fails.
+For example, the fixed-size endpoint \(s=d\) is covered by
+\cite{CXYZ}. For \(r=1,2\) there is no larger proper-witness cap
+to consider. Together with the previously known results,
+Theorem~\ref{midpoint} settles the remaining eventual star-bound
+question for each fixed pair \((d,s)\) in the uniform witness
+problem. We do not determine the smallest possible \(n_0(r)\)
+or classify all equality cases.
+
+\section*{Contribution and verification}
+The proof was developed using Asri, an OpenAI GPT-6.2 Astra Ultra
+assistant, under the author's direction. Independent AI checks
+reviewed the midpoint argument and the variable-size extension
+and performed finite diagnostics, including literal private-face
+and mixed-label hole tests. OpenAI Codex assisted with release
+preparation. No human peer review or formal proof-assistant
+verification of the new upper bound is claimed. The result rests
+on the analytic proof, rather than finite testing.
+
+\begin{thebibliography}{9}
+\bibitem{AK}
+R.~Ahlswede and L.~H.~Khachatrian,
+\emph{Counterexample to the Frankl--Pach conjecture for uniform,
+dense families},
+Combinatorica \textbf{17} (1997), 299--301.
+
+\bibitem{CXYZ}
+T.-W.~Chao, Zixiang Xu, C.~H.~Yip and S.~Zhang,
+\emph{Uniform set systems with small VC-dimension},
+International Mathematics Research Notices \textbf{2025}, no.~17,
+rnaf269. \href{https://doi.org/10.1093/imrn/rnaf269}{doi:10.1093/imrn/rnaf269};
+\href{https://arxiv.org/abs/2501.13850v2}{arXiv:2501.13850v2}.
+
+\bibitem{CXZ}
+T.-W.~Chao, Zixuan Xu and D.~Zakharov,
+\emph{Uniform set systems with uniform witnesses},
+\href{https://arxiv.org/abs/2602.17459v2}{arXiv:2602.17459v2},
+23 March 2026.
+
+\bibitem{LeanXu}
+IIIS Lean, \emph{UniformMissingTraceFamily: Lean 4 formalization
+of A disproof of the uniform witness conjecture},
+\url{https://github.com/iiis-lean/UniformMissingTraceFamily}.
+
+\bibitem{TX}
+T.~Tran and Zixiang Xu,
+\emph{Beating the Ahlswede--Khachatrian bound for the
+Erd\H{o}s--Frankl--Pach problem},
+\href{https://arxiv.org/abs/2606.23469v1}{arXiv:2606.23469v1},
+22 June 2026.
+
+\bibitem{Xu}
+Zixiang Xu,
+\emph{A disproof of the uniform witness conjecture},
+\href{https://arxiv.org/abs/2606.24776v1}{arXiv:2606.24776v1},
+23 June 2026.
+\end{thebibliography}
+\end{document}

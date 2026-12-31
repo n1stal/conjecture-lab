@@ -2,7 +2,7 @@
 const pc=x=>{let s=0;while(x){x&=x-1;s++;}return s;};
 const comb=(n,k)=>{let a=[];for(let x=0;x<1<<n;x++)if(pc(x)===k)a.push(x);return a;};
 const bin=(n,k)=>comb(n,k).length;
-let S={cases:0,mixed:0,isolatedOnly:0,noIsolate:0,firstStates:0,secondStates:0,firstTransitions:0,secondTransitions:0,projectionCases:0,maxPQoverD:0,weightedTests:0,extremalSystems:0,disjointChecks:0};let seed=938712;const rand=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n);
+let S={cases:0,mixed:0,isolatedOnly:0,noIsolate:0,firstStates:0,secondStates:0,firstTransitions:0,secondTransitions:0,maxPQoverD:0,weightedTests:0,extremalSystems:0,disjointChecks:0};let seed=938712;const rand=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n);
 function test(r,n,A){let m=A.length;if(!m)return;let N=A.map(x=>A.reduce((s,y,j)=>s|(!(x&y)?1<<j:0),0)),iso=0;N.forEach((v,i)=>{if(!v)iso|=1<<i;});let all=(1<<m)-1;S.cases++;if(!iso)S.noIsolate++;else if(iso===all)S.isolatedOnly++;else S.mixed++;
 // Every possible actual-edge deletion on isolated types realized by B of size r+1
 // using fresh elements outside the union if necessary.

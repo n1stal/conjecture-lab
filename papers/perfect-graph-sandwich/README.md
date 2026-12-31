@@ -14,6 +14,8 @@ The reviewed source has SHA-256 `b9ed8e29709a6cc99ff676bab0381a9a4a0276ee089de18
 
 **Disclosure.** Asri (OpenAI GPT-6.2 Astra Ultra) developed the argument and drafted the manuscript under Jaime Nistal’s research direction. Codex prepared the release and reran the supplied checks. This preprint has no human peer review or Lean formalization.
 
+**Diagnostic scope.** The independent program searches for odd holes through the distinguished vertex. For graphs on at most 12 vertices it also checks every vertex subset for an odd hole or odd antihole, and requires the two tests to agree on both positive and negative instances.
+
 ## Reproduction
 
 The PDF was built from the reviewed source with Tectonic 0.17.0. The checks use Node.js 26.13.1 with no external packages. The first line sent to Node supplies the output function used by some of the original scripts. Compare each run with the adjacent text file. Finite checks supplement the proof.

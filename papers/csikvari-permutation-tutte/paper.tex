@@ -4,14 +4,17 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newcommand{\ax}{\widetilde T}
-\title{The fully leafed complete bipartite graph is not extremal for the permutation Tutte polynomial}
+\title{An exact 6,000-vertex comparison for the permutation Tutte product}
 \author{Jaime Nistal}
-\date{29 December 2026}
+\date{29 December 2026, revised 31 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Csikv\'ari conjectured in 2026 that attaching one leaf to each vertex of $K_{k,k}$ minimizes the product of the $(2,0)$ and $(0,2)$ permutation Tutte evaluations among bipartite graphs on $4k$ vertices without isolates. We disprove this conjecture. Replacing a small positive fraction of the leafed core pairs by twice as many unleafed core pairs decreases the exponential rate of both evaluations. The construction gives connected, balanced counterexamples for every $k\ge 10^9$ by an elementary argument. An exact finite certificate gives a counterexample already at $k=1500$.
+Csikv\'ari conjectured that attaching one leaf to each vertex of $K_{k,k}$ minimizes the product of the $(2,0)$ and $(0,2)$ permutation Tutte evaluations among bipartite graphs on $4k$ vertices without isolates. Zixuan He had already disproved this conjecture using a partially leafed complete bipartite graph. In the same family we give an exact rational comparison on $6{,}000$ vertices and an elementary estimate for every $k\ge10^9$. We make no minimality claim for the size of the example.
 \end{abstract}
+
+\paragraph{Prior counterexample and correction.}
+The first edition missed He's earlier disproof \cite{He}. His comparison uses a fully leafed core with $6401L$ vertices per side and a competing core with $6402L$ vertices per side, $6400L$ of them leafed on each side. Both graphs have $25604L$ vertices. He's Sections~2--3 also give the two-maxima integral and exponential-peak method used below. Li, Ge and Ma explicitly credit He and prove general growth bounds for the same family \cite[Section~4, Lemma~4.1]{LGM}. Our estimate is included to make the comparison self-contained. We withdraw any implication of priority for the disproof or the family. Here we record a smaller certified example and an estimate for all sufficiently large orders divisible by four.
 
 \section{Construction}
 Write $H(r,s)$ for $K_{r+s,r+s}$ with one new pendant leaf at each of $s$ distinct core vertices on each side. Its order is $2r+4s$, it is connected with no isolated vertices when $r+s>0$, and an automorphism exchanges its two bipartite classes. In particular it has equal positive axis evaluations. The graph proposed in \cite[Conjecture~7.4]{Csi} is $H(0,k)$.
@@ -95,11 +98,13 @@ Since $4/5<M-\delta<M\le1$, the ratio of the two axes is at most $10^{20}k^2\exp
 
 For the bounded certificate, integrating (2) exactly gives the ratio of the two axis values at $(k,m)=(1500,1)$ in the strict rational interval $(0.99966,0.99967)$. The supplied verifier reproduces this calculation, tests both axes by brute permutation enumeration on three small graphs, and tests the opposite sign at $(1000,1)$. The finite check is independent of the analytic comparison for $k\ge10^9$. No claim is made about the smallest counterexample or about the true minimizer.
 
-\paragraph{Disclosure.} AI systems assisted with finding the construction and producing and checking the proof and code. Neither human peer review nor formal proof-assistant verification is implied.
+\paragraph{Disclosure.} AI systems assisted with finding the construction and producing and checking the proof and code. Codex assisted with the priority correction and reproduced the exact arithmetic check. Neither human peer review nor formal proof-assistant verification is implied.
 
-\begin{thebibliography}{3}
+\begin{thebibliography}{5}
 \bibitem{BCKP} C.~Beke, G.~K.~Cs\'aji, P.~Csikv\'ari and S.~Pituk, Permutation Tutte polynomial, \emph{European J. Combin.} \textbf{120} (2024), 104003.
 \bibitem{Csi} P.~Csikv\'ari, Around the Merino--Welsh conjecture: improving Jackson's inequality, \emph{European J. Combin.} \textbf{137} (2026), 104402. \href{https://arxiv.org/abs/2502.19196v2}{arXiv:2502.19196v2}.
 \bibitem{Chen} J.~Chen, Highly connected counterexamples to the permutation Tutte inequality (2026). \href{https://hexagonmath.org/2610.00433v1}{Hexagon 2610.00433v1}.
+\bibitem{He} Z.~He, An equal-order counterexample for the permutation Tutte product, \href{https://worldresearchstate.com/research/papers/WRS-P006074/v/1/}{WRS-P006074, version 1}, 10 December 2026.
+\bibitem{LGM} Z.~Li, J.~Ge and T.~Ma, The exact threshold for the multiplicative permutation Tutte inequality, \href{https://arxiv.org/abs/2612.43643v1}{arXiv:2612.43643v1}, 2026.
 \end{thebibliography}
 \end{document}

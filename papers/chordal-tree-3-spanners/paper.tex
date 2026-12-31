@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\feas}{\mathcal R}
+\title{A Polynomial-Time Algorithm for Tree 3-Spanners of Chordal Graphs}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A tree 3-spanner of a graph $G$ is a spanning tree of $G$ in which the endpoints of every edge of $G$ have distance at most three. We give a polynomial-time algorithm to recognize and construct tree 3-spanners of arbitrary chordal graphs, answering the question of Brandst\"adt, Dragan, H.-O. Le and V. B. Le (Theoretical Computer Science, 2004), reiterated by Ahn, Jaffke, Kwon and Lima in 2022. The minimal subtree spanning a maximal clique of a chordal graph in a tree 3-spanner is a star or double-star and has at most one external vertex. Adding that vertex to the clique preserves a running-intersection property. This leads to a dynamic program on a clique tree. Although a double-star can have exponentially many leaf assignments, the feasible assignments for a fixed center edge are described by unary constraints and implications: the same-center transition preserves closure under coordinatewise minimum and maximum, and different-center transitions can only add the two extreme assignments on the common leaf domain. A polynomial-size symbolic representation therefore suffices, even for arbitrarily large cliques. The result concerns chordal graphs only, and is consistent with the recent NP-completeness result for unrestricted graphs.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite, simple and undirected. A graph is chordal if it has no induced cycle of length greater than three. For a connected graph $G$ a tree $t$-spanner is a spanning tree $T\subseteq G$ such that $d_T(u,v)\leq t d_G(u,v)$ for all vertices $u,v$. Equivalently, $d_T(u,v)\leq t$ for every edge $uv$ of $G$: necessity is immediate, and sufficiency follows by considering the edges of a shortest $G$-path and applying the triangle inequality in $T$. We address the decision and construction problem for $t=3$.
+
+Brandst\"adt, Dragan, H.-O. Le and V. B. Le~\cite{bdll} established NP-completeness for larger fixed stretches on chordal graphs and explicitly left stretch three unresolved even there. They also established several positive results for subclasses. Later work on 2-sep chordal graphs~\cite{twosep} and well-partitioned chordal graphs~\cite{ajkl} obtained further positive results. The latter paper reiterates the open chordal complexity question and proves constructibility for its own subclass (the clique partition tree in that subclass is not the maximal-clique tree used here). There are also polynomial algorithms under different restrictions, for example planarity~\cite{planar}, input diameter at most three~\cite{diameter}, or small maximum degree~\cite{degree}.
+
+Lin and Lin~\cite{linlin} claimed a polynomial recognition algorithm on general graphs, relying on their Lemma 4.3 concerning optimal trees across closed-neighborhood separators. A recent preprint by Chan, P.-T. Lin, Shih, Tsai and Wu~\cite{chan}, dated 22 December 2026, proves NP-completeness of the unrestricted problem and gives a counterexample to the earlier decomposition lemma. Their reduction is not a reduction to chordal graphs: the vertex gadget begins with $K_6$ and subdivides the three edges of a perfect matching; the four original endpoints of any two of these subdivided edges induce a four-cycle. Subsequent edges in the reduction do not change this induced subgraph. We give a distinct decomposition that works on chordal graphs. In particular we do not require local trees to have minimum stretch in their individual bags. Section~\ref{sec:counter} gives a small chordal obstruction to that optimality requirement in the literal earlier lemma.
+
+\begin{theorem}\label{thm:main}
+There is a polynomial-time algorithm that, given a connected chordal graph $G$, decides whether $G$ has a tree 3-spanner and, when one exists, constructs such a tree. For an $n$-vertex input, a direct implementation of the algorithm takes $O(n^7)$ elementary operations and $O(n^5)$ storage.
+\end{theorem}
+
+The algorithm does not require that a special clique partition be given. A single vertex has the trivial tree; a disconnected graph cannot have a spanning tree. These cases may be settled before applying the algorithm. We assume henceforth that the input is nonempty and connected.
+
+\section{Clique-tree structure}
+
+A clique tree of a connected chordal graph is a tree whose nodes are its distinct maximal cliques and such that, for every vertex $v$, the set of nodes containing $v$ induces a nonempty connected subtree. For self-containment we recall a polynomial construction.
+
+A vertex is simplicial if its neighbors form a clique. Every noncomplete chordal graph has two nonadjacent simplicial vertices. To see this, induct on the number of vertices. In a disconnected graph choose a simplicial vertex from each of two components by induction (a complete component is immediate). If the graph is connected and noncomplete, choose nonadjacent vertices and an inclusion-minimal separator $S$ separating them. Each vertex of $S$ has a neighbor in each of the components $A,B$ of the two vertices in $G-S$: otherwise that separator vertex would be unnecessary. If two vertices of $S$ are nonadjacent, concatenate shortest paths between them with interiors in $A$ and in $B$. Each path is induced, there are no edges between its interior and the other interior, and the endpoints are nonadjacent. This gives an induced cycle of length at least four, impossible. Hence $S$ is a clique. The induced graphs on $A\cup S$ and $B\cup S$ are smaller. In each, if complete, any vertex outside $S$ is simplicial; otherwise two nonadjacent simplicial vertices exist by induction and at least one lies outside the clique $S$. Such vertices remain simplicial in $G$, since a component of $G-S$ has no neighbors in another component. The two chosen vertices are nonadjacent, as required.
+
+Greedily deleting simplicial vertices now gives a perfect elimination ordering, in which the later neighbors of each vertex form a clique. A connected graph remains connected on deleting a simplicial vertex while at least one vertex remains: a path through that vertex can be rerouted across its clique of neighbors. Reinsert vertices in reverse order starting with a singleton maximal clique. If the next vertex is $v$ and its neighbors among the already inserted vertices are $N$, then $N$ is a clique. If $N$ is itself a maximal clique, replace its node by $N\cup\{v\}$. Otherwise attach a new leaf node $N\cup\{v\}$ to any existing maximal clique containing $N$. The new clique is maximal, since all previously inserted neighbors of $v$ are exactly $N$; all old maximal cliques except a possible node equal to $N$ remain maximal. Running intersection is preserved by each insertion. This constructs a clique tree with at most $n$ nodes, using only polynomially many adjacency and set-inclusion tests. It also provides chordality recognition if desired: a graph with a perfect elimination ordering cannot have an induced cycle of length at least four, considering the first deleted vertex of such a cycle.
+
+Fix a clique tree $\mathcal C$. For an edge $KL$ of $\mathcal C$, its removal gives two sides. The occurrence subtree of a vertex not in $K\cap L$ lies entirely on one side. In particular, if its occurrence subtree lies on the $L$ side, all maximal cliques containing it are on that side. Every graph edge belongs to some maximal clique. We will use the following consequence: if $v\in K$, the occurrence subtree of $w$ is on the $L$ side, and $vw\in E(G)$, then $v\in K\cap L$. Indeed $v$ occurs at $K$ and in a clique on the $L$ side that contains $vw$, so it occurs along the intervening clique-tree path.
+
+The following clique-hull description is the content of \cite[Lemma~13]{bdll}; we include a proof and the external-vertex observation for completeness.
+
+\begin{lemma}[Clique hulls]\label{lem:hull}
+Suppose $T$ is a tree 3-spanner of $G$ and $K$ is a maximal clique. Let $H_K$ be the minimal subtree of $T$ containing $K$. Its vertex set $B_K$ is either $K$ or $K$ together with one external vertex. The tree $H_K$ is a star (including the singleton and edge cases), or a double-star of diameter three. A star has a center in $K$. A double-star has a central edge with at least one endpoint in $K$. If there is an external vertex, it is one endpoint of this central edge, and has at least two neighbors in $K$ in $T$.
+\end{lemma}
+\begin{proof}
+Every leaf of the minimal subtree belongs to $K$. Since all pairs in $K$ are adjacent in $G$, their distances in $T$ are at most three. A diameter of a tree is realized by leaves, so $H_K$ has diameter at most three. A tree of diameter at most two is a star, and a tree of diameter three consists of its central edge and leaves adjacent to one of the endpoints. A star center outside $K$ would be adjacent to every vertex of $K$ in $G$, contradicting maximality. For an edge choose either endpoint in $K$ as center; both vertices are in $K$.
+
+Suppose the central edge of a diameter-three hull is $cd$ and both $c,d$ are outside $K$. Maximality yields $x\in K$ nonadjacent to $d$, and $y\in K$ nonadjacent to $c$. Since every vertex of $K$ is a leaf of the double-star, $x$ is attached to $c$ and $y$ to $d$. Thus $x,y$ are distinct and $c,x,y,d$ form an induced four-cycle in $G$: its two diagonals are the nonedges just chosen, while $xy\in E(G)$ because $K$ is a clique. This contradicts chordality. Finally each central-edge endpoint of a diameter-three tree has at least one leaf neighbor. When one endpoint is external, its other endpoint and at least one leaf belong to $K$. This gives the last assertion.
+\end{proof}
+
+\begin{lemma}[External vertices and overlap]\label{lem:prop}
+For a tree 3-spanner and its clique hulls as in Lemma~\ref{lem:hull}, let $K,L$ be adjacent nodes of $\mathcal C$.
+\begin{enumerate}
+\item If $w\in B_K\setminus K$ and its original occurrence subtree is on the $L$ side of $KL$, then $w\in B_L$ and $w$ is a center of $H_L$.
+\item If $w\in B_K\setminus K$ belongs to $B_L$, it is also a center of $H_L$.
+\item The expanded bags $B_K$ satisfy running intersection. The induced trees $H_K[B_K\cap B_L]$ and $H_L[B_K\cap B_L]$ are connected and identical.
+\end{enumerate}
+Here centers refer to a chosen star center or the two endpoints of a double-star central edge.
+\end{lemma}
+\begin{proof}
+For part 1, the external vertex $w$ has two distinct neighbors in $K$ in $T$ by Lemma~\ref{lem:hull}. The clique-tree consequence preceding that lemma implies both neighbors belong to $K\cap L$. Their unique $T$-path goes through $w$, so $w$ is an internal vertex of $H_L$, hence a center. For part 2, if $w$ is external to $L$ use Lemma~\ref{lem:hull}; if $w\in L$, its original occurrence subtree lies on the $L$ side (it does not contain $K$), so part 1 applies.
+
+For any $w$ appearing in an expanded bag but not the original clique, follow the path toward the connected subtree of original occurrences of $w$. Part 1 propagates the expanded occurrence across each successive edge until reaching that subtree. Together with original running intersection, this proves expanded running intersection. Finally $H_K,H_L$ are subtrees of one tree, so they contain the unique tree path between any two of their common vertices, and on common vertices their induced edge sets agree. Their overlap is nonempty because adjacent maximal cliques of the clique tree of a connected graph intersect. The latter follows also from the construction: every added leaf clique attaches along a nonempty neighbor set.
+\end{proof}
+
+\section{Local states and compatibility}
+
+Fix one order of the vertices of $G$. For each maximal clique $K$ enumerate the following \emph{labels}; each determines an expanded bag and a candidate family of local trees.
+\begin{itemize}
+\item A star label $c\in K$ has bag $B=K$ and fixed edges $cv$ for all $v\in K\setminus\{c\}$.
+\item A double-star label $cd\in E(G)$ with at least one endpoint in $K$ has bag $B=K\cup\{c,d\}$. We always write $c<d$ in the fixed vertex order. The edge $cd$ is mandatory. Each vertex $v\in B\setminus\{c,d\}=K\setminus\{c,d\}$ is assigned one Boolean variable $x_v$: value zero attaches $v$ to $c$, and value one attaches $v$ to $d$.
+\end{itemize}
+The term center of a label means its designated star center or either designated endpoint of the central edge. We do not require that a double-star label produce a tree of diameter exactly three: allowing a redundant endpoint creates no difficulty and avoids extra constraints on the leaf variables. Local adjacency is checked by unary restrictions forbidding any attachment edge absent in $G$. If both choices are forbidden, the label is infeasible. A local tree is a spanning tree of its bag, contained in $G$, and of diameter at most three. There are $O(n^2)$ labels per clique and at most $n$ variables per label.
+
+For adjacent clique-tree nodes $K,L$ with chosen labels and bags $B_K,B_L$, impose the following three compatibility conditions.
+\begin{enumerate}
+\item Whenever $w\in B_K\setminus K$ has original occurrence subtree on the $L$ side, require $w\in B_L$; impose the symmetric condition as well.
+\item Whenever $w\in B_K\setminus K$ lies in $B_L$, require $w$ to be a designated center of the label of $L$; again impose the symmetric condition.
+\item The local trees on $B_K,B_L$, restricted to their common vertex set $I=B_K\cap B_L$, must be connected and have identical edges.
+\end{enumerate}
+The first two conditions depend only on labels, not on the leaf assignments. We refer to a complete choice of labels and leaf assignments satisfying local adjacency and all three compatibility conditions as an accepted system.
+
+\begin{lemma}[Gluing]\label{lem:glue}
+The graph has a tree 3-spanner if and only if there exists an accepted system. For any accepted system, the union of its local trees is a tree 3-spanner.
+\end{lemma}
+\begin{proof}
+A tree 3-spanner yields the true clique hulls of Lemma~\ref{lem:hull}, each expressible by a label and assignment, and Lemma~\ref{lem:prop} establishes compatibility. For the converse, condition 1 gives expanded running intersection exactly as in the proof of Lemma~\ref{lem:prop}: occurrences outside original cliques propagate along the path toward the original occurrence subtree. This uses only condition 1 and remains valid for labels with redundant designated endpoints.
+
+Root $\mathcal C$, and join the bags in an order with each node after its parent. When a new bag is attached, the intersection with the union of previous bags is precisely its intersection with its parent bag: any vertex in a new and an earlier bag lies in every intervening bag by expanded running intersection. The local tree on this intersection is nonempty and connected. Moreover the edge sets agree on it. To justify agreement with the entire previously glued tree, note first that the parent local tree already contains every edge of its own connected subtree, and any extra edge between its vertices in the already glued tree would form a cycle. Thus the restriction of the already glued tree to the intersection is just the restriction of the parent tree. Two trees with the same nonempty common connected subtree glue to a tree: one can either count edges or use uniqueness of paths. Induction therefore proves that the union is a tree. It contains every vertex because the original maximal cliques cover $V(G)$; every selected edge belongs to $G$. Each edge $uv$ of $G$ has both endpoints in some original maximal clique and thus has distance at most three in the corresponding local tree. That path remains in the union tree, proving the spanner condition.
+\end{proof}
+
+\section{Symbolic Boolean relations}
+
+For a finite variable set $U$, identify assignments with $\{0,1\}^U$, ordered coordinatewise. We represent a relation by an infeasibility flag or by a conjunction of unary fixings $x_i=0$ or $x_i=1$ and implications $x_i\leq x_j$ (equivalently $x_i=1$ implies $x_j=1$). The latter are directed constraints, without negated antecedents.
+
+\begin{lemma}[Representation]\label{lem:lattice}
+A nonempty relation $R\subseteq\{0,1\}^U$ is closed under coordinatewise minimum and maximum if and only if it is describable by unary fixings and implications. A description requires at most $O(|U|^2+|U|+1)$ constraints. Such relations can be tested for feasibility, projected to any subset of coordinates, intersected, and enlarged by either or both of the vectors $0^U,1^U$, using polynomial time in $|U|$; the resulting relation remains representable, with emptiness handled separately.
+\end{lemma}
+\begin{proof}
+Unary and implication constraints are preserved by both coordinatewise operations, so necessity in that direction is immediate. Suppose $R$ is nonempty and closed under both operations. Let $a=\min R$, $b=\max R$ (coordinatewise). For every coordinate $i$ with $b_i=1$ let $a^i$ be the minimum of all assignments in $R$ with coordinate $i$ equal to one. Closure implies that all these vectors are in $R$. Include the unary fixings of coordinates with $a_i=b_i$, and include every implication valid on $R$. If $x$ satisfies those constraints, then $a\leq x\leq b$. For any $i$ with $x_i=1$, every coordinate $j$ with $a^i_j=1$ must have $x_j=1$ by the valid implication $i\to j$. Therefore
+\[
+  x=a\vee\bigvee_{i:x_i=1}a^i\in R,
+\]
+where $\vee$ is coordinatewise maximum (an empty join leaves $a$). The opposite inclusion is by validity of all constraints. This proves representation.
+
+Feasibility of a described relation is determined by propagating forced ones along the directed implication edges. If a forced zero is reached the system is infeasible; otherwise set all remaining coordinates to zero. This also produces a satisfying vector. Testing a valid unary or implication amounts to adding its negation and testing infeasibility; for $x_i\leq x_j$ the negation is the two fixings $x_i=1,x_j=0$. There are quadratically many such tests, each doable in quadratic time by graph search on the implication digraph.
+
+Intersection is obtained simply by conjunction. Projection to a subset of coordinates preserves min/max closure by taking witnesses before applying the coordinate operations. A nonempty projected relation is represented by testing all semantic unary fixings and implications on those coordinates using the original system, because a constraint on retained coordinates is valid on the projection exactly when valid on the original relation. This is important: merely deleting clauses mentioning discarded coordinates need not give the projection. Finally adjoining either of the two extreme vectors $0^U,1^U$ preserves closure, since their componentwise operations with any vector return one or the other vector. If the old relation is empty, the union consists of at most the two corners, again closed. If it is nonempty, test each valid unary or implication on the old relation and on the added vectors, keeping precisely those valid on all. The representation result applies to the enlarged relation. For $U=\varnothing$ there is exactly one assignment, so emptiness or nonemptiness suffices throughout.
+\end{proof}
+
+\section{Dynamic programming on the clique tree}
+
+Root $\mathcal C$. For every node $K$ and every fixed label $\lambda$ of $K$, let $\feas_{K,\lambda}$ be the relation on that label's leaf variables consisting of all assignments that extend to an accepted system on the subtree rooted at $K$, with $\lambda$ fixed at $K$. We prove by induction that these relations are representable as in Lemma~\ref{lem:lattice}, and give polynomial-time operations to compute them. At a leaf node, local adjacency supplies precisely unary fixings.
+
+Fix a parent node $K$, its label $\lambda$, and a child $L$. Assume that all child relations have been computed. In finding the parent assignments extendible through this child, consider only child labels $\mu$ with a nonempty relation and satisfying compatibility conditions 1 and 2. Denote by $P$ the designated center set of $\lambda$ (a singleton or two endpoints), and by $U$ its set of shared leaf variables:
+\[
+ U =
+ \begin{cases}
+  (K\cap L)\setminus P,&\text{if $\lambda$ is a double-star label},\\
+  \varnothing,&\text{if $\lambda$ is a star label}.
+ \end{cases}
+\]
+The important fact is that $U$ is independent of the child label. Indeed, the parent leaf variables are indexed by $K\setminus P$. If one such vertex belongs to the child bag but not to $L$, it is a child external vertex and compatibility condition 2 forces it to be a designated parent center, a contradiction. Thus the parent variables indexed by the shared vertices are exactly $U$. The full common vertex set $I=B_K\cap B_L$ can vary with $\mu$, but for a fixed pair of labels, the parent tree restricted to $I$ depends only on the parent assignment on $U$.
+
+We now compute the relation on $\{0,1\}^U$ of assignments that permit a compatible child. The key distinction is whether the labels designate exactly the same center or exactly the same central edge.
+
+\subsection{Same label}
+
+There is at most one same-center-label option for $L$: the center or the ordered central edge uniquely specifies that option and hence its bag. If this option does not exist, or is incompatible with conditions 1 and 2, or its child relation is empty, its contribution is empty.
+
+If both labels designate the same star center, each bag contains that center. Their common induced star is connected and coincides automatically, so a feasible child supplies the unique empty assignment on $U$. If both labels designate the same double-star edge $cd$, both $c,d$ are in both bags. In the common intersection, the center edge is present, and every shared leaf is attached to exactly one of its two endpoints. Thus the common induced tree is always connected, and exact edge-set agreement holds if and only if every shared leaf is assigned the same endpoint by the two local trees. Here the shared leaves are precisely the coordinates $U$ on both sides: neither designated endpoint is a leaf, and every non-center in either bag belongs to its original clique. The fixed vertex order ensures that bits have the same meaning on both sides. Consequently the relation supplied by this option is precisely the projection of $\feas_{L,\mu}$ onto $U$. Lemma~\ref{lem:lattice} represents it in polynomial time. This also covers a common set consisting only of the center edge.
+
+In both cases the same-label contribution, denoted $R_0$, is therefore min/max-closed (or empty).
+
+\subsection{Different labels}
+
+\begin{lemma}[Corner restriction]\label{lem:corners}
+For any feasible different-label pair $\lambda,\mu$ satisfying compatibility, the parent assignment on $U$ equals either $0^U$ or $1^U$. When $U=\varnothing$ this means the unique empty assignment.
+\end{lemma}
+\begin{proof}
+For a star or empty variable domain the assertion is immediate. Otherwise suppose two shared parent leaves $v,w\in U$ choose distinct parent centers $c,d$. The unique parent local tree path between them is $v,c,d,w$. By connectivity on the shared set $I$, this entire path is in the common induced tree; in particular both $c,d$ are shared. By edge-set agreement it lies in the child local tree. A diameter-at-most-three tree containing a path of length three must have diameter exactly three, with the middle edge of that path as its unique central edge. (Its other vertices are leaves attached to one of the two middle vertices.) Hence the child label must be the same double-star central edge $cd$, contradicting the different-label assumption. Thus no two shared leaves choose distinct centers.
+\end{proof}
+
+For each of the at most two corners, and each eligible different-label child option, test compatibility as follows. The corner determines the restricted parent tree on $I$ exactly; reject if this restricted graph is disconnected. For the child, test that every fixed edge restricted to $I$ is present in that parent restriction. For a child double-star, the two candidate edges of each leaf have that leaf as a unique non-center endpoint, so they belong to no other leaf's candidate edge set. For each child variable, restrict each possible attachment edge to $I$ (retain it if both endpoints are in $I$, otherwise it contributes no edge). Compare this with the part of the parent restricted edge set belonging to that leaf's candidate edges; forbid any choice whose contribution differs. Also reject if some parent restricted edge is not among the child's fixed edge set or candidate edge sets. For a child star there are only fixed edges, and we simply compare its restricted edge set with the parent's. These tests are exactly edge-set equality: a double-star's fixed edge and the candidate sets of distinct leaves are disjoint, and the tests exhaust all possible edges. Thus they use only unary restrictions on child variables. Since the parent restriction is connected, equality ensures child connectivity too. Test the resulting child implication system for feasibility. If feasible, admit the tested corner. This procedure remains valid when a vertex is a center in one label and a leaf in the other, or when $I$ consists of just one vertex. An assignment of parent variables outside $U$ cannot change the parent restriction on $I$.
+
+It follows from Lemma~\ref{lem:corners} that the entire different-label contribution is a subset $R_1$ of $\{0^U,1^U\}$, and the tests above compute it exactly. In the empty-variable case the two corners are simply one assignment.
+
+\subsection{Combine all children and reconstruct}
+
+The relation of all parent assignments on $U$ extendible through child $L$ is
+\[
+ R_0\cup R_1.
+\]
+It is min/max-closed by Lemma~\ref{lem:lattice}, since $R_0$ is closed or empty and $R_1$ consists of extreme assignments. Compute its symbolic representation by the operations of that lemma. Regard these constraints as constraints on the full parent variable set, leaving variables outside $U$ unrestricted. Perform this computation independently for every child. Then $\feas_{K,\lambda}$ is the conjunction of the lifted child constraints and the local adjacency restrictions. If any relation is empty, the conjunction is empty. This gives exactly the desired extendible assignments: for a fixed parent assignment the children can each choose their own witnesses, and all constraints between distinct nodes are on clique-tree edges. There is no additional inter-child test, by Lemma~\ref{lem:glue}. Conjunction preserves representability, completing the induction. In particular, no enumeration of the exponentially many full parent assignments is needed.
+
+At the root, feasibility of any one label's computed system establishes existence. To reconstruct, choose such a label and a feasible assignment by the implication propagation algorithm. Then traverse downward. For each child, test its finitely many labels against the now fixed parent assignment and the already computed child relation. The same-label option tests the appropriate shared-bit fixings, and the different-label options use the restricted edge-set and connectivity checks above with the fixed parent bits. By the definition of the parent relation, at least one choice is feasible. Obtain a feasible child assignment by propagation, and continue recursively. The resulting accepted system yields a tree 3-spanner by Lemma~\ref{lem:glue}.
+
+\subsection{Running time}
+
+Using an adjacency matrix and indexed clique-tree nodes, all graph tests use polynomial time. In particular the elementary preprocessing above can be implemented by repeated simpliciality tests (at most $O(n^4)$ operations); clique updates and occurrence-side tables are also polynomial within this bound. There are at most $n$ maximal cliques and $O(n^2)$ labels per clique. Across all clique-tree edges there are $O(n^5)$ pairs of labels. For a fixed pair, compatibility conditions 1 and 2, the at most two corner tests, and the child feasibility tests cost $O(n^2)$ with Boolean tables and adjacency-matrix graph search. Side membership for original occurrences can be precomputed by deleting each clique-tree edge and traversing its two sides; membership of each vertex is then known except for occurrences on both sides, which lie in the original intersection and cannot occur as the relevant external vertex.
+
+There are $O(n^3)$ incidences of a fixed parent label with a child node. At each incidence, same-label projection and adding the feasible corners each need at most $O(n^2)$ semantic feasibility queries on a system of $O(n^2)$ constraints, each query taking $O(n^2)$ operations. A union with empty $R_0$ is handled directly as in Lemma~\ref{lem:lattice}. Lifting and intersecting constraints can use Boolean tables of all possible fixings and implications, so repeated conjunctions do not increase the representation beyond quadratic size. The total is $O(n^7)$ elementary operations. Storage of all relations takes $O(n^5)$, with compatibility tests performed as needed rather than storing assignment tables. Reconstruction repeats only polynomially many of these pair tests (at most $O(n^3)$ with the parent label fixed) and implication searches. This proves Theorem~\ref{thm:main}.
+
+\section{Why optimal local trees are insufficient}\label{sec:counter}
+
+We illustrate the distinction from the literal optimal-tree condition in Lin and Lin~\cite[Lemma 4.3]{linlin}. This observation concerns that condition only; it is not an assertion that the later relaxed condition refuted in~\cite{chan} has a chordal counterexample here.
+
+Let $X=\{a,b,c,v\}$ induce a clique, and add independent vertices $e_{ab},e_{bc},e_{ca}$ with exactly the two neighbors named by their subscripts. This seven-vertex split graph $G$ is chordal, since the three added vertices are simplicial. It is also 2-connected: deleting any one vertex leaves a connected nonempty clique, and each surviving added vertex has a remaining clique neighbor. The closed neighborhood $N_G[v]=X$ is a separator, with the three singleton components of $G-X$.
+
+For each component $\{e_{ij}\}$, the graph $G[X\cup\{e_{ij}\}]$ has minimum tree stretch exactly two. It contains a triangle, so stretch one is impossible, and a star centered at either $i$ or $j$ realizes stretch two. In any minimum-stretch tree for that graph the hull of $X$ is a star (all pairwise distances at most two). Its center is in $X$: the only possible external vertex $e_{ij}$ is not adjacent to all of $X$. Hence the core star has exactly the vertices of $X$. The remaining vertex $e_{ij}$ is attached by exactly one tree edge, since attaching it twice would create a cycle through the connected core. Its attachment must be to $i$ or $j$. For its other original incident edge to have tree distance at most two, $i$ and $j$ must be adjacent in the core star. Thus the possible core centers in minimum-stretch trees are exactly $i$ and $j$.
+
+The three possible center sets $\{a,b\},\{b,c\},\{c,a\}$ have empty common intersection. Stars on four fixed vertices with different centers have different edge sets. Consequently no choice of the three locally optimal trees has identical restrictions to $X$, although $G$ has a tree 3-spanner: take the core star at $a$, attach $e_{ab},e_{ca}$ to $a$ and attach $e_{bc}$ to $b$. Every edge in $G$ has tree distance at most three, with the edge $e_{bc}c$ of distance three. The example contradicts the necessity of the coinciding-optimal-local-tree condition of the literal earlier lemma, even on chordal graphs. Our algorithm instead keeps feasible local trees of diameter at most three, including local trees not optimal for their own graphs.
+
+\section{Scope and review}
+
+The proof is for arbitrary connected chordal graphs, with no bound on their maximum clique size, diameter, or degree. It does not assert that every chordal graph admits a tree 3-spanner, that the general graph problem is tractable, or that the problem on chordal bipartite graphs is solved. The essential representation argument is special to diameter three: an intersection containing a length-three path determines the unique central edge. We do not extend it to larger stretch.
+
+\paragraph{AI contribution and review.}
+The mathematical development and manuscript preparation used Asri (OpenAI GPT-6.2 Astra Ultra), with independent AI agents checking the argument. Codex was used for release preparation. Finite diagnostic checks were performed during mathematical development; they are not the proof. A later challenge used 130 small chordal instances, with 81 feasible and 49 infeasible outcomes; its raw instances and oracle script were not retained, and this aggregate is not presented as a reproducible experiment. We do not provide a production software implementation, measured running-time claims, human peer review, or formal machine verification.
+
+\begin{thebibliography}{9}
+\bibitem{bdll}
+A. Brandst\"adt, F. F. Dragan, H.-O. Le, and V. B. Le.
+\newblock Tree spanners on chordal graphs: complexity and algorithms.
+\newblock \emph{Theoretical Computer Science}, 310:329--354, 2004.
+\newblock \url{https://doi.org/10.1016/S0304-3975(03)00424-9}.
+\newblock Author-hosted version: \url{https://www.cs.kent.edu/~dragan/TreeSpCh.pdf}.
+
+\bibitem{twosep}
+B. S. Panda and A. Das.
+\newblock Tree 3-spanners in 2-sep chordal graphs: characterization and algorithms.
+\newblock \emph{Discrete Applied Mathematics}, 158(17):1913--1935, 2010.
+\newblock \url{https://doi.org/10.1016/j.dam.2010.08.015}.
+
+\bibitem{ajkl}
+J. Ahn, L. Jaffke, O. Kwon, and P. T. Lima.
+\newblock Well-partitioned chordal graphs.
+\newblock \emph{Discrete Mathematics}, 345(10):112985, 2022.
+\newblock \url{https://doi.org/10.1016/j.disc.2022.112985}.
+
+\bibitem{planar}
+S. P. Fekete and J. Kremer.
+\newblock Tree spanners in planar graphs.
+\newblock \emph{Discrete Applied Mathematics}, 108:85--103, 2001.
+\newblock \url{https://www.sciencedirect.com/science/article/pii/S0166218X00002262}.
+
+\bibitem{diameter}
+I. Papoutsakis.
+\newblock \emph{Tree 3-spanners of diameter at most 5}.
+\newblock arXiv:1402.3573v2, 2015 (first posted 2014).
+\newblock \url{https://arxiv.org/abs/1402.3573}.
+
+\bibitem{degree}
+I. Papoutsakis.
+\newblock Tree spanners of bounded degree graphs.
+\newblock \emph{Discrete Applied Mathematics}, 236:395--407, 2018.
+\newblock \url{https://doi.org/10.1016/j.dam.2017.10.025}.
+
+\bibitem{linlin}
+L. Lin and Y. Lin.
+\newblock On the characterization of graphs with tree 3-spanners.
+\newblock arXiv:2502.03741v1, 2025.
+\newblock \url{https://arxiv.org/abs/2502.03741v1}.
+\newblock Earlier SSRN deposit 4436285, 2023.
+
+\bibitem{chan}
+T.-C. Chan, P.-T. Lin, Y.-S. Shih, M.-T. Tsai, and T.-A. Wu.
+\newblock Detecting tree 3-spanners is NP-complete.
+\newblock arXiv:2612.37827v1, 22 December 2026.
+\newblock \url{https://arxiv.org/abs/2612.37827v1}.
+
+\end{thebibliography}
+\end{document}
