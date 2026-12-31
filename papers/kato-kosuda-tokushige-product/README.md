@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Inequalities
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13766](https://aixiv.online/abs/2612.13766)
 
 **Result.** Kato, Kosuda and Tokushige’s Conjecture 2 holds for every integer r ≥ 3 and every nonnegative real r-tuple. Equality holds exactly when all entries are equal. The proof includes zero coordinates, product one and entries on opposite sides of one.
 
