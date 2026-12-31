@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\title{The least eigenvalue of Shirazi's weighted perfect-matching matrix}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the precise spectral statement in Conjecture 4.1 of Shirazi (2021), for every integer $k\ge 11$: the prescribed three-relation weighted matrix has the conjectured row sum, least eigenvalue $-1$, and exactly the three specified irreducible summands in its least eigenspace. The argument combines integral Jack polynomial identities for the seven low-deficit partitions, a uniform lower bound on the remaining multiplicities, and an exact trace inequality, with reproducible rational arithmetic checks for a finite initial range. This is a spectral result, not a claim of novelty for the set-wise intersection cardinality theorem; a stronger all-parameter cardinality result was already established in a public Lean proof by \texttt{@mbilenko03} on 24 December 2026.
+\end{abstract}
+
+\section{Statement and scope}
+Let $X$ be the set of perfect matchings on $[2k]$. The union of two matchings decomposes into alternating even cycles (a shared edge counts as a doubled cycle). For $\rho\vdash k$, write $A_\rho$ for the adjacency matrix of the relation with cycle half-lengths $\rho$. This is $A_{[2\rho]}$ in Shirazi's notation. The matching association scheme is multiplicity-free, with irreducible summands $V_{2\lambda}$ of $\mathbb R^X$ indexed by $\lambda\vdash k$, where doubling means doubling every row length.
+
+\begin{theorem}[Shirazi's spectral conjecture]\label{thm:main}
+For every integer $k\ge 11$, let
+\[
+B=aA_{(k)}+bA_{(k-1,1)}+cA_{(k-2,1,1)},
+\]
+where
+\[
+a=\frac{(k-3)(7k-10)}{30(2k-4)!!},\qquad
+b=-\frac{2(k^2-10k+15)}{15(2k-4)!!},\qquad
+c=\frac{2(k-5)}{5(2k-6)!!}.
+\]
+Then the row sum of $B$ is
+\[
+d=\frac{(2k-1)(2k-3)(2k-5)}{15}-1,
+\]
+its least eigenvalue is $-1$, and its $-1$ eigenspace is precisely
+\[
+V_{(2k-2,2)}\oplus V_{(2k-4,4)}\oplus V_{(2k-6,6)}.
+\]
+\end{theorem}
+
+This is exactly Conjecture 4.1 in the October 2021 preprint \cite{shirazi}, and Conjecture 4.3.1 in the author's March 2022 thesis \cite[pp.~66--67]{thesis}. Shirazi had announced extensions for $t=2,3$ at the \href{https://www2.cms.math.ca/Reunions/ete21/abs/dac}{summer 2021 Canadian Mathematical Society meeting} and in a \href{https://www.cs.uleth.ca/~nathanng/ntcoseminar/ntcoseminarf21.html}{November 24 seminar at the University of Lethbridge}. The later thesis still explicitly states the spectral conjecture and asks its set-wise intersection question in Question 6.0.3 (p.~84); the 2023 journal article also retains the conjecture \cite{journal}. The weights, target modules, ratio-bound approach, and much of the low-deficit computation are Shirazi's. In particular, the preprint singles out $V_{(2k-6,4,2)}$ and $V_{(2k-6,2,2,2)}$ as not explicitly evaluated.
+
+A stronger result on the cardinality of set-wise intersecting families (all $t$ with $k\ge 2t$) was proved in the public Lean development of \texttt{@mbilenko03}, merged on 24 December 2026 at 05:30:23 UTC \cite{lts}. Its theorem treats actual fixed-point-free involutions and common invariant subsets; it is not merely an abstract graph restatement. That work uses a different weighted kernel: for $t=3$ its coefficient on relation $(k-2,2)$ is positive, whereas that relation is absent from the matrix in Theorem~\ref{thm:main}. Thus the cardinality conclusion is prior work and is not the theorem asserted here. We make no unconditional priority claim, nor a claim about the full structural classification of maximum families.
+
+Recent related work does not give the particular weighted statement above. Gupta et al.\ \cite{gupta} study individual orbital matrices and their second eigenvalues and minimum gaps. Yoon-Jong Lee's public December 2026 work \cite{park} resolves two conjectures of Gupta et al. about individual orbitals and includes general exact Jack computations; we do not claim priority for general Jack computation. Those conclusions do not directly establish the least eigenvalue or the precise least eigenspace of the prescribed three-term combination (whose coefficient $b$ is negative). Bamberg and Klawuhn \cite{bamberg} study partition designs and factorizations in this scheme, and Lindzey \cite{lindzey} treats sums of Jack coefficients over cycle types without singleton parts. Neither is the combination in Theorem~\ref{thm:main}. Shirazi's distinct Conjecture 5.1 on two full-cycle eigenvalue patterns is an immediate specialization of the classical Jack evaluation formula \cite[Theorem~5.4]{stanley}; we claim no novelty for that fact. Our search included DataCite titles and descriptions, source identifiers, related terminology, and a scan of all fields of the 14,045-record WRS index, plus public repositories and preprint sources. These indexes and the retrieved publication histories are not exhaustive.
+
+
+\section{Jack coefficients and the seven small-deficit modules}
+Let $\theta_\rho(\lambda)$ be the eigenvalue of $A_\rho$ on $V_{2\lambda}$. The valency is
+\[
+ v_\rho=\frac{2^{k-\ell(\rho)}k!}{z_\rho},\qquad
+ z_\rho=\prod_{a\ge1}a^{m_a}m_a!,
+\]
+where $m_a$ is the multiplicity of the part $a$. In integral normalization, the Jack polynomial at parameter $2$ satisfies
+\begin{equation}\label{eq:zonal}
+ J_\lambda^{(2)}=\sum_{\rho\vdash k}\theta_\rho(\lambda)p_\rho.
+\end{equation}
+Indeed, the zonal spherical expansion has coefficients $|H_k|\omega_\lambda(\rho)/z_{2\rho}$, where $|H_k|=2^k k!$ and $z_{2\rho}=2^{\ell(\rho)}z_\rho$. These are exactly $v_\rho\omega_\lambda(\rho)$, the scheme eigenvalues \cite[Chs.~VI.10 and VII.2]{macdonald}\cite[Theorem~3.1]{srinivasan}. In particular $[p_1^k]J_\lambda^{(2)}=1$.
+
+Use zero-based row and column indices $(i,j)$, and suppress the parameter $2$. Put $h(s)=2\operatorname{arm}(s)+\operatorname{leg}(s)+1$ and $h'(s)=h(s)+1$ for each cell. The Jack evaluation formula \cite[Theorem~5.4]{stanley} gives
+\[
+ J_\lambda(1^z)=\prod_{(i,j)\in\lambda}(z+2j-i).
+\]
+Since $p_\rho(1^z)=z^{\ell(\rho)}$, comparison of the coefficient of $z$ yields
+\begin{equation}\label{eq:T}
+ T(\lambda):=\theta_{(k)}(\lambda)
+ =\prod_{\substack{(i,j)\in\lambda\\(i,j)\ne(0,0)}}(2j-i).
+\end{equation}
+
+The single-box Pieri rule and Jack norm formula \cite[Ch.~VI.10]{macdonald}\cite[Theorem~6.1]{stanley} imply
+\begin{equation}\label{eq:deriv}
+ \frac{\partial}{\partial p_1}J_\lambda
+ =\sum_{\mu=\lambda-s}C(\lambda,\mu)J_\mu,\quad
+ C(\lambda,\mu)=
+ \prod_{u\in\mathrm{row}(s)\setminus\{s\}}\frac{h'_\lambda(u)}{h'_\mu(u)}
+ \prod_{u\in\mathrm{col}(s)\setminus\{s\}}\frac{h_\lambda(u)}{h_\mu(u)},
+\end{equation}
+where $s$ ranges over removable corners and the products range over cells of $\lambda$. For clarity, write $C_\lambda=\prod h_\lambda$ and $C'_\lambda=\prod h'_\lambda$. Then $J_\lambda=C_\lambda P_\lambda$ for the monic Jack polynomials, with $\|J_\lambda\|^2=C_\lambda C'_\lambda$. In the monic Pieri rule the coefficient of $P_\lambda$ in $p_1P_\mu$ is the product over old cells in the changed column of
+$(h_\lambda/h'_\lambda)/(h_\mu/h'_\mu)$.
+The coefficient of $J_\lambda$ in $p_1J_\mu$ thus has the additional factor $C_\mu/C_\lambda$. Multiplication by $p_1$ is adjoint to $2\partial/\partial p_1$, so the derivative coefficient has the factor $C'_\lambda/(2C'_\mu)$ multiplying the column product. The removed corner contributes $h'_\lambda(s)=2$, giving exactly \eqref{eq:deriv}.
+
+For $k-t\ge2$ write $F_t(\lambda)=\theta_{(k-t,1^t)}(\lambda)$. Differentiation and coefficient comparison give
+\begin{equation}\label{eq:rec}
+ F_0(\lambda)=T(\lambda),\qquad
+ F_t(\lambda)=\frac1t\sum_{\mu=\lambda-s}C(\lambda,\mu)F_{t-1}(\mu)\quad(t\ge1).
+\end{equation}
+In what follows only $t\le2$ is needed.
+
+Set $D_0=(2k-4)!!$. Applying \eqref{eq:T}--\eqref{eq:rec} gives the following normalized eigenvalues; these exhaust $\lambda$ with $\lambda_1\ge k-3$.
+\[
+\renewcommand{\arraystretch}{1.65}
+\begin{array}{c|ccc}
+\lambda&F_0/D_0&F_1/D_0&F_2/D_0\\\hline
+(k)&2(k-1)&k&\frac{k(k-1)}{4(k-2)}\\
+(k-1,1)&-1&\frac12&\frac{3k-2}{8(k-2)}\\
+(k-2,2)&-\frac1{2(k-2)}&-\frac{5k-12}{4(k-3)(k-2)}&-\frac{k+3}{16(k-3)(k-2)}\\
+(k-2,1,1)&\frac1{k-2}&-\frac1{2(k-2)}&\frac1{8(k-2)}\\
+(k-3,3)&-\frac3{4(k-3)(k-2)}&-\frac{3(3k-10)}{8(k-4)(k-3)(k-2)}&
+-\frac{3(13k^2-101k+190)}{32(k-5)(k-4)(k-3)(k-2)}\\
+(k-3,2,1)&\frac1{2(k-3)(k-2)}&\frac{3k-10}{4(k-4)(k-3)(k-2)}&-\frac{7k-24}{16(k-4)(k-3)(k-2)}\\
+(k-3,1,1,1)&-\frac3{2(k-3)(k-2)}&\frac3{4(k-3)(k-2)}&-\frac3{16(k-3)(k-2)}
+\end{array}
+\]
+For reproducibility, if $\lambda=(L,p)$ with tail $p$ of size at most three, the factor for removing the top corner in \eqref{eq:deriv} simplifies to
+\[
+ (L-p_1)\prod_{j=0}^{p_1-1}\frac{2(L-j)+\ell_j}{2(L-j-1)+\ell_j},
+ \qquad \ell_j=|\{a\in p:a>j\}|,
+\]
+where $p_1=0$ for an empty tail. Lower corners involve only the tail cells and the top cell in the changed column. Formula \eqref{eq:T} becomes $(2L-2)!!$ times the lower-cell product. Substitution for zero, one and two removals, followed by cancellation of the double factorial, produces the table. These reductions use only rational functions of $k$.
+
+Writing $e_\lambda=aF_0(\lambda)+bF_1(\lambda)+cF_2(\lambda)$, substitution gives
+\[
+\renewcommand{\arraystretch}{1.65}
+\begin{array}{c|c}
+\lambda&e_\lambda\\\hline
+(k)&d\\
+(k-1,1),(k-2,2),(k-3,3)&-1\\
+(k-2,1,1)&\frac{2k^2-12k+15}{5(k-2)}\\
+(k-3,2,1)&-\frac{2k^2-20k+45}{6(k-4)(k-3)}\\
+(k-3,1,1,1)&-\frac{3(2k^2-12k+15)}{10(k-3)(k-2)}
+\end{array}
+\]
+The value for $(k-2,1,1)$ is positive for $k\ge11$. The last two values are strictly above $-1$: subtracting the numerator of each negative fraction from its positive denominator yields $4k^2-22k+27$ and $4k^2-14k+15$, respectively, both positive for $k\ge11$ (expand at $k=11$). Only modules with first-row deficit at least four therefore require further consideration.
+
+\section{Uniform lower bound on the other multiplicities}
+For $\pi\vdash n$ let $f^\pi$ be the number of standard tableaux, or equivalently the irreducible dimension. Define
+$d_8(n)=\binom n8-\binom n7$.
+
+\begin{lemma}\label{lem:dim}
+For $n\ge30$, if $\pi_1\le n-8$ and $\ell(\pi)\le n-8$, then $f^\pi\ge d_8(n)$.
+\end{lemma}
+\begin{proof}
+The cases $n=30,31$ are verified exhaustively by the hook-length formula in the supplied exact script: the 5514 and 6752 eligible partitions have respective minima 3817125 and 5259150, equal to $d_8(n)$.
+
+If the first-row deficit is exactly eight, write $\pi=(m,\nu)$, $m=n-8$, $|\nu|=8$. The hook-length formula gives
+\[
+ f^\pi=\binom n8 f^\nu\left(\prod_{j=1}^{\nu_1}
+ \left(1+\frac{\nu'_j}{m-j+1}\right)\right)^{-1}.
+\]
+The product is at most $(m+1)/(m-7)$. Indeed, add the eight tail cells successively in any standard order. At step $s$, the added column index $j$ satisfies $j\le s$; the factor increases by at most $1+1/(m-s+1)$. Multiplying for $s=1,\ldots,8$ gives the bound. Since $f^\nu\ge1$, the dimension is at least $\binom n8(m-7)/(m+1)=d_8(n)$. Transpose tableaux for the case of first-column deficit exactly eight.
+
+Now let $n\ge32$ and both deficits be at least nine. If $\pi$ has at least two corners, removing either of two distinct corners preserves deficits at least eight. The branching rule, obtained by deleting the largest entry from a standard tableau, gives $f^\pi\ge 2d_8(n-1)$ by induction. Otherwise $\pi$ is a rectangle with both sides at least two. Both deficits are at least $n/2$. Removing the unique corner leaves two distinct corners, each of whose removal leaves deficits at least eight. Branching then gives $f^\pi\ge2d_8(n-2)$.
+Finally,
+\[
+ 2d_8(n-2)-d_8(n)=\frac{(n-6)(n-5)(n-4)(n-3)(n-2)}{40320}
+ (n^3-48n^2+607n-1904).
+\]
+The cubic is $x^3+48x^2+607x+1136$ for $n=32+x$, hence positive. Also $d_8(n-1)\ge d_8(n-2)$, from
+$d_8(n)=n(n-1)\cdots(n-6)(n-15)/40320$ for $n\ge15$. This proves the induction.
+\end{proof}
+
+If $k\ge26$ and $\lambda_1\le k-4$, then $\pi=2\lambda\vdash2k$ has first row at most $2k-8$ and length at most $k\le2k-8$. Its multiplicity in $\mathbb R^X$ is $f^{2\lambda}\ge d_8(2k)$ by Lemma~\ref{lem:dim}.
+
+\section{Trace inequality and completion}
+Disjoint orbital supports and symmetry give
+\[
+\tr(B^2)=(2k-1)!!\big(a^2v_{(k)}+b^2v_{(k-1,1)}
+  +c^2v_{(k-2,1,1)}\big).
+\]
+The valencies are respectively $(2k-2)!!$, $k(2k-4)!!$, and $\binom{k}{2}(2k-6)!!$. Substitution gives $\tr(B^2)=R(k)Q(k)$, with
+\[
+ R(k)=\frac{(2k-1)!!}{(2k-4)!!},\qquad
+ Q(k)=\frac{129k^5-1579k^4+6959k^3-12481k^2+8160k-900}{450}.
+\]
+For $k\ge26$, the ratio $R(k)Q(k)/d_8(2k)$ is strictly decreasing. In fact $R(k+1)/R(k)=(2k+1)/(2k-2)$, and direct expansion gives
+\begin{align*}
+ &(2k-2)Q(k)d_8(2k+2)-(2k+1)Q(k+1)d_8(2k)\\
+ &\qquad=\frac{k(k-2)(k-1)(2k-3)(2k-1)(2k+1)}{1134000}P(k),
+\end{align*}
+where
+\[
+\begin{split}
+ P(k)={}&774k^7-13081k^6+89635k^5-281421k^4\\
+ &+324539k^3+40150k^2-199500k+41400.
+\end{split}
+\]
+In increasing powers of $x=k-26$ its coefficients are
+\[
+\begin{gathered}
+3117804398496,\ 926864247840,\ 118092497880,\ 8358236075,\\
+354863629,\ 9036703,\ 127787,\ 774,
+\end{gathered}
+\]
+all positive. At $k=26$ the ratio is exactly
+\[
+ \frac{962332916837943}{1011550697553920}<1.
+\]
+Therefore $\tr(B^2)<d_8(2k)$ for every $k\ge26$. For each of the remaining modules,
+\[
+ f^{2\lambda}e_\lambda^2\le\tr(B^2)<d_8(2k)\le f^{2\lambda}.
+\]
+Consequently $|e_\lambda|<1$, independently of the sign of any individual matrix weight.
+
+For $11\le k\le25$, there are only 9157 partitions in total. The accompanying Python standard-library certificate generates them exhaustively, computes \eqref{eq:T}--\eqref{eq:rec} with exact rational arithmetic, and verifies the row sum and that precisely the prescribed three partitions have the minimum $-1$. It also checks each orbital's valency and its trace inner products against every other orbital used, including the total dimension. No floating-point comparison is involved. Together with the preceding argument this proves Theorem~\ref{thm:main}. \hfill$\square$
+
+\section*{Reproducibility and acknowledgments}
+The supplemental code and saved outputs reproduce the exact finite bases and spectral comparisons; the archived run of \texttt{checks.py} additionally covers $6\le k\le10$ with separate exploratory kernels, which are not part of the result. An independent AI audit also reported a transient exact multiplicity cross-check across 42798 partitions at $n=30,\ldots,34$, checks of Jack coefficient normalization and trace polynomial identities, and finite replay; its standalone code was not retained. Asri (GPT-6.2 Astra Ultra) assisted with the research and writing, including independent AI checks. Claude Code checked the proof again and prepared the release. These checks are not a formal verification of this paper, nor human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{shirazi} M. N. Shirazi, An extension of the Erd\H{o}s--Ko--Rado theorem to set-wise 2-intersecting families of perfect matchings, \href{https://arxiv.org/abs/2110.02175v1}{arXiv:2110.02175v1}, 5 October 2021, Conjecture 4.1.
+\bibitem{thesis} M. Nasrollahi Shirazi, \emph{Extensions of the Erd\H{o}s--Ko--Rado Theorem to Perfect Matchings}, University of Regina thesis, March 2022. \href{https://doi.org/10.82465/5296}{doi:10.82465/5296}.
+\bibitem{journal} M. N. Shirazi, An extension of the Erd\H{o}s--Ko--Rado theorem to set-wise 2-intersecting families of perfect matchings, \emph{Discrete Mathematics} 346(8) (2023), 113444. \href{https://doi.org/10.1016/j.disc.2023.113444}{doi:10.1016/j.disc.2023.113444}.
+\bibitem{lts} \texttt{@mbilenko03}, Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/349444}{PR 349444}, 24 December 2026. \href{https://github.com/lefttosolve2/open-math-agents/blob/43d346e366a3d9fc146c4073f657a906fc157cc7/proofs/arxiv-2110.02175.lean}{Pinned Lean proof}, lines 3067--3100 (cardinality), 951--958, 1798 and 2813 (kernel).
+\bibitem{macdonald} I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, second ed., Oxford University Press, 1995.
+\bibitem{stanley} R. P. Stanley, Some combinatorial properties of Jack symmetric functions, \emph{Advances in Mathematics} 77 (1989), 76--115. \href{https://doi.org/10.1016/0001-8708(89)90015-7}{doi:10.1016/0001-8708(89)90015-7}.
+\bibitem{srinivasan} M. K. Srinivasan, The perfect matching association scheme, \emph{Algebraic Combinatorics} 3 (2020), 559--591. \href{https://doi.org/10.5802/alco.104}{doi:10.5802/alco.104}.
+
+\bibitem{gupta} H. Gupta, A. Herman, A. Lacaze-Masmonteil, R. Maleki and K. Meagher, \href{https://arxiv.org/abs/2510.17135v2}{arXiv:2510.17135v2}, \emph{Electronic Journal of Combinatorics} 33(3) (2026), P3.39. \href{https://doi.org/10.37236/15092}{doi:10.37236/15092}.
+\bibitem{park} Yoon-Jong Lee (GitHub \texttt{kpcpark}), Elementary Resolution of Conjectures 1.3 and 6.1 for the Perfect Matching Association Scheme, \href{https://doi.org/10.5281/zenodo.24773722}{concept DOI 10.5281/zenodo.24773722}; \href{https://doi.org/10.5281/zenodo.24773723}{v1}, 3 December 2026, 08:22 UTC; \href{https://doi.org/10.5281/zenodo.24777887}{v1.0.1}, 3 December 2026, 10:20 UTC. \href{https://github.com/kpcpark/pm-scheme-eigenvalues/tree/15d3e3a6a41d538ba5eb6322fab765841aeb69f8}{Pinned public repository}.
+\bibitem{bamberg} J. Bamberg and L. Klawuhn, \href{https://arxiv.org/abs/2507.00813v2}{arXiv:2507.00813v2}, 18 March 2026.
+\bibitem{lindzey} N. Lindzey, Jack Derangements, \href{https://arxiv.org/abs/2304.06629}{arXiv:2304.06629}, 2023.
+\end{thebibliography}
+\end{document}

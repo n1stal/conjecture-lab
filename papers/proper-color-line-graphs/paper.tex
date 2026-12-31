@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\CL}{\operatorname{CL}}
+\title{Fixed-parameter recognition of proper color-line graphs}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A proper $k$-color-line graph is the graph on the edges of a simple graph
+properly edge-colored with at most $k$ colors, where two vertices are
+adjacent if the corresponding edges meet or have the same color.
+Le and Pfender gave an XP recognition algorithm and asked whether
+recognition is fixed-parameter tractable in $k$. We prove that it is.
+A pairwise closed-neighborhood discriminator identifies whole forced
+color classes in polynomial time. This replaces the large-clique search
+in their algorithm; the residual partition enumeration and the final
+verification on the original graph use their existing characterization.
+The resulting deterministic algorithm runs in
+$k^{O(k^2)}(n+m+1)+O((k+1)n^3)$ time for $k\ge 2$ and can return
+a properly colored root.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite simple graph $H$ with an edge coloring $\phi$, its
+color-line graph $\CL(H,\phi)$ has vertex set $E(H)$; distinct
+vertices are adjacent if the corresponding edges of $H$ meet or have
+the same color. A coloring is proper if edges of each color form a
+matching. Throughout, graphs and roots are simple. A proper
+$k$-color-line graph is one representable by a proper coloring with
+at most $k$ colors.
+
+Le and Pfender \cite{LP} establish an XP algorithm (Algorithm 1) for
+recognition of proper $k$-color-line graphs. Both their revised preprint
+(Section 6, item (2), printed p.~18) and the final journal article
+(Section 6) explicitly ask whether this problem is fixed-parameter
+tractable in $k$, separately from the question of its unparameterized
+complexity. We answer the parameterized question.
+
+\begin{theorem}\label{thm:main}
+Given a finite simple graph $G$ and an integer $k\geq 0$, let $n=|V(G)|$
+and $m=|E(G)|$. Recognition of proper $k$-color-line graphs, including
+construction of a properly edge-colored simple root when one exists,
+is deterministic and runs in time
+\[
+ O\!\left((k+1)n^3+
+       \max(2,k)^{k(k+3)}(n+m+1)\right)
+\]
+up to ordinary polynomial storage and arithmetic overhead. In particular,
+recognition is fixed-parameter tractable in $k$.
+\end{theorem}
+
+The earlier XP method already removes large forced color classes, reduces
+the residual size to $j(j+3)$ for its remaining color budget $j$, and
+checks the complete partition on the original graph. The improvement
+here is the polynomial-time test for locating the forced classes. It
+does not require finding arbitrary cliques of size $j+4$.
+
+\section{The partition criterion}
+
+We recall Theorem 7 of Le and Pfender \cite{LP}, in the form needed here.
+
+\begin{lemma}[Le and Pfender]\label{lem:partition}
+A graph $G$ is a proper $k$-color-line graph if and only if there is a
+partition $\mathcal P$ of $V(G)$ into at most $k$ nonempty classes such
+that each class is a clique and
+\[
+ L_{\mathcal P}=G-\bigcup_{Q\in\mathcal P}E(G[Q])
+\]
+is the line graph of a simple graph.
+\end{lemma}
+
+\begin{proof}
+In a proper colored root representation, each color class is a clique
+in $G$, while the corresponding root edges are pairwise nonincident.
+Thus deleting all edges internal to the color classes leaves exactly the
+ordinary line graph.
+
+Conversely, obtain a simple root $H'$ of $L_{\mathcal P}$, with its edges
+identified bijectively with $V(G)$. Color each root edge by its class in
+$\mathcal P$. There is no adjacency of $L_{\mathcal P}$ internal to a
+class, so the corresponding edges form a matching. This coloring is
+proper, and restoring the same-color adjacencies produces exactly $G$.
+\end{proof}
+
+Zero colors are allowed precisely for the empty edge set. It is harmless
+to cap $k$ at $n$: every nonempty color class contains at least one root
+edge, and there are exactly $n$ root edges.
+
+\section{Locating forced classes}
+
+Write $N_R[x]$ for the closed neighborhood of $x$ in a graph $R$.
+
+\begin{lemma}[Pairwise discriminator]\label{lem:pair}
+Suppose $R$ has a proper color-line representation with at most $j$
+colors. If adjacent vertices $e,f$ of $R$ correspond to root edges
+with distinct colors, then
+\[
+ |N_R[e]\cap N_R[f]|\leq j+3.
+\]
+\end{lemma}
+
+\begin{proof}
+Because the colors differ, the two edges meet. Write them as $uv$ and
+$uw$, with $u,v,w$ distinct by simplicity. Count root edges $h$ belonging
+to both closed neighborhoods.
+
+At most $j$ edges are incident with $u$, since the coloring is proper;
+these include $e$ and $f$ themselves. An edge not incident with $u$ that
+meets both $e$ and $f$ must be $vw$, giving at most one more edge.
+Otherwise $h$ must be adjacent to at least one of $e,f$ by equality of
+colors. It cannot share both colors. If its color is that of $e$, it
+must meet $f$ at $w$, as it avoids $u$. Properness permits at most one
+such edge at $w$. Symmetrically, an edge having the color of $f$ must
+meet $v$, and at most one such edge exists. These cases cover all root
+edges in the intersection, yielding $j+1+1+1=j+3$.
+\end{proof}
+
+Define an auxiliary graph $D_j(R)$ on $V(R)$ by
+\[
+ xy\in E(D_j(R))\quad\Longleftrightarrow\quad
+ xy\in E(R) \quad\text{and}\quad |N_R[x]\cap N_R[y]|\ge j+4.
+\]
+
+\begin{corollary}\label{cor:forced}
+In every proper color-line representation of $R$ with at most $j$
+colors, each component of $D_j(R)$ is contained in a color class.
+Moreover, every component of size at least $j+4$ is a whole color class,
+and every color class of size at least $j+4$ is a component of $D_j(R)$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:pair} forces the endpoints of every edge of $D_j(R)$ to
+have the same color in every such representation. Along a path in
+$D_j(R)$, all vertices must therefore have the same color.
+
+Conversely, if a color class $C$ has at least $j+4$ vertices, it is a
+clique in $R$ and $C\subseteq N_R[x]\cap N_R[y]$ for any distinct
+$x,y\in C$. Hence $D_j(R)[C]$ is complete. Any component that meets $C$
+is contained in $C$ by the first part, so that component equals $C$.
+Finally, a component with at least $j+4$ vertices lies in a class of
+at least that size, and the preceding argument forces equality.
+\end{proof}
+
+A component of smaller size need not be a whole color class. We never
+force such a component. If no component of size at least $j+4$ exists,
+then every class in any proper at-most-$j$ representation has size at
+most $j+3$. Therefore a representable graph at this point has at most
+$j(j+3)$ vertices.
+
+Le and Pfender's Lemma 1 \cite{LP} already counts the same three types
+of root edges outside the common endpoint when proving forcedness of
+large maximal cliques. Lemma~\ref{lem:pair} applies that counting
+argument directly to all common closed neighbors, rather than to a
+candidate clique. Taking connected components then finds the whole
+forced classes without the general clique search.
+
+\section{Recognition algorithm and its proof}
+
+Retain $G$ throughout. Initialize the current induced subgraph $R=G$,
+the list $\mathcal F$ of removed classes as empty, and $j=k$ after
+capping $k$ at $n$. Perform the following steps.
+\begin{enumerate}
+\item If $j=0$, stop, rejecting if $R$ is nonempty.
+\item Construct $D_j(R)$.
+\item If a component $Q$ has at least $j+4$ vertices, test that $Q$
+induces a clique in $R$; reject if not. Otherwise append $Q$ to
+$\mathcal F$, put $R\leftarrow R-Q$ and $j\leftarrow j-1$, and return
+to step 1.
+\item If no such component exists, stop; reject if $|V(R)|>j(j+3)$.
+\end{enumerate}
+After stopping without rejection, enumerate all partitions
+$\mathcal P_R$ of $V(R)$ into at most $j$ nonempty classes (only the
+empty partition if $R$ is empty). For each, consider the complete
+partition $\mathcal P=\mathcal F\cup\mathcal P_R$ of the
+\emph{original} graph $G$. Test the condition of
+Lemma~\ref{lem:partition}. Accept the first passing partition, returning
+the root obtained in that lemma if desired. Reject if none passes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Completeness.}
+Suppose $G$ has a proper root coloring with at most $k$ colors.
+Inductively, every such representation of the original graph supplies a
+proper representation of the current $R$ that uses at most $j$ colors
+and is consistent with all classes already removed. Initially this
+holds with $\mathcal F$ empty. If a large component $Q$ is found,
+Corollary~\ref{cor:forced} forces $Q$ to be a whole color class in every
+current representation. In particular $Q$ is a clique. Removing it
+from the current graph corresponds exactly to deleting the associated
+root edges; the restricted proper coloring then uses at most $j-1$
+colors. No removed color is present again, which justifies decrementing
+the budget. The inductive invariant follows.
+
+When the algorithm stops, the residual-size test cannot reject a
+representable graph by Corollary~\ref{cor:forced}, and zero colors
+imply an empty root edge set. The restriction of an original valid
+partition to the residual is among the enumerated partitions. Its
+complete partition passes Lemma~\ref{lem:partition}.
+
+\emph{Soundness.}
+If the algorithm accepts, its complete partition covers every original
+vertex exactly once and has at most $(k-j)+j=k$ classes.
+Lemma~\ref{lem:partition} establishes the required representation.
+Testing only the residual would not suffice; the final check on $G$
+accounts for every interclass adjacency, also those involving previously
+removed vertices.
+
+\emph{Running time.}
+Using an adjacency matrix, one computation of $D_j(R)$ takes $O(n^3)$
+time by counting common closed neighbors for each pair, followed by
+$O(n^2)$ time for finding components. There are at most $k$ removals
+and at most one additional final test. Checking that a removed class
+is a clique costs $O(n^2)$.
+
+When the loop terminates without rejection, the remaining vertex count
+is at most $j(j+3)$. For $j\ge 1$, assigning the residual vertices
+one of $j$ labels enumerates at most $j^{j(j+3)}$ possibilities,
+including possible repetitions as unlabeled partitions; unused labels
+are allowed. The empty case is separate. For every assignment, count
+class sizes and internal edges of the original graph and compare the
+counts to the binomial coefficient of each size taken two at a time.
+The filtered graph's edge list is generated in the same scan.
+These operations take $O(n+m+1)$ time. Apply a standard linear-time
+line-graph recognition and root reconstruction algorithm
+\cite{Roussopoulos,Lehot}. The total time bound is as stated.
+\end{proof}
+
+\section{Scope and validation}
+
+The algorithm changes the large-clique search of Le and Pfender's
+Algorithm 1 into a polynomial pairwise discriminator and
+connected-component calculation. Their partition criterion, forced-clique
+counting idea, residual bound and final check are credited explicitly.
+This proves fixed-parameter recognition only.
+
+The accompanying Python script compares small-graph recognition against
+an unrestricted partition oracle with independent line-graph tests:
+1,460 graphs and 10,845 parameter queries agree (6,191 YES, 4,654 NO).
+On 360 valid generated colored roots it checks 22,655 different-color
+adjacent pairs and exercises 983 forced removals. Five tight
+discriminator examples and six negative forced controls also pass.
+These diagnostics do not replace the proof.
+
+\paragraph{AI contribution.}
+The research argument, draft, computational diagnostics and independent
+mathematical challenge were developed with Asri (GPT-6.2 Astra Ultra),
+and Claude Code checked the proof again and prepared the release. This is
+AI-assisted work with independent AI checks, not human peer review or
+formal verification. No universal priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{LP}
+V.~B. Le and F. Pfender,
+Color-line and proper color-line graphs,
+\emph{Discrete Applied Mathematics} \textbf{278} (2020), 73--82.
+\href{https://doi.org/10.1016/j.dam.2019.06.002}{doi:10.1016/j.dam.2019.06.002};
+\href{https://arxiv.org/abs/1511.01025v2}{arXiv:1511.01025v2} (7 June 2019).
+
+\bibitem{Roussopoulos}
+N.~D. Roussopoulos,
+A $\max\{m,n\}$ algorithm for determining the graph $H$ from its line graph $G$,
+\emph{Information Processing Letters} \textbf{2} (1973), 108--112.
+
+\bibitem{Lehot}
+P.~G.~H. Lehot,
+An optimal algorithm to detect a line graph and output its root graph,
+\emph{Journal of the ACM} \textbf{21} (1974), 569--575.
+\end{thebibliography}
+\end{document}
