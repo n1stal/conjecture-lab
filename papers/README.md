@@ -67,6 +67,10 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [The least eigenvalue of Shirazi's weighted perfect-matching matrix](shirazi-matching-spectrum/paper.pdf) · [LaTeX](shirazi-matching-spectrum/paper.tex) · [release and prior work](shirazi-matching-spectrum/README.md)
+
+- [Fixed-parameter recognition of proper color-line graphs](proper-color-line-graphs/paper.pdf) · [LaTeX](proper-color-line-graphs/paper.tex) · [release and prior work](proper-color-line-graphs/README.md)
+
 - [Exact complexity of recognizing maximal-independent-set cardinality spectra](maximal-independent-set-sizes/paper.pdf) · [LaTeX](maximal-independent-set-sizes/paper.tex) · [release and prior work](maximal-independent-set-sizes/README.md)
 
 - [Monopolar recognition is NP-complete one vertex from bipartite graphs](monopolar-near-bipartite/paper.pdf) · [LaTeX](monopolar-near-bipartite/paper.tex) · [release and prior work](monopolar-near-bipartite/README.md)
