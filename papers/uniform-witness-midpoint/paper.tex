@@ -15,7 +15,9 @@
 Zixiang Xu (2026) asked whether, for some fixed \(s\geq2\), a
 \(2s\)-uniform family in which each member has a missing intersection
 trace of size \(s\) can be larger than a star for infinitely many
-ground-set sizes. We answer this question negatively. In fact, for
+ground-set sizes. The \emph{open-maths-results} repository had already
+proved on 28 December 2026 that it cannot. We give a second proof and
+extend it to members with witnesses of different sizes. For
 each fixed \(r\), an \(r\)-uniform family on a sufficiently large
 ground set has size at most \(\binom{n-1}{r-1}\) if each member has
 some missing trace of size at most \(\lfloor r/2\rfloor\), without
@@ -74,6 +76,17 @@ For every fixed integer \(s\geq2\) and every sufficiently large
 \]
 \end{theorem}
 
+\paragraph{Priority correction.}
+The first edition of this paper missed an earlier proof of
+Theorem~\ref{midpoint}, committed to the \emph{open-maths-results}
+repository on 28 December 2026 \cite{Coates}, with a Lean proof. That
+argument has the same outline as ours: private faces, a dense class of
+star sets with one centre, and a charge of exceptional members to
+missing star extensions. The addition here is the case of
+Theorem~\ref{variable} in which members have witnesses of different
+sizes. Each fixed size was already known. We make no priority claim for
+Theorem~\ref{midpoint}.
+
 We prove the stronger variable-size statement below. Here the
 bound on the size of the witness applies separately to each member;
 there need not exist one size that works for all members.
@@ -89,7 +102,7 @@ a witness \(B_F\) with \(|B_F|\leq\lfloor r/2\rfloor\), then
 The bound is attained by a star.
 \end{theorem}
 
-The midpoint is outside the previous domain \(s\leq d/2\)
+The midpoint is outside the range \(s\leq d/2\) of \cite[Theorem~1.4]{CXZ}
 when \(d=2s-1\). We do not assert uniqueness of extremal families:
 in particular \cite[Theorem~1.5]{CXZ} gives nonstar families at
 the star size for \(d/2<s\leq d-1\). The conclusion here is
@@ -493,7 +506,8 @@ size}, not a claim that every larger fixed witness size fails.
 For example, the fixed-size endpoint \(s=d\) is covered by
 \cite{CXYZ}. For \(r=1,2\) there is no larger proper-witness cap
 to consider. Together with the previously known results,
-Theorem~\ref{midpoint} settles the remaining eventual star-bound
+the midpoint
+theorem of \cite{Coates} settles the remaining eventual star-bound
 question for each fixed pair \((d,s)\) in the uniform witness
 problem. We do not determine the smallest possible \(n_0(r)\)
 or classify all equality cases.
@@ -504,8 +518,9 @@ assistant, under the author's direction. Independent AI checks
 reviewed the midpoint argument and the variable-size extension
 and performed finite diagnostics, including literal private-face
 and mixed-label hole tests. OpenAI Codex assisted with release
-preparation. No human peer review or formal proof-assistant
-verification of the new upper bound is claimed. The result rests
+preparation. Our proof has had no human peer
+review and no formal verification. The Lean proof in \cite{Coates}
+covers Theorem~\ref{midpoint} but not Theorem~\ref{variable}. The result rests
 on the analytic proof, rather than finite testing.
 
 \begin{thebibliography}{9}
@@ -514,6 +529,11 @@ R.~Ahlswede and L.~H.~Khachatrian,
 \emph{Counterexample to the Frankl--Pach conjecture for uniform,
 dense families},
 Combinatorica \textbf{17} (1997), 299--301.
+
+\bibitem{Coates}
+T.~Coates (Theo7c), \emph{Uniform witness families in the boundary case
+\(d=2s-1\)}, \emph{open-maths-results} repository, 28 December 2026,
+\href{https://github.com/Theo7c/open-maths-results/blob/677f9d538cfcab27c8f825787c67e5c6ef685222/problems/uniform-witness-families-boundary-case/README.md}{commit \texttt{677f9d538c}}.
 
 \bibitem{CXYZ}
 T.-W.~Chao, Zixiang Xu, C.~H.~Yip and S.~Zhang,

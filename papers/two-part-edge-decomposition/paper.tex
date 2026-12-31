@@ -11,14 +11,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $\F$ be any proper graph class closed under topological minors and 1-sums and containing a triangle. We prove that deciding whether a graph admits an edge partition into two spanning subgraphs in $\F$ is NP-hard. It is NP-complete if membership in $\F$ is decidable in polynomial time. The two-part conclusion appears to have been announced in an incomplete sentence in the final ICALP 2026 paper of Lee, Liu and Tsai; the accessible February arXiv version contains no corresponding proof. Bibrowski and Masa\v r\'ik subsequently ask the general question. We give a full proof, without a claim of firstness. The reduction uses a fixed edge-maximal anchor graph, two-color signal gadgets, and a clause construction based on a graph in $\F$ to which a missing edge cannot be added.
+Let $\F$ be any proper graph class closed under topological minors and 1-sums and containing a triangle. We prove that deciding whether a graph admits an edge partition into two spanning subgraphs in $\F$ is NP-hard. It is NP-complete if membership in $\F$ is decidable in polynomial time. The two-part conclusion appears to have been announced in an incomplete sentence in the final ICALP 2026 paper of Lee, Liu and Tsai; the accessible February arXiv version contains no corresponding proof. Bibrowski and Masa\v r\'ik subsequently ask the general question. Stone proved hardness for many of these classes on 27 December 2026, and Monni posted a proof of the full theorem on 30 December 2026. We give another full proof, without a claim of firstness. The reduction uses a fixed edge-maximal anchor graph, two-color signal gadgets, and a clause construction based on a graph in $\F$ to which a missing edge cannot be added.
 \end{abstract}
 
 \section{Introduction}
 
 All graphs here are finite, undirected and simple. For a fixed graph class $\F$ and integer $k$, the $\F$-edge-decomposition problem asks whether the edge set of an input graph $G$ partitions into $k$ sets $E_i$ with $(V(G),E_i)\in\F$ for each $i$. Empty parts are allowed. A topological minor is a graph some subdivision of which is a subgraph of the original graph. A 1-sum identifies one vertex of a graph with one vertex of a vertex-disjoint graph.
 
-Lee, Liu and Tsai~\cite{LLT} proved hardness for every fixed $k\ge 3$ when $\F$ is proper, topological-minor-closed, closed under 1-sums and contains a triangle. Their final ICALP paper (1 July 2026), Section~5, p.~137:12, reports hardness of outerthickness two and follows that report with a grammatically incomplete sentence beginning \emph{More broadly} that refers to every proper class satisfying Conditions~(a)--(c) of Theorem~3 and hardness for $k=2$. The surrounding discussion of these conditions for $k=2$ strongly supports reading this as a possible announcement of the full two-part theorem. We credit Lee, Liu and Tsai for that possible prior announcement, as well as for the individual outerthickness-two result. Their accessible arXiv v1 (7 February 2026) instead lists the two-part case among the open issues and contains neither corresponding proof. We did not locate an accessible full proof or corrected version; this is a limitation of our source search, not evidence that no proof exists. Bibrowski and Masa\v r\'ik~\cite{BM} subsequently established the case $k=2$ for triangular forests and asked the general question in Section~3 of their 15 July 2026 preprint. The contribution of the present note is to supply a complete proof of the two-part theorem, with no firstness claim.
+Lee, Liu and Tsai~\cite{LLT} proved hardness for every fixed $k\ge 3$ when $\F$ is proper, topological-minor-closed, closed under 1-sums and contains a triangle. Their final ICALP paper (1 July 2026), Section~5, p.~137:12, reports hardness of outerthickness two and follows that report with a grammatically incomplete sentence beginning \emph{More broadly} that refers to every proper class satisfying Conditions~(a)--(c) of Theorem~3 and hardness for $k=2$. The surrounding discussion of these conditions for $k=2$ strongly supports reading this as a possible announcement of the full two-part theorem. We credit Lee, Liu and Tsai for that possible prior announcement, as well as for the individual outerthickness-two result. Their accessible arXiv v1 (7 February 2026) instead lists the two-part case among the open issues and contains neither corresponding proof. We did not locate an accessible full proof or corrected version; this is a limitation of our source search, not evidence that no proof exists. Bibrowski and Masa\v r\'ik~\cite{BM} subsequently established the case $k=2$ for triangular forests and asked the general question in Section~3 of their 15 July 2026 preprint. The present note supplies another complete proof of the two-part theorem, with no firstness claim.
+
+\paragraph{Priority correction.} The first edition of this note missed two earlier works. Stone~\cite{Stone}, committed on 27 December 2026, proves hardness for every such class $\F$ with decidable membership that contains the diamond with one outer edge subdivided, even on graphs that become subcubic and bipartite after a fixed finite part is deleted. The theorem below does not give that stronger conclusion. Monni~\cite{Monni}, committed on 30 December 2026, proves the full theorem. If $C_4\in\F$ the proof is a direct reduction, and the only remaining class is that of triangular forests, treated by Bibrowski and Masa\v r\'ik. Our proof splits the cases in the same way and also relies on~\cite{BM} for triangular forests. Monni's reduction also uses the maximal-anchor method of~\cite{LLT}. Its clauses are built from complete bipartite graphs. Ours use a fixed graph in $\F$ with the most edges for its number of vertices, together with four triangles.
 
 We directly use the maximal-anchor method of~\cite[Lemma~13 and Observation~15]{LLT}, and the wire is the two-color instance of their shared-label forcing argument (Claims~18--19). The completeness argument for chains of consecutive monochromatic clause triangles attached at only one terminal vertex directly follows the analogous construction in~\cite[Section~2.3]{BM}. The proof below uses a two-color fanout and tip construction using triangles and quadrilaterals and a clause gadget using an arbitrary graph maximal in $\F$.
 
@@ -110,6 +112,18 @@ Preprint \href{https://arxiv.org/abs/2602.07607v1}{arXiv:2602.07607v1}, 7 Februa
 Beniamin Bibrowski and Tom\'a\v s Masa\v r\'ik.
 Edge-decomposition into two triangular forests is NP-complete.
 \href{https://arxiv.org/abs/2607.13999v1}{arXiv:2607.13999v1}, 15 July 2026.
+
+\bibitem{Stone}
+B.~Stone.
+Two-part F-edge decomposition: saturated three-anchor reduction for every class containing a five-vertex diamond subdivision.
+\texttt{blakestone-x/math} repository, 27 December 2026,
+\href{https://github.com/blakestone-x/math/blob/cc720598aa886df433189956744f28c93c0b0f3f/Discrete-Mathematics/Lee-Liu-Tsai-TwoPart-F-Edge-Decomposition-20261228/Proof.md}{commit \texttt{cc720598aa}}.
+
+\bibitem{Monni}
+G.~Monni (Zer0codestuff).
+The two-layer edge-decomposition threshold for every class in the Lee--Liu--Tsai framework.
+\texttt{fast-matrix-multiplication} repository, 30 December 2026,
+\href{https://github.com/Zer0codestuff/fast-matrix-multiplication/blob/dc2fdc7787892d156a711d0a8bcd2de1eeef9d5d/results/universal-two-layer-edge-decomposition/README.md}{commit \texttt{dc2fdc7787}}.
 
 \bibitem{BT}
 B\'ela Bollob\'as and Andrew Thomason.
