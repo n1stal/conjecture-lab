@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cone}{\operatorname{cone}}
+\title{A Weighted Drisko Theorem for Bipartite Matchings}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(F_1,\ldots,F_{2n-1}\) be size-\(n\) matchings in an
+edge-weighted bipartite graph. We prove that there is a size-\(n\)
+rainbow matching whose weight is at most \(\max_i w(F_i)\).
+This is Conjecture~10.2 of Aharoni and Briggs in their 2021
+\emph{Choice Functions} preprint. The input matchings may have
+arbitrary different vertex supports, and real edge weights are
+allowed. We minimize a shifted objective over partial rainbow
+matchings, contract the matched pairs, and construct a negative
+circulation in each unused color. A conic form of the colorful
+Carath\'eodory theorem supplies a negative cycle with distinct
+unused colors; its lift must increase the matching size. A limit
+in the shift parameter yields the exact weight threshold.
+\end{abstract}
+
+\section{Statement and prior work}
+
+Let \(G=(A,B;E)\) be a bipartite graph; write its edges as ordered
+pairs \((a,b)\) with \(a\in A\) and \(b\in B\). We write
+\(w(S)=\sum_{e\in S}w(e)\) for any finite set of edges, where
+\(w:E\to\mathbb R\). For an indexed family \(F_1,\ldots,F_q\)
+of matchings, a rainbow matching is a matching \(R\) together with
+an injective label assignment
+\[
+  \rho:R\longrightarrow\{1,\ldots,q\},
+  \qquad e\in F_{\rho(e)}\quad(e\in R).
+\]
+Thus an edge can occur in several input matchings, but each chosen
+edge represents exactly one of them. There is no assumption that
+the \(F_i\) are distinct.
+
+The classical result of Drisko \cite{drisko} on row-Latin rectangles
+corresponds to matchings with a common side of size \(n\).
+Aharoni and Berger \cite[Theorem~4.1 and Remark~4.2]{ab}
+proved the corresponding unweighted theorem for arbitrary
+bipartite graphs. Aharoni and Briggs asked for its weighted version
+in \cite[Section~10, Conjecture~10.2]{choice}. Their question
+simultaneously requires cardinality \(n\) and a prescribed upper
+bound on weight. As they observe, a common additive shift of
+edge weights does not change this problem. Their preceding
+Theorem~10.1 treats weighted rainbow paths with nonnegative
+costs, and they note that signed path costs do not enjoy the
+same general guarantee. Immediately following Conjecture~10.2,
+Aharoni and Briggs explicitly recall the B\'ar\'any-based proof
+of the unweighted matching theorem and pose a related weighted
+colorful-convex question. The geometric direction is therefore
+already theirs; our contribution is the contracted signed-cost
+circulation argument and its lift to the matching conjecture,
+not a new colorful Carath\'eodory theorem.
+
+\begin{theorem}\label{main}
+Let \(n\ge1\) be an integer and \(K\in\mathbb R\).
+If \(F_1,\ldots,F_{2n-1}\) are matchings of cardinality \(n\)
+in a bipartite graph and \(w(F_i)\le K\) for each \(i\), then
+there is a rainbow matching \(M\) with
+\[
+  |M|=n,\qquad w(M)\le K.
+\]
+\end{theorem}
+
+Taking \(K=\max_i w(F_i)\) gives the equivalent minimum-weight
+formulation in the abstract. No common perfect-matching support
+is required. The theorem is an existence result; we do not
+assert an efficient algorithm for its proof.
+
+Colorful Carath\'eodory has already been used for rainbow
+matching questions, notably in the work of Aharoni, Holzman
+and Jiang \cite{ahj} on fractional matchings. Their guarantee
+is about fractional matching size. The simultaneous integral
+size-and-cost requirement here is different. Auxiliary weighted
+functions in the matroidal generalization of Briggs and Kim
+\cite{bk} address a different cardinality/fractional framework.
+Recent work of Zabokritskiy \cite{zab} on almost all families of
+matchings in general graphs concerns a different, unweighted
+Aharoni--Berger question. The geometric theorem we use below
+is classical, not a new claim. Recent constrained conic
+selection results of Blagojevi\'c, Karasev and Zsigri
+\cite[Theorem~1.2 and Theorems~1.8--1.10]{bkz}
+go beyond classical selection but do not state the integral
+matching cost conclusion here. A search including current
+preprints, direct title and description metadata, version
+chains and public proof repositories did not identify an
+earlier statement of this precise matching bound; it does not
+establish historical firstness.
+
+\section{A conic selection lemma}
+
+For a finite set \(S\subseteq\mathbb R^d\), denote by
+\(\cone(S)\) the set of its nonnegative linear combinations.
+
+\begin{lemma}[Conic colorful Carath\'eodory]\label{cone}
+Let \(d\ge1\), and let \(S_1,\ldots,S_d\subseteq\mathbb R^d\)
+be finite nonempty sets. If \(t\in\cone(S_i)\) for every \(i\),
+then there are \(v_i\in S_i\) such that
+\[
+  t\in\cone(\{v_1,\ldots,v_d\}).
+\]
+\end{lemma}
+
+This is the conic theorem of B\'ar\'any
+\cite[Theorem~2.2]{barany}, also stated as
+\cite[Theorem~1.8]{ahj} and \cite[Theorem~3.6(1)]{choice}.
+We include a short proof to make the application self-contained.
+
+\begin{proof}
+First, any conic representation in a space of dimension \(r\)
+can be reduced to at most \(r\) linearly independent generators.
+Indeed, discard zero coefficients, find a linear dependence
+among any dependent support, and subtract a multiple of that
+dependence from the coefficients so that they remain
+nonnegative while one positive coefficient becomes zero.
+The sign of the dependence can be chosen to have a positive
+entry. Iterating gives the assertion; the zero vector also
+has the empty representation. In particular, a finitely
+generated cone is closed: it is the finite union of cones on
+linearly independent subsets, each closed by the continuity
+of the coordinate inverse on its linear span.
+
+Among all choices of one vector from each \(S_i\), select a
+transversal for which the distance from \(t\) to its generated
+cone \(C\) is smallest. Write \(p\in C\) for the closest point
+to \(t\) and set \(u=t-p\). If \(u=0\) we are done. Otherwise
+projection onto the closed convex cone gives
+\[
+  u\cdot p=0,\qquad u\cdot v_i\le0\quad(1\le i\le d).
+\]
+For example, the first identity follows by varying positive
+multiples of \(p\) around \(p\), and the inequalities follow
+by considering \(p+\epsilon v_i\) for small \(\epsilon>0\).
+
+In a nonnegative representation of \(p\), every generator
+with positive coefficient must be perpendicular to \(u\).
+By the reduction above, \(p\) has such a representation on
+at most \(d-1\) of the indexed vectors. Some color \(j\) is
+therefore not needed to represent \(p\). Since
+\(t\in\cone(S_j)\) and
+\[
+  u\cdot t=u\cdot(p+u)=\|u\|^2>0,
+\]
+there is a \(v\in S_j\) with \(u\cdot v>0\).
+Replace the chosen vector of color \(j\) by \(v\).
+The resulting cone contains \(p+\epsilon v\) for every
+\(\epsilon\ge0\), which is closer to \(t\) than \(p\) for
+sufficiently small positive \(\epsilon\). This contradicts
+the choice of the transversal.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+
+We can restrict \(G\) to the finite union of the input matchings
+and their endpoints. We treat rainbow matchings as labeled
+objects, retaining one label assignment when choosing a
+minimizer. Let \(\mathcal R\) be the finite family of labeled
+rainbow matchings of size at most \(n-1\), including the empty
+matching.
+
+\subsection{The shifting parameter}
+
+For \(\lambda\in\mathbb R\), use the shifted edge cost
+\[
+  c(e)=c_\lambda(e)=w(e)-\lambda,
+\]
+extended additively to edge sets. Define
+\begin{align*}
+  g(\lambda)&=\min_{R\in\mathcal R}\left(w(R)-\lambda|R|\right),\\
+  h(\lambda)&=g(\lambda)-K+n\lambda\\
+  &=\min_{R\in\mathcal R}
+    \left(w(R)-K+(n-|R|)\lambda\right).
+\end{align*}
+This is a finite minimum of affine functions. For every
+\(\delta>0\) it satisfies
+\[
+  \delta\le h(\lambda+\delta)-h(\lambda)\le n\delta,
+\]
+since all slopes lie between \(1\) and \(n\).
+Consequently it is continuous, strictly increasing and has
+a unique zero
+\[
+  \lambda_*=\max_{R\in\mathcal R}
+           \frac{K-w(R)}{n-|R|}.
+\]
+Indeed, at this value every affine term in the minimum is
+nonnegative and at least one is zero.
+
+Fix \(\lambda>\lambda_*\), so that \(h(\lambda)>0\).
+Choose a labeled minimizer \(R\in\mathcal R\) of \(g(\lambda)\).
+Then
+\begin{equation}\label{strict}
+  c(F_i)\ \le\ K-n\lambda\ <\ c(R)=g(\lambda)
+   \qquad(1\le i\le 2n-1).
+\end{equation}
+Set \(m=|R|\le n-1\). The labels not represented by \(R\)
+number \(2n-1-m\ge m+1\).
+
+\subsection{An exchange multigraph with virtual arcs}
+
+Enumerate the edges of \(R\) as
+\(R_j=(a_j,b_j)\) for \(1\le j\le m\).
+We build a directed multigraph on the vertex set
+\(\{0,1,\ldots,m\}\).
+For an endpoint \(a\in A\), let \(p(a)=j\) if \(a=a_j\),
+and \(p(a)=0\) otherwise. Similarly let \(q(b)=j\) if
+\(b=b_j\), and \(q(b)=0\) otherwise.
+The index \(0\) acts as a common root for unmatched endpoints.
+
+Put \(s_0=0\) and \(s_j=c(R_j)\) for \(1\le j\le m\).
+For each label \(i\) unused by \(R\), do the following.
+\begin{itemize}
+  \item For every \(e=(a,b)\in F_i\), include an actual arc
+    \(p(a)\to q(b)\) of label \(i\), with cost
+    \(c(e)-s_{q(b)}\). Retain the identity of \(e\) on this arc.
+  \item For each \(j\in\{1,\ldots,m\}\), include a virtual arc
+    \(0\to j\) of label \(i\) and cost \(-s_j\), and a
+    virtual arc \(j\to0\) of label \(i\) and cost zero.
+\end{itemize}
+Every arc is a separate labeled occurrence, so loops and
+parallel arcs are allowed without ambiguity. Virtual arcs
+are only bookkeeping devices; they are not edges of \(G\).
+
+For an unused label \(i\), take all actual arcs from \(F_i\).
+In addition, take \(0\to j\) of label \(i\) if \(b_j\) is
+uncovered by \(F_i\), and \(j\to0\) of that label if \(a_j\)
+is uncovered by \(F_i\). Since \(F_i\) is a matching,
+each nonroot vertex has indegree and outdegree exactly one
+in the resulting arc multiset. The root is then balanced
+as well, since summed indegrees equal summed outdegrees.
+Its total cost is \(c(F_i)-c(R)<0\): every actual edge
+contributes its shifted cost and each \(s_j\) is subtracted
+exactly once on entering \(j\), either by an actual or a
+virtual arc. In particular, this argument is valid when
+\(F_i\) intersects \(R\).
+
+\subsection{A negative colorful cycle}
+
+For each arc \(\alpha\) of cost \(d_\alpha\), take
+its directed incidence vector (head minus tail),
+omitting coordinate \(0\), and append \(d_\alpha\) as the
+last coordinate. Denote the resulting vector in
+\(\mathbb R^{m+1}\) by \(v_\alpha\). For a loop the
+incidence vector is zero.
+
+The preceding balanced arc multiset supplies, separately
+for each unused label \(i\), a nonnegative combination
+of the arc vectors equal to \((0,\ldots,0,-1)\):
+sum the vectors and divide by the positive absolute
+value of the total cost. Apply Lemma~\ref{cone} to the
+vectors from any \(m+1\) distinct unused labels. We obtain
+a nonnegative combination of at most one arc vector of
+each chosen label equal to that same target.
+
+The coefficients of this combination define a nonnegative
+circulation. Indeed, the incidence sum at every nonroot
+is zero, and balance at the root follows because the full
+incidence vector sums to zero over all vertices. Its total
+cost is \(-1\). Its positive support therefore contains a
+directed simple cycle \(C\) of negative cost, including
+the possibility of a loop. To see this, follow arcs of
+positive flow until a vertex repeats (balance guarantees
+continued outgoing flow), subtract the smallest flow of
+the resulting simple cycle, and repeat. Each subtraction
+exhausts at least one arc and keeps the remaining flow
+nonnegative and balanced. The process terminates, giving
+a nonnegative linear combination of simple cycles with
+total cost \(-1\); one of them must have negative cost.
+The arcs on \(C\) have distinct labels, all unused by
+\(R\), because the positive support contains at most one
+arc of any label.
+
+\subsection{Lifting the cycle}
+
+Remove \(R_j\) whenever the nonroot vertex \(j\) belongs
+to \(C\). Add the actual graph edges recorded by the
+actual arcs of \(C\), ignoring the virtual arcs.
+Let \(M_\lambda\) be the resulting labeled edge set;
+retained edges keep their labels and newly added edges
+use their arc labels.
+
+We verify that this is a rainbow matching. At each visited
+nonroot \(j\), at most one new actual edge uses \(a_j\)
+(the outgoing arc of the cycle) and at most one uses \(b_j\)
+(the incoming arc). The old edge between those endpoints
+was removed. Every new edge incident to the root uses
+previously unmatched endpoints of \(R\); a simple cycle
+visits the root at most once, so it uses at most one such
+endpoint on each side. A root loop is just a free--free
+actual edge. An internal actual loop uses only the endpoints
+of a single removed pair, and can even reinsert that pair
+with a new label. No new edge meets a retained old edge.
+All new labels are distinct and disjoint from the retained
+labels. Thus both the matching and rainbow properties hold.
+
+The shifted cost change is precisely the cost of the
+cycle,
+\begin{equation}\label{decrease}
+  c(M_\lambda)-c(R)=\sum_{\alpha\in C}d_\alpha<0.
+\end{equation}
+Every removed \(s_j\) is subtracted exactly once by the
+unique incoming arc to \(j\) on \(C\), actual or virtual;
+all shifted costs of added actual edges are included.
+
+If \(C\) avoids the root, all its arcs are actual and
+the number added equals the number removed, so
+\(|M_\lambda|=m\). If \(C\) visits the root, it has
+one more arc than its number of nonroot vertices.
+Let \(v\) be the number of virtual arcs on it; as virtual
+arcs meet the root, \(v\in\{0,1,2\}\).
+The number of newly added edges is the number of arcs
+minus \(v\), hence
+\[
+  |M_\lambda|=m+1-v.
+\]
+In all cases the size is at most \(m+1\le n\).
+If it were at most \(n-1\), then \(M_\lambda\in\mathcal R\)
+would contradict \eqref{decrease} and the choice of \(R\).
+Therefore \(|M_\lambda|=n\). In particular, necessarily
+\(m=n-1\), the cycle visits the root, and it has no
+virtual arcs. This conclusion covers \(n=1\), for which
+the contracted multigraph just consists of the root.
+
+\subsection{Removing the shift}
+
+For every \(\lambda>\lambda_*\) we have obtained a
+rainbow matching of size \(n\) and, by \eqref{decrease},
+weight
+\[
+  w(M_\lambda)=c(M_\lambda)+n\lambda
+  <g(\lambda)+n\lambda=K+h(\lambda).
+\]
+The family of size-\(n\) rainbow matchings is finite and
+nonempty. Its minimum weight is at most \(K+h(\lambda)\)
+for every \(\lambda>\lambda_*\). Since \(h(\lambda_*)=0\)
+and \(h\) is continuous, this minimum is at most \(K\).
+This completes the proof of Theorem~\ref{main}.
+\hfill\(\square\)
+
+\section{Sharpness and scope}
+
+For \(n\ge2\), the cycle of length \(2n\) has two alternating
+perfect matchings. Take \(n-1\) copies of each as the
+input matchings, with all weights zero. The only perfect
+matchings of the cycle are those two alternating ones,
+and each can represent at most \(n-1\) different input
+labels. This is the standard sharpness example for the
+unweighted Drisko bound, and it also shows that \(2n-1\)
+cannot be replaced in Theorem~\ref{main} by \(2n-2\).
+
+The theorem assumes a bipartite graph and matchings of
+exactly the stated size (or the existence of such a
+submatching meeting the input weight condition).
+We do not claim a version for general graphs, arbitrary
+hypergraphs, or the fewer-color Aharoni--Berger problem.
+The proof and its conclusion allow negative real weights,
+repetitions, overlaps, and arbitrary supports of the
+individual input matchings.
+
+\section*{Disclosure and reproducibility}
+
+The sole human author is Jaime Nistal.
+AI-generated proof development and manuscript preparation
+used Asri (OpenAI GPT-6.2 Astra Ultra) under his direction,
+with independent AI mathematical checks and Codex
+release work. Author-side and independently devised exact
+finite diagnostics accompany the analytic proof; neither
+substitutes for it. No human peer review or formal machine
+verification is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{choice}
+R.~Aharoni and J.~Briggs,
+\emph{Choice Functions},
+arXiv:2107.12881v1, 27 July 2021, Section~10,
+Conjecture~10.2.
+Order 40 (2023), 217--235.
+\url{https://arxiv.org/abs/2107.12881v1}.
+\url{https://doi.org/10.1007/s11083-022-09604-8}.
+
+\bibitem{drisko}
+A.~A. Drisko,
+\emph{Transversals in row-Latin rectangles},
+Journal of Combinatorial Theory, Series A 84 (1998),
+181--195.
+\url{https://doi.org/10.1006/jcta.1998.2894}.
+
+\bibitem{ab}
+R.~Aharoni and E.~Berger,
+\emph{Rainbow matchings in \(r\)-partite \(r\)-graphs},
+Electronic Journal of Combinatorics 16 (2009), \#R119.
+\url{https://doi.org/10.37236/208}.
+
+\bibitem{barany}
+I.~B\'ar\'any,
+\emph{A generalization of Carath\'eodory's theorem},
+Discrete Mathematics 40 (1982), 141--152.
+\url{https://doi.org/10.1016/0012-365X(82)90115-7}.
+
+\bibitem{ahj}
+R.~Aharoni, R.~Holzman and Z.~Jiang,
+\emph{Rainbow fractional matchings},
+Combinatorica 39 (2019), 1191--1202.
+\url{https://arxiv.org/abs/1805.09732v2}.
+\url{https://doi.org/10.1007/s00493-019-4019-y}.
+
+\bibitem{bk}
+J.~Briggs and M.~Kim,
+\emph{Choice functions in the intersection of matroids},
+Electronic Journal of Combinatorics 26 (2019), \#P4.26.
+\url{https://doi.org/10.37236/8844}.
+
+\bibitem{bkz}
+P.~V.~M. Blagojevi\'c, R.~N. Karasev and B. Zsigri,
+\emph{Cone and constrained colorful Carath\'eodory Theorems},
+arXiv:2607.06172v1, 7 July 2026.
+\url{https://arxiv.org/abs/2607.06172v1}.
+
+\bibitem{zab}
+A.~L.~Zabokritskiy (Yohananov),
+\emph{A proof of the Aharoni--Berger conjecture for almost all
+families of matchings},
+arXiv:2612.43370v1, 27 December 2026.
+\url{https://arxiv.org/abs/2612.43370v1}.
+
+\end{thebibliography}
+\end{document}

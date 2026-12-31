@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Pf}{Pf}
+\title{Deterministic Parity-Constrained Acyclic Orientations of Subcubic Graphs}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gravier, Petiteau and Sivignon identify deterministic polynomial-time recognition of acyclic orientations with arbitrary prescribed indegree parities on cubic graphs as open. We give a deterministic polynomial-time algorithm for this case and, more generally, for subcubic graphs. The existing randomized criterion for dual-critical graphs is a determinant of a binary cographic representation with vertex-variable coefficients. All but one coefficient have rank at most two when all but one vertex have degree at most four. The determinant criterion therefore becomes a single represented linear matroid parity problem over the binary field, solvable deterministically in polynomial time. The resulting decision algorithm yields an orientation by sink deletion. The proof does not derandomize the unrestricted graph problem.
+\end{abstract}
+
+\section{Problem and result}
+For a finite simple undirected graph $G=(V,E)$ and $T\subseteq V$, a $T$-odd acyclic orientation is an acyclic orientation in which the odd-indegree vertices are precisely $T$. In the conclusion of \cite{GPS}, p.~10, Gravier, Petiteau and Sivignon explicitly identify the case of cubic graphs with arbitrary $T$ as an unresolved deterministic algorithmic problem. A randomized polynomial-time algorithm is already known for arbitrary graphs, and the special case of cubic graphs with $|T|=|V|-1$ admits deterministic recognition \cite{GPS,KK}. Recent work of the same authors on grids and other families continues to discuss the general deterministic question \cite{GPS2}. The public abstract of Petiteau's November 2026 thesis defense \cite{thesis} describes known deterministic single-even-vertex cases, grid results, necessary conditions on dual-critical graphs, and an algebraic generalization of the orientation problem. The full thesis was not available to us, so we do not assert priority over its uninspected contents. Our result concerns the decision and construction problems, not the variant in which some edges are given prescribed directions.
+
+\begin{theorem}\label{main}
+There is a deterministic polynomial-time algorithm that, for every subcubic simple graph $G$ and arbitrary $T\subseteq V(G)$, finds a $T$-odd acyclic orientation or reports that none exists. The same holds whenever at most one vertex of the augmented graph obtained by attaching an apex to every vertex of $V(G)\setminus T$ has degree greater than four.
+\end{theorem}
+
+For example, the degree condition holds when
+\[
+  \deg_G(v)+\mathbf{1}_{v\notin T}\le 4
+  \quad(v\in V(G)).
+\]
+An important point is that the apex itself may have unbounded degree.
+
+\section{An existing binary determinant test}
+A graph is dual-critical if it has an acyclic orientation with exactly one even-indegree vertex (necessarily the unique source, of indegree zero). The apex reduction of Faller, as stated in \cite[Proposition 1.15]{KK}, says that $G$ admits a $T$-odd acyclic orientation if and only if the graph $H$ obtained by adding an apex $a$ and joining it to each vertex in $V(G)\setminus T$ is dual-critical. Indeed, the forward implication adds all apex edges directed away from $a$. For the reverse implication the fact that any vertex of a dual-critical graph may be chosen as the unique source \cite[Theorem 1.8]{KK} allows us to choose $a$ as source and delete it. In particular this equivalence holds for disconnected $G$. A disconnected nonempty $H$ cannot be dual-critical, since each component would contain a source. The singleton is dual-critical.
+
+We recall the cographic matrix criterion from the symplectification of Szegedy and Szegedy \cite[Section 8, Lemma 10.4 and Theorem 10.5]{SS}, also stated in the dual-critical graph context in \cite[Section 1.5]{KK}; see \cite{SB} for the explicit algebraic algorithm. Let $H$ be connected with $n$ vertices and $m$ edges, and fix a spanning tree. Put $r=m-n+1$. Let $M\in\mathbb F_2^{r\times m}$ have one row for each non-tree edge, the incidence vector of its fundamental cycle. Its columns $c_e$ represent the binary cographic matroid; the non-tree columns form an identity matrix and therefore $\rank M=r$.
+
+Fix a vertex $b$ and set $x_b=0$. Introduce algebraically independent indeterminates $x_v$ for $v\ne b$. For $e=uv$ set $y_e=x_u+x_v$. The criterion is that $H$ is dual-critical if and only if
+\begin{equation}\label{criterion}
+ \det\left(M\,\operatorname{diag}(y_e^2)M^\mathsf{T}\right)
+ \ne 0
+ \quad\text{over }\mathbb F_2(x_v:v\ne b).
+\end{equation}
+For clarity, the standard construction can equivalently start with independently indeterminate weights on the spanning tree edges. The weight of a non-tree edge is the sum of those weights along its tree path. The substitution of $x_u+x_v$ for each tree-edge weight is invertible: $x_v$ is the sum of the weights on the tree path from $b$ to $v$. Thus the formal nonvanishing criterion is unchanged. The zero-dimensional determinant is one. The criterion applies to connected graphs, including those with bridges; the cycle-space construction is the same, and the odd-ear criterion is blockwise for connected graphs, as explained in \cite{KK}.
+
+Over characteristic two, the entrywise square of
+\[
+ A=M\,\operatorname{diag}(y_e)M^\mathsf{T}
+\]
+is the matrix in \eqref{criterion}; its determinant is the square of $\det A$. Hence it suffices to decide the symbolic nonvanishing of $\det A$.
+
+\section{The deterministic reduction}
+\begin{lemma}\label{local}
+With the preceding notation,
+\[
+ A=\sum_{v\ne b} x_v A_v,\qquad
+ A_v=\sum_{e\ni v}c_e c_e^\mathsf{T}.
+\]
+Each $A_v$ is alternating over $\mathbb F_2$; if $\deg_H(v)\le4$, its rank is at most two.
+\end{lemma}
+\begin{proof}
+Every cycle row of $M$ contains an even number of incident edges at any vertex $v$. Therefore $\sum_{e\ni v}c_e=0$. The displayed formula for $A$ follows by distributing $x_u+x_v$ over each edge. Each $A_v$ is symmetric; its diagonal is the vector $\sum_{e\ni v} c_e$, because the underlying entries are binary. Thus it is alternating (symmetric with zero diagonal in characteristic two). If the degree is positive, the incident columns span a space of dimension at most $\deg_H(v)-1$, and the image of $A_v$ is contained in this space. For degree zero the matrix is zero. Alternating matrices have even rank over every field: a nonzero alternating form has a nonsingular two-dimensional alternating restriction, and repeatedly splitting off such restrictions gives the assertion. Consequently degree at most four implies rank at most two.
+\end{proof}
+
+\begin{lemma}\label{factor}
+If an alternating binary matrix $D$ has rank two, then it can be written as $uv^\mathsf{T}+vu^\mathsf{T}$ with binary columns $u,v$, and such a pair can be found by elementary field operations.
+\end{lemma}
+\begin{proof}
+Choose distinct $i,j$ with $D_{ij}=1$. Put $u=De_i$, $v=De_j$, where $e_i,e_j$ are coordinate unit vectors. Restricted to rows $i,j$ these two columns are $(0,1)^\mathsf{T}$ and $(1,0)^\mathsf{T}$, hence they form a basis for the column space. Column $k$ is $uD_{jk}+vD_{ik}$. Symmetry gives this column in $uv^\mathsf{T}+vu^\mathsf{T}$, as desired.
+\end{proof}
+
+\begin{theorem}\label{dual}
+Dual-criticality of a finite simple graph with at most one vertex of degree greater than four is decidable deterministically in polynomial time.
+\end{theorem}
+\begin{proof}
+Reject a disconnected graph; the connected singleton is accepted. Choose $b$ to be the exceptional vertex if it exists, and otherwise any vertex. Construct the binary cographic matrix above. Here $r=0$ is accepted by \eqref{criterion}. If $r$ is odd, reject since $A$ is alternating and thus singular. Write $r=2q$ in the remaining case.
+
+By Lemma \ref{local}, every coefficient $A_v$ with $v\ne b$ has rank zero or two. Drop zero coefficients. For each of the $p$ remaining vertices write $A_v=u_vv_v^\mathsf{T}+v_vu_v^\mathsf{T}$ by Lemma \ref{factor}, using a fixed order of these vertices. Form the binary matrix $B$ of size $r\times 2p$ whose columns are the pairs $(u_v,v_v)$ in that order. With $J$ the block diagonal alternating matrix with blocks
+\[
+ \begin{pmatrix}0&x_v\\-x_v&0\end{pmatrix},
+\]
+we have $A=BJB^\mathsf{T}$ over $\mathbb F_2(x_v:v\ne b)$.
+
+The Pfaffian minor summation identity gives
+\[
+ \Pf(A)=
+ \sum_{\substack{I\subseteq\{v:A_v\ne0,\ v\ne b\}\\|I|=q}}
+   \det(B_I)\prod_{v\in I}x_v,
+\]
+where $B_I$ includes both columns of each label in $I$, in their original order. To see the characteristic-two validity, use the general identity
+\[
+ \Pf(BJB^\mathsf{T})=
+ \sum_{S\subseteq[2p],\ |S|=r}\det(B_S)\Pf(J[S,S]).
+\]
+It follows from exterior powers over the rationals for generic matrices, and is an identity of polynomials with integer coefficients, so reduction modulo two is legitimate; no division in characteristic two is involved. Here a principal submatrix of $J$ contributes zero unless $S$ is a union of entire pairs; for a union the Pfaffian is exactly the product of its pair weights. The monomials displayed are all distinct, since the variables are independently indexed by vertices. Thus no cancellation between different sets of pairs can occur.
+
+Because $\det A=\Pf(A)^2$, the determinant is formally nonzero if and only if at least one set of $q$ labeled pairs gives $r$ linearly independent columns of $B$. If $\rank B<r$ this is impossible. Otherwise $B$ represents a binary linear matroid of rank $r$ on its $2p$ labeled columns, partitioned into pairs. The desired object is exactly a parity basis of this represented matroid.
+
+The deterministic weighted linear matroid parity algorithm of Iwata and Kobayashi \cite[Theorem 11.1, Corollary 11.2]{IK} works for arbitrary fixed finite fields, including $\mathbb F_2$; see also their treatment of characteristic two in Section 9. Assign every column weight zero and ask whether a parity basis exists. Their algorithm finds one or detects infeasibility with a polynomial number of field operations (in the fixed-finite-field case), and operations over $\mathbb F_2$ have constant bit size. The matrix construction, rank tests and all factorizations also require polynomial time and space. This proves the claimed deterministic decision procedure.
+\end{proof}
+
+\section{Constructing an orientation}
+Apply Theorem \ref{dual} to the augmented graph $H$ to decide feasibility using the apex equivalence. If $G$ is subcubic, only the apex can have degree exceeding four; more generally the hypothesis in Theorem \ref{main} is exactly the hypothesis needed for Theorem \ref{dual}.
+
+To produce an orientation explicitly, keep the current induced subgraph $G'$ and the restriction $T'=T\cap V(G')$. If nonempty and feasible, some sink $v$ in a feasible acyclic orientation has indegree $\deg_{G'}(v)$. Therefore its degree parity equals the prescribed parity at $v$. Deleting the sink changes no other indegree. Test, for each vertex meeting this degree parity condition, feasibility of $G'-v$ with the restricted prescription. At least one test must succeed. Conversely, an orientation of $G'-v$ can be extended by orienting all incident edges of $v$ into $v$; this creates no directed cycle and gives exactly the desired indegrees. Select any successful test and repeat. The augmented graph at each stage is an induced subgraph of the original augmented graph containing the apex. Hence at most one vertex can have degree exceeding four throughout. The algorithm requires at most a quadratic number of calls to the deterministic decision procedure. The empty original graph needs no edges oriented, and its augmented graph is the accepted singleton. This proves Theorem \ref{main}.
+
+\section{Scope, credit, and diagnostics}
+The contribution is the rank-two local coefficient observation and resulting reduction of the subcubic arbitrary-prescription case to a single binary linear matroid parity problem. We do not claim priority for the apex reduction, the randomized symbolic criterion, the Pfaffian minor identity, or deterministic represented matroid parity algorithms themselves. The degree bound includes arbitrary subcubic graphs and does not rely on planarity or regularity. It does not settle the unrestricted deterministic problem: coefficients of degree five or more need not have rank two, and the theorem says nothing about constrained directions of individual edges.
+
+A standalone finite diagnostic accompanies this paper; it compares direct sink feasibility with exhaustive parity-basis selection on small instances, including every subcubic graph on up to five vertices and every prescription, plus deterministic additional instances and symbolic Pfaffian support checks. These are checks of the reduction only, not an implementation of the cited polynomial-time matroid parity algorithm or a replacement for the proof.
+
+\paragraph{AI contribution disclosure.}
+Jaime Nistal is the sole human author. This manuscript and the calculations were prepared by Asri using OpenAI GPT-6.2 Astra Ultra (as recorded in project provenance) under Jaime Nistal's direction; the mathematical argument is AI-generated. The final edition is accompanied by independent AI mathematical and priority checks and Codex-assisted release work. No human peer review or formal proof certification is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{GPS} S. Gravier, M. Petiteau, I. Sivignon,
+\emph{Note about the complexity of the acyclic orientation with parity constraint problem}, arXiv:2504.20935v2, 24 November 2025, conclusion p.~10 and Figure 10,
+\url{https://arxiv.org/abs/2504.20935v2}.
+\bibitem{GPS2} S. Gravier, M. Petiteau, I. Sivignon,
+\emph{Some polynomial classes for the acyclic orientation with parity constraint problem},
+arXiv:2603.09475v1, 10 March 2026,
+\url{https://arxiv.org/abs/2603.09475v1}.
+\bibitem{thesis} M. Petiteau, \emph{Orientations contraintes de graphes}, Universit\'e Grenoble Alpes, thesis defense, 3 November 2026. \href{https://g-scop.grenoble-inp.fr/fr/recherche/soutenance-de-these-de-matthieu-petiteau-oc-mardi-03-novembre-2026-a-9h00-a-linstitut-fourier-et-en-visio}{Public thesis-defense abstract}.
+
+\bibitem{KK} Z. Kir\'aly, S. Kisfaludi-Bak,
+\emph{Dual-Critical Graphs -- Notes on parity constrained acyclic orientations}, EGRES Technical Report 2012-07, 2012,
+\url{https://egres.elte.hu/tr/egres-12-07.pdf}.
+\bibitem{SS} B. Szegedy, C. Szegedy,
+\emph{Symplectic spaces and ear-decomposition of matroids},
+Combinatorica 26 (2006), 353--377,
+\url{https://doi.org/10.1007/s00493-006-0020-3}.
+\bibitem{SB} C. Szegedy, \emph{Parity constrained acyclic orientations},
+3 February 2011,
+\url{https://szegedy.wordpress.com/2011/02/03/parity-constrained-acyclic-orientations/}.
+\bibitem{IK} S. Iwata, Y. Kobayashi,
+\emph{A weighted linear matroid parity algorithm},
+SIAM Journal on Computing 51(2) (2022),
+\url{https://doi.org/10.1137/17M1141709};
+\url{https://arxiv.org/abs/1905.13371}.
+\end{thebibliography}
+\end{document}

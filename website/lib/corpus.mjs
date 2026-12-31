@@ -50,12 +50,20 @@ const statusLabels = {
   filed: ['filed', 'Submitted'],
 }
 
+// A correction can reach the catalogue while an edge cache still serves
+// the previous PDF. Change the download URL only when the bytes change.
+export function paperPdfUrl(id) {
+  const path = `papers/${id}/paper.pdf`
+  const digest = createHash('sha256').update(readFileSync(new URL(path, root))).digest('hex')
+  return `/${path}?v=${digest.slice(0, 16)}`
+}
+
 function manuscriptLinks(id, commit) {
   const path = `papers/${id}/paper`
   for (const ext of ['pdf', 'tex']) {
     if (!existsSync(new URL(`${path}.${ext}`, root))) throw Error(`Missing release file: ${path}.${ext}`)
   }
-  return { pdf: `/${path}.pdf`, tex: blob(commit, `${path}.tex`) }
+  return { pdf: paperPdfUrl(id), tex: blob(commit, `${path}.tex`) }
 }
 
 function previousVersion(v) {

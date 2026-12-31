@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pstar}{P^{*}}
+\title{Odd rings of Petersen negators refute the odd-order half of\\ Chen--Shan's Conjecture 1.2}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chen and Shan conjectured that every nontrivial edge-chromatic
+3-critical graph not arising by one of three specified constructions
+has exactly three vertices of degree two when its order is odd.
+We disprove the odd-order assertion by exhibiting, for every odd
+integer $k\geq5$, a graph on $7k$ vertices with exactly $k$ vertices
+of degree two. It is obtained from the classical Loupekine ring of
+Petersen negators by omitting all residual attachments. Explicit
+edge-deletion colorings certify criticality, and a two-rail
+description excludes triangles and cyclic edge cuts of size at most
+three, thereby excluding the three constructions. The case $k=5$
+gives a 35-vertex counterexample. These graphs contain a
+Petersen-minus-a-vertex minor; no assertion about the planar conjecture
+or Chen--Shan's Conjecture 1.3 is made.
+\end{abstract}
+
+\section{Statement and scope}
+A graph of maximum degree three is \emph{3-critical} if it is
+connected, has edge chromatic number four, and deletion of any edge
+reduces that number to three. It is \emph{nontrivial} if it contains
+no 3-overfull subgraph (a subgraph $H$ with
+$|E(H)|>3\lfloor |V(H)|/2\rfloor$).
+
+Chen and Shan~\cite[pp.~2--3]{chen} introduce three constructions
+(vertex-blowup, Haj\'os-join, and Meredith-type extension) from
+smaller 3-critical graphs. Conjecture 1.2 in version 2, p.~3,
+asserts that a nontrivial 3-critical graph outside these three
+constructions arises from a snark by deleting a single vertex when
+its order is odd, or two independent edges when its order is even.
+In the odd case this requires exactly three degree-two vertices;
+the even case requires exactly four. Their characterization
+(Theorem 1.1) is not contradicted here. The census supporting the
+conjecture reaches order 24, with provisional order-25 snapshots
+available in the associated data release~\cite{data,repo}.
+
+\begin{theorem}\label{thm:main}
+For every odd integer $k\geq5$, there is a nontrivial 3-critical
+simple graph $G_k$ of order $7k$ and size $10k$, with exactly $k$
+degree-two vertices, which cannot arise by vertex-blowup, Haj\'os-join
+or Meredith-type extension from smaller 3-critical graphs.
+In particular $G_5$ refutes the odd-order assertion of
+Chen--Shan Conjecture 1.2.
+\end{theorem}
+
+\section{Construction and the classical negator obstruction}
+Let $k\geq5$ be odd. Take $k$ blocks indexed by $i\in\mathbb Z/k\mathbb Z$,
+each having local vertices $0_i,1_i,\ldots,6_i$ and the eight
+internal edges, written in the fixed order
+\[
+  01,\quad04,\quad15,\quad24,\quad25,\quad35,\quad36,\quad46.
+\]
+The input ports are $(0,3)$ and the output ports $(1,6)$.
+Add the edges $1_i0_{i+1},6_i3_{i+1}$ for every $i$.
+The resulting graph $G_k$ is simple and connected. There are
+$7k$ vertices and $10k$ edges; only the vertices $2_i$ have
+degree two, and all others have degree three.
+
+The block is obtained from the Petersen graph (outer vertices
+$0,\ldots,4$; inner vertices $5,\ldots,9$; outer step 1,
+inner step 2 and matching spokes) by deleting the path $1-0-4$.
+Relabel the surviving original vertices $2,3,5,6,7,8,9$
+as $0,1,2,3,4,5,6$ respectively. The two ordered input
+and output port pairs are the surviving neighbors of the two removed
+endpoints, and the residual vertex $2$ was adjacent to the
+middle vertex.
+
+This is the classical Petersen negator (dyad), discussed in
+Maz\'ak, Rajn\'ik and \v{S}koviera~\cite[\S5.1, p.~15]{mazak}.
+The odd-ring geometry of Loupekine-type snarks is classical.
+Berman, Oliveros and Williams~\cite[\S3.1, Observation~3.3 and
+Proposition~3.4]{berman} explicitly describe the odd cluster-cycle
+obstruction and discuss Watkins's accounts and Isaacs's 1976
+technical report. For an explicit arbitrary odd-ring construction with
+additional attachments to the residual vertices, see
+Costa and Luiz~\cite[p.~1, Fig.~2]{costa}, and for generalized
+Loupekine snarks see~\cite[\S5.6, Fig.~9]{mazak}.
+We omit all residual attachments. Neither the negator nor the
+underlying ring geometry is claimed as new.
+
+\begin{lemma}
+$G_k$ is not 3-edge-colorable.
+\end{lemma}
+\begin{proof}
+Use the three nonzero elements of $\mathbb F_2^2$ as colors.
+Suppose $G_k$ has a proper 3-edge-coloring. At each block's residual
+vertex add a dangling edge of the missing color $r\ne0$.
+All seven vertices of the block now have incident color sum zero.
+Let $p$ and $q$ denote the sums of the two input and the two
+output colors, respectively. Summing the seven equations cancels
+internal edges and gives $p+q+r=0$. A connector is monochromatic
+if and only if its sum is zero. Both cannot be monochromatic since
+$r\ne0$. If neither is monochromatic, $p,q,r$ are the three
+distinct nonzero colors. Restore the removed Petersen path,
+using $p$ and $q$ on its two edges and $r$ on the residual edge.
+This gives a proper 3-edge-coloring of the Petersen graph.
+
+For completeness, the Petersen graph has no such coloring. One
+color would give a perfect matching with complementary even cycles.
+The number of spokes in a perfect matching is odd, hence 1, 3 or 5.
+Three spokes are impossible because the two unmatched outer
+vertices would have to be adjacent both on the outer step-1 and
+the inner step-2 cycles. Five leave two pentagons. For one spoke,
+rotate it to $0-5$: the remaining matching edges are $1-2$,
+$3-4$, $7-9$ and $6-8$, and the complement contains the 5-cycle
+$0,1,6,9,4,0$. This excludes all three cases.
+
+Thus precisely one of the block's two connectors is monochromatic.
+Adjacent connectors have the same colors on both of their shared
+edges. The monochromatic/nonmonochromatic flag would alternate
+round a cycle of odd length, a contradiction.
+\end{proof}
+
+\section{Edge-criticality: local certificates}
+For the next argument use the palette $\{0,1,2\}$, as color
+names rather than field elements. A local state specifies the
+two ordered input colors, two ordered output colors and eight
+internal colors in the order above. A dash denotes an absent
+edge. A state is valid when the non-dash colors incident at every
+local vertex are distinct.
+
+The following ordinary state is valid:
+\[
+\begin{array}{c|c|c}
+\text{input}&\text{output}&\text{internal colors}\\\hline
+00&20&12002121
+\end{array}
+\]
+The permutation $(0\ 1)(3\ 6)(4\ 5)$, fixing 2, is an
+automorphism exchanging the two ordered ports. It transforms
+the displayed state $A$ into a state $B$ with input $20$, output
+$00$. Hence $A,B$ transmit $00$ unchanged, and $B,A$ transmit
+$20$ unchanged. Permuting colors gives identity transmission
+of \emph{every} ordered pair across two intact blocks, and hence
+across any even chain of intact blocks.
+
+\begin{lemma}
+For every edge $e$ of $G_k$, $G_k-e$ has a proper 3-edge-coloring.
+\end{lemma}
+\begin{proof}
+First suppose the deleted edge is internal to one block.
+The table specifies a valid coloring for each of the eight
+possible local deletions. Its ordered input and output pairs
+are equal in each row.
+\[
+\begin{array}{c|c|c}
+\text{deleted edge}&\text{input}=\text{output}&\text{internal colors}\\\hline
+01 &21 &\texttt{-0110202}\\
+04 &21 &\texttt{0-110202}\\
+15 &21 &\texttt{01-01202}\\
+24 &21 &\texttt{011-0202}\\
+25 &21 &\texttt{0110-202}\\
+35 &21 &\texttt{01102-02}\\
+36 &21 &\texttt{011020-2}\\
+46 &22 &\texttt{0110201-}
+\end{array}
+\]
+The correctness of the rows is checked by comparing the
+incident non-dash colors at the seven vertices. The other
+$k-1$ blocks form an even chain, transmit this ordered pair
+unchanged, and complete the coloring.
+
+Now delete an interblock edge. Regard the block directly after
+that edge as the first block. The following two valid states have
+one missing input color, and the surviving input equals the
+corresponding output color:
+\[
+\begin{array}{c|c|c|c}
+\text{missing input}&\text{input}&\text{output}&\text{internal colors}\\\hline
+\text{first}&\texttt{-2}&12&01221010\\
+\text{second}&\texttt{2-}&20&01102012
+\end{array}
+\]
+The remaining even chain transmits the full output pair unchanged.
+Only the surviving wire from its final output to the first
+block's input is joined. The unused dangling output color is
+discarded, which cannot create a conflict. Thus all edges except
+the deleted interblock edge are colored properly.
+\end{proof}
+
+The remaining graph has maximum degree three, so each deletion
+has edge chromatic number exactly three. Together with the
+uncolorability lemma, restoring the deleted edge using a fourth
+color shows that $G_k$ is 3-critical.
+
+\section{Triangle and cyclic-cut obstructions}
+\begin{lemma}\label{lem:cuts}
+$G_k$ has no triangle and no edge cut of size at most three
+with a cycle on each side.
+\end{lemma}
+\begin{proof}
+There are two disjoint rail cycles of length $2k$: $L$ alternates
+vertices $0_i,1_i$ and $R$ alternates $3_i,6_i$. The remaining
+vertices form the disjoint paths $4_i-2_i-5_i$. The paths
+$0_i-4_i-6_i$ and $1_i-5_i-3_i$, for all $i$, are $2k$
+pairwise edge-disjoint paths between the rails. Triangle-freeness
+follows directly: each rail has length at least 10; each
+hub $4_i$ or $5_i$ is adjacent to one vertex on each rail
+and to $2_i$; the residual vertex $2_i$ is adjacent only
+to the two hubs, which are nonadjacent. No edges join
+vertices on different rails directly.
+
+Let $(S,T)$ be a partition with at most three crossing edges.
+Any split rail contributes at least two crossing edges, so at
+least one rail is wholly contained in a part; say $R\subseteq T$,
+interchanging the rail names and the parts if necessary.
+If $L\subseteq T$ too, $G_k[S]$ is a subgraph of the disjoint
+hub paths, hence a forest. If $L\subseteq S$, all $2k$ edge-disjoint
+rail-to-rail paths cross the partition, impossible. Otherwise
+$L$ is split and contributes at least two crossing edges.
+Each vertex of $L\cap S$ has its own rail-to-rail path to
+$R\subseteq T$, edge-disjoint from all other such paths and
+from the rails. At most one such path, and thus at most one
+vertex of $L$, can be in $S$. This vertex, if present, has
+only one neighbor off the rails, so $G_k[S]$ is again a
+forest. This proves the claim.
+\end{proof}
+
+\section{Exclusion of the three constructions}
+We use the standard properties of a 3-critical graph: it is
+2-connected, every vertex has degree two or three, and every
+vertex has at least two degree-three neighbors by Vizing's
+adjacency lemma (see Chen--Shan~\cite[Lemma 2.3]{chen}).
+Consequently removing any vertex from a 3-critical graph leaves
+a connected graph with at most one degree-one vertex: any such
+vertex must have been a degree-two neighbor of the removed
+vertex. This graph has at least two vertices and therefore
+cannot be a tree. It contains a cycle.
+
+A vertex-blowup introduces a triangle and is excluded by
+Lemma~\ref{lem:cuts}.
+
+A Haj\'os-join deletes edges $u_1v_1,u_2v_2$ in two source
+3-critical graphs, identifies $u_1,u_2$, and adds the edge
+$v_1v_2$. For the result to have maximum degree three, at
+least one of the identified vertices, say $u_1$, has degree
+two in its source. The set consisting of all vertices of the
+first source except $u_1$ has precisely two outgoing edges
+in the join: the remaining edge of the original $u_1$
+and the new $v_1v_2$. This shore contains a cycle by the
+preceding vertex-deletion observation. The opposite shore
+contains the second source minus its removed edge, which is
+connected by 2-connectivity and contains a cycle. Indeed a
+3-critical graph has minimum degree two and at least two
+degree-three vertices, so it has at least one more edge
+than vertex before edge deletion. Thus the join has a cyclic
+cut of size two, excluded by Lemma~\ref{lem:cuts}.
+
+A Meredith-type extension replaces a degree-three vertex $y$
+of a source 3-critical graph by a connected class-one graph
+$H$ of maximum degree three, having three degree-two connectors
+and all other vertices of degree three. Its three connector
+edges join the old neighbors of $y$ to the connectors.
+The inserted $H$ has minimum degree two, and thus contains a
+cycle. The original source minus $y$ also contains a cycle,
+by the vertex-deletion observation. The three connector edges
+yield a cyclic cut of size three, again excluded.
+
+Finally, $G_k$ itself is not overfull since
+$10k\leq 3\lfloor7k/2\rfloor$ for odd $k\geq3$. A proper
+overfull subgraph cannot be 3-edge-colored (each color is a
+matching), yet would be contained in some $G_k-e$ because
+$G_k$ has no isolated vertices. The edge-deletion colorings
+exclude such a subgraph. Hence $G_k$ is nontrivial in the
+sense of Chen--Shan. This completes the proof of
+Theorem~\ref{thm:main}.
+
+\section{Minor and priority limitations}
+Let $\Pstar$ denote the Petersen graph minus a vertex.
+The graph $G_k$ contains an explicit $\Pstar$ minor: retain block
+0, the path with local labels $1-0-4-6$ in block $k-1$, and the
+path $0-1-5-3$ in block 1. These vertex sets are disjoint.
+Contract each of the two paths to one vertex and delete all
+other vertices and any unneeded edges. The contracted vertices
+join exactly the two input ports and exactly the two output
+ports respectively. This restores the deleted Petersen path's
+two endpoints but not its middle vertex. In particular the
+result here does not refute Chen--Shan Conjecture 1.3 (which asks
+for a $\Pstar$ minor), nor does it refute the planar
+Gr\"otzsch conjecture. The even-order half of Conjecture 1.2
+and Seymour's broader conjecture are not addressed.
+
+The prior Petersen-dyad and Loupekine literature cited above
+contains the ring geometry and negator obstruction. Allie
+\cite[\S2, p.~4]{allie} discusses the resistance-two property
+of Loupekine snarks and large families of minimal conflicting
+subgraphs; this is a close antecedent but the inspected text
+does not state the bare odd-ring edge-criticality and the three
+exclusions used here. Allie's later work~\cite{reducible} concerns
+reduction by small cyclic cuts; only its accessible abstract was
+checked. The specific contribution of this note is the
+explicit edge-deletion certificate and irreducibility argument
+for the residual-free rings, applied to the precise 2026
+conjecture. Earlier occurrence of this graph family or of its
+criticality may exist; no claim of historical firstness is made.
+
+The original preprint's version 1 (25 June 2026) has a different
+title and no numbered Conjecture 1.2; the version 2
+(30 October 2026) is the target. Searches of public arXiv,
+the World Research State index, Diderot, aiXiv, Zenodo and
+public repositories on 31 December 2026 did not identify an
+exact competing counterexample/application. Separate DataCite title and focused description searches and
+the Chen--Shan concept DOI's four-version chain, including the
+earlier title, were checked. No competing exact counterexample was
+identified in those records. A wider noisy description query was
+only partly inspected, and other repository coverage was incomplete.
+These searches are not evidence of absolute novelty.
+
+\paragraph{Reproducibility.}
+The accompanying material includes exact explicit edge-deletion
+colorings for $G_5$ and Python verifiers. The original finite
+check covers all 50 edge-deletion witnesses and all 20,876
+sets of at most three deleted edges; an independently written
+check reconstructs the Petersen blocks from their original
+labels, tests noncolorability by exhaustive line-graph coloring,
+rechecks deletion witnesses and cuts, and checks the exact
+$\Pstar$ quotient. These finite controls support, but are
+not needed for, the universal proof.
+
+\paragraph{Author and AI contribution disclosure.}
+Jaime Nistal is the sole human author. Research and drafting
+were assisted by Asri (OpenAI GPT-6.2 Astra Ultra, as recorded
+in the project), with independent AI mathematical and
+priority checks and Codex-assisted release preparation.
+The work has not undergone human peer review or formal
+machine verification.
+
+\begin{thebibliography}{9}
+\bibitem{chen}
+L. Chen and S. Shan, \emph{A characterization of edge-chromatic
+3-critical graphs}, arXiv:2606.27131v2, 30 October 2026.
+\url{https://arxiv.org/abs/2606.27131v2}.
+
+\bibitem{data}
+L. Chen and S. Shan, data and code release, Zenodo, version 1.3.0,
+27 October 2026.
+\url{https://zenodo.org/records/23678968}.
+
+\bibitem{repo}
+L. Chen and S. Shan, data and code repository for the
+characterization of edge-chromatic 3-critical graphs.
+\url{https://github.com/chenle02/edge-3-critical-graphs-data}.
+
+\bibitem{mazak}
+J. Maz\'ak, J. Rajn\'ik and M. \v{S}koviera,
+\emph{Morphology of small snarks}, Electron. J. Combin. 29(4)
+(2022), \#P4.30, DOI:10.37236/10917, 18 November 2022.
+\url{https://doi.org/10.37236/10917}.
+
+\bibitem{berman}
+L. W. Berman, D. Oliveros and G. I. Williams,
+\emph{Cyclic pseudo-Loupekine snarks}, arXiv:1707.05294v2,
+11 April 2019 (v1: 17 July 2017).
+\url{https://arxiv.org/abs/1707.05294v2}.
+
+\bibitem{costa}
+J. R. de F. Costa and A. G. Luiz,
+\emph{$L(2,1)$-labeling of Loupekine snarks}, LAWCG 2020 poster.
+\url{https://www.lawcg.mat.br/lawcg20/posters/LAWCG2020_poster_27.pdf}.
+
+\bibitem{allie}
+I. Allie, \emph{3-critical subgraphs of snarks},
+arXiv:2201.07528v1, 19 January 2022.
+\url{https://arxiv.org/abs/2201.07528v1}.
+
+\bibitem{reducible}
+I. Allie, \emph{Reducible 3-critical graphs}, RAIRO Oper. Res.
+57 (2023), 2521--2526, DOI:10.1051/ro/2023143.
+\url{https://doi.org/10.1051/ro/2023143}.
+\end{thebibliography}
+\end{document}

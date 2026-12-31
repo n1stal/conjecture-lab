@@ -67,6 +67,16 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [Deterministic Parity-Constrained Acyclic Orientations of Subcubic Graphs](subcubic-parity-orientations/paper.pdf) · [LaTeX](subcubic-parity-orientations/paper.tex) · [release and prior work](subcubic-parity-orientations/README.md)
+
+- [Odd rings of Petersen negators refute the odd-order half of Chen–Shan’s Conjecture 1.2](odd-petersen-negator-rings/paper.pdf) · [LaTeX](odd-petersen-negator-rings/paper.tex) · [release and prior work](odd-petersen-negator-rings/README.md)
+
+- [A Weighted Drisko Theorem for Bipartite Matchings](weighted-drisko-bipartite-matchings/paper.pdf) · [LaTeX](weighted-drisko-bipartite-matchings/paper.tex) · [release and prior work](weighted-drisko-bipartite-matchings/README.md)
+
+- [Upper Clique Transversal is NP-complete on directed path graphs](upper-clique-transversal-directed-path/paper.pdf) · [LaTeX](upper-clique-transversal-directed-path/paper.tex) · [release and prior work](upper-clique-transversal-directed-path/README.md)
+
+- [The weighted colorful Carathéodory question of Aharoni and Briggs has a linear obstruction](weighted-colorful-caratheodory-gap/paper.pdf) · [LaTeX](weighted-colorful-caratheodory-gap/paper.tex) · [release and prior work](weighted-colorful-caratheodory-gap/README.md)
+
 - [Centrally symmetric polytopes with no locally anti-blocking realization](centrally-symmetric-non-lab-polytopes/paper.pdf) · [LaTeX](centrally-symmetric-non-lab-polytopes/paper.tex) · [release and prior work](centrally-symmetric-non-lab-polytopes/README.md)
 
 - [Subgraph complementation to chordal graphs is NP-complete](chordal-subgraph-complementation/paper.pdf) · [LaTeX](chordal-subgraph-complementation/paper.tex) · [release and prior work](chordal-subgraph-complementation/README.md)
