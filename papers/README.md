@@ -67,6 +67,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [Deterministic Parity-Constrained Acyclic Orientations of Subcubic Graphs](subcubic-parity-orientations/paper.pdf) · [LaTeX](subcubic-parity-orientations/paper.tex) · [release and prior work](subcubic-parity-orientations/README.md)
+
 - [Odd rings of Petersen negators refute the odd-order half of Chen–Shan’s Conjecture 1.2](odd-petersen-negator-rings/paper.pdf) · [LaTeX](odd-petersen-negator-rings/paper.tex) · [release and prior work](odd-petersen-negator-rings/README.md)
 
 - [A Weighted Drisko Theorem for Bipartite Matchings](weighted-drisko-bipartite-matchings/paper.pdf) · [LaTeX](weighted-drisko-bipartite-matchings/paper.tex) · [release and prior work](weighted-drisko-bipartite-matchings/README.md)
