@@ -195,10 +195,16 @@ def make_index(root, links=None):
     audit = dict(engine=list(pdf.version[:2]), no_outline=[], omitted=[], samples=[])
     for slug in ids:
         source = f"papers/{slug}/paper.pdf"
-        if not SLUG.fullmatch(slug) or (links is not None and links[slug] != "/" + source):
+        primary = "/" + source
+        link = primary if links is None else links[slug]
+        if (not SLUG.fullmatch(slug) or not isinstance(link, str)
+                or link.split("?", 1)[0] != primary):
             raise ValueError(f"unexpected primary link for {slug!r}")
         try:
-            records[slug] = extract(root / source, slug, audit, counts)
+            record = extract(root / source, slug, audit, counts)
+            if link not in (primary, primary + "?v=" + record["sha256"][:16]):
+                raise ValueError(f"unexpected PDF edition for {slug!r}")
+            records[slug] = record
         except (Skip, pdf.FileDataError) as exc:
             reason = str(exc) if isinstance(exc, Skip) else "unreadable PDF"
             audit["omitted"].append(dict(id=slug, reason=reason))
