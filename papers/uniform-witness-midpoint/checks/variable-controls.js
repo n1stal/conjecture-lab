@@ -1,4 +1,4 @@
-// Literal diagnostic; not proof. Exhaustively enumerate small families' chosen witnesses and slots.
+// Sample 160 families per rank. Check the slots for one selected witness per edge.
 let seed=12345678; function rnd(){seed=(Math.imul(seed,1664525)+1013904223)|0;return (seed>>>0)/4294967296}
 function pc(x){let z=0;while(x){x&=x-1;z++}return z}
 function subs(x,k){let a=[];for(let s=x;;s=(s-1)&x){if(pc(s)===k)a.push(s);if(!s)break}return a}
