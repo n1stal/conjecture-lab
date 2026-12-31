@@ -1,0 +1,97 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Upper Clique Transversal is NP-complete on directed path graphs},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\UCT}{\textup{\textsc{Upper Clique Transversal}}}
+\newcommand{\SSF}{\textup{\textsc{Spanning Star Forest}}}
+\newcommand{\tauu}{\tau_c^{+}}
+\title{Upper Clique Transversal is NP-complete on directed path graphs}
+\author{Jaime Nistal}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Jaffke, de Lima and Nikabadi (MFCS 2026) gave a polynomial-time algorithm for the Upper Clique Transversal problem on rooted directed path graphs and asked about its complexity on directed path graphs. We prove that the latter problem is NP-complete, even if a directed path representation is supplied and the underlying host tree is a star with every arm subdivided once. The result follows from a reduction from the bipartite Spanning Star Forest problem using a clique of edge-vertices and one pendant pair per source vertex. The construction gives an exact formula for the upper clique transversal number in terms of the maximum spanning star forest size of the source graph.
+\end{abstract}
+\section{Introduction}
+For a finite simple undirected graph $H$, a clique transversal is a set of vertices meeting every maximal clique of $H$. It is minimal if it is inclusion-wise minimal. Write $\tauu(H)$ for the maximum cardinality of such a minimal transversal. The decision problem \UCT\ asks whether $\tauu(H)\geq k$ for a given integer $k$.
+
+Milani\v{c} and Uno introduced this problem and established its NP-completeness on chordal graphs, among other results~\cite{mu}. Jaffke, de Lima and Nikabadi subsequently proved polynomial-time solvability on interval graphs and on rooted directed path graphs~\cite[Theorems 1 and 2]{jdn}. In Section 5 of that paper they explicitly raised the complexity of \UCT\ on the more general class of directed path graphs (alongside other classes). We settle the directed path graph case negatively.
+
+We use the usual distinction between directed path graphs, which are vertex intersection graphs of directed paths in an arbitrarily oriented tree, and rooted directed path graphs, which have a representation in an out-branching. See the characterization and recognition results in~\cite{rec}. In particular, the host tree in our construction is not required to be an out-branching. Related in--out oriented star representations were used by de Figueiredo, Lopes, de Melo and Silva~\cite[Proposition 2]{flms} and by He~\cite[Theorem 1]{he} (30 December 2026) in constructions of split graphs and mim-width lower bounds. He also studies minimum domination and covering problems, not the maximum inclusion-minimal clique transversal problem here. We make no novelty claim for the star-incidence geometry itself.
+
+\begin{theorem}\label{main}
+\UCT\ is NP-complete on directed path graphs, even when a representation by directed paths in an orientation of a once-subdivided star is supplied with the input. All paths in the constructed representations have at most two edges.
+\end{theorem}
+
+\section{Reduction}
+A spanning star forest of a graph $B=(V,E)$ is a spanning subgraph $(V,F)$ all of whose components are stars, allowing isolated vertices as degenerate stars. Write $\sigma(B)$ for the maximum cardinality of $F$. The decision problem \SSF\ is NP-complete on bipartite graphs of minimum degree at least two by Milani\v{c} and Uno~\cite[Theorem 3.2]{mu}. The standard identity
+\[
+\sigma(B)=|V|-\gamma(B),
+\]
+where $\gamma(B)$ is the domination number, also gives the connection to the NP-hardness of Dominating Set on bipartite graphs~\cite{bertossi}. Indeed, choosing one center from each component of a spanning star forest gives a dominating set of cardinality $|V|-|F|$; conversely, for each vertex outside a dominating set choose one edge to a neighbor in the set. These edges form a spanning star forest.
+
+Let $B=(L\mathbin{\dot\cup}R,E)$ be a bipartite input graph of minimum degree at least two. Put $n=|V(B)|$. We retain the pendant-pair mechanism in the chordal-graph reduction of Milani\v{c} and Uno~\cite[Theorem 3.11]{mu}, but exchange the roles of source vertices and source edges in the central clique. Define a graph $H_B$ as follows:
+\begin{itemize}
+    \item For each $e\in E$, introduce a vertex $p_e$. The set $C=\{p_e:e\in E\}$ is a clique.
+    \item For each $v\in V(B)$, introduce vertices $x_v$ and $y_v$. Add $x_vy_v$, and join $x_v$ to exactly those $p_e$ for which $e$ is incident to $v$.
+    \item There are no further edges.
+\end{itemize}
+
+\begin{lemma}\label{rep}
+$H_B$ is a directed path graph, with an explicit representation in an oriented once-subdivided star.
+\end{lemma}
+\begin{proof}
+Let the host tree have central node $c$ and one two-edge arm $c,a_v,b_v$ for each $v\in V(B)$. Orient the arm as $b_v\to a_v\to c$ if $v\in L$, and as $c\to a_v\to b_v$ if $v\in R$. For an edge $e=uv$ with $u\in L$ and $v\in R$, represent $p_e$ by the directed path $(a_u,c,a_v)$. Represent $x_v$ by the one-edge directed path with vertex set $\{a_v,b_v\}$ and $y_v$ by the singleton path $(b_v)$. The $p_e$ paths meet at $c$, the path of $x_v$ meets exactly the $p_e$ paths incident to its arm and the path of $y_v$, and other intersections do not occur. This is precisely $H_B$.
+\end{proof}
+
+\begin{lemma}\label{cliques}
+The maximal cliques of $H_B$ are precisely $C$ and, for each $v\in V(B)$,
+\[
+C_v=\{x_v\}\cup\{p_e:e\in E,\ v\in e\},\qquad
+D_v=\{x_v,y_v\}.
+\]
+\end{lemma}
+\begin{proof}
+A clique containing a $y_v$ is contained in $D_v$ since $x_v$ is its only neighbor. A clique containing an $x_v$ but no $y_v$ is contained in $C_v$, since the remaining neighbors of $x_v$ form the incident-edge clique. A clique containing neither an $x_v$ nor a $y_v$ lies in $C$. Each $D_v$ is maximal. Each $C_v$ has at least one $p_e$, since $v$ is nonisolated, and is maximal by the neighborhood of $x_v$ and the fact that $y_v$ is nonadjacent to all $p_e$. Finally, $C$ is maximal since no vertex outside $C$ is adjacent to every $p_e$: no source vertex is incident to all source edges. To see the latter, if all edges were incident to one source vertex, any neighbor of it would have degree one, contradicting minimum degree two.
+\end{proof}
+
+\begin{lemma}\label{formula}
+For the constructed graph, $\tauu(H_B)=n+\sigma(B)$.
+\end{lemma}
+\begin{proof}
+A clique transversal $S$ is minimal if and only if each $s\in S$ has a private maximal clique, namely a maximal clique whose intersection with $S$ is precisely $\{s\}$.
+
+Let $S$ be any minimal clique transversal of $H_B$. Since $S$ meets $D_v$, at least one of $x_v,y_v$ belongs to $S$. Both cannot belong to $S$: the vertex $y_v$, which belongs only to $D_v$ among the maximal cliques, would lack a private clique. Thus $S$ contains exactly one of $x_v,y_v$ for every $v$. Define $F=\{e\in E:p_e\in S\}$. Then $|S|=n+|F|$, and $F\ne\varnothing$ since $S$ meets $C$.
+
+If $|F|=1$, then $(V(B),F)$ is a spanning star forest. Otherwise $C$ cannot be a private clique of any $p_e\in S$. By Lemma~\ref{cliques}, for each $e=uv\in F$ at least one of $C_u,C_v$ must be a private clique of $p_e$. An endpoint $w\in\{u,v\}$ providing such a clique is incident to exactly one edge of $F$. A graph in which every edge has an endpoint of degree one consists of stars and isolated vertices: a vertex of degree at least two has only degree-one neighbors, and a component having no such vertex has at most two vertices. Hence $F$ is a spanning star forest, and $|S|\le n+\sigma(B)$.
+
+Conversely, let $(V(B),F)$ be a maximum spanning star forest. It has at least one edge. Construct $S$ by taking every $p_e$ for $e\in F$, and, for each $v\in V(B)$, taking $y_v$ if $v$ is incident to an edge of $F$, and $x_v$ otherwise. This set meets $C$ because $F$ is nonempty, every $D_v$ because exactly one of its vertices is selected, and every $C_v$ because either an incident edge-vertex is selected or $x_v$ is selected. Therefore it is a clique transversal. For each selected $x_v$ or $y_v$, the clique $D_v$ is private. For each $e\in F$, one endpoint $v$ of $e$ has degree one in the star forest. At that endpoint $y_v\in S$ and $x_v\notin S$, so $C_v\cap S=\{p_e\}$. Every selected edge-vertex has a private clique as well. This proves minimality and gives $|S|=n+\sigma(B)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For an instance $(B,\ell)$ of bipartite \SSF\ of minimum degree at least two, use the graph $H_B$, the representation from Lemma~\ref{rep}, and threshold $k=n+\ell$. By Lemma~\ref{formula}, $\tauu(H_B)\ge k$ if and only if $\sigma(B)\ge\ell$. The construction is polynomial since it uses $|E|+2n$ graph vertices and a host tree on $2n+1$ nodes.
+
+Directed path graphs are chordal, so their maximal cliques can be enumerated in polynomial time. Given a proposed transversal of size at least $k$, checking that it meets all maximal cliques and that every selected vertex has a private maximal clique is polynomial. This verifies membership in NP on the promised class. If recognition of the class is included in the decision problem, directed path graphs are recognizable in polynomial time~\cite{rec}; when a representation is supplied, its validity can alternatively be checked directly. NP-hardness follows from the source problem above.
+\end{proof}
+
+\section{Scope}
+The construction distinguishes the general directed path graph class from the rooted directed path graph class treated positively in~\cite{jdn}. The recent general-graph parameterized hardness result of Gollin et al.~\cite{gollin} addresses a different question, with solution size as the parameter. Our theorem proves no hardness for rooted directed path graphs. It also does not settle the permutation-graph or mim-width-one questions from the same paper.
+
+The proof is a deterministic mathematical reduction. Finite diagnostic enumeration of small instances was also performed independently of the reduction argument; this is supporting evidence, not the basis for NP-completeness.
+
+\paragraph{Author and AI contribution disclosure.} Jaime Nistal is the sole human author. Research and drafting used Asri (OpenAI GPT-6.2 Astra Ultra, as recorded in project provenance), with independent AI mathematical and priority checks, exact finite diagnostics, and Codex-assisted release work. This note does not claim formal machine verification or human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{mu} M. Milani\v{c} and Y. Uno. The Upper Clique Transversal Problem: Hardness and Algorithms. arXiv:2309.14103v4, October 9, 2026. \url{https://arxiv.org/abs/2309.14103v4}.
+\bibitem{jdn} L. Jaffke, P. de Lima and A. Nikabadi. Upper Clique Transversal on Interval Graphs and Beyond. MFCS 2026, LIPIcs 386, 99:1--99:15, 2026. \url{https://doi.org/10.4230/LIPIcs.MFCS.2026.99}.
+\bibitem{gollin} J. P. Gollin, T. Hanaka, E. K\"ohler, M. Milani\v{c} and Y. Uno. W[1]-Hardness of Upper Clique Transversal. arXiv:2610.04917v2, October 10, 2026. \url{https://arxiv.org/abs/2610.04917v2}.
+\bibitem{rec} L. Balzotti. Simpler and Unified Recognition Algorithm for Path Graphs and Directed Path Graphs. Discrete Mathematics \& Theoretical Computer Science 27(2), 2025, and arXiv:2012.08476v6. \url{https://doi.org/10.46298/dmtcs.13355}.
+\bibitem{flms} C. M. H. de Figueiredo, R. Lopes, A. A. de Melo and A. Silva. Parameterized algorithms for Steiner tree and (connected) dominating set on path graphs. Networks 84(2), 132--147, 2024, Proposition 2(ii), p. 137. \url{https://doi.org/10.1002/net.22220}.
+\bibitem{he} Z. He. Linear mim-width and polynomial covering algorithms for directed path graphs. World Research State, WRS-P014001-v1, December 30, 2026. \url{https://worldresearchstate.com/research/papers/WRS-P014001/v/1/}.
+\bibitem{bertossi} A. A. Bertossi. Dominating sets for split and bipartite graphs. Information Processing Letters 19(1):37--40, 1984. \url{https://doi.org/10.1016/0020-0190(84)90126-1}.
+\end{thebibliography}
+\end{document}

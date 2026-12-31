@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\conv}{conv}
+\title{The weighted colorful Carath\'eodory question of Aharoni and Briggs has a linear obstruction}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aharoni and Briggs asked whether the colorful Carath\'eodory theorem
+preserves a bound on the total weight of each input color class.
+A qualitative planar counterexample follows by perturbation and weighting from a 2017 geometric obstruction of Tam\'as Kir\'aly. We give explicit disjoint triangles with positive integer point weights, each of weight six, for which every colorful subset containing the origin in its convex hull has weight at least seven. The statement is true in dimension one.
+Our quantitative contribution is that for every $d\geq3$ and integer $N\geq2$, we give $d+1$
+classes of weight $N+d$ whose minimum colorful convexing weight
+is exactly
+$\lfloor(d+1)/2\rfloor N+d+1-\lfloor(d+1)/2\rfloor$.
+Thus the necessary weight inflation can grow linearly in dimension;
+no dimension-independent factor suffices. The construction uses the
+standard alternating-sign dependence of points on the moment curve,
+with an explicit small perturbation.
+\end{abstract}
+
+\section{The question}
+
+For a finite set $P$ of points with nonnegative weights $w(p)$,
+write $w(P)=\sum_{p\in P}w(p)$. A set is $v$-convexing if
+$v\in\conv P$. A rainbow subset of a family of disjoint classes
+$P_0,\ldots,P_d\subseteq\mathbb R^d$ contains at most one point of each class.
+B\'ar\'any's colorful Carath\'eodory theorem~\cite{barany} guarantees
+a rainbow $v$-convexing subset when each $P_i$ is $v$-convexing.
+In \emph{Choice Functions}, Aharoni and Briggs~\cite[\S10, p.~17]{ab}
+ask, immediately after their Conjecture~10.2, whether the same guarantee
+holds with the additional bound $w(P_i)\leq K$ for every input class
+and $w(S)\leq K$ for the rainbow convexing subset.
+
+Their question concerns the sum of the point costs, not the
+coefficients of a convex combination. The preprint formulates
+convexing in terms of ordinary convex hull in Theorem~3.6(2).
+We treat arbitrary nonnegative point weights. A qualitative
+negative answer is a consequence of Kir\'aly's preceding geometric
+example~\cite{kiraly}, as explained below. Our main result is the
+exact all-dimensional quantitative family. This is separate from
+their preceding weighted bipartite-matching conjecture,
+which is not addressed here.
+
+\section{Failure in the least possible dimension}
+
+In dimension one translate the target to zero. If any color
+class contains zero, that point alone gives the result. Otherwise
+each of the two colors has a negative and a positive point.
+Choose such a pair $a_i<0<b_i$ in each class $i=1,2$.
+The two cross-color pairs $\{a_1,b_2\}$ and $\{a_2,b_1\}$
+both contain zero in their convex hull, and the sum of their
+weights is at most $w(P_1)+w(P_2)\leq2K$.
+At least one pair has weight at most $K$.
+
+In dimension two consider the following disjoint classes, with
+weights given in parentheses:
+\[
+\begin{array}{c|ccc}
+ A &(1,0)\ (2)&(0,1)\ (2)&(-1,-1)\ (2)\\
+ B &(4,1)\ (1)&(3,1)\ (1)&(-7,-2)\ (4)\\
+ C &(5,1)\ (1)&(5,2)\ (1)&(-10,-3)\ (4).
+\end{array}
+\]
+Each class has weight six. In each row the three points sum
+to zero and form a nondegenerate triangle, so the origin is strictly
+interior to its convex hull.
+
+No two points from distinct classes are collinear with the origin:
+the slopes of the points of $A$ are $0$, vertical and $1$;
+those of $B$ are $1/4,1/3,2/7$; and those of $C$ are
+$1/5,2/5,3/10$. All these slopes are distinct. No point is zero.
+Thus any rainbow convexing set must have three points.
+
+If such a triple uses neither weight-four point, its points from
+$B$ and $C$ lie in the open cone $x>0$, $0<y<x/2$.
+If its point from $A$ is $(1,0)$, all three satisfy $x>0$.
+If it is $(0,1)$, all satisfy $y>0$.
+If it is $(-1,-1)$, all satisfy $y-x/2<0$.
+In all three cases the origin is separated from the triple.
+A feasible triple therefore uses a weight-four point and has
+weight at least seven. This minimum is attained by
+$(1,0),(3,1),(-10,-3)$: indeed
+$(1,0)+3(3,1)+(-10,-3)=0$. This gives the claimed strict failure.
+
+\section{An exact family in arbitrary dimension}
+
+\begin{theorem}
+Let $d\geq3$, set $r=\lfloor(d+1)/2\rfloor$, and let $N\geq2$
+be an integer. There exist $d+1$ pairwise disjoint sets of
+$d+1$ integer points in $\mathbb R^d$, each affinely independent
+and containing zero strictly inside its convex hull, with positive
+integer weights and weight $N+d$ each, for which the minimum
+rainbow convexing weight equals
+\[
+ rN+d+1-r .
+\]
+\end{theorem}
+
+\begin{proof}
+Index classes by $i=0,\ldots,d$. Put
+\[
+ u_i=(1,i,i^2,\ldots,i^{d-1})^\top,\quad
+ M=d^{d-1}+1,\quad
+ L=2d\,d!\,M^{d-1},\quad\varepsilon=1/L.
+\]
+In class $i$ place the costly point $-u_i$ with weight $N$ and the
+following $d$ cheap points, each with weight one:
+\[
+ u_i+\varepsilon e_j\quad(j=2,\ldots,d),\qquad
+ u_i-\varepsilon\sum_{j=2}^d e_j .
+\]
+Here $e_1,\ldots,e_d$ are the standard coordinate vectors.
+We may multiply all points by $L$ to obtain integer coordinates;
+this does not change any convexing test.
+
+The cheap points are affinely independent in the hyperplane with
+first coordinate $1$. Their average is $u_i$; their perturbation
+vectors form a simplex in the remaining $d-1$ coordinates.
+The costly point has first coordinate $-1$ and hence is outside
+their affine hull. The resulting simplex has zero as a convex
+combination with coefficient $1/2$ at the costly point and
+$1/(2d)$ at each cheap point, so zero is strictly interior.
+The classes are pairwise disjoint: cheap points of different
+classes differ in their second coordinates by at least
+$1-2\varepsilon>0$, the costly points are distinct, and the
+first coordinate distinguishes cheap from costly points.
+
+For any full rainbow choice let $q_i$ be its unsigned column:
+$q_i=u_i$ when the costly point is chosen, and $q_i$ is the
+chosen cheap point otherwise. The selected point is
+$x_i=s_iq_i$, where $s_i=-1$ for costly and $s_i=1$ for cheap.
+
+Every $d$-column minor of the unsigned matrix
+$Q=[q_0,\ldots,q_d]$, with columns in increasing order of their
+indices, is strictly positive. To see this, the same minor of
+the center matrix $[u_0,\ldots,u_d]$ is the standard Vandermonde
+determinant, a positive integer at least one.
+Replace its $d$ columns one by one by their perturbed versions.
+All entries throughout are of absolute value at most $M$, and
+the changing column differs entrywise by at most $\varepsilon$.
+By multilinearity and the Leibniz formula each determinant change
+has absolute value at most $d!\varepsilon M^{d-1}$.
+The total change is at most $d\,d!\varepsilon M^{d-1}=1/2$.
+This proves the assertion simultaneously for every choice.
+
+Consequently any at most $d$ selected points from distinct classes
+are linearly independent: complete the choice to $d$ distinct classes
+and use the nonzero minor, with column signs irrelevant.
+Thus no proper rainbow subset of at most $d$ points is convexing.
+
+For a full choice define
+\[
+ c_i=(-1)^i\det Q_{\widehat{i}},\qquad 0\leq i\leq d,
+\]
+where $Q_{\widehat{i}}$ omits column $i$ and retains the increasing
+column order. Laplace expansion gives $Qc=0$.
+Since $Q$ has rank $d$, its kernel is the line spanned by $c$,
+and the signs of $c_i$ alternate. The signed matrix
+$[x_0,\ldots,x_d]$ thus has one-dimensional kernel spanned by
+$(s_ic_i)_i$. A convex combination equal to zero exists exactly
+when this kernel contains a nonzero entrywise nonnegative vector.
+As no $c_i$ vanishes, this occurs exactly when the $s_i$
+alternate, up to multiplying all signs by minus one.
+In other words, the costly choices must occur precisely at
+all odd indices or at all even indices. Both patterns work,
+regardless of which cheap point is taken at the remaining colors.
+
+These two possibilities have respectively $r$ and $d+1-r$
+costly points, in some order. Since $N\geq2$, the smaller
+weight is exactly $rN+d+1-r$, as asserted.
+\end{proof}
+
+\section{Scope and attribution}
+
+The ratio of the minimum rainbow weight to the weight of an input
+class tends to $r=\lfloor(d+1)/2\rfloor$ as $N\to\infty$. In
+particular, the necessary inflation has order at least linear in
+$d$. Conversely, the ordinary colorful theorem gives the elementary
+upper bound $(d+1)K$ for any family of input classes each of weight
+at most $K$, since every point costs at most $K$.
+Together these establish the order of growth, but do not determine
+the optimal universal multiplicative constant for each dimension.
+The moment curve, its alternating cofactor signs, and Vandermonde
+determinants themselves are classical; we make no novelty claim
+for those facts.
+
+A related planar geometric obstruction predates the weighted
+question. In a comment on the Polymath 12 blog on 6 April 2017,
+Tam\'as Kir\'aly~\cite{kiraly} gave three triangles containing the
+origin and excluded an origin-interior rainbow triangle with just
+one specified positive-height point. This refutes a proposed
+partition into disjoint origin-interior rainbow triangles.
+In fact the qualitative weighted failure follows from Kir\'aly's
+specific configuration. His three rows contain coincident points
+across colors, so first perturb them slightly to make the rows
+disjoint. The input triangles strictly contain zero, and this
+property persists. Give every point of the first row cost two,
+give the unique positive-height point in each other row cost
+four, and give their other points cost one. Each row has
+total cost six. In the original configuration every point is
+nonzero, no two cross-color points are antipodal, and the
+origin is outside every triangle formed without a positive-height
+point from either of the latter two rows. These last assertions
+follow by direct checking of the coordinates in~\cite{kiraly}.
+Because the excluded convex hulls are compact and there are
+only finitely many of them, a sufficiently small disjoint
+perturbation preserves their exclusion of zero. Every colorful
+convexing subset then uses three points including one of cost
+four and hence costs at least seven.
+This is a qualitative consequence of the 2017 example; no
+priority is claimed for the planar negative answer. Our displayed
+explicit disjoint integer example additionally rules out
+cross-color collinearities, and the main quantitative result
+is the exact all-dimensional lower bound on additive cost.
+
+The weight restriction here is on the unweighted sum of the
+costs of the selected points, not a weighted convex combination,
+a depth statistic, or the cost of a feasibility algorithm.
+Recent works give new unweighted colorful proofs~\cite{kkm},
+constrained colorful and conic variants~\cite{cone,trees},
+and algorithmic colorful-choice results~\cite{forster,exact};
+none of the statements inspected there imposes this additive
+support-cost budget. Earlier colorful linear programming and
+quantitative colorful Carath\'eodory studies~\cite{lp,quant}
+likewise use different optimization or weighted covering formulations.
+Apart from the qualitative consequence of Kir\'aly's example
+above, we have not identified an earlier argument establishing the
+all-dimensional quantitative cost gap in our searches of public
+research indices, DataCite title and description records, source
+identifiers and public repositories on 31 December 2026. Coverage
+is incomplete; absence from those searches is not a historical-
+firstness claim.
+
+\paragraph{Verification.}
+The proofs are elementary and independent of computation.
+The companion Python script checks the displayed planar example
+and a separate initial witness using integer determinants, then
+checks every unsigned $d$-column minor in dimensions $3,4,5$
+and sampled minors at higher dimensions. These finite controls
+support but do not replace the universal determinant argument.
+
+\paragraph{Author and AI contribution disclosure.}
+Jaime Nistal is the sole human author. Research and drafting used Asri
+(OpenAI GPT-6.2 Astra Ultra as recorded in project provenance),
+with independent AI checks and Codex-assisted preparation.
+No human peer review or formal machine verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{ab}
+R. Aharoni and J. Briggs, \emph{Choice Functions},
+arXiv:2107.12881v1, 27 July 2021, \S10, p.~17.
+\url{https://arxiv.org/abs/2107.12881v1}.
+Order \textbf{40} (2023), 217--235,
+\url{https://doi.org/10.1007/s11083-022-09604-8}.
+
+\bibitem{barany}
+I. B\'ar\'any, \emph{A generalization of Carath\'eodory's theorem},
+Discrete Mathematics \textbf{40} (1982), 141--152.
+
+\bibitem{kiraly}
+T. Kir\'aly, comment on \emph{Rota's Basis Conjecture: Polymath 12},
+6 April 2017, 9:08 am.
+\url{https://polymathprojects.org/2017/03/06/rotas-basis-conjecture-polymath-12-2/}.
+
+\bibitem{lp}
+I. B\'ar\'any and S. Onn, \emph{Colourful linear programming and its relatives},
+Mathematics of Operations Research \textbf{22} (1997), 550--567.
+
+\bibitem{quant}
+N. H. Mustafa and S. Ray, \emph{An optimal generalization of the
+Colorful Carath\'eodory theorem},
+Discrete Mathematics \textbf{339} (2016), 1300--1305.
+\url{https://doi.org/10.1016/j.disc.2015.11.019}.
+
+\bibitem{kkm}
+A. Polyanskii, \emph{KKM meets colorful Carath\'eodory},
+arXiv:2610.22829v1, 16 October 2026.
+
+\bibitem{cone}
+P. V. M. Blagojevi\'c, R. N. Karasev and B. Zsigri,
+\emph{Cone and constrained colorful Carath\'eodory Theorems},
+arXiv:2607.06172v1, 7 July 2026.
+
+\bibitem{trees}
+M. Bludov and A. Polyanskii, \emph{Spanning $k$-trees and the colorful
+Carath\'eodory theorem}, arXiv:2607.01143v2, 28 August 2026.
+
+\bibitem{forster}
+K. Dutta and S. Dutta, \emph{Centerpoints, Tverberg Partitions and Colorful Choices via Forster
+Decomposition}, arXiv:2612.19446v1, 11 December 2026.
+\url{https://arxiv.org/abs/2612.19446}.
+
+\bibitem{exact}
+M. Hajiaghayi, \emph{Exact Tverberg Partitions and Colorful Caratheodory in Polynomial Time},
+arXiv:2612.17339v1, 10 December 2026.
+\url{https://arxiv.org/abs/2612.17339v1}.
+\end{thebibliography}
+\end{document}

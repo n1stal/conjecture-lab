@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Geometry
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Finite construction and checks](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Finite construction and checks](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13773](https://aixiv.online/abs/2612.13773)
 
 **Result.** In every sufficiently large dimension d there are exponentially many combinatorially distinct centrally symmetric polytopes with no locally anti-blocking realization. The obstruction allows a proposed realization to have the origin on its boundary and to lose the original symmetry. A finite construction gives an example with 1,614 vertices in dimension at most 806.
 
