@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\BDD}{\mathsf{BDD}}
+\newcommand{\ICVP}{\textnormal{\textsc{Iter-CVP}}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\title{The complexity of recognizing bounded-degree dynamics at the unary and Boolean binary dependency bounds}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aracena et al. asked whether recognizing dynamics isomorphic to a bounded-indegree automata network is PSPACE-complete. We establish PSPACE-completeness for indegree one over every fixed alphabet of size at least two, and indegree two over the Boolean alphabet, even on permutation inputs. We use a succinct reversible computation controlled by coordinate rotations to construct a permutation whose cycle lengths either agree with a copying network or violate an order bound for every candidate. The higher-degree cases remain open.
+\end{abstract}
+\section{Introduction}
+For a fixed alphabet $Q$ of size $q$ and an integer $d$, the problem $\BDD_{q,d}$ takes as input a map $F:Q^N\to Q^N$ specified by local Boolean circuits. Symbols are encoded with $\lceil\log_2 q\rceil$ bits; only valid symbols belong to the domain. The question is whether its directed functional graph is isomorphic to that of a map $G:Q^N\to Q^N$ with every coordinate function effectively depending on at most $d$ input coordinates. The bound is on maximum interaction indegree, counting self-dependencies. This is different from testing the interaction degree of the given map, called BDIG in \cite{ABG}.
+
+Theorem 7 of \cite{ABG} establishes a PSPACE upper bound and coNP-hardness for every fixed $q\ge2,d\ge1$, the latter even on permutation inputs. The second open question in Section 7 of that work asks for PSPACE-completeness. The problem also appears in an earlier exploratory paper \cite{Early} and presentation \cite{Slides}.
+\begin{theorem}\label{main}
+For every fixed integer $q\ge2$, $\BDD_{q,1}$ is PSPACE-complete. The problem $\BDD_{2,2}$ is PSPACE-complete. Both hardness assertions hold even on permutations, by polynomial-time many-one reductions.
+\end{theorem}
+The new lower bounds combine a reversible commutator construction, proved in full below, with a coordinate-rotation clock and a cycle-length obstruction. The affineness of Boolean indegree-two permutations, and a nilpotence obstruction to Hamiltonian dynamics, already occur in \cite[Section 5, Lemma 4, Corollary 1, and Theorem 4]{ABG}. We apply the resulting structure to bound the power of two dividing every cycle length, rather than only testing Hamiltonicity.
+
+For context, $d=0$ amounts to asking if the given map is constant: an isomorphic constant map must itself have image of size one. This is coNP-complete by circuit constancy (one output encodes a fresh bit AND a Boolean formula, and the others are constant). We do not settle the cases $q=2,d\ge3$ or $q\ge3,d\ge2$.
+
+\section{Upper bound and source problem}
+The PSPACE membership is Theorem 7 of \cite{ABG}: nondeterministically guess polynomial-size bounded-indegree truth tables and dependency coordinate sets, then test isomorphism of their succinct functional digraphs in polynomial space by the logspace planar-graph isomorphism algorithm on their exponentially large representations. For permutation inputs specifically, every candidate must itself be a permutation; one may compare cycle types by enumerating each length $\ell\le q^N$ and counting vertices of exact period $\ell$, using polynomial-space counters and simulation. The general upper bound is prior work.
+
+For hardness we use the PSPACE-complete Iterated Circuit Value Problem (\ICVP{}) of \cite[Section 4.1, Theorem 3]{PST}: given an $n$-bit circuit $C$, a starting point $x$ and a coordinate $i$, is there $t\ge0$ with $C^t(x)_i=1$? Assume $n\ge1$. Set
+\[
+m=n+1,\qquad T(y,h)=(C(y),h\lor y_i),\qquad u=(x,0).
+\]
+After $2^m$ applications of $T$ from $u$, the flag equals the answer $\epsilon$, because all distinct orbit states of $C$ have been examined.
+
+\section{Reversible acceptance word}
+Use $m+2$ distinct $m$-bit registers $X,Y,Z_1,\ldots,Z_m$. Write $v$ for their joint state. For distinct registers $a,b$, the elementary instruction $E_{a,b}$ changes $b$ into $b\xor T(a)$, preserving all other registers. This is globally involutive, even when registers contain arbitrary data.
+
+Words are written in chronological application order. For distinct register names $a,b$ outside $\{Z_1,\ldots,Z_r\}$ define the three-call reversible checkpointing word, following Bennett's pebbling method \cite{Bennett},
+\begin{align*}
+ W_0(a,b)&=E_{a,b},\\
+ W_r(a,b)&=W_{r-1}(a,Z_r)W_{r-1}(Z_r,b)W_{r-1}(a,Z_r).
+\end{align*}
+Every recursive call satisfies the distinct-register condition.
+\begin{lemma}
+Each $W_r$ has length $3^r$ and is an involution on the full joint cube. If its scratch registers start zero, it replaces $b$ by $b\xor T^{2^r}(a)$, restoring scratch and preserving all other registers, for any initial $a,b$.
+\end{lemma}
+\begin{proof}
+The base case is immediate. The two lower words are involutions by induction, so the first conjugates the second, proving global involutivity without assumptions on scratch. For clean scratch, the first lower call puts $T^{2^{r-1}}(a)$ into $Z_r$ and resets the lower scratch. The second xors $T^{2^r}(a)$ into $b$ and preserves $Z_r$, resetting the lower scratch again. The third zeroes $Z_r$ and restores lower scratch by the induction hypothesis. Length triples at each recursion.
+\end{proof}
+Set $W=W_m(X,Y)$ and $M=3^m$. At the canonical joint state $v_0$ with $X=u$ and all other data registers zero, the last bit $p(W(v_0))$ of $Y$ after applying $W$ equals $\epsilon$. A polynomial-size circuit selects any indexed elementary instruction: read the $m$ ternary digits of the index in descending level order, replacing target name $b$ by $Z_r$ for digit zero or two and source name $a$ by $Z_r$ for digit one. Repeated division by three on $O(m)$-bit numbers obtains the digits; register names have $O(\log m)$ bits. Multiplexing the selected source and target and evaluating $T$ implements the instruction without expanding the word.
+
+\section{The marker cycle}
+Add a binary marker $b$ and $k$ binary digits encoding an integer $c\bmod P$, where $P=2^k$ is chosen below. Let $A$ toggle $b$ iff $v=v_0$, fixing all else. Let $D$ increment $c$ modulo $P$ iff $b=1$ and $p(v)=1$, fixing data and $b$. Its inverse decrements under the same test. Extend $W$ to fix the markers. The word $W,D,W^{-1}$ increments $c$ iff $b=1$ and $p(W(v))=1$, restoring data. Consider the chronological commutator
+\[
+ U=A,W,D,W^{-1},A,W,D^{-1},W^{-1}.
+\]
+It has length $H=4M+4$. For $a=[v=v_0]$, its complete action restores $v,b$ and changes $c$ by
+\[
+ ((b\xor a)-b)p(W(v))\pmod P.
+\]
+Indeed the first $A$ changes $b$ to $b\xor a$, the first conjugated word adds that bit times $p(W(v))$, the second $A$ restores $b$, and the second conjugated word subtracts $bp(W(v))$. If $\epsilon=0$ then this vanishes for every state: either $a=0$ or $p(W(v_0))=0$. If $\epsilon=1$ and $v=v_0$, the counter increases or decreases by one according to $b$. Repeating the word thus gives a cycle of exact length $P$. Every elementary instruction is a permutation; only computation of $p(W(v_0))$ assumes clean scratch. The indexed inverse word uses reversed instruction indices.
+
+For $q>2$, reserve symbols zero and one as binary values. If any live data or marker symbol is outside this pair, every live instruction acts as identity; otherwise apply the binary permutation. Both the binary subset and its complement are thereby preserved, and all instructions are permutations on the full $Q$-valued domain. Extra padding coordinates are always fixed and excluded from the canonical and validity tests. Consequently the word is identity on all tuples in the rejecting case, including nonbinary values, dirty data and arbitrary markers.
+
+\section{Coordinate-rotation clock}
+Let $K=8(m+1)$. For every prime $p\le K$, let $r_p$ be its maximal power at most $K$. Their product $L$ is $\operatorname{lcm}(1,\ldots,K)$, since the $r_p$ are pairwise coprime. Each $\binom Kj$ divides $L$: the summands in its prime valuation by the factorial formula are zero or one and vanish when the prime power exceeds $K$, giving valuation at most $\lfloor\log_p K\rfloor$. Hence
+\[
+ L\ge\frac{2^K}{K+1}\ge2^{K/2}>4\cdot3^m+4=H,
+\]
+where $K+1\le2^{K/2}$ for $K\ge8$. There are at most $K$ prime powers and each is at most $K$, so at most $K^2$ clock coordinates are needed. Trial division suffices to find them in polynomial time and $\log L=O(K\log K)$.
+
+For each $r_p$, make a ring of $r_p$ coordinates over $Q$, synchronously shifted by one position. A clock state is valid when every ring has one symbol one and every other symbol zero. This condition is rotation-invariant, as is invalidity. Marked position indices advance by one modulo $r_p$, and the Chinese remainder theorem determines a unique phase $t\in[0,L)$ congruent to every marked position. Every valid clock state has exact period $L$ and there are exactly $L$ such states. Rotations advance the phase by one modulo $L$. Phase recovery uses the hard-coded integers $L/r_p$ and their modular inverses modulo $r_p$, followed by arithmetic on words of $O(K\log K)$ bits. Validity is tested with symbol equality and one-hot tests.
+
+Let $N_0$ be the number of clock, data, single-marker $b$, and identity padding coordinates before introducing the digits of $c$. Include enough padding for $N_0\ge\max(q,16)$. Choose the least $k$ with
+\[
+ P=2^k>4q(N_0+1).
+\]
+Since $2^{N_0}>4N_0(N_0+1)$ for $N_0\ge16$, we have $k\le N_0$. The total dimension $N=N_0+k$ is at most $2N_0$; thus $P>qN$ and $P>2(N+1)$. All these sizes are polynomial ($q$ is fixed).
+
+Define $\widetilde F:Q^N\to Q^N$ by rotating the clock, and simultaneously applying instruction $t$ of $U$ (zero-indexed) on the live coordinates when the old clock is valid and $t<H$, subject to the binary-symbol guard. For a clock invalid or a phase $t\ge H$, the live update is identity. Padding is fixed. The map is a permutation: invert the clock rotations, recover the old phase and undo its specified bijection on live coordinates. Invalid clock states remain invalid, so this also holds for them. The old clock determines every new coordinate, as required for synchronous update.
+
+The local circuits have polynomial size. They use validity and equality tests, Chinese remainder phase recovery, comparisons with segment lengths of $U$, the ternary word selector, the circuit $T$, and increment/decrement modulo a power of two. These operations have uniform polynomial-time algorithms on polynomial-bit operands and polynomial circuit implementations. The whole vector circuit may be duplicated for each of the polynomially many output coordinates. Only valid $Q$ symbols are input states; unused binary codes may have arbitrary outputs. The exponentially long word is not part of the explicit input.
+
+\section{Dynamical isomorphism and order bounds}
+Let $G$ rotate the same rings and fix all other coordinates. Its interaction indegree is at most one. Suppose first that $\epsilon=0$. For any valid clock phase $t$, the live action after $L$ steps is a cyclic rotation of the padded word $U$. Let $P_t$ and $Q_t$ denote prefix and suffix maps, respectively, in the unshifted word. The shifted action
+\[
+ P_t\circ Q_t=P_t\circ(Q_t\circ P_t)\circ P_t^{-1}
+\]
+is conjugate to the unshifted action, which is identity. Since the clock has exact period $L$, every state in the valid-clock subset has exact period $L$ under $\widetilde F$, including states with invalid live symbols. Under $G$ this subset likewise decomposes into cycles of length exactly $L$, with the same multiplicity (its cardinality divided by $L$). On the invariant invalid-clock subset, $\widetilde F=G$ pointwise. These two subsets partition the whole domain. Hence their functional graphs are isomorphic, whether or not the two maps coincide on valid phases. This proves YES in both target problems in the rejecting case.
+
+Suppose now that $\epsilon=1$. From phase zero and live data $v_0$, after every $L$ steps the data and single marker $b$ return and the counter changes by one in the same direction. The phase repeats only after multiples of $L$, so the initial state has exact period $LP$. Thus the largest power of two dividing this period is at least $P$.
+
+\begin{lemma}
+Every permutation of $Q^N$ with interaction indegree at most one has order whose largest power-of-two divisor is at most $Nq$.
+\end{lemma}
+\begin{proof}
+Every output must be nonconstant by surjectivity, and thus depends on exactly one input. Every input must be used at least once by injectivity; with $N$ outputs it is therefore used exactly once. Each unary rule must be a symbol permutation by surjectivity. The network consists of a coordinate permutation $\sigma$ and coordinatewise symbol permutations. Let $r$ be the order of $\sigma$, dividing $\operatorname{lcm}(1,\ldots,N)$. The $r$th power acts separately on the individual symbols, so its order divides $\operatorname{lcm}(1,\ldots,q)$. The order of the network therefore divides $r\operatorname{lcm}(1,\ldots,q)$, whose largest power-of-two divisor is at most $2^{\lfloor\log_2 N\rfloor}2^{\lfloor\log_2 q\rfloor}\le Nq$.
+\end{proof}
+
+\begin{lemma}
+Every permutation of $\B^N$ with interaction indegree at most two has order whose largest power-of-two divisor is at most $2^{\lceil\log_2(N+1)\rceil}$.
+\end{lemma}
+\begin{proof}
+As established in \cite[Lemma 4 and Corollary 1]{ABG}, such a permutation is affine: each output is balanced by surjectivity and uniformity of the permutation image, and a balanced Boolean function on at most two inputs is affine. Indeed the six balanced two-input tables are the two projections, their XOR, and their complements; the two one-input balanced tables are identity and complement. Write the map $z\mapsto Az+c$ over $\mathbb F_2$, with $A$ invertible by bijectivity. The homogeneous-coordinate embedding into matrices of dimension $N+1$ is faithful and preserves order, since an affine action identity on all $z$ has $c=0$ and $A=I$ by evaluation on zero and basis vectors. Let $M_0$ denote this matrix and write its order as $2^a u$ for $u$ odd. Then $M_0^u$ has exact order $2^a$. In characteristic two,
+\[
+ (M_0^u-I)^{2^a}=(M_0^u)^{2^a}-I=0.
+\]
+The difference is nilpotent, with index at most $N+1$ by its dimension. Raising $M_0^u$ to the power $2^{\lceil\log_2(N+1)\rceil}$ thus yields identity. This bounds $2^a$ as claimed. This is the order version of the nilpotence argument used in \cite[Theorem 4]{ABG} for Hamiltonicity.
+\end{proof}
+
+Any isomorphic candidate to $\widetilde F$ is a permutation, because functional-graph isomorphism preserves all vertex indegrees, which equal one. Every cycle length divides permutation order. The first lemma excludes a cycle of length $LP$ in any candidate of interaction indegree one, since $P>Nq$. For binary indegree two the second excludes it because $2^{\lceil\log_2(N+1)\rceil}\le2(N+1)<P$. This proves NO in the respective target problems in the accepting case. The construction is a polynomial-time many-one reduction from the complement of \ICVP{}. PSPACE is closed under complementation, giving Theorem~\ref{main}.
+
+\section*{Scope, priority and acknowledgments}
+This is a partial resolution of the fixed-pair complexity question: higher binary degrees and nonbinary degrees at least two remain unclassified by this argument. It does not settle the Hamiltonian dynamics question in \cite{ABG}. Over the Boolean alphabet, Yamamoto \cite{Yamamoto} announced a positive answer to that question in December 2026: in every dimension some network of bounded in-degree has its whole state space on one cycle. That is an existence result and does not classify the recognition problem. The bounded-degree simulations permitting a larger host and a proper invariant subset, as in the recent preprint of Casadei et al. \cite{Casadei}, do not give isomorphism of the two full configuration spaces of the same dimension. A December 2026 Lean contribution by trureturing \cite{Trure} (commit f75eb6e, PR 47971) formalizes affine, relative and fixed-point facts, not the complexity classification proved here. The exact open statement was checked in the November 2025 arXiv version, and its antecedent complexity bounds in the 2023 exploratory paper and earlier author manuscript. The January 2026 journal publication was verified bibliographically, but its publisher full text was inaccessible. Searches by title, source identifier, DOI and alternate terminology, including public AI-research repositories, found no exact later classification. Separate title and abstract queries to DataCite were completed on 31 December 2026 and also found none. No assertion of absolute priority is made.
+
+This work was prepared with assistance from Asri (GPT-6.2 Astra Ultra) and independently checked by AI reasoning and finite diagnostics. Claude Code checked the proof again and prepared the release. It has not been reviewed by a human referee or formally verified in Lean or another proof assistant. The diagnostics are not used in the proof.
+
+\begin{thebibliography}{9}
+\bibitem{ABG} J.~Aracena, F.~Bridoux, M.~Gadouleau, P.~Guillon, K.~Perrot, A.~Richard, and G.~Theyssier,
+On the Dynamics of Bounded-Degree Automata Networks,
+\emph{Natural Computing} \textbf{25}, article 6 (2026), published 21 January 2026.
+\href{https://doi.org/10.1007/s11047-026-10064-x}{doi:10.1007/s11047-026-10064-x};
+\href{https://arxiv.org/abs/2511.11174v1}{arXiv:2511.11174v1}, 14 November 2025.
+\href{https://webusers.i3s.unice.fr/~richard/PUBLICATIONS/JOURNALS/2024_bd_an_dynamics.pdf}{Author manuscript}.
+\bibitem{Early} J.~Aracena, F.~Bridoux, P.~Guillon, K.~Perrot, A.~Richard, and G.~Theyssier,
+On the Dynamics of Bounded-Degree Automata Networks, exploratory paper, AUTOMATA 2023.
+\href{https://zenodo.org/records/8276266}{Zenodo v2}, 30 August 2023,
+\href{https://doi.org/10.5281/zenodo.8276266}{doi:10.5281/zenodo.8276266}.
+\bibitem{Slides} G.~Theyssier,
+\href{https://theyssier.perso.math.cnrs.fr/data/23_automata_dbdan.pdf}{Presentation slides on bounded-degree automata networks}, 2023, p.~14.
+\bibitem{PST} K.~Perrot, S.~Sen\'e, and L.~Tapin,
+Foundations of block-parallel automata networks,
+\emph{Theoretical Computer Science} \textbf{1058} (2025), 115572.
+\href{https://doi.org/10.1016/j.tcs.2025.115572}{doi:10.1016/j.tcs.2025.115572};
+\href{https://arxiv.org/abs/2503.04591v2}{arXiv:2503.04591v2}, 13 March 2025.
+\bibitem{Bennett} C.~H.~Bennett,
+Time/space trade-offs for reversible computation,
+\emph{SIAM Journal on Computing} \textbf{18}(4) (1989), 766--776.
+\href{https://doi.org/10.1137/0218053}{doi:10.1137/0218053}.
+\bibitem{Casadei} R.~Casadei, N.~Castronuovo, A.~Dennunzio, and L.~Margara,
+The Space Complexity of Exact Universality in Boolean Networks,
+\href{https://arxiv.org/abs/2612.32157v1}{arXiv:2612.32157v1}, 19 December 2026.
+\bibitem{Yamamoto} K.~Yamamoto,
+Hamiltonian Boolean networks of bounded in-degree,
+Zenodo preprint, version 2.0.0, 28 December 2026 (version 1: 14 December 2026).
+\href{https://doi.org/10.5281/zenodo.25709117}{doi:10.5281/zenodo.25709117}.
+\bibitem{Trure} trureturing,
+\href{https://the-omega-institute.github.io/trureturing-mdbook/Library/DirectedGraphs/aracena2026dynamics.html}{Affine form of bounded-degree Boolean permutations}, 29 December 2026.
+\href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Permutation/TwoLocalAffine.html}{Two-input binary permutations and their relative groups}.
+\end{thebibliography}
+\end{document}

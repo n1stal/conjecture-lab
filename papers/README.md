@@ -67,6 +67,16 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [Exact complexity of recognizing maximal-independent-set cardinality spectra](maximal-independent-set-sizes/paper.pdf) · [LaTeX](maximal-independent-set-sizes/paper.tex) · [release and prior work](maximal-independent-set-sizes/README.md)
+
+- [Monopolar recognition is NP-complete one vertex from bipartite graphs](monopolar-near-bipartite/paper.pdf) · [LaTeX](monopolar-near-bipartite/paper.tex) · [release and prior work](monopolar-near-bipartite/README.md)
+
+- [Matching gap in XP and polynomial-time recognition of equimatchable sets](matching-gap-equimatchable/paper.pdf) · [LaTeX](matching-gap-equimatchable/paper.tex) · [release and prior work](matching-gap-equimatchable/README.md)
+
+- [The complexity of recognizing bounded-degree dynamics at the unary and Boolean binary dependency bounds](bounded-degree-dynamics/paper.pdf) · [LaTeX](bounded-degree-dynamics/paper.tex) · [release and prior work](bounded-degree-dynamics/README.md)
+
+- [Universal reachability of quantum Nim positions](quantum-nim-reachability/paper.pdf) · [LaTeX](quantum-nim-reachability/paper.tex) · [release and prior work](quantum-nim-reachability/README.md)
+
 - [Approximation hardness of symmetric numerical matching at every fixed arity](symmetric-numerical-matching/paper.pdf) · [LaTeX](symmetric-numerical-matching/paper.tex) · [release and prior work](symmetric-numerical-matching/README.md)
 
 - [A Perfect Graph with Comparability Cover Number Two and Partition Number Three](perfect-graph-comparability-gap/paper.pdf) · [LaTeX](perfect-graph-comparability-gap/paper.tex) · [release and prior work](perfect-graph-comparability-gap/README.md)

@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\DP}{\mathsf{DP}}
+\newcommand{\Sp}{\mathcal{S}}
+\newcommand{\gap}{\mu}
+\title{Exact complexity of recognizing maximal-independent-set cardinality spectra}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\mathcal M_r$ be the class of graphs with exactly $r$ distinct cardinalities of inclusion-maximal independent sets, and let $\mathcal I_r$ additionally require those cardinalities to be consecutive. For each fixed $r\ge2$, recognition of either class is $\DP$-complete under polynomial-time many-one reductions, as is recognition of graphs whose independence gap is exactly $r-1$. The same completeness results hold with $r$ given as input. For comparison, recognition of at most $r$ distinct cardinalities is $\coNP$-complete. Recognition of a consecutive spectrum of arbitrary length, $\bigcup_{r\ge1}\mathcal I_r$, is $\Theta_2^{\mathsf P}$-complete. The first results refine the unrestricted complexity classifications in Cappelle, Nascimento and Santos (2024); their separate promise problem, in which membership in $\mathcal M_r$ is guaranteed, is not resolved here. All reductions use ordinary finite simple graphs.
+\end{abstract}
+
+\section{Setting and earlier results}
+For a finite simple graph $G$, write
+\[
+  \Sp(G)=\{|X|:X\text{ is an inclusion-maximal independent set of }G\}.
+\]
+An independent set is maximal precisely when it dominates all vertices. In particular, $\Sp(G)$ is always nonempty, and $\Sp(\varnothing)=\{0\}$. Define
+\[
+ \mathcal M_r=\{G:|\Sp(G)|=r\},\qquad
+ \mathcal I_r=\{G:\Sp(G)\text{ is an interval of }r\text{ integers}\}.
+\]
+Also put $\gap(G)=\max\Sp(G)-\min\Sp(G)$, the independence gap. The case $r=1$ is ordinary well-coveredness, whose $\coNP$-completeness is classical \cite{CS,SS,CST}.
+
+The exact-cardinality definitions are already used by Cappelle, Dias and Santos in their November 2020 LAWCG poster and related SBPO work \cite{CDS,poster}. Their poster gives a graph in $\mathcal M_3\setminus\mathcal I_3$. In the 2024 paper of Cappelle, Nascimento and Santos \cite{CNS}, the abstract and introduction (pp.~2379--2380) use these exact definitions, and Section~3 gives the following unrestricted complexity classifications: $\mathcal M_r$ recognition is reported to be $\coNP$-complete, while $\mathcal I_r$ recognition is asserted to be $\NP$-complete for fixed $r\ge2$. The wording of the question in that section can also be read as allowing arbitrary $r$; accordingly, we distinguish fixed $r$, input $r$, and the question with no prescribed $r$ at all.
+
+There are two issues with the upper-bound argument in Section~3 of \cite{CNS}. First, the proposed equivalence between membership in $\mathcal I_r$ and independence gap $r-1$ does not hold for arbitrary graphs: for $r\ge3$, the star $K_{1,r}$ has spectrum $\{1,r\}$, and hence gap $r-1$ but fewer than $r$ cardinalities. Second, even for an exact gap problem, polynomial certificates for inequalities concerning the two extremal sizes do not certify that their difference is exactly a specified number. For example, two witnessed sizes with the specified difference do not rule out more extreme sizes. The proposed $\NP$ membership argument therefore does not establish membership. The completeness results below do not assume any separation of complexity classes: for fixed $r\ge2$, the earlier claimed $\NP$ membership of $\mathcal I_r$, or $\coNP$ membership of $\mathcal M_r$, would imply $\NP=\coNP$.
+
+Our reduction uses the established two-size switch from the well-coveredness literature, not a new SAT graph gadget. The literal-pair and clause-clique graph is the standard SAT construction in this context \cite{CS,SS,CNS}; Caro, Seb\H{o} and Tarsi \cite[Theorem 2.1, pp.~140--141]{CST} also give a two-consecutive-size switch, using a reduction from three-dimensional matching. Their well-coveredness theorem is not a classification of recognition of exactly $r$ distinct sizes for arbitrary $r$. We use disjoint unions to encode an exact number of distinct sizes, and joins and uniform vertex blowups to encode the unknown-length interval condition. Separately, Ekim, G\"oz\"upek, Hujdurovi\'c and Milani\v{c} \cite[Proposition 2.1]{EGHM} already proved $\coNP$-completeness of recognizing $\gap(G)\le k$ for each fixed nonnegative $k$. We distinguish this non-strict bound from the exact gap problem. We make no priority claim for the underlying graph operations or for the earlier hardness switches.
+
+We use the standard class $\DP=\{L_1\cap L_2:L_1\in\NP,\,L_2\in\coNP\}$ and its canonical complete problem $\textsc{SAT--UNSAT}$ \cite{PY}. All completeness statements are for polynomial-time many-one reductions. We write $\Theta_2^{\mathsf P}=\mathsf P_\parallel^{\NP}$ for polynomial time with nonadaptive $\NP$ queries.
+
+\section{A two-size switch and exact-cardinality recognition}
+
+\begin{lemma}\label{lem:switch}
+Given a CNF formula $\phi$, one can construct in polynomial time a graph $H(\phi)$ and a positive integer $b$ with spectrum
+\[
+ \Sp(H(\phi))=
+ \begin{cases}
+ \{b-1,b\},&\phi\text{ satisfiable},\\
+ \{b\},&\phi\text{ unsatisfiable}.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Delete tautological clauses and conjoin a fresh unit clause, without changing satisfiability. There is now at least one clause and none is tautological; empty clauses are allowed. Let $n$ be the number of variables after this normalization. Introduce two adjacent literal vertices per variable, and a clique with one vertex for each clause. A clause vertex is adjacent to precisely those literal vertices appearing in its clause. There are no other edges.
+
+An independent set contains at most one literal vertex per variable and at most one clause vertex. If a maximal independent set contained neither literal from a variable pair, then one could add at least one of the two literal vertices. Indeed, the only possible obstruction besides its partner is the selected clause vertex, if there is one, and that clause is not tautological. Thus every maximal independent set contains exactly one literal per variable.
+
+If no clause vertex is selected, the chosen literals are true under a satisfying assignment precisely when they dominate every clause vertex. Hence a maximal independent set of size $n$ exists if and only if $\phi$ is satisfiable.
+
+A maximal independent set of size $n+1$ always exists: choose any clause vertex, and for each variable choose a literal vertex not adjacent to that clause vertex. Such a choice exists for every variable, by non-tautology. The set dominates all literal pairs and the entire clause clique. No other size can occur. Set $b=n+1$.
+\end{proof}
+
+This also records the unsatisfiable case of the switch in \cite[Section 3]{CNS}: its spectrum has the single value $n+1$, not $n$. The NP-hardness part of the earlier argument can be retained after this correction. For $r\ge3$, joining the SAT graph to a complete multipartite graph whose part sizes are $n+2,\ldots,n+r-1$ gives $r$ consecutive values for a satisfiable formula and $r-1$ values otherwise. This does not establish the asserted upper bound.
+
+For vertex-disjoint graphs $G$ and $H$, denote disjoint union by $G\sqcup H$, and complete join by $G\vee H$. For the latter operation we assume the two parts are nonempty. The following spectrum identities will be used:
+\[
+ \Sp(G\sqcup H)=\Sp(G)+\Sp(H),\qquad
+ \Sp(G\vee H)=\Sp(G)\cup\Sp(H).
+\]
+Here the sum is Minkowski addition of sets of integers. In a disjoint union a maximal independent set is the union of separately maximal independent sets. In a join a maximal independent set lies entirely within one part and is maximal in the whole graph precisely when it is maximal within that part, since every outside vertex is adjacent to every vertex in the part. Both identities extend to finitely many parts. The three-vertex path $P_3$ has spectrum $\{1,2\}$.
+
+\begin{theorem}\label{thm:dp}
+For every fixed integer $r\ge2$, the following recognition problems are $\DP$-complete:
+\[
+ G\in\mathcal M_r,\qquad G\in\mathcal I_r,\qquad \gap(G)=r-1.
+\]
+They remain $\DP$-complete when a positive integer $r$ is supplied with $G$. For $r=1$ all three fixed-parameter problems are $\coNP$-complete.
+\end{theorem}
+
+\begin{proof}
+A proposed maximal independent set can be checked in polynomial time. Thus having at least $r$ distinct cardinalities is in $\NP$ (exhibit $r$ maximal independent sets with different sizes); having at most $r$ distinct cardinalities is in $\coNP$ (the complement exhibits $r+1$ such sets). Their intersection is the first recognition problem. For $\mathcal I_r$, instead intersect the $\NP$ condition that $r$ consecutive sizes are witnessed with the same $\coNP$ condition. For the gap problem, intersect the $\NP$ condition that two witnessed sizes differ by at least $r-1$ with the $\coNP$ condition that no two such sizes differ by at least $r$. These are $\DP$ membership proofs, also when $r$ is input: the exact-cardinality tests reject if $r>|V(G)|+1$, and the exact-gap test rejects if $r-1>|V(G)|$. The witnesses therefore remain polynomial in size even for a binary encoding of $r$.
+
+For hardness fix $r\ge2$. Given the canonical $\DP$-complete instance $(A,B)$ of $\textsc{SAT--UNSAT}$, where the desired condition is that $A$ be satisfiable and $B$ unsatisfiable, let
+\[
+ F=H(A)\sqcup H(B)\sqcup H(B)\sqcup
+       \underbrace{P_3\sqcup\cdots\sqcup P_3}_{r-2\ {\rm copies}},
+\]
+using mutually disjoint copies throughout. By Lemma~\ref{lem:switch} every summand has an interval spectrum; their Minkowski sum is an interval whose gap is the sum of their gaps. Let $a,c\in\{0,1\}$ indicate satisfiability of $A$ and $B$, respectively. Then
+\[
+ |\Sp(F)|=r-1+a+2c.
+\]
+This equals $r$ precisely when $(a,c)=(1,0)$. Since $\Sp(F)$ is an interval, the same condition is equivalent to membership in $\mathcal I_r$ and to gap exactly $r-1$. This gives polynomial-time reductions for each fixed $r$, including $r=2$, and the latter restriction gives hardness for the input-$r$ versions. For $r=1$ each problem is well-coveredness \cite{CS,SS,CST}.
+\end{proof}
+
+\begin{theorem}\label{thm:conp}
+For each fixed positive integer $r$, and also when positive $r$ is input, recognizing graphs with at most $r$ distinct maximal-independent-set cardinalities is $\coNP$-complete.
+\end{theorem}
+
+\begin{proof}
+Membership is as above, accepting trivially when $r>|V(G)|+1$. For fixed $r$, reduce \textsc{UNSAT} using the disjoint union of $H(A)$ and $r-1$ copies of $P_3$. Its spectrum has exactly $r+[A\text{ satisfiable}]$ values. Thus it has at most $r$ values exactly when $A$ is unsatisfiable. The case $r=1$ gives the variable-$r$ hardness.
+\end{proof}
+
+\section{Recognizing an interval of unspecified length}
+
+\begin{theorem}\label{thm:theta}
+Recognizing graphs in $\bigcup_{r\ge1}\mathcal I_r$ is $\Theta_2^{\mathsf P}$-complete.
+\end{theorem}
+
+\begin{proof}
+For membership, issue in parallel one $\NP$ query for each integer $k$ from $0$ to $|V(G)|$ asking whether a maximal independent set of size $k$ exists. The answers determine $\Sp(G)$, and contiguity can then be checked in polynomial time.
+
+For hardness we give the reduction directly from the definition of $\Theta_2^{\mathsf P}$. Let $L$ be an arbitrary language in this class. On input $x$, a deterministic polynomial-time machine for $L$ produces $q$ nonadaptive $\NP$ queries, which may be replaced by SAT queries by Cook--Levin. Given their answer subset $T\subseteq[q]$, the machine determines its acceptance bit by a deterministic polynomial-time computation. Denote the latter computation on any answer subset $U$ by $A(U)$, with values accept or reject. A subset $U$ is feasible if every query indexed by $U$ is satisfiable. Feasibility has a polynomial-length certificate consisting of the relevant satisfying assignments. The feasible subsets are precisely the subsets of the actual yes-answer set $T$.
+
+Define a score
+\[
+ f(U)=2|U|+[A(U)=\mathrm{reject}]
+\]
+where the bracket is $1$ when its proposition holds and $0$ otherwise. Its maximum over feasible subsets is $s=f(T)$: any proper subset has score at most $2|T|-1$. In particular $0\le s\le2q+1$ and $x\in L$ precisely when $s$ is even.
+
+For every $1\le j\le2q+1$, obtain a CNF formula $\phi_j$ by applying Cook--Levin to the polynomial-time witness checker for the condition
+\[
+  \exists\,U \quad U \text{ feasible and } f(U)\ge j.
+\]
+The formulas have polynomial size and can be constructed without oracle answers. Precisely those with $j\le s$ are satisfiable. This is a monotone prefix of satisfiable formulas. The construction also works for $q=0$, since it then still produces one formula.
+
+Apply Lemma~\ref{lem:switch} to each formula, obtaining $H_j=H(\phi_j)$ and its upper value $b_j$. Put
+\[
+ w_j=\begin{cases}j+1,&j\text{ odd},\\j-1,&j\text{ even},\end{cases}
+ \qquad B=\max_{1\le j\le2q+1} w_j b_j .
+\]
+In each $H_j$ replace every vertex by $w_j$ independent twins and replace each edge by all possible edges between its endpoint classes. A maximal independent set in this blowup includes all or none of any twin class: an omitted clone of a selected vertex could otherwise be added. The set of selected classes is then an independent set in $H_j$ and must be maximal, because an addable original vertex would allow an addable clone. Conversely, expanding every vertex of a maximal independent set of $H_j$ gives a maximal independent set of the blowup. Its spectrum is therefore $w_j\Sp(H_j)$.
+
+Now add exactly $B-w_j b_j$ isolated vertices \emph{within} the resulting part, giving a nonempty graph $K_j$. Every maximal independent set includes those isolated vertices. Consequently,
+\[
+ \Sp(K_j)=
+ \begin{cases}
+ \{B-w_j,B\},&j\le s,\\
+ \{B\},&j>s.
+ \end{cases}
+\]
+All multiplicities are polynomially bounded: $w_j\le2q+2$ and $b_j$ is polynomial in the input length, so $B$ and the padding sizes are polynomial. The explicit vertex and edge sets have polynomial size.
+
+Take the complete join of all the $K_j$, including all their padding vertices in the respective joined parts, obtaining a graph $F$. All parts are nonempty, and the join identity gives
+\[
+ \Sp(F)=\{B\}\cup\{B-w_j:1\le j\le s\}.
+\]
+When $s=2t$ is even, the first $s$ weights form exactly $\{1,\ldots,s\}$, and the spectrum is the integer interval from $B-s$ to $B$ (a singleton if $s=0$). When $s=2t+1$ is odd, the first $s$ weights instead form $\{1,\ldots,s-1\}\cup\{s+1\}$. Then $B-s$ is missing, although $B-s-1$ and $B$ occur. Thus the spectrum is consecutive exactly when $s$ is even, exactly when $x\in L$. This is a polynomial-time many-one reduction from an arbitrary $L\in\Theta_2^{\mathsf P}$.
+\end{proof}
+
+\section{Scope}
+
+The fixed-$r$ lower bounds even hold when the input graph is known to have an interval spectrum; however, these reductions do not preserve a promise that the number of distinct sizes is exactly $r$. Indeed, under the latter promise, exhibiting maximal independent sets of $r$ different sizes certifies either a yes or a no answer to the interval question, according to whether the exhibited sizes are consecutive. The promise problem in \cite[Section 6]{CNS} therefore admits both types of certificate; the reductions here do not resolve its complexity. Nor do they resolve the paper's distinct high-girth questions or the open problem in \cite{EGHM} concerning the complexity of Independent Set under the promise that the independence gap is exactly $1$.
+
+The analytic reductions above constitute the proofs. For corroboration, the author-side finite checks in the appendix enumerate all normalized non-tautological clause types on one to three variables, with one to three distinct clauses (including an empty clause when present), and compare computation of the exact graph spectrum with truth-table satisfiability. A second check covers prefixes of the parity construction. Neither check is needed for the unbounded statements.
+
+\paragraph{Research and verification disclosure.}
+The sole human author is Jaime Nistal. The research, reasoning, proof development and drafting used Asri, an OpenAI assistant using GPT-6.2 Astra Ultra, with extensive AI assistance. Separate independent AI review checked the mathematical argument and source comparisons; Claude Code checked the proofs again and prepared the release. These are AI-assisted checks, not human peer review or formal machine verification, and the proof is not claimed to be Lean-verified.
+
+\begin{thebibliography}{99}
+
+\bibitem{CNS}
+M. Cappelle, J. Nascimento and V. Santos,
+Distinct sizes of maximal independent sets on graphs with restricted girth,
+\emph{RAIRO--Operations Research} 58 (2024), 2379--2391.
+\href{https://doi.org/10.1051/ro/2024110}{doi:10.1051/ro/2024110}.
+Received 9 January 2024; accepted 10 May 2024.
+
+\bibitem{CDS}
+M. R. Cappelle, M. C. Dias and V. G. Santos,
+Independence gap in graphs of girth at least 6,
+\emph{Proceedings of the LII Brazilian Symposium on Operational Research} (2020).
+\href{https://doi.org/10.59254/sbpo-2020-122670}{doi:10.59254/sbpo-2020-122670}.
+
+\bibitem{poster}
+M. R. Cappelle, M. C. Dias and V. G. Santos,
+Maximal independent sets in graphs of girth at least 6,
+poster, 9th Latin American Workshop on Cliques in Graphs and MDA,
+25 November 2020.
+\href{https://www.lawcg.mat.br/lawcg20/posters/lawcg20_posters.pdf#page=37}{Poster collection, PDF p.~37}.
+
+\bibitem{CST}
+Y. Caro, A. Seb\H{o} and M. Tarsi,
+Recognizing greedy structures,
+\emph{Journal of Algorithms} 20 (1996), 137--156.
+\href{https://doi.org/10.1006/jagm.1996.0006}{doi:10.1006/jagm.1996.0006}.
+
+\bibitem{CS}
+V. Chv\'atal and P. J. Slater,
+A note on well-covered graphs,
+\emph{Annals of Discrete Mathematics} 55 (1993), 179--181.
+\href{https://doi.org/10.1016/S0167-5060(08)70387-X}{doi:10.1016/S0167-5060(08)70387-X}.
+
+\bibitem{SS}
+R. S. Sankaranarayana and L. K. Stewart,
+Complexity results for well-covered graphs,
+\emph{Networks} 22 (1992), 247--262.
+\href{https://doi.org/10.1002/net.3230220304}{doi:10.1002/net.3230220304}.
+
+\bibitem{EGHM}
+T. Ekim, D. G\"oz\"upek, A. Hujdurovi\'c and M. Milani\v{c},
+Mind the independence gap,
+\href{https://arxiv.org/abs/1812.05316v1}{arXiv:1812.05316v1}, 13 December 2018.
+
+\bibitem{PY}
+C. H. Papadimitriou and M. Yannakakis,
+The complexity of facets (and some facets of complexity),
+\emph{Journal of Computer and System Sciences} 28 (1984), 244--259.
+
+\end{thebibliography}
+
+\appendix
+\section{Author-side finite diagnostic}
+
+The script \texttt{checks/verify.py} was run as an author-side diagnostic on 31 December 2026. Its output was
+\begin{verbatim}
+formula cases 3439 SAT 2924 UNSAT 515
+parity prefix cases 992
+\end{verbatim}
+The first loop does not need the fresh unit normalization because the sampled clauses are already non-tautological and nonempty as a collection; the second loop checks the abstract spectrum pattern, not graph blowups or the oracle-machine transformation. This is a replayable finite diagnostic only, and is separate from the independent mathematical review.
+
+The script is supplied with the paper. It is not needed to follow or verify the analytic proofs.
+
+\end{document}
