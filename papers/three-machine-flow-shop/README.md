@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Algorithms
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13803](https://aixiv.online/abs/2612.13803)
 
 **Result.** All jobs visit three machines in the same order. For positive integer processing times bounded by p, we can compute the shortest possible makespan in time f(p) times a polynomial in the input length. The value algorithm handles binary job counts. For an explicit list of jobs it also recovers a schedule. The proof records two clock differences and counts every job type and idle step in a guarded walk.
 

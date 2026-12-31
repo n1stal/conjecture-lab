@@ -67,6 +67,10 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [Approximation hardness of symmetric numerical matching at every fixed arity](symmetric-numerical-matching/paper.pdf) · [LaTeX](symmetric-numerical-matching/paper.tex) · [release and prior work](symmetric-numerical-matching/README.md)
+
+- [A Perfect Graph with Comparability Cover Number Two and Partition Number Three](perfect-graph-comparability-gap/paper.pdf) · [LaTeX](perfect-graph-comparability-gap/paper.tex) · [release and prior work](perfect-graph-comparability-gap/README.md)
+
 - [Fixed-parameter tractability of three-machine flow-shop makespan](three-machine-flow-shop/paper.pdf) · [LaTeX](three-machine-flow-shop/paper.tex) · [release and prior work](three-machine-flow-shop/README.md)
 
 - [A proof of the two-part edge-decomposition theorem for topological-minor-closed classes](two-part-edge-decomposition/paper.pdf) · [LaTeX](two-part-edge-decomposition/paper.tex) · [release and prior work](two-part-edge-decomposition/README.md)
