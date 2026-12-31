@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13837](https://aixiv.online/abs/2612.13837)
 
 **Result.** Let ν(G) be the largest size of a matching in G. For any vertex set S and integer k, an algorithm running in time n^(16k+O(1)) decides whether G has a maximal matching of size exactly ν(G) − k covering S, and finds one if it exists. So deciding whether the largest and smallest maximal matchings differ by at least k is in XP for the parameter k alone. Equimatchable sets can be recognized in polynomial time, and deciding whether a graph has one of size at most t is NP-complete.
 

@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Combinatorics
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13846](https://aixiv.online/abs/2612.13846)
 
 **Result.** The rows and columns of the matrix are the perfect matchings of 2k points, and its entries depend only on the cycle type of the union of two matchings. For every integer k ≥ 11, Shirazi’s weighting of three cycle types has row sum (2k−1)(2k−3)(2k−5)/15 − 1 and least eigenvalue −1. That eigenvalue occurs on exactly three irreducible summands, those indexed by (2k−2, 2), (2k−4, 4) and (2k−6, 6). This is the precise statement of Conjecture 4.1.
 

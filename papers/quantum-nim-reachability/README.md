@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Theoretical computer science
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13842](https://aixiv.online/abs/2612.13842)
 
 **Result.** A quantum Nim position is a finite set of ordinary positions, and a quantum move applies two ordinary moves at once and keeps every outcome that is legal. Every nonempty finite set of positions can be reached exactly, up to extra empty heaps, from one ordinary position by a polynomial number of quantum moves. For m target positions, no intermediate step has more than O(m²) positions. As a consequence, optimal play in demi-quantum Nim stays PSPACE-hard when the starting superposition is reachable from an ordinary game. With heaps of size zero or one, this promise problem is PSPACE-complete.
 
