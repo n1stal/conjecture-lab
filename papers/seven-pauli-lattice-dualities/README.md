@@ -4,7 +4,9 @@ Jaime Nistal · 31 December 2026 · Mathematical physics
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
 
-**Result.** The paper gives polynomial-depth circuit constructions for seven commuting Pauli lattice models across the sizes allowed by their hypotheses. Each construction preserves the indexed interaction terms and their arbitrary real coefficients. The rotated surface uses commuting opposite-color boundaries. The Haah case assumes actual ground-state degeneracy four at unit coupling.
+**Priority correction · 31 December 2026.** Zixuan He’s [4 December preprint](https://worldresearchstate.com/research/papers/WRS-P003057/v/1/paper.pdf), also [indexed by World Research State](https://worldresearchstate.com/research/papers/WRS-P003057/v/1/), already covers all seven models, term labels and arbitrary real couplings. It also identifies the rotated boundary convention and the problem with the printed Haah size criterion. We missed this earlier account. [Original edition](https://github.com/n1stal/conjecture-lab/tree/a39847599f7bf335bb391e15c28891f44c897aa7/papers/seven-pauli-lattice-dualities).
+
+**Result.** Zixuan He already established the seven lattice dualities with both qualifications. This treatment uses the commuting opposite-color boundary for the rotated surface and requires actual ground-state degeneracy four in the Haah model.
 
 **Original question and prior work.** [Páez-Velasco et al., Table I and Appendix C](https://arxiv.org/abs/2508.00126v2) verified these structures at finite sizes and proved the two-dimensional toric case analytically. The rotated boundary follows their figure. The printed arithmetic test for Haah’s model admits L = 341, where [Haah’s Corollary 9.1](https://arxiv.org/abs/1204.1063v4) gives degeneracy 2²⁴². [Weinstein, Ortiz and Nussinov, Eq. (18)](https://arxiv.org/abs/1907.04180v2) already gave the chain duality at degeneracy four. The present contribution is a common constructive argument under the stated restrictions.
 

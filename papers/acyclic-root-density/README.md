@@ -2,7 +2,9 @@
 
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
 
-**Result.** Answers all parts of Question 3.6 by Barton, Brown and Pike. The complex acyclic roots are dense in the plane, and the genuinely real roots are dense on the nonpositive real axis. The result already holds on connected trivially perfect graphs of diameter two, which is sharp. The polynomial counts vertex sets inducing forests, not edge sets.
+**Priority correction · 31 December 2026.** Zixuan He’s [10 December preprint](https://worldresearchstate.com/research/papers/WRS-P005295/v/1/paper.pdf) already answered all parts of Question 3.6, including density of real roots on the nonpositive real axis. The [earlier record](https://worldresearchstate.com/research/papers/WRS-P005295/v/1/) uses the same family of a clique joined to a disjoint union of equal cliques. We missed this prior result in our 29 December version. [Original edition](https://github.com/n1stal/conjecture-lab/tree/a39847599f7bf335bb391e15c28891f44c897aa7/papers/acyclic-root-density).
+
+**Result.** This is a second proof of Zixuan He’s acyclic-root density theorem. The complex roots are dense in the plane and the real roots are dense on the nonpositive real axis. Both conclusions hold already for connected trivially perfect graphs of diameter two.
 
 **Original question.** [Barton–Brown–Pike, *Acyclic polynomials of graphs*, arXiv:2011.01735v3, Question 3.6](https://arxiv.org/pdf/2011.01735v3#page=32); see also [the journal version, p. 178](https://ajc.maths.uq.edu.au/pdf/82/ajc_v82_p146.pdf).
 

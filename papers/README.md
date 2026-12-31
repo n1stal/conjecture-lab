@@ -67,6 +67,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [Centrally symmetric polytopes with no locally anti-blocking realization](centrally-symmetric-non-lab-polytopes/paper.pdf) · [LaTeX](centrally-symmetric-non-lab-polytopes/paper.tex) · [release and prior work](centrally-symmetric-non-lab-polytopes/README.md)
+
 - [Subgraph complementation to chordal graphs is NP-complete](chordal-subgraph-complementation/paper.pdf) · [LaTeX](chordal-subgraph-complementation/paper.tex) · [release and prior work](chordal-subgraph-complementation/README.md)
 - [A strict integrality-gap improvement for weighted matchoids without projective planes](weighted-matchoid-gap/paper.pdf) · [LaTeX](weighted-matchoid-gap/paper.tex) · [release and prior work](weighted-matchoid-gap/README.md)
 - [The Sharp Asymptotic Constant for the Union of Small Minimal Hitting Sets](minimal-hitting-set-union/paper.pdf) · [LaTeX](minimal-hitting-set-union/paper.tex) · [release and prior work](minimal-hitting-set-union/README.md)

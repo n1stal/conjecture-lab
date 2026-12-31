@@ -4,7 +4,9 @@ Jaime Nistal · 31 December 2026 · Graph theory
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
 
-**Result.** In every finite direct product of complete multipartite graphs, the upper irredundance number, upper domination number and independence number coincide. The part sizes need not be equal. Adjacency in this product requires adjacency in every coordinate.
+**Priority correction · 31 December 2026.** Ximing Wang’s [8 December release](https://github.com/vexpaer/justsomepaper/releases/tag/alon-defant-multipartite-irredundance-v1.2.0) and [10 December deposit](https://doi.org/10.5281/zenodo.25058482) already give the full conjecture for arbitrary part sizes. We missed this work in our initial search. We make no priority claim for the theorem. [Original edition](https://github.com/n1stal/conjecture-lab/tree/a39847599f7bf335bb391e15c28891f44c897aa7/papers/alon-defant-irredundance).
+
+**Result.** Ximing Wang reported the equality of upper irredundance and independence in finite direct products of complete multipartite graphs. This alternative proof treats arbitrary part sizes. The upper domination number is between those two invariants and therefore has the same value.
 
 **Original question and prior work.** [Alon and Defant, Conjecture 1.2](https://arxiv.org/abs/1904.02595v1) include arbitrary complete multipartite factors. Their determinant method bounds the number of social vertices. This proof first factors out the span of lonely vertices, then compresses the coordinates while controlling agreement and weight. It also covers the balanced cases beyond their earlier argument. Related domination results are due to [Defant and Iyer](https://doi.org/10.1016/j.disc.2018.06.031) and [Burcroff](https://doi.org/10.7151/dmgt.2352).
 

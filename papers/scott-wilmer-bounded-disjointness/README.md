@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Combinatorics
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13763](https://aixiv.online/abs/2612.13763)
 
 **Result.** For fixed k ≥ 3 and sufficiently large s, a simple k-uniform hypergraph in which each edge is disjoint from between one and s other edges has at most (s + 1) binom(2k − 2, k − 1) edges. If the lower bound is dropped and no edge contains a transversal of size k − 1, the sharp bound increases by binom(2k − 2, k). Both equality cases are classified.
 

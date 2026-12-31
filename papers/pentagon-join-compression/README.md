@@ -4,7 +4,9 @@ Jaime Nistal · 31 December 2026 · Learning theory
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
 
-**Result.** The minimum unlabeled compression size per copy of the pentagon class tends to two under repeated disjoint joins. For sufficiently large n, a deterministic decoder uses at most 2n + ⌈32,000,000 log n⌉ + 2 positions, with the natural logarithm. It receives no labels or extra bits.
+**Priority correction · 31 December 2026.** In October [drewstone](https://github.com/drewstone/drewstone.github.io/blob/e055a88c448364756a1415cb2533f0d5ce579e7b/src/content/research/ucs-join.mdx) gave a scheme of size four for two copies, which already implies the limit. [nayun (nerimoz)](https://doi.org/10.5281/zenodo.25175825) gave a direct construction and a [Lean proof](https://github.com/NerimoZ/warmuth-pentagon-conjecture). [Qian Peng and Peiwei Wu](https://doi.org/10.5281/zenodo.25571076) established the exact cost 2n for all sufficiently large n. We missed these references in our initial search. [Original edition](https://github.com/n1stal/conjecture-lab/tree/a39847599f7bf335bb391e15c28891f44c897aa7/papers/pentagon-join-compression).
+
+**Result.** Earlier work already settled the pentagon limit. This argument uses a mixture of local decoders to obtain a weaker 2n + O(log n) upper bound, which also gives an asymptotic cost of two per copy.
 
 **Original question and prior work.** [Pálvölgyi and Tardos, Definition 5 and Conjecture 10](https://arxiv.org/abs/1811.12471v2) asked whether the limit exceeds two. The construction permits an improper decoder. The finite examples and the source of the pentagon class are theirs. [Work on representation maps for ample classes](https://arxiv.org/abs/2612.41877v1) concerns a different requirement. The existence argument gives neither exact finite sizes nor an efficient implementation.
 
