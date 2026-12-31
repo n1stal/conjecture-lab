@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Recognizing Last-In Branch Leaves of Breadth-First Search in Chordal Graphs}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a breadth-first search ordering of a connected graph, its
+last-in tree connects each nonfirst vertex to its last earlier
+neighbor. Scheffler (2026, Open Question 2) asked for the
+complexity of deciding whether a prescribed vertex can be a
+nonroot leaf of such a tree on a chordal graph, a problem
+unresolved even on interval graphs. We give a polynomial-time
+decision and construction algorithm, with a direct implementation
+taking $O(n^5)$ time. The key is a rerooting lemma: whenever a
+prescribed vertex can be a nonroot leaf, it can be one in a
+breadth-first search rooted at one of its neighbors. For such a
+root, we normalize the entire first-layer suffix after the target
+and greedily order the remaining first-layer vertices using an
+exchange argument on second-layer discovery groups.
+\end{abstract}
+
+\section{Introduction and result}
+
+All graphs in this paper are finite, simple, undirected and
+connected. A breadth-first search (BFS) ordering is the visiting
+order obtained by ordinary queue-based breadth-first search
+with arbitrary tie-breaking. For any connected search ordering
+$\sigma$, its first-in tree (F-tree) connects each vertex other
+than the first to its first earlier neighbor, and its last-in
+tree (L-tree) connects each vertex other than the first to its
+last earlier neighbor. Both are rooted spanning trees. A
+\emph{branch leaf} is a vertex of degree one in the corresponding
+tree that is not its root. Equivalently, it is a nonroot
+vertex with no children. We use exactly the terminology of
+Scheffler~\cite[Definitions~2.5 and 2.8]{scheffler}.
+
+Scheffler~\cite{scheffler} studied the complexity of recognizing
+whether a prescribed vertex can be a leaf of the search tree
+of some ordering. For ordinary BFS, recognizing L-branch leaves
+is NP-complete on general graphs (Theorem~4.8 of that paper),
+but polynomial on bipartite graphs (Corollary~4.10).
+Section~5 proves linear-time recognition of various types of
+search-tree leaves on chordal graphs, including BFS F-branch
+leaves (Corollary~5.14), and gives a characterization of BFS
+L-branch leaves on split graphs (Theorem~5.15).
+The final section, Open Question~2 (p.~26 of article P1.08),
+explicitly asks for the complexity of deciding whether a
+vertex of a chordal graph is an L-branch leaf of some BFS
+ordering, noting that even interval graphs were unresolved.
+The earlier arXiv version~\cite{early} describes related
+recognition results. We answer the journal question.
+
+\begin{theorem}\label{main}
+Given a connected chordal graph $G$ on $n$ vertices and a
+vertex $t$, one can decide whether $t$ is an L-branch leaf
+of some ordinary BFS ordering and construct such an ordering
+when one exists. A direct adjacency-matrix implementation
+takes $O(n^5)$ time.
+\end{theorem}
+
+This includes interval graphs because they are chordal. It is
+not an algorithm for arbitrary graphs or for related searches
+such as lexicographic breadth-first search (LBFS). The problem
+is also distinct from optimizing the total number of leaves
+in a search tree, from recognition of a prescribed entire
+search tree, and from recognition of an end vertex of a search.
+Recent work of Beisegel et al.~\cite{many} studies
+leaf-count optimization for first-in search trees, rather
+than the prescribed last-in branch leaf problem considered here.
+
+\section{Preliminaries}
+
+For an order $\sigma$ write $u<_{\sigma}v$ if $u$ precedes
+$v$. For a root $s$ let $L_i(s)$ be the vertices of distance
+$i$ from $s$. For each $y\in L_i(s)$ with $i\geq1$ let
+\[
+ P_s(y)=N_G(y)\cap L_{i-1}(s)
+\]
+be its nonempty predecessor set. We will repeatedly use the
+following exact characterization of BFS orderings: the layers
+are visited in increasing order; each layer $L_i(s)$ is
+partitioned into discovery groups according to the first
+member of $P_s(y)$ in the preceding layer order; these groups
+are visited in order of that first predecessor, with arbitrary
+order within a group. This follows directly from the queue:
+as each vertex of the previous layer is processed, its
+previously undiscovered neighbors in the next layer are
+enqueued in arbitrary order. Conversely any such group order
+can be realized by choosing these enqueue orders. In
+particular $L_1(s)=N_G(s)$ can be freely permuted.
+
+In the L-tree, unlike the BFS F-tree, the parent may lie in
+the same layer. For $t\ne s$, being an L-branch leaf means
+precisely that each neighbor $z$ with $t<_{\sigma}z$ has some
+neighbor $w$ satisfying
+\begin{equation}\label{witness}
+ t<_{\sigma}w<_{\sigma}z .
+\end{equation}
+Indeed, every nonroot vertex has an earlier neighbor; for
+a later neighbor $z$ of $t$, its L-tree parent is different
+from $t$ if and only if such a witness $w$ exists.
+
+We recall two elementary layer properties of chordal graphs.
+The predecessor-clique and nesting observations appear in
+Scheffler~\cite[Lemmas~5.10 and 5.11]{scheffler}.
+We include a direct proof of the shadow property needed here.
+
+\begin{lemma}[Layer shadows]\label{shadow}
+Let $G$ be chordal, let $s$ be any root, and $i\geq1$.
+If $C$ is a connected component of the graph induced by
+$\bigcup_{j\geq i}L_j(s)$, then the neighbors of $C$ in
+$L_{i-1}(s)$ form a clique. In particular:
+\begin{enumerate}
+\item the union of predecessor sets of vertices of any connected
+same-layer subgraph of $L_i(s)$ is a clique;
+\item if $x,y\in L_i(s)$ are adjacent then
+$P_s(x)\subseteq P_s(y)$ or $P_s(y)\subseteq P_s(x)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $i=1$ the preceding layer is just the root. Otherwise,
+suppose two nonadjacent boundary vertices $a,b\in L_{i-1}(s)$
+exist. They are joined by a path with interior in $C$ and
+by another path whose interior is in layers of index at
+most $i-2$ (use paths toward $s$). Choose shortest paths in
+these two allowed induced subgraphs. Both paths are induced
+and have length at least two. There are no edges between
+their interiors, because any edge of $G$ has endpoints in
+layers with indices differing by at most one. Shortestness
+excludes endpoint chords along either path and $ab$ is a
+nonedge. Their union is an induced cycle of length at least
+four, contradicting chordality. This proves the shadow
+property, including the first consequence. For the second,
+if the two predecessor sets are incomparable, choose
+$a\in P_s(x)\setminus P_s(y)$ and
+$b\in P_s(y)\setminus P_s(x)$. By the first consequence
+$ab$ is an edge, so $a,x,y,b$ form an induced four-cycle,
+a contradiction.
+\end{proof}
+
+\section{Rerooting to a neighbor of the prescribed leaf}
+
+\begin{lemma}\label{reroot}
+If $t$ is an L-branch leaf of some BFS ordering of a chordal
+graph, then it is an L-branch leaf of some BFS ordering whose
+root is adjacent to $t$.
+\end{lemma}
+\begin{proof}
+Suppose $\sigma$ is a BFS ordering rooted at $s$ with
+L-branch leaf $t\in L_\ell(s)$, where $\ell\geq1$. Let
+$r$ be the first member of $P_s(t)$ in $\sigma$. If $\ell=1$,
+then $r=s$ and the assertion holds. Assume $\ell\geq2$.
+Construct a new BFS ordering $\tau$ rooted at $r$: order
+$N_G(r)$ by their relative order in $\sigma$, then order
+vertices of distance two from $r$ by their first predecessor
+in that new first-layer order, breaking ties by $\sigma$.
+Extend to further layers arbitrarily using BFS.
+
+First every neighbor $u$ of $t$ with $u<_{\sigma}t$
+belongs to $N_G[r]$. For $u\in L_{\ell-1}(s)$ this follows
+from Lemma~\ref{shadow} since $u,r\in P_s(t)$. For
+$u\in L_\ell(s)$ with $ut\in E(G)$, the predecessor sets are
+nested by Lemma~\ref{shadow}. If $r\notin P_s(u)$ then
+$P_s(u)\subsetneq P_s(t)$; its first predecessor would be
+later than $r$ and BFS would put $u$ after $t$, contrary
+to the hypothesis. Thus $u$ is adjacent to $r$. These are
+the only possible old layers for earlier neighbors. All
+such $u$ therefore precede $t$ in $\tau$.
+
+Now consider any neighbor $z$ with $t<_{\sigma}z$.
+Since $rt,tz$ are edges, $z$ has distance at most two
+from $r$; it lies either after $t$ in the new first layer
+or in the new second layer. By the old leaf condition
+\eqref{witness}, there is a vertex $w$ adjacent to $z$
+with $t<_{\sigma}w<_{\sigma}z$. We show that
+$t<_{\tau}w<_{\tau}z$.
+
+\smallskip
+\noindent\textbf{Case 1: $z$ is adjacent to $r$.}
+The old layer of $z$ must be $\ell$ because it follows
+$t$ and is adjacent to $r\in L_{\ell-1}(s)$. Its first
+old predecessor must be exactly $r$: if earlier, BFS would
+put $z$ before $t$, and if later, it could not have $r$
+as a predecessor. Thus $t,z$ are in the same old discovery
+group, as is $w$ between them. In particular $w$ is
+adjacent to $r$. The new first layer preserves their old
+relative order.
+
+\smallskip
+\noindent\textbf{Case 2: $z$ is at new distance two and
+in $L_\ell(s)$.}
+Then $w$ is also in $L_\ell(s)$ and $t,z,w$ lie in a
+connected same-layer subgraph since $tz,zw$ are edges.
+The shadow lemma gives a clique containing their old
+predecessor sets, including $r\in P_s(t)$. If $w$ is
+adjacent to $r$, it follows $t$ in the new first layer
+and precedes $z$ in the new second layer. If not, the
+old first predecessor of $w$ is adjacent to $r$ by the
+shadow lemma (and is not $r$), so $w$ has new distance two.
+Likewise the old first predecessor of $z$ is adjacent to
+$r$. For each of these vertices its new first predecessor
+equals its old first predecessor: the latter is available
+in $N_G(r)$, while every neighbor in $N_G(r)$ lies in old
+layer $\ell-1$ or $\ell$. No such neighbor is earlier
+than the old first predecessor, since all old layer
+$\ell$ vertices lie after every old predecessor.
+Consequently the new discovery groups and $\sigma$ tie
+order preserve $w$ before $z$, with both after $t$.
+
+\smallskip
+\noindent\textbf{Case 3: $z$ is in $L_{\ell+1}(s)$.}
+It cannot be adjacent to $r$, so its new distance is two.
+Let $p_z$ be its first old predecessor. Since $t\in P_s(z)$,
+we have $p_z\leq_\sigma t$ (allowing equality).
+The predecessor clique shows that $p_z=t$ or $p_z$ is an
+earlier neighbor of $t$ in old layer $\ell$. In either
+case it belongs to $N_G(r)$ by the preceding observation.
+Every neighbor of $z$ in $N_G(r)$ lies in old layer $\ell$:
+neighbors of $r$ are in layers $\ell-2,\ell-1,\ell$ and
+$z$ is in $\ell+1$. Thus its new first predecessor is
+exactly $p_z$.
+
+If $w$ belongs to old layer $\ell$, then $w,t\in P_s(z)$,
+so they are adjacent by the predecessor clique. If $w$
+is adjacent to $r$, it is after $t$ in the new first
+layer. Otherwise the shadow of the old same-layer
+component containing $w,t$ implies that $w$'s old first
+predecessor is adjacent to $r$. Then $w$ lies in new
+layer two and has that same first predecessor, as in
+Case~2. Its predecessor is in old layer $\ell-1$, so
+precedes $p_z$ in old layer $\ell$. Hence $w$ precedes
+$z$ in the new discovery-group order.
+
+If $w$ belongs to old layer $\ell+1$, let $p_w$ be its
+first old predecessor. Since $w<_{\sigma}z$, the old
+group order gives $p_w\leq_{\sigma}p_z\leq_\sigma t$.
+The shadow for the old same-layer component containing
+$w,z$ implies that $p_w=t$ or $p_w$ is adjacent to $t$
+(because $t\in P_s(z)$). As above $p_w$ therefore belongs
+to $N_G(r)$, lies in old layer $\ell$, and is the first
+new predecessor of $w$. Thus $w$ is in new layer two
+and precedes $z$ either by group order or by the tie
+order $\sigma$.
+
+\smallskip
+These cases exhaust the old later neighbors $z$ and the
+possible witnesses $w$. Every one has a witness between
+$t$ and $z$ in $\tau$, while all old earlier neighbors
+of $t$ remain earlier. Thus \eqref{witness} holds in the
+new BFS ordering rooted at $r\ne t$, proving the lemma.
+\end{proof}
+
+\section{A normalized first-layer suffix}
+
+By Lemma~\ref{reroot} we need only consider a root
+$r\in N_G(t)$. Fix such an $r$ and define
+\[
+ L=L_1(r),\qquad U=L_2(r),\qquad
+ P(y)=N_G(y)\cap L \quad(y\in U).
+\]
+Only neighbors of $t$ in $L$ and $U$ can occur after $t$
+in a BFS rooted at $r$. Write
+\[
+ S = \bigcup\{V(C): C\text{ is a component of }G[L\setminus\{t\}],
+              \ V(C)\not\subseteq N_G(t)\},
+ \qquad
+ F=L\setminus(S\cup\{t\}).
+\]
+Thus $S$ can be computed by a flood within $L\setminus\{t\}$
+from all vertices of $L$ nonadjacent to $t$.
+In any BFS with L-branch leaf $t$, every vertex of $F$
+must precede $t$. Indeed, if a component of
+$G[L\setminus\{t\}]$ consisting entirely of neighbors of
+$t$ has a vertex after $t$, its first such vertex $z$
+requires a witness $w$ in the same layer, after $t$ and
+before $z$, with $wz$ an edge. Then $w$ is in the same
+component of $G[L\setminus\{t\}]$, contrary to the choice
+of $z$. The root is earlier than $t$ and all higher-layer
+vertices are later than $z$, so no witness outside the layer
+can help. Conversely, if all of $S$ is placed after $t$,
+each of its components can be ordered starting at a
+nonneighbor of $t$ and following connected search within
+the component. Then every vertex of $S$ adjacent to $t$
+has an earlier neighbor in $S$, so $t$ has no L-tree child
+within that component.
+
+We use the following partition of the second layer, defined
+solely from $S$:
+\[
+ B=\{y\in U:t\in P(y),\ P(y)\cap S=\varnothing\},
+ \qquad A=U\setminus B.
+\]
+We call vertices of $B$ bad and those of $A$ safe.
+In a BFS having first layer of the form $F,t,S$, a safe
+vertex is either not adjacent to $t$ or has a predecessor
+in $S$ (after $t$), so cannot have $t$ as its L-tree
+parent. A bad vertex has $t$ as its last first-layer
+neighbor; it needs a neighbor earlier in the second layer
+in order not to have parent $t$.
+
+\begin{lemma}\label{normalize}
+If there exists a BFS rooted at $r$ with L-branch leaf $t$,
+then there is one whose first-layer order consists of all
+of $F$, then $t$, then all of $S$.
+\end{lemma}
+\begin{proof}
+Let $\sigma$ be a feasible old BFS rooted at $r$.
+All vertices of $F$ precede $t$ as shown above, but some
+of $S$ may precede $t$ as well. Choose a new first-layer
+order consisting of $F$ in its old relative order, then
+$t$, then $S$ in the component traversals just described.
+This guarantees that $t$ has no child in $L$.
+
+Fix a bad vertex $y\in B$. Its predecessor set is contained
+in $F\cup\{t\}$ and includes $t$. Thus $t$ was also its
+last first-layer neighbor in $\sigma$, and by feasibility
+there was a neighbor $z\in U$ earlier than $y$ in $\sigma$.
+The first predecessor of $y$ is unchanged in the new
+order because all its predecessors are in $F\cup\{t\}$
+whose relative order has been preserved.
+
+If $P(z)$ does not meet $S$, its first predecessor has
+likewise not changed, so its group is no later than
+that of $y$ in the new order. If instead $P(z)$ meets
+$S$, then $z$ is safe. Since $z,y\in U$ are adjacent,
+their predecessor sets are nested by Lemma~\ref{shadow};
+$P(y)$ avoids $S$, so necessarily $P(y)\subseteq P(z)$.
+This implies that the new first predecessor of $z$ is
+no later than the new first predecessor of $y$.
+
+Now order $U$ by discovery groups for the new first-layer
+order. Within each group, put the safe vertices first,
+in arbitrary order, then the bad vertices in their old
+relative order from $\sigma$. For every bad vertex $y$,
+the old witness $z$ just considered is either in an earlier
+group, or is safe in the same group, or remains bad in
+the same group and earlier by old relative order. In
+all cases it precedes $y$ and is adjacent to it. This
+supplies the required witness in $U$, after $t$. Safe
+vertices cannot be children of $t$ irrespective of the
+order. Extend to deeper layers arbitrarily. No such
+vertex is adjacent to $t$, and this proves the desired
+normalized BFS.
+\end{proof}
+
+This lemma is important because moving first-layer vertices
+past $t$ can change second-layer discovery groups. The
+nesting argument handles those changes explicitly.
+
+\section{Greedy ordering and reconstruction}
+
+It remains to decide whether there is an order of the
+vertices of $F$ preceding $t$ that admits compatible
+second-layer discovery groups. The order of $S$ will be
+chosen to avoid children in $L$ as before; no bad vertex
+has a predecessor in $S$.
+
+Let $H\subseteq U$ be the set of already discovered
+and placed second-layer vertices for the currently chosen
+first-layer prefix. For a possible next first-layer
+vertex $p$, its discovery group is
+\[
+ D_p=N_G(p)\cap(U\setminus H).
+\]
+Call a vertex in $D_p$ a seed if it is safe or it has
+a neighbor in $H$. The group is \emph{valid} if every
+vertex of $D_p$ belongs to a connected component of
+$G[D_p]$ containing at least one seed. An empty group is
+valid. This condition is exactly feasibility of the
+within-group order for avoiding L-tree children of $t$.
+For necessity, a component with no seed consists entirely
+of bad vertices and has no neighbor in $H$; its first
+vertex has no preceding second-layer neighbor and is a
+child of $t$. For sufficiency, order the seeds first
+and then visit each remaining vertex by a traversal
+starting from the seeds so that it has an earlier
+neighbor in its group. Safe vertices need no witness,
+and every bad seed or subsequent bad vertex has a
+neighbor earlier in $U$, as required.
+
+The algorithm at root $r$ is:
+\begin{enumerate}
+\item Compute $L,U,S,F,A,B$, and initialize $H=\varnothing$.
+\item While there are unprocessed vertices of $F$, find
+any one $p$ with a valid group $D_p$. If there is none,
+reject this root. Otherwise append $p$ to the first-layer
+order, append a valid ordering of $D_p$ to the second-layer
+order, and update $H\leftarrow H\cup D_p$.
+\item After $F$ is exhausted, test and append the group of
+$t$ in the same way, rejecting if invalid.
+\item Append $S$, in component traversals starting from
+nonneighbors of $t$; append the corresponding second-layer
+groups in any order within each group. Since every vertex
+first discovered through a parent in $S$ is safe, these
+groups need no further checks. Complete the BFS in later
+layers by arbitrary queue-respecting orders.
+\end{enumerate}
+
+\begin{lemma}\label{greedy}
+For the fixed adjacent root $r$, the algorithm accepts
+if and only if a BFS rooted at $r$ with L-branch leaf $t$
+exists.
+\end{lemma}
+\begin{proof}
+If the algorithm accepts, its two layer orders are by
+construction BFS-compatible. By the choice of suffix
+traversals and valid second-layer groups, $t$ has no child
+in either layer; all other layers contain no neighbor
+of $t$. Hence it gives a valid L-branch leaf ordering.
+
+For the converse, by Lemma~\ref{normalize} it suffices to
+start with a feasible ordering of the first layer of the
+form $F,t,S$. Suppose there is a feasible completion
+after the current algorithmic prefix. The next parent
+in $F$ of that completion has a valid discovery group,
+so at least one eligible parent exists. We claim that
+choosing \emph{any} eligible parent $p$ preserves the
+existence of a feasible completion.
+
+In such a feasible completion, move $p$ to the beginning
+of the remaining $F$ order, leaving all other parents
+in their original relative order. Give $p$ its newly
+discovered group $D_p$ ordered by the validity test.
+This group may take some vertices from groups that
+originally preceded $p$. For each of those earlier
+groups, keep the old within-group ordering of the vertices
+that have not been taken. Every earlier witness of any
+such remaining bad vertex either is taken into $D_p$
+and now precedes the entire group, or stays in the
+remaining old order and still precedes that bad vertex.
+A witness that was already in $H$ also remains earlier.
+Consequently these remaining groups are valid. For the
+groups after the old position of $p$, the set of previously
+processed parents is the same as before, so discovery
+groups are unchanged as sets. Earlier witnesses remain
+earlier there as well, since the change only moves some
+previously discovered vertices to the front of the
+completion. This argument also applies to the group
+of $t$ and the later groups of $S$. We have constructed
+a feasible completion beginning with the chosen group.
+The same reasoning works if that group is empty.
+
+Inductively arbitrary eligible choices cannot destroy
+the existence of a feasible completion. Hence the
+algorithm cannot reject at an $F$ step where a feasible
+completion exists. Once these vertices have been processed,
+the group of $t$ must be valid in a feasible completion,
+so the algorithm does not reject there either. All remaining
+groups have only safe vertices, and the prescribed traversal
+of $S$ is possible by its definition. This proves the
+converse.
+\end{proof}
+
+\section{Running time and scope}
+
+For a one-vertex graph there can be no branch leaf.
+Otherwise test the algorithm for every neighbor $r$ of $t$
+and accept if at least one succeeds. Lemmas~\ref{reroot}
+and~\ref{greedy} establish correctness and return a BFS
+ordering on acceptance.
+
+Using an adjacency matrix, computing $L,U,S,F,A,B$ for
+a single root takes $O(n^2)$ elementary operations.
+Each group test constructs $D_p$, checks seed membership,
+and runs a flood within the induced group; this also takes
+$O(n^2)$ operations and yields a valid ordering on success.
+There are at most $n$ greedy iterations, each testing at
+most $n$ remaining parent vertices. Thus a direct
+implementation costs $O(n^4)$ per root and $O(n^5)$ over
+all roots. Reconstruction, including extending to deeper
+layers by BFS, fits within this bound. This proves
+Theorem~\ref{main}. The matrix and working vertex sets
+require only polynomial storage. No attempt is made here
+to optimize the exponent.
+
+The theorem concerns a prescribed nonroot leaf in the
+last-in tree of an ordinary BFS on chordal graphs.
+It does not assert tractability on general graphs, does
+not extend to lexicographic variants, and is not an
+algorithm for maximum or minimum leaf counts. The
+conclusion of Beisegel et al.~\cite[Section~5]{many}
+explicitly confines that work to first-in trees and mentions
+a separate article in preparation on the analogous
+last-in tree optimization problems. The content of that
+unpublished work is not assumed here.
+
+\paragraph{AI contribution and review.}
+The mathematical development and manuscript preparation used
+Asri (OpenAI GPT-6.2 Astra Ultra) under the author's direction.
+Independent AI agents checked the proof and performed separate
+finite diagnostics against literal BFS orderings; OpenAI
+Codex assisted with release preparation. The companion scripts
+are finite mathematical checks rather than production
+software or a proof of asymptotic running time. No human peer
+review or formal proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{scheffler}
+R.~Scheffler,
+\emph{On the leaves of graph search trees},
+Ars Mathematica Contemporanea \textbf{26}(1) (2026), P1.08.
+Published online 30 November 2025.
+\href{https://doi.org/10.26493/1855-3974.3238.2a8}{doi:10.26493/1855-3974.3238.2a8}.
+
+\bibitem{early}
+R.~Scheffler,
+\emph{Graph Search Trees and Their Leaves},
+WG 2023, Lecture Notes in Computer Science \textbf{14093},
+462--476.
+Extended preprint
+\href{https://arxiv.org/abs/2307.07279v1}{arXiv:2307.07279v1},
+14 July 2023.
+
+\bibitem{many}
+J.~Beisegel, E.~K\"ohler, R.~Scheffler, and M.~Strehler,
+\emph{Breadth-First Search Trees with Many or Few Leaves},
+\href{https://arxiv.org/abs/2604.00691v1}{arXiv:2604.00691v1},
+1 April 2026.
+\end{thebibliography}
+\end{document}

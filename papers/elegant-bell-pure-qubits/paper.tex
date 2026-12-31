@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The sharp elegant Bell bound for a prescribed pure two-qubit state}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a single pure two-qubit state of concurrence $C$, the unrestricted elegant Bell optimum over arbitrary binary POVMs is $6$ when $C^2\leq 1/2$ and $12C^2/\sqrt{4C^2-1}$ otherwise. The result gives the exact threshold $C>1/\sqrt2$ and corrects a state-dependent upper bound in Hu et al., EPJ Quantum Technology \textbf{12}, 19 (2025). The proof is global, based on a four-point variance bound for square roots and a Gram-matrix constraint. It does not impose orthogonality or nondegeneracy of the measurements. The same geometry determines the projective optimum for correlation matrices with two equal smaller singular values.
+\end{abstract}
+
+\section{Statement and attaining measurements}
+Let $E$ be the $4\times3$ matrix with rows $(+++),(+--),(-+-),(--+)$, where $\pm$ denotes $\pm1$. The elegant Bell score is
+\[
+ S=\sum_{j=1}^4\sum_{i=1}^3 E_{ji}\langle A_i\otimes B_j\rangle.
+\]
+The local bound is $6$, and the known state-independent quantum bound is $4\sqrt3$ \cite{gisin,acin,andersson}. The normalization is that of Eq.~(17) in Gisin's original account \cite{gisin}.
+\begin{theorem}
+For the fixed state $\cos\theta\,|00\rangle+\sin\theta\,|11\rangle$, $0\leq\theta\leq\pi/4$, let $x=C^2=\sin^2(2\theta)$. The maximum of $|S|$ over all binary POVMs on this state (without extra shared entanglement or conditioning) is
+\begin{equation}\label{eq:F}
+ F(x)=\begin{cases}
+ 6,&0\leq x\leq1/2,\\
+ \dfrac{12x}{\sqrt{4x-1}},&1/2<x\leq1.
+ \end{cases}
+\end{equation}
+The same value is achievable by nondegenerate projective measurements. Violation occurs exactly when $\theta>\pi/8$.
+\end{theorem}
+A binary POVM is represented by a Hermitian contraction of the corresponding qubit. We first use nontrivial Alice involutions $A_i=a_i\cdot\sigma$, with $\norm{a_i}=1$. In Schmidt coordinates $T=\operatorname{diag}(C,-C,1)$ is the correlation matrix. For $v_j=\sum_i E_{ji}a_i$, optimizing $B_j$ over traceless involutions gives $\norm{T^{\mathsf T}v_j}$ by alignment. The other extreme observables $\pm I$ yield at most $\sqrt{1-x}|(v_j)_z|\leq\norm{T^{\mathsf T}v_j}$. Thus the optimum over Bob is $\sum_j\norm{T^{\mathsf T}v_j}$. Negating all Bob observables handles the absolute value. Individual Alice sign changes permute the four norms because the rows of $E$ represent all antipodal sign pairs.
+
+For the lower bound choose three equatorial unit vectors $e_i$ with $\sum_i e_i=0$ and take $a_i=t\hat z+\sqrt{1-t^2}e_i$. With Bob aligned as above, the score is
+\[
+ 3t+3\sqrt{t^2+4x(1-t^2)}.
+\]
+Set $t=1$ for $x\leq1/2$ and $t=1/\sqrt{4x-1}$ otherwise. This gives \eqref{eq:F}. At $x=1$ the triple becomes orthonormal.
+
+\section{A four-point variance bound}
+\begin{lemma}\label{lem:variance}
+If four nonnegative numbers $w_j$ have mean $\tau$ and $\sum_j(w_j-\tau)^2=16R^2$, then
+\begin{equation}\label{eq:H}
+ \sum_j\sqrt{w_j}\leq H_\tau(R)
+ :=\sqrt{\tau+2\sqrt3 R}+3\sqrt{\tau-2R/\sqrt3}.
+\end{equation}
+At fixed $\tau>0$, $H_\tau(R)$ is strictly decreasing for positive $R$ in its domain.
+\end{lemma}
+\begin{proof}
+Cauchy gives $w_j\leq b:=\tau+2\sqrt3R$, by centering the numbers and using that the other three centered values sum to the negative of the chosen one. Nonnegativity gives $\sum w_j^2\leq(\sum w_j)^2$, hence $a:=\tau-2R/\sqrt3\geq0$. The numbers $(b,a,a,a)$ have the same first two moments as the $w_j$. If $R=0$, all entries are equal. If $a=0$, the preceding square-sum inequality is tight, forcing at most one nonzero entry. Otherwise put $A=\sqrt a$, $B=\sqrt b$ and define
+\[
+ P(y)=A+\frac{y-A^2}{2A}-\frac{(y-A^2)^2}{2A(A+B)^2}.
+\]
+This quadratic majorizes the square root on $[0,b]$: for $0\leq t\leq B$,
+\[
+ P(t^2)-t=\frac{(t-A)^2(B-t)(B+t+2A)}{2A(A+B)^2}\geq0.
+\]
+Summing uses only the first two moments, so $\sum_j P(w_j)=P(b)+3P(a)=\sqrt b+3\sqrt a$. The derivative of $H_\tau$ is $\sqrt3(1/\sqrt b-1/\sqrt a)<0$ in the positive interior; endpoints follow by continuity. In the nondegenerate case equality requires exactly one $b$ and three $a$.
+\end{proof}
+
+\section{The global upper bound}
+Let $A$ have columns $a_i$, $G=A^{\mathsf T}A$, $z=(a_{1,z},a_{2,z},a_{3,z})^{\mathsf T}$ and
+\[
+ Q=A^{\mathsf T}TT^{\mathsf T}A=xG+(1-x)zz^{\mathsf T}\succeq zz^{\mathsf T}.
+\]
+Put $p=\norm z^2\in[0,3]$, $\tau=\tr Q=3x+(1-x)p$ and $R^2=\sum_{i<k}Q_{ik}^2$. The four squared norms $w_j=E_jQ E_j^{\mathsf T}$ have exactly the moments in Lemma~\ref{lem:variance}: the three columns $E_{ji}E_{jk}$ for $i<k$ are pairwise orthogonal, each of squared norm four, and each summing to zero. Thus $S\leq H_\tau(R)$.
+
+Assume $1/2\leq x<1$ for now. If $p>1$, let
+\[
+ u=p^2-\sum_i z_i^4=2\sum_{i<k}z_i^2z_k^2,\qquad 0<u\leq 2p^2/3.
+\]
+The lower bound holds because $p>1$ and each $z_i^2\leq1$; the upper is Cauchy. Since $z^{\mathsf T}Qz\geq p^2$ and $Q_{ii}=x+(1-x)z_i^2$,
+\[
+ 2\sum_{i<k}Q_{ik}z_i z_k\geq (1-x)u+xp(p-1)>0.
+\]
+Cauchy therefore gives the key inequality
+\begin{equation}\label{eq:Gram}
+ R^2\geq\frac{[(1-x)u+xp(p-1)]^2}{2u}.
+\end{equation}
+
+\subsection{High axial mass}
+Define $p_*={3x}/{(5x-2)}\in(1,3]$. When $p\geq p_*$, the right side of \eqref{eq:Gram} is nonincreasing in $u$ up to $2p^2/3$, as its derivative has the sign of $[(1-x)u]^2-[xp(p-1)]^2$ and $(1-x)2p^2/3\leq xp(p-1)$. Substituting that endpoint gives
+\[
+ R^2\geq\frac{((2+x)p-3x)^2}{12}.
+\]
+Here $(2+x)p-3x>0$. By \eqref{eq:H},
+\begin{equation}\label{eq:h}
+ S\leq h(p):=\sqrt{3p}+3\sqrt{4x+(1-4x)p/3}.
+\end{equation}
+This is the trine score at $t=\sqrt{p/3}$. Its maximum on $[0,3]$ is $F(x)$, uniquely at $p_0=3/(4x-1)$ (derivative zero there and strict concavity). At $x=1/2$ the maximum is the endpoint $p_0=3$. Moreover $p_*\leq p_0$, strictly for $1/2<x<1$, because $5x-2-x(4x-1)=2(1-x)(2x-1)\geq0$.
+
+\subsection{Low axial mass}
+For $p\leq1$ Jensen gives $S\leq4\sqrt{1+2x}<F(x)$, using
+\[
+ F(x)^2-16(1+2x)=\frac{16(1-x)^2}{4x-1}>0.
+\]
+For $1\leq p\leq p_*$, AM--GM in \eqref{eq:Gram} gives $R^2\geq2x(1-x)p(p-1)$ (trivial at $p=1$). Write
+\[
+ d=\sqrt{\tfrac83x(1-x)p(p-1)},\qquad
+ S\leq f(p):=\sqrt{\tau+3d}+3\sqrt{\tau-d}.
+\]
+We prove $f$ is increasing up to $p_*$. The ratio $d/\tau$ increases: on $p>1$, $d'/d=(2p-1)/(2p(p-1))$ and $\tau'=1-x$. At $p_*$,
+\[
+ d_*=\frac{4x(1-x)}{5x-2},\quad
+ \tau_*=\frac{3x(4x-1)}{5x-2},\quad d_*/\tau_*\leq2/3.
+\]
+Thus both radicals in $f$ are strictly positive. Setting $a=\sqrt{\tau-d}$ and $b=\sqrt{\tau+3d}$, differentiation gives the sign of $f'$ as the sign of
+\[
+ \tau'(a+3b)-3d'(b-a).
+\]
+Multiply by $(a+b)/4>0$ and divide by $1-x$; since $3dd'=4x(1-x)(2p-1)$, the sign is that of
+\[
+ L(p)=\tau+2d+\sqrt{(\tau+3d)(\tau-d)}-4x(2p-1).
+\]
+The function $g(\tau,d)=\tau+2d+\sqrt{(\tau+3d)(\tau-d)}$ is concave on $\tau>0$, $0\leq d\leq2\tau/3$, by concavity of the geometric mean. It increases with $d$ there: its $d$ derivative is $2+(\tau-3d)/\sqrt{(\tau+3d)(\tau-d)}\geq1$ (for $d\geq\tau/3$ use $\sqrt{(\tau+3d)(\tau-d)}\geq\tau$, and otherwise the second term is nonnegative). Since $d(p)$ is concave and $\tau(p)$ affine, concavity and this monotonicity imply $L$ is concave on $[1,p_*]$. At the endpoints $L(1)=2$. Also at $p_*$,
+\[
+ d_* = ((2+x)p_*-3x)/3,\qquad d'(p_*)=(2+x)/3.
+\]
+Hence $f(p_*)=h(p_*)$ and $f'(p_*)=h'(p_*)\geq0$ as $p_*\leq p_0$, whence $L(p_*)\geq0$. Concavity implies $L(p)>0$ for $1\leq p<p_*$. Consequently $S\leq f(p_*)=h(p_*)\leq F(x)$. This completes the entire domain, including the boundary $x=1/2$.
+
+For $0\leq x<1/2$, each fixed-vector norm $\sqrt{x\norm{(v_j)_\perp}^2+(v_j)_z^2}$ is nondecreasing in $x$, so the bound $6$ at $x=1/2$ applies. For $x=1$ Jensen gives $4\sqrt3$, with equality exactly for an orthonormal Alice triple. No step requires nonsingular $A$ or nonzero column norms.
+
+\section{Deterministic measurements, equality}
+The extreme points of the qubit Hermitian contractions are $\pm I$ and the traceless involutions; spectral decomposition supplies convex combinations. Separate linearity reduces the maximum to such choices. The proof already allows all Bob contractions if Alice is traceless. If exactly one Alice observable is trivial, relabel signs and inputs so it is $I$ and the four column operators are $I\pm A_2\pm A_3$ (multiplying column operators by signs is compensated on Bob). For any Hermitian $X$ and contraction $B$,
+\[
+ \langle X\otimes B\rangle\leq\langle |X|\otimes I\rangle
+\]
+since the operator difference is $X_+\otimes(I-B)+X_-\otimes(I+B)\succeq0$. Pairing the four columns and using
+$|I+v\cdot\sigma|+|I-v\cdot\sigma|=2\max(1,\norm v)I$ gives
+\[
+ S\leq2\big[\max(1,\norm{a_2+a_3})+\max(1,\norm{a_2-a_3})\big]\leq6.
+\]
+Indeed the two squared norms sum to four. When both norms exceed one, Cauchy gives $4\sqrt2<6$; otherwise their maxima sum to at most three. With at least two trivial Alice choices all her observables commute and joint spectral measurement yields a local model. This proves \eqref{eq:F} also for arbitrary binary POVMs.
+
+\paragraph{Equality above the threshold.}
+For $1/2<x<1$, strictness in the low-$p$ regimes and the unique maximum of \eqref{eq:h} force $p=p_0>p_*$. Equality in \eqref{eq:Gram} then requires $u=2p^2/3$, hence $z_i^2=p/3$. Equality in $z^{\mathsf T}Qz\geq p^2$ also requires $(G-zz^{\mathsf T})z=0$. After individual outcome sign changes all $z_i>0$ equal, and the equatorial components of the $a_i$ are equal-length vectors with sum zero, namely the trine. Therefore, up to input/output relabeling and equatorial orthogonal transformations, the displayed family is the unique optimum. All four column vectors are nonzero and the full-Schmidt-rank conditional operator $D(v_j\cdot\sigma)^{\mathsf T}D$ (where $D=\operatorname{diag}(\cos\theta,\sin\theta)$) is invertible indefinite, so Bob's optimum is uniquely its sign, the indicated rank-one direction. A nonextreme Alice contraction has spectral decomposition with positive weight at $\pm I$, hence cannot maximize above 6. At $x=1$, the Alice basis is arbitrary orthonormal and Bob is the corresponding tetrahedron.
+\paragraph{Equality at or below threshold.}
+For $0<x\leq1/2$, the traceless proof forces $p=3$ at score 6 (monotonicity reduces $x<1/2$ to $1/2$). All Alice vectors are axial. In the one-trivial branch, equality of the pair bound requires $a_2=\pm a_3$. The operator $I+2a_2\cdot\sigma$ then has opposite-sign eigenvalues, and equality of the $|X|$ bound requires Bob to distinguish the two Schmidt-transformed eigenvectors $D\overline{|a_{2,+}\rangle}$ and $D\overline{|a_{2,-}\rangle}$ perfectly: they must be orthogonal. Since $D^2$ is nonscalar, this holds only for axial $a_2$. With exactly two trivial Alice choices the optimized score is $4+2\norm{T^{\mathsf T}a}\leq6$, also tight only for axial $a$. Hence every maximizing extreme Alice tuple is diagonal in Schmidt coordinates; a convex decomposition shows the same for any maximizing tuple. The correlation score then averages the two scalar branch scores. For scalars $u_i\in[-1,1]$ the optimal branch score is
+\[
+ \sum_j|\textstyle\sum_i E_{ji}u_i|=\max(4\max_i|u_i|,2\sum_i|u_i|).
+\]
+This follows by sorting magnitudes and splitting according to whether the largest exceeds their other two's sum. Equality at 6 forces each $|u_i|=1$, and the Bob scalar values equal the signs of the nonzero column sums. For $x>0$ both Schmidt weights are positive: all maximizing observables are diagonal involutions with branchwise optimal deterministic assignments. For $x=0$ only the occupied branch is constrained in this way. Global sign reversal handles negative scores.
+
+\section{Consequences and scope}
+Let the singular values of any real $3\times3$ correlation matrix satisfy $s_1\geq s_2\geq s_3\geq0$. The proof uses only $TT^{\mathsf T}$; PSD domination in a singular basis establishes the following bounds for the traceless-projector optimum $Q_T$ (for $s_1>0$):
+\[
+ \max\left(4\sqrt{s_1^2+s_2^2+s_3^2},\ s_1F(s_3^2/s_1^2)\right)
+ \leq Q_T\leq s_1F(s_2^2/s_1^2).
+\]
+The orthonormal Alice triple supplies the Frobenius lower bound. If $s_2=s_3$, these imply exact $Q_T=s_1 F(s_2^2/s_1^2)$; if $s_1=0$ the projective value is zero. If the three-setting marginal Bloch vector $r$ satisfies $TT^{\mathsf T}\succeq rr^{\mathsf T}$, deterministic Bob choices cannot help for traceless Alice. Together with the deterministic Alice bound above, the arbitrary-POVM optimum for this axial singular-value family is $\max(6,Q_T)$. This includes Bell-diagonal states, whose marginal vanishes. No general exact formula for three unequal singular values is asserted.
+
+Theorem Eq.~(6) and Example~2, Eq.~(26), in Hu et al.~\cite{hu} claim the unrestricted upper bound $4\sqrt{1+2x}$ for pure states. It is the value of an orthonormal Alice triple but strictly below \eqref{eq:F} for every $x<1$. For example, $C=3/4$ gives $S=27/(2\sqrt5)>6>\sqrt{34}$. The first inequality of their Eq.~(9) incorrectly assigns different singular values to unconstrained bilinear forms; in particular, the state-dependent violation threshold differs from the one in Example~2. Their bound would rule out violation throughout $1/2<x\leq5/8$, whereas Theorem~1 establishes violation there. This theorem also contradicts the exactness assertion for $m=1,n=3$ Bell-diagonal states in Bhowmick et al.~\cite{bh}: the mixture $\rho=(1+C)|\Phi^+\rangle\langle\Phi^+|/2+(1-C)|\Phi^-\rangle\langle\Phi^-|/2$ has the identical correlation matrix. Their accessible arXiv v1 Corollary 1, Eq.~(19), and Section IV.1 following Eq.~(22) make the relevant formula explicit (the three-setting and four-setting parties are exchanged). Saturating a Cauchy prefactor on a restricted set of measurements does not justify restricting the optimization of the entire Bell expression to that set. We do not rely on the inconsistent numerical threshold printed in their Corollary 3. This does not refute their sufficient criterion or establish any new result for arbitrary $n,m$. The state-independent quantum bound and its 2017 maximal-violation characterization~\cite{acin,andersson} are unaffected. A tilted or marginal-weighted elegant expression is a different optimization problem. No downstream protocols or operational applications are analyzed.
+
+\section*{AI contribution and verification disclosure}
+This mathematical result and manuscript were developed with Asri (OpenAI GPT-6.2 Astra Ultra) under Jaime Nistal's direction, with independent AI mathematical checks and Codex release-preparation assistance. No human peer review or proof-assistant formal verification is claimed. The accompanying finite diagnostics supplement the analytic proof; they do not establish it by computation.
+
+\begin{thebibliography}{9}
+\bibitem{gisin} N. Gisin, \emph{Bell inequalities: many questions, a few answers}, in W. C. Myrvold and J. Christian (eds.), \emph{Quantum Reality, Relativistic Causality, and Closing the Epistemic Circle}, Springer (2009), Appendix B; \href{https://arxiv.org/abs/quant-ph/0702021}{arXiv:quant-ph/0702021}, Eq.~(17).
+\bibitem{acin} A. Ac\'in, S. Pironio, T. V\'ertesi, P. Wittek, \emph{Optimal randomness certification from one entangled bit}, Phys. Rev. A \textbf{93}, 040102(R) (2016), Appendix A; \href{https://arxiv.org/abs/1505.03837v1}{arXiv:1505.03837v1}.
+\bibitem{hu} D.-D. Hu, M.-Y. Li, F.-Z. Guo, Y.-K. Wang, H.-F. Dong, F. Gao, \emph{Tight upper bound of the maximal quantum violation of Gisin's elegant Bell inequality and its application in randomness certification}, EPJ Quantum Technology \textbf{12}, 19 (2025). \href{https://doi.org/10.1140/epjqt/s40507-025-00325-6}{DOI}, \href{https://arxiv.org/abs/2412.06345v2}{arXiv:2412.06345v2}.
+\bibitem{bh} S. Bhowmick, S. Kanjilal, A. K. Pan, S. Sasmal, \emph{Necessary and sufficient state condition for violation of a Bell inequality with multiple measurement settings}, Phys. Rev. A \textbf{110}, 052432 (2024). \href{https://doi.org/10.1103/PhysRevA.110.052432}{DOI}; equation numbering refers to the accessible \href{https://arxiv.org/abs/2408.10350v1}{arXiv:2408.10350v1}, whose journal abstract repeats the relevant claim.
+\bibitem{andersson} O. Andersson, P. Badziag, I. Bengtsson, I. Dumitru, A. Cabello, \emph{Self-testing properties of Gisin's elegant Bell inequality}, Phys. Rev. A \textbf{96}, 032119 (2017), \href{https://arxiv.org/abs/1706.02130}{arXiv:1706.02130}.
+\end{thebibliography}
+\end{document}

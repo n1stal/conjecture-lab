@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\GSD}{\operatorname{GSD}}
+\title{All-size polynomial-depth dualities for seven commuting Pauli lattice Hamiltonians}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Páez-Velasco, Schilling, Scalet, Verstraete and Capel conjectured in their Table I that seven families of commuting Pauli lattice Hamiltonians beyond the two-dimensional toric model admit particular polynomial-depth dualities to simple classical Hamiltonians. We establish the seven dualities analytically for their stated lattice geometries, including the commuting boundary configuration of their rotated surface model and the restriction to actual ground-state degeneracy four for their Haah model. Each conjugacy holds term by term, with arbitrary real coefficients, on the same number of spins. We use binary relation spaces to identify classical targets, and a tree-coordinate change for the three-dimensional toric model. We also show that a purported arithmetic characterization of the degeneracy-four sizes of Haah's model is false: size \(341\) satisfies the printed arithmetic predicate but has degeneracy exceeding four. Our result concerns these particular interaction models, not general classical locality or thermal mixing.
+\end{abstract}
+
+\section{Statement and scope}
+In \cite[Definition 1, Sec.\ 4, Table I]{PSSVC}, two families of Hamiltonians are called polynomial-depth dual when, at each size, one is the conjugate of the other by a circuit of polynomial depth consisting of two-local gates. Their Conjecture 1 states that the dualities in their Table I hold in that sense. The two-dimensional toric row is already proved in \cite[Sec.\ 3 and App.\ B.2]{PSSVC}; the other seven are verified there at finite sizes. Their Appendix C specifies the models and allows arbitrary real coefficients.
+Prior dualities are important: Weinstein, Ortiz and Nussinov \cite[Table I, Eqs.\ (16)--(18)]{WON} derive partition-function and bond-algebraic reductions, explicitly including the two periodic Ising chains for Haah's model at actual degeneracy four. General commuting-Pauli Clifford diagonalization is also standard \cite{AG,PSSVC}. We do not claim these earlier results anew. The contribution here is a uniform analytic proof of the particular simple classical interaction structures in Table I by termwise polynomial-depth conjugacy.
+
+\begin{theorem}\label{main}
+For the seven models in Table I of \cite{PSSVC} listed below, there is a Clifford unitary on the original spin space that maps each indexed interaction to a positive classical \(Z\)-monomial of the indicated form. In particular it conjugates the Hamiltonians for every choice of real interaction coefficients. The circuit uses \(O(n^2)\) one- and two-spin gates with arbitrary connectivity, where \(n\) is the original number of spins, and therefore has polynomial depth. Unused classical spins are retained as identity factors.
+
+\medskip
+\begin{tabular}{@{}p{0.39\linewidth}p{0.55\linewidth}@{}}
+\toprule
+Model and boundary condition & Classical target\\
+\midrule
+Rotated surface, open, commuting Fig.\ 23 convention & Single-spin fields, one unused spin\\
+Honeycomb color, periodic & Single-spin fields or two independent lasso Ising chains\\
+Haah, periodic, actual unit-coupling \(\GSD=4\) & Two independent Ising chains\\
+Three-dimensional toric, periodic & An Ising chain and a disjoint bounded-degree local classical model\\
+X-cube, cylindrical & \(L\) independent Ising chains and \(L-1\) independent one-dimensional nearest-neighbor systems\\
+Subsystem toric, stabilizers only, periodic & Two independent Ising chains\\
+Subsystem toric, commuting checks only, periodic & \(L^3\) independent three-spin Ising chains\\
+\bottomrule
+\end{tabular}
+
+\medskip
+The rotated boundary convention and the Haah size restriction are essential; see Sections \ref{surface} and \ref{arithmetic}. Cubic periodic models are understood with distinct edge cells even at \(L=2\), and the checkerboard models require even \(L\).
+\end{theorem}
+
+We give all proofs on the explicit lattices below. We do not assume that the particular elimination order of \cite[Algorithm 1]{PSSVC} produces any specified tableau. Nor do we prove a stronger identification of the three-dimensional toric residual model with an ordinary three-dimensional Ising model, or a new mixing-time bound.
+
+\section{Binary relation spaces}
+For \(a,b\in\F^n\) write \(X(a)=\bigotimes_{i=1}^n X_i^{a_i}\) and \(Z(b)=\bigotimes_{i=1}^n Z_i^{b_i}\), with \(X_i,Z_i\) the standard Pauli operators on spin \(i\). A family of pure-\(X\) and pure-\(Z\) terms commutes if all cross-dot-products vanish in \(\F\). A relation is a binary vector of term coefficients whose selected product is the identity.
+
+\begin{lemma}\label{relation}
+Suppose an indexed family of positive commuting pure-\(X\) and pure-\(Z\) terms on \(n\) spins and an indexed family of positive \(Z\)-monomials on \(n\) spins have identical binary relation spaces. Then a Clifford conjugation maps the first family to the second, index by index, using \(O(n^2)\) gates.
+\end{lemma}
+\begin{proof}
+Let \(U\) span the \(X\)-supports and \(V\) the \(Z\)-supports, so \(V\subset U^\perp\). Choose a basis whose first \(\dim U\) vectors span \(U\), and let \(M\in\operatorname{GL}(n,\F)\) send it to the standard basis. The computational-basis permutation \(\lvert z\rangle\mapsto\lvert Mz\rangle\) sends \(X(a)\) to \(X(Ma)\) and \(Z(b)\) to \(Z(M^{-T}b)\), both positively. Hence the transformed \(X\) terms occupy the first \(\dim U\) coordinates and the transformed \(Z\) terms occupy the rest. Hadamards on the former make all terms positive \(Z\)-monomials.
+
+Let \(r_i,s_i\) be the supports of these diagonal terms and the target terms. Equality of relation spaces states that \(\sum_i c_i r_i=0\) holds exactly when \(\sum_i c_i s_i=0\). Thus the assignment \(\sum_i c_i r_i\mapsto\sum_i c_i s_i\) is a well-defined linear isomorphism of their spans. Extend it to an invertible linear map \(N\) on \(\F^n\). The computational-basis permutation for \(N^{-T}\) implements the desired \(Z\)-support map. Both basis permutations can be realized using \(O(n^2)\) CNOT and SWAP gates by binary Gaussian elimination; the Hadamards add \(O(n)\) gates. The sign of each original interaction is preserved. No additional spins are needed.
+\end{proof}
+The relation space of the original family is the direct sum of its pure-\(X\) and pure-\(Z\) relation spaces. Indeed, the product of selected terms can be grouped into \(X(a)Z(b)\) without a sign, and this equals identity exactly when \(a=b=0\). In particular no selected product equals minus identity. All relations below are therefore computed separately for the two types.
+
+For \(m\geq2\) indexed terms with only the relation given by their full product, use the following canonical \(Z\)-supports on \(m-1\) spins:
+\[
+ e_1,\ e_1+e_2,\ \ldots,\ e_{m-2}+e_{m-1},\ e_{m-1}.
+ \tag{1}\label{chain}
+\]
+For \(m=2\) these are two copies of \(e_1\). These supports have precisely the full-product relation, since the first \(m-1\) rows form a basis and their sum is the last row. They represent an Ising chain with fields at both ends. The \(m=1\) analogue is a single identity term on no active spin. Independent relations supported on different families can be realized in separate spin blocks. If a hardware geometry requires adjacent gates on a connected line, a two-spin gate can additionally be routed with \(O(n)\) swaps, still giving polynomial depth.
+
+\section{Rotated surface model}\label{surface}
+Let \(L\geq1\), put spins at vertices of \(\{0,\ldots,L\}^2\), and use full elementary square terms \(X\) on squares with even lower-left coordinate sum and \(Z\) on squares with odd sum. A vertical boundary edge carries an \(X\) half-check if its exterior square has even parity; a horizontal boundary edge carries a \(Z\) half-check if its exterior square has odd parity. Here exterior square coordinates are \(i=-1,L\) or \(j=-1,L\), respectively. This is the commuting pattern in \cite[Fig.\ 23]{PSSVC} (up to lattice symmetries). Half-checks act on the two endpoints of their edge.
+
+Opposite-type full squares intersect in zero or two vertices. A boundary half-check can share vertices with an opposite-type square only at its adjacent interior square, where it shares both vertices. The parities of the two incident exterior squares at a corner agree, so chosen opposite-type half-checks cannot meet at just that corner. Thus all terms commute.
+
+For \(L\geq2\), consider a pure-\(X\) relation. The diagonal-neighbor graph of even squares inside the \(L\times L\) array is connected. Within a row, any consecutive same-parity squares two columns apart are connected by a two-step diagonal path through an adjacent row; between any two adjacent rows there is a diagonal connection, since \(L\geq2\). At the common vertex of two diagonal-neighbor full squares exactly two \(X\) squares occur, so their relation coefficients agree. This forces a constant coefficient over all full even squares. The graph reaches the top row, and an endpoint of its top edge in the interior of the top side belongs to exactly one \(X\) check. Its relation equation forces the constant to vanish. Each vertical half-check then has coefficient zero from either endpoint, because distinct \(X\) half-checks cannot share an endpoint. By exchanging the two types and using a left-side interior vertex, the same argument applies to \(Z\). For \(L=1\), there is one full \(X\) square and two horizontal \(Z\) half-checks with disjoint supports, so independence is immediate.
+
+There are \(L^2\) full checks and exactly \(2L\) half-checks: for even \(L\) each of the four sides contributes \(L/2\); for odd \(L=2k+1\) the two vertical sides contribute \(k\) each and the two horizontal sides \(k+1\) each. Thus the independent indexed terms number \((L+1)^2-1\). Lemma \ref{relation} sends them to different single-spin fields, leaving one unused spin.
+
+\begin{remark}[Printed boundary wording]
+Appendix C.4 of \cite{PSSVC} assigns the boundary edge the color of its \emph{interior} square in prose, which is not the Fig.\ 23 pattern. Taken literally, the former would fail to commute: for \(L=3\), an \(X\) vertical half-check placed on the edge of the even square with lower-left corner \((0,0)\) shares the single vertex \((0,1)\) with the odd square \((0,1)\). With just these two terms at unit coupling, their anticommutation makes the squared Hamiltonian \(2I\); two distinct unit-weight classical fields instead have energy set \(\{-2,0,2\}\). The theorem uses the commuting, opposite-color configuration exhibited in the figure.
+\end{remark}
+
+\section{Honeycomb color model}
+Write \(N=2(L+1)\), \(L\geq0\), for the number of honeycombs in each periodic direction of \cite[App.\ C.3 and Fig.\ 20]{PSSVC}. Index the faces by the triangular dual lattice with horizontal and diagonal generators, in coordinates \((i,j)\in\Z^2\), modulo periods \((N,0)\) and \((-N/2,N)\). The rectangular periodic boundary in Fig.\ 20 gives the second period through the horizontal displacement \(N/2\) of \(N\) diagonal steps.
+
+Each of the \(2N^2\) original vertices is the site associated to an elementary triangle of faces, of either form
+\[
+ ((i,j),(i+1,j),(i,j+1)),\quad
+ ((i+1,j+1),(i+1,j),(i,j+1)).
+\]
+Triangles are indexed cells in this quotient. Every face has one \(X\) and one \(Z\) term acting on its six incident vertices. The same-face overlap is even, and each edge in the triangular quotient contributing to an overlap is contained in two triangles, so cross-type overlaps of distinct faces are also even (including the \(N=2\) quotient with identified parallel edges).
+
+For either type, a relation assigns coefficients \(f(i,j)\) to faces. The vertex equations say that the sum of coefficients on each of the displayed triangles is zero in \(\F\). Adding the two equations with the same \((i,j)\) gives \(f(i,j)=f(i+1,j+1)\). On the universal covering lattice this yields \(f(i,j)=g(i-j)\), and a triangle equation becomes
+\[
+ g(k-1)+g(k)+g(k+1)=0.
+\]
+It follows from consecutive instances that \(g\) is 3-periodic. The period conditions on \(f\) become periods \(N\) and \(-3N/2\) on \(g\). If \(3\nmid N\), the period-\(N\) condition makes \(g\) constant, and the triangle equation forces it to be zero. All \(2N^2\) terms then map to different single-spin fields.
+
+If \(3\mid N\), the relation space for each type has dimension two, with values \(g(0),g(1),g(2)\) summing to zero. The three equal-sized color classes of faces each have \(t=N^2/3\) members. The relations are precisely the indicators of unions of two color classes, together with the zero relation.
+
+To realize this space, put \(r=3t-2\). On one block of \(r\) spins take independent supports \(A_1=e_1\), \(A_i=e_{i-1}+e_i\) for \(2\leq i\leq r\), and two additional supports
+\[
+ P=e_{2t-1}=\sum_{i=1}^{2t-1}A_i,\qquad
+ Q=e_{t-1}+e_r=\sum_{i=t}^{r}A_i.
+\]
+Assign the \(t\) members of the first color class to \(A_1,\ldots,A_{t-1},P\), of the second to \(A_t,\ldots,A_{2t-1}\), and of the third to \(A_{2t},\ldots,A_r,Q\). The two displayed equations give the indicators of the first-plus-second and second-plus-third color classes, and these span the relation space because the \(A_i\) are independent. The supports are a chain, an extra edge from its last spin to the interior spin \(t-1\), and fields at spins \(1\) and \(2t-1\). This is a lasso Ising chain in the sense of Fig.\ 22. Apply Lemma \ref{relation} independently to both types: the result consists of two disjoint lassos and four unused spins. Since \(3\mid N\) is equivalent to \(L\equiv2\pmod3\), both regimes match Table I and Appendix C.3.
+
+\section{Haah's cubic model at degeneracy four}
+Use exactly the periodic cubic model of \cite[App.\ C.5 and Fig.\ 26]{PSSVC}, with \(L^3\) cells, two spins per vertex and one eight-spin \(X\) check and one eight-spin \(Z\) check per cell (periodic incidences counted modulo two). The check supports are the original cubic-model supports, also described in \cite[Eqs.\ (14)--(15)]{WON}. For each type, each spin occurs in four translates of the corresponding check. Hence the product of all \(L^3\) terms of that type is identity.
+
+Let \(r\) be the total number of independent commuting generators. Any independent list \(P_1,\ldots,P_r\) of these operators has no minus-identity product by the pure-type observation following Lemma \ref{relation}. The projection onto their common \(+1\) eigenspace is \(2^{-r}\prod_{i=1}^r(I+P_i)\). Its trace is \(2^{2L^3-r}\), since all nonidentity Pauli monomials have zero trace. The common \(+1\) space is the unit-coupling ground space. Under the actual hypothesis that its dimension is four, \(r=2L^3-2\). Each type has rank at most \(L^3-1\), so each must attain this bound. Their sole independent relations are the two full-product relations proved above. Lemma \ref{relation} and \eqref{chain} give two independent chains of \(L^3-1\) spins and two unused spins.
+
+The reduction to periodic Ising chains at actual \(\GSD=4\) was already established at the bond-algebraic level in \cite[Eq.\ (18)]{WON}. Our result provides the polynomial-depth conjugation and endpoint-field version required here. In particular we make no claim for unrestricted cubic sizes, and the arithmetic predicate printed in Appendix C.5 is addressed separately in Section \ref{arithmetic}.
+
+\section{Three-dimensional toric model}
+Consider the periodic cubic cell complex with vertex set \(V\) and edge set \(E\), \(L\geq2\), preserving parallel edge cells at \(L=2\). Each spin is an edge. A star is the \(X\) toggle of all incident edges; a plaquette is the \(Z\) parity of its four boundary edges. They commute, as the intersection at a vertex of a plaquette consists of zero or two edges.
+
+Choose a spanning tree \(T\) and root \(o\). Given computational-basis edge bits \(z_e\), use instead bits \(p_v\) equal to the sum modulo two along the tree path from \(o\) to \(v\), \(v\ne o\); set \(p_o=0\). For a non-tree edge \(e=uv\), set \(q_e=z_e+p_u+p_v\), and write \(q_e=0\) on tree edges. The linear map to the \(|V|-1\) bits \(p_v\) and \(|E|-|V|+1\) bits \(q_e\) is invertible: its inverse on every edge is \(z_e=q_e+p_u+p_v\).
+
+A star at \(v\ne o\) toggles only \(p_v\); the root star toggles every \(p_v\); no star changes a \(q_e\). Indeed, a star changes the tree-path parity only if its vertex occurs at exactly one endpoint of the path. On a closed plaquette boundary the contributions of vertex potentials cancel in pairs. Consequently the plaquette parity is the sum of its boundary \(q_e\)'s.
+
+Implement this linear change of basis and apply Hadamards to the \(p\)-block. The star supports are the standard basis and its sum, so a further linear transformation of the \(p\)-block maps them to \eqref{chain}. On the disjoint \(q\)-block, every plaquette acts on at most four spins, and every spin lies in at most four plaquettes. Hence the interaction graph, joining spins in a common term, has degree at most \(4(4-1)=12\). This is exactly the bounded-degree, local residual structure requested in Table I and Appendix C.2; there is no assertion that the residual interaction is an ordinary nearest-neighbor three-dimensional Ising model. The same linear gate bound as in Lemma \ref{relation} applies.
+
+\section{Cylindrical X-cube model}
+The sites of the cubic cell complex have coordinates \(x,y\pmod L\), \(z=0,\ldots,L\), \(L\geq2\), with spins on every edge. Vertical edges connect consecutive heights only. There are \(n=3L^3+2L^2\) spins. Use the \(X\) term on the twelve edges of each cube and the \(Z\) planar crosses \(B,C,D\) in the \(yz,xy,xz\) planes at every interior vertex \(z=1,\ldots,L-1\), respectively, as in \cite[App.\ C.6]{PSSVC}. Each cross and cube overlap on zero or two edges, so they commute.
+
+For a pure-\(X\) relation, let \(f_z(x,y)\) be the coefficient of the cube with that lower corner, and set \(f_{-1}=f_L=0\). Write \(\Delta_x f(x,y)=f(x,y)+f(x-1,y)\) and similarly \(\Delta_y\). The equations at horizontal \(x\)-edges give \(\Delta_y(f_z+f_{z-1})=0\) for every edge layer \(z=0,\ldots,L\). Starting at \(z=0\) and inducting yields \(\Delta_y f_z=0\) for every cube layer. Horizontal \(y\)-edge equations likewise give \(\Delta_x f_z=0\). Thus \(f_z\) is constant on its layer. Conversely every layer-constant assignment satisfies all edge equations, including the four incident cubes at a vertical edge. There is exactly one full-product relation per cube layer, independent across the \(L\) layers. Use \eqref{chain} for each layer on \(L^2-1\) spins.
+
+For a pure-\(Z\) relation, let \(b,c,d\) be the coefficient functions at interior vertices. At each vertex \(BCD=I\) since every incident edge belongs to two of the three crosses. Adding these local relation vectors allows the representative \(d=0\), with \(b,c\) replaced by \(b+d,c+d\). Extend these by zero at heights \(0,L\). Vertical-edge equations now give \(b(x,y,z)=b(x,y,z+1)\); thus \(b=0\) using the boundary. Horizontal-edge equations give \(\Delta_x c=\Delta_y c=0\) at each interior layer; hence \(c\) is constant on that layer. Conversely the full product of \(C\)'s in each interior layer is identity. This proves that the local triples and these layer products span the complete pure-\(Z\) relation space.
+
+For one interior layer enumerate the \(M=L^2\) vertices as \(j=1,\ldots,M\). Use \(M\) bits \(a_j\) and \(M-1\) bits \(t_j\), writing \(t_0=t_M=0\); identify names of bits also with their standard basis vectors. Set the supports
+\[
+ B_j=a_j,\qquad C_j=t_{j-1}+t_j,\qquad
+ D_j=a_j+t_{j-1}+t_j.
+\]
+These have exactly the desired relations: eliminate \(D\) with the local triples, the \(a_j\) are independent, and the \(C_j\) have just their full-sum relation. Group \((a_j,t_j)\) into a classical site for \(j<M\), and \(a_M\) into the last site. Each term then acts either within one site or between neighboring sites; a site's local state space has dimension at most four. The layers occupy disjoint spin blocks.
+
+The active spin count is
+\[
+ L(L^2-1)+(L-1)(2L^2-1)=3L^3-2L^2-2L+1.
+\]
+The remaining \(4L^2+2L-1\) spins are unused. Lemma \ref{relation} yields the termwise conjugation to precisely the \(L\) chains and \(L-1\) nearest-neighbor systems claimed in Table I.
+
+\section{Periodic checkerboard subsystem models}
+Use the two separate commuting simplifications in \cite[Apps.\ C.7--C.8]{PSSVC}, with even \(L\geq2\), cubic periodic edge spins and cube color determined by the parity of the sum of its lower-corner coordinates. There are \(3L^3\) spins. These arguments concern the two commuting simplifications, not the full noncommuting subsystem Hamiltonian.
+
+\subsection{Stabilizers-only simplification}
+Every even cube has one \(X\) term on its twelve boundary edges and every odd cube one \(Z\) term. Opposite colors intersect on a face or a vertex or not at all; edge-sharing cubes have equal color. Thus overlap parity is even, also at period two with distinct edge cells. Each edge belongs to exactly two cubes of either color. The relation equations at the edges therefore force equality of the two coefficients of a given color on the incident cubes.
+
+The cube graph of one color, connecting cubes sharing an edge, has available displacements \(\pm e_i\pm e_j\) for \(i\ne j\). These generate the integer triples with even coordinate sum: for example \(e_1+e_2,e_1-e_2,e_1+e_3\) generate an index-two sublattice contained in that even-sum lattice, so equality follows. Since \(L\) is even, reduction modulo \(L\) gives connectivity of each color class. Coefficients in a pure-type relation must therefore be constant on the class, and the constant assignment indeed satisfies every edge equation. Each type has only its full-product relation on \(L^3/2\) terms. The target consists of two chains of \(L^3/2-1\) spins, leaving \(2(L^3+1)\) unused spins.
+
+\subsection{Commuting-checks-only simplification}
+The selected corner checks consist of the three-edge \(X\) corners of even cubes at odd global vertices and the three-edge \(Z\) corners of odd cubes at odd global vertices, as specified in Appendix C.8 by the respective corner classes. Every edge has exactly one odd endpoint, so the spin supports of different odd-vertex blocks are disjoint, with six spins in each block. At one odd vertex there are four incident cubes of each color. Encode their local side choices by triples of binary signs: all four triples of one parity belong to one color, and the other four to the other color.
+
+Two different triples in a given parity class differ in precisely two positions and share exactly one incident edge. The six pairs in the class correspond bijectively to the six edges, so the pure-type relation equations identify every pair of its four coefficients. Conversely the full four-term sum vanishes. Triples of opposite parity differ in one or three positions, and their checks share two or zero edges, proving commutation. Thus each block has exactly one four-term relation for each type, separately. Lemma \ref{relation} maps each block to two three-spin chains using all six spins. There are \(L^3/2\) odd vertices, hence \(L^3\) independent three-spin chains, as claimed.
+
+For completeness, if the one-cell \(L=1\) torus or cylinder in the non-checkerboard cubic models is interpreted with cellular multiplicity, the collapsed stars and plaquette/cube terms are identities, with no interior crosses on the cylinder. The corresponding statements are then degenerate constant Hamiltonians; no nontrivial ordinary simple-lattice model at that size is asserted.
+
+\section{The Haah size predicate}\label{arithmetic}
+The unit-coupling ground-space condition in Appendix C.5 is an explicit hypothesis, but that appendix also asserts its equivalence to an arithmetic predicate: \(L\) odd and \(4^p-1\nmid L\) for all integers \(p\geq2\). The same predicate appears in \cite{WON}; their caveat after Eq.\ (18) appropriately restricts the duality to actual \(\GSD=4\).
+
+\begin{lemma}
+The arithmetic predicate does not imply \(\GSD=4\).
+\end{lemma}
+\begin{proof}
+Take \(L=341=11\cdot31\), which is odd and not divisible by \(15,63,255\), the only \(4^p-1\le341\) with integer \(p\ge2\). Haah's exact formula \cite[Corollary 9.1]{Haah} for this cubic model is
+\[
+ \frac{k+2}{4}=
+ \deg\gcd\big((1+x)^L+1,(1+\omega x)^L+1,
+                      (1+\omega^2x)^L+1\big),\qquad \GSD=2^k,
+ \tag{2}\label{gcd}
+\]
+where the gcd is over \(\mathbb F_4[x]\), and \(\omega^2+\omega+1=0\).
+
+Here is a finite-field certificate that this gcd has degree greater than one. Use the field \(\F[u]/(u^{10}+u^3+1)\). In the table below a nonnegative integer encodes the binary coefficients of the polynomial in \(u\) (bit \(i\) is the coefficient of \(u^i\)); multiplication is reduced modulo \(u^{10}+u^3+1\). This modulus is irreducible by the elementary finite-field irreducibility criterion: \(u^{1024}=u\) and
+\[
+ \gcd(u^{32}-u,u^{10}+u^3+1)
+ =\gcd(u^4-u,u^{10}+u^3+1)=1.
+\]
+All three identities can be checked by successive squaring and polynomial division over \(\F\); exponents 32 and 4 correspond to the prime divisors 2 and 5 of 10. The integer 236 represents an element \(\omega\) of order 3: its square is 237, which is \(\omega+1\), and its cube is 1. Thus this field contains the required copy of \(\mathbb F_4\). Take the nonzero element \(x=12\). Direct multiplication and repeated squaring give
+\[
+ \begin{array}{c|c|c}
+ \text{element}&\text{integer representation}&\text{341st power}\\ \hline
+ 1+x&13&1\\
+ 1+\omega x&216&1\\
+ 1+\omega^2x&212&1
+ \end{array}
+\]
+so the three polynomials in \eqref{gcd} have the common nonzero root \(x=12\), in addition to the root \(0\). The gcd therefore has degree at least two, even when computed over \(\mathbb F_4\). Equation \eqref{gcd} gives \(k>2\), contradicting \(\GSD=4\). The accompanying direct polynomial gcd diagnostic moreover computes degree 61 at this \(L\), hence \(k=242\); the proof needs only the two-root certificate.
+\end{proof}
+
+Since the two endpoint-field chains with two unused spins have unit-positive-coupling degeneracy four, conjugacy to that target is impossible at \(L=341\). Thus the corrected statement of the Haah row is precisely the one in Theorem \ref{main}. This is a counterexample to the arithmetic characterization; Haah's degeneracy formula itself is prior work and is not challenged.
+
+\section*{Supplementary checks and disclosure}
+Finite incidence-matrix, commutation and finite-field arithmetic diagnostics accompany the analytic proofs. They test representative sizes and the arithmetic qualification, rather than constituting a proof of arbitrary sizes. The mathematical discovery and drafting used Asri (OpenAI GPT-6.2 Astra Ultra) and AI-assisted adversarial checks; Codex assisted preparation of release artifacts. Jaime Nistal is the sole human author. No human peer review, formal proof-assistant verification, or independently certified firstness is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{PSSVC} P. Páez-Velasco, N. Schilling, S. O. Scalet, F. Verstraete and Á. Capel, Efficient and simple Gibbs state preparation of the two-dimensional toric code via duality to classical Ising chains, \emph{Physical Review Research} 8 (2026), 023277. \href{https://doi.org/10.1103/sbxq-sqvp}{doi:10.1103/sbxq-sqvp}; \href{https://arxiv.org/abs/2508.00126v2}{arXiv:2508.00126v2}, 12 June 2026 (first version 31 July 2025). All equation, table, section and figure references here use v2.
+\bibitem{WON} Z. Weinstein, G. Ortiz and Z. Nussinov, Universality classes of stabilizer code Hamiltonians, \emph{Physical Review Letters} 123 (2019), 230503. \href{https://arxiv.org/abs/1907.04180v2}{arXiv:1907.04180v2}, 2 December 2019.
+\bibitem{Haah} J. Haah, Commuting Pauli Hamiltonians as maps between free modules, \emph{Communications in Mathematical Physics} 324 (2013), 351--399. \href{https://arxiv.org/abs/1204.1063v4}{arXiv:1204.1063v4}, 30 May 2013.
+\bibitem{AG} S. Aaronson and D. Gottesman, Improved simulation of stabilizer circuits, \emph{Physical Review A} 70 (2004), 052328. \href{https://arxiv.org/abs/quant-ph/0406196}{arXiv:quant-ph/0406196}.
+\end{thebibliography}
+\end{document}

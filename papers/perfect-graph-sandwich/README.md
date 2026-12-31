@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Theoretical computer science
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13756](https://aixiv.online/abs/2612.13756)
 
 **Result.** Deciding whether some perfect graph contains all required edges and avoids every forbidden pair is NP-complete. This remains true when the input includes a vertex whose removal makes the upper graph bipartite, together with a bipartition. The reduction from 3-SAT therefore needs no clique bound in the target problem.
 

@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NN}{\mathbb{N}}
+\title{A common vertex in optimal weighted path packings of $P_5$-free graphs}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a nonempty finite connected graph with no induced path on five vertices, and fix positive real weights on its vertices. We prove that some vertex belongs to every maximum-covered-weight packing of at most $k$ vertex-disjoint nonempty simple paths, simultaneously for every positive integer $k$. The vertex may depend on the weight function but not on the budget. The proof uses modular decomposition, local path exchanges, and a comparison of two path forests. The ordinary longest-path intersection property is the special case of unit weights and $k=1$; an earlier indexed thesis abstract claims that specialization.
+\end{abstract}
+
+\section{Statement and context}
+All graphs are finite, simple and undirected. A path is a nonempty simple path, not necessarily induced; a one-vertex path is allowed. A $P_5$-free graph has no induced path on five vertices. For a fixed function $w:V(G)\to\mathbb{R}_{>0}$ let $\wt(S)=\sum_{x\in S}w(x)$ for a vertex set $S$. A packing is a family of vertex-disjoint paths; its covered set is the union of their vertex sets. An optimum of budget $k\geq 1$ is a packing of at most $k$ paths maximizing the weight of the covered set.
+
+\begin{theorem}\label{thm:main}
+For every nonempty connected $P_5$-free graph $G$ and every fixed positive real vertex weighting $w$, there exists a vertex $z=z(G,w)$ such that, for every integer $k\geq 1$, every optimum of budget $k$ covers $z$.
+\end{theorem}
+\begin{corollary}
+Every nonempty connected $P_5$-free graph has a vertex common to all its longest paths.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:main} with unit vertex weights and budget one. Maximizing the number of vertices of a nonempty simple path is equivalent to maximizing the number of its edges.
+\end{proof}
+
+The ordinary intersection question for this graph class appears in Gao and Shan~\cite[Problem~6]{gao}; that question also included a separate claw-free case later disproved by Long, Milans and Munaro~\cite{long}. Liu's 2023 indexed master's thesis abstract~\cite{liu} claims the ordinary connected $P_5$-free intersection property. We have not obtained the full thesis or verified its proof. We therefore do not claim firstness for the ordinary statement, nor do we assess the validity of that earlier claim. Lima and Nikabadi~\cite{lima} subsequently established the property for $(P_5,H)$-free graphs when $H$ is a triangle, paw or diamond. De Lima, Nikabadi and Rz\k{a}\.{z}ewski~\cite[Theorem~3.3]{lima2} proved that every connected $P_5$-free graph admits an ordinary longest-path transversal of size at most three. The stronger assertion here fixes a single vertex for all budgets at each fixed positive weighting. We are not aware of a statement of this stronger theorem in the accessible earlier sources. The proof does not assume the ordinary assertion. No result for arbitrary graphs, arbitrary chordal graphs, edge weights, or a vertex uniform across weightings is claimed.
+
+\section{Modular decomposition and elementary exchanges}
+We prove Theorem~\ref{thm:main} by induction on $|V(G)|$. The singleton case is immediate. Suppose first that $G$ is the join of two nonempty induced subgraphs on sets $A,B$ with $|A|\leq|B|$. Every optimum of any budget covers $A$. Indeed, if $y\in A$ is missed and some $x\in B$ is also missed, an endpoint of a packed path can be extended to at least one of $x,y$. An optimum is nonempty because $k\geq1$ and the weights are positive. Thus every vertex of $B$ is used. No $B$-vertex is a path endpoint, and no packing edge has both ends in $B$, since $y$ could be appended or inserted, respectively. The resulting $2|B|$ distinct incidence edges form a forest on at most $|A|+|B|\leq2|B|$ vertices, which is impossible. This settles the case in which the complement of $G$ is disconnected. For the ordinary unit-weight single-path problem, the common-vertex conclusion on joins is already due to Cerioli and Lima~\cite{cerioli}; the argument here treats positive real weights and every path budget.
+
+It remains to consider the case that both $G$ and its complement are connected. By the standard modular decomposition theorem~\cite{habib}, $G$ has a substitution representation
+\[
+G=H[M_i:i\in V(H)]
+\]
+where the $M_i$ are the maximal proper strong modules (nonempty disjoint bags), and $H$ is a connected, co-connected prime quotient with at least four labels. Cross edges between distinct bags are complete or absent according to adjacency in $H$. Here a module is a vertex set to which each outside vertex is complete or anticomplete; prime means that only singleton, empty and full sets are modules. Choosing one representative of each bag shows that $H$ is $P_5$-free.
+
+Every proper nonempty module of $G$ is contained in one bag. To see this, project such a module to the labels of the bags it meets. If its projection has at least two labels but is proper, the projection is a module of $H$, contrary to primeness: any label outside the projection has uniform adjacency to the module and therefore to all projected labels. If it projects onto all labels, a vertex omitted in one partly met bag must be complete or anticomplete to the module; that bag's label is then universal or isolated in $H$, contrary to co-connectivity or connectivity. The only remaining possibility is a single label. In particular every connected component of a bag is itself a proper module of $G$.
+
+Put $n_i=|M_i|$, $n(J)=\sum_{i\in J}n_i$ for a set of labels $J$, and $s_i=n(N_H(i))$, the external cardinal degree of bag $i$. For a connected component $D$ of a bag let $p(D)$ be the maximum weight of a single path in $D$ (with the given vertex weights).
+
+\begin{lemma}[Saturation]\label{lem:sat}
+If a vertex $y$ omitted by an optimum lies in a bag adjacent to a bag $M_a$ which the optimum meets, then the optimum covers all of $M_a$. Each covered vertex in $M_a$ is internal on a packed path and neither of its two path neighbors is in $M_a$.
+\end{lemma}
+\begin{proof}
+An endpoint in $M_a$ could be extended by $y$; an edge within $M_a$ could be subdivided by $y$. Both would strictly increase weight. If $a'$ is a missed vertex of $M_a$, take a covered $a\in M_a$ and one of its path neighbors $v$ outside $M_a$. Replace $av$ by $a,y,a',v$. The cross adjacencies give all the required edges and both new vertices were omitted. Again the weight strictly increases.
+\end{proof}
+
+Fix an arbitrary optimum $Q$ (of any budget) missing an entire connected component $D$ of $M_i$. Let $C$ be the connected component of the graph induced by omitted vertices containing $D$. Let $T=N_G(C)$ denote its external boundary, which consists entirely of covered vertices. The boundary is nonempty by connectivity and nonemptiness of the optimum.
+
+If $C$ lies in one bag it equals $D$, and $T$ consists precisely of the neighboring bags of $i$, all fully covered. If $C$ crosses bags, each label occurring in $C$ has a neighboring label occurring in $C$. No such bag can be partly covered by Lemma~\ref{lem:sat}, because it sees an omitted vertex of another bag. All its physical vertices join $C$ via the neighboring omitted bag. Consequently $C$ is exactly the expansion of a connected set $U$ of entirely omitted labels, and its boundary is exactly the expansion of $T_H=N_H(U)$, where the neighborhood of a set excludes the set itself. Every boundary bag is fully covered. The labels outside $U\cup T_H$ are anticomplete to $U$.
+
+\section{A complete attachment certificate}
+Call a boundary vertex \emph{complete to $C$} if it is adjacent to every vertex in $C$.
+
+\begin{lemma}\label{lem:certificate}
+In the setup just described, if some vertex of $T$ is complete to $C$, there is a label $h$ of a boundary bag adjacent to $i$ with
+\[
+ s_h\geq |C|+|T|\geq s_i+|D|.
+\]
+\end{lemma}
+\begin{proof}
+Orient each path of $Q$. No vertex of $T$ is an endpoint, because it could be extended into $C$. No packed edge joins two vertices of $T$, since such an edge could be replaced by a connector through the connected fresh component $C$. Write $r(a)$ for the successor of $a\in T$ on its oriented path. The successors are distinct and form a set $R$ disjoint from $T\cup C$ and anticomplete to $C$.
+
+Moreover $R$ is independent. Suppose the successors of distinct $a,b\in T$ are adjacent. If $a,b$ lie on the same path, take their order to be $a,b$. Follow the prefix through $a$, then an internal connector through $C$ ending at $b$, reverse the segment from $b$ back to $r(a)$, and take the edge $r(a)r(b)$ followed by the original suffix. If they lie on different paths, cut the two edges $ar(a)$ and $br(b)$, join the two prefixes via a connector in $C$, and join the two suffixes by $r(a)r(b)$. In both cases the new paths are simple and disjoint, preserve all covered vertices, use the same number of paths, and add at least one positive-weight vertex, a contradiction.
+
+For $a\in T$ put $F_a=N_G(a)\cap R$. If $a,b$ are nonadjacent, these footprints are nested: otherwise append opposite-exclusive vertices in $R$ to a shortest $a$--$b$ path whose interior is in $C$. Since $R$ is independent and anticomplete to $C$, this would be an induced path on at least five vertices, forbidden.
+
+Among vertices of $T$ complete to $C$, choose $t$ whose $F_t$ is inclusion-maximal. For every $a\in T$ nonadjacent to $t$, we have $F_a\subseteq F_t$. Otherwise nesting gives a strict superset, so $a$ cannot be complete to $C$. Choose $z\in F_a\setminus F_t$, $u\in F_t\subseteq F_a$ (nonempty since it contains the successor of $t$), and $d\in C$ missed by $a$. Then
+\[
+ z,a,u,t,d
+\]
+is an induced five-vertex path: $R$ is independent and anticomplete to $C$, $zt,at,ad$ are absent, and the four consecutive edges exist. This contradicts $P_5$-freeness.
+
+Let $t\in M_h$. Its whole bag is in $T$, and every vertex of $M_h$ has the same footprint on $R$ by the module property. Charge each vertex $a$ of $M_h$ to its distinct successor $r(a)$. Charge every other vertex $a\in T$ adjacent to $t$ to itself, and every remaining vertex $a$ to $r(a)$, which is in $F_t$ by nesting. The charged vertices are all distinct, neighbors of $t$ outside its own bag and outside $C$: distinct successors lie in $R$, which is disjoint from $T$. Together with every vertex of $C$, they give at least $|T|+|C|$ external neighbors of bag $h$. This proves the first inequality and, since $t$ sees $D$ in a different bag, $h$ is adjacent to $i$. Every external neighbor bag of $i$ lies in $C\cup T$ and $D$ is disjoint from these external neighbors, proving the second inequality.
+\end{proof}
+
+\section{Omissions without complete attachments}
+Suppose instead that no vertex of $T$ is complete to $C$. The single-bag case is impossible, so use the sets $U,T_H$ from above, and let
+\[
+ X=V(H)\setminus(U\cup T_H).
+\]
+Every vertex of $T$ is mixed on $C$. It cannot be mixed on a different connected component $B$ of $G-T$: if mixed on both, choose in each component an edge with exactly one endpoint adjacent to the boundary vertex. The two edges and this vertex form an induced $P_5$, since the components are mutually anticomplete. Thus every boundary vertex is uniform on $B$, and vertices in other components of $G-T$ miss $B$. Each $B$ is a proper module of $G$ and therefore lies in a single bag. Since $C$ and $T$ consist of whole bags, $X$ is independent in $H$, and the exterior components are exactly the individual connected components of $X$-bags. The packing $Q$ uses only vertices in $T$ and the $X$-bags. Its two path neighbors of each vertex of $T$ lie in $X$-bags, because vertices of $T$ are internal with no consecutive $T$-vertices (the endpoint and insertion observations of Lemma~\ref{lem:certificate} do not need a complete attachment). In particular $N_H(g)\cap X\ne\varnothing$ for all $g\in T_H$.
+
+Fix once and for all an independent label set $I$ in $H$ maximizing $n(I)$, not the path weights.
+
+\begin{lemma}\label{lem:hall}
+For every such omission without a complete attachment, $I$ avoids $T_H$ and contains all of $X$.
+\end{lemma}
+\begin{proof}
+For each nonempty $W\subseteq T_H$, there are $2n(W)$ distinct packed edges from the vertices of the $W$-bags to vertices in the $X$-neighbor bags of $W$. Write $N_X(W)=X\cap N_H(W)$; these edges form a forest on at most $n(W)+n(N_X(W))$ vertices, so
+\[
+ n(N_X(W))>n(W).
+\]
+If $W=I\cap T_H$ were nonempty, delete $W$ from $I$ and insert $N_X(W)$. The inserted labels lie outside $I$ by independence, are anticomplete to $I\cap U$, and have no edges to each other or the remaining labels of $I\cap X$, because $X$ is independent. This strictly increases $n(I)$, impossible. Therefore $I\cap T_H=\varnothing$. Any missing label of $X$ could now be appended, contradicting maximality since each $n_i>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:weight}
+In the same setup, there is a connected component $B$ of an $X$-bag such that $p(B)>p(A)$ for every connected component $A$ of every $U$-bag.
+\end{lemma}
+\begin{proof}
+For any such $A$ and any $t\in T$, there is a $t$-rooted path into $C$ whose fresh part has weight greater than $p(A)$. If $t$ sees $A$, it is complete to $A$. Append a maximum-weight path of $A$ and then a vertex in a neighboring omitted bag in $C$, complete to $A$; such a bag exists because $C$ crosses bags and the labels form a connected set. If $t$ misses $A$, follow a shortest $t$--$A$ path with interior in $C$ up to its penultimate vertex. This vertex is outside $A$ and complete to $A$ by the module property. Append a maximum-weight $A$-path. In either case at least one additional fresh vertex contributes positive weight.
+
+Orient a path of $Q$ touching $T$, and consider the prefix strictly before its first $T$-vertex $t$. The prefix is nonempty and lies in one connected component $B$ of an $X$-bag. Replacing it by the reverse of the fresh part of the rooted path just constructed, leaving $t$ and the rest of the packed paths unchanged, would improve $Q$ unless the weight of the original prefix is at least the fresh weight. Its weight is at most $p(B)$, and the fresh weight exceeds $p(A)$. The same prefix works for every $A$, proving the claim.
+\end{proof}
+
+\section{The common vertex}
+Select a label $i$ maximizing $s_i$, and fix a connected component $D$ of $M_i$. If every optimum of every budget meets $D$, the induction hypothesis on $G[D]$ supplies a common vertex that also works for $G$. Indeed, an optimum meeting $D$ has $r\geq1$ maximal nonempty runs within $D$. These paths must form an optimum within $D$ of budget $r$. If a heavier alternative of at most $r$ paths covers at least $r$ vertices, split its paths to obtain exactly $r$ paths. If it covers $m<r$ vertices, use those as singletons and add $r-m$ further vertices of $D$ as singletons (possible because $|D|\geq r$); its weight is still higher. Replace the original $r$ runs by these $r$ paths. All outside neighbors of the module $D$ are complete to it, so each replaced run fits into its slot, including endpoints and whole paths. The global path count is preserved, and all paths remain disjoint and simple. This is a contradiction. The same inductively given vertex of $D$ therefore lies in every global optimum, regardless of $r$.
+
+Otherwise take an optimum $Q$ missing $D$ entirely. Its omitted component $C$ cannot have a complete attachment by Lemma~\ref{lem:certificate} and maximality of $s_i$. Use the no-complete-attachment sets $U,T_H,X$ above, and the fixed independent set $I$. Choose $K$ maximizing $p$ among the components of all $X$-bags, with $K\subseteq M_v$, $v\in X$. Such a component exists by Lemma~\ref{lem:weight}. By Lemmas~\ref{lem:hall} and~\ref{lem:weight}, $K$ is $p$-maximal among all components of all bags labeled by $I$, because $I\subseteq U\cup X$ and $X\subseteq I$. Consequently for \emph{any} optimum (of any budget) missing $K$ entirely, its omitted component containing $K$ must have a complete attachment. Otherwise the same two lemmas give an exterior component of a bag labeled by this same $I$ with $p$ strictly larger than $p(K)$.
+
+For $g\in T_H$ now write $F_g=N_H(g)\cap X$. For nonadjacent $g,h\in T_H$ these nonempty sets are nested: append opposite-exclusive labels in $X$ to a shortest connector from $g$ to $h$ with interior in $U$. The connector exists by connectivity of $U$, and $X$ is independent and anticomplete to $U$. Incomparability would create an induced path on at least five vertices in $H$.
+
+Choose $t\in T_H$ with $v\in F_t$ and $F_t$ inclusion-maximal among those containing $v$, and, among labels with this particular $F_t$, maximize $n(N_H(t)\cap U)$. Such a label exists because $H$ is connected, $X$ is independent and anticomplete to $U$, and $v\in X$. Then $F_t$ is globally inclusion-maximal among footprints from $T_H$, since a strict superset would contain $v$. We claim that every $y\in M_t$ is mandatory in every optimum of every budget.
+
+Suppose to the contrary that some optimum $P$ misses $y\in M_t$. Define $A$ to be the set of physical vertices in both $P$ and $Q$ whose labels are in $F_t$. Every $a\in A$ is internal in $P$ because it sees the missed $y$. Its two path neighbors belong to $T$: it has no neighbors in $U$, none in distinct $X$-bags, and a packing edge within its own bag would admit insertion of $y$. Let $B$ be the set of all $P$-path neighbors of vertices in $A$. Thus $B\subseteq T$, and all its vertices are in $Q$.
+
+Each $b\in B$ misses $y$, since otherwise $y$ could be inserted on an edge $ab$ of $P$. If $b\in M_g$, then either $g=t$ or $g$ is nonadjacent to $t$; in both cases $F_g\subseteq F_t$ by nesting and maximality. Both $Q$-path neighbors of $b$ have labels in $F_g$. Each such neighbor $u$ must be covered by $P$: if not, replace the $P$-edge $ab$ by $a,y,u,b$. The required edges exist by the footprints and the $Q$-edge $ub$, and both added vertices are fresh. This would strictly improve $P$. Therefore both $Q$-path neighbors of $b$ belong to $A$.
+
+If $A$ is nonempty, the $2|A|$ distinct $P$-edges between $A$ and $B$ form a forest on $A\cup B$, giving $|A|<|B|$. The $2|B|$ distinct $Q$-edges there form a (possibly different) forest on $A\cup B$, giving $|B|<|A|$. The two inequalities are impossible, so $A=B=\varnothing$. In fact $P$ misses \emph{all} physical vertices of the $F_t$-bags, even those not covered by $Q$. For if such a vertex $a$ were covered by $P$, its two neighbors on its $P$-path would again belong to $T$. For one such neighbor $b$, exactly the same detour argument shows that both $Q$-path neighbors of $b$ must be covered by $P$ and have labels in $F_t$, putting them in $A$, a contradiction.
+
+Because $F_t$ is nonempty and completely missed, Lemma~\ref{lem:sat} and the fact that $y$ is missed imply the entire bag $M_t$ is missed by $P$. The omitted component $C'$ containing $y$ contains all of $M_t$ and all $F_t$-bags, joined to $M_t$ by complete joins; it contains $K$ in particular. Let $T'=N_G(C')$ be its boundary. By the maximality argument for $K$ and Lemma~\ref{lem:certificate}, there is a complete boundary vertex in a bag of label $h'$ with
+\[
+ s_{h'}\geq |C'|+|T'|.
+\]
+The label $h'$ is adjacent to $v$ (the entire $v$-bag is omitted), and hence belongs to $T_H$, since $X$ is independent and anticomplete to $U$. Completeness to $C'$ gives $F_{h'}\supseteq F_t$, so $F_{h'}=F_t$ by maximality and $n(N_H(h')\cap U)\leq n(N_H(t)\cap U)$ by the tie choice.
+
+On the other hand, $C'\cup T'$ contains the full expansion of the original $T_H$. For $g\in T_H$, if $g=t$ its bag is in $C'$; if $g$ is adjacent to $t$ its vertices touch $C'$; otherwise the nonempty set $F_g$ is contained in $F_t$ by nesting, so its bag touches one of the entirely omitted $F_t$-bags in $C'$. Thus in every case the full bag belongs to $C'\cup T'$. This union also contains every $F_t$-bag and all $U$-bags adjacent to $t$. The three label sets are disjoint, so
+\[
+ |C'|+|T'|\geq n(T_H)+n(F_t)+n(N_H(t)\cap U).
+\]
+But the external size of $h'$ satisfies
+\begin{align*}
+ s_{h'}
+ &= n(N_H(h')\cap T_H)+n(F_{h'})+n(N_H(h')\cap U)\\
+ &\leq n(T_H)-n_{h'}+n(F_t)+n(N_H(t)\cap U)\\
+ &< |C'|+|T'|.
+\end{align*}
+This contradicts the complete attachment certificate. Hence every vertex of $M_t$ belongs to every optimum for every budget. The choice of $t$ used only $G,w$ and the one fixed omission $Q$, not the arbitrary optimum $P$ or its budget. This finishes the induction and proves Theorem~\ref{thm:main}.
+
+\section*{Disclosure and status}
+Jaime Nistal is the sole human author. Research and manuscript preparation used Asri (OpenAI GPT-6.2 Astra Ultra) under his direction, including AI-generated proof development, independent AI mathematical checks, and Codex release preparation. The proof is mathematical rather than computational; no human peer review or formal proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{long} J. A. Long Jr., K. G. Milans and A. Munaro, Non-empty intersection of longest paths in $H$-free graphs, \emph{Electronic Journal of Combinatorics} 30 (2023), \#P1.32. \href{https://doi.org/10.37236/11277}{doi:10.37236/11277}.
+\bibitem{gao} Y. Gao and S. Shan, Nonempty intersection of longest paths in graphs without forbidden pairs, \emph{Discrete Applied Mathematics} 304 (2021), 76--83. \href{https://doi.org/10.1016/j.dam.2021.07.029}{doi:10.1016/j.dam.2021.07.029}; \href{https://arxiv.org/abs/1907.13074v1}{arXiv:1907.13074v1} (2019).
+\bibitem{liu} W. J. Liu, \emph{Research On Longest Path Intersection Problem For Some Graph Classes}, master's thesis, indexed abstract posted 22 September 2023, GTID 2530307070483624. \href{https://globethesis.com/?t=2530307070483624}{Thesis index} (full text not verified).
+\bibitem{lima} P. T. Lima and A. Nikabadi, Non-empty intersection of longest paths in $P_5$-free and claw-free graphs, \href{https://arxiv.org/abs/2409.07366v1}{arXiv:2409.07366v1} (2024); published as Longest Path Transversals in Claw-Free and $P_5$-Free Graphs, \emph{Algorithms and Complexity} (2025), 310--325, \href{https://doi.org/10.1007/978-3-031-92932-8_20}{doi:10.1007/978-3-031-92932-8\_20}.
+\bibitem{lima2} P. T. de Lima, A. Nikabadi and P. Rz\k{a}\.{z}ewski, Hitting all longest paths in $H$-free graphs and $H$-graphs, \href{https://arxiv.org/abs/2510.17312v2}{arXiv:2510.17312v2}, revised 21 October 2025.
+\bibitem{cerioli} M. R. Cerioli and P. T. Lima, Intersection of longest paths in graph classes, \emph{Discrete Applied Mathematics} 281 (2020), 96--105. \href{https://doi.org/10.1016/j.dam.2019.03.022}{doi:10.1016/j.dam.2019.03.022}.
+\bibitem{habib} M. Habib and C. Paul, A survey of the algorithmic aspects of modular decomposition, \emph{Computer Science Review} 4 (2010), 41--59. \href{https://doi.org/10.1016/j.cosrev.2010.01.001}{doi:10.1016/j.cosrev.2010.01.001}.
+\end{thebibliography}
+\end{document}

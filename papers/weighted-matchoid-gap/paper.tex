@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\cl}{cl}
+\title{A strict integrality-gap improvement for weighted matchoids without projective planes}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lee, Sviridenko and Vondr\'ak conjectured in 2013 that the natural
+linear programming relaxation for maximum-weight \(p\)-matchoid
+has integrality gap \(p-1+1/p\). Cong and Zhao recently established
+this upper bound, with tight projective-plane instances whenever
+a plane of order \(p-1\) exists. We prove that if no such plane
+exists and \(p\geq3\), then the supremum integrality gap over all
+finite \(p\)-matchoids with arbitrary nonnegative weights is at most
+\(p-1+1/p-10^{-6}p^{-10}\). In particular \(p=7\) disproves the
+literal equality conjecture, by Bruck--Ryser nonexistence of a plane
+of order six. We also obtain the same strict improvement for
+intersections of \(p\) global matroids for every \(p\geq3\),
+without deciding the conjectured bound \(p-1\).
+The proof uses quantitative near-equality in the density and
+closure inequalities, tight-chain matroid refinement, and a
+fractional list-coloring extension on a path of three vertices.
+\end{abstract}
+
+\section{Introduction}
+
+A finite \(p\)-matchoid consists of a finite ground set \(E\)
+and a list of matroids \(M_i\) on subsets \(E_i\subseteq E\),
+with rank functions \(r_i\), such that every element belongs to at
+most \(p\) of the \(E_i\). A set \(I\subseteq E\) is feasible
+if \(I\cap E_i\) is independent in \(M_i\) for every \(i\).
+Write \(\mathcal F\) for the feasible sets, and for
+\(x\in\mathbb R^E\) and \(A\subseteq E\) write \(x(A)=\sum_{e\in A}x_e\).
+
+The natural linear programming relaxation and the integral
+feasible polytope are respectively
+\[
+ P=\{x\in[0,1]^E:x(A)\leq r_i(A)
+                     \text{ for every }i,\ A\subseteq E_i\},
+ \qquad
+ Q=\conv\{\mathbf1_I:I\in\mathcal F\}.
+\]
+For \(w\in\mathbb R_{\geq0}^E\) with positive integral optimum,
+the integrality-gap ratio is the maximum of \(w\cdot x\) over
+\(P\), divided by the maximum of \(w(I)\) over \(\mathcal F\).
+The gap of the class of \(p\)-matchoids is the supremum of
+these ratios over all finite instances and weights. Equivalently,
+it is the smallest dilation factor \(\alpha\geq1\) such that
+\(P\subseteq\alpha Q\) for all instances. The latter equivalence
+follows from down-closure and nonnegative separation of polytopes.
+
+Lee--Sviridenko--Vondr\'ak \cite[Section~7, Conjecture~1]{LSV}
+asserted that the gap of their LP (4.1)--(4.4) is \(p-1+1/p\)
+for maximum-weight \(p\)-matchoid, and \(p-1\) for
+maximum-weight intersection of \(p\) matroids. Their formulation
+uses matroid \(p\)-parity on a disjoint set of incidence copies:
+each original element corresponds to a \(p\)-set of incidences,
+and the direct-sum matroid consists of the local matroids on
+these copies. Missing incidences may be padded by private
+free singleton matroids. The linking equalities in their LP
+give every incidence copy of \(e\) the same fractional value
+\(x_e\). The rank of a subset of incidence copies in the direct
+sum is the sum of its local ranks, so the resulting rank
+inequalities are equivalent to the local inequalities defining
+\(P\); integral feasible sets and objective values correspond
+as well. This exact projection is due to Cong--Zhao
+\cite[Section~5, Lemma~5.1]{CZ}. Thus the natural LP here
+has precisely the gap in the conjecture.
+
+Cong--Zhao \cite[Theorems~1.1 and 1.3]{CZ} established
+\(P\subseteq(p-1+1/p)Q\) for all \(p\)-matchoids and in
+particular intersections of \(p\) matroids. Their
+Proposition~5.4 shows tightness whenever there is a projective
+plane of order \(p-1\). Their discussion preceding
+Proposition~5.2 invokes an unconditional equality for the
+rank-one special case; that equality, as a statement for
+each fixed \(p\), does not hold without the projective plane.
+Indeed, F\"uredi--Kahn--Seymour \cite{FKS} established the
+stronger bound \(p-1\) for weighted hypergraph matching in the
+absence of a projective plane of order \(p-1\) as a
+subhypergraph, as recalled explicitly by Chan--Lau
+\cite[Section~2, author manuscript p.~6]{CL}. In particular
+the nonexistence of a plane rules out the rank-one tight
+instances. This observation alone does not exclude other
+local matroids approaching the conjectured ratio.
+
+Our result concerns arbitrary local matroids and excludes
+even asymptotic approach to the upper bound. The recent work
+of Hajiaghayi--Mittal \cite{HM} on approximation algorithms
+and stronger neighborhood relaxations is distinct from the
+gap of the natural LP considered here.
+
+\begin{theorem}\label{main}
+Let \(p\geq3\) be an integer and set
+\[
+ \varepsilon=\frac1{10^6p^{10}},\qquad
+ \alpha=p-1+\frac1p-\varepsilon.
+\]
+If there is no projective plane of order \(p-1\), every
+finite \(p\)-matchoid satisfies \(P\subseteq \alpha Q\).
+Moreover, for every integer \(p\geq3\), the same containment
+holds for intersections of \(p\) matroids on a common ground
+set, whether or not a plane exists.
+\end{theorem}
+
+\begin{corollary}\label{iff}
+For every integer \(p\geq3\), the supremum weighted
+\(p\)-matchoid integrality gap equals \(p-1+1/p\) if and only
+if a projective plane of order \(p-1\) exists.
+In particular, at \(p=7\) the equality in the matchoid clause
+of Lee--Sviridenko--Vondr\'ak's Conjecture~1 is false.
+\end{corollary}
+The proof of this corollary from Theorem~\ref{main} is given
+at the end. We make no claim that the global matroid
+intersection bound \(p-1\) follows. The known weighted
+cases \(p\leq3\) already have sharper bounds; the weighted
+global bound \(p-1\) for \(p\geq4\) remains open in this work.
+We also do not claim a new approximation algorithm.
+
+\section{A minimal counterexample}
+
+We follow the primal--dual and tight-rank framework of
+\cite[Sections~3 and 5]{CZ}, making its near-equality consequences
+quantitative. Fix \(p\) and consider either the class of all
+\(p\)-matchoids when the required plane does not exist, or
+the class of \(p\) matroids on a common ground set.
+Suppose the asserted containment fails and take a counterexample
+with minimum \(n=|E|\). A loop of any local matroid has
+fractional coordinate zero and cannot be selected, so by
+minimality there are no such elements. The empty instance
+satisfies containment, hence \(n>0\).
+
+In the matchoid case pad the list by free rank-one matroids on
+private singleton grounds until every element occurs exactly
+\(p\) times. This does not change \(P\) or \(Q\).
+In the global case every element already occurs in \(p\) matroids;
+we retain these original \(p\) indices throughout.
+
+For a nonnegative vector \(x\), the covering linear program
+\[
+ \min\left\{\sum_{I\in\mathcal F}z_I:
+     z_I\geq0,\ \sum_{I\ni e}z_I\geq x_e\ (e\in E)\right\}
+\]
+has value equal to the gauge of \(Q\), that is, the smallest
+\(\lambda\geq0\) such that \(x\in\lambda Q\).
+In fact \(Q\) is down-closed since \(\mathcal F\) is hereditary,
+and a cover of total mass \(\lambda>0\) exhibits a vector of
+\(\lambda Q\) dominating \(x\); the converse follows from any
+convex decomposition. The zero case is immediate.
+The dual program maximizes \(q\cdot x\) subject to \(q\geq0\)
+and \(q(I)\leq1\) for every \(I\in\mathcal F\).
+The dual feasible polytope is compact since every singleton is feasible.
+By the failed containment and LP duality, maximize \(q\cdot x\) jointly
+over the dual feasible polytope and \(P\); for an optimal \(q\), choose
+an extreme maximizing \(x\in P\). Then
+\[
+ \tau=q\cdot x>\alpha,
+\]
+and \(q\) is dual-optimal for this \(x\).
+
+Minimality implies \(q_e>0\) and \(0<x_e<1\) for every \(e\).
+If \(q_e=0\) or \(x_e=0\), delete \(e\) from all applicable
+ground sets. The remaining fractional vector has the same
+objective value \(\tau\), while every feasible set of the
+smaller instance is feasible in the original one and has
+weight at most one, a contradiction.
+If \(x_e=1\), contract \(e\) in each local matroid containing it
+and leave the others unchanged. The restriction \(x'\) to
+\(E\setminus\{e\}\) is feasible for the contracted ranks,
+because \(x(A)+1\leq r_i(A\cup\{e\})\) in each applicable
+matroid. Every feasible set \(J\) of the contracted instance
+extends by \(e\) to a feasible set of the original instance.
+Thus if \(\beta\) is the contracted maximum integral weight
+under \(q'=q|_{E\setminus\{e\}}\), then \(\beta\leq1-q_e\).
+Since \(\alpha>1\),
+\[
+ q'\cdot x'=\tau-q_e>\alpha-q_e
+ \geq\alpha(1-q_e)\geq\alpha\beta,
+\]
+contradicting containment for the smaller instance.
+These deletion and contraction operations preserve the
+respective classes, including the global labels.
+
+Let \(X=\sum_e x_e\) and \(S=\sum_e x_e^2\).
+Take an optimal solution \(z\) of the covering program for
+\(x\) (it exists, as every singleton is feasible).
+By complementary slackness with \(q\), every marginal equality
+is exact and every supported set \(I\) has \(q(I)=1\).
+Because all \(q_e>0\), each supported \(I\) is inclusion-maximal.
+For such an \(I\), the local closures
+\(C_i=\cl_{M_i}(I\cap E_i)\) cover \(E\); an uncovered element
+could otherwise be added in every applicable matroid.
+Moreover each member of \(I\) belongs to exactly \(p\) of these
+closures. Since \(I\cap E_i\) is independent,
+\(x(C_i)\leq r_i(C_i)=|I\cap E_i|\).
+Summing over \(i\) gives
+\[
+ X+(p-1)x(I)\leq p|I|.
+\]
+Multiply by \(z_I\) and sum over \(I\). By exact marginals and
+\(\sum_I z_I=\tau\), we have
+\[
+ \tau X+(p-1)S\leq pX.
+\]
+Because \(\tau>\alpha\) and \(X>0\), this implies
+\begin{equation}\label{density}
+ \frac SX<\frac1p+\frac{\varepsilon}{p-1}.
+\end{equation}
+
+\section{Tight chains and good elements}
+
+A set \(A\subseteq E_i\) is tight if \(x(A)=r_i(A)\).
+The tight sets are closed under union and intersection:
+this follows from modularity of \(x\), submodularity of rank
+and feasibility of \(x\).
+In each local matroid select an inclusion-maximal chain
+\[
+ \varnothing=S_{i,0}\subsetneq S_{i,1}\subsetneq\cdots
+           \subsetneq S_{i,d_i}=U_i
+\]
+of tight sets, where \(U_i\) is the union of all tight sets.
+Define the blocks \(B_{i,j}=S_{i,j}\setminus S_{i,j-1}\) and put
+\[
+ t_{i,j}=x(B_{i,j})
+       =r_i(S_{i,j})-r_i(S_{i,j-1}).
+\]
+Each block mass is a positive integer because \(x_e>0\).
+
+Every tight set \(A\subseteq E_i\) is a union of chain blocks:
+if \(A\) meets \(B_{i,j}\), the tight set
+\(S_{i,j-1}\cup(A\cap S_{i,j})\) lies strictly above
+\(S_{i,j-1}\) and at most \(S_{i,j}\); maximality of the chain
+forces equality with \(S_{i,j}\). This includes all points of
+the block in \(A\). Thus the chain indicators span all tight
+rank normals for that local matroid. Since all coordinates
+of \(x\) are strictly between zero and one and \(x\) is
+extreme in \(P\), the active rank normals together span
+\(\mathbb R^E\). Write
+\[
+ D=\sum_i d_i,\qquad T_0=\sum_{i,j}t_{i,j}=\sum_i x(U_i).
+\]
+The rank dimension, positive integral masses, and exact
+frequency \(p\) give
+\begin{equation}\label{chainbound}
+ n\leq D\leq T_0\leq pX.
+\end{equation}
+
+Refine each \(M_i\) into the direct sum \(M'_i\) of the
+restriction--contraction minors
+\((M_i|S_{i,j})/S_{i,j-1}\) on \(B_{i,j}\), together with
+\(M_i/U_i\) on \(E_i\setminus U_i\).
+This is the tight-chain refinement used in iterative refinement
+\cite{LOSW}. We give its feasibility properties explicitly.
+For \(A\subseteq B_{i,j}\), the inequality
+\(x(A)+x(S_{i,j-1})\leq r_i(A\cup S_{i,j-1})\), together
+with tightness of \(S_{i,j-1}\), gives feasibility of the
+restriction of \(x\) to this minor. The same reasoning
+with \(U_i\) applies to the remaining ground. Conversely,
+if a selected set is independent in the direct sum,
+build independence in \(M_i\) successively. Extend the
+selected independent portion of the preceding prefix to a
+basis of that prefix. Independence of the next selected
+block in the contracted matroid means that its union with
+that basis is independent. Taking the subset with the
+original selected prefix preserves independence. Inducting
+over all blocks, and then the leftover minor, proves
+independence in \(M_i\).
+Consequently the refined fractional polytope \(P'\) contains
+\(x\), and the refined integral polytope \(Q'\) is contained in
+\(Q\). Each \(M'_i\) is kept as one matroid on its original
+ground \(E_i\); in particular a global intersection still has
+exactly \(p\) global matroids.
+
+Set \(\eta=1/(100p^3)\).
+Call an element \emph{good} if
+\[
+ |x_e-1/p|\leq\eta
+\]
+and its occurrences in all \(p\) local matroids lie in tight
+blocks of rank one. Call all other elements bad.
+
+\begin{lemma}\label{badcount}
+The set of bad elements has cardinality at most
+\(20012p^5\varepsilon n\).
+\end{lemma}
+\begin{proof}
+Using \eqref{density} and \eqref{chainbound}, we get
+\[
+ \sum_e(x_e-1/p)^2
+    =S-\frac{2X}p+\frac{n}{p^2}
+    \leq S-\frac Xp<\frac{\varepsilon X}{p-1}.
+\]
+Therefore the number of elements outside the band is at most
+\(\varepsilon n/((p-1)\eta^2)\leq20000p^5\varepsilon n\),
+since \(X\leq n\) and \(p-1\geq p/2\).
+
+Cauchy--Schwarz gives \(S\geq X^2/n\), so \eqref{density}
+also implies
+\[
+ pX-n<\frac{p\varepsilon n}{p-1}.
+\]
+The total \(x\)-mass over local occurrences outside the tight
+unions is \(pX-T_0\); the mass of all tight blocks of rank at
+least two is at most \(2(T_0-D)\), since \(t_{i,j}\leq
+2(t_{i,j}-1)\) for \(t_{i,j}\geq2\). Every element that
+fails the tight-rank-one condition contributes at least once
+to one of these two masses. Thus the sum of its \(x_e\) over
+all such elements is at most
+\[
+ (pX-T_0)+2(T_0-D)\leq3(pX-n).
+\]
+Those inside the band each contribute at least
+\(1/p-\eta\geq1/(2p)\). Their number is therefore less than
+\(6p^2\varepsilon n/(p-1)\leq12p\varepsilon n\).
+Combining the two estimates proves the lemma.
+\end{proof}
+
+\section{A small-degree vertex or an induced three-vertex path}
+
+A tight rank-one block contains no loop in its refined minor,
+because \(x_e>0\) for each element and \(x\in P'\).
+It is therefore the uniform rank-one matroid on that block.
+Form a simple graph \(G\) on \(E\), in which two distinct
+elements are adjacent if some tight rank-one block contains
+both. Because a good vertex has only rank-one blocks as
+its refined constraints, adding any collection of good
+vertices to a refined feasible set is allowed precisely when
+no new vertex is adjacent to a member of that set and no
+two new vertices are adjacent. Other constraints are unchanged.
+
+Each tight rank-one block contains at most \(p\) good elements:
+its fractional mass is one, and every good coordinate is at
+least \(1/p-\eta>1/(p+1)\).
+A good vertex thus has at most \(\Delta=p(p-1)\) good neighbors.
+Any bad element belongs to at most \(p\) rank-one blocks and
+has at most \(p^2\) good neighbors.
+
+Mark every bad element, every good neighbor of a bad element,
+and every good neighbor of one of those good neighbors.
+The number marked is at most
+\[
+ (1+p^2(1+\Delta))|\mathrm{Bad}|
+ \leq 2p^4|\mathrm{Bad}|
+ \leq40024p^9\varepsilon n<n
+\]
+by Lemma~\ref{badcount}, since \(p\geq3\) and by the
+definition of \(\varepsilon\).
+Choose an unmarked vertex \(v\). Then \(v\) and every one
+of its neighbors are good, and each neighbor of each
+neighbor of \(v\) is also good. In particular \(v\) and its
+neighbors have total degree at most \(\Delta\).
+
+\begin{lemma}\label{path}
+Either \(v\) has degree at most \(\Delta-1\), or it has
+two nonadjacent neighbors \(u,w\), giving an induced path
+\(u,v,w\) whose vertices and their external neighbors
+are all good and whose three vertices have degree at
+most \(\Delta\).
+\end{lemma}
+\begin{proof}
+Suppose \(\deg_G(v)=\Delta\). If its neighbors are not
+pairwise adjacent, the desired path exists by construction.
+Otherwise \(K=N_G[v]\) is a clique of size
+\(N=p^2-p+1\), all good. Every point \(a\in K\) belongs to
+\(p\) tight rank-one blocks. Their intersections with \(K\)
+each have at most \(p\) elements, and collectively cover
+all \(N-1=p(p-1)\) other points. Hence each intersection has
+exactly \(p\) elements and each other point occurs in exactly
+one of them.
+
+Regard the points of \(K\) and these restricted, indexed blocks
+as an incidence structure. Every point belongs to \(p\)
+blocks, and each pair of distinct points belongs to exactly
+one block. There cannot be duplicate restricted blocks,
+since their size is \(p\geq3\), and duplication would violate
+pair uniqueness. Double counting incidences gives exactly
+\(N\) blocks. Distinct blocks intersect in at most one point,
+and any one block meets exactly \(p(p-1)=N-1\) other blocks,
+by counting the other blocks incident with each of its \(p\)
+points. Thus every pair of distinct blocks meets once.
+There are four points with no three on one block: take two
+points and then a third outside their common block, possible
+because \(p<N\). The three blocks joining the chosen triple
+have union of size \(3p-3<N\) for \(p\geq3\), so choose the
+fourth outside that union. These properties give a projective
+plane of order \(p-1\), which is forbidden in the matchoid
+class under consideration.
+
+In the global matroid case, independently of whether a plane
+exists, the blocks of each one of the \(p\) global indices
+partition \(K\) into sets of size \(p\): every good point
+belongs to one block of each index, and all their restricted
+blocks have size \(p\) by the same count above. This is
+impossible since \(N\equiv1\pmod p\).
+Hence the clique case cannot occur in either class.
+\end{proof}
+
+\section{Fractional extension on the path}
+
+We use the following elementary list lemma on an interval
+equipped with length measure. All sets may be taken to be
+finite unions of half-open intervals.
+
+\begin{lemma}\label{list}
+Let \(A,B,C\) be finite unions of half-open subintervals
+of a bounded interval, with measures \(|A|,|B|\geq3d/2\)
+and \(|C|\geq2d\), where \(d>0\).
+There exist subsets \(A_0\subseteq A\), \(B_0\subseteq B\),
+\(C_0\subseteq C\), each of measure \(d\), such that
+\(C_0\) is disjoint from both \(A_0\) and \(B_0\).
+\end{lemma}
+\begin{proof}
+For the two endpoint lists, select from \(A\setminus C\)
+and \(B\setminus C\) as much of the demand as possible,
+up to \(d\). The remaining demands inside \(C\) are
+\[
+ a=\max(0,d-|A\setminus C|),\qquad
+ b=\max(0,d-|B\setminus C|).
+\]
+If \(a=0\) or \(b=0\), their inside selections can have union
+of measure at most \(d\leq |C|-d\), so the middle list
+has room for its demand.
+
+Otherwise
+\(|A\cap C|\geq a+d/2\) and
+\(|B\cap C|\geq b+d/2\), whence
+\[
+ |A\cap B\cap C|\geq a+b+d-|C|.
+\]
+Choose the two inside portions to have the largest possible
+overlap, of measure \(c=\min(a,b,|A\cap B\cap C|)\).
+This is feasible by selecting a common subset of measure \(c\)
+first and then filling each residual demand in its respective
+list. If both residual demands are positive the whole common
+part has already been used, so the extra portions are disjoint.
+The resulting inside union has measure
+\[
+ a+b-c=\max(a,b,a+b-|A\cap B\cap C|)\leq |C|-d,
+\]
+since \(a,b\leq d\) and \(|C|\geq2d\).
+The middle selection of measure \(d\) can be taken from the
+remaining part of \(C\). All selections with prescribed measures
+can be made as finite unions of half-open intervals.
+\end{proof}
+
+Return to Lemma~\ref{path}, and put \(d=1/p+\eta\).
+In the smaller-degree case delete the single good vertex \(v\)
+from the refined matchoid. In the path case delete \(u,v,w\).
+The resulting refined instance has smaller ground set and
+belongs to the same class. The restriction of \(x\) is
+fractionally feasible there. By the assumed minimality of the
+counterexample, it lies in \(\alpha\) times the integral
+feasible polytope of the smaller instance.
+
+Represent that containment by assigning to each remaining
+element \(e\) a set \(A_e\subseteq[0,\alpha)\) of measure
+exactly \(x_e\), such that for each point of the interval the
+elements assigned that point form a feasible set of the
+smaller refined instance. This is possible by taking a finite
+convex decomposition of the fractional vector divided by
+\(\alpha\) into incidence vectors, and partitioning
+\([0,\alpha)\) into half-open intervals of lengths given by
+\(\alpha\) times the corresponding convex coefficients.
+
+For a deleted good vertex \(y\), make its available list the
+complement in \([0,\alpha)\) of the union of \(A_e\) over
+neighbors \(e\) outside the deleted set. All such neighbors
+are good and have \(x_e\leq d\). If the number of these
+neighbors is \(k\), the list has measure at least \(\alpha-kd\).
+
+In the smaller-degree case this gives available measure at
+least
+\[
+ \alpha-(\Delta-1)d
+ =\frac2p-\varepsilon-(\Delta-1)\eta\geq d.
+\]
+Assign a subset of measure \(x_v\leq d\) to \(v\).
+In the path case the two endpoint lists each have measure
+at least \(\alpha-(\Delta-1)d\geq3d/2\), and the
+middle list has measure at least
+\[
+ \alpha-(\Delta-2)d
+ =\frac3p-\varepsilon-(\Delta-2)\eta\geq2d.
+\]
+The inequalities hold because
+\(\varepsilon+(\Delta+\tfrac12)\eta\leq1/(2p)\) and
+\(\varepsilon+\Delta\eta\leq1/p\), by the stated choices
+of \(\varepsilon,\eta\) and \(p\geq3\).
+Apply Lemma~\ref{list} to assign sets of measure \(d\)
+to the three path vertices with disjointness along the path.
+Trim each to its actual demand \(x_u,x_v,x_w\leq d\).
+Endpoints need not be disjoint, as they are nonadjacent.
+
+All external conflicts are avoided by construction. Since the
+new vertices are good and constrained only by rank-one blocks,
+each point of the interval now corresponds to a feasible set
+of the full refined instance. Partitioning the interval into
+finitely many cells with constant membership pattern gives
+\(x\in\alpha Q'\subseteq\alpha Q\). This contradicts the choice
+of \(x\) and completes the proof of Theorem~\ref{main}.
+
+\section{Consequences and sharpness of the plane criterion}
+
+The containment in Theorem~\ref{main} gives, for every
+nonnegative weight vector \(w\) and feasible fractional
+vector \(x\),
+\[
+ w\cdot x\leq\alpha\max_{I\in\mathcal F} w(I).
+\]
+This is a uniform improvement with a strictly positive
+\(\varepsilon\) depending only on \(p\), so it excludes
+equality of the supremum, rather than only attainment
+by some finite instance.
+
+If a projective plane of order \(p-1\) exists, the classical
+rank-one example has the lines as elements and a rank-one
+matroid on the lines through each point. Every line occurs
+in \(p\) local matroids. Its integral optimum under unit
+weights is one because every pair of lines meets; taking
+\(x_e=1/p\) for every line is feasible and has value
+\((p^2-p+1)/p=p-1+1/p\). This construction, credited to the
+hypergraph-matching literature \cite{FKS,CL} and explicitly
+translated in \cite[Proposition~5.4]{CZ}, together with their
+upper bound proves the other direction of Corollary~\ref{iff}.
+
+Bruck--Ryser \cite{BR} showed that a projective plane of order
+\(q\equiv1,2\pmod4\) requires \(q\) to be a sum of two integer
+squares. The order \(q=6\) fails this condition. Hence at
+\(p=7\) the weighted matchoid gap is at most
+\[
+ \frac{43}{7}-\frac1{10^6\cdot7^{10}}<\frac{43}{7}.
+\]
+This disproves the equality clause as stated in
+\cite[Conjecture~1]{LSV}. We do not determine the exact gap
+for parameters with no plane, nor do we show that it is at
+most \(p-1\) for arbitrary local matroids. For global matroid
+intersections our bound is unconditional in \(p\geq3\), and
+improves the natural-LP bound \(p-1+1/p\) of \cite{CZ}
+for \(p\geq4\), without resolving the conjectured \(p-1\)
+bound. These statements concern the ordinary local-rank
+relaxation; no stronger relaxation or runtime assertion
+is needed.
+
+\section*{Contribution and verification}
+The proof was developed using Asri, an OpenAI GPT-6.2 Astra
+Ultra assistant, under the author's direction. Independent AI
+checks reviewed the mathematical argument and performed exact
+finite diagnostics for the refinement, path-list extension
+and constant inequalities; OpenAI Codex assisted with release
+preparation. The result rests on the analytic proof rather than
+finite testing. No human peer review or formal proof-assistant
+verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BR}
+R.~H.~Bruck and H.~J.~Ryser,
+\emph{The nonexistence of certain finite projective planes},
+Canadian Journal of Mathematics \textbf{1} (1949), 88--93.
+\href{https://doi.org/10.4153/CJM-1949-009-2}{doi:10.4153/CJM-1949-009-2}.
+
+\bibitem{CL}
+Y.~H.~Chan and L.~C.~Lau,
+\emph{On linear and semidefinite programming relaxations for
+hypergraph matching}, Mathematical Programming \textbf{135}
+(2012), 123--148.
+\href{https://doi.org/10.1007/s10107-011-0451-5}{doi:10.1007/s10107-011-0451-5}.
+Author manuscript: \url{https://cs.uwaterloo.ca/~lapchi/papers/hypergraph.pdf}.
+
+\bibitem{CZ}
+Y.~Cong and Y.~Zhao,
+\emph{Integrality-gap bounds for weighted matchoids and matroid
+intersection}, \href{https://arxiv.org/abs/2609.21477v1}{arXiv:2609.21477v1},
+18 September 2026.
+
+\bibitem{FKS}
+Z.~F\"uredi, J.~Kahn and P.~D.~Seymour,
+\emph{On the fractional matching polytope of a hypergraph},
+Combinatorica \textbf{13} (1993), 167--180.
+\href{https://doi.org/10.1007/BF01303202}{doi:10.1007/BF01303202}.
+
+\bibitem{HM}
+M.~Hajiaghayi and D.~Mittal,
+\emph{Settling the approximability of \(k\)-set packing,
+\(k\)-dimensional matching, and \(k\)-matroid intersection},
+\href{https://arxiv.org/abs/2612.07662v3}{arXiv:2612.07662v3},
+14 December 2026.
+
+\bibitem{LSV}
+J.~Lee, M.~Sviridenko and J.~Vondr\'ak,
+\emph{Matroid matching: the power of local search},
+SIAM Journal on Computing \textbf{42} (2013).
+\href{https://doi.org/10.1137/11083232X}{doi:10.1137/11083232X}.
+Author manuscript:
+\url{https://theory.stanford.edu/~jvondrak/data/matroid-parity-SICOMP.pdf}.
+
+\bibitem{LOSW}
+A.~Linhares, N.~Olver, C.~Swamy and R.~Zenklusen,
+\emph{Approximate multi-matroid intersection via iterative refinement},
+\href{https://arxiv.org/abs/1811.09027v1}{arXiv:1811.09027v1},
+22 November 2018.
+\end{thebibliography}
+\end{document}

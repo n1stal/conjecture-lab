@@ -1,6 +1,6 @@
 # The circle minimizes the planar Euclidean photon-number integral
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2612.13755](https://aixiv.online/abs/2612.13755)
 
 **Result.** Proves the circle uniquely minimizes the Euclidean planar photon-number integral over smooth regular Jordan curves. The sharp value is 2π².
 

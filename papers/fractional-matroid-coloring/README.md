@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Combinatorics
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13759](https://aixiv.online/abs/2612.13759)
 
 **Result.** Two matroids on 24 common elements need three colors in their intersection, while their fractional chromatic number is 24/13. The gap is 15/13, which exceeds one. A family of such gaps tends to 6/5. The ordinary integer conjecture remains open.
 

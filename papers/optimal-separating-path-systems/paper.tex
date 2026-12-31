@@ -1,0 +1,498 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\idp}{p_{\mathrm{ID}}}
+\title{Optimal vertex-separating and identifying path systems are NP-complete}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A vertex-separating path system of a graph consists of simple paths such
+that each pair of distinct vertices is distinguished by membership in
+at least one path. For a graph on \(n\) vertices, the information bound
+is \(\ceil{\log_2 n}\). If coverage of every vertex is also required,
+the corresponding identifying path cover has lower bound
+\(\ceil{\log_2(n+1)}\). We prove that deciding attainment of either
+bound is NP-complete, even for connected chordal graphs formed from two
+split graphs joined by a single bridge. This resolves Conjecture~1 of
+Biniaz et al.\ (2025) and the general minimum identifying path cover
+complexity question of Foucaud and Kov\v{s}e (2013). The reduction from
+bipartite Hamilton circuit uses a padded split graph and an alternating
+Hamilton cycle of the Boolean lattice. The latter is a recent theorem
+of Dong and Mao (2026); we give a short adaptation of their construction
+to place the empty and full sets consecutively, allowing one reduction
+to treat both separation conventions.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs here are finite, simple and undirected. A path is a sequence
+of distinct vertices with consecutive vertices adjacent. Paths need not
+be induced, and a single vertex is permitted as a path. Given a graph
+\(G\), a collection of paths is \emph{vertex-separating} if, for every
+pair \(u,v\) of distinct vertices, some path contains exactly one of
+\(u,v\). It is an \emph{identifying path cover} if in addition every
+vertex is on at least one path. Write \(f(G)\) and \(\idp(G)\) for
+the minimum sizes of these two kinds of collections, respectively.
+
+For an indexed collection of \(k\) paths, associate to each vertex
+its \(k\)-bit membership signature. Separation is equivalent to
+injectivity of the signatures, while coverage is equivalent to the
+absence of the zero signature. Consequently, if \(n=|V(G)|\ge1\),
+\begin{equation}\label{eq:info}
+ f(G)\ge\ceil{\log_2 n},\qquad
+ \idp(G)\ge\ceil{\log_2(n+1)}.
+\end{equation}
+The first inequality permits one uncovered vertex. These are precisely
+the conventions in the two source papers \cite{biniaz,foucaud}.
+The identifying information bound is Foucaud and Kov\v{s}e's
+Theorem~2. Their Construction~7 and Theorem~8 already describe equality
+through realizability of binary-signature supports by paths, and
+Theorem~5 gives a general upper bound for connected graphs. Our use
+of saturated signatures and exact coordinate counts builds on these
+observations; the new step is the hardness reduction.
+
+Biniaz, Bose, De Carufel, Maheshwari, Miraftab, Odak, Smid, Smorodinsky
+and Yuditsky study \(f\) and its tree-system analogue in
+\emph{On Separating Path and Tree Systems in Graphs} \cite{biniaz}.
+Their final paper, Section~9, Conjecture~1, asks whether deciding
+attainment of the first information bound in \eqref{eq:info} is
+NP-complete. The immediately preceding paragraph also conjectures
+computational hardness of determining \(f(G)\) for general graphs.
+Foucaud and Kov\v{s}e introduced identifying path covers in
+\cite{foucaud}. They prove APX-completeness (Theorem~22) for every fixed vertex count per
+path of at least three, but leave the unrestricted minimum identifying path
+cover problem (MIN-IDPC) open in Section~5.
+
+\begin{theorem}\label{thm:main}
+Each of the following decision problems is NP-complete, even on
+connected chordal graphs consisting of two split graphs joined by a
+single bridge:
+\begin{enumerate}
+\item given \(G\), decide whether \(f(G)=\ceil{\log_2|V(G)|}\);
+\item given \(G\), decide whether
+\(\idp(G)=\ceil{\log_2(|V(G)|+1)}\).
+\end{enumerate}
+The first hardness restriction has \(2^k\) vertices and the second
+has \(2^k-1\) vertices, where \(k\) is the corresponding information
+bound. The threshold problems \(f(G)\le k\) and \(\idp(G)\le k\),
+with \(k\) part of the input, are also NP-complete on connected
+chordal graphs.
+\end{theorem}
+
+A split graph has a partition into a clique and an independent set;
+a chordal graph has no induced cycle of length at least four.
+Theorem~\ref{thm:main} is not a classification of the problems on
+trees, and does not address induced-path or edge-separation variants.
+We also do not require a fixed prescribed vertex count per path,
+unlike the restricted problem in \cite{foucaud}. Related recent
+research includes optimal vertex separation in random graphs
+\cite{lichev}, and the 2025 SPARC project description \cite{sparc},
+which identifies the complexity of separation by paths as an open
+research direction. Schubr's recent reports \cite{schubr1,schubr2}
+address graph products and a different recognition problem, namely
+existence of an identifying cover by paths of a prescribed vertex
+count, without minimizing their number.
+
+\section{A split graph with a Hamilton-path constraint}
+
+We use the NP-completeness of Hamilton circuit in bipartite graphs,
+proved by Itai, Papadimitriou and Szwarcfiter
+\cite[Lemma~2.1]{itai}. We may restrict to connected balanced
+bipartite input graphs \(J=(C_0,I_0;E_0)\), with
+\(|C_0|=|I_0|=m\ge2\). Indeed, a Hamilton circuit in a simple
+bipartite graph alternates between its two shores, which must have
+equal size, and implies connectedness. Inputs failing these
+conditions or having fewer than two vertices in either shore are
+recognizable NO instances and can be replaced by a fixed connected
+balanced NO instance, for example the four-vertex path.
+
+Choose a vertex \(c\in C_0\). Replace it by two distinct clones
+\(c',c''\), each with exactly the former neighbors of \(c\).
+At each clone attach a private path of two edges, with its intermediate
+vertex in the \(I\) shore and its new degree-one tip in the \(C\)
+shore. The resulting bipartite graph initially has \(b_0=2m+5\)
+vertices and one more \(C\) vertex than \(I\) vertices. Denote the
+two tips by \(s,t\).
+
+Let \(d\) be the smallest odd integer at least \(3\) such that
+\[
+ b=2^d-1\ge b_0.
+\]
+Extend one of the private tails by \(b-b_0\) edges, retaining
+alternation of shores and denoting the new tip by the same name.
+This number of edges is even, since both \(b,b_0\) are odd.
+Denote the padded graph by \(B\), with shores \(C,I\). We have
+\begin{equation}\label{eq:block}
+ |V(B)|=b,\qquad |C|-|I|=1,\qquad b=O(m).
+\end{equation}
+For the last assertion, \(b_0\ge9\), hence \(d\ge5\); the minimality
+of \(d\) gives \(2^{d-2}-1<b_0\), so
+\(b+1=2^d<4(b_0+1)\).
+
+\begin{lemma}\label{lem:block}
+The graph \(B\) has a Hamilton path if and only if \(J\) has a
+Hamilton circuit. Every Hamilton path of \(B\) has endpoints \(s,t\)
+and alternates between the shores, starting and ending in \(C\).
+\end{lemma}
+
+\begin{proof}
+Both tips are of degree one and must be endpoints of a Hamilton
+path. The private tails must be traversed to the clones (all their
+intermediate vertices have degree two). Removing these tails
+leaves a path from \(c'\) to \(c''\) through all other original
+vertices; identifying the two clones gives a Hamilton circuit
+of \(J\). Since \(m\ge2\), the circuit has at least four vertices
+and is not a degenerate two-cycle. Conversely, opening any Hamilton
+circuit of \(J\) at \(c\), placing its ends at the two clones, and
+extending by both tails gives a spanning \(s\)--\(t\) path of \(B\).
+Bipartiteness and the positions of the tips prove the last statement.
+\end{proof}
+
+Take four vertex-disjoint copies \(B_1,B_2,B_3,B_4\) of \(B\), with
+their respective shores \(C_i,I_i\), and add four vertices
+\(f_1,f_2,f_3,f_4\), called fillers. Complete
+\[
+ C^*=\bigcup_{i=1}^4 C_i\ \cup\ \{f_1,f_2,f_3,f_4\}
+\]
+to a clique. Retain all original block edges and add no other edges.
+In particular, the fillers belong to the clique and have no edges to
+any independent vertex. The resulting graph \(H\) is split, with independent set
+\(\bigcup_{i=1}^4 I_i\). It is connected: every vertex of an \(I_i\)
+has a neighbor in \(C_i\), and the vertices of \(C^*\) form one
+clique. Set
+\[
+ D=d+2,\qquad M=|V(H)|=4(b+1)=2^D .
+\]
+Thus \(D\) is odd. Designate the tip \(s\) in the first block as a
+\emph{portal} \(p\). We call the vertices of \(C^*\) simply clique
+vertices below.
+
+\begin{lemma}\label{lem:side}
+The graph \(H\) has a Hamilton path if and only if \(J\) has a
+Hamilton circuit.
+\end{lemma}
+
+\begin{proof}
+In a YES instance, concatenate the four Hamilton paths in the
+original bipartite blocks, inserting the fillers as singleton
+segments. All segments begin and end in the clique, so distinct
+segments can be joined using clique edges.
+
+Conversely, suppose \(H\) has a Hamilton path. Its two global
+endpoints cannot meet all four disjoint original blocks. Choose a
+block \(B_i\) containing neither endpoint. Split the Hamilton path's
+sequence into maximal contiguous segments lying wholly in this
+block, ignoring segments outside it. All the within-block segments
+start and end in \(C_i\), since a vertex of \(I_i\) has no neighbors
+outside its block. They have no consecutive \(I_i\) vertices.
+For any one such segment \(T\), let \(e_{CC}(T)\) be the number of
+consecutive pairs of clique vertices within it. Then
+\[
+ |V(T)\cap C_i|-|V(T)\cap I_i|=1+e_{CC}(T).
+\]
+To see this, list its clique vertices in order. Each gap between
+consecutive clique vertices contains either one independent vertex
+or no vertex, and the latter gaps are exactly the consecutive
+clique pairs. The identity also holds for a singleton segment,
+which must be a clique vertex. Summing over the \(r\) nonempty
+segments gives
+\[
+ 1=|C_i|-|I_i|=r+\sum_T e_{CC}(T).
+\]
+All summands are nonnegative and \(r\ge1\), so \(r=1\) and
+the single segment has no consecutive clique pair. This spanning
+segment uses only original bipartite block edges, as the construction
+added only clique edges. Lemma~\ref{lem:block} now gives a Hamilton
+circuit of \(J\).
+\end{proof}
+
+\section{Boolean labels and paths for individual coordinates}
+
+For a positive integer \(q\), write \(\mathcal B_q=2^{[q]}\) for the
+Boolean lattice ordered by inclusion. An alternating Hamilton
+cycle in this lattice is a cyclic ordering of all its distinct
+elements which alternates strict inclusions upward and downward;
+it is a cycle in the comparability graph, not in the Hasse diagram.
+Sets at positions where both incident steps point upward in the
+inclusion order are called low labels, and the others high labels.
+
+Dong and Mao \cite[Theorem~1.2(i), Corollary~1.3]{dongmao} recently
+proved Katona's conjecture that \(\mathcal B_q\) admits an alternating
+Hamilton cycle for every \(q\ge3\). We use a refinement in odd
+dimensions, placing the empty and full sets next to each other.
+For completeness, we give the required small adaptation of the
+even-cardinality case of their Lemma~2.2, with explicit credit for
+the four internal paths and the joining method.
+
+\begin{lemma}\label{lem:boolean}
+For every odd integer \(q\ge3\), \(\mathcal B_q\) admits an
+alternating Hamilton cycle with \(\varnothing\) and \([q]\)
+consecutive.
+\end{lemma}
+
+\begin{proof}
+In dimension three, encode sets by binary masks on the three
+coordinates. The following base cycle is that of Dong and Mao~\cite[Lemma~2.2]{dongmao}:
+\[
+ 0,7,1,3,2,6,4,5,0
+\]
+visits all eight sets and alternates strict inclusions. Its first
+edge joins the empty and full sets.
+
+For the induction, let \(x_1,\ldots,x_N\) be the cyclic list in
+dimension \(q\), where \(N=2^q\), \(x_1=\varnothing\),
+\(x_2=[q]\), and \(x_1<x_2>x_3<\cdots<x_N\). Here and below
+\(<\) denotes strict inclusion. Add two coordinates, represented
+by masks \(a\in\{0,1,2,3\}\). For each \(a\) take the internal
+path \((x_2,a),\ldots,(x_{N-1},a)\) in
+\(\mathcal B_q\times\mathcal B_2\). Join the four internal paths
+at their \(x_2\) and \(x_{N-1}\) ends by the following four
+alternating paths, respectively:
+\[
+\begin{array}{ll}
+ (x_2,0),(x_1,0),(x_2,3),\\
+ (x_2,1),(x_1,1),(x_1,3),(x_1,2),(x_2,2),\\[2pt]
+ (x_{N-1},3),(x_N,3),(x_{N-1},1),\\
+ (x_{N-1},2),(x_N,2),(x_N,0),(x_N,1),(x_{N-1},0).
+\end{array}
+\]
+In each list, inclusions are strict and alternate. This follows
+by using \(x_1<x_2\), \(x_{N-1}<x_N\), and ordinary mask
+inclusion for the steps with fixed first coordinate. The last two joining paths are the right-end connectors in Dong and Mao's even-case construction; the first two are modified to enforce extreme adjacency. At the ends
+of an internal path the inclusions alternate with the joining
+paths as well: \(x_2\) is high and \(x_{N-1}\) is low. Every
+vertex of the two end fibers appears once as an internal vertex
+of a joining path, while every other vertex lies on exactly one
+of the four disjoint internal paths. Contracting just the internal
+paths to their fiber indices, the left joining paths pair \(0\)
+with \(3\) and \(1\) with \(2\), and the right joining paths pair
+\(3\) with \(1\) and \(2\) with \(0\). Their union is a single
+four-cycle on the indices; thus the expanded cycle is connected
+and visits every vertex exactly once. The edge from \((x_1,0)\)
+to \((x_2,3)\) joins the new empty and full sets. This proves the
+induction.
+\end{proof}
+
+Suppose now that \(J\) is a YES instance. Fix one of the alternating
+Hamilton paths in each original bipartite block, oriented from
+its \(s\) tip to its \(t\) tip. Independently, take the cycle
+from Lemma~\ref{lem:boolean} in dimension \(D\), starting with
+the full set and traversing away from the adjacent empty set, so
+that the last label in the linear list is the empty set. Positions
+starting at zero alternate high, low, high, low, and so forth.
+Divide the \(M\) labels into four consecutive chunks of length
+\(b+1\), which is even. Each chunk's first \(b\) labels therefore
+alternate high-low-\(\cdots\)-high and its final label is low.
+
+Assign the first \(b\) labels of chunk \(i\) to the vertices of the
+chosen oriented Hamilton path of \(B_i\), in order, and the final
+label to \(f_i\). This defines a bijection
+\begin{equation}\label{eq:labels}
+ \ell:V(H)\longrightarrow \mathcal B_D,\qquad
+ \ell(p)=[D],\qquad \ell(f_4)=\varnothing.
+\end{equation}
+Every independent vertex in a block has a low label strictly
+contained in the labels of its two immediate clique neighbors
+along that block's path. Those two neighbors always exist because
+the paths start and end in \(C_i\).
+
+\begin{lemma}\label{lem:bits}
+For every \(j\in[D]\), there is a simple path \(R_j\) in \(H\)
+ending at \(p\) whose vertex set is
+\(S_j=\{v\in V(H): j\in\ell(v)\}\). In particular
+\(|V(R_j)|=M/2\) and \(f_4\notin V(R_j)\).
+\end{lemma}
+
+\begin{proof}
+In each block partition the selected vertices \(S_j\cap V(B_i)\)
+into maximal contiguous runs of the chosen block Hamilton path.
+A selected independent vertex forces both adjacent clique
+vertices selected by the label inclusions. Thus every nonempty
+run begins and ends in clique vertices; in particular a singleton
+run is a clique vertex. Treat each selected filler as another
+singleton run. These runs are vertex-disjoint. Concatenate them
+by edges of \(C^*\), obtaining a simple path with exactly the
+selected vertex set. The portal has full label, so belongs to
+\(S_j\); it is an endpoint of its own run because it is an endpoint
+of its block Hamilton path. Place that run last, oriented to end
+at the portal. The cardinality and omission of \(f_4\) follow
+from the bijection \eqref{eq:labels}.
+\end{proof}
+
+We emphasize that the labels and Hamilton paths in this section
+are only used to establish existence in a YES instance. Neither
+is needed in the graph construction of the reduction.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Take two disjoint copies \(H_A,H_B\) of \(H\), with portals
+\(p_A,p_B\), and add precisely one edge \(p_Ap_B\) between them.
+Call the resulting graph \(F\). A split graph is chordal:
+an induced cycle of length at least four must use at least two
+clique vertices (since the other shore is independent); three
+clique vertices give a chord, and exactly two force a cycle of
+length four with the clique edge as chord. The connecting bridge
+belongs to no cycle. Hence \(F\) is connected and chordal.
+Its vertex count is \(2M=2^{D+1}\) and its information bound is
+\(k=D+1\). The construction takes polynomial time and has
+\(O(m)\) vertices and \(O(m^2)\) explicitly constructible edges.
+
+\subsection{Separation without a coverage requirement}
+
+If \(J\) has a Hamilton circuit, use the paths \(R_j\) from
+Lemma~\ref{lem:bits} in each side. For each \(j\), concatenate its
+copy in \(A\), the bridge, and its reversed copy in \(B\).
+The result is a simple path, using exactly the vertices with
+local label containing \(j\) in both sides. Take as a further
+path any Hamilton path \(Q\) of \(H_A\), supplied by
+Lemma~\ref{lem:side}. The \(D+1\) paths give every vertex a
+signature consisting of its local \(D\)-bit label followed by
+its indicator of side \(A\). These signatures run through all
+\(2^{D+1}\) binary patterns exactly once, so separate every pair.
+The zero signature is allowed in this case. Bound
+\eqref{eq:info} gives \(f(F)=k\).
+
+Conversely, suppose \(F\) has a separating system with at most
+\(k\) paths. There must be exactly \(k\) paths, with the
+signatures exhaustively forming the binary cube, since
+\(|V(F)|=2^k\). In any coordinate exactly \(2^{k-1}=M\)
+signatures have a one; hence every path has exactly \(M\)
+vertices. Some path distinguishes \(p_A,p_B\). Such a path
+cannot traverse the bridge (which would require both portals),
+and therefore lies entirely in one side. Since it has \(M\)
+vertices, it is a Hamilton path in that side. By
+Lemma~\ref{lem:side}, \(J\) has a Hamilton circuit. This proves
+the reduction for the first decision problem.
+
+\subsection{Identifying path covers}
+
+From \(F\), delete the fixed filler \(f_4\) of side \(B\), and
+denote the new graph by \(F'\). This choice is independent of
+labels. The two sides are still connected split graphs joined
+by the bridge, so \(F'\) is connected and chordal. It has
+\(n'=2M-1=2^{D+1}-1\) vertices and the identifying information
+bound \(k=D+1\). Side \(A\) has \(M\) vertices and side \(B\)
+has \(M-1\).
+
+In a YES instance, the removed vertex is the unique zero
+signature for the preceding construction: its local label is
+empty and it lies on side \(B\). None of the \(D+1\) paths uses
+it. Thus the same paths in \(F'\) give all nonzero binary
+patterns exactly once, establishing both separation and
+coverage.
+
+Conversely, an identifying path cover with at most \(k\) paths
+in \(F'\) must have exactly \(k\) and exhaust all \(2^k-1\)
+nonzero signatures. A coordinate again has exactly \(M\)
+ones. A path distinguishing the two portals lies entirely in
+one side. With \(M\) vertices, it cannot fit in the smaller
+side \(B\) and must span \(H_A\). Lemma~\ref{lem:side}
+again forces a Hamilton circuit of \(J\). This proves the
+second reduction.
+
+\subsection{Membership in NP and the threshold problems}
+
+For either equality problem, \eqref{eq:info} gives the lower
+bound automatically. A certificate of at most the corresponding
+number of paths can be given by vertex sequences; checking
+distinct vertices and adjacency within each path, signature
+injectivity, and (where required) coverage takes polynomial
+time. This proves membership in NP. For the threshold problems,
+a parameter \(k\ge n\) is automatically feasible by singleton
+paths, so certificates have polynomial size even when \(k\)
+is encoded in binary. The same reductions, with \(k\) set
+to the respective information bound, prove NP-hardness.
+Consequently Theorem~\ref{thm:main} follows. Minimizing either
+quantity as a numerical function is NP-hard.
+
+\section{Scope, evidence and attribution}
+
+The argument gives one common hardness mechanism for two different
+separation conventions. The exact power-of-two sizes, bridge
+and leaf-tail constructions are important: near-saturation of
+signatures alone would not ensure the required path lengths.
+The Boolean-cycle existence theorem is due to Dong and Mao;
+the proof above uses an explicit modification of their joining
+paths to ensure empty/full consecutiveness, and does not claim
+novelty for the general alternating-cycle theorem. The NP-hard
+starting problem is credited to Itai, Papadimitriou and Szwarcfiter.
+
+The accompanying script provides finite diagnostics: ordinary
+bipartite Hamilton circuits and padded-block Hamilton paths
+are checked by exact finite searches, and YES certificates
+are constructed and checked path by path, including every
+signature. It also checks the alternating-cycle construction.
+It does not replace the analytic NO implication or constitute
+a formal proof or exhaustive test of the theorem.
+
+\paragraph{AI assistance disclosure.}
+This manuscript was developed with substantial assistance from
+Asri, using OpenAI GPT-6.2 Astra Ultra, including proof development,
+source checks, independent AI proof checking and computational
+diagnostics. Codex was used for release preparation. The named
+author is responsible for evaluating the work. Independent AI
+checks are not human peer review or formal theorem-prover
+verification. No claim is made of exhaustive literature
+coverage.
+
+\begin{thebibliography}{10}
+\bibitem{biniaz}
+A. Biniaz, P. Bose, J.-L. De Carufel, A. Maheshwari, B. Miraftab,
+S. Odak, M. Smid, S. Smorodinsky and Y. Yuditsky,
+On separating path and tree systems in graphs,
+\emph{Discrete Mathematics \& Theoretical Computer Science}
+27:2, \#12 (2025), Section~9, Conjecture~1.
+\href{https://doi.org/10.46298/dmtcs.12743}{doi:10.46298/dmtcs.12743};
+\href{https://arxiv.org/abs/2312.14295v3}{arXiv:2312.14295v3}.
+
+\bibitem{foucaud}
+F. Foucaud and M. Kov\v{s}e,
+Identifying path covers in graphs,
+\emph{Journal of Discrete Algorithms} 23 (2013), 21--34,
+Sections~4--5.
+\href{https://doi.org/10.1016/j.jda.2013.07.006}{doi:10.1016/j.jda.2013.07.006}.
+
+\bibitem{itai}
+A. Itai, C. H. Papadimitriou and J. L. Szwarcfiter,
+Hamilton paths in grid graphs,
+\emph{SIAM Journal on Computing} 11(4) (1982), 676--686,
+Lemma~2.1.
+\href{https://doi.org/10.1137/0211056}{doi:10.1137/0211056}.
+
+\bibitem{dongmao}
+Y. Dong and J. Mao,
+Alternating Hamilton paths and cycles in poset products,
+preprint (2026), Lemma~2.2, Theorem~1.2 and Corollary~1.3.
+\href{https://arxiv.org/abs/2610.18152v1}{arXiv:2610.18152v1}.
+
+\bibitem{lichev}
+L. Lichev and N. Sanhueza-Matamala,
+Vertex-separating path systems in random graphs,
+\emph{Random Structures \& Algorithms} (2026).
+\href{https://doi.org/10.1002/rsa.70091}{doi:10.1002/rsa.70091};
+\href{https://arxiv.org/abs/2408.01816}{arXiv:2408.01816}.
+
+\bibitem{sparc}
+N. Nisse and C. Thraves Caro,
+Separating Path systems: Algorithms, Resources, and Complexity
+(SPARC), 2025 ECOS-Sud Chile project results, project C25E06, p.~6.
+\url{https://www.univ-spn.fr/wp-content/uploads/resultats-AAP-ECOS-SUD-CHILI-2025.pdf}.
+
+\bibitem{schubr1}
+S. Schubr, Separating path and tree systems: Cartesian products,
+line graphs and triangulations, report LO-2026-0240v1 (27 November 2026),
+\href{https://doi.org/10.5281/zenodo.24595436}{doi:10.5281/zenodo.24595436}.
+\url{https://research.luminaryoddities.org/LO-2026-0240}.
+
+\bibitem{schubr2}
+S. Schubr, Recognising \(k\)-path identifiable graphs is NP-complete,
+report LO-2026-0241v1 (27 November 2026),
+\href{https://doi.org/10.5281/zenodo.24595440}{doi:10.5281/zenodo.24595440}.
+\end{thebibliography}
+\end{document}
