@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Perfect Graph with Comparability Cover Number Two and Partition Number Three}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gy\'arf\'as, Marits and T\'oth asked whether the minimum number of comparability subgraphs covering the edges of a perfect graph is always equal to the minimum number partitioning those edges. We answer this question negatively by constructing a perfect graph whose comparability cover number is two and whose comparability partition number is three. The construction adapts their rook-graph and directed-midpoint argument, using three vertices per cell and simplicial attachments that force an edge to belong to both of two hypothetical comparability parts.
+\end{abstract}
+
+\section{Introduction}
+
+A comparability graph is a graph that admits a transitive orientation: whenever two arcs $u\to v$ and $v\to w$ occur, the arc $u\to w$ also occurs. For a finite simple graph $G$, let $c(G)$ be the minimum number of comparability subgraphs whose edges cover $E(G)$, and let $p(G)$ be the minimum number of comparability subgraphs whose edges partition $E(G)$. These parameters are studied by Gy\'arf\'as, Marits and T\'oth \cite{gmt}. One always has $c(G)\le p(G)$. Recall that a graph is perfect if every induced subgraph $H$ satisfies $\chi(H)=\omega(H)$.
+
+The introduction of the first arXiv version of \cite{gmt}, dated 24 August 2024, states that the authors knew no perfect graph for which $p(G)>c(G)$. The second version (9 March 2026) repeats this observation, and version~3 (8 October 2026), Section~2.4, Remarks, explicitly poses the equality question as Problem~1. T\'oth also raised the question in his seminar of 21 April 2026 \cite{seminar} and at the 20th Eml\'ekt\'abla Workshop in July 2026 \cite{workshop}. We resolve this perfect-host question.
+
+\begin{theorem}\label{thm:main}
+There is a perfect graph $G$ on $15\,379$ vertices and $122\,863$ edges such that
+\[
+ c(G)=2,\qquad p(G)=3.
+\]
+\end{theorem}
+
+Our argument adapts the rook-graph construction, directed-midpoint good/bad distinction, four-sign count, and cross-edge incompatibility from Proposition~10 (pp.~7--8) of the first version of \cite{gmt} (Proposition~15 in version~2 and Proposition~16, pp.~11--13, in version~3). Their graph has $c(G)=p(G)=3$. We instead use cells of three vertices, rather than a single vertex, and replace the pendant-edge mechanism with simplicial prefix/suffix attachments. The new feature is an edge-deletion forcing gadget; the earlier rook and counting mechanisms are not claimed as new.
+
+A separate recent result of Rangineeni \cite{rangineeni}, dated 28 December 2026, already proves an unbounded gap for unrestricted hosts that are unions of two comparability graphs, even when partitioning into perfect subgraphs. As discussed in Section~\ref{sec:scope}, that construction has a nonperfect host, whereas our host is perfect. We make no claim of novelty for the unrestricted result or of an unbounded gap on perfect hosts.
+
+\section{An edge-deletion forcing gadget}
+
+\begin{lemma}\label{lem:gadget}
+Let $F$ consist of a clique on four vertices $x,y,z,w$ and two additional independent vertices $a,b$ with neighborhoods $\{y,z\}$ and $\{y,w\}$, respectively. Then $F$ is a comparability graph, but $F-xy$ is not.
+\end{lemma}
+\begin{proof}
+Orient the clique forwards in the order $y,z,x,w$, and orient $y\to a$, $z\to a$, $y\to b$, $b\to w$. This orientation is transitive.
+
+For the converse, in any transitive orientation of an induced two-edge path, the two edges must either both point towards or both point away from their common vertex. Otherwise transitivity would require the missing edge between the endpoints. Write $(u,v)$ for the assertion that the edge $uv$ is oriented $u\to v$. In $F-xy$ the following chain consists entirely of these equivalences:
+\begin{align*}
+(y,z)&\ \Longleftrightarrow\ (y,b)
+ \ \Longleftrightarrow\ (y,a)
+ \ \Longleftrightarrow\ (y,w)
+ \ \Longleftrightarrow\ (x,w)\\
+ &\ \Longleftrightarrow\ (b,w)
+ \ \Longleftrightarrow\ (z,w)
+ \ \Longleftrightarrow\ (z,a)
+ \ \Longleftrightarrow\ (z,x)
+ \ \Longleftrightarrow\ (z,y).
+\end{align*}
+Indeed, every consecutive pair has a common head or tail, with nonadjacent other endpoints. This forces opposite orientations of the same edge $yz$ to be equivalent, a contradiction.
+\end{proof}
+
+\section{The construction and upper bounds}
+
+Set $s=13$. Form a core with $s$ rows and $s$ columns; in each cell $(i,j)$ place three vertices $y_{ij},x_{ij},w_{ij}$. Two distinct core vertices are adjacent exactly when they share a row or column. Thus each row and column induces a clique with $3s$ vertices.
+
+In row $i$ order its vertices by first listing $y_{i1},\ldots,y_{is}$, then $x_{i1},\ldots,x_{is}$, and then $w_{i1},\ldots,w_{is}$. Define the analogous order in each column, replacing column indices by row indices.
+
+For every row $i$ and every triple $h<j<k$ of column indices, introduce distinct attachment vertices $a,b$ (indexed by this row and triple). The neighborhood of $a$ consists of the prefix of this row up to and including $y_{ij}$. The neighborhood of $b$ consists of the prefix up to and including $y_{ih}$ together with the suffix starting at and including $w_{ik}$. In each column do the same, using its order and triples of row indices. All attachment vertices are distinct, and form an independent set. Their neighbors are exactly the specified core vertices.
+
+The induced subgraph on
+\[
+ x_{ih},\ y_{ih},\ y_{ij},\ w_{ik},\ a,\ b
+\]
+is the graph $F$ of Lemma~\ref{lem:gadget}, with $x=x_{ih}$, $y=y_{ih}$, $z=y_{ij}$ and $w=w_{ik}$. Indeed, among these four core vertices $a$ is adjacent to exactly $y,z$, and $b$ to exactly $y,w$. The analogous statement holds in each column.
+
+\begin{lemma}\label{lem:perfect}
+The graph $G$ is perfect.
+\end{lemma}
+\begin{proof}
+The core is the line graph of the bipartite multigraph with $s$ vertices on each side and three parallel edges between each opposite pair. Each induced subgraph of the core corresponds to the line graph of a sub-multigraph. By K\H{o}nig's edge-coloring theorem for bipartite multigraphs, its chromatic number equals the maximum degree of that sub-multigraph. This degree is also a clique lower bound, so the induced subgraph is perfect.
+
+Each attachment is simplicial: its neighbors form a subset of a row or column clique. Adding a simplicial vertex to a perfect graph preserves perfection. To see this, take any induced subgraph containing the new vertex and color the old vertices with at most $\omega$ colors, where $\omega$ is the clique number of the induced subgraph. The new vertex has at most $\omega-1$ neighbors, since they form a clique, so its color can be chosen from the remaining colors. Apply this successively to the attachments.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+We have $c(G)\le2$ and $p(G)\le3$.
+\end{lemma}
+\begin{proof}
+Let $R$ be the graph consisting of all core edges within rows and all edges to row attachments, and let $C$ be its column analogue. They cover $E(G)$, overlapping exactly on the core edges within cells.
+
+Orient the core of each row forwards in its given order. For an attachment, orient every edge from its prefix into the attachment, and every edge from the attachment towards its suffix (which may be empty). This is a transitive orientation. A two-edge path within the core respects the total order. A path core--core--attachment has both core vertices in the prefix, and attachment--core--core has both core vertices in the suffix, so the required direct arc occurs. For core--attachment--core, the starting core vertex is earlier than the ending one, so the forward core arc occurs. Finally, no attachment--core--attachment path exists, because prefixes use only $y$-vertices and suffixes use only $w$-vertices. The rows are vertex-disjoint within $R$, apart from isolated vertices; hence $R$ is a comparability graph. The same proof applies to $C$, giving $c(G)\le2$.
+
+For $p(G)\le3$, use the following three edge classes: all core edges within rows; all core edges within columns joining distinct cells; all attachment edges. The first is a disjoint union of cliques. The second is a disjoint union, over columns, of complete multipartite graphs whose parts are the cells, and admits a transitive orientation by ordering each set of parts. The third is bipartite, with parts the core and the attachments, and can be oriented from one side to the other. The classes partition the edges, proving the second bound.
+\end{proof}
+
+\section{No partition into two comparability graphs}
+
+Suppose for contradiction that there is a partition of $E(G)$ into two comparability subgraphs. Color the two parts red and blue and give each a transitive orientation.
+
+Call a core vertex $v$ \emph{row-good in color $d$} if there is a directed two-edge path $u\to v\to w$ of color $d$ with $u,w$ in its row but outside its cell. Define column-goodness symmetrically. A vertex is row-bad if it is not row-good in either color, and column-bad is defined analogously. This is the directed-midpoint mechanism of \cite{gmt}, applied only to paths leaving the cell.
+
+\begin{lemma}\label{lem:cellcount}
+There exists a cell all three of whose vertices are row-good and column-good, with two later such cells in its row and two later such cells in its column.
+\end{lemma}
+\begin{proof}
+For a row-bad vertex, all edges of a given color to other cells in that row must be oriented in the same direction relative to the vertex, either all inwards or all outwards. If there are none in a color, either sign may be chosen. Assign such a vertex its ordered pair of signs for red and blue, with arbitrary valid choices when necessary. There are four types. Two row-bad vertices of the same type in different cells of a row cannot be adjacent: an edge of either color would have to be directed the same way relative to both its endpoints, which is impossible. But every two core vertices in the same row are adjacent. Therefore each type occurs among row-bad vertices in at most one cell of a row, and at most four cells per row contain any row-bad vertex. By symmetry at most four cells per column contain any column-bad vertex.
+
+Call a cell \emph{good} if all three of its vertices are both row-good and column-good. At most $4s$ cells contain a row-bad vertex and at most $4s$ cells contain a column-bad vertex, so at least $s^2-8s$ cells are good. In each row discard its last two good cells in column order (or all if fewer); in each column discard its last two good cells in row order (or all if fewer). Both discards are defined using the original set of good cells. At most $4s$ cells are discarded in total. Since $s^2-12s=13>0$, a good cell survives with two later good cells in each of its row and column.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+If a core vertex $v$ is column-good in color $d$, every edge $vt$ to another cell of its row or to a row attachment has the other color. The symmetric statement holds for row-goodness.
+\end{lemma}
+\begin{proof}
+Take a witnessing color-$d$ path $u\to v\to w$, with $u,w$ in the column of $v$ but outside its cell. Neither $u$ nor $w$ is adjacent to $t$: if $t$ is a core vertex in a different cell of the row of $v$, it shares neither row nor column with $u,w$; if $t$ is a row attachment, its neighborhood is confined to the row of $v$. An edge $vt$ of color $d$ would therefore give one of the forbidden directed two-edge paths $u\to v\to t$ or $t\to v\to w$. Interchanging rows and columns proves the other statement.
+\end{proof}
+
+In particular a vertex in a good cell is column-good in exactly one color: if it were column-good in both, Lemma~\ref{lem:block} would rule out both colors on an edge to any other cell in its row. Similarly its row-good color is unique. Moreover these two colors differ. If they coincided, an incoming arc from a witnessing row path and an outgoing arc from a witnessing column path would make a directed two-edge path in this common color whose endpoints share neither row nor column. That contradicts transitivity.
+
+Fix a good cell surviving Lemma~\ref{lem:cellcount}. Suppress its row index and denote its column by $h$. Choose two later good cells $j<k$ in that row. Consider the six-vertex gadget corresponding to these indices, with core vertices $x_h,y_h,y_j,w_k$ and attachments $a,b$. Each core vertex has a unique column-good color. Whenever two of these core vertices lie in distinct cells, their connecting edge avoids both their column-good colors, by Lemma~\ref{lem:block}. Thus these colors must coincide along every cross-cell edge. The cross-cell edges on these four core vertices form a connected graph, so all four column-good colors have a common value $d$. Every core edge in the gadget except $x_hy_h$ joins two different cells and is forced into the other color $e$. All gadget attachment edges also have color $e$, by Lemma~\ref{lem:block} applied to their core endpoints.
+
+If $x_hy_h$ did not have color $e$, restriction of the color-$e$ transitive orientation to the six gadget vertices would give a transitive orientation of exactly $F-xy$. This contradicts Lemma~\ref{lem:gadget}. Hence $x_hy_h$ has the color opposite to the column-good color of $x_h$.
+
+Now use the two later good cells in the column of the surviving cell and repeat the same argument with rows and columns interchanged. It forces the same edge $x_hy_h$ into the color opposite to the row-good color of $x_h$. Those two forced colors differ, as shown above. This contradicts the assumed edge partition.
+
+Thus $p(G)\ge3$, and Lemma~\ref{lem:upper} gives $p(G)=3$. Since $c(G)=1$ would imply $p(G)=1$, the bound $c(G)\le2$ shows $c(G)=2$. This proves Theorem~\ref{thm:main}; the construction has $3s^2+4s\binom{s}{3}=15\,379$ vertices, and direct counting gives $122\,863$ edges. In detail the core has $2s\binom{3s}{2}-3s^2$ edges, and attachments contribute $2s\sum_{1\le h<j<k\le s}(j+h+s-k+1)$ edges.
+
+\section{Scope and priority}\label{sec:scope}
+
+Rangineeni's earlier paper \cite{rangineeni}, version DOI \href{https://doi.org/10.5281/zenodo.25733525}{10.5281/zenodo.25733525}, gives for each $c$ a union of two comparability graphs which cannot be partitioned into $c$ perfect graphs. This answers Seymour's unrestricted-host boundedness question for perfect subgraphs and Sivaraman's equality question, and implies a negative answer to the boundedness question for comparability subgraphs in T\'oth's workshop Problem~2 \cite{workshop}. Its construction does not settle the perfect-host question: in Lemma~3 of \cite{rangineeni}, the five specified points form an induced $C_5$ in the host, since all five chords are absent from the host, not merely from the color class. We checked the public source at the pinned repository revision below. In contrast Theorem~\ref{thm:main} establishes a gap on a perfect host. We claim neither minimal order for our construction nor an unbounded gap on perfect hosts. Searches of public literature and proof repositories found no earlier resolution of the specific perfect-host question, but do not establish exhaustive priority.
+
+The directed analogue has a longer history. There the orientation of every edge is part of the input, and one covers or partitions the arcs of a digraph by partial orders. Fishburn and Spencer \cite{fs} gave an acyclic digraph with cover number two and partition number three, and Gutowski, Jilg, Lauerbach and Rams \cite{gjlr} give a small example whose only covering by two partial orders uses the central arc twice. Our setting leaves the orientations free and requires the host graph to be perfect.
+
+\paragraph{Verification and AI contribution.}
+Jaime Nistal is the sole human author. Proof development and manuscript drafting were assisted by Asri using OpenAI GPT-6.2 Astra Ultra in the research workflow, with separate independent AI proof checks. Claude Code checked the proof again and prepared the release. The supplied generator and finite diagnostics verify the explicit graph, the constructive covering and partition certificates, and the six-vertex obstruction; the lower bound is established by the analytic proof rather than an exhaustive solver run. No human peer review, formal proof verification, or Lean certification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{gmt}
+A. Gy\'arf\'as, M. Marits and G. T\'oth,
+Partitioning perfect graphs into comparability graphs,
+\href{https://arxiv.org/abs/2408.13523v1}{arXiv:2408.13523v1} (24 August 2024);
+\href{https://arxiv.org/abs/2408.13523v2}{v2} (9 March 2026);
+\href{https://arxiv.org/abs/2408.13523v3}{v3} (8 October 2026), Proposition~16 and Problem~1.
+
+\bibitem{seminar}
+G. T\'oth,
+Decomposing graphs into comparability graphs,
+Ker\'ekj\'art\'o seminar, 21 April 2026.
+\url{https://www.renyi.hu/en/node/4994}.
+
+\bibitem{workshop}
+G. T\'oth,
+Decomposing graphs into comparability graphs,
+20th Eml\'ekt\'abla Workshop, 19--23 July 2026, problem booklet p.~18 (PDF p.~20).
+\href{https://users.renyi.hu/~emlektab/Emlektab_book_2026.pdf}{Workshop booklet};
+\url{https://www.renyi.hu/~emlektab/main_booklet.html}.
+
+\bibitem{rangineeni}
+S. S. Rangineeni,
+A union of two perfect graphs that is not an edge-disjoint union of few perfect graphs,
+28 December 2026.
+\href{https://doi.org/10.5281/zenodo.25733525}{doi:10.5281/zenodo.25733525}.
+\href{https://github.com/0xeSR/math-portfolio-research-public/tree/a86fb37f49a2c85597ed5ab82f79f2bfab56d823/Princeton/Paul_Seymour/Perfect_Partitions}{Pinned public source repository}.
+
+\bibitem{fs}
+P. C. Fishburn and J. Spencer,
+Directed graphs as unions of partial orders,
+\emph{Pacific Journal of Mathematics} 39(1) (1971), 149--161.
+\href{https://doi.org/10.2140/pjm.1971.39.149}{doi:10.2140/pjm.1971.39.149}.
+
+\bibitem{gjlr}
+G. Gutowski, D. Jilg, A. Lauerbach and M. Rams,
+Decomposing directed graphs into partial orders is hard,
+\href{https://arxiv.org/abs/2610.37379v2}{arXiv:2610.37379v2}, 27 November 2026, Figure~1.
+\end{thebibliography}
+\end{document}

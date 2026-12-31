@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\pos}[1]{(#1)_+}
+\title{Approximation hardness of symmetric numerical matching at every fixed arity}
+\author{Jaime Nistal}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed integer \(k\ge4\), we prove that the maximum-cardinality version of symmetric numerical \(k\)-dimensional matching, even with unary numerical data, is APX-complete under PTAS-reductions. We give an \(L\)-reduction from degree-three Maximum Three-Dimensional Matching with constants \(\alpha=42k^2(k-1)+8\) and \(\beta=1\). This answers the higher-arity approximation question left open by Chen and Hall and by Jung. The reduction extends the one-live-port principle of Chen and Hall to arbitrary fixed arity by a \(k\)-uniform filler construction whose one-port shortage has an exact additive bound. We also obtain a constant perfect-completeness gap for every such arity.
+\end{abstract}
+
+\section{Introduction}
+
+In numerical \(k\)-dimensional matching there are \(k\) disjoint labeled classes of equally many items, each item has a positive integer weight, and a target \(T\) is prescribed. A legal tuple contains exactly one item from each class and has total weight \(T\). The maximum-cardinality problem asks for the maximum number of pairwise item-disjoint legal tuples. In the symmetric version, denoted \(\mathrm{Max\mbox{-}SN}k\mathrm{DM}\), all \(k\) classes carry the same multiset of weights. Occurrences with equal weights are still separate items. All arities in this paper are fixed constants.
+
+We use the usual notions of \(L\)-reduction and APX-completeness under PTAS-reductions, as in Chen and Hall~\cite{CHdec}. For maximization problems \(A,B\), an \(L\)-reduction consists of polynomial-time instance and solution maps and constants \(\alpha,\beta>0\) such that, for every source instance \(I\) and every destination solution \(Y\),
+\[
+ \opt_B(f(I))\le \alpha\opt_A(I),\qquad
+ \opt_A(I)-\operatorname{val}_A(g(I,Y))
+ \le\beta\bigl(\opt_B(f(I))-\operatorname{val}_B(Y)\bigr).
+\]
+We do not claim hardness under \(L\)-reductions from every problem in APX. Separately, a perfect-completeness gap of width \(\varepsilon>0\) is an NP-hard promise distinction between a perfect matching of size \(m\), where \(m\) is the class size, and optimum at most \((1-\varepsilon)m\). Such a gap excludes a PTAS unless \(\mathrm P=\mathrm{NP}\). An \(L\)-reduction is stronger in controlling the error from the actual optimum.
+
+Chen and Hall's August 2 tutorial~\cite{CHaug} gives the exact affine \(L\)-reduction for \(k=3\), including their pair compiler and one-live-port separation. Their December 15 work~\cite{CHdec}, Sections 6.2--6.7, presents that construction and explicitly leaves approximation hardness open for \(k\ge4\). It also proves strong NP-completeness of the decision problem for a family of fixed arities. Jung~\cite{Jung} extended the exact decision theorem to every fixed \(k\ge3\), with a separate \(3\)-uniform construction and dummy padding. His preprint explicitly leaves higher-arity maximum-cardinality approximation hardness open (pp.~10--11). We make no novelty claim for the decision theorem or the \(k=3\) approximation theorem. We use Chen and Hall's earlier approximation mechanism, but require a new local one-port certificate at higher arity. The generic bounded-defect charging also provides a way to transfer a gap through Jung's exact construction; we do not claim that such a transfer requires our particular gadget.
+
+\begin{theorem}
+\label{thm:main}
+For every fixed \(k\ge4\), unary \(\mathrm{Max\mbox{-}SN}k\mathrm{DM}\) admits an \(L\)-reduction from Maximum Three-Dimensional Matching of maximum occurrence degree three, with
+\[
+  \alpha=42k^2(k-1)+8,\qquad \beta=1.
+\]
+Consequently the problem is MAX SNP-hard via an \(L\)-reduction and APX-complete under PTAS-reductions.
+\end{theorem}
+
+The target in Theorem~\ref{thm:main} is an input integer; it is not required to equal the average total weight per tuple. In particular we do not claim an approximation result for the min--max scheduling objective. The numerical weights constructed below are polynomially bounded for each fixed \(k\).
+
+\section{A finite incidence gadget}
+
+Fix \(k\ge4\), and set
+\[
+ t=k(k-1),\qquad c=(k-1)^2,\qquad N_0=k+t+c=2t+1.
+\]
+The following finite role set, of size \(N_0\), is independent of the source instance. Its elements are \(k\) ports \(P_i\), \(t\) private roles \(Q_{ij}\), and \(c\) private central roles \(C_\ell\). Indices \(i\) are in \(\mathbb Z/k\mathbb Z\), \(j\) in \(\{0,\ldots,k-2\}\), and \(\ell\) in \(\{0,\ldots,c-1\}\). The patterns are
+\[
+ \begin{split}
+ F_i&=\{P_i\}\cup\{Q_{ij}:0\le j\le k-2\},\\
+ E_{ij}&=\{Q_{ij}\}\cup\{C_\ell:M_{\ell,ij}=1\},\\
+ P_\mathrm{all}&=\{P_i: i\in\mathbb Z/k\mathbb Z\}.
+ \end{split}
+\]
+Here \(M\) is the \(0\)--\(1\) matrix defined next. We call \(F_i\) and \(E_{ij}\) fillers, and \(P_\mathrm{all}\) the main pattern.
+
+For each \(i\) introduce two special rows, one for each \(r=0,1\). The row \((i,r)\) includes all \(k-1\) columns \(E_{ij}\) of group \(i\), and the singleton column \(E_{i+r+1,r}\). All group indices in this prescription are cyclic. Thus each group receives two incoming singleton incidences in distinct columns, namely \(E_{i,0}\) and \(E_{i,1}\).
+
+The remaining \(c-2k=k^2-4k+1\ge1\) rows are called balanced rows and include exactly one \(E\)-column in each group. To assign them, independently for each group \(i\), take a list containing each column \(E_{ij}\) as many times as needed to bring its current column sum up to \(k-1\). Every column already has two incidences in its own special rows and optionally one incoming singleton incidence. The list therefore has length
+\[
+   (k-1)(k-3)-2=c-2k.
+\]
+Assign the list in increasing order of \(j\) to the balanced rows in any fixed order. This defines the matrix completely. Every row of \(M\) has sum \(k\), every column sum \(k-1\), and each column also appears in at least one row other than its two own special rows. Such a non-own row contains just one column from its group.
+
+Write \(B\) for the \(c\times k\) matrix of group sums, \(B_{\ell i}=\sum_j M_{\ell,ij}\). Its special rows give the linear forms
+\[
+   (k-1)f_i+f_{i+1},\qquad (k-1)f_i+f_{i+2}.
+\]
+In particular, \(B\) has full column rank: if \(Bf=0\), the first set of equations and a coordinate of maximum absolute value give \((k-1)\max_i|f_i|\le \max_i|f_i|\), hence \(f=0\).
+
+\subsection{The role filter}
+
+We identify a pattern with its incidence vector in the role set. A vector with nonnegative integer entries and total \(k\) specifies a multiset of \(k\) roles, which is not assumed to be a set in advance.
+
+\begin{lemma}
+\label{lem:roles}
+The only nonnegative integer vectors of total \(k\) in the rational span of all \(F_i,E_{ij},P_\mathrm{all}\) are those very patterns.
+\end{lemma}
+
+\begin{proof}
+Let the coefficients of a span representation be \(f_i,e_{ij},z\), respectively. They are initially arbitrary rationals. The port, \(Q\), and central coordinates of the resulting vector satisfy
+\[
+   p_i=f_i+z,\qquad q_{ij}=f_i+e_{ij},\qquad d=Me .
+\]
+Let \(P_{\rm tot}=\sum_i p_i\), \(Q_{\rm tot}=\sum_{ij}q_{ij}\), and \(b=\sum_{ij}e_{ij}\). Each pattern has \(k\) roles, so the sum of all coefficients is one. Substituting \(f_i=p_i-z\) and \(e_{ij}=q_{ij}-p_i+z\) gives
+\[
+ 1=Q_{\rm tot}-(k-2)P_{\rm tot}+(k-1)^2z.
+\]
+Every central coordinate is an integer; because each row of \(M\) has sum \(k\), each central coordinate is congruent to \(kz\) modulo one. Hence both \(kz\) and \((k-1)^2z\) are integers. Their coprimality implies \(z\in\mathbb Z\), so all \(f_i,e_{ij}\) are integers.
+
+The central coordinate sum is \((k-1)b\), which is between zero and \(k\). Therefore \(b\in\{0,1\}\). If \(z<0\), nonnegativity of the ports implies \(f_i\ge -z\), so the coefficient sum \(\sum_i f_i+b+z\) exceeds one, a contradiction. If \(z\ge2\), then
+\[
+ P_{\rm tot}=1-b+(k-1)z\ge2(k-1)>k,
+\]
+again impossible. Thus \(z\in\{0,1\}\).
+
+If \(z=1\), then \(P_{\rm tot}=k-b\). Together with the central sum \((k-1)b\) and total \(k\), this forces \(b=0\) and \(q=d=0\). Hence \(e_{ij}=-f_i\), and \(0=Me=-Bf\). Full rank of \(B\) gives \(f=e=0\); the pattern is \(P_\mathrm{all}\).
+
+Now suppose \(z=0\). Then \(f=p\ge0\), and \(\sum_i f_i=1-b\). If \(b=1\), all \(f_i=0\) and \(e=q\ge0\) has sum one, giving a single \(E_{ij}\). If \(b=0\), exactly one \(f_i=1\) and all others vanish, with \(d=0\). For any group \(a\ne i\), all its \(e_{aj}\) are nonnegative. At least one of its two own special rows has extra group different from \(i\). All columns of that row have nonnegative coefficients, so its zero central coordinate forces every \(e_{aj}=0\). This disposes of all groups other than \(i\). Each \(E_{ij}\) has a non-own central row containing only that one column of group \(i\); all other coefficients in that row are already zero. Consequently \(e_{ij}=0\) as well, and the pattern is \(F_i\).
+\end{proof}
+
+\subsection{The locality filter}
+
+The private projection of a filler deletes its port, if any, leaving a subset of private roles.
+
+\begin{lemma}
+\label{lem:local}
+The private projections of the fillers are linearly independent. Moreover, for the private projection of any filler, the only subsets whose incidence vectors lie in the rational span of all private projections are the empty subset and the entire projection.
+\end{lemma}
+
+\begin{proof}
+A vector in the private span has \(q_{ij}=f_i+e_{ij}\) and \(d=Me\). It follows that
+\[
+      Bf=Mq-d.
+\]
+If both \(q,d\) vanish, full rank of \(B\) gives \(f=0\) and then \(e=0\), proving independence.
+
+For a subset of the private projection of \(F_i\), let \(q\) be the indicators of its chosen \(Q_{ij}\) and let \(s\) denote their number. Then \(d=0\), and the equation is \(Bf=Mq\). Subtracting the two special rows with own group \(a\) whose two extra groups avoid \(i\) shows \(f_{a+1}=f_{a+2}\). These adjacent equalities connect all \(k-1\) groups outside \(i\) along the cyclic path avoiding \(i\). Their coefficients have a common value \(u\). A special row whose own and extra groups both differ from \(i\) gives \(ku=0\). Such a row exists for \(k\ge4\). Therefore \(u=0\). A special row with extra group \(i\) has right-hand side zero or one (depending on whether its singleton column is chosen), so \(f_i\in\{0,1\}\). Finally, an own special row of \(i\) gives \(s=(k-1)f_i\). All the \(Q_{ij}\) are thus selected, or none are.
+
+For a subset of \(E_{ij}\), \(q\) is either the indicator of its one \(Q_{ij}\), or zero, and \(d\) is the indicator of a subset of its central roles. The vector \(Mq-d\) is supported only on central rows incident to column \(E_{ij}\). For each \(a\ne i\) take an own special row with extra group \(b\ne i\). Its equation is \((k-1)f_a+f_b=0\). Choosing a coordinate of maximum absolute value outside \(i\) implies all \(f_a=0\) for \(a\ne i\). The two special rows with extra group \(i\) target distinct columns of group \(i\), so at least one avoids \(E_{ij}\). Its equation forces \(f_i=0\). Hence \(d=Mq\), which says that the entire private projection is chosen or the subset is empty.
+\end{proof}
+
+\section{A numerical compiler}
+
+Start from \(k\) source classes of \(n\) occurrences each, with arbitrary positive integer weights \(a_{g,i}\) for \(g\in\{1,\ldots,n\}\) and role \(i\), and target \(T\). For the moment no symmetry is assumed. The source group \(g\) contains the occurrence of each role indexed by \(g\). Our base catalogue consists of one occurrence of every gadget role in every group, so has \(N_0n\) distinct labeled occurrences. The output has \(k\) disjoint labeled copies of this same catalogue. We construct its numerical weights in a constant number of coordinates.
+
+\paragraph{Role coordinates.}
+Take a rational basis of the nullspace of the matrix whose rows are all full patterns \(F_i,E_{ij},P_\mathrm{all}\). Scale each basis vector to an integer vector. For an occurrence of any role, use its entry in each basis vector as a coordinate, in every group, with target zero. The sum of the role coordinates of a multiset of \(k\) occurrences is zero if and only if its role vector lies in the rational span of the patterns. Lemma~\ref{lem:roles} therefore forces the tuple to be a filler or a main pattern.
+
+\paragraph{Locality coordinates.}
+Likewise take integer-scaled rational nullspace basis vectors \(u\) of the matrix of the private projections of all fillers, extended by zeros at ports. For each such vector and each \(h=0,\ldots,k-1\), use the coordinate \(g^h u(R)\) on role \(R\) of group \(g\), with target zero. In a tuple with legal role pattern \(F_i\) or \(E_{ij}\), let \(s_g\) be the sum of \(u(R)\) over its selected private roles in group \(g\). There are at most \(k\) different group indices in the tuple. The locality equations are
+\[
+       \sum_g g^h s_g=0,\qquad h=0,\ldots,k-1.
+\]
+By the Vandermonde determinant on the distinct group indices, every \(s_g\) is zero. This holds for every basis vector \(u\). The subset of private roles selected from a given group is therefore in the span of the private filler projections. Lemma~\ref{lem:local} shows it is empty or the whole private role pattern. Thus all private roles of any legal filler lie in the same group. The locality coordinates of a main pattern always vanish.
+
+\paragraph{Source coordinate.}
+The source coordinate of port \(P_i\) of group \(g\) is \(a_{g,i}\). Choose private source coordinates for group \(g\) by solving the system requiring sum \(T\) on every local \(F_i,E_{ij}\), using the prescribed port source coordinates. By the independence assertion of Lemma~\ref{lem:local}, this system has full row rank, so it is solvable for every choice of prescribed values. A fixed rational right inverse has denominators dependent only on \(k\). Clear its common denominator for the source coordinates and source target. A legal \(F_i\) filler with private group \(g\) can then use only a port of role \(i\) and source value \(a_{g,i}\), although a port of that same value from another group is allowed. A legal \(E_{ij}\) filler has all its roles in one group. For a main pattern, source-coordinate equality is precisely the source sum equation for its \(k\) port values. Conversely each of the fillers or main tuples satisfying these conditions has all required coordinate sums.
+
+\paragraph{Scalar encoding.}
+The input weights are positive integers, but the auxiliary coordinates may be signed. For each coordinate, shift every occurrence by a common integer large enough to make it positive, shifting the coordinate target by \(k\) times that amount. Choose one integer base larger than both every possible sum of \(k\) shifted values in any coordinate and every shifted coordinate target. Encode the coordinates as successive digits in that base. Thus there are no carries, and equality of the scalar weight sum to the scalar target is equivalent to equality in every coordinate. All final weights and the target are positive integers.
+
+The number of coordinates is constant for fixed \(k\). The role and private basis vectors have constant integer sizes, locality powers are at most \(n^{k-1}\), and the source coordinates have magnitude \(O_k(T+\max a_{g,i})\) before shifting and scaling. Consequently the scalar base and every encoded integer are bounded by polynomials in the unary input length for fixed \(k\). The construction is polynomial-time even when numerical data in input and output are represented in unary.
+
+\paragraph{Forgetting and restoring class labels.}
+In a matching of the \(k\) identical labeled classes, forget the class labels but retain the base-occurrence identities. This gives a multiset of legal \(k\)-incidence tuples, each base occurrence having incidence degree at most \(k\); its size equals the matching size. Conversely, for any such family of incidence tuples form the bipartite incidence multigraph between tuple copies and base occurrences. Its maximum degree is at most \(k\), and a tuple vertex has degree exactly \(k\). K\H{o}nig's line-coloring theorem gives a proper coloring of the incidence edges with \(k\) colors in polynomial time. Regard these colors as class labels. Each tuple then uses one occurrence from each class, and no physical occurrence is reused. Thus this creates a matching of exactly the same cardinality. This is the copy-forgetting and restoration device of~\cite{CHaug,CHdec}.
+
+\section{An exact filler-shortage bound}
+
+\begin{lemma}
+\label{lem:shortage}
+In a single group suppose \(f_i\) copies of the filler \(F_i\) and \(e_{ij}\) copies of \(E_{ij}\) are selected, subject to private incidence capacities of \(k\). Then
+\[
+       L=2t-\sum_i f_i-\sum_{ij}e_{ij}\ge0,
+       \qquad
+       \pos{k-1-f_i}\le L\quad\text{for every }i .
+\]
+The canonical choice \(f_i=k-1,\ e_{ij}=1\) attains \(L=0\).
+\end{lemma}
+
+\begin{proof}
+The private capacities are \(f_i+e_{ij}\le k\) and \(Me\le k\) coordinatewise. Let \(F=\sum_i f_i\), \(E=\sum_{ij}e_{ij}\), and \(D_Q=\sum_{ij}(k-f_i-e_{ij})\ge0\). Summing the central capacities gives
+\[
+  (k-1)E\le ck=k(k-1)^2,\quad\text{so }E\le t.
+\]
+Summing the \(Q\) capacities with their deficits gives
+\[
+  (k-1)F+E=k^2(k-1)-D_Q.
+\]
+In consequence
+\[
+  F+E
+  =k^2+\frac{k-2}{k-1}E-\frac{D_Q}{k-1}
+  \le 2t-\frac{D_Q}{k-1}.
+\]
+In particular \(L\ge0\). In an own special central row for group \(i\) all its \(k-1\) columns occur, so \(\sum_j e_{ij}\le k\). Therefore
+\[
+ D_Q\ge(k-1)(k-f_i)-\sum_j e_{ij}
+ \ge (k-1)(k-1-f_i)-1.
+\]
+We obtain \(L\ge k-1-f_i-1/(k-1)\). Because \(L\) and \(f_i\) are integers and \(1/(k-1)<1\), it follows that \(L\ge k-1-f_i\); combine this with \(L\ge0\). The canonical choice saturates each \(Q\) and each central role, using exactly \(2t\) fillers and \(k-1\) incidences at each corresponding port.
+\end{proof}
+
+The lemma bounds the loss against one specified port. We do not assert that the sum of all port shortages is bounded by the loss. This distinction is the reason for the one-live-port separation used below.
+
+\section{The approximation-preserving reduction}
+
+\subsection{Source preparation and separation}
+
+We use Maximum Three-Dimensional Matching restricted to three-partite hypergraphs of maximum occurrence degree three (Max-3DM-3), a MAX SNP-complete problem~\cite{Kann}. Let the source instance have \(p>0\) edges and optimum \(s^*\); isolated vertices can first be deleted. A maximal matching of size \(s\) covers at most \(7s\) edges, since each selected edge can intersect at most six other edges. Thus \(p\le7s^*\).
+
+Chen and Hall's pair compiler~\cite[Theorem~6.4]{CHdec}, developed in their earlier tutorial~\cite{CHaug}, gives three numerical classes of sizes at most \(3p\), with positive unary-polynomial weights and a target \(T_0\). There is a computable offset \(r\le p\), namely their number of represented pairs, such that the numerical optimum is exactly \(r+s^*\). A source matching of size \(s\) extends to a numerical matching of size \(r+s\), and any numerical matching of size \(q\) decodes to a source matching of size at least \(\max(0,q-r)\). We invoke this established compiler and its decoder without repeating their proof.
+
+Pad the three classes to a common size \(m\le3p\) by adding items of weight \(T_0+1\) to the smaller classes. No source triple can contain such an item. Then add \(k-3\) classes of \(m\) unit-weight items and replace the target by \(T=T_0+(k-3)\). In any legal \(k\)-tuple, these added classes contribute exactly \(k-3\); hence legal tuples correspond exactly to original legal triples with arbitrary extra dummy items. The optimum stays \(r+s^*\), and the original high-weight padding items remain unusable. This step uses the ordinary numerical \(k\)-dimensional matching padding, not the symmetric gadget.
+
+Now separate all \(k m\) source occurrences into \(n'=k m\) groups, following Chen and Hall's one-live-port method~\cite[Section~6.3]{CHdec}. For each occurrence in a source class of role \(i\), create a group that has this occurrence as its port of role \(i\), and put new barrier items of weight \(T+1\) at all other port roles. Because all weights are positive, no new barrier can occur in a target-sum main tuple. The possibly usable original item, including a unit item in one of the \(k-3\) dummy classes, is the group's single \emph{potentially live} port. Repeat equal values in a class as separate groups, retaining their occurrence identities. The separated numerical instance has precisely the same feasible target tuples up to the natural identification of occurrences. An old padding item at a designated port is in fact unusable; treating it as potentially live does not change this statement.
+
+Apply the numerical compiler of Section 3 with these \(n'\) groups. Its weights are unary-polynomial in the original source size, since both \(k\) and the number of coordinates are fixed and the Chen--Hall compiler has unary-polynomial weights. Let
+\[
+                  A_0=2t=2k(k-1).
+\]
+
+\subsection{Exact affine behavior}
+
+\begin{lemma}
+\label{lem:affine}
+For a separated source instance with \(n'\) groups and numerical optimum \(s_{\rm N}^*\), the compiled symmetric instance has optimum \(A_0n'+s_{\rm N}^*\). Every symmetric matching of size \(v\) decodes to a source numerical matching of size at least \(\max(0,v-A_0n')\).
+\end{lemma}
+
+\begin{proof}
+For each group take the canonical \(A_0\) fillers, selecting the port of that group whenever a filler needs a port. These use each private occurrence \(k\) times and each port \(k-1\) times. Given any source numerical matching of size \(s\), use its tuples as main patterns at their corresponding ports, adding at most one incidence per port. All degrees are at most \(k\). Restore labels as in Section 3 to get a symmetric matching of size \(A_0n'+s\).
+
+Conversely, forget the class labels of an arbitrary compiled matching of size \(v\). By the role filter each tuple is a filler or main pattern, with counts \(f,h\) respectively, \(v=f+h\). By the locality filter each filler has a unique private group. Let \(f_{g,i}\) be the number of its \(F_i\)-fillers in group \(g\), and let \(f_g\) be the total number of all fillers whose private group is \(g\). Lemma~\ref{lem:shortage} applies in each group; set \(L_g=A_0-f_g\ge0\).
+
+Consider a fixed source role \(i\) and source weight \(a\) that appears at potentially live ports in \(r_i(a)\) groups. We count the possibly used real source occurrences of that role and value, not barrier occurrences: a barrier of weight \(T+1\) cannot be this value in any legal main tuple. The total available incidence capacity of the occurrences of role \(i\), value \(a\) is \(k r_i(a)\). Fillers of the corresponding private groups consume at least
+\[
+                   \sum_{g:\,a_{g,i}=a,\ i\text{ potentially live}} f_{g,i}
+\]
+incidences at ports of this role and value. The source-coordinate filter proves this even when a filler takes its port from another equal-valued occurrence. Hence the number \(h_i(a)\) of main incidences of this role and value satisfies
+\[
+ \pos{h_i(a)-r_i(a)}
+ \le
+ \sum_{g:\,a_{g,i}=a,\ i\text{ potentially live}}
+             \pos{k-1-f_{g,i}} .
+\]
+This follows by subtracting the displayed lower bound on filler usage from \(k r_i(a)\) and taking the positive part. Since a group has only one potentially live port, each group can appear in at most one sum when the right-hand sides are summed over roles and values. By Lemma~\ref{lem:shortage}, the total excess is thus at most
+\[
+                  \sum_g L_g=A_0n'-f .
+\]
+To repair the main family, whenever a role and value has more incidences than its source multiplicity, delete a main tuple containing such an incidence. Each deletion reduces the current total excess by at least one and never creates another excess. At most the displayed number of deletions is needed. Assign the remaining incidences injectively to the source occurrences of their respective role and value. These are legal source tuples, by the source-coordinate equation, and they now use no occurrence twice. The reconstructed source numerical matching has size at least
+\[
+        \max\{0,h-(A_0n'-f)\}=\max\{0,v-A_0n'\}.
+\]
+All filtering, counting, deletion and reassignment operations are polynomial time. Applying the reverse inequality to an optimal destination solution proves the required upper bound, and the forward extension proves equality.
+\end{proof}
+
+\subsection{The two \texorpdfstring{\(L\)}{L}-inequalities}
+
+The original 3DM instance, numerical compiler, padding, separation and Lemma~\ref{lem:affine} together show
+\[
+              \opt_{\rm SN}=A_0n'+r+s^*=\Gamma+s^*,
+              \qquad \Gamma=A_0n'+r.
+\]
+Any compiled symmetric matching of cardinality \(v\) decodes first to a separated numerical matching and then, via the Chen--Hall pair decoder, to a source matching of cardinality \(s_Y\ge\max(0,v-\Gamma)\). If \(v\ge\Gamma\), then \(s^*-s_Y\le s^*+\Gamma-v\). If \(v<\Gamma\), the latter expression exceeds \(s^*\), so the same inequality also holds. This is the second \(L\)-inequality with \(\beta=1\).
+
+As \(n'=km\), \(m\le3p\), \(r\le p\), and \(p\le7s^*\),
+\[
+ \begin{split}
+       \opt_{\rm SN}
+       &\le \bigl(6k^2(k-1)+1\bigr)p+s^*\\
+       &\le \bigl(42k^2(k-1)+8\bigr)s^* .
+ \end{split}
+\]
+This is the first \(L\)-inequality. For the empty source instance use the fixed symmetric instance consisting of a common catalogue with one item of weight \(1\) and target \(k+1\); it has optimum zero, so both inequalities hold.
+
+This proves the hardness assertion in Theorem~\ref{thm:main}. For any fixed \(k\), enumeration of all possible class-transversal \(k\)-tuples is polynomial, so a maximal set of item-disjoint target tuples can be computed greedily. Each chosen tuple intersects at most \(k\) members of an optimal disjoint family, and maximality makes this charging exhaustive. Thus the problem is in APX with a \(k\)-approximation. The \(L\)-reduction from the MAX SNP-complete source establishes APX-hardness under PTAS-reductions, and membership proves APX-completeness as claimed.
+
+\section{Perfect-completeness gap}
+
+For completeness, the same finite compiler yields a gap on instances not subjected to one-live-port separation. This is a separate statement from the \(L\)-reduction; its reverse estimate is measured from the perfect upper bound, not the actual optimum.
+
+\begin{corollary}
+\label{cor:gap}
+For every fixed \(k\ge4\), there exists \(\varepsilon_k>0\) such that it is NP-hard, for unary \(\mathrm{Max\mbox{-}SN}k\mathrm{DM}\) instances with \(M\) items per class, to distinguish optimum \(M\) from optimum at most \((1-\varepsilon_k)M\).
+\end{corollary}
+
+\begin{proof}
+Use Chen and Hall's unary perfect-completeness gap for \(\mathrm{Max\mbox{-}N3DM}\)~\cite[Theorem~5.3]{CHdec}, of width \(\varepsilon>0\), and add \(k-3\) unit-weight classes as before, preserving the optimum. Apply the numerical compiler directly to the resulting \(k\)-class instance with \(n\) occurrences per class; its groups are the source indices, now having all \(k\) source ports. Its perfect upper bound is \(M=N_0n=(A_0+1)n\). A perfect source matching extends by canonical fillers to a perfect destination matching.
+
+Suppose a destination matching has cardinality \(M-d\). After forgetting labels, the total deficit of the base-occurrence degrees from capacity \(k\) is \(kd\). Call a group deficient if any of its private occurrences has a positive deficit; there are at most \(kd\) deficient groups. In a nondeficient group, all \(Q\)-capacities and central capacities are saturated. From the \(Q\)-equalities \(e_{ij}=k-f_i\), and the central equalities then give \(Bf=k(k-1)\mathbf 1\). As \(B\) has row sums \(k\) and full column rank, \(f_i=k-1\) and \(e_{ij}=1\), precisely the canonical values.
+
+Write \(f\) for the total filler count and \(h\) for the main count. Lemma~\ref{lem:shortage} implies \(f\le A_0n\), so \(h\ge n-d\). For each role and source value, the main incidence excess over its multiplicity is bounded by the sum of the port shortages \(\pos{k-1-f_i}\) in the corresponding groups, by the same capacity argument as Lemma~\ref{lem:affine}. Good groups have zero shortages, and a deficient group contributes at most \(k(k-1)\) across all its ports. Trimming excess main tuples therefore costs at most \(k^2(k-1)d\), producing a source numerical matching, and hence a source triple matching, of cardinality at least
+\[
+       n-\bigl(1+k^2(k-1)\bigr)d .
+\]
+A source NO-instance has optimum at most \((1-\varepsilon)n\), forcing
+\[
+       d\ge \frac{\varepsilon n}{1+k^2(k-1)}
+       =\frac{\varepsilon M}{N_0(1+k^2(k-1))}.
+\]
+This gives a positive fixed width \(\varepsilon_k=\varepsilon/[N_0(1+k^2(k-1))]\).
+\end{proof}
+
+The bounded-deficient-group argument is also applicable to existing exact locally locked gadgets such as Jung's~\cite{Jung}; the further ingredient for Theorem~\ref{thm:main} is the exact one-port loss bound, together with separation. Corollary~\ref{cor:gap} by itself is not a claim of an \(L\)-reduction.
+
+\section*{Computational and authorship note}
+
+The accompanying diagnostic enumerates all \(k\)-role multisets for \(k=4,5\) using integer-scaled rational nullspace bases, finding exactly the asserted \(17\) and \(26\) legal patterns among \(20{,}475\) and \(1{,}221{,}759\) multisets, respectively. It also checks the exact ranks and all subsets of the private projection of each filler for \(k=4,\ldots,12\). These finite checks are not a proof of the all-arity assertions or of the complexity reduction: the proofs above are mathematical and do not depend on computational assumptions.
+
+The sole human author and intended publisher is Jaime Nistal. Asri, using OpenAI GPT-6.2 Astra Ultra in the research workflow, assisted with proof development, drafting and diagnostics; separate AI agents performed independent adversarial checks, and Claude Code checked the proof again and prepared the release. No human peer review, formal proof verification or Lean certification is claimed. The cited earlier works are credited explicitly; absolute priority is not claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{CHaug}
+Zhi-Long Chen and Nicholas G. Hall.
+Symmetric numerical three-dimensional matching: intractability and inapproximability.
+\href{https://arxiv.org/abs/2608.01256v1}{arXiv:2608.01256v1}, 2 August 2026.
+
+\bibitem{CHdec}
+Zhi-Long Chen and Nicholas G. Hall.
+Class symmetry in multidimensional matching: complexity and approximability.
+\href{https://arxiv.org/abs/2612.24779v1}{arXiv:2612.24779v1}, 15 December 2026.
+
+\bibitem{Jung}
+Henry Chan Jung.
+Strong NP-completeness of symmetric numerical \(k\)-dimensional matching for all \(k\ge3\).
+Zenodo, \href{https://doi.org/10.5281/zenodo.25560902}{concept DOI 10.5281/zenodo.25560902}.
+\href{https://doi.org/10.5281/zenodo.25560903}{Version 1.0.0}, 23 December 2026;
+\href{https://doi.org/10.5281/zenodo.25617419}{version 1.0.1}, 25 December 2026;
+\href{https://doi.org/10.5281/zenodo.25672179}{version 1.0.2}, 27 December 2026.
+Version 1.0.2, pp.~10--11, explicitly lists higher-arity maximum-cardinality approximation hardness as open.
+
+\bibitem{Kann}
+Viggo Kann.
+Maximum bounded 3-dimensional matching is MAX SNP-complete.
+\emph{Information Processing Letters}, 37(1):27--35, 1991.
+
+\end{thebibliography}
+\end{document}
