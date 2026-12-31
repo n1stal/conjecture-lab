@@ -1,6 +1,7 @@
 import { test } from 'node:test'
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { parse } from 'parse5'
 import sharp from 'sharp'
 import { loadCorpus } from '../lib/corpus.mjs'
@@ -126,13 +127,16 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
     if (entry.links.pdf) {
       assert.equal(page.metadata.get('citation_title'),entry.title)
       assert.equal(page.metadata.get('citation_pdf_url'),origin+entry.links.pdf)
-      assert(existsSync(new URL(entry.links.pdf.slice(1),root)))
-      const contents = paperContents(entry.id,readFileSync(new URL(entry.links.pdf.slice(1),root)))
+      const path = `papers/${entry.id}/paper.pdf`
+      const bytes = readFileSync(new URL(path, root))
+      const edition = createHash('sha256').update(bytes).digest('hex').slice(0,16)
+      assert.equal(entry.links.pdf, `/${path}?v=${edition}`, entry.id)
+      const contents = paperContents(entry.id,bytes)
       const targets = page.links.filter(u => u.pathname.endsWith('.pdf') && u.hash)
       const guide = readingNotes(entry.id,contents)
       const sections = contents?.sections ?? []
       const expected = [...(guide ?? []).filter(n => n.page),...sections].map(s => entry.links.pdf + '#page=' + s.page)
-      assert.deepEqual(targets.map(u => u.pathname + u.hash),expected,entry.id)
+      assert.deepEqual(targets.map(u => u.pathname + u.search + u.hash),expected,entry.id)
       assert.equal(page.ids.has('paper'), sections.length > 0, entry.id)
       assert.equal(page.ids.has('passages'), Boolean(guide), entry.id)
       if (guide) {

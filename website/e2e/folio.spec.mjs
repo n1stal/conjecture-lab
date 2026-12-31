@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { paperPdfUrl } from '../lib/corpus.mjs'
 
 const article='/results/outcome-equality-bell-facet/'
-const pdf='/papers/outcome-equality-bell-facet/paper.pdf'
+const pdf=paperPdfUrl('outcome-equality-bell-facet')
 const room = page=>page.getByRole('dialog',{name:'Paper reader'})
 const control = (view,label)=>view.getByRole('button',{name:label,exact:true})
 const active = page=>page.locator('.folio-sheet')
@@ -35,7 +36,7 @@ test('open a marked passage, read the printed lemma and follow the original line
   const errors=[]
   const downloads=[]
   page.on('pageerror',e=>errors.push(e.message))
-  page.on('request',r=>{if (/\/(?:assets\/pdf[^/]+\.js|papers\/[^/]+\/paper\.pdf)$/.test(r.url())) downloads.push(r.url())})
+  page.on('request',r=>{if (/\/(?:assets\/pdf[^/]+\.js|papers\/[^/]+\/paper\.pdf)$/.test(new URL(r.url()).pathname)) downloads.push(r.url())})
   await page.goto(article+'#passages')
   await page.evaluate(()=>document.fonts.ready)
   await expect(page.getByRole('heading',{name:'Reading guide',exact:true})).toBeInViewport()

@@ -2,9 +2,10 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
 import { paperContents } from '../lib/paper-contents.mjs'
+import { paperPdfUrl } from '../lib/corpus.mjs'
 
 const id='outcome-equality-bell-facet'
-const pdf='/papers/'+id+'/paper.pdf'
+const pdf=paperPdfUrl(id)
 const url='/results/'+id+'/'
 const index=paperContents(id,readFileSync(new URL('../..'+pdf,import.meta.url)))
 
@@ -12,7 +13,7 @@ test.use({ reducedMotion:'reduce' })
 test('a proof without a PDF links from the essay to pinned source lines', async({page})=>{
   const requests=[]
   page.on('request',req=>{
-    if (/\/assets\/(?:pdf|folio)|\.pdf$/.test(req.url())) requests.push(req.url())
+    if (/\/assets\/(?:pdf|folio)|\.pdf$/.test(new URL(req.url()).pathname)) requests.push(req.url())
   })
   await page.setViewportSize({width:320,height:627})
   await page.goto('/results/douai-global-minimizer/#passages')

@@ -29,9 +29,6 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const corpus = loadCorpus()
 const { entries } = corpus
 corpus.byId = new Map(entries.map(e => [e.id, e]))
-for (const entry of entries) {
-  if (entry.links.pdf) entry.contents = paperContents(entry.id, readFileSync('..' + entry.links.pdf))
-}
 for (const file of readdirSync('essays').filter(f => f.endsWith('.json'))) {
   const entry = corpus.byId.get(file.slice(0,-5))
   if (!entry) throw Error('Missing publication for essay ' + file)
@@ -53,10 +50,11 @@ await sharp(join(dir,'mark.svg'), { density: 400 }).resize(180,180).png().toFile
 for (const name of ['results.json','CITATIONS.bib','llms.txt','LICENSE']) {
   copyFileSync('../'+name, join(dir,name))
 }
-for (const { links } of entries) if (links.pdf) {
-  const to = join(dir, links.pdf)
-  mkdirSync(dirname(to), { recursive:true })
-  copyFileSync('..'+links.pdf, to)
+for (const entry of entries) if (entry.links.pdf) {
+  const path = new URL(entry.links.pdf, origin).pathname
+  const bytes = readFileSync('..' + path)
+  entry.contents = paperContents(entry.id, bytes)
+  write(path, bytes)
 }
 
 // Keep the PDF engine outside the main bundles. Browsers request it only

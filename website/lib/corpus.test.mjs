@@ -113,7 +113,11 @@ test('indexes every distinct released paper and companion once, including supple
   const indexed = []
   for (const e of entries) {
     assert.equal(Boolean(e.links.pdf), Boolean(e.links.tex))
-    if (e.links.pdf) indexed.push(e.links.pdf.slice(1))
+    if (e.links.pdf) {
+      const path = `papers/${e.id}/paper.pdf`
+      assert.equal(e.links.pdf, `/${path}?v=${sha256(path).slice(0, 16)}`)
+      indexed.push(path)
+    }
     for (const c of e.companions) {
       assert.equal(c.tex, c.pdf.replace(/\.pdf$/, '.tex'))
       indexed.push(c.pdf.split(`/blob/${revision}/`)[1])
