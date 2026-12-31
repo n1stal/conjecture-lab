@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13865](https://aixiv.online/abs/2612.13865)
 
 **Result.** On a connected chordal graph, an O(n⁵) algorithm decides whether a prescribed vertex can be a nonroot leaf of a last-in breadth-first search tree and constructs a witnessing order when possible. The parent of each nonfirst vertex is its last earlier neighbor. If a witness exists, there is one rooted at a neighbor of the prescribed vertex.
 

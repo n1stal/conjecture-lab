@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Theoretical computer science
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13855](https://aixiv.online/abs/2612.13855)
 
 **Result.** Deciding whether reversing all adjacencies inside one vertex set can make a graph chordal is NP-complete, even on connected graphs of diameter two. The reduction from 3-SAT uses a five-cycle to enforce an independent set and wheels to constrain which vertices can be left out.
 
