@@ -93,7 +93,7 @@ These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries)
 - [A Polynomial-Time Algorithm for Tree 3-Spanners of Chordal Graphs](chordal-tree-3-spanners/paper.pdf) · [LaTeX](chordal-tree-3-spanners/paper.tex) · [release and prior work](chordal-tree-3-spanners/README.md)
 
 - [Perfect Graph Sandwich Is NP-complete](perfect-graph-sandwich/paper.pdf) · [LaTeX](perfect-graph-sandwich/paper.tex) · [release and prior work](perfect-graph-sandwich/README.md)
-- [A Counterexample to the Fractional Coloring Conjecture for Intersections of Two Matroids](fractional-matroid-coloring/paper.pdf) · [LaTeX](fractional-matroid-coloring/paper.tex) · [release and prior work](fractional-matroid-coloring/README.md)
+- [An Alternative Derivation of a Special Case of Ding’s Fractional Covering Counterexamples](fractional-matroid-coloring/paper.pdf) · [LaTeX](fractional-matroid-coloring/paper.tex) · [release and prior work](fractional-matroid-coloring/README.md)
 - [Optimal Expected Rates for Monotone Binary Learning](optimal-monotone-binary-learning/paper.pdf) · [LaTeX](optimal-monotone-binary-learning/paper.tex) · [release and prior work](optimal-monotone-binary-learning/README.md)
 - [Hypergraphs of bounded disjointness: the Scott–Wilmer conjectures](scott-wilmer-bounded-disjointness/paper.pdf) · [LaTeX](scott-wilmer-bounded-disjointness/paper.tex) · [release and prior work](scott-wilmer-bounded-disjointness/README.md)
 - [Proof of Kato–Kosuda–Tokushige’s stronger product inequality](kato-kosuda-tokushige-product/paper.pdf) · [LaTeX](kato-kosuda-tokushige-product/paper.tex) · [release and prior work](kato-kosuda-tokushige-product/README.md)

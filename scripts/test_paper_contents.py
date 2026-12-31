@@ -62,6 +62,17 @@ class IndexTests(unittest.TestCase):
         for links in [{'../x':'/papers/../x/paper.pdf'}, {'id':'/papers/id/companion.pdf'}, {}]:
             with self.assertRaises(ValueError): e.make_index(checkout,links)
 
+    def test_versioned_links_require_the_published_pdf(self):
+        slug = 'duffus-sands-1999'
+        path = f'/papers/{slug}/paper.pdf'
+        url = f'{path}?v={self.sha[:16]}'
+        records, _ = e.make_index(checkout, {slug: url})
+        self.assertEqual(records[slug]['sha256'], self.sha)
+        for bad in [path+'?v=0000000000000000', url+'#page=1', url+'&v=2',
+                    path+'?download=1', path+'?', None]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                e.make_index(checkout, {slug: bad})
+
     def test_no_inferred_sections(self):
         slug='hare-sidorov-pisot'
         result,audit=e.make_index(checkout,{slug:f'/papers/{slug}/paper.pdf'})

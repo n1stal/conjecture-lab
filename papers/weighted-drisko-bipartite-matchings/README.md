@@ -2,11 +2,13 @@
 
 Jaime Nistal · 31 December 2026 · Combinatorics
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13781](https://aixiv.online/abs/2612.13781)
 
 **Result.** In a bipartite graph with real edge weights, suppose each of 2n−1 indexed matchings has n edges and total weight at most K. There is a matching of n edges with distinct input labels and total weight at most K. The input matchings may have different supports. The proof contracts a partial matching, finds a negative cycle with distinct labels and lifts it to a matching of the required size.
 
 **Original question and prior work.** [Aharoni and Briggs, Choice Functions, §10, Conjecture 10.2](https://arxiv.org/pdf/2107.12881v1#page=17) ask for this simultaneous size and weight guarantee. They suggest the geometric direction. The unweighted antecedents are [Drisko’s row-Latin result](https://doi.org/10.1006/jcta.1998.2894) and [Aharoni and Berger’s bipartite theorem](https://doi.org/10.37236/208). The proof uses [Bárány’s conic selection theorem](https://doi.org/10.1016/0012-365X(82)90115-7). The contribution is the signed-cost exchange argument for integral matchings. The proof gives existence and makes no running-time claim.
+
+**Reading notes.** In the cycle lift, distinct actual arcs use distinct left endpoints. The nonroot tails are distinct matched pairs, and the single possible arc from the root starts at an unmatched left endpoint. Thus the arcs also record distinct graph edges. In a simple graph an actual loop at a nonroot vertex j records the matched edge itself and has zero shifted cost. The proof still allows different input labels on that edge.
 
 **Review.** An independent AI reviewer checked the final manuscript, including the cost shift, virtual arcs, cycle lifting and limiting argument. A separate reviewer examined the two diagnostic scripts in isolation. The reviewed TeX source has SHA-256 `079ab5263d1ad1dba5f0a18970dc2096fa0acdbd308d334f3e48c11257b8ed43`.
 
