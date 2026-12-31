@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Combinatorics
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13811](https://aixiv.online/abs/2612.13811)
 
 **Result.** Compare two words coordinate by coordinate. Count separately how often each is larger. If the smaller count is exactly one for every pair, a family of length-n words over a fixed alphabet of size q ≥ 2 has size at most a constant depending on q times n. This matches the order of the known lower bound. The proof extracts a constant fraction of the family and orders it so that one comparison matrix is triangular. Its rank is at most (q−1)n + 1.
 

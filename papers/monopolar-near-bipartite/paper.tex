@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Monopolar recognition is NP-complete one vertex from bipartite graphs}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A graph is monopolar if its vertex set can be partitioned into an independent set and a disjoint union of cliques. We prove that recognizing monopolar graphs is NP-complete even when deleting a specified single vertex makes the graph bipartite, and the graph is not itself bipartite. Consequently, unless $\mathsf P=\mathsf{NP}$, recognition is not in XP with respect to the odd-cycle-transversal number. This is a sharp threshold: every bipartite graph is monopolar. The construction also proves that extending a partial monopolar partition is NP-complete on bipartite graphs with only two precolored vertices, both prescribed to the cluster side. The proofs use Boolean gates on complete bipartite blocks and a shared forcing vertex.
+\end{abstract}
+
+\section{Introduction}
+All graphs are finite, simple and undirected. A \emph{cluster graph} is a disjoint union of complete graphs, or equivalently a graph with no induced three-vertex path $P_3$. A \emph{monopolar partition} of a graph $G$ is a partition $(I,C)$ of its vertex set in which $I$ is independent and $G[C]$ is a cluster graph. Monopolar Recognition asks whether such a partition exists. Monopolar Extension additionally specifies some vertices required to belong to one of the two parts. For a graph $G$, write $\operatorname{oct}(G)$ for the minimum cardinality of a set of vertices whose deletion leaves a bipartite graph.
+
+Recognition in general is NP-hard by the additive induced-hereditary partition theorem of Farrugia \cite{Farrugia}. Earlier hardness results include triangle-free graphs \cite{CH2014} and triangle-free planar graphs of maximum degree three \cite{LN2011,LN2014}. Yolov \cite{Yolov} proved NP-completeness on 3-colourable comparability graphs. Le and Nevries \cite{LN2011,LN2014} also studied precolored monopolar extension, presenting polynomial algorithms on certain classes of graphs; see also Nevries' thesis \cite{Nevries}. Churchley and Huang gave a polynomial algorithm for list monopolar partitions on claw-free graphs \cite{CH2012}. Philip and Sridhara \cite{PS} developed parameterized algorithms for recognition with respect to vertex and edge distance to claw-free graphs. Kanj et al. \cite{KKSvL} studied the number of cliques on the cluster side as a parameter. These results concern different structural restrictions from the one studied here.
+
+Mandal and Rai \cite{MR}, in the conclusion of their November 2026 paper (Section 6), proposed studying distance to classes on which recognition is polynomial-time solvable. Our result identifies a sharp obstruction for one natural choice of such a class, namely the bipartite graphs; this choice is not singled out in \cite{MR} as a separate named conjecture. The hardness result for partitioning Meyniel graphs into a triangle-free part and a cluster part due to Bougeret and Ochem \cite{BO} concerns a different partition problem, with triangle-free rather than independent first part. We make no claim of novelty for the ordinary recognition problem, elementary graph operations, or the general Boolean-gate technique.
+
+\begin{theorem}\label{thm:main}
+Monopolar Recognition is NP-complete on graphs $G$ with $\operatorname{oct}(G)=1$, even with a vertex $r$ such that $G-r$ is bipartite supplied as part of the input.
+\end{theorem}
+
+The proof proceeds through an extension problem on bipartite graphs. We will call vertices of $I$ red and vertices of $C$ blue. On a bipartite graph, a coloring is monopolar precisely when no edge is red--red and every blue vertex has at most one blue neighbor. Indeed, a clique in a bipartite graph has at most two vertices, so the blue subgraph is a cluster graph exactly when it is a collection of isolated vertices and disjoint edges.
+
+\section{Extension on bipartite graphs}
+\begin{theorem}\label{thm:extension}
+Monopolar Extension is NP-complete on bipartite graphs, even with exactly two precolored vertices, both prescribed blue and lying on opposite shores of a given bipartition.
+\end{theorem}
+
+\begin{proof}
+We reduce from 3-SAT. We first specify how to represent logical signals and gates, then assemble them into a single graph.
+
+\paragraph{Signal blocks.}
+For each Boolean signal $s$, take a complete bipartite graph $K_{k_s,k_s}$ with shores $L_s$ and $R_s$, where $k_s\ge2$. All blocks are mutually vertex-disjoint. There are exactly two monopolar colorings of this graph. The red independent set cannot intersect both shores, so one shore is entirely blue. If any vertex on the other shore were blue, then it would have at least two blue neighbors, which is impossible. Thus the other shore is entirely red.
+
+Interpret $s=1$ as coloring $L_s$ blue and $R_s$ red; interpret $s=0$ as the reverse. All valid colorings of the eventual larger graph retain these two possibilities, because each block is induced and monopolarity is hereditary under vertex deletion. Within a block no edge in either coloring is monochromatic.
+
+We allocate one distinct vertex (a \emph{port}) for each use of a signal on a specified shore. Each port participates in at most one gate, and the center port of that gate can have its two gate edges. Ports chosen for precoloring are not used in gates. Choose $k_s$ to be the maximum of two and the numbers of required ports on each shore, leaving unused vertices if needed. In the case of two occurrences of the same signal within one gate we allocate distinct ports on the required shore. In the construction all output signals are distinct from the gate's input signals, so no additional edge is placed within a block. All gate edges run between a global left shore $\bigcup_s L_s$ and a global right shore $\bigcup_s R_s$.
+
+\paragraph{OR gate.}
+To impose $o=a\lor b$, add the two edges from a dedicated port on $L_o$ to dedicated ports on $R_a,R_b$. Its two leaves are distinct and lie on the same global shore; hence the gate induces a $P_3$. Its three blue indicators, in center--leaf--leaf order, are $(o,1-a,1-b)$.
+
+If $o=0$ the center is red; avoiding red--red edges forces $a=b=0$. If $o=1$ the center is blue; the condition of at most one blue neighbor rules out $a=b=0$. Thus the gate imposes exactly $o=a\lor b$. Conversely an assignment satisfying this relation makes neither edge red--red and creates at most one blue--blue edge inside the gate.
+
+\paragraph{AND gate.}
+To impose $o=a\land b$, use a dedicated port on $R_o$ as center and dedicated ports on $L_a,L_b$ as leaves. The blue indicators are now $(1-o,a,b)$. If $o=1$ the center is red and forces both $a=b=1$. If $o=0$ the center is blue and forbids $a=b=1$. These are exactly the AND constraints. Conversely each satisfying assignment makes neither edge red--red and creates at most one blue--blue edge inside the gate.
+
+\paragraph{Assembly.}
+For a 3-CNF formula $F$ with variables $x_1,\ldots,x_n$, introduce signals for each $x_i$ and its formal complement $y_i$, two distinct constant signals $\mathrm{one}$ and $\mathrm{zero}$, and one fresh helper signal $d_j$ for each clause. Pin one unused vertex of $L_{\mathrm{one}}$ blue and one unused vertex of $R_{\mathrm{zero}}$ blue. These are precisely the two prescribed vertices. The block property enforces $\mathrm{one}=1$ and $\mathrm{zero}=0$.
+
+For every variable $i$ add the two gates
+\[
+ \mathrm{one}=x_i\lor y_i,\qquad
+ \mathrm{zero}=x_i\land y_i.
+\]
+Together these require $y_i=1-x_i$. For a clause with three literals represented by signals $a,b,c$, add
+\[
+ d_j=a\lor b,\qquad \mathrm{one}=d_j\lor c.
+\]
+These relations require the clause to be satisfied. Repeated literals cause no difficulty since their ports are distinct. A signal may be the output of several gates, but its output ports are also distinct. Each gate output is distinct from its input signals. The resulting graph $H$ is bipartite with the global left and right shores defined above, and the two precolored vertices lie on opposite shores.
+
+If $H$ has a monopolar extension, restriction to every block gives its Boolean value. By the gate analysis all equations hold, so the two constant values and the complement relations imply that $F$ is satisfiable. Conversely, from a satisfying assignment assign all signals their values, including the complements, constants and helpers. Color every block according to its assigned value. No block edge is monochromatic. Each gate has no red--red edge and has at most one blue--blue edge. Since every port occurs in at most one gate, these blue--blue edges together form a matching. Thus there are no red--red edges and each blue vertex has at most one blue neighbor anywhere in $H$. This is a valid monopolar extension.
+
+The number of gates and required ports is linear in the formula size, as is the number of vertices because the sum of the $k_s$ is linear. The explicit edge set has at most quadratic size. The construction is therefore polynomial. Checking a proposed partition and the precoloring constraints is polynomial, proving membership in NP and the claimed completeness.
+\end{proof}
+
+\section{Eliminating precoloring with one deletion vertex}
+The next construction works with an arbitrary set of blue pins, but Theorem~\ref{thm:extension} requires only two.
+
+\begin{lemma}\label{lem:forcing}
+Let $H$ be a bipartite graph and $U\subseteq V(H)$ be a set of vertices prescribed blue. There is a graph $G$, obtained by adding five vertices to $H$, with a specified vertex $r$ such that $\operatorname{oct}(G)=1$ and $G-r$ is bipartite. Moreover, $G$ is monopolar if and only if $H$ has a monopolar extension of the specified blue vertices.
+\end{lemma}
+\begin{proof}
+Add a vertex $r$ and four more vertices $a,b,c,d$, with edges
+\[
+ ra,rb,ab,\quad rc,rd,cd,
+\]
+and join $r$ to every vertex of $U$. No additional edges are placed between the new and old vertices, or between the pairs $\{a,b\}$ and $\{c,d\}$.
+
+In every monopolar partition of $G$, $r$ is red. Otherwise, each of the edges $ab$ and $cd$ has at least one blue endpoint, since its endpoints cannot both be red. A blue endpoint from each pair, together with $r$, induces a blue $P_3$: the two selected endpoints are nonadjacent. This contradicts the cluster property. Since $r$ is red, every neighbor of $r$ is blue, in particular all vertices of $U$. Restriction to $H$ therefore gives a monopolar extension of the designated blue pins.
+
+Conversely, from any such monopolar extension of $H$, color $r$ red and color $a,b,c,d$ blue. The four newly blue vertices induce two disjoint edges and are anticomplete to $H$. The blue subgraph remains a cluster graph. The red subgraph remains independent because $r$ has only blue neighbors. Thus $G$ is monopolar.
+
+The graph $G-r$ is the disjoint union of $H$ and two single edges, hence bipartite. The triangles $rab$ and $rcd$ show that $G$ is not bipartite. Therefore its odd-cycle-transversal number is exactly one, with $r$ a witness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:forcing} to the instance from Theorem~\ref{thm:extension}, using its two blue pins as $U$. The composite polynomial-time reduction from 3-SAT always produces a graph with odd-cycle-transversal number exactly one and supplies a witnessing vertex. The equivalences in the two proofs establish correctness. A certificate consists of a monopolar partition, which is checked in polynomial time. When the input explicitly supplies $r$, one may also test that $G$ is nonbipartite and $G-r$ bipartite. Without a supplied witness, membership in the restricted graph class can be checked by testing bipartiteness before and after the deletion of each vertex individually. Thus NP-completeness holds in either the promised or unrestricted-language interpretation of the stated class restriction.
+\end{proof}
+
+\section{Consequences and scope}
+All bipartite graphs are monopolar, by placing one shore in each part. The recognition threshold in terms of odd-cycle-transversal number is therefore sharp at one. If an algorithm for Monopolar Recognition had running time $n^{f(k)}$ for parameter $k=\operatorname{oct}(G)$, then it would run in polynomial time at $k=1$, contradicting Theorem~\ref{thm:main} unless $\mathsf P=\mathsf{NP}$. In parameterized complexity terminology the problem is para-NP-hard, so neither XP nor FPT is possible under that assumption. This does not resolve other distance parameterizations, including the more specific modulator directions in \cite{PS}, and does not address the recognition of Chudnovsky's basic class of bull-free graphs.
+
+The analytic arguments are complete without finite diagnostics. As corroboration, the accompanying script checks all 16 gate tuples (two gate types), all colorings of complete bipartite blocks of shore sizes 2 through 6, the forcing graph, and 422 full constructed graphs. The last check encodes graph monopolarity directly by Boolean clauses for every edge and every induced $P_3$, uses an exact DPLL solver, and compares against exhaustive truth-table satisfiability of the input formulas. Its observed output is shown below; the accompanying code is \texttt{checks/verify.py}.
+\begin{verbatim}
+local gate tuples 16, block sizes 2..6, bowtie verified
+full graph CNF DPLL cases 422 SAT 396 UNSAT 26
+\end{verbatim}
+Independent AI review also checked the mathematical argument, source scope, and 80 separate formula cases (160 graph instances, 66 satisfiable and 14 unsatisfiable formulas) using graph-level integer programming and exhaustive truth tables. The latter controls ran transiently; their outcomes, not their scripts or per-case data, were retained. No claim of formal verification follows from these checks.
+
+\paragraph{Research and verification disclosure.}
+The sole human author is Jaime Nistal. Research, mathematical reasoning and drafting used Asri, an OpenAI assistant using GPT-6.2 Astra Ultra, with extensive AI assistance. Separate independent AI review checked the mathematical argument and historical comparisons; Claude Code checked the proofs again and prepared the release. These are AI-assisted checks, not human peer review or formal machine verification, and the proof is not claimed to be Lean-verified. Searches under monopolar, list-monopolar, precoloring, and distance-to-bipartite terminology did not identify an earlier exact classification. Separate title and abstract queries to DataCite were completed on 31 December 2026 and also found none. We make no claim of absolute firstness.
+
+\begin{thebibliography}{99}
+\bibitem{MR} S. Mandal and A. Rai, Improved exact algorithms and parameterized results for monopolar graph problems, \href{https://arxiv.org/abs/2611.33362v1}{arXiv:2611.33362v1}, 24 November 2026, Section 6; announced for SOFSEM 2027.
+\bibitem{PS} G. Philip and S. T. Sridhara, Faster algorithms for graph monopolarity, \href{https://arxiv.org/abs/2410.06337v2}{arXiv:2410.06337v2}, 5 July 2025 (v1 8 October 2024), WG 2025.
+\bibitem{LN2011} V. B. Le and R. Nevries, Recognizing polar planar graphs using new results for monopolarity, ISAAC 2011, LNCS 7074, 120--129. \href{https://doi.org/10.1007/978-3-642-25591-5_14}{doi:10.1007/978-3-642-25591-5\_14}.
+\bibitem{LN2014} V. B. Le and R. Nevries, Complexity and algorithms for recognizing polar and monopolar graphs, \emph{Theoretical Computer Science} 528 (2014), 1--11. \href{https://doi.org/10.1016/j.tcs.2014.01.032}{doi:10.1016/j.tcs.2014.01.032}.
+\bibitem{Nevries} R. Nevries, \emph{Efficient Domination and Polarity}, doctoral thesis, University of Rostock, 2014, pp.~22--24.
+\bibitem{CH2012} R. Churchley and J. Huang, List monopolar partitions of claw-free graphs, \emph{Discrete Mathematics} 312 (2012), 2545--2549. \href{https://doi.org/10.1016/j.disc.2011.08.022}{doi:10.1016/j.disc.2011.08.022}.
+\bibitem{CH2014} R. Churchley and J. Huang, On the polarity and monopolarity of graphs, \emph{Journal of Graph Theory} 76 (2014), 138--148. \href{https://doi.org/10.1002/jgt.21755}{doi:10.1002/jgt.21755}.
+\bibitem{KKSvL} I. A. Kanj, C. Komusiewicz, M. Sorge and E. J. van Leeuwen, Parameterized algorithms for recognizing monopolar and 2-subcolorable graphs, \emph{Journal of Computer and System Sciences} 92 (2018), 22--47. \href{https://doi.org/10.1016/j.jcss.2017.08.002}{doi:10.1016/j.jcss.2017.08.002}.
+\bibitem{Farrugia} A. Farrugia, Vertex-partitioning into fixed additive induced-hereditary properties is NP-hard, \emph{Electronic Journal of Combinatorics} 11 (2004), R46. \href{https://doi.org/10.37236/1799}{doi:10.37236/1799}.
+\bibitem{Yolov} N. Yolov, Polarity and monopolarity of 3-colourable comparability graphs, \href{https://arxiv.org/abs/1604.00905v2}{arXiv:1604.00905v2}, 5 April 2016.
+\bibitem{BO} M. Bougeret and P. Ochem, The complexity of partitioning into disjoint cliques and a triangle-free graph, \emph{Discrete Applied Mathematics} 217 (2017), 438--445. \href{https://doi.org/10.1016/j.dam.2016.10.004}{doi:10.1016/j.dam.2016.10.004}.
+\end{thebibliography}
+\end{document}

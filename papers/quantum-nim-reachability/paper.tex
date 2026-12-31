@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdftitle={Universal reachability of quantum Nim positions},pdfauthor={Jaime Nistal}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\NN}{\mathbb{N}_0}
+\newcommand{\PSPACE}{\mathsf{PSPACE}}
+\newcommand{\mv}[2]{#1\!:\!#2}
+\title{Universal reachability of quantum Nim positions}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Burke, Ferland and Teng conjectured that optimal play in demi-quantum Nim remains PSPACE-hard when the supplied superposition is reachable from a classical Nim position. We prove a stronger reachability theorem: every nonempty finite set of nonnegative integer vectors of equal dimension is exactly reachable, up to additional zero heaps, by a polynomial-length sequence of width-two quantum moves from one ordinary Nim position. The width of every intermediate board is polynomial in the number of desired realizations. The construction establishes the conjecture, even for reachable Boolean positions with an explicitly provided preparation from a unary classical start. It uses no strategic assumption about the preparation phase.
+\end{abstract}
+
+\section{Introduction and statements}
+Quantum combinatorial games, as introduced by Dorbec and Mhalla \cite{DM}, replace a single game position by a set of possible realizations and allow moves involving alternatives. Burke, Ferland and Teng \cite{BFT} considered the computational complexity of such games, including \emph{demi-quantum} Nim, in which ordinary Nim moves are applied to a supplied superposition but no new superposed moves are allowed. They proved PSPACE-hardness for unrestricted explicitly supplied superpositions, and asked (Conjecture 8.3 of \cite[Section 8.3.2]{BFT}) whether this hardness persists when the superposition can be reached from a classical position. Their question is distinct from Open Question 8.3 in Section 8.1 of the same paper about quantum Trilean and Unary Nim with classical starts and continued quantum play.
+
+We show that the reachability restriction in the conjecture is, up to polynomial zero padding, no restriction on the eventual set of Nim realizations. More precisely, we establish the following.
+
+\begin{theorem}\label{thm:reach}
+Let $R\subseteq\NN^n$ be a nonempty finite set of integer vectors presented explicitly as $m$ rows of a matrix (allowing duplicate rows). There is an ordinary Nim position of polynomial binary description length and a polynomial-length legal sequence of width-two flavor-D quantum moves whose final superposition is exactly $R$ with a common sequence of zero heap coordinates appended, up to relabeling of heaps. The construction has polynomial-size unary description when the input is unary. Every intermediate superposition has $O(m^2)$ realizations. If desired, one additional ordinary move and one additional heap can fix the parity of the number of preparatory moves.
+\end{theorem}
+
+\begin{corollary}\label{cor:hard}
+The winner problem for classically reachable, explicitly supplied poly-wide demi-quantum Nim is PSPACE-hard. On the restriction to final Boolean heap sizes it is PSPACE-complete in the promise sense, even when a polynomial-size legal preparation witness from an ordinary unary position is supplied and the preparation uses width-two moves with polynomial intermediate board width.
+\end{corollary}
+
+Corollary~\ref{cor:hard} answers Conjecture 8.3 affirmatively. The general upper and lower bounds for optimal play on arbitrary quantum Nim games with continued quantum moves from an ordinary position are not addressed. We also do not require a PSPACE upper bound for the unrestricted binary-heap demi-quantum problem to obtain the hard Boolean case.
+
+\section{Rules and the reachability condition}
+An ordinary Nim configuration is a vector $x\in\NN^h$, where heap labels are fixed, and an ordinary move $\mv{H}{a}$ subtracts a positive integer $a$ from heap $H$. This move is feasible on $x$ if and only if $x_H\ge a$. A quantum position is a nonempty finite set of distinct ordinary configurations on the same heap labels. A width-two quantum move is a set of two distinct ordinary moves. In the flavor-D semantics of \cite[Definitions 2.4--2.9]{BFT}, it is legal if each constituent move is feasible on at least one current realization. Its result is the union of the feasible successors obtained by applying each alternative to every realization; infeasible successors are discarded and duplicate configurations merged. With flavor D one may also make an ordinary move, which is legal if feasible on at least one realization and discards realizations on which it is infeasible.
+
+Below we use quantum moves with alternatives $\mv{H}{a}$ and $\mv{K}{b}$ on distinct heaps. We call a sequence of choices of one ordinary constituent per announced quantum move a \emph{history}. A history is feasible if its cumulative subtraction from each heap does not exceed that heap's initial size. Because subtractions are nonnegative, this condition is equivalent to feasibility of each history prefix. When all the announced moves are legal, the superposition at any point consists of exactly the configurations of its feasible history prefixes. We will separately verify legality of every announced quantum move, including the condition on both constituent moves.
+
+A reachable demi-quantum position, as defined in \cite[Section 8.3.2]{BFT}, is a superposition reachable by legal quantum play from an ordinary position. Reachability is existential: the players need not play optimally during preparation. Once that board is supplied as the starting position of a demi-quantum game, both players use ordinary moves only. We discuss normal play (the player unable to move loses), and winner determination is relative to the player about to move.
+
+\section{Heaps and preparatory moves}\label{sec:construction}
+Write the target matrix as $A=(a_{si})\in\NN^{m\times n}$. We allow $n=0$, in which case there is one possible vector. If $m=1$, duplicate its sole row and thereafter take $m=2$, without changing the target set. Put
+\[
+ B=\max\bigl(\{a_{si}:s\in[m],i\in[n]\}\cup\{0\}\bigr),\qquad
+ W=2\max\{1,B\}+1,\qquad D=W(n+1).
+\]
+In particular $W-B>B$ and $W-B>W/2$. Create the following disjoint heap labels, all present in the ordinary starting position:
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Kind & Heap labels & Initial sizes \\
+\hline
+Selectors & $S,T$ & $1,m-1$ respectively \\
+Row heaps & $P_s,N_s$ ($s\in[m]$) & $D$ each \\
+Validators & $V_s,U_s$ ($s\in[m]$) & $W$ each \\
+Outputs & $A_i$ ($i\in[n]$) & $mW$ each \\
+Private heaps & $C_{si}$ ($s\in[m],i\in[n]$) & $W$ each \\
+\hline
+\end{tabular}
+\end{center}
+The matrix $A$ and the output labels $A_i$ are distinguished by their indices. The total heap count is $2+4m+n+mn$. The only heaps allowed to retain nonzero values at the end will be $A_1,\ldots,A_n$.
+
+There are two stages of moves. At the first stage, process each row $s$ in order, announcing the following five quantum moves in chronological order:
+\begin{alignat}{2}
+ &\{\mv{S}{1},\mv{P_s}{D}\}, &\qquad& \text{(selector)}\tag{1a}\label{move:selectorP}\\
+ &\{\mv{T}{1},\mv{N_s}{D}\}, && \text{(selector)}\tag{1b}\label{move:selectorN}\\
+ &\{\mv{P_s}{W},\mv{V_s}{W}\}, && \text{(validator)}\tag{1c}\label{move:validatorP}\\
+ &\{\mv{N_s}{W},\mv{U_s}{W}\}, && \text{(validator)}\tag{1d}\label{move:validatorN}\\
+ &\{\mv{V_s}{W},\mv{U_s}{W}\}. &&\tag{1e}\label{move:validatorlast}
+\end{alignat}
+At the second stage, process each output column $i$ in order. For this column announce all $m$ moves
+\begin{equation}\label{move:columnP}
+ \{\mv{P_s}{W},\mv{A_i}{W}\},\qquad s=1,\ldots,m,
+ \tag{2a}
+\end{equation}
+in row order. Then, for each $s$ in row order, announce the next two moves immediately consecutively:
+\begin{align}
+ &\{\mv{N_s}{W},\mv{C_{si}}{W}\},\tag{2b}\label{move:columnN}\\
+ &\{\mv{A_i}{W-a_{si}},\mv{C_{si}}{W}\}.\tag{2c}\label{move:columncleanup}
+\end{align}
+All subtraction amounts are positive. There are $5m+3mn$ announced quantum moves; none depends on the evolving quantum board. Every initial heap size is $O((m+n+1)W)$, so specifying them and all moves requires polynomial size in the binary input. The sum of the initial sizes, as well as a unary listing of the announced moves, is polynomial in the input length when the matrix is explicitly given in unary. For now we analyze feasible histories of the displayed choices and return to quantum legality in Section~\ref{sec:legal}.
+
+\section{A unique selected row}\label{sec:selectors}
+In a history call a row heap \emph{heavy} if its entire initial size $D$ was subtracted in its selector move. If both $P_s$ and $N_s$ are heavy, then \eqref{move:validatorP} and \eqref{move:validatorN} must subtract $W$ from $V_s$ and $U_s$, respectively. Both validators are now exhausted, and \eqref{move:validatorlast} is infeasible. Consequently every history surviving row $s$'s five moves uses at least one unit of selector capacity, at $S$ or $T$. After all rows, it uses at least $m$ such units. The sum of the selector capacities is exactly $m$, so it must have used exactly one selector per row and exhausted both selectors. Exactly one row, denoted $r$, uses $S$; every other row uses $T$.
+
+In row $r$, $N_r$ is heavy and $P_r$ is not. For $s\ne r$, $P_s$ is heavy and $N_s$ is not. The validator completion is forced in either case. If $P_s$ is heavy, \eqref{move:validatorP} must take $\mv{V_s}{W}$; hence \eqref{move:validatorlast} must take $\mv{U_s}{W}$, which forces \eqref{move:validatorN} to take $\mv{N_s}{W}$. If $N_s$ is heavy the symmetric completion is forced. Thus after the first stage, both $V_s,U_s$ are zero in all surviving histories, the heavy heap is zero and the nonheavy row heap has precisely $D-W=nW$. The complete pattern of choices is shown below; each entry lists the ordinary alternative selected at that move.
+\begin{center}
+\begin{tabular}{lccccc}
+\hline
+Row & \eqref{move:selectorP} & \eqref{move:selectorN} & \eqref{move:validatorP} & \eqref{move:validatorN} & \eqref{move:validatorlast}\\
+\hline
+$s=r$ & $\mv{S}{1}$ & $\mv{N_s}{D}$ & $\mv{P_s}{W}$ & $\mv{U_s}{W}$ & $\mv{V_s}{W}$\\
+$s\ne r$ & $\mv{P_s}{D}$ & $\mv{T}{1}$ & $\mv{V_s}{W}$ & $\mv{N_s}{W}$ & $\mv{U_s}{W}$\\
+\hline
+\end{tabular}
+\end{center}
+Conversely, for each choice of $r\in[m]$, these choices give a feasible first-stage history: they exactly exhaust the selectors, and do not overdraw any other heap. Consequently every surviving first-stage history has one selected row, and every row label is possible. Different labels may eventually yield the same realization, as permitted by the rules.
+
+\section{Writing the selected row to the output}\label{sec:output}
+Fix a selected row $r$ and an output column $i$. The heap $A_i$ starts with size $mW$ and each $C_{si}$ with size $W$. Every previously processed column (if any) will have consumed exactly $W$ from each nonheavy row heap; thus at least $W$ remains in each such heap when an unprocessed column exists. The following argument establishes this by induction as well as determining the output.
+
+For $s\ne r$, heap $P_s$ is heavy and therefore exhausted, so \eqref{move:columnP} must take $\mv{A_i}{W}$. Define the \emph{clean} choice for this row to take $\mv{N_s}{W}$ in \eqref{move:columnN} and $\mv{C_{si}}{W}$ in \eqref{move:columncleanup}. This uses $W$ from $A_i$ altogether and exhausts $C_{si}$. Any different feasible pair of choices for \eqref{move:columnN} and \eqref{move:columncleanup} must take $\mv{A_i}{W-a_{si}}$ in the latter: if \eqref{move:columncleanup} instead uses $C_{si}$, that heap cannot already have been exhausted in \eqref{move:columnN}, which forces the clean pair. Thus any nonclean choice subtracts at least $W-B$ more than the clean amount $W$ from $A_i$.
+
+For $s=r$, heap $N_r$ is exhausted, so \eqref{move:columnN} must take $\mv{C_{ri}}{W}$. This forces \eqref{move:columncleanup} to take $\mv{A_i}{W-a_{ri}}$. The clean choice in \eqref{move:columnP} is $\mv{P_r}{W}$. The only other choice subtracts an extra $W$ from the output heap. In summary, the clean column histories have the following choices and total output consumption.
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+Row & \eqref{move:columnP} & \eqref{move:columnN} & \eqref{move:columncleanup} & Total from $A_i$\\
+\hline
+$s=r$ & $\mv{P_s}{W}$ & $\mv{C_{si}}{W}$ & $\mv{A_i}{W-a_{si}}$ & $W-a_{si}$\\
+$s\ne r$ & $\mv{A_i}{W}$ & $\mv{N_s}{W}$ & $\mv{C_{si}}{W}$ & $W$\\
+\hline
+\end{tabular}
+\end{center}
+The sum of clean consumptions from $A_i$ is
+\[
+ (m-1)W+(W-a_{ri})=mW-a_{ri}.
+\]
+A single nonclean choice adds at least $W-B>B\ge a_{ri}$, making the total subtraction exceed the initial size of $A_i$. Hence \emph{every history surviving the complete column is clean}. Conversely the clean column history is feasible: it uses at most $mW$ from $A_i$, exactly $W$ from each nonheavy row heap, exactly $W$ from each private $C_{si}$, and nothing from any other heap. Feasibility in the specified order follows since none of these subtractions can increase any heap. It leaves precisely $a_{ri}$ in $A_i$, exhausts all $C_{si}$ for this column, and reduces each nonheavy row heap by exactly $W$.
+
+Induction over the columns now shows that after the last column, every $P_s,N_s,V_s,U_s,C_{si}$ and both selectors are zero. The output vector is
+\[
+ (A_1,\ldots,A_n)=(a_{r1},\ldots,a_{rn}).
+\]
+For $n=0$, the first stage alone exhausts all heaps and realizes the unique empty output. For $n>0$, every selected-row history can be extended feasibly using the clean column choices, so every label $r\in[m]$ yields its row. No other history can survive to the end. Taking the set of outputs of all feasible complete histories, including merging duplicate rows, gives exactly the desired board padded with zero heaps.
+
+\section{Legality of the quantum preparation}\label{sec:legal}
+The preceding analysis shows that a complete feasible clean history exists for every selected-row label $r$. Since $m\ge 2$, for every row $s$ there is such a history where $s$ is selected, and one where $s$ is not selected. The two tables in Sections~\ref{sec:selectors} and \ref{sec:output} show that each of the two alternatives of every announced quantum move is used in one of these two types of clean history. This verifies that no illegal alternative is introduced.
+
+In detail, induct on the announced moves. The initial board is the ordinary configuration constructed above. If all earlier announced moves have been legal, every feasible history prefix gives a realization of the current board. For each alternative of the next announced move there exists a complete feasible clean history using that alternative, whose earlier prefix is feasible. Its corresponding realization is present, even if it is merged with another identical realization. The branch from that realization under the chosen alternative is feasible. Thus both alternatives are feasible somewhere on the board, and the quantum move is legal under the definition. Its resulting board is exactly the set of feasible outputs of the extended prefixes. The induction holds through the last announced move. This also handles nominal selected rows with duplicate target vectors, since merging identical states does not erase any feasible transition.
+
+The preparation is a legal sequence of alternating impartial moves, irrespective of whether the players would choose this sequence under optimal play. If a desired parity of the preparation length is specified, add one separate heap of initial size one and, when needed, an ordinary first move taking its single counter. This heap stays zero throughout the remaining play and flavor D permits that move. This ensures the correct next player without altering the resulting target matrix. The reachability claim itself does not depend on a parity convention.
+
+\section{Polynomial intermediate width}\label{sec:width}
+It remains to show that the given preparation does not require exponentially wide intermediate boards. Count feasible history prefixes, an upper bound on the number of distinct realizations.
+
+Consider the first stage after the validators have finished for $j$ rows. Each finished row used at least one unit of selector capacity, so at most one row used $S$. If none used $S$, all finished rows used only $T$ and their validator choices are forced. If one used $S$ alone, its index determines all selector choices and all validator completions are forced. Finally, at most one row could have used both selectors. That row has neither row heap heavy, and has at most $2^3=8$ choices for its validator. All other finished rows again used $T$ only with unique validator completions. Thus there are at most
+\[
+ 1+j+8j=1+9j\le 1+9m
+\]
+history prefixes at completed-row boundaries. Between boundaries there are at most five further binary moves, giving the bound $32(1+9m)$ throughout the first stage. After all validators, Section~\ref{sec:selectors} gives at most $m$ histories (one per possible selected row).
+
+For any subsequent column, fix a selected-row label $r$. Earlier finished columns are clean, so the state before this column is determined by $r$. The $m$ moves \eqref{move:columnP} are forced except for the one at $s=r$, which has at most two alternatives. Following all these moves, $A_i$ has at most $W$ left since the $m-1$ unselected rows have each subtracted $W$. Now consider the remaining moves \eqref{move:columnN}--\eqref{move:columncleanup}, performed in consecutive pairs. Any completed nonclean unselected row has taken $W-a_{si}>W/2$ from $A_i$ at its move \eqref{move:columncleanup}. There can be at most one such completed row, irrespective of whether the selected row's moves have yet consumed anything. Once the selected $P$-child alternative is fixed, all completed unselected rows are either clean (unique choice), or the unique nonclean one, with at most two possibilities for its preceding move \eqref{move:columnN}. The selected row's pair of moves is forced. At a point between the two moves of a pair, the pending row has at most two choices for its move \eqref{move:columnN}.
+
+The number of history prefixes for fixed $r$ at any such point is therefore at most $2(1+2m)2=4+8m$. Summing over the $m$ possible selected-row labels bounds the width in the column by $m(4+8m)=O(m^2)$. At the end of each column all nonclean choices have been eliminated by Section~\ref{sec:output}, so there are again at most $m$ histories. This establishes the width bound for the whole preparation, including the optional ordinary parity move. For a one-row input we use two label copies, a constant-factor adjustment to the bound.
+
+The heap count, amount bounds, move length, legality, final board and intermediate width together prove Theorem~\ref{thm:reach}.
+
+\section{Consequences for demi-quantum play}\label{sec:hard}
+The preparation witness in Theorem~\ref{thm:reach} is polynomially constructible from the explicit matrix. Even listing all the intermediate boards is possible in polynomial time and space: each quantum move can be simulated by applying both alternatives to every realization and deduplicating the feasible successors, and the proved width bound is polynomial. When the target is Boolean, $W=3$ and every initial amount is polynomially bounded, so the preparation can start at a unary ordinary position.
+
+After preparation, the demi-quantum game on the padded board is isomorphic to the one on the desired matrix. All non-output heaps are zero in every realization, and cannot be changed by any legal move of the demi game. A move at an output heap is feasible on exactly the corresponding rows, and its effects on their output coordinates are the same in both games. Projection onto the output coordinates therefore gives a game-tree isomorphism, preserving the next-player winner and the Sprague--Grundy value.
+
+Use as source the PSPACE-complete problem Demi-Quantum Boolean Nim on an arbitrary explicitly supplied matrix. Burke, Ferland and Teng establish this in \cite[Theorems 3--4]{TW} via an isomorphism with Avoid True; the unrestricted demi-quantum lower bound already appears in \cite[Theorem 8.1]{BFT}. Our construction is a polynomial-time many-one reduction to the promise of classically reachable Boolean boards. Every reduced instance satisfies even the polynomial-width and unary-preparation properties of Corollary~\ref{cor:hard}, and the game-tree isomorphism preserves its outcome.
+
+The Boolean demi-quantum game is in PSPACE even without the reachability promise. Every legal ordinary move consumes the only counter of one heap in all surviving realizations (eliminating others). No already chosen heap can later become positive. Thus at most the initial number of heaps can be played; the explicit number of rows never increases during these demi-quantum moves. A depth-first minimax evaluation stores polynomial-size boards to polynomial depth. This proves Corollary~\ref{cor:hard}. It also explains why no unrestricted binary-heap upper bound is needed. The hardness result concerns optimal play \emph{after} the reachability preparation, not optimal strategy from its initial ordinary position.
+
+\section*{Scope and acknowledgments}
+The 2022 conference paper of Burke, Ferland and Teng \cite{BFT22} gives a reachability result for Quantum Undirected Geography and lower bounds for Quantum Nim with supplied superpositions, rather than the universal Nim reachability theorem above. Their 2021 paper \cite{TW} gives the arbitrary-matrix demi-Boolean hardness that is used here. The separate framework of Scholten, Westerbaan and Samardjiska \cite{SWS} allows moves conditioned on a realization, unlike the flavor-D model here. The construction concerns these deterministic superposition rules of combinatorial games, not a physical quantum implementation. No absolute priority is asserted.
+
+This work was prepared with assistance from Asri (GPT-6.2 Astra Ultra) and independently checked by AI reasoning and finite diagnostics. Claude Code checked the proof again and prepared the release. It has not been reviewed by a human referee or formally verified in Lean or another proof assistant. The diagnostics are not used in the proof.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{DM}
+P.~Dorbec and M.~Mhalla,
+Toward quantum combinatorial games,
+\emph{Electronic Proceedings in Theoretical Computer Science} \textbf{266} (2018), 237--248.
+\href{https://doi.org/10.4204/EPTCS.266.16}{doi:10.4204/EPTCS.266.16};
+\href{https://arxiv.org/abs/1701.02193v2}{arXiv:1701.02193v2}, 5 March 2018 (v1: 9 January 2017).
+
+\bibitem{BFT}
+K.~Burke, M.~Ferland, and S.-H.~Teng,
+Quantum combinatorial games: structures and computational complexity,
+\href{https://arxiv.org/abs/2011.03704v1}{arXiv:2011.03704v1}, 7 November 2020.
+
+\bibitem{TW}
+K.~Burke, M.~Ferland, and S.-H.~Teng,
+Transverse Wave: an impartial color-propagation game inspired by social influence and Quantum Nim,
+\emph{Integers} \textbf{21B} (2021), A3.
+\href{https://math.colgate.edu/~integers/vb3/vb3.pdf}{Journal article};
+\href{https://arxiv.org/abs/2101.07237v2}{arXiv:2101.07237v2}, 19 January 2021 (v1: 18 January 2021).
+
+\bibitem{BFT22}
+K.~W.~Burke, M.~Ferland, and S.-H.~Teng,
+Quantum-inspired combinatorial games: algorithms and complexity,
+\emph{Proceedings of FUN 2022}, LIPIcs \textbf{226}, 11:1--11:20 (2022).
+\href{https://doi.org/10.4230/LIPIcs.FUN.2022.11}{doi:10.4230/LIPIcs.FUN.2022.11}.
+
+\bibitem{SWS}
+D.~Scholten, B.~Westerbaan, and S.~Samardjiska,
+Quantum combinatorial games,
+\href{https://arxiv.org/abs/2607.06550v1}{arXiv:2607.06550v1}, 7 July 2026.
+\end{thebibliography}
+\end{document}

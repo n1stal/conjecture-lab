@@ -308,6 +308,9 @@ function discoverPreprints(records, revision) {
       manifest: files.includes('SHA256SUMS') ? read(`${project}/SHA256SUMS`) : '',
     })
     if (!paper) continue
+    // The byline and citation name the models in the release's own disclosure.
+    paper.models = /^\*\*Disclosure\.\*\*.*\bClaude\b/m.test(read(`${project}/README.md`))
+      ? 'OpenAI and Anthropic models' : 'OpenAI models'
     // On a shallow clone this is the checkout date. A dated TeX source or
     // optional metadata takes precedence over that last-resort fallback.
     const commit = history.get(id)?.commit ?? revision
@@ -344,11 +347,11 @@ function manuscriptEntry(id, revision, paper) {
   title = {{${m.title}}},
   year = {${date.slice(0, 4)}},
   url = {${blob(commit, `papers/${id}/paper.pdf`)}},
-  note = {Conjecture Lab, ${statusLabel}, AI-assisted research with ${archived ? 'OpenAI Codex' : 'OpenAI models'}, source commit ${commit}}
+  note = {Conjecture Lab, ${statusLabel}, AI-assisted research with ${archived ? 'OpenAI Codex' : m.models}, source commit ${commit}}
 }`
   return {
     id, date, track, status: track, statusLabel, kind: statusLabel, registered: false, registration: null,
-    verificationStatus: null, preflight: null,
+    verificationStatus: null, preflight: null, models: archived ? null : m.models,
     title: m.title, shortTitle: m.shortTitle, summary: m.summary, statement: m.statement,
     area: m.area ?? 'Quantum information', problem: m.title, groupId: id, groupScope: null, commit,
     verification: m.verification, bibtex, citationKey, theorems: m.theorems ?? [],

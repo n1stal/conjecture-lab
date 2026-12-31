@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13808](https://aixiv.online/abs/2612.13808)
 
 **Result.** Fix a proper graph class containing a triangle and closed under topological minors and 1-sums. Deciding whether a graph’s edges split into two spanning subgraphs in this class is NP-hard. With polynomial-time membership testing it is NP-complete. The proof uses a fixed maximal graph to keep different anchors apart, then propagates two colors through the clauses of a satisfiability instance.
 

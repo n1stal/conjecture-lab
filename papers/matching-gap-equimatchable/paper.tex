@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\XP}{\mathsf{XP}}
+\newcommand{\FPT}{\mathsf{FPT}}
+\newcommand{\Wone}{\mathsf{W[1]}}
+\title{Matching gap in XP and polynomial-time recognition of equimatchable sets}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\nu(G)$ and $\beta(G)$ denote the maximum and minimum cardinalities of inclusion-maximal matchings in a graph $G$, respectively. We give a deterministic $n^{16k+O(1)}$-time algorithm that, for an arbitrary prescribed set of vertices $S$, decides whether an $n$-vertex graph has a maximal matching of size exactly $\nu(G)-k$ saturating $S$ and constructs one if it exists. In particular, deciding whether the matching gap $\nu(G)-\beta(G)$ is at least $k$ belongs to $\XP$ parameterized by $k$ alone. The key is a bounded-deviation identity for near-maximum matchings relative to the Gallai--Edmonds decomposition: all but $O(k)$ components of its factor-critical part behave as in a maximum matching, and the remaining unbounded assignment problem is an ordinary bipartite matching problem. A set of vertices is equimatchable if all maximal matchings saturating it have the same size. Our algorithm implies polynomial-time recognition of arbitrary equimatchable sets, and, combined with the earlier hardness reduction, $\NP$-completeness of deciding whether a graph has an equimatchable set of at most a specified size. These results answer the corresponding questions of Deniz, Ekim, Hartinger, Milani\v{c}, and Shalom (2017).
+\end{abstract}
+
+\section{Introduction}
+
+We consider finite undirected simple graphs, including disconnected graphs. A matching is a set of pairwise vertex-disjoint edges. It is maximal if it is inclusion-maximal and maximum if its cardinality is largest possible. Let $\nu(G)$ be the maximum matching size and let $\beta(G)$ be the minimum size of a maximal matching. The \emph{matching gap} of $G$ is
+\[
+  \mu(G)=\nu(G)-\beta(G).
+\]
+Thus $\mu(G)=0$ characterizes equimatchable graphs. The decision problem \textsc{MatchingGap} has input $G$ and a nonnegative integer $k$ and asks whether $\mu(G)\ge k$.
+
+An equimatchable set is a subset $S\subseteq V(G)$ such that all maximal matchings saturating $S$ have the same cardinality. A set that is never saturated by a matching is equimatchable by vacuity. The equimatchability defect $\eta(G)$ is the minimum size of an equimatchable set. These notions were introduced and studied by Deniz, Ekim, Hartinger, Milani\v{c}, and Shalom \cite{DEHMS}. In Section~4 of their paper, posted on 27 December 2016 and published in 2017, they ask whether \textsc{MatchingGap} is in $\XP$ when parameterized by the requested matching gap, whether recognizing almost equimatchable graphs is polynomial-time solvable, whether an arbitrary given set can be recognized as equimatchable in polynomial time, and whether deciding $\eta(G)\le k$ belongs to $\NP$ or $\coNP$. The recognition question for unit matching gap is also mentioned by Ekim, G\"oz\"upek, Hujdurovi\'c and Milani\v{c} \cite[p.~2]{EGHM} in 2018.
+
+Prior work is substantial. In particular, \cite[Theorem 2.9]{DEHMS} proves $\Wone$-hardness, by a reduction yielding graphs with a perfect matching. Theorems 2.10, 2.13 and 2.15 in that paper give $\XP$ algorithms with additional parameters: the deficiency, the cardinality of the $A$-part of the Gallai--Edmonds decomposition, or its auxiliary component-incidence degree $\rho$, respectively. Theorem 2.6 characterizes almost equimatchable graphs but does not settle polynomial-time recognition in general. Proposition 3.9 gives an algorithm for deciding whether the defect is bounded by a fixed given integer, using enumeration of possible equimatchable sets and their saturating matchings. This is different from recognizing a given, arbitrarily large set in polynomial time. Theorem 3.8 proves hardness of computing the defect and gives an exact relation with the vertex cover number in the reduction.
+
+We use the same classical Gallai--Edmonds structure as in \cite[Theorem 2.11]{DEHMS}, but enumerate only the deviations imposed by a deficit of $k$ edges. In particular, neither the deficiency nor the size of the $A$-part nor $\rho$ is bounded or enumerated. The algorithm also allows an arbitrary required saturated set $S$, which will be important for equimatchable-set recognition. No fixed-parameter tractability result or new hardness reduction is asserted.
+
+\section{Near-maximum maximal matchings}
+
+For a matching $M$ write $V(M)$ for the set of its saturated vertices and $\operatorname{Exp}(M)=V(G)\setminus V(M)$ for its exposed vertices. A matching is maximal if and only if its exposed vertices form an independent set. Augmenting a nonmaximum matching along an augmenting path increases its size by one and preserves all previously saturated vertices. If the matching was maximal, the augmented matching remains maximal: its exposed set is obtained by deleting the two endpoints of the augmenting path from the previous independent exposed set. This observation is \cite[Lemma 1.1]{DEHMS}. Consequently, the sizes of maximal matchings form an interval of integers from $\beta(G)$ to $\nu(G)$, and
+\[
+ \mu(G)\ge k \quad\Longleftrightarrow\quad
+ G\text{ has a maximal matching of size exactly }\nu(G)-k .
+\]
+
+\begin{theorem}\label{thm:main}
+Given a graph $G$ on $n$ vertices, a nonnegative integer $k$, and a set $S\subseteq V(G)$, one can decide whether $G$ has a maximal matching of size exactly $\nu(G)-k$ saturating $S$, and construct such a matching if one exists, in deterministic time $n^{16k+O(1)}$.
+\end{theorem}
+
+We will use the Gallai--Edmonds decomposition, recalled here in the form needed for the proof. Let $D$ be the set of vertices exposed by at least one maximum matching of $G$, $A=N(D)\setminus D$ and $C=V(G)\setminus(D\cup A)$, where $N(X)$ denotes the union of the open neighborhoods of vertices in $X$. Let $D_1,\dots,D_q$ be the vertex sets of the connected components of $G[D]$ and let $a=|A|$. The Gallai--Edmonds structure theorem \cite{LP,DEHMS} gives:
+\begin{itemize}
+ \item every $G[D_i]$ is factor-critical, meaning it has odd order and deleting any single vertex leaves a graph with a perfect matching;
+ \item $G[C]$ has a perfect matching;
+ \item the deficiency $d=n-2\nu(G)$ satisfies $d=q-a$.
+\end{itemize}
+Distinct $D_i$ are anticomplete (there are no edges between them), and no edges join $D$ to $C$. All these sets and the matching number can be computed in polynomial time. For example, a vertex $v$ lies in $D$ if and only if $\nu(G-v)=\nu(G)$, which can be tested using maximum matching. We take an empty graph to admit the empty perfect matching.
+
+\subsection{The deviation identity}
+
+\begin{lemma}\label{lem:identity}
+Let $M$ be any matching of size $\nu(G)-k$, and let $U=\operatorname{Exp}(M)$. Write $u_A=|U\cap A|$, $u_C=|U\cap C|$, and let $e_{AA}$ and $e_{AC}$ count the edges of $M$ inside $A$ and joining $A$ to $C$, respectively. For each $D_i$ let $t_i$ count edges of $M$ between $A$ and $D_i$, let $u_i=|U\cap D_i|$, and set $e_i=t_i+u_i-1$. Then each $e_i$ is a nonnegative even integer and
+\begin{equation}\label{eq:identity}
+ 2k=2u_A+u_C+2e_{AA}+e_{AC}+\sum_{i=1}^{q}e_i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every vertex of $D_i$ is covered internally by a matching edge, covered by one of the $t_i$ edges to $A$, or exposed. By oddness of $|D_i|$, the integer $t_i+u_i$ is odd and positive. Counting vertices of $A$ and exposed vertices gives
+\[
+ a=u_A+2e_{AA}+e_{AC}+\sum_i t_i,\qquad
+ |U|=u_A+u_C+\sum_i u_i.
+\]
+We also have $\sum_i(t_i+u_i)=q+\sum_i e_i$. Substitution gives
+\[
+ |U|=q-a+2u_A+u_C+2e_{AA}+e_{AC}+\sum_i e_i.
+\]
+Since $|U|=n-2(\nu(G)-k)=d+2k$ and $d=q-a$, the claim follows.
+\end{proof}
+
+All terms on the right of \eqref{eq:identity} are nonnegative. Call a component $D_i$ exceptional if $e_i>0$ and ordinary otherwise. Each exceptional component incurs at least two units in \eqref{eq:identity}, so there are at most $k$ of them. Moreover,
+\[
+ \sum_{i:\,e_i>0}(t_i+u_i)=
+ \sum_{i:\,e_i>0}(e_i+1)\le 3k.
+\]
+Since $u_A+u_C\le 2k$ and $e_{AA}+e_{AC}\le2k$, we get the following bounds:
+\begin{itemize}
+ \item at most $5k$ exposed vertices are in $A$, $C$, or exceptional components;
+ \item at most $5k$ matching edges are of types $A$--$A$, $A$--$C$, or $A$ to an exceptional component.
+\end{itemize}
+Every ordinary component satisfies $t_i+u_i=1$, and therefore either has one matching edge to $A$ and no exposed vertex, or has no matching edge to $A$ and exactly one exposed vertex.
+
+\subsection{The algorithm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Compute $\nu(G)$ and the Gallai--Edmonds decomposition. If $k>\nu(G)$, return no. The empty graph can be handled directly. Otherwise enumerate the following guesses:
+\begin{enumerate}
+ \item a collection of at most $k$ components $D_i$ to be exceptional, with union of their vertex sets denoted $B$;
+ \item a matching $E_0$ of at most $5k$ edges, each of type $A$--$A$, $A$--$C$, or $A$--$B$;
+ \item an independent vertex set $U_0\subseteq A\cup C\cup B$ of size at most $5k$ disjoint from $V(E_0)$ and from $S$.
+\end{enumerate}
+These objects describe all deviations from the usual maximum-matching structure. Given a guess, compute $u_A,u_C$ from $U_0$, the counts $e_{AA},e_{AC}$ from $E_0$, and $t_i,u_i$ for each guessed exceptional component from $E_0,U_0$. Reject the guess unless every such $t_i+u_i$ is odd and at least three, and \eqref{eq:identity} holds with the sum over exceptional components only. In this calculation $e_i=t_i+u_i-1$ for exceptional components; ordinary components will have $e_i=0$.
+
+Test whether $G[C\setminus(V(E_0)\cup U_0)]$ has a perfect matching. For each guessed exceptional component $D_i$, also test whether $G[D_i\setminus(V(E_0)\cup U_0)]$ has a perfect matching. Reject the guess if any test fails; otherwise retain these internal matchings. They are vertex-disjoint from $E_0$, mutually vertex-disjoint, and expose precisely the guessed unmatched vertices in $C$ and $B$ except for vertices covered by $E_0$.
+
+It remains to saturate the vertices
+\[
+ A'=A\setminus(V(E_0)\cup U_0)
+\]
+and handle all ordinary components. By their required structure, each ordinary component $D_i$ is either assigned to one vertex of $A'$ via one matching edge, leaving no unmatched vertices in $D_i$, or left unassigned, exposing exactly one vertex of $D_i$. An unassigned component must have an eligible exposed vertex, that is, a vertex outside $S\cup N(U_0)$. Call an ordinary component \emph{optional} if it contains at least one such vertex, and \emph{mandatory} otherwise.
+
+Construct the bipartite graph with parts $A'$ and the ordinary components, with an edge between $v\in A'$ and $D_i$ if there is at least one edge in $G$ from $v$ to $D_i$. Seek a matching of this bipartite graph covering every vertex of $A'$ and every mandatory component. This reduces to ordinary bipartite perfect matching: if $|A'|$ exceeds the number $p$ of ordinary components, reject the guess; otherwise add $p-|A'|$ dummy vertices to the left, each adjacent to every optional component and to no mandatory component. A perfect matching of this balanced bipartite graph exists precisely when the desired assignment exists.
+
+If it does not exist, reject the guess. Otherwise, for each real assignment $vD_i$ with $v\in A'$, choose any edge $vw$ in $G$ with $w\in D_i$. Add $vw$ and a perfect matching of $G[D_i\setminus\{w\}]$; factor-criticality guarantees the latter. For a dummy assignment to $D_i$, choose any eligible vertex $z\in D_i\setminus(S\cup N(U_0))$ and add a perfect matching of $G[D_i\setminus\{z\}]$, leaving $z$ exposed. The optional condition guarantees a choice of $z$, and factor-criticality guarantees its matching. Together with $E_0$ and the retained internal matchings in $C$ and exceptional components, this gives a matching $M$ of $G$.
+
+We verify that the construction is sound. All edges added at distinct steps are vertex-disjoint: in $C$ and the exceptional components we removed endpoints of $E_0$ and all vertices in $U_0$; all ordinary components were untouched by the earlier choices; and real assignments use precisely the vertices of $A'$, each once. Every vertex of $A$ is either covered by $E_0$, exposed in $U_0$, or covered by a real assignment. Thus the exposed set of the constructed $M$ consists exactly of $U_0$ and one eligible vertex in every unassigned ordinary component. It is independent: $U_0$ was checked to be independent, every subsequently exposed vertex was chosen outside $N(U_0)$, and distinct ordinary components are anticomplete. Every exposed vertex also lies outside $S$. Therefore $M$ is maximal and saturates $S$. By construction the actual counts for each exceptional component, $A$, and $C$ agree with the guesses, and every ordinary component has $t_i+u_i=1$. The counting identity in the proof of Lemma~\ref{lem:identity} and the checked equality \eqref{eq:identity} now give $|\operatorname{Exp}(M)|=d+2k$. Hence $|M|=\nu(G)-k$, as required.
+
+For completeness, suppose there is a maximal matching $M^\star$ of size $\nu(G)-k$ saturating $S$. The bounds following Lemma~\ref{lem:identity} guarantee that one iteration guesses exactly its exceptional components, its matching edges of the specified exceptional types, and its exposed vertices in those components and in $A\cup C$. The guessed $U_0$ is independent and disjoint from $S$, and the identity and all internal perfect-matching tests hold by taking the corresponding restrictions of $M^\star$. Every remaining saturated vertex in $A'$ must be matched by $M^\star$ to an ordinary component, and distinct vertices of $A'$ must be matched to different such components. Each unassigned ordinary component exposes exactly one vertex, which is outside $S\cup N(U_0)$ by maximality and coverage of $M^\star$. Hence all mandatory components are assigned, and the auxiliary bipartite graph has the required perfect matching. The algorithm accepts this iteration.
+
+If any iteration accepts, return the constructed matching; if none accepts, return no. To bound the time, note that $q\le n$, $m=|E(G)|\le n^2$, and $k\le\nu(G)\le n/2$. The three guesses can be made in at most $(k+1)n^k$, $(5k+1)(n^2)^{5k}$ and $(5k+1)n^{5k}$ ways, respectively, including single empty guesses when $k=0$. Each iteration needs only polynomially many standard matching computations and other polynomial work. The product of these bounds is $n^{16k+O(1)}$. This includes the construction of the required matching.
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}\label{cor:gap}
+\textsc{MatchingGap} is in $\XP$ parameterized by $k$ alone; its exact value $\mu(G)$ can be computed in time $n^{O(\mu(G)+1)}$. In particular, graphs of any specified constant matching gap, including almost equimatchable graphs, can be recognized in polynomial time.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:main} with $S=\varnothing$, and use the augmentation property to equate its exact-size condition with $\mu(G)\ge k$. Testing successive thresholds until the first failure computes the exact value with the claimed bound. Recognizing gap exactly $r$ amounts to accepting threshold $r$ and rejecting threshold $r+1$.
+\end{proof}
+
+Combined with the earlier $\Wone$-hardness proof \cite[Theorem 2.9]{DEHMS}, this places \textsc{MatchingGap} in $\XP$ despite the known obstacle to fixed-parameter tractability unless the relevant parameterized classes collapse. We do not claim to resolve the exact $\mathsf{W}$-class of the problem.
+
+\begin{corollary}\label{cor:set}
+Given a graph and any subset of its vertices $S$, one can recognize whether $S$ is equimatchable in polynomial time.
+\end{corollary}
+
+\begin{proof}
+A set is not equimatchable if and only if there are two maximal matchings of different cardinalities saturating it. By the augmentation property, this is equivalent to existence of a maximal matching of size exactly $\nu(G)-1$ saturating $S$: a smaller maximal matching can be augmented to a second-best one and then to a maximum one, preserving saturation of $S$. The converse follows by one further augmentation of the second-best matching. This equivalence is already implicit in \cite[Lemma 1.1 and Proposition 3.4]{DEHMS}. If $\nu(G)=0$ all sets are equimatchable. Otherwise take $k=1$ in Theorem~\ref{thm:main} with the given $S$, and negate its answer. The algorithm applies even when $S$ is not saturable by any matching, for which the equimatchability condition is vacuously true.
+\end{proof}
+
+\begin{corollary}\label{cor:defect}
+The decision problem asking whether $\eta(G)\le t$, for a given nonnegative integer $t$, is $\NP$-complete.
+\end{corollary}
+
+\begin{proof}
+Guess an equimatchable set $S$ of size at most $t$ and verify it using Corollary~\ref{cor:set}. This proves membership in $\NP$ for unrestricted $t$, including binary encoding because a vertex set can always be represented by an $n$-bit membership vector. The previous reduction of \cite[Theorem 3.8]{DEHMS} transforms a cubic graph $H$ to a graph $G'$ such that
+\[
+ \eta(G')=\tau(H)+|E(H)|,
+\]
+where $\tau(H)$ is the minimum vertex cover size. Consequently the decision version of \textsc{VertexCover} on cubic graphs reduces to the equimatchability-defect decision problem by adding $|E(H)|$ to the threshold. This is the established hardness reduction; combined with the new membership result, it proves $\NP$-completeness.
+\end{proof}
+
+In particular the latter decision problem belongs to $\coNP$ if and only if $\NP=\coNP$. The parameterized complexity of the defect, and the graph modification problems raised in \cite{DEHMS}, are not settled by these results.
+
+\section{Context and checks}
+
+The identities and reductions above constitute the proof, with polynomial general-graph matching and bipartite perfect matching as standard algorithmic subroutines. We found no overlap with the general algorithm in the checked later literature and public AI-research indexes, but do not claim absolute priority. In particular, the public record by He dated 22 December 2026 \cite{He} concerns the gap between equimatchability and well-edge-domination and uses odd-component tests and exposed-set exclusion, rather than a gap-parameterized algorithm for arbitrary maximal matchings. Bibliographic searches included separate title and abstract queries to DataCite, completed on 31 December 2026. They do not establish that no earlier work exists.
+
+Two author-side finite diagnostics compare the bounded-guess algorithm to exhaustive enumeration of maximal matchings, once without a required set and once with arbitrary required covered vertices. The exact scripts are supplied as ancillary files. Their actual aggregate outputs are given in Table~\ref{tab:tests}. The small-instance code uses exhaustive or bitmask matching subroutines in place of production polynomial matching solvers; the checks are corroboration, not part of the proof.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\hline
+Case family & Instances & Threshold checks\\
+\hline
+All labelled graphs, orders $0$--$5$ & 1100 & 4279\\
+Seeded graphs, orders $6$--$9$ & 400 & 1925\\
+All graph/required-set pairs, orders $0$--$4$ & 1099 & 3858\\
+Seeded graph/required-set pairs, orders $5$--$9$ & 500 & 2310\\
+\hline
+Total & 3099 & 12372\\
+\hline
+\end{tabular}
+\caption{Author-side exact checks; all passed. Orders refer to vertex counts. Forced-set checks include $k=0$.}\label{tab:tests}
+\end{table}
+
+\paragraph{Research and verification disclosure.}
+The sole human author is Jaime Nistal. Asri, an OpenAI assistant using GPT-6.2 Astra Ultra, assisted extensively in research, reasoning, proof development and drafting. Separate independent AI review checked the mathematical argument and source comparisons; Claude Code checked the proofs again and prepared the release. These are AI-assisted checks, not human peer review or formal machine verification, and the proof is not claimed to be Lean-verified.
+
+\begin{thebibliography}{99}
+
+\bibitem{DEHMS}
+Z. Deniz, T. Ekim, T. R. Hartinger, M. Milani\v{c}, and M. Shalom,
+On two extensions of equimatchable graphs,
+\emph{Discrete Optimization} 26 (2017), 112--130.
+\href{https://doi.org/10.1016/j.disopt.2017.08.002}{doi:10.1016/j.disopt.2017.08.002}.
+\href{https://arxiv.org/abs/1612.08531v1}{arXiv:1612.08531v1}, 27 December 2016.
+Theorem and proposition numbers cited here refer to this preprint.
+
+\bibitem{EGHM}
+T. Ekim, D. G\"oz\"upek, A. Hujdurovi\'c, and M. Milani\v{c},
+On almost well-covered graphs of girth at least 6,
+\emph{Discrete Mathematics \& Theoretical Computer Science} 20:2 (2018), no.~17.
+\href{https://arxiv.org/abs/1708.04632v4}{arXiv:1708.04632v4}.
+
+\bibitem{LP}
+L. Lov\'asz and M. D. Plummer,
+\emph{Matching Theory},
+North-Holland, Amsterdam, 1986.
+
+\bibitem{He}
+Z. He,
+Odd-component tests for the gap between equimatchability and well-edge-domination,
+public research record \href{https://worldresearchstate.com/research/papers/WRS-P012101/v/1/}{WRS-P012101-v1}, 22 December 2026.
+
+\end{thebibliography}
+
+\end{document}
