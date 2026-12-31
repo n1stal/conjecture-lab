@@ -1,0 +1,563 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\UCS}{\operatorname{UCS}}
+\newcommand{\VC}{\operatorname{VC}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rot}{\operatorname{rot}}
+\title{Asymptotically Optimal Unlabeled Compression for Joins of the Pentagon Class}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+P\'alv\"olgyi and Tardos conjectured that the minimum size of an
+unlabeled compression scheme for the $n$-fold join of their
+five-point class $C_5$, divided by $n$, has a limit strictly
+larger than two. We disprove this conjecture: for all sufficiently
+large $n$,
+\[
+ 2n\leq \UCS(C_5^{*n})
+ \leq2n+\lceil32000000\log n\rceil+2,
+\]
+where $\log$ denotes the natural logarithm. Consequently the limit
+equals two, the VC dimension per block. We construct a distribution
+of local decoders with expected minimum message size strictly less
+than two and a surplus of compatible messages on samples with at
+least three observed positions. A deterministic decoder handles
+samples having few homogeneous triples of either sign. For the
+remaining samples a product-weight estimate and union bound
+establish one fixed decoder that works simultaneously on all
+realized samples. The final scheme is deterministic, improper,
+and sends only a subset of the sample domain, with no side information.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\mathcal F$ be a nonempty family of binary functions on a
+finite domain $X$. A sample of $\mathcal F$ is a subset $Y\subseteq X$
+and a function $g:Y\to\{0,1\}$ with an extension in $\mathcal F$.
+An unlabeled compression scheme of size $k$ consists of maps
+$\alpha,\beta$: the compressor assigns to each sample a subset
+$\alpha(Y,g)\subseteq Y$ of cardinality at most $k$, and the
+decoder assigns to each allowed message $T\subseteq X$ a binary
+function $\beta(T)$ on $X$. The requirement is
+\[
+  \beta(\alpha(Y,g))|_Y=g.
+\]
+The decoder does not receive $Y$, labels on $T$, or auxiliary
+information; its output need not be a member of $\mathcal F$.
+We use exactly the model of P\'alv\"olgyi and
+Tardos~\cite[Definition~5]{PT}. The least possible $k$ is
+$\UCS(\mathcal F)$. This is an existence invariant of a finite
+class; the maps need not be computationally efficient.
+
+The join of families on disjoint domains consists of the functions
+whose restrictions to the constituent domains belong to the
+corresponding families~\cite[Definition~8]{PT}. Write
+$\mathcal F^{*n}$ for the join of $n$ disjoint copies of $\mathcal F$.
+We consider the exact class $C_5$ of~\cite[Section~2]{PT}, also
+known as Warmuth's example: its domain is the cycle
+$V=\{0,1,2,3,4\}$ in cyclic order, and its ten words are the
+rotations of a word having ones on a nonadjacent pair and a word
+having ones on three consecutive positions. Equivalently a word
+belongs to $C_5$ if four consecutive positions have values
+$1,0,0,1$ in cyclic order. This class has VC dimension two but
+unlabeled compression size three~\cite[Theorem~6]{PT}.
+
+P\'alv\"olgyi and Tardos obtained the upper bound
+$\UCS(C_5^{*n})\leq2n+1$ for $n\leq5$. They asked
+whether the limit of $\UCS(C_5^{*n})/n$ exists and is strictly
+larger than two~\cite[Section~3, Conjecture~10]{PT}.
+The existence of a limit already follows by subadditivity
+and Fekete's lemma, because schemes on disjoint domains can
+be concatenated. Its value is the issue here.
+
+\begin{theorem}\label{main}
+For every sufficiently large integer $n$,
+\[
+ 2n\leq \UCS(C_5^{*n})\leq2n+\lceil32000000\log n\rceil+2 .
+\]
+In particular $\UCS(C_5^{*n})=2n+O(\log n)$, and
+\[
+ \lim_{n\to\infty}\frac{\UCS(C_5^{*n})}{n}=2 .
+\]
+\end{theorem}
+
+Thus the strict inequality in Conjecture~10 is false.
+We do not settle universal compression conjectures for
+arbitrary classes, nor the exact finite value for each $n$.
+The present result uses unlabeled compression without side
+information, and does not require properness or stability.
+
+\section{A finite local decoder}
+
+Identify a binary word on $V$ with its set of ones, and a
+subset $A\subseteq V$ with the integer mask
+$\sum_{j\in A}2^j$. The ten masks of $C_5$ are
+\[
+ \mathcal C=\{5,7,9,10,14,18,19,20,25,28\}.
+\]
+A realized local sample is equivalently a pair $(Y,P)$ of
+masks with $P=Y\cap f$ for some $f\in\mathcal C$; its labels
+are one on $P$ and zero on $Y\setminus P$.
+Here and below mask intersections mean set intersections.
+A local message is any $T\subseteq V$ of cardinality at most
+three. There are 26 such messages. For a decoder $D$ it is
+compatible with sample $(Y,P)$ if $T\subseteq Y$ and
+$D(T)\cap Y=P$.
+
+Define decoder $M$ by the following table, using integer masks
+for both input and output.
+\[
+\begin{array}{c|rrrrrrrrr}
+T&0&1&2&3&4&5&6&7&8\\ \hline
+M(T)&17&20&19&18&21&18&7&14&25\\[2pt]
+T&9&10&11&12&13&14&16&17&18\\ \hline
+M(T)&28&10&14&28&10&14&5&10&7\\[2pt]
+T&19&20&21&22&24&25&26&28\\ \hline
+M(T)&14&9&14&10&9&14&14&14
+\end{array}
+\]
+The entries with at most two selected positions are the decoder
+in Table~3 of P\'alv\"olgyi--Tardos~\cite{PT}, after filling in
+the reflection symmetry stated there. That table concerns the
+class obtained by deleting word 14. Direct enumeration of its
+entries with that convention finds two uncovered partial
+samples $(Y,P)=(13,8)$ and $(22,2)$ even in the deleted-word
+class. The additional triple entries $M(13)=M(22)=10$ cover
+these samples. The other triple entries decode to word 14.
+We do not rely on the correctness of the earlier size-two
+table; the full finite decoder displayed here is checked
+directly against all samples of $\mathcal C$.
+
+Let $\rot_i$ be rotation by $i$ positions of the cycle and put
+\[
+  M_i(T)=\rot_{-i}(M(\rot_i(T)))\quad(0\leq i\leq4).
+\]
+For a fixed realized local sample $g=(Y,P)$, let $m_i(g)$
+be the minimum size of a compatible message for $M_i$.
+
+\begin{lemma}\label{local}
+There are 176 distinct realized local samples. Each has a
+compatible message for every $M_i$, and
+$\sum_{i=0}^4m_i(g)\leq9$.
+\end{lemma}
+\begin{proof}
+This is a finite calculation using the displayed table.
+The following pseudocode specifies the entire verification,
+with bitwise intersection denoted by \texttt{\&} and
+\texttt{popcount} the number of set bits. The two displayed
+mask lists are its only input.
+\begin{verbatim}
+count[0..5] = 0; worst[0..5] = 0
+for Y in 0..31:
+    for P in distinct { f & Y : f in C }:
+        count[popcount(Y)] += 1
+        total = 0
+        for i in 0..4:
+            best = 4
+            for T in domain(M):
+                if (T & Y) == T:
+                    if (rot(-i,M[rot(i,T)]) & Y) == P:
+                        best = min(best,popcount(T))
+            assert best <= 3
+            total += best
+        worst[popcount(Y)] = max(worst[popcount(Y)],total)
+assert count == [1,10,40,70,45,10]
+assert worst == [0,3,6,9,9,9]
+\end{verbatim}
+Rotation simply permutes the five bits cyclically. The counts
+sum to 176 and the maximum sum is 9; no individual minimum
+retains its initial value 4. This verifies the lemma.
+\end{proof}
+
+All decoders may return words outside $\mathcal C$; for example
+$M(0)=17$ need not be in $\mathcal C$. This is allowed in the
+compression model.
+
+\section{Local decoder distribution and surplus}
+
+A three-element subset of $V$ is a type-one triple if it is
+three consecutive positions, and type zero otherwise.
+There are five of each type. From the list $\mathcal C$, no word
+of $C_5$ is zero on all three positions of a type-one triple,
+and no word is one on all three positions of a type-zero triple.
+Indeed the three-one words are exactly consecutive triples,
+while the three-zero words are exactly complements of
+nonadjacent pairs, hence nonconsecutive triples. Each word has
+two or three ones and correspondingly three or two zeros.
+A realized homogeneous triple is therefore a type-one triple
+of ones or a type-zero triple of zeros. It uniquely determines
+the whole local word, whose other two positions have the
+opposite label.
+
+Two baseline decoders are
+\[
+  D_+(T)=T,\qquad D_-(T)=V\setminus T.
+\]
+Keeping all sample ones is compatible with $D_+$ and keeping
+all sample zeros is compatible with $D_-$, each using at most
+three positions. For every triple $H\subseteq V$ and every full
+word $f\in\mathcal C$, define $N_{H,f}$ as follows: begin with
+$D_-$ if $H$ is type one, or $D_+$ if $H$ is type zero, and
+replace only the output at message $H$ by $f$.
+
+These modifications cannot destroy the existence of a compatible
+message for any realized local sample. If $H$ is type one, the
+old output $D_-(H)$ was zero on $H$, a forbidden trace. If $H$
+is type zero, the old output $D_+(H)$ was one on $H$, also
+forbidden. Thus for any sample whose support contains $H$,
+the old output at that message was not compatible; for any
+other sample that message was unusable. All other messages
+are unchanged. Furthermore, given a realized sample with
+$|Y|\geq3$, choose $H\subseteq Y$ of size three and one full
+word $f$ extending the sample. In mode $N_{H,f}$, message
+$H$ is compatible, in addition to the baseline compatible
+message (which could not have been $H$ and remains compatible).
+
+Choose a random local decoder $D$ with the indexed probabilities
+\[
+ \Prb(D=M_i)=0.18\quad(0\leq i\leq4),\qquad
+ \Prb(D=N_{H,f})=0.001\quad(|H|=3,\ f\in\mathcal C).
+\]
+There are five rotation modes and 100 modification modes.
+Every mode reconstructs each local sample from some message
+of size at most three. For a fixed local sample $g=(Y,P)$
+and local message $T$, define
+\[
+ q_g(T)=\Prb(T\subseteq Y,\ D(T)\cap Y=P).
+\]
+In each chosen mode select one minimum-cardinality compatible
+message, breaking ties by smallest integer mask, and let
+$p_g(T)$ be the probability it equals $T$. Then $p_g$ is a
+probability distribution and $p_g(T)\leq q_g(T)$.
+
+\begin{lemma}\label{surplus}
+For every realized local sample,
+\[
+ \sum_T |T|p_g(T)\leq1.92,\qquad
+ 1\leq\sum_T q_g(T)\leq26.
+\]
+If $|Y|\geq3$, the second sum is at least $1.001$.
+Let $\theta=1/4000$, and define
+\[
+ w_g(T)=(1-\theta)p_g(T)+\theta q_g(T),\qquad
+ W_g=\sum_T w_g(T).
+\]
+Then $0\leq w_g(T)\leq q_g(T)$ and
+\[
+ \begin{split}
+ &1\leq W_g\leq1+25/4000<1.007,\\
+ &W_g\geq1+1/4000000 \qquad (|Y|\geq3),\\
+ &\sum_T |T|\,\frac{w_g(T)}{W_g}<1.94.
+ \end{split}
+\]
+If the sample contains a homogeneous triple $H$, then
+\[
+ \frac{w_g(H)}{W_g}\geq\frac1{5000000}.
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{local} bounds the average minimum size over the five
+rotations by $9/5$. Other modes each have minimum size at most
+three, giving $0.9(9/5)+0.1(3)=1.92$. The sum of $q_g$ is
+the expected compatible-message count. Each mode supplies
+at least one, and there are at most 26 possible messages.
+When $|Y|\geq3$, the modification argument supplies at least
+two in one mode of probability $0.001$, giving the surplus.
+
+The properties of $w_g$ follow by definition and $p_g\leq q_g$:
+\[
+ W_g=(1-\theta)+\theta\sum_Tq_g(T),\qquad
+ \sum_T|T|w_g(T)\leq1.92+\frac{3\cdot26}{4000}=1.9395 .
+\]
+The normalized mean is strictly less than 1.94 since $W_g\geq1$.
+For a homogeneous triple $H$, mode $N_{H,f}$ with any full
+extension $f$ of the sample makes that message compatible,
+so $q_g(H)\geq0.001$. Consequently $w_g(H)\geq1/4000000$,
+and $W_g<1.007$ yields the last inequality.
+\end{proof}
+
+The local random modes and the probability distributions in
+this lemma are auxiliary tools for an existence proof. They
+are not messages or side information supplied to the final
+decoder.
+
+\section{Deterministic reserve for samples with few triples}
+
+A global message is a tuple $T=(T_1,\ldots,T_n)$ of messages
+on the disjoint coordinate blocks; it is equivalently the
+subset $\bigcup_j T_j$ of their disjoint union. We only need
+messages with $|T_j|\leq3$ for all $j$.
+For any such message define two counts
+\[
+ a(T)=\#\{j:T_j\text{ is a type-one triple}\},\qquad
+ b(T)=\#\{j:T_j\text{ is a type-zero triple}\}.
+\]
+Both counts are determined by the unlabeled message alone.
+
+Define the \emph{reserve patterns} by the following decoding
+sign table:
+\[
+\begin{array}{c|l}
+ \text{sign}&(a,b)\\\hline
+ +&(0,0),\ (1,1),\ (2,2),\ \text{or }a\geq3,\ b=1\\
+ -&(1,0),\ (2,1),\ \text{or }a=1,\ b\geq2
+\end{array}
+\]
+For any reserve message, decode each triple block as the
+unique full word having the geometrical type of that triple
+on the three selected positions and the opposite value on
+the other two. Decode every other block by $D_+$ or $D_-$
+according to the sign table. These patterns are disjoint and
+none has both $a,b\geq3$. This defines one fixed decoder on
+the reserve region.
+
+For a realized global sample $g$, let $m_1$ be the number of
+blocks containing three ones and $m_0$ the number containing
+three zeros. A block cannot contain both, since there are only
+five positions; it contains at most one homogeneous triple
+since every full word has at most three positions of either
+sign.
+
+\begin{lemma}\label{reserve}
+Every realized global sample has a compatible reserve message
+of total size at most $2n+\min(m_0,m_1)+2$.
+\end{lemma}
+\begin{proof}
+Choose the sign and markers using the following exhaustive
+cases. A marker is an opposite-sign homogeneous triple
+selected in a block. In any nonmarker block keep all sample
+positions of the chosen sign (ones for $+$ and zeros for $-$).
+A selected full triple is always homogeneous in the actual
+sample. Whenever marker blocks are requested, choose the
+indicated number of different blocks of that type, in any
+fixed order.
+\[
+\begin{array}{l|c|l|c}
+\text{case}&\text{sign}&\text{markers}&(a,b)\\\hline
+m_1=0 & + &\text{none}&(0,0)\\
+m_0=0,\ m_1>0 & - &\text{one type one}&(1,0)\\
+m_1=1,\ m_0\geq1 & + &\text{one type zero}&(1,1)\\
+m_0=1,\ m_1\geq2 & - &\text{two type one}&(2,1)\\
+2\leq m_0\leq m_1 & - &\text{one type one}&(1,m_0)\\
+m_0>m_1=2 & + &\text{two type zero}&(2,2)\\
+m_0>m_1\geq3 & + &\text{one type zero}&(m_1,1)
+\end{array}
+\]
+In each case the specified markers exist and the resulting
+counts give exactly the chosen sign in the reserve table.
+Every selected position lies in the sample support. The
+decoder on a triple block outputs the unique word extending
+that homogeneous triple, hence agrees with the entire block
+sample. On every other block the sign decoder reconstructs
+the sample because all positions of that sign were kept.
+Thus the entire message is compatible.
+
+All blocks use at most two positions except those in which
+a triple is selected. Their number is $a+b$, at most
+$\min(m_0,m_1)+2$ in each row. This bounds the total size
+as claimed.
+\end{proof}
+
+This reserve argument uses the geometric triple-encoding idea
+from the small-join schemes in~\cite[Section~3]{PT}, now in
+a rule that works for an arbitrary number of blocks with
+an overhead controlled by the smaller triple count.
+
+\section{One decoder for all remaining samples}
+
+For $n\geq2$ set
+\[
+ k=\lceil 32000000\log n\rceil.
+\]
+Call a realized sample \emph{hard} if $\min(m_0,m_1)>k$.
+Lemma~\ref{reserve} reconstructs all nonhard samples within
+the stated budget $2n+k+2$. We retain the fixed reserve decoder
+on its patterns with total size at most that budget.
+The \emph{random region} of messages consists of the tuples
+with every $|T_j|\leq3$ which satisfy
+\[
+ |T_1|+\cdots+|T_n|\leq2n,\qquad a(T)\geq3,\quad b(T)\geq3.
+\]
+This region is disjoint from all reserve patterns.
+
+Construct a random global decoder on this region as follows.
+Independently for every eligible \emph{global message} $T$,
+draw an independent local mode $D_{T,j}$ in every block $j$
+according to the distribution in Section 3, and define the
+output in that block to be $D_{T,j}(T_j)$. All these choices
+are made before any sample is presented. Define outputs
+arbitrarily on all other messages not already covered by
+the reserve rule. This is a distribution on whole fixed
+decoder functions. We prove that some one decoder in its
+support reconstructs every hard sample.
+
+Fix a hard sample with local samples $g_1,\ldots,g_n$.
+For brevity use $q_j(T_j)=q_{g_j}(T_j)$,
+$w_j(T_j)=w_{g_j}(T_j)$ and $W_j=W_{g_j}$ from
+Lemma~\ref{surplus}. Sum the product weights
+$\prod_{j=1}^n w_j(T_j)$ over all local-message tuples.
+Their total mass is
+\[
+ W_*=\prod_{j=1}^n W_j.
+\]
+At least $k$ blocks have support size at least three, since
+the sample has more than $k$ homogeneous triples of each sign.
+Using $\log(1+t)\geq t/2$ for $0\leq t\leq1$ and
+Lemma~\ref{surplus}, we obtain
+\[
+ W_*\geq (1+1/4000000)^k
+       \geq \exp(k/8000000)\geq n^4.
+\]
+
+We show that uniformly in the hard sample at least half
+of this product weight is in the random region, for all
+sufficiently large $n$. For this estimate alone, draw
+independent local messages with distributions
+$w_j(T_j)/W_j$. This auxiliary product distribution has
+expected total size less than $1.94n$ by Lemma~\ref{surplus}.
+Each local size lies in $[0,3]$, hence its variance is at most
+9, and independence bounds the variance of the total by
+$9n$. Chebyshev's inequality gives
+\[
+ \Prb\left(\sum_j |T_j|>2n\right)
+ \leq \frac{9}{0.06^2n}.
+\]
+In each block containing a homogeneous triple of ones, the
+probability of selecting that exact triple under the auxiliary
+distribution is at least $\rho=1/5000000$. These events are
+independent across blocks. There are more than $k$ such blocks,
+so the probability that fewer than three type-one triples
+are selected is at most
+\[
+ \Prb(\operatorname{Bin}(k,\rho)<3)=o(1).
+\]
+Here the domination follows by coupling independent Bernoulli
+variables of respective success probabilities at least $\rho$
+with independent trials of probability $\rho$; selecting a
+type-one triple in any other block can only increase the count.
+The same reasoning applies to type-zero triples.
+These two bounds and the size bound tend to zero uniformly
+in the hard sample. By a union bound, for all sufficiently
+large $n$ the probability of satisfying all three region
+constraints is at least $1/2$. Consequently, if
+$\mathcal T_n$ denotes the random region,
+\begin{equation}\label{mass}
+ \sum_{T\in\mathcal T_n}\prod_{j=1}^n w_j(T_j)
+ \geq \tfrac12 W_*\geq \tfrac12 n^4.
+\end{equation}
+Only subsets of the sample support contribute positive weight,
+because $p_g$ and $q_g$ vanish on other messages.
+
+Now return to the random \emph{decoder} distribution, rather
+than the auxiliary message distribution. For any one eligible
+global message $T$, the probability that this message is
+compatible with the fixed hard sample is exactly
+$\prod_j q_j(T_j)$ by independence of its local decoder choices.
+If $T$ is not a subset of the global sample support, both
+the compatibility probability and this product are zero.
+Different global messages have independent compatibility
+events for this fixed sample, even if they share local
+subsets, because their entire decoder choices were made
+independently. Therefore the probability that none of the
+random-region messages reconstructs this sample is at most
+\[
+ \prod_{T\in\mathcal T_n}
+   \left(1-\prod_j q_j(T_j)\right)
+ \leq
+ \exp\left(-\sum_{T\in\mathcal T_n}\prod_j q_j(T_j)\right)
+ \leq \exp(-n^4/2).
+\]
+The last step uses $q_j\geq w_j$ and \eqref{mass}.
+
+By Lemma~\ref{local}, there are exactly $176^n$ distinct
+realized global samples, since each block independently has
+one of 176 local traces. A further union bound over the hard
+samples gives probability at most
+\[
+ 176^n\exp(-n^4/2)<1
+\]
+that some hard sample has no compatible random-region
+message, for all sufficiently large $n$. If there are no
+hard samples at some $n$, the assertion is vacuous.
+The reserve reconstructs every nonhard sample
+deterministically. Fix a single realization of the entire
+decoder for which no hard sample fails. This one decoder
+works on all samples. Choose the compressor to return, for
+each sample, the least compatible message within the budget
+$2n+k+2$ in an arbitrary fixed total ordering.
+The message is always a subset of the sample support.
+Once the decoder is fixed, both the compressor and decoder
+are deterministic. No choice of a local mode, random bits,
+or observed labels is transmitted; the random proof only
+certifies existence of a fixed mapping on global messages.
+This establishes the upper bound in Theorem~\ref{main}.
+
+\section{Lower bound and conclusion}
+
+Every two-point subset of $V$ is shattered by $C_5$:
+by rotation it suffices to check a neighboring pair and a
+nonneighboring pair, and all four patterns occur for each
+in the displayed ten-word list. No triple is shattered
+because of the forbidden homogeneous pattern for its
+geometrical type. Hence $\VC(C_5)=2$.
+For the join, taking a shattered pair in every block gives
+a shattered set of $2n$ positions by the independent choice
+of each local word. Conversely a shattered global support
+cannot have three or more positions in a single block,
+since that would shatter a triple locally. Thus
+$\VC(C_5^{*n})=2n$.
+
+On a fixed shattered support of size $2n$, the
+$2^{2n}$ possible labeled samples must use distinct
+unlabeled messages: equal messages would have the same fixed
+decoder output and could not agree with two different
+labelings on that support. All these messages must be subsets
+of the support. A size bound strictly less than $2n$
+allows fewer than $2^{2n}$ such subsets, impossible.
+Hence $\UCS(C_5^{*n})\geq2n$. Together with the upper bound,
+this proves Theorem~\ref{main} and refutes the asserted strict
+inequality of~\cite[Conjecture~10]{PT}.
+For small $n$ the elementary independent-block compression
+of size $3n$ suffices; our assertion is asymptotic and the
+constant in the logarithmic overhead is deliberately crude.
+
+\paragraph{Scope.}
+The proof applies to the exact ten-word pentagon class and
+its disjoint joins. It is not a proof of a universal
+compression-by-VC-dimension conjecture, nor of proper,
+stable, or labeled compression bounds. The single fixed
+decoder may have exponentially many entries, and we give
+no computational running-time claim or explicit enumeration
+of a successful full-size global decoder.
+
+\paragraph{AI contribution and review.}
+The mathematical development and manuscript preparation used
+Asri (OpenAI GPT-6.2 Astra Ultra) under the author's direction.
+Independent AI agents checked the proof and performed separate
+finite diagnostics for the local decoder, mixture and reserve
+rules; OpenAI Codex assisted with release preparation. The
+finite local certificate can be checked directly from the
+displayed table or the companion scripts. The global existence
+claim rests on the analytic proof, not on testing exponentially
+large decoder tables. No human peer review or formal
+proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{PT}
+D.~P\'alv\"olgyi and G.~Tardos,
+\emph{Unlabeled compression schemes exceeding the VC-dimension},
+Discrete Applied Mathematics \textbf{276} (2020), 102--107.
+\href{https://doi.org/10.1016/j.dam.2019.09.022}{doi:10.1016/j.dam.2019.09.022}.
+Revised manuscript
+\href{https://arxiv.org/abs/1811.12471v2}{arXiv:1811.12471v2},
+14 October 2021.
+\end{thebibliography}
+\end{document}

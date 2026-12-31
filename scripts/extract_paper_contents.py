@@ -30,11 +30,14 @@ SUPER = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 BAXTER = "d13e9c77d68c51aed9ba4cfd06796ea5e96e9dfab5a9b5444d5679ff0ff8f06d"
 HAMMING = "7c351d35c824cd656fe6291a8135f7c958a39eb836f004816c420acddd9de662"
 HANANI = "5d5a06e4e19617a5c3b676a2ed9d867b814830ebace37e82362635bf2df5cb3c"
+PAULI = "33da3799a22a10e99743569da353ee9b0e0f67bd65bae3303ab4fba242ca3def"
 PRINTED = {
     (BAXTER, "section.2", "The positive radius: actual L2 products and a resolvent"):
         "The positive radius: actual L² products and a resolvent",
     (HAMMING, "section.6", "One positive rank-one block for k at least 64"):
         "One positive rank-one block for k ≥ 64",
+    (PAULI, "section.5", "Haah's cubic model at degeneracy four"):
+        "Haah’s cubic model at degeneracy four",
 }
 SAMPLES = {
     ("duffus-sands-1999", "section.2"),

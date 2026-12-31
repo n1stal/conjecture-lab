@@ -67,6 +67,16 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [Subgraph complementation to chordal graphs is NP-complete](chordal-subgraph-complementation/paper.pdf) · [LaTeX](chordal-subgraph-complementation/paper.tex) · [release and prior work](chordal-subgraph-complementation/README.md)
+- [A strict integrality-gap improvement for weighted matchoids without projective planes](weighted-matchoid-gap/paper.pdf) · [LaTeX](weighted-matchoid-gap/paper.tex) · [release and prior work](weighted-matchoid-gap/README.md)
+- [The Sharp Asymptotic Constant for the Union of Small Minimal Hitting Sets](minimal-hitting-set-union/paper.pdf) · [LaTeX](minimal-hitting-set-union/paper.tex) · [release and prior work](minimal-hitting-set-union/README.md)
+- [Asymptotically Optimal Unlabeled Compression for Joins of the Pentagon Class](pentagon-join-compression/paper.pdf) · [LaTeX](pentagon-join-compression/paper.tex) · [release and prior work](pentagon-join-compression/README.md)
+- [Recognizing Last-In Branch Leaves of Breadth-First Search in Chordal Graphs](bfs-last-in-chordal-leaves/paper.pdf) · [LaTeX](bfs-last-in-chordal-leaves/paper.tex) · [release and prior work](bfs-last-in-chordal-leaves/README.md)
+- [The sharp elegant Bell bound for a prescribed pure two-qubit state](elegant-bell-pure-qubits/paper.pdf) · [LaTeX](elegant-bell-pure-qubits/paper.tex) · [release and prior work](elegant-bell-pure-qubits/README.md)
+- [A common vertex in optimal weighted path packings of P5-free graphs](weighted-p5-path-packings/paper.pdf) · [LaTeX](weighted-p5-path-packings/paper.tex) · [release and prior work](weighted-p5-path-packings/README.md)
+- [All-size polynomial-depth dualities for seven commuting Pauli lattice Hamiltonians](seven-pauli-lattice-dualities/paper.pdf) · [LaTeX](seven-pauli-lattice-dualities/paper.tex) · [release and prior work](seven-pauli-lattice-dualities/README.md)
+- [Optimal vertex-separating and identifying path systems are NP-complete](optimal-separating-path-systems/paper.pdf) · [LaTeX](optimal-separating-path-systems/paper.tex) · [release and prior work](optimal-separating-path-systems/README.md)
+
 - [The odd midpoint of the uniform witness problem and a sharp small-witness threshold](uniform-witness-midpoint/paper.pdf) · [LaTeX](uniform-witness-midpoint/paper.tex) · [release and prior work](uniform-witness-midpoint/README.md)
 - [A Polynomial-Time Algorithm for Tree 3-Spanners of Chordal Graphs](chordal-tree-3-spanners/paper.pdf) · [LaTeX](chordal-tree-3-spanners/paper.tex) · [release and prior work](chordal-tree-3-spanners/README.md)
 

@@ -1,0 +1,537 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\SC}{\textsc{Subgraph Complementation to Chordal}}
+\title{Subgraph complementation to chordal graphs is NP-complete}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Subgraph complementation on a set of vertices reverses every adjacency
+between two vertices of the set and leaves all other adjacencies unchanged.
+Fomin, Golovach, Str{\o}mme and Thilikos asked in 2018 whether a graph
+that can be made chordal by one subgraph complementation can be
+recognized in polynomial time.
+We prove that this decision problem is NP-complete, even for connected
+input graphs of diameter two.
+The reduction first uses a five-cycle to enforce an independent set
+of unselected vertices in an auxiliary graph.
+A private wheel gadget then forces the selection of specified vertices
+and of all their neighbors.
+Together with path and triangle gadgets this encodes a Boolean formula.
+For the converse direction we give a chordality criterion that excludes
+induced cycles traversing the selected and unselected parts, ensuring
+that individually satisfiable gadgets also combine to a global solution.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs considered here are finite, simple and undirected.
+For a graph \(G\) and a vertex set \(U\subseteq V(G)\), write
+\(G\oplus U\) for the graph on \(V(G)\) obtained by toggling the
+adjacency of every pair of distinct vertices in \(U\).
+Thus, for distinct \(x,y\),
+\[
+ xy\in E(G\oplus U)
+ \quad\Longleftrightarrow\quad
+ \mathbf 1_{xy\in E(G)}
+ \ne \mathbf 1_{x\in U,\ y\in U}.
+\]
+This is one induced-subgraph complementation, not Seidel switching
+or an arbitrary sequence of edge additions and deletions.
+A graph is \emph{chordal} if it contains no induced cycle of length
+at least four. We call such an induced cycle a \emph{hole}.
+
+The systematic study of subgraph complementation with a prescribed
+target graph class was initiated by Fomin, Golovach, Str{\o}mme and
+Thilikos \cite{FGST18,FGST20}. They obtained polynomial-time algorithms
+for several classes, including bipartite, split and co-bipartite graphs,
+cographs and classes of bounded degeneracy, as well as NP-completeness
+for the class of regular graphs.
+They explicitly left open the chordal target case
+\cite[Section~7]{FGST18} and \cite[Section~8]{FGST20}.
+This question was reiterated by Koch, Pardal and dos Santos
+\cite[Section~5]{KPS} in 2025, and is listed as open in Table~1 of
+the July 2026 version of Guti\'errez and Pal \cite{GP}.
+The latter paper studies the minimization variant, including a
+polynomial-time algorithm on biregular bipartite inputs with
+the chordal target.
+That input restriction is different from the unrestricted decision
+problem (indeed, any bipartite graph can be made split, hence chordal,
+by complementing one side of its bipartition).
+
+We resolve the unrestricted problem below.
+
+\begin{theorem}\label{main}
+Given a graph \(G\), it is NP-complete to decide whether there is a
+set \(U\subseteq V(G)\) such that \(G\oplus U\) is chordal.
+The problem remains NP-complete when \(G\) is connected and has diameter two.
+\end{theorem}
+
+Our result concerns existence of a single complementing set, without
+a size bound. We make no claim about the interval-graph target case
+or the minimization variant.
+The proof is by a reduction from 3-SAT. A useful preliminary step is
+to express the chordal-complementation constraint in a form in which
+one side of the vertex partition is forced to be independent in an
+auxiliary graph.
+
+\section{The five-cycle construction}
+
+Let \(F\) be a graph on a nonempty vertex set.
+For an independent set \(T\subseteq V(F)\), put \(S=V(F)\setminus T\)
+and define \(J(F,T)\) to be the graph on \(V(F)\) with the following
+adjacencies:
+\begin{itemize}
+\item \(T\) is a clique;
+\item \(J(F,T)[S]=F[S]\);
+\item a pair with one endpoint in \(S\) and one in \(T\)
+is an edge of \(J(F,T)\) exactly when it is a nonedge of \(F\).
+\end{itemize}
+The following lemma relates such partitions to the original problem.
+The join \(X\vee Y\) of disjoint graphs is obtained by adding all
+edges between the two vertex sets.
+
+\begin{lemma}\label{bank}
+Let \(B\) be a fresh five-cycle and \(G=\overline F\vee B\).
+Then \(G\oplus U\) is chordal for some \(U\subseteq V(G)\) if and only
+if there is an independent set \(T\) of \(F\) such that \(J(F,T)\)
+is chordal. Moreover, \(G\) is connected and has diameter two.
+\end{lemma}
+
+\begin{proof}
+Suppose \(G\oplus U\) is chordal.
+The set \(U\cap V(B)\) must contain two vertices that are adjacent
+in the original five-cycle.
+Otherwise it is an independent set of that cycle, of size at most two.
+Selecting zero or one vertex leaves the cycle unchanged.
+Selecting two nonadjacent vertices adds just one diagonal of the cycle,
+leaving an induced four-cycle on the length-three path between the
+two selected vertices together with the new edge.
+All these cases contradict chordality.
+
+Let \(b,b'\) be originally adjacent vertices of \(B\) that both belong
+to \(U\). They are now nonadjacent.
+Write \(S=U\cap V(F)\) and \(T=V(F)\setminus S\).
+In \(G\oplus U\), both \(b,b'\) are adjacent to all of \(T\),
+since the original cross edges have an unselected endpoint.
+If two vertices of \(T\) were nonadjacent in \(\overline F\),
+they would still be nonadjacent in \(G\oplus U\) and would induce a
+four-cycle with \(b,b'\).
+It follows that \(T\) is a clique in \(\overline F\), hence
+independent in \(F\). By definition the subgraph induced by \(V(F)\)
+in \(G\oplus U\) is exactly \(J(F,T)\), so it is chordal.
+
+Conversely, suppose \(T\) is independent in \(F\) and \(J(F,T)\)
+is chordal.
+Label the five-cycle \(b_0b_1b_2b_3b_4b_0\) in cyclic order.
+Set
+\[
+ U=S\cup\{b_0,b_1,b_2,b_3\}.
+\]
+Within the cycle the toggled graph on the four selected vertices
+is the path \(b_2b_0b_3b_1\).
+The remaining vertex \(b_4\) is adjacent to \(b_0,b_3\), which are
+adjacent in this path.
+Hence the resulting graph on the cycle vertices is chordal.
+There are no edges from \(S\) to \(b_0,b_1,b_2,b_3\).
+Every vertex of \(T\cup\{b_4\}\) is adjacent to every other vertex
+of that set, and \(b_4\) is adjacent to all of \(V(F)\).
+The whole graph is the union of two chordal induced subgraphs:
+\(J(F,T)\) with universal vertex \(b_4\), and the toggled graph on
+\(B\) joined with the clique \(T\).
+Their intersection \(T\cup\{b_4\}\) is a clique.
+
+Recall that the union of two chordal graphs along a clique, with
+no edges between the two vertex sets outside their intersection,
+is chordal.
+Indeed, a hole meeting both disjoint outside parts must meet the
+intersection in at least two vertices that are nonconsecutive on the
+hole, since there is no edge across the outside parts.
+These vertices give a chord. A hole wholly in one side is also impossible.
+This proves the converse.
+
+Finally \(G\) is connected by the join, and any pair of vertices
+in one side has distance at most two via the other side.
+Nonadjacent vertices of the five-cycle stay nonadjacent in the input,
+so its diameter is exactly two.
+\end{proof}
+
+We will construct a graph \(F\) for which finding an independent \(T\)
+with chordal \(J(F,T)\) encodes satisfiability.
+The five-cycle construction of Lemma~\ref{bank} then converts it
+to an instance of the desired problem.
+
+\section{A private wheel that forces selection}
+
+The following operation on \(F\) adds a gadget to a prescribed
+existing vertex \(b\).
+Introduce a fresh center \(z\) and a fresh four-cycle
+\(r_0r_1r_2r_3r_0\).
+Add \(bz\) and all four edges \(zr_i\), and no other edges incident
+to these five new vertices.
+Thus the wheel is attached to the old graph solely at its center,
+by the edge \(bz\).
+
+\begin{lemma}\label{wheel}
+Let \(F\) be obtained from \(F_0\) by this attachment at \(b\).
+If \(T\) is independent in \(F\) and \(J(F,T)\) is chordal, then
+\(b\notin T\) and
+\[
+ N_F(b)\cap T=\varnothing.
+\]
+Conversely, if \(T_0\) is independent in \(F_0\), \(J(F_0,T_0)\)
+is chordal, \(b\notin T_0\) and \(N_{F_0}(b)\cap T_0=\varnothing\),
+then \(T=T_0\cup\{r_0,r_2\}\) is independent in \(F\) and \(J(F,T)\)
+is chordal.
+\end{lemma}
+
+\begin{proof}
+For necessity let \(S=V(F)\setminus T\).
+If \(z\in T\), all rim vertices lie in \(S\), by independence of \(T\),
+and the original rim cycle survives in \(J(F,T)[S]\), a contradiction.
+Thus \(z\in S\), and some rim vertex belongs to \(T\), again to avoid
+the original rim cycle.
+The independent subset of the four-cycle lying in \(T\) consists
+of either one vertex or two opposite vertices. In either case
+there are two nonadjacent rim vertices \(p,q\) in \(S\).
+
+If \(b\in T\), the four vertices \(b,p,z,q\), in this order, form a
+hole in \(J(F,T)\): the cross pairs \(bp,bq\) are present, as are
+\(pz,qz\) in \(S\); the diagonals \(bz,pq\) are absent.
+Hence \(b\in S\).
+Now suppose \(t\in T\) is an old neighbor of \(b\) in \(F_0\).
+Take any rim vertex \(u\in T\).
+The four vertices \(b,z,t,u\), in this order, form another hole in
+\(J(F,T)\): \(bz\) is in \(F[S]\), \(zt,ub\) are cross nonedges of \(F\)
+and \(tu\) is an edge in the clique \(T\).
+The diagonals \(bt,zu\) are absent in \(J(F,T)\), since they are
+cross edges of \(F\).
+Thus no old neighbor of \(b\) lies in \(T\).
+Its only new neighbor is \(z\in S\).
+
+For sufficiency let \(T=T_0\cup\{r_0,r_2\}\).
+Independence in \(F\) is immediate.
+Recall that a vertex is \emph{simplicial} if its neighborhood is a clique.
+Adding a simplicial vertex to a chordal graph preserves chordality:
+if a hole contained that vertex, its two neighbors on the hole
+would give a chord.
+In \(J(F,T)\), each of \(r_1,r_3\) has precisely
+\(\{z\}\cup T_0\) as its neighborhood, a clique.
+After deleting \(r_1,r_3\), the vertex \(z\) has precisely
+\(\{b\}\cup T_0\) as its neighborhood, also a clique by the
+hypothesis on \(b\).
+After deleting \(z\), the two new vertices \(r_0,r_2\) are adjacent
+to all remaining vertices and to each other.
+Deleting these two leaves \(J(F_0,T_0)\), which is chordal.
+Reversing the deletions proves that \(J(F,T)\) is chordal.
+\end{proof}
+
+In the constructions below, we first specify an auxiliary graph
+without its wheels and then prescribe certain vertices at which to
+attach disjoint private wheels.
+Lemma~\ref{wheel} has two useful consequences.
+A private path of length four
+\[
+ t-a-b-c-f
+\]
+with a wheel at \(b\) forces all three internal vertices
+\(a,b,c\) into \(S\), where \(t,f\) are existing vertices called
+\emph{ports}.
+Similarly, a private triangle on \(a,b,c\), with edges
+\(ta,cf\) and a wheel at \(b\), forces all three triangle vertices
+into \(S\).
+Conversely, in the base graph before wheels are attached,
+if all three internal vertices are in \(S\), the specified middle
+\(b\) has no neighbors in \(T\).
+The sufficiency part of Lemma~\ref{wheel} therefore permits the wheel
+to be attached canonically whenever the base graph already has
+chordal \(J(F_0,T)\).
+
+\section{Logic gadgets and the reduction}
+
+Every path or triangle described below uses its own fresh internal
+vertices, disjoint from all ports and from every other gadget.
+Every prescribed wheel also has its own five fresh vertices.
+There are no edges between ports and no edges other than those
+explicitly specified.
+All references to \(F\) include the wheels unless stated otherwise.
+
+\paragraph{Exclusive-or gadget.}
+For two distinct ports \(t,f\), add two private paths of length four
+between them, and one private triangle \(a,b,c\), with edges \(ta,cf\).
+Attach a wheel at the middle of each path and at the middle vertex
+\(b\) of the triangle.
+By Lemma~\ref{wheel}, all internal path and triangle vertices
+belong to \(S\).
+
+If both ports belong to \(S\), the two paths induce a cycle of
+length eight in \(F[S]=J(F,T)[S]\).
+If both ports belong to \(T\), the four vertices \(t,f,a,c\),
+in this order, induce a four-cycle in \(J(F,T)\).
+Here \(tf\) is present because \(T\) is a clique;
+\(fa,ct\) are absent from \(F\), hence present as cross edges
+of \(J(F,T)\); and \(ac\) is present in \(F[S]\).
+The diagonals \(ta,fc\) are absent in \(J(F,T)\) because they are
+cross edges of \(F\).
+Thus exactly one of \(t,f\) must lie in \(T\).
+
+\paragraph{Clause gadget.}
+For three distinct ports \(u,v,w\), add three private paths of length four,
+one between each of the pairs \(u,v\), \(v,w\), and \(w,u\).
+Attach a wheel at the middle of each path.
+All internal path vertices belong to \(S\).
+If all three ports belonged to \(S\), these paths would induce
+a cycle of length twelve in \(J(F,T)[S]\).
+Consequently at least one of the three ports lies in \(T\).
+In both gadgets the stated cycles are induced on their displayed
+vertex sets; edges incident to vertices of other gadgets do not
+affect this fact.
+
+\paragraph{Reduction from 3-SAT.}
+We reduce from 3-SAT with exactly three literals on distinct
+variables in every clause, which is NP-complete \cite{GJ}.
+For completeness, this restriction can be obtained from clauses
+of length at most three by deleting tautological clauses and repeated
+literals.
+Replace a two-literal clause \(C\) by \(C\lor z\) and \(C\lor\neg z\)
+using a fresh variable \(z\).
+Replace a one-literal clause \(C\) by the four clauses obtained by
+appending all four sign combinations of two fresh variables.
+An empty clause can be mapped to a fixed unsatisfiable conjunction of
+all eight sign combinations on three variables.
+These transformations preserve satisfiability and have polynomial size.
+We may also restrict to formulas with at least one clause, since the
+clause-free case is trivially satisfiable.
+
+For each literal occurrence \(o\) in an input formula, introduce
+two ports \(p_o,n_o\) and add the exclusive-or gadget between them.
+Choose an arbitrary order on the occurrences of each original variable.
+For every successive pair \(o,o'\) of occurrences of that variable,
+add another exclusive-or gadget between \(p_o,n_{o'}\).
+For a clause with occurrences \(o_1,o_2,o_3\), choose port \(p_{o_i}\)
+if the corresponding literal is positive, and \(n_{o_i}\) if negative.
+Add a clause gadget on the three chosen ports.
+Note that no port belongs to more than one clause gadget, since every
+occurrence has its own two ports even when variables recur in different
+clauses.
+
+Let \(F_0\) denote the base graph consisting of these ports, paths
+and triangles, without the wheels.
+Let \(F\) be \(F_0\) with all the prescribed wheels attached, and output
+\[
+ G=\overline F\vee C_5.
+\]
+There are two ports per occurrence, one exclusive-or gadget per occurrence,
+at most one additional exclusive-or gadget per occurrence to link
+successive occurrences, and one clause gadget per clause.
+Each gadget has a constant number of vertices, including its wheels.
+Thus the number of vertices of \(G\) is linear in the formula size,
+and its adjacency matrix is constructible in polynomial time.
+
+\begin{lemma}\label{sound}
+If the output graph admits a chordal subgraph complement, then the
+input formula is satisfiable.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{bank}, there is an independent \(T\) in \(F\) with
+chordal \(J(F,T)\).
+The necessary conditions in the gadgets apply to every such \(T\).
+In particular, exactly one of \(p_o,n_o\) belongs to \(T\).
+The exclusive-or gadget between \(p_o,n_{o'}\) forces
+\[
+ p_o\in T\quad\Longleftrightarrow\quad p_{o'}\in T.
+\]
+Indeed, \(p_o\) and \(n_{o'}\) have opposite membership in \(T\),
+as do \(p_{o'}\) and \(n_{o'}\).
+The occurrence order therefore identifies the membership of all
+positive ports associated with each variable.
+Set the variable to true if its positive ports belong to \(T\),
+and false otherwise.
+Each clause gadget has at least one chosen port in \(T\).
+By the choice of its ports, such a port corresponds to a true literal
+under this assignment.
+All clauses are therefore satisfied.
+\end{proof}
+
+\section{Global chordality for a satisfying assignment}
+
+It remains to show that a satisfying assignment gives a chordal
+complement, rather than only satisfying the individual necessary
+conditions of the gadgets.
+We use the following sufficient condition.
+
+\begin{lemma}\label{boundary}
+Let \(T\) be independent in \(F\), set \(S=V(F)\setminus T\), and
+put
+\[
+ D=\{x\in S: N_F(x)\cap T\ne\varnothing\}.
+\]
+Suppose \(F[S]\) is chordal, \(D\) is independent in \(F[S]\),
+and every vertex of \(D\) is simplicial in \(F[S]\).
+Then \(J(F,T)\) is chordal.
+\end{lemma}
+
+\begin{proof}
+Suppose \(J(F,T)\) contains a hole \(H\).
+If it avoids \(T\), it is a hole in \(F[S]\), contradicting chordality.
+If it contains exactly one vertex \(t\in T\), the other vertices of
+the hole form an induced path in \(S\) between two neighbors of \(t\).
+There is at least one internal vertex \(d\) of this path because the
+hole has length at least four.
+It is nonadjacent to \(t\) in \(J(F,T)\), so \(dt\) is an edge of \(F\)
+and \(d\in D\). Its two path neighbors are nonadjacent in \(F[S]\),
+contrary to simpliciality.
+
+The only remaining possibility is exactly two consecutive vertices
+of \(T\) on the hole; any greater number, or two nonconsecutive ones,
+would create a chord in the clique \(T\).
+The other vertices form an induced path in \(S\) with at least
+two vertices.
+Every vertex of this path is nonadjacent to at least one of the two
+\(T\)-vertices in \(J(F,T)\): each path endpoint misses the opposite
+\(T\)-vertex, and every internal path vertex misses both.
+All vertices of the path therefore belong to \(D\).
+Its consecutive vertices are adjacent in \(F[S]\), contrary to
+independence of \(D\).
+Thus there is no hole.
+\end{proof}
+
+\begin{lemma}\label{complete}
+If the input formula is satisfiable, the output graph admits a chordal
+subgraph complement.
+\end{lemma}
+
+\begin{proof}
+Fix a satisfying assignment.
+In the base graph \(F_0\), put \(p_o\) in \(T_0\) if its original variable
+is true, and \(n_o\) in \(T_0\) otherwise.
+Put the other port of each occurrence and all internal path and triangle
+vertices in \(S_0=V(F_0)\setminus T_0\).
+There are no edges between ports, so \(T_0\) is independent in \(F_0\).
+Every exclusive-or gadget has exactly one port in \(T_0\), including
+the ones linking successive occurrences.
+Since the assignment satisfies the formula, every clause gadget has
+at least one chosen port in \(T_0\).
+
+We verify the assumptions of Lemma~\ref{boundary} for \(F_0,T_0\).
+First consider \(F_0[S_0]\).
+Each clause gadget is a cycle of length twelve with one or more
+ports removed, and therefore consists of disjoint paths.
+The clause gadgets have disjoint port sets; they also have disjoint
+internal vertices.
+Include every unused port in \(S_0\) as an isolated vertex at this stage.
+Now every exclusive-or gadget has exactly one surviving port.
+Each of its paths becomes a path attached only at that surviving port,
+and its triangle is connected to that port by a single edge.
+Their internal vertices are fresh.
+Adding these pieces creates no cycle that is not internal to a triangle,
+even when several gadgets share the same surviving port.
+Thus \(F_0[S_0]\) is chordal.
+
+Next let \(D\) be the boundary defined in Lemma~\ref{boundary}.
+Only ports belong to \(T_0\), and no two ports are adjacent in \(F_0\).
+Thus a boundary vertex is an internal vertex of a path or triangle
+adjacent to a port that was placed in \(T_0\).
+For a path of length four, such a vertex has exactly one remaining
+neighbor in \(S_0\), namely its path middle, and is simplicial.
+If both path endpoints lie in \(T_0\), the two resulting boundary
+vertices are separated by the middle, so are nonadjacent.
+A triangle gadget has exactly one port in \(T_0\), so has exactly
+one boundary vertex; its other two triangle vertices are adjacent,
+making it simplicial.
+Different gadgets have no edges between their internal vertices.
+Consequently \(D\) is independent in \(F_0[S_0]\), and every member
+of \(D\) is simplicial.
+By Lemma~\ref{boundary}, \(J(F_0,T_0)\) is chordal.
+
+Every prescribed wheel root \(b\) is an internal path or triangle
+middle, lies in \(S_0\), and has no neighbor in \(T_0\), since its two
+base-graph neighbors are internal vertices in \(S_0\).
+Attach the wheels successively, choosing the opposite rim vertices
+\(r_0,r_2\) in \(T\) for each one.
+By the converse of Lemma~\ref{wheel}, independence of \(T\) and
+chordality of the corresponding \(J(F,T)\) are preserved at every step.
+Attaching an earlier private wheel does not add any edge incident
+to a later root, so the hypotheses of that lemma continue to hold.
+After all attachments, there is an independent set \(T\) in the full
+auxiliary graph \(F\) such that \(J(F,T)\) is chordal.
+
+The converse direction of Lemma~\ref{bank}, with the four consecutive
+selected vertices of the joined five-cycle, now gives the required
+chordal complement of \(G\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The construction is polynomial and produces a connected graph of
+diameter two by Lemma~\ref{bank}.
+Lemmas~\ref{sound} and~\ref{complete} give equivalence to satisfiability,
+so the problem is NP-hard under that graph restriction.
+It belongs to NP: the certificate is \(U\), whose toggled graph can
+be constructed in polynomial time and tested for chordality using,
+for example, maximum cardinality search \cite{TY}.
+Thus the unrestricted decision problem and its diameter-two restriction
+are NP-complete.
+\end{proof}
+
+\section*{Contribution and verification}
+
+The proof was developed using Asri, an OpenAI GPT-6.2 Astra Ultra
+assistant, under the author's direction.
+Independent AI checks reviewed the argument and ran finite diagnostics
+of the wheel and five-cycle constructions, the logic gadgets, and
+the global chordality criterion.
+Those checks used independent chordality tests based on
+maximum cardinality search and simplicial deletion.
+OpenAI Codex assisted with the release-preparation workflow.
+The theorem rests on the analytic proof, not finite testing.
+No human peer review or formal proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{FGST18}
+F.~V.~Fomin, P.~A.~Golovach, T.~J.~F.~Str{\o}mme, and D.~M.~Thilikos,
+\emph{Partial Complementation of Graphs},
+16th Scandinavian Symposium and Workshops on Algorithm Theory (SWAT 2018),
+LIPIcs \textbf{101} (2018), 21:1--21:13.
+\href{https://doi.org/10.4230/LIPIcs.SWAT.2018.21}{doi:10.4230/LIPIcs.SWAT.2018.21}.
+
+\bibitem{FGST20}
+F.~V.~Fomin, P.~A.~Golovach, T.~J.~F.~Str{\o}mme, and D.~M.~Thilikos,
+\emph{Subgraph Complementation},
+Algorithmica \textbf{82} (2020), 1859--1880.
+\href{https://doi.org/10.1007/s00453-020-00677-8}{doi:10.1007/s00453-020-00677-8}.
+
+\bibitem{KPS}
+I.~Koch, N.~Pardal, and V.~F.~dos Santos,
+\emph{Exploring subgraph complementation to bounded degree graphs},
+Procedia Computer Science \textbf{273} (2025), 239--246.
+\href{https://arxiv.org/abs/2502.15675v1}{arXiv:2502.15675v1}.
+
+\bibitem{GP}
+J.~Guti\'errez and S.~Pal,
+\emph{The Minimum Subgraph Complementation Problem},
+\href{https://arxiv.org/abs/2512.23687v2}{arXiv:2512.23687v2},
+16 July 2026.
+
+\bibitem{GJ}
+M.~R.~Garey and D.~S.~Johnson,
+\emph{Computers and Intractability: A Guide to the Theory of NP-Completeness},
+W.~H.~Freeman, 1979.
+
+\bibitem{TY}
+R.~E.~Tarjan and M.~Yannakakis,
+\emph{Simple linear-time algorithms to test chordality of graphs, test
+acyclicity of hypergraphs, and selectively reduce acyclic hypergraphs},
+SIAM Journal on Computing \textbf{13} (1984), 566--579.
+\href{https://doi.org/10.1137/0213035}{doi:10.1137/0213035}.
+
+\end{thebibliography}
+\end{document}

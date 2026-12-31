@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Sharp Asymptotic Constant for the Union of Small Minimal Hitting Sets}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite hypergraph $H$ of rank at most $r$, let $U_H(k)$ denote the union of all inclusion-minimal hitting sets of cardinality at most $k$. Damaschke and Molokov (2009) established the worst-case order $\Theta_r(k^r)$ and asked for the sharp leading factor. For every fixed integer $r\ge2$ we prove
+\[
+ \max_H |U_H(k)|=\frac{(r-1)^{r-1}}{(r-1)!\,r^r}\,k^r
+             +O_r\bigl(k^{r-1/(r+1)}\bigr).
+\]
+The coefficient matches their lower construction. We refine their thin--fat vertex and two-color reduction to bound multi-thin private witnesses by a lower-order term. For the remaining vertices, a weighted use of Bollob\'as's set-pairs inequality gives the sharp asymptotic upper bound. No exact finite-$k$ optimum is asserted.
+\end{abstract}
+\section{Introduction and result}
+Let the rank of a finite hypergraph be the maximum size of its edges. A hitting set is a vertex set meeting every edge. It is \emph{minimal} if none of its proper subsets is a hitting set. For $k\ge1$ put
+\[
+ U_H(k)=\bigcup\{S:S\text{ is a minimal hitting set of }H,\ |S|\le k\}.
+\]
+We allow edges of size less than the rank, and regard repeated edges as immaterial. Empty edges have no hitting set; an edge-less hypergraph has only the empty minimal hitting set.
+
+Damaschke~\cite{STACS} and Damaschke--Molokov~\cite[Sections~5 and~6]{DM} studied the worst-case size of this union. In the author version of~\cite{DM}, p.~4 and Section~6 (p.~18) ask the leading-factor question for higher fixed ranks, Proposition~13 (p.~14) gives a lower construction, Theorem~16 (p.~15) gives an upper bound by splitting thin and fat vertices, and Corollary~19 (p.~17) records several upper coefficients for the function $f(r)$ defined by $|U_H(k)|\le f(r)k^r+o(k^r)$. The exact rank-two coefficient $1/4$ is already known there. A later sunflower proof of the order $\Theta(k^r)$ is given by Amburg, Kleinberg and Benson~\cite[Theorem~3, via Lemmas~5 and~6]{AKB}; it does not identify the sharp leading constant. The following theorem determines that constant for every fixed rank. We credit the original lower construction, thin--fat splitting and neighbor-charging technique throughout.
+
+For $r\ge2$, define
+\[
+ M_r(k)=\max_{1\le w\le k} w\binom{k-w+r-1}{r-1},
+ \qquad c_r=\frac{(r-1)^{r-1}}{(r-1)!r^r}.
+\]
+\begin{theorem}\label{thm:main}
+For every fixed integer $r\ge2$ and every positive integer $k$,
+\[
+ M_r(k)\le \max_{\operatorname{rank}(H)\le r} |U_H(k)|
+          \le M_r(k)+O_r\bigl(k^{r-1/(r+1)}\bigr).
+\]
+In particular the maximum is $c_r k^r+O_r(k^{r-1/(r+1)})$ as $k\to\infty$. The constants in the error depend only on $r$.
+\end{theorem}
+For rank one, the corresponding maximum is $k$: all singleton edges are forced into every hitting set, and $k$ singleton edges attain this value. Theorem~\ref{thm:main} concerns fixed rank only; it does not settle exact finite-$k$ values for higher ranks, the dependence on the minimum hitting-set size, or simultaneous growing-rank asymptotics.
+\section{A reduced family and a set-pairs bound}
+We recall the following form of Bollob\'as's inequality~\cite{Bollobas}.
+\begin{lemma}[Set-pairs inequality]\label{lem:sp}
+If finitely many ordered pairs $(A_i,B_i)$ satisfy $A_i\cap B_i=\varnothing$ and $A_i\cap B_j\ne\varnothing$ whenever $i\ne j$, then
+\[
+ \sum_i\binom{|A_i|+|B_i|}{|A_i|}^{-1}\le1.
+\]
+\end{lemma}
+\begin{proof}
+In a uniformly random permutation of the union of all sets, let $E_i$ be the event that every member of $A_i$ precedes every member of $B_i$. The event has exactly the displayed probability. If both $E_i,E_j$ hold, choose $a\in A_i\cap B_j$ and $b\in A_j\cap B_i$. These elements are distinct because each within-pair intersection is empty. The two events force both orders $a<b$ and $b<a$, impossible. The events are pairwise disjoint.
+\end{proof}
+
+\begin{lemma}[Small hitting-set preservation]\label{lem:kernel}
+For a hypergraph $H$ of rank at most $r$ and an integer $k\ge1$, there is an edge subfamily $G$ on the same vertex set which preserves all hitting sets of size at most $k$ and has at most $\binom{k+r}{r}$ edges. Consequently
+\[
+ |U_H(k)|\le r\binom{k+r}{r}.
+\]
+\end{lemma}
+\begin{proof}
+Choose an inclusion-minimal edge subfamily preserving exactly the hitting sets of size at most $k$. This exists by finiteness. For every edge $F$ of $G$, there is a set $S_F$ of size at most $k$ which hits $G\setminus\{F\}$ but misses $F$; otherwise $F$ could be removed. The pairs $(F,S_F)$ satisfy Lemma~\ref{lem:sp}. Each denominator is at most $\binom{k+r}{r}$, giving the edge count. Preserving all small hitting sets also preserves all small minimal hitting sets, since proper subsets remain small. Every member of a minimal hitting set belongs to some edge (else it can be removed), so the vertex union has size at most $r|G|$.
+\end{proof}
+
+The small-edge equivalent-family bound is also known algorithmically, via representative sets for uniform hitting-set instances in Kratsch--Wahlstr\"om~\cite[Theorem~8, Section~4.1]{KW}, whose improved edge bound is attributed there to the textbook kernelization argument. The inclusion-minimal-family proof above is included for completeness and the rank-at-most convention. This simple union bound is the known order estimate. In particular it applies with rank $r-1$ and any budget $q\ge1$, and will be used in that form. We need no algorithm for finding $G$.
+\section{Multi-thin witnesses contribute only a lower-order term}
+Replace $H$ by the family $G$ of Lemma~\ref{lem:kernel}, preserving $U_H(k)$. Write $h=|G|=O_r(k^r)$. Let $d\ge1$ be an integer. A vertex is called thin if its degree in $G$ is at most $d$, and fat otherwise. There are at most $rh/d$ fat vertices, by counting vertex-edge incidences.
+
+For each thin $x\in U_G(k)$ choose a minimal hitting set $S_x$ of size at most $k$ containing $x$ and a private edge $F_x\in G$ with $F_x\cap S_x=\{x\}$. Such an edge exists by minimality. If there is a choice with $x$ the only thin vertex of $F_x$, make that choice. Let $B$ be the set of thin vertices whose chosen witness contains at least two thin vertices. We prove
+\begin{equation}\label{eq:bad}
+ |B|=O_r(d^r k^{r-1}).
+\end{equation}
+
+Color all thin vertices independently black or white with equal probability, leaving fat vertices uncolored. Let $\mathcal F$ consist of the edges of $G$ containing both a black and a white thin vertex. If $x\in B$, its chosen edge belongs to $\mathcal F$ with probability at least $1/2$. In that event, minimizing $S_x$ as a hitting set of $\mathcal F$ cannot delete $x$, since the private edge is still present. Thus
+\begin{equation}\label{eq:expected}
+  |B|/2\le {\mathbb E}|U_{\mathcal F}(k)|.
+\end{equation}
+
+Fix any coloring. Form $J$ from $\mathcal F$ by deleting black thin vertices from all edges and removing duplicates. Every remaining edge contains a white thin vertex; the rank is at most $r-1$. Given any minimal hitting set $S$ of $\mathcal F$ of size at most $k$, retain $S$ minus the black vertices. Each reduced edge not yet hit must have arisen from an original edge containing a selected black vertex. The number of such edges is at most $d|S\cap\mathrm{black}|$ since black vertices are thin. Add one white thin vertex from each uncovered reduced edge. The resulting hitting set of $J$ has size at most
+\[
+ |S\setminus\mathrm{black}|+d|S\cap\mathrm{black}|\le dk.
+\]
+Minimize it to obtain a hitting set $S'$ of $J$ of size at most $dk$.
+
+Every $x\in S$ either belongs to $S'$, or has an original private edge $F\in\mathcal F$ with $F\cap S=\{x\}$. If $x\notin S'$, choose $y\in S'\cap(F\setminus\mathrm{black})$, which exists since $S'$ hits $J$. Then $y\ne x$ and $y\notin S$. All added vertices were white thin replacements, so $y$ is thin and belongs to $U_J(dk)$. Thus each original vertex not retained lies in some original edge of $G$ containing a thin member of $U_J(dk)$. Such a thin vertex meets at most $d$ original edges, containing at most $rd$ vertices altogether. This argument also applies if $x$ was nonblack and was removed in the final minimization, or if it was fat. It follows for every coloring that
+\[
+ |U_{\mathcal F}(k)|\le(1+rd)|U_J(dk)|
+ \le(1+rd)(r-1)\binom{dk+r-1}{r-1}
+ =O_r(d^r k^{r-1})
+\]
+by Lemma~\ref{lem:kernel}, with the empty-family case immediate. Equation~\eqref{eq:expected} proves \eqref{eq:bad}.
+
+The color-splitting and neighbor-charging method is adapted from~\cite[Lemma~14 and Theorem~16]{DM}. The particular use here isolates the contribution of the witnesses with more than one thin vertex. The number of fat vertices plus members of $B$ is
+\begin{equation}\label{eq:error}
+ O_r\left(\frac{k^r}{d}+d^r k^{r-1}\right).
+\end{equation}
+\section{The weighted set-pairs argument}
+For every remaining thin vertex $x$, its chosen private edge has the form $D_x\cup\{x\}$, where $D_x$ consists entirely of fat vertices and $|D_x|\le r-1$. Group these vertices by the set $D_x$. For each distinct base $D$, let $L_D$ be the assigned thin vertices, and set $w_D=|L_D|\ge1$. The groups $L_D$ are pairwise disjoint by their definition. In particular, we do not suppose that these vertices have degree one in $G$ or that they occur only in their chosen private edges.
+
+For a fixed base $D$, let $S$ be the chosen witness $S_x$ for one $x\in L_D$. Then $S\cap D=\varnothing$. Since $S$ hits every edge $D\cup\{y\}$ for $y\in L_D$, it contains all of $L_D$. Consequently $w_D\le k$. Let $C_D=S\cap\mathrm{fat}$, a set disjoint from $D$.
+
+Pad each base $D$ to a set $A_D$ of size $r-1$ by using fresh private symbols, used for no other base and not in $G$. These sets $A_D$ are distinct and have equal size, even if the original bases were nested or empty. Construct an auxiliary set $B_D$ as follows. Begin with $C_D$. For each other base $D'$ for which $C_D\cap A_{D'}=\varnothing$, choose one symbol in $A_{D'}\setminus A_D$ and add it to $B_D$; the difference is nonempty because the padded bases are distinct and equally sized. This gives $A_D\cap B_D=\varnothing$ and $A_{D'}\cap B_D\ne\varnothing$ for all $D'\ne D$.
+
+For each originally uncovered base $D'$, its original fat part $D'$ is disjoint from $S$, because $C_D$ is the part of $S$ consisting of fat vertices. Therefore $S$ contains every element of $L_{D'}$, since it hits their respective edges $D'\cup\{y\}$. The groups $L_{D'}$ are disjoint and nonempty. The number of such uncovered other bases is thus at most $|S\setminus(\mathrm{fat}\cup L_D)|$. It follows that
+\[
+ |B_D|\le|C_D|+|S\setminus(\mathrm{fat}\cup L_D)|=|S|-w_D\le k-w_D.
+\]
+This is an auxiliary set-pair construction; adding a private padding symbol does not require adding a vertex to the original hitting set.
+
+Apply Lemma~\ref{lem:sp} to $(A_D,B_D)$, using monotonicity of the binomial coefficient in the second size:
+\[
+ \sum_D \frac{1}{\binom{k-w_D+r-1}{r-1}}
+ \le \sum_D \frac{1}{\binom{|B_D|+r-1}{r-1}}\le1.
+\]
+Therefore the total count of the remaining vertices is at most
+\[
+ \sum_D w_D\le M_r(k)\sum_D\frac{1}{\binom{k-w_D+r-1}{r-1}}
+ \le M_r(k).
+\]
+Together with \eqref{eq:error}, choosing $d=\max(1,\lfloor k^{1/(r+1)}\rfloor)$ gives
+\[
+ |U_H(k)|\le M_r(k)+O_r(k^{r-1/(r+1)}),
+\]
+which is the asserted upper bound.
+\section{Matching lower construction and asymptotics}
+We recall and parameterize the lower construction of~\cite[Proposition~13]{DM}. Choose an integer $w\in[1,k]$, and take a core $C$ of size $m=k-w+r-1$. For each $(r-1)$-subset $D$ of $C$ add a distinct group $L_D$ of $w$ new leaves, all groups disjoint from each other and from $C$. The edges are $D\cup\{x\}$ for every $D$ and every $x\in L_D$. For each fixed $D$ the set
+\[
+ S_D=(C\setminus D)\cup L_D
+\]
+has size $k$ and hits all edges. Indeed every distinct $(r-1)$-subset $D'$ has a member outside $D$, while the edges of base $D$ are hit by their own leaves. Every $x\in L_D$ has the private edge $D\cup\{x\}$ in $S_D$, hence survives minimization. Thus the union of all small minimal hitting sets contains all $w\binom{m}{r-1}$ leaves. Maximizing over $w$ yields the lower bound $M_r(k)$.
+
+For fixed $r\ge2$, uniformly in $1\le w\le k$,
+\[
+ w\binom{k-w+r-1}{r-1}
+ =\frac{w(k-w)^{r-1}}{(r-1)!}+O_r(k^{r-1}).
+\]
+With $x=w/k$, the maximum of $x(1-x)^{r-1}$ on $[0,1]$ is attained at $x=1/r$, with value $(r-1)^{r-1}/r^r$. Choosing an integer nearest $k/r$ (and at least one) gives the same leading coefficient, with error $O_r(k^{r-1})$ by the bounded derivative on $[0,1]$. Consequently $M_r(k)=c_r k^r+O_r(k^{r-1})$. Combining the bounds proves Theorem~\ref{thm:main}.
+
+\paragraph{AI contribution and review.} The single human author and intended publisher is Jaime Nistal. The mathematical discovery, proof development and manuscript drafting were assisted by Asri using OpenAI GPT-6.2 Astra Ultra in the research workflow, with separate independent AI proof checks and Codex release work. The manuscript is an AI-assisted research preprint; no human peer review, formal proof verification, or Lean certification is claimed. Finite diagnostic scripts accompany the manuscript; the proof itself does not depend on them.
+\begin{thebibliography}{99}
+\bibitem{STACS} P.~Damaschke, The union of minimal hitting sets: parameterized combinatorial bounds and counting, \emph{STACS 2007}, LNCS 4393, pp.~332--343.
+\bibitem{DM} P.~Damaschke and L.~Molokov, The union of minimal hitting sets: parameterized combinatorial bounds and counting, \emph{Journal of Discrete Algorithms} 7(4) (2009), 391--401. \href{https://doi.org/10.1016/j.jda.2009.01.003}{doi:10.1016/j.jda.2009.01.003}. \href{https://www.cse.chalmers.se/~ptr/hskernel.pdf}{Author manuscript} (page references use this version).
+\bibitem{AKB} I.~Amburg, J.~Kleinberg, and A.~R. Benson, Planted hitting set recovery in hypergraphs, \emph{Journal of Physics: Complexity} 2 (2021), 035004. \href{https://doi.org/10.1088/2632-072X/abdb7d}{doi:10.1088/2632-072X/abdb7d}.
+\bibitem{KW} S.~Kratsch and M.~Wahlstr\"om, Representative sets and irrelevant vertices: New tools for kernelization, \emph{Journal of the ACM} 67(3) (2020), Article 16. \href{https://doi.org/10.1145/3390887}{doi:10.1145/3390887}.
+\bibitem{Bollobas} B.~Bollob\'as, On generalized graphs, \emph{Acta Mathematica Academiae Scientiarum Hungaricae} 16 (1965), 447--452.
+\end{thebibliography}
+\end{document}
