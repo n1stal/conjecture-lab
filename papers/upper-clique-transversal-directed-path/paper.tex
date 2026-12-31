@@ -2,24 +2,26 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Upper Clique Transversal is NP-complete on directed path graphs},pdfauthor={Jaime Nistal}}
+\hypersetup{pdftitle={Upper Clique Transversal is NP-complete on directed path graphs: an alternative exposition},pdfauthor={Jaime Nistal}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\UCT}{\textup{\textsc{Upper Clique Transversal}}}
 \newcommand{\SSF}{\textup{\textsc{Spanning Star Forest}}}
 \newcommand{\tauu}{\tau_c^{+}}
-\title{Upper Clique Transversal is NP-complete on directed path graphs}
+\title{Upper Clique Transversal is NP-complete on directed path graphs: an alternative exposition}
 \author{Jaime Nistal}
 \date{December 31, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Jaffke, de Lima and Nikabadi (MFCS 2026) gave a polynomial-time algorithm for the Upper Clique Transversal problem on rooted directed path graphs and asked about its complexity on directed path graphs. We prove that the latter problem is NP-complete, even if a directed path representation is supplied and the underlying host tree is a star with every arm subdivided once. The result follows from a reduction from the bipartite Spanning Star Forest problem using a clique of edge-vertices and one pendant pair per source vertex. The construction gives an exact formula for the upper clique transversal number in terms of the maximum spanning star forest size of the source graph.
+Jaffke, de Lima and Nikabadi (MFCS 2026) gave a polynomial-time algorithm for the Upper Clique Transversal problem on rooted directed path graphs and asked about its complexity on directed path graphs. Stone proved on 27 December 2026 that the latter problem is NP-complete, even if a directed path representation is supplied. We give an alternative exposition of the same reduction, with a smaller host tree, a star with every arm subdivided once. The host is smaller because we allow one-vertex paths, which Stone avoids. The result follows from a reduction from the bipartite Spanning Star Forest problem using a clique of edge-vertices and one pendant pair per source vertex. The construction gives an exact formula for the upper clique transversal number in terms of the maximum spanning star forest size of the source graph.
 \end{abstract}
 \section{Introduction}
 For a finite simple undirected graph $H$, a clique transversal is a set of vertices meeting every maximal clique of $H$. It is minimal if it is inclusion-wise minimal. Write $\tauu(H)$ for the maximum cardinality of such a minimal transversal. The decision problem \UCT\ asks whether $\tauu(H)\geq k$ for a given integer $k$.
 
-Milani\v{c} and Uno introduced this problem and established its NP-completeness on chordal graphs, among other results~\cite{mu}. Jaffke, de Lima and Nikabadi subsequently proved polynomial-time solvability on interval graphs and on rooted directed path graphs~\cite[Theorems 1 and 2]{jdn}. In Section 5 of that paper they explicitly raised the complexity of \UCT\ on the more general class of directed path graphs (alongside other classes). We settle the directed path graph case negatively.
+Milani\v{c} and Uno introduced this problem and established its NP-completeness on chordal graphs, among other results~\cite{mu}. Jaffke, de Lima and Nikabadi subsequently proved polynomial-time solvability on interval graphs and on rooted directed path graphs~\cite[Theorems 1 and 2]{jdn}. In Section 5 of that paper they explicitly raised the complexity of \UCT\ on the more general class of directed path graphs (alongside other classes). 
+
+\paragraph{Priority correction.} The first edition of this paper missed Stone's theorem~\cite{Stone}, committed on 27 December 2026, which settles the directed path graph case. Its reduction also starts from Spanning Star Forest on bipartite graphs, represents each source edge by a directed path of two edges through the center of a star, and adds a pendant pair for each source vertex. It gives the same optimum, $2|V|-\gamma$ for a source graph with vertex set $V$ and domination number $\gamma$. Its host tree subdivides each arm of the star twice. The host tree below subdivides each arm once. We make no priority claim for the theorem or for the reduction.
 
 We use the usual distinction between directed path graphs, which are vertex intersection graphs of directed paths in an arbitrarily oriented tree, and rooted directed path graphs, which have a representation in an out-branching. See the characterization and recognition results in~\cite{rec}. In particular, the host tree in our construction is not required to be an out-branching. Related in--out oriented star representations were used by de Figueiredo, Lopes, de Melo and Silva~\cite[Proposition 2]{flms} and by He~\cite[Theorem 1]{he} (30 December 2026) in constructions of split graphs and mim-width lower bounds. He also studies minimum domination and covering problems, not the maximum inclusion-minimal clique transversal problem here. We make no novelty claim for the star-incidence geometry itself.
 
@@ -93,5 +95,6 @@ The proof is a deterministic mathematical reduction. Finite diagnostic enumerati
 \bibitem{flms} C. M. H. de Figueiredo, R. Lopes, A. A. de Melo and A. Silva. Parameterized algorithms for Steiner tree and (connected) dominating set on path graphs. Networks 84(2), 132--147, 2024, Proposition 2(ii), p. 137. \url{https://doi.org/10.1002/net.22220}.
 \bibitem{he} Z. He. Linear mim-width and polynomial covering algorithms for directed path graphs. World Research State, WRS-P014001-v1, December 30, 2026. \url{https://worldresearchstate.com/research/papers/WRS-P014001/v/1/}.
 \bibitem{bertossi} A. A. Bertossi. Dominating sets for split and bipartite graphs. Information Processing Letters 19(1):37--40, 1984. \url{https://doi.org/10.1016/0020-0190(84)90126-1}.
+\bibitem{Stone} B. Stone. Upper Clique Transversal is NP-complete on directed path graphs, even on a shallow oriented star. \texttt{blakestone-x/math} repository, December 27, 2026, \href{https://github.com/blakestone-x/math/blob/4503e8eb7d65ce2254a06ef6c4cc189c31b2b709/Graph-Theory/Jaffke-deLima-Nikabadi-UCT-Directed-Path-Graphs-20261228/Proof.md}{commit \texttt{4503e8eb7d}}.
 \end{thebibliography}
 \end{document}

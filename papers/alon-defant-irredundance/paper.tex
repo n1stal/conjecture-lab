@@ -19,9 +19,11 @@ We record an alternative exposition of the known equality of the upper
 irredundance number, upper domination number, and independence number
 of every finite direct product of complete multipartite graphs.
 The full statement, formerly Conjecture~1.2 of Alon and Defant (2020),
-was already proved by Ximing Wang in an AI-assisted public preprint
-released on 8 December 2026 and deposited on Zenodo on 10 December
-2026. Wang's proof uses the same core method as the argument recorded
+was already proved in the \emph{Graph Theory LLM Proofs} collection on
+17 September 2026, in the \emph{sniper} repository on 2 December 2026,
+and by Ximing Wang in an AI-assisted public preprint released on
+8 December 2026 and deposited on Zenodo on 10 December 2026. The
+earlier proofs share one core method. Wang's proof uses the same core method as the argument recorded
 here: a determinant tensor orthogonality quotient, rank-nonincreasing
 coordinate compression, and completion of a complement-free Boolean
 downset. The present exposition retains the original argument, with
@@ -64,10 +66,15 @@ except for 37 explicitly listed products and, in their Conjecture~1.2,
 removed the balance assumption entirely. Wang \cite{Wang} proved the
 full conjecture for arbitrary part sizes in a public GitHub release
 (v1.0.0, 8 December 2026); the further v1.2.0 release on the same day
-and the 10 December Zenodo deposit preserve that result. The following
-theorem is therefore a known result of Wang, not a new resolution.
+and the 10 December Zenodo deposit preserve that result. Two earlier
+public proofs of the full conjecture combine a tensor-rank bound that
+keeps the lonely vertices with rank-nonincreasing coordinate
+compression. One was committed to the \emph{Graph Theory LLM Proofs}
+collection on 17 September 2026 \cite{GTLLM}, the other to the
+\emph{sniper} repository on 2 December 2026 \cite{sniper}. The following
+theorem is therefore a known result, not a new resolution.
 
-\begin{theorem}[Wang \cite{Wang}]\label{main}
+\begin{theorem}[\cite{GTLLM,sniper,Wang}]\label{main}
 Let \(H_1,\ldots,H_t\) be complete multipartite graphs, with arbitrary
 part sizes. For \(G=H_1\times\cdots\times H_t\),
 \[
@@ -80,9 +87,10 @@ exceptions. The central steps are shared with Wang's earlier proof:
 the strengthened orthogonality-quotient bound on the social vertices,
 refining the polynomial-method bound of Alon--Defant
 \cite[Theorem~1.3 and Section~2]{AD}, followed by compression and
-Boolean complement completion. Differences here include an explicit
-rank identity for compressed downsets, an extension that omits a
-specified coordinate, and a degree-counting argument for
+Boolean complement completion. Differences from Wang's proof include an
+explicit rank identity for compressed downsets, which already appears in
+\cite[(5.2)]{GTLLM}, an extension that omits a specified coordinate, and
+a degree-counting argument for
 \(K_3\times K_3\) in place of Wang's direct grid case analysis.
 These differences are details of the same proof strategy, not an
 assertion of a stronger result or priority in those details.
@@ -439,5 +447,18 @@ C.~Defant and S.~Iyer,
 Discrete Mathematics \textbf{341} (2018), 2742--2752.
 \href{https://doi.org/10.1016/j.disc.2018.06.031}{doi:10.1016/j.disc.2018.06.031};
 \href{https://arxiv.org/abs/1708.01305v2}{arXiv:1708.01305v2}.
+
+\bibitem{GTLLM}
+M.~Lelarge, E.~Natale, \'E.~Oyallon, A.~Rossi and L.~Viennot,
+\emph{AI-Assisted Proofs for Open Problems in Graph Theory},
+\href{https://doi.org/10.5281/zenodo.22706597}{doi:10.5281/zenodo.22706597},
+\emph{Graph Theory LLM Proofs} repository, entry \texttt{1904.02595\_\_00},
+17 September 2026, \href{https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/0e9c5e440308f33ccac6becd1f58b47eaeb6f926/attacks\_retry/1904.02595\_\_00/output.md}{commit \texttt{0e9c5e4403}}.
+
+\bibitem{sniper}
+vv12x,
+\emph{Arbitrary multipartite direct products: irredundance equals
+independence}, \emph{sniper} repository (FlareZ123), 2 December 2026,
+\href{https://github.com/FlareZ123/sniper/blob/1d5f943e1c4fac1f678e313d959750fee96022aa/problems/burcroff-product-irredundance/im-results/rank-compression-unbalanced-agent51.md}{commit \texttt{1d5f943e1c}}.
 \end{thebibliography}
 \end{document}

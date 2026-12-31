@@ -9,7 +9,7 @@
 \setlength{\parskip}{3pt}
 \title{Transposition Gray codes for the union\\ of two odd-order posets}
 \author{Jaime Nistal}
-\date{29 December 2026}
+\date{29 December 2026, revised 31 December 2026}
 \author{Jaime Nistal}
 \begin{document}
 \maketitle
@@ -40,7 +40,7 @@ Ruskey's odd-chain result gives a Hamilton path in \(H_{m,n}\)~\cite{rus92,mue23
 \end{proof}
 
 \paragraph{Scope.}
-The lifting step can use nonadjacent positions, so it does not address the adjacent-only question. Nor does it settle Ruskey's general parity-imbalance problem. Stachowiak's disjoint-union theorem~\cite{sta92} assumes a Hamilton path of even order using adjacent moves in one factor; odd cardinality of each ground set does not supply that assumption. Stachowiak~\cite[\S2]{sta97} credits Pruesse's unpublished manuscript with the series-parallel case; Pruesse and Ruskey~\cite{pr93}, reference 14, identify the manuscript. No priority claim about series-parallel posets is made here; the theorem allows non-series-parallel factors.
+The lifting step can use nonadjacent positions, so it does not address the adjacent-only question. Nor does it settle Ruskey's general parity-imbalance problem. Stachowiak's disjoint-union theorem~\cite{sta92} assumes a Hamilton path of even order using adjacent moves in one factor; odd cardinality of each ground set does not supply that assumption. Stachowiak~\cite[\S2]{sta97} credits Pruesse's unpublished manuscript with the series-parallel case; Pruesse and Ruskey~\cite{pr93}, reference 14, identify the manuscript. No priority claim about series-parallel posets is made here; the theorem allows non-series-parallel factors. Vine~\cite{vine26} proved on 23 December 2026 that, for each fixed \(\alpha\in(0,1)\) and all sufficiently large \(N\), a poset on \(N\) elements has a Hamilton cycle that uses only adjacent exchanges if it has equally many even and odd linear extensions and each of them has at least \(N^\alpha\) incomparable consecutive pairs. This covers all such posets of width at least \(N^\alpha\). A union of two odd-order posets has this balance, so Vine's theorem is stronger for large unions of this kind. A criterion of V\'azquez Velasco~\cite{vv26}, in a note dated 19 December 2026, gives such a cycle when every linear extension has at least \(\lceil\log_2 N\rceil+7\) places among \(1,3,5,\ldots\) at which consecutive elements are incomparable. The theorem here has no assumption of this kind and no lower bound on size or width.
 
 \paragraph{Illustration.}
 Take \(A\) with covers \(0<2,\ 1<2,\ 1<3,\ 3<4\), and take \(B\) to be the chain \(5<6<7\). The Hasse diagram of \(A\) is a five-vertex path and \(A\) contains the four-point \(N\) poset. Neither factor has an even number of linear extensions. A companion script explicitly splices a cycle, checks all \(504\) extensions against enumeration of the \(8!\) permutations, and checks every edge, including the closing edge.
@@ -55,6 +55,8 @@ Take \(A\) with covers \(0<2,\ 1<2,\ 1<3,\ 3<4\), and take \(B\) to be the chain
 \bibitem{sta97} G. Stachowiak, \emph{Finding parity difference by involutions}, Discrete Math. 163 (1997), 139--151. \href{https://doi.org/10.1016/0012-365X(95)00339-X}{doi:10.1016/0012-365X(95)00339-X}.
 \bibitem{pr93} G. Pruesse and F. Ruskey, \emph{Gray codes from antimatroids}, Order 10 (1993), 239--252. \href{https://doi.org/10.1007/BF01110545}{doi:10.1007/BF01110545}.
 \bibitem{mue23} T. M\"utze, \emph{Combinatorial Gray codes---an updated survey}, Electron. J. Combin. (2023), DS26, \S5.5. \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/ds26}{Journal version}.
+\bibitem{vv26} A. V\'azquez Velasco, \emph{Adjacent-transposition Hamilton cycles for posets with many disjoint odd-slot swaps}, note s1464, dated 19 December 2026, in \emph{kiwi-math-slopdrop}, version 3.0.0, 30 December 2026. \href{https://doi.org/10.5281/zenodo.25792506}{doi:10.5281/zenodo.25792506}.
+\bibitem{vine26} E. Vine, \emph{Gray codes for the linear extensions of posets of large width}, preprint, 23 December 2026. \href{https://doi.org/10.5281/zenodo.25579813}{doi:10.5281/zenodo.25579813}.
 \end{thebibliography}
 \par\medskip\noindent\textit{AI disclosure.} Jaime Nistal directed the work. AI assisted in proof development, drafting and independent checks. This is not human peer review or proof-assistant verification.
 \end{document}
