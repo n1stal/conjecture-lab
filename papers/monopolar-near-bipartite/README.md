@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Theoretical computer science
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13825](https://aixiv.online/abs/2612.13825)
 
 **Result.** A graph is monopolar if its vertices can be partitioned into an independent set and a disjoint union of cliques. We prove that recognizing monopolar graphs is NP-complete even when the graph becomes bipartite after deleting one vertex, and that vertex is given. Every bipartite graph is monopolar, so the threshold is sharp. Unless P = NP, there is no XP algorithm in the odd cycle transversal number. We also prove that extending a partial partition is NP-complete on bipartite graphs with only two preassigned vertices.
 

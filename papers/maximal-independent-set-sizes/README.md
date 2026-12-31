@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Theoretical computer science
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13823](https://aixiv.online/abs/2612.13823)
 
 **Result.** A maximal independent set is one that cannot be enlarged. For every fixed r ≥ 2, three recognition problems are DP-complete: graphs whose maximal independent sets have exactly r sizes, graphs where those r sizes are also consecutive, and graphs whose largest and smallest sizes differ by exactly r − 1. The same holds when r is part of the input. Recognizing at most r sizes is coNP-complete. Recognizing consecutive sizes with no prescribed number is complete for Θ₂ᵖ, the class of polynomial-time computation with parallel NP queries.
 
