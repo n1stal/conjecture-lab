@@ -334,7 +334,7 @@ export function readerPage(entry, corpus) {
   const sections = articleSections(entry, corpus, hasFigure)
   const source = primarySource(urls)
   const statusLabel = status(entry)
-  const assistance = entry.track === 'preprint' ? 'with assistance from OpenAI models' : 'with Codex from OpenAI'
+  const assistance = entry.track === 'preprint' ? `with assistance from ${entry.models}` : 'with Codex from OpenAI'
   const body = `<article class="reader-article wrap">
     <div class="reader-progress script-only" role="progressbar" aria-label="Reading progress" aria-valuenow="0"></div>
     <header class="reader-head" data-permalink="${origin}${path}">

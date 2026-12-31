@@ -119,7 +119,10 @@ test('published pages have unique IDs, valid HTML, working anchors, links and st
     assert(page, entry.id)
     const article = read(url.slice(1)+'index.html')
     if (entry.editionNote) assert(article.includes(entry.editionNote),entry.id)
-    const credit = entry.track === 'preprint' ? 'with assistance from OpenAI models' : 'with Codex from OpenAI'
+    const claude = entry.track === 'preprint' &&
+      /^\*\*Disclosure\.\*\*.*\bClaude\b/m.test(readFileSync(new URL(`../../papers/${entry.id}/README.md`, import.meta.url), 'utf8'))
+    const credit = entry.track !== 'preprint' ? 'with Codex from OpenAI'
+      : `with assistance from ${claude ? 'OpenAI and Anthropic' : 'OpenAI'} models`
     assert(article.includes(`<span>${credit}</span>`),entry.id)
     assert(article.includes(`"creditText":"Jaime Nistal ${credit}"`),entry.id)
     assert(sitemap.includes(`<loc>${origin}${url}</loc>`),url)
