@@ -276,7 +276,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('#find')).toBeHidden()
     const paths = await page.locator('.catalogue-item h2 a').evaluateAll(links => links.map(a => a.pathname))
     expect(paths).toEqual(entries.map(e => resultPath(e.id)))
-    await page.locator('.catalogue-fields').getByText('Algebra').click()
+    await page.locator('.catalogue-fields').getByText('Algebra', { exact: true }).click()
     await expect(page).toHaveURL(/\/fields\/algebra\/$/)
     expect(await ids(page)).toEqual(entries.filter(e => e.area === 'Algebra').map(e => e.id))
   })

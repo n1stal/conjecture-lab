@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Combinatorics
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13776](https://aixiv.online/abs/2612.13776)
 
 **Result.** For each fixed s ≥ 2 and sufficiently large n, a family of 2s-element subsets in which each member has a missing intersection trace of size s has at most binom(n − 1, 2s − 1) members. More generally, for fixed uniformity r the star bound holds eventually if each member has some missing trace of size at most ⌊r/2⌋. This cap is sharp for r ≥ 3.
 
