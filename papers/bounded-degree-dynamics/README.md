@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Theoretical computer science
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13839](https://aixiv.online/abs/2612.13839)
 
 **Result.** The input is a map on strings of length N over a fixed alphabet, described by circuits. The question is whether its state graph is isomorphic to that of a network on the same strings in which every cell depends on at most d cells. This is PSPACE-complete for d = 1 over every fixed alphabet with at least two symbols, and for d = 2 over the Boolean alphabet. Both results hold even when the input map is a permutation.
 
