@@ -67,6 +67,16 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [Fixed-parameter tractability of three-machine flow-shop makespan](three-machine-flow-shop/paper.pdf) · [LaTeX](three-machine-flow-shop/paper.tex) · [release and prior work](three-machine-flow-shop/README.md)
+
+- [A proof of the two-part edge-decomposition theorem for topological-minor-closed classes](two-part-edge-decomposition/paper.pdf) · [LaTeX](two-part-edge-decomposition/paper.tex) · [release and prior work](two-part-edge-decomposition/README.md)
+
+- [The Linear Bound for One-Close Sperner Families over a Fixed Alphabet](one-close-sperner-families/paper.pdf) · [LaTeX](one-close-sperner-families/paper.tex) · [release and prior work](one-close-sperner-families/README.md)
+
+- [Modular additive chromatic number is unbounded on connected bipartite graphs](modular-additive-chromatic-number/paper.pdf) · [LaTeX](modular-additive-chromatic-number/paper.tex) · [release and prior work](modular-additive-chromatic-number/README.md)
+
+- [Quantum violation of all proper bipartite Bell facets opposite at most four binary measurements](four-binary-bell-facets/paper.pdf) · [LaTeX](four-binary-bell-facets/paper.tex) · [release and prior work](four-binary-bell-facets/README.md)
+
 - [Deterministic Parity-Constrained Acyclic Orientations of Subcubic Graphs](subcubic-parity-orientations/paper.pdf) · [LaTeX](subcubic-parity-orientations/paper.tex) · [release and prior work](subcubic-parity-orientations/README.md)
 
 - [Odd rings of Petersen negators refute the odd-order half of Chen–Shan’s Conjecture 1.2](odd-petersen-negator-rings/paper.pdf) · [LaTeX](odd-petersen-negator-rings/paper.tex) · [release and prior work](odd-petersen-negator-rings/README.md)

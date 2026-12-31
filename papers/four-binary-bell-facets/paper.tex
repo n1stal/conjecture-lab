@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{Quantum violation of all proper bipartite Bell facets opposite at most four binary measurements}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every proper facet of the full bipartite local Bell polytope admits a strict two-qubit quantum violation if one party has at most four binary measurements and the other has arbitrary finite measurement and outcome sets. The proof combines a necessary rotation-Hessian condition with a contact-rank bound, a triangle obstruction for pairs of tied payoff profiles, and a packing argument for the final equality case. It does not enumerate Bell facets. This extends earlier asymmetric cases with two arbitrary-outcome measurements or three binary measurements on one side. It does not settle the unrestricted bipartite facet question, nor assert a violation on every prescribed entangled state.
+\end{abstract}
+
+\section{Statement and context}
+The question of whether quantum correlations strictly violate every proper bipartite Bell facet is the bipartite part of IQOQI Vienna Problem 26.B \cite{iqoqi}, catalogued as N17 in Open Quantum Problems \cite{oqm} and as \texttt{op\_dcea1e5e3032b8c5} in the QIQCOP Zoo \cite{zoo}. Ramanathan's Theorem 3 \cite{ram} establishes a violation by almost-quantum correlations; this is not in general a quantum realization. The full probability polytope, including marginals, is meant here, rather than its correlation-only projection, for which the question has been settled \cite{ecw}.
+\begin{theorem}\label{thm:main}
+Let Alice have at most four binary measurements and Bob any finite nonempty family of measurements with arbitrary finite nonempty outcome alphabets. Every facet of their full local probability polytope other than a positivity facet is strictly violated by a state of the form
+\[
+ |\psi_e\rangle=\frac{|00\rangle+e|11\rangle}{\sqrt{1+e^2}},\qquad e>0,
+\]
+with real local binary projective measurements, each followed by a map of its two results to actual outcome labels (the labels may coincide). Unused outcomes have probability zero.
+\end{theorem}
+The cases of two arbitrary-outcome measurements or three binary measurements on one side were proved in the author's 3 December notebook \cite{nistal}. Its rotation, tie and three-corner arguments are reproduced below. Eriksson subsequently proved these same two families with stronger prescribed-state and quantitative conclusions (Theorems 1 and 5 of \cite{eriksson}); our extension is in the number of binary settings, not the strength of the state guarantee. The new argument concerns four binary measurements opposite unrestricted alphabets and setting counts.
+
+\section{Necessary conditions under nonviolation}
+Write a deterministic pair as words $a=(a_x)_x$, $b=(b_y)_y$. Absorb marginal terms into setting-pair payoffs and write the Bell score as
+\[
+ F(a,b)=\sum_{x,y}W_{xy}(a_x,b_y)
+       =f_0(a)+\sum_y F_{y,b_y}(a),\qquad L=\max_{a,b}F(a,b).
+\]
+The profiles $F_{y,p}$ and $f_0$ are additive over Alice's settings. Put $S=L-F$, and let $T$ be the set of tight pairs, those with $S=0$. Bell-affine functions include constants, single-setting event indicators and products of one indicator from each party. These are treated as functions, not redundant coefficient tables. Facetness means the space of such functions vanishing on $T$ is exactly $\R S$. Consequently every joint outcome event occurs at some tight pair, since otherwise its indicator would vanish on $T$ and $S$ would be proportional to that indicator. Call this \emph{coverage}.
+
+Assume for contradiction that there is no violation by the family in Theorem~\ref{thm:main}. For any two tight pairs $(a^0,b^0),(a^1,b^1)$ restrict the binary results $+$ and $-$ to the respective first and second labels, allowing coinciding labels. Write the restricted score as $K+\sum_x r_x A_x+\sum_y s_y B_y+\sum_{xy}C_{xy}A_xB_y$, where
+\[
+ 4C_{xy}=W_{xy}(a_x^0,b_y^0)-W_{xy}(a_x^0,b_y^1)
+ -W_{xy}(a_x^1,b_y^0)+W_{xy}(a_x^1,b_y^1).
+\]
+On $|\psi_e\rangle$ take the observables $\cos(tu_x)Z+\sin(tu_x)X$, $\cos(tv_y)Z+\sin(tv_y)X$, with Pauli matrices $Z,X$. Put $z=(1-e^2)/(1+e^2)$ and $w=2e/(1+e^2)$. At $t=0$ the score is $L$. Twice the negative coefficient of $t^2$ in its Taylor expansion is
+\begin{align*}
+ Q_e(u,v)={}&\sum_x\left(zr_x+\sum_y C_{xy}\right)u_x^2
+ +\sum_y\left(zs_y+\sum_x C_{xy}\right)v_y^2
+ -2w\sum_{xy}C_{xy}u_xv_y .
+\end{align*}
+Thus $Q_e$ is positive semidefinite for every $e>0$. At an Alice setting put $d_x^0=r_x+\sum_y C_{xy}$ and $d_x^1=-r_x+\sum_y C_{xy}$. These are nonnegative, half the losses from changing the single binary result at the respective reference words. The diagonal entry there is $(d_x^0+e^2d_x^1)/(1+e^2)$; Bob's entry is analogous. The mixed matrix entry is $-wC_{xy}$.
+
+\begin{lemma}[Tie contrast]\label{lem:tie}
+Fix distinct Bob labels $p,q$ at setting $y$. For any two tight Alice words where both labels maximize, the component $W_{xy}(a_x,p)-W_{xy}(a_x,q)$ takes the same value at both words, for every $x$. The statement is symmetric in the parties.
+\end{lemma}
+\begin{proof}
+Choose tight completions using $p,q$ respectively. Choices across Bob's settings are independent once Alice's word is fixed. Both switches at $y$ tie, so its diagonal at $e=1$ is zero. Positive semidefiniteness forces its entire mixed row to vanish. The vanishing $C_{xy}$ gives the asserted equality.
+\end{proof}
+\begin{lemma}[Two-support test]\label{lem:support}
+Every nonconstant comparison of two profiles depends genuinely on at least three opposite settings. Constant comparisons are identically zero.
+\end{lemma}
+\begin{proof}
+A nonzero constant would make one label never optimal, violating coverage. Otherwise suppose a contrast is $c+u(a_x)+v(a_z)$, allowing one term constant. Coverage for $p$ at a minimizer of $u$ and for $q$ at a maximizer of $v$ gives $c+\min u+\max v=0$: the first event gives the nonnegative direction and the second gives the nonpositive direction. The extremal witness for each inequality must attain the bound, so both labels maximize at a tight word with these extreme values. Interchanging extrema gives $c+\max u+\min v=0$ and another tight tie. Lemma~\ref{lem:tie} makes $u,v$ constant. If there is only one opposite setting the same argument uses a constant second term.
+\end{proof}
+\begin{lemma}[Three corners]\label{lem:corner}
+If $(a,b),(a',b),(a,b')$ are tight, so is $(a',b')$.
+\end{lemma}
+\begin{proof}
+Otherwise the mixed score difference over the four pairs is nonzero, so some $x,y$ have nonzero $W_{xy}$ rectangle contrast for the indicated labels. At $(a,b)$ the single switches to $a'_x,b'_y$ individually tie, because best responses factor into settings. Coverage gives a second tight pair $(a'',b'')$ with $a''_x=a'_x$ and $b''_y=b'_y$. Using these reference pairs, the determinant of their $x,y$ principal block of $Q_e$ is
+\[
+ \frac{e^4d_x^1d_y^1-4e^2 C_{xy}^2}{(1+e^2)^2},
+\]
+negative for sufficiently small $e>0$.
+\end{proof}
+It follows that the bipartite graph of tight local words has complete bipartite components $A_i\times B_i$: two neighborhoods that intersect must be identical. Each $A_i,B_i$ is a product of local best-response label sets, since fixing the opposite word gives an additive score. In particular with binary Alice, $A_i$ is a subcube.
+
+\section{Reductions and contact rank}
+Identical profiles can be merged, keeping a representative, and a setting with all profiles identical can be deleted. A Bell-affine annihilator in the reduced scenario pulls back injectively to one vanishing on the original tight pairs, so the reduced inequality is still a facet. If the reduced slack were proportional to a joint-event indicator, its pullback would be a sum of original joint-event indicators, each vanishing on $T$; by facetness each nonzero summand would be proportional to $S$, so the original slack would not be proper. The no-violation assumption survives since reduced measurements lift to the original labels. The same applies to inactive settings on Alice's side. By coverage, any setting without a nonconstant cross-contrast is inactive. Thus each retained setting interacts with at least three opposite settings by Lemma~\ref{lem:support}; if either side has fewer, the assumed proper nonviolated facet is impossible.
+
+For now take Alice to have four active binary settings and identify words with $a\in\{0,1\}^4$. Let $T_A$ be the tight Alice words, $N=|T_A|\le16$. For one Bob input with $q\ge2$ distinct profiles write $F_p(a)=c_p+\sum_x f_{p,x}a_x$ and put
+\[
+ D_p=\{a\in T_A: p\text{ maximizes the profile score at this input}\}.
+\]
+Every $D_p$ affinely spans $\R^4$. Indeed an affine $h$ vanishing on $D_p$ gives the Bell-affine function $1_{b_y=p}h(a)$ vanishing on $T$. It must be a multiple of $S$. If nonzero, testing $b_y=p$ shows $h$ has a fixed sign on the cube. Coverage gives zeros with both outcomes in every coordinate, so every slope vanishes (test single switches from these zeros), and then so does the constant. This proves the claimed rank five.
+
+By Lemmas~\ref{lem:tie}--\ref{lem:support}, two distinct profiles have common contacts at at most two words. If there are two, they form a cube edge along the unique coordinate where their slopes agree. Call the pair a \emph{double pair}, and that coordinate its color.
+\begin{lemma}\label{lem:slope}
+For any coordinate and slope value, at most two profiles have that slope. Hence the double-pair graph has four colors, each a matching.
+\end{lemma}
+\begin{proof}
+Project the contact sets of profiles with a common slope to the other three coordinates. Each projection has at least four words by affine rank. For two such profiles, a shared projected word has lifts at which each is optimal. Their contrast is independent of the dropped coordinate, so both maximize at each such lift. The contrast is nonzero on each retained coordinate by Lemma~\ref{lem:support}; Lemma~\ref{lem:tie} therefore makes the common projection unique. Three projected contact sets would require at least $3\cdot4-3=9$ words among eight, impossible.
+\end{proof}
+
+\section{Rank packing}
+For one input let $t_a$ be the number of profiles maximizing at $a\in T_A$, let $D$ be its number of double pairs, and put
+\[
+ K_y=\sum_{a\in T_A}(t_a-1),\qquad P_y=\sum_{a\in T_A}\binom{t_a}{2}.
+\]
+For brevity write $K=K_y,P=P_y,q=q_y$ in one-input calculations. Counting pair incidences gives
+\[
+ P\le \min\left(q(q-1),\binom q2+4\lfloor q/2\rfloor\right),
+ \qquad P\le\binom q2+D.
+\]
+For a proposed $K=16u+v$, $0\le v<16$, the least possible $P$ is $(16-v)u(u+1)/2+v(u+1)(u+2)/2$: pad to 16 words by $t=1$ and equalize the nonnegative extras $t-1$. Moving a unit from an extra count at least two greater to a smaller one reduces the triangular-number sum. Also $q\le17$: each $D_p$ contains five vertices, of which at least five unordered pairs are nonadjacent. Six edges on five cube vertices would require $K_{2,3}$ by bipartiteness, impossible because two cube vertices share at most two neighbors. A nonadjacent pair cannot belong to two $D_p$. There are $\binom{16}{2}-32=88$ nonadjacent pairs, so $5q\le88$.
+
+\begin{center}
+\begin{tabular}{r|rrr}
+$q$& upper $P$& upper $K$& $5(q-1)-K_{\max}$\\\hline
+2&2&2&3\\3&6&6&4\\4&12&12&3\\5&18&17&3\\6&27&21&4\\7&33&24&6\\8&44&30&5\\9&52&33&7\\10&65&37&8\\11&75&41&9\\12&90&46&9\\13&102&49&11\\14&119&53&12\\15&133&57&13\\16&152&62&13\\17&168&65&15
+\end{tabular}
+\end{center}
+The table uses only the displayed integer bounds.
+
+At input $y$, consider tuples of affine functions $G_p(a)$, required to coincide whenever $p,q$ both maximize at a tight word. At most $K_y$ scalar constraints are needed: $t_a-1$ equalities at each word. These tuples map injectively to the single well-defined height function on $T_A$, by the affine span of each $D_p$. Quotient by the global affine functions, a five-dimensional subspace, and call the resulting space $H_y$. Then
+\[
+ \dim H_y\ge 5(q_y-1)-K_y.
+\]
+The sum map $\bigoplus_y H_y\to \R^{T_A}/\mathrm{Aff}$ has kernel dimension at most one. A height relation $\sum_y g_y=g$ affine on $T_A$ gives the annihilator $\sum_yG_{y,b_y}(a)-g(a)$ of $T$, where the affine extension of $g$ is unique. This is well-defined independently of affine gauge. If the resulting Bell-affine function is identically zero, changing the label at one input shows that all its $G_{y,p}$ agree, so the quotient tuple was zero. The kernel thus injects into $\R S$ and
+\begin{equation}\label{eq:rank}
+ \sum_y\dim H_y\le N-4\le12.
+\end{equation}
+In particular there are at most four retained Bob inputs.
+
+For completeness the same argument gives the prior three-binary case without assuming common opposite alphabets. With three bits, affine rank is four and each pair contact intersects at most once by Lemmas~\ref{lem:tie}--\ref{lem:support}. Three profiles require at least nine out of eight words, so each retained input has two profiles. Each height quotient then has dimension at least $4-1=3$, but the total is at most $N-3\le5$ by the same kernel argument. At least three active opposite inputs are required, contradiction. This also applies after exchanging the parties.
+
+\section{Sharpening the equality cases}
+\begin{lemma}[Double-pair triangles]\label{lem:triangle}
+Every triangle in the double-pair graph forces a word at which all its three profiles maximize.
+\end{lemma}
+\begin{proof}
+Its three colors are distinct, by Lemma~\ref{lem:slope}. Fix the fourth bit $z$. After subtraction of a common affine function, each of the three profiles depends on its own private bit (the color of the opposite pair) plus a constant depending on $z$. Each double tie edge of a pair fixes $z$ and the private bits of that pair, while allowing both values of the third profile's bit. Two of the three edges use the same $z$. Name the pairs $p,q$ and $p,r$, with common scores $t,t'$. At their respective edges $t\ge\max F_r$ and $t'\ge\max F_q$, where maxima are over the corresponding private bit. Also $t\le\max F_q$, $t'\le\max F_r$. Thus all inequalities are equalities. At the $p,q$ edge choose the private $r$ bit attaining its maximum. The word is tight and all three maximize.
+\end{proof}
+A word with $t$ winners witnesses at most $\binom t3$ triangles, and contributes $\binom{t-1}{2}$ to $P-K$. Thus when $P-K\le2$, no word has four winners, and the triangle budget is at most $P-K$.
+
+\paragraph{$q=3$.} If $K=6$, all three pairs are double, $P=6$ and no triple tie is allowed, contradicting Lemma~\ref{lem:triangle}. Thus $K\le5$.
+
+\paragraph{$q=4$.} If $K\ge11$, then $D\ge5$. With $D=5$, $P\le11$ and excess zero, yet the double graph has two triangles. With $D=6$, excess at most one cannot accommodate four triangles. Hence $K\le10$.
+
+\paragraph{$q=5$.} A graph on five vertices with seven edges has at least two triangles, and with eight at least four. Indeed if the complement has $h$ edges, inclusion-exclusion leaves $10-3h+\sum_v\binom{d(v)}2-t$ triangles, where $t$ counts complement triangles. Three missing edges on five vertices have an adjacent pair; if the complement is a triangle its correction is $3-1=2$. Two missing edges give at least four remaining triangles. Now $K\ge17$ requires $D\ge7$. If $D=7$, excess zero is insufficient; if $D=8$, excess at most one is insufficient. Thus $K\le16$. If $K=16$, $D=7$ allows excess only one, $D=8$ only two, again impossible. Consequently $D=6,P=16$, with every pair tying and no triple ties. All 16 words have exactly two winners. The six double edges form a triangle-free five-vertex graph, necessarily $K_{2,3}$: maximum degree at least three but degree four gives only a star; a degree-three vertex has three independent neighbors and attaining six requires the fifth vertex adjacent to all three.
+
+\paragraph{$q=6$.} If $K=21$, then $P\ge26$ by equalization and $D\ge11$. With $D=11$, excess at most five gives at most five triangles. With $D=12$, excess at most six gives triangle budget at most seven: the 16 extras $t-1$ sum to 21, five above the all-one configuration. If all extras are at most two the budget is at most six. An extra at least four, or two extras equal to three, consumes too much excess: at least six for at most four of the required five increments, with a further increment still needed (an extra four consumes six for three increments; larger extras already exceed six). With exactly one extra three, the only feasible remaining distribution is three extras two and twelve extras one, giving budget $4+3=7$. Zeros would require additional increments beyond the budget. The double graph on six vertices with eleven edges has at least six triangles, with twelve at least eight: the complement formula is $20-4h+\sum_v\binom{d(v)}2-t$. For $h=4$ the degree sum eight implies the correction at least two; if there is a complement triangle there are at least three adjacent-edge pairs and at most one triangle (two need at least five edges). For $h=3$ the correction is nonnegative. Both cases contradict the triangle budget. Thus $K\le20$.
+
+For $q\ge7$ the raw table already gives contribution at least five. In summary each input contributes at least three to \eqref{eq:rank}, with equality possible only for $q=2$. If every Alice coordinate interacts with the input, a two-profile contrast has support four, so has at most one tied word and contributes at least four. Under that condition the only possibilities for contribution exactly four are $q=2$ with one tied word, or $q=5$ in the $K_{2,3}$ equality case.
+
+\section{Four or three opposite inputs}
+Two or fewer active inputs are already impossible. Suppose Bob has four inputs. Equation~\eqref{eq:rank} and the preceding bounds force $N=16$ and contribution exactly three for each, hence two distinct profiles and two adjacent tie words per input. The contrast support is exactly three coordinates. Relabel its support bits if necessary so the contrast is $u x+v y+w z-\theta$ with $0<u\le v\le w$. Coverage for the positive profile at each zero bit and for the negative profile at each one bit gives $w\le\theta\le u+v$. The projected tie is unique, so $w<u+v$ and $\theta=w$ or $\theta=u+v$: all single weights are at most $w$, all pair weights at least $u+v$. The maximum profile score is affine plus $\max(0,ux+vy+wz-\theta)$. Its degree-three squarefree multilinear coefficient on these bits is $2\theta-(u+v+w)\ne0$ (all singleton values nonpositive, all pair values nonnegative). Relabeling bits changes only its sign. There are no terms involving the omitted bit. As all sixteen words are tight, the sum of maximum profiles over inputs is affine. Thus each support triple must occur at least twice to cancel these cubic coefficients. All four triples are identical, making one Alice input inactive, or there are two pairs of different triples, leaving an Alice comparison with support at most two. Both contradict the reductions or Lemma~\ref{lem:support}.
+
+Now suppose Bob has three active inputs. Each Alice coordinate genuinely interacts with all three by Lemma~\ref{lem:support}, so each input contributes at least four. Equality forces all sixteen Alice words tight and contribution four at each input. Each input is therefore either binary with exactly one tied word, or has five profiles with exactly two maximizing labels at every word, the six double pairs forming $K_{2,3}$ and the other four pairs each single.
+
+Let $k$ be the number of five-profile inputs. If $k=0$ the three-binary theorem above applies on Bob's side. If $k>0$, use the component rectangles $A_i\times B_i$ from Lemma~\ref{lem:corner}. At a five-profile input, every word in $A_i$ lies in the same pair tie set, so $|A_i|\le2$. Thus each $A_i$ is a singleton or a cube edge with one free bit $x$. There is at most one such edge per $x$: if two components had $x$ free, the Alice $x$-bit comparison ties for all Bob words of both components. Lemma~\ref{lem:tie} on Alice's side forces its payoff component at the five-profile input to have the same value at all those Bob words, i.e., all winning labels there share a slope $f_{p,x}$. By Lemma~\ref{lem:slope} the class has at most two labels. Both components use two labels there, hence the identical pair, whose tie set has at most two Alice words. That contradicts the four distinct words in the two components. Consequently at most four of the $A_i$ are edges, and their number $C$ is at least twelve.
+
+The $B_i$ are pairwise disjoint boxes in the product of Bob's three outcome sets. Each five-profile input contributes two labels to each box. Each binary input contributes at least one; its unique tie belongs to a singleton component because otherwise both words of an edge would share the tie.
+
+For $k=1$ the boxes cover at least $2C\ge24$ Bob words, more than $5\cdot2\cdot2=20$. For $k=2$ they cover at least $4C+4\ge52$ words (the binary tie contributes four extra), more than $5\cdot5\cdot2=50$.
+
+For $k=3$ every box has side sizes two in $[5]^3$. A pair of fixed labels in two coordinates belongs to at most two boxes, since their remaining two-element sets are disjoint. Each box covers four such pairs, so $4C\le25\cdot2=50$ and $C=12$. Exactly four Alice components are edges. At each Bob coordinate the multiset of twelve box pairs contains all ten edges of $K_5$ once, plus one extra copy each of two remaining double pairs: the four Alice edges must use distinct double pairs, while the other two double pairs occur at two singleton components each.
+
+Any fixed Bob label belongs to at most five boxes, since the slice is a $5\times5$ grid of disjoint two-by-two rectangles: each row meets at most two rectangles and each rectangle touches two rows. In the $K_5$ pair multiset each label has incidence four plus its repeated-edge incidences. Thus the repeated edges are disjoint. Exactly one label in each coordinate, call it rare, has incidence four; all others have incidence five. The rare label is in the size-three part of the $K_{2,3}$ double graph, since the two disjoint repeated double edges cover both vertices of the size-two part.
+
+For two Bob coordinates, an ordinary (nonrare) label in either belongs to five boxes, each using two labels in the other coordinate. All five pair incidences in its row or column are therefore exactly two. A rare label has only eight pair incidences, already accounted for by the four ordinary opposite labels. Hence a pair of rare labels never occurs in a box. There are twelve rare-label incidences, four per coordinate, among twelve boxes, so every box contains exactly one. But in each coordinate the rare label lies on two double pairs, neither repeated. Both pairs thus belong to Alice edge components (their two Alice words are together). The four Alice edge boxes therefore contain at least six rare-label incidences over the three coordinates, impossible with exactly one per box.
+
+This exhausts every nonviolated proper facet. Theorem~\ref{thm:main} follows.
+
+\section{Prior scope, checks and limitations}
+The December 2026 literature includes a threshold classification for two measurements of sizes $2,v$ on one side, with explicit violations (Yang--Qian, Theorems 7.1 and 8.2 of \cite{yang}); their Theorem 3.1 generates facets from circuit sources and is not an unrestricted violation theorem. Eriksson classifies two ternary measurements opposite arbitrary finite outcomes/settings \cite{eriksson2}, another smaller family. Bounds on the number of opposite settings include Zhang's three-binary cutoff \cite{zhang} and the sharp setting cutoff of Zambrini Cruzeiro--Gisin (Theorem 1 of \cite{cutoff}; twelve opposite settings for four binary measurements in the uniform-output case), as well as the one-sided polytope approach of Steffinlongo--Renner \cite{onesided}. These do not assert the present violation theorem.
+
+The finite list of 175 classes for four binary measurements on both sides was already treated in \cite{fourfour}. Staufenbiel's larger binary lists \cite{sampling} and Takimoto's exact rational two-qubit certificates for the fixed 49,358 and 4,327,233 lists \cite{certs} cover substantial finite instances, not arbitrary opposite alphabets and setting counts. No new claim is made for listed instances. A result on Schmidt rank needed to attain specified exact maxima \cite{schmidt} is distinct from strict violation.
+
+The proof is finite-dimensional and uses no computed Bell facets. An accompanying standalone integer diagnostic reproduces the small counting table and triangle bounds; the analytic inequalities above suffice without that program. Bounded source searches through 31 December 2026 included arXiv, DataCite title and abstract queries, World Research State index and source references, aiXiv, Diderot, AIRR and OQM. Some broad results were capped and not every full manuscript was available or read; these searches cannot establish absolute priority. This theorem leaves the general setting/outcome problem open.
+
+\paragraph{Contribution disclosure.} Asri, using OpenAI GPT-6.2 Astra Ultra in the research workflow, developed the argument with separate independent AI mathematical checks; Codex assisted release work. The author is Jaime Nistal. This is AI-assisted research, not human peer review or a claim of formal or Lean verification.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{iqoqi} IQOQI Vienna, Problem 26.B, \emph{Bell inequalities holding for all quantum states}, \url{https://oqp.iqoqi.oeaw.ac.at/bell-inequalities-holding-for-all-quantum-states}.
+\bibitem{oqm} Open Quantum Problems, N17, \url{https://openquantumproblems.com/p/N17}.
+\bibitem{zoo} QIQCOP Zoo, \emph{Quantum violations of bipartite Bell facets}, \url{https://qiqc-op.com/problem/op_dcea1e5e3032b8c5/}.
+\bibitem{ram} R. Ramanathan, \emph{Violation of all two-party facet Bell inequalities by almost-quantum correlations}, Phys. Rev. Research 3, 033100 (2021), \url{https://arxiv.org/abs/2004.07673v1}.
+\bibitem{ecw} L. Escol\`a-Farr\`as, J. Calsamiglia and A. Winter, \emph{All tight correlation Bell inequalities have quantum violations}, Phys. Rev. Research 2, 012044(R) (2020), \url{https://arxiv.org/abs/1908.06669}.
+\bibitem{nistal} J. Nistal, \emph{Two asymmetric cases of Gill's Bell-facet question}, research notebook, 3 Dec. 2026, commit \texttt{f32a4dda}, \url{https://github.com/n1stal/conjecture-lab/tree/f32a4dda355a50058b248ccbaf62f439712e0584/research/bell-asymmetric-cases-evidence}.
+\bibitem{eriksson} L. Eriksson, \emph{Quantum violations of Bell facets with two measurements on one side}, AIRR v1, 26 Dec. 2026, \url{https://airr.science/papers/ARR-2026-4T54AK3M5190SSAH/versions/v1/}.
+\bibitem{eriksson2} L. Eriksson, \emph{Bell facets opposite two ternary measurements}, AIRR v1, 25 Dec. 2026, \url{https://airr.science/papers/ARR-2026-6PA8Y5520G89ZS2K/versions/v1/}.
+\bibitem{yang} Y.-G. Yang and C. Qian, \emph{Generation of Bell facets and exact quantum bounds}, 15 Dec. 2026, \url{https://arxiv.org/abs/2612.25647v1}.
+\bibitem{zhang} Y. X. Zhang, \emph{Five settings suffice opposite three binary measurements}, 19 Nov. 2026, \url{https://yuxuanzhang1995.github.io/agentic-research/five-setting-bell-locality/}.
+\bibitem{cutoff} E. Zambrini Cruzeiro and N. Gisin, \emph{How many settings can a tight Bell inequality require?}, 27 Nov. 2026, \url{https://arxiv.org/abs/2611.37893v1}.
+\bibitem{onesided} A. Steffinlongo and M. J. Renner, \emph{An alternative approach to nonlocality: The one-sided Bell polytope}, \url{https://arxiv.org/abs/2612.17107}.
+\bibitem{fourfour} E. Zambrini Cruzeiro and N. Gisin, \emph{Complete list of Bell inequalities with four binary settings}, Phys. Rev. A 99, 022104 (2019), \url{https://arxiv.org/abs/1811.11820}.
+\bibitem{sampling} C. Staufenbiel, \emph{Bell inequalities from polyhedral sampling}, \url{https://arxiv.org/abs/2604.22859v1}.
+\bibitem{certs} T. Takimoto, \emph{Rational two-qubit certificates for two published Bell-facet lists}, 21 Oct. 2026, \url{https://doi.org/10.5281/zenodo.23538697}; accompanying repository \url{https://github.com/tkmt-lab/bell-facet-certificates}.
+\bibitem{schmidt} Y.-G. Yang and C. Qian, \emph{Schmidt rank and the attainment of maximal Bell violations}, \url{https://arxiv.org/abs/2612.25533v1}.
+\end{thebibliography}
+\end{document}

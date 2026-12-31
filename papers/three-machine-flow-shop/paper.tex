@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\RO}{\mathcal{R}_{\mathrm{out}}}
+\title{Fixed-parameter tractability of three-machine flow-shop makespan}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Open Problem 11 of Mnich and van Bevern (2018) affirmatively: exact makespan minimization on three flow-shop machines is fixed-parameter tractable in the maximum integer processing time. The algorithm also computes the optimal value for binary job-type multiplicities in fixed-parameter time. We encode a permutation schedule as a word of guarded translations in two nonnegative counters, tracking job types and machine idleness by letter multiplicities. A stateless two-dimensional guarded-walk system has an effectively semilinear reachability relation that retains the full Parikh vector. Its interior is handled by the Steinitz rearrangement lemma and its exterior by a one-counter automaton. Ordinary reachability without the multiplicities is insufficient for the scheduling reduction.
+\end{abstract}
+
+\section{Result and scope}
+The standard problem $F3\Vert C_{\max}$ has three machines numbered $1,2,3$ and jobs all available at time zero. Every job consists of three nonpreemptive operations on machines $1,2,3$, in that order. Each machine processes at most one operation at a time; between successive operations of the same job, waiting is allowed. We minimize the completion time of the last job. All processing times are integers, and $p=p_{\max}$ denotes their maximum. We take $\N$ to include zero.
+
+Mnich and van Bevern~\cite{MV18} pose the following exact question in Section~5.1, Open Problem~11 of the accepted manuscript (arXiv:1709.01670v3, 23 July 2018):
+\begin{quote}
+Is $F3\Vert C_{\max}$ fixed-parameter tractable parameterized by the maximum processing time $p_{\max}$?
+\end{quote}
+The question first appeared in arXiv:1709.01670v1 (6 September 2017), as part of Open Problem~10, and was retained in v2 (4 January 2018), as part of Open Problem~11 including the open-shop variant. The accepted version separates the already-known open-shop result and leaves this flow-shop question. We prove the following.
+
+\begin{theorem}\label{thm:main}
+The problem $F3\Vert C_{\max}$ with positive integral processing times is fixed-parameter tractable in $p_{\max}$. Even when jobs are specified by binary multiplicities of their processing-time triples, the exact optimum value is computable in $f(p_{\max})L^{O(1)}$ bit operations, where $L$ is the input bit length and $f$ is computable. For explicitly listed jobs, an optimal schedule can also be output in fixed-parameter time.
+\end{theorem}
+The proof permits zero-duration operations if they retain their position in the serial machine order. It does not cover skipping a machine by passing a zero-duration operation during another operation, no-wait or blocking, release-date constraints, four or more general flow-shop machines, or the job-shop problem. With skipped operations, for example, jobs $(1,10,1)$ and $(2,0,2)$ have a schedule of makespan 12 by letting the second job skip the middle machine; either ordinary permutation order has makespan 14. We make no such skipping claim.
+
+\section{A stateless two-counter Parikh relation}
+A guard system is specified by a fixed finite alphabet $A$, an increment $w_t\in\Z^2$ and a lower bound $b_t\in\N^2$ for each $t\in A$. From $z\in\N^2$, the letter $t$ is enabled if $z\geq b_t$ coordinatewise and $z+w_t\in\N^2$; it moves to $z+w_t$. Let
+\[
+ \R(u,v,m)\quad (u,v\in\N^2,\ m\in\N^A)
+\]
+mean that a legal walk from $u$ to $v$ uses every letter $t$ exactly $m_t$ times. Thus $m$ is the full Parikh vector of the walk, including distinct letters that happen to have identical increments.
+
+\begin{lemma}\label{lem:parikh}
+For each stateless guard system above, $\R\subseteq\N^{4+|A|}$ is effectively semilinear.
+\end{lemma}
+
+\begin{proof}
+Put $\Delta=\max(1,\max_t\|w_t\|_\infty)$ and $G=\max(0,\max_t\|b_t\|_\infty)$, and choose $B=G+4\Delta+1$. Let $D=[B,\infty)^2\cap\N^2$ be the deep region and $O=\N^2\setminus D$ its exterior. We describe relations on these regions and then combine them.
+
+\medskip\noindent\textbf{Deep endpoints.}
+For $u,v\in D$, we claim that $\R(u,v,m)$ holds if and only if
+\begin{equation}\label{eq:displacement}
+ v-u=\sum_{t\in A}m_t w_t.
+\end{equation}
+Necessity is immediate. Suppose that \eqref{eq:displacement} holds. The empty multiset has $u=v$ and is legal. Otherwise, write $N=\sum_t m_t>0$, list the $N$ prescribed increments as $d_1,\dots,d_N$, and set $\mu=(v-u)/N$. The vectors $d_i-\mu$ sum to zero and have infinity norm at most $2\Delta$.
+
+The Steinitz lemma~\cite{GS80} states that a zero-sum family of vectors of norm at most $M$ in a $d$-dimensional normed space can be ordered so that all partial sums have norm at most $dM$. Apply it with $d=2$ and $M=2\Delta$. Some ordering $\pi$ satisfies
+\[
+ \left\|\sum_{i=1}^{k}(d_{\pi(i)}-\mu)\right\|_\infty\leq 4\Delta
+ \quad\text{for all }0\le k\le N.
+\]
+Hence every position $u+\sum_{i=1}^{k}d_{\pi(i)}$ lies within $4\Delta$ of $u+k\mu$, which is on the line segment from $u$ to $v$. Both coordinates of every position are at least $B-4\Delta=G+1$. Every next source threshold is therefore satisfied, and every destination is nonnegative. This constructs a legal word with the prescribed Parikh vector. The intermediate positions need not remain in $D$.
+
+\medskip\noindent\textbf{Exterior walks.}
+Let $\RO(u,v,m)$ be the relation using walks all of whose visited points are in $O$. Partition $O$ into three disjoint parts:
+\begin{align*}
+ K&=\{(x,y):0\leq x,y<B\},\\
+ H&=\{(x,y):x\geq B,\ 0\leq y<B\},\\
+ V&=\{(x,y):0\leq x<B,\ y\geq B\}.
+\end{align*}
+A one-counter automaton represents a point of $K$ by its two coordinates in finite control and counter zero, a point of $H$ by the bounded coordinate $y$ in finite control and the counter $x-B$, and a point of $V$ symmetrically.
+
+For a transition inside $H$ with increment $(a,c)$ and threshold $(g,h)$, the stored value $y$ changes to $y+c$ subject to $y\ge h$ and $0\le y+c<B$. The unbounded counter $q=x-B$ changes to $q+a$ subject to $B+q\ge g$ and $q+a\ge 0$. These conditions are bounded counter threshold tests and a bounded signed update, which can be implemented by unit push/pop operations on a one-symbol stack with a bottom marker. For example, testing $q\ge r$ with fixed $r\ge 0$ means popping and restoring $r$ symbols. Inside $V$ the construction is symmetric, and inside $K$ it is finite-state.
+
+For a transition from $H$ to $K$ or $V$, its $x$ coordinate must drop below $B$. Therefore $0\le x-B<\Delta$ before this move. The other source coordinate is already below $B$, and both destination coordinates are bounded by $B+\Delta$. Thus such moves are a finite list of legal coordinate pairs. Each can be implemented with an exact bounded counter test and replacement by a fixed small counter value: pop the exact required number, test for the bottom marker, then push the new counter value. From $V$ to $K$ or $H$ the argument is symmetric. Moves from $K$ to either strip also involve only bounded coordinates. All moves into $D$ are forbidden. This handles every change of representation without trying to store two unbounded coordinates in a single counter. The intermediate automaton states for one logical transition are private, so another transition cannot intervene during a stack test. Exactly one input letter is consumed for each such simulated transition; auxiliary stack operations consume no letters.
+
+To capture arbitrary endpoints, fix both endpoint finite-control representations, and introduce two fresh symbols $I,J$ distinct from $A$. Start at counter zero and read $I^s$, pushing one stack symbol per $I$; if the starting part is $K$, require $s=0$. Simulate the exterior walk, reading its letters in $A$. At the desired end control state, nondeterministically enter a terminal drain phase and read $J^r$, popping exactly one symbol per $J$. Accept only upon reaching the bottom marker. In the corner, require $r=0$. The accepted language therefore has words of the form $I^s w J^r$, and its Parikh vector records the initial counter, all walk-letter multiplicities, and the final counter. The automaton is a pushdown automaton and hence recognizes a context-free language. By the effective form of Parikh's theorem~\cite{Parikh66}, the set of these vectors is effectively semilinear. There are finitely many endpoint control pairs. Affinely decoding the two endpoint coordinates from their bounded control and stack heights, and taking their finite union, yields an effective semilinear representation of $\RO$. The empty exterior walk is included.
+
+\medskip\noindent\textbf{Joining the regions.}
+A legal walk either remains entirely outside $D$, already handled by $\RO$, or has a first point $d_1$ in $D$ and a last point $d_2$ in $D$. If $u\in D$, its prefix is empty and $d_1=u$. Otherwise its prefix is an exterior walk from $u$ to some $a\in O$, followed by one legal crossing letter from $a$ to $d_1$. Symmetrically, if $v\in D$, its suffix is empty and $d_2=v$; otherwise its suffix is one legal crossing letter from $d_2$ to some $b\in O$, followed by an exterior walk from $b$ to $v$. Each crossing is described by a finite disjunction over the alphabet, using linear lower-guard and displacement inequalities. A crossing point can have one unbounded coordinate; there is no restriction incorrectly ruling these out.
+
+The middle portion is characterized by equation~\eqref{eq:displacement} with endpoints $d_1,d_2$ and its prescribed multiset. Introduce nonnegative vectors for the prefix, two crossing letters (when present), middle, and suffix, and require that their sum is $m$. The endpoint relations, exterior relations and crossing conditions, the middle displacement, and membership in $D$ or $O$ are all Presburger-definable. Taking the finite disjunction over the empty-prefix and empty-suffix cases, plus the wholly exterior case, and existentially quantifying the intermediate coordinates and vectors defines $\R$ effectively in Presburger arithmetic. Every original walk has such a decomposition. Conversely, any satisfying assignment gives actual exterior walks, legal crossing letters, and by the deep-endpoint argument a legal middle with exactly its assigned multiset. Concatenation is legal. Effective semilinearity follows. All constructions are uniform in the finite transition data.
+\end{proof}
+
+The proof is specifically for stateless lower-guard translations. It does not assert semilinearity of Parikh images of arbitrary two-dimensional VASS with control states. Earlier ordinary two-dimensional VASS reachability proofs by Leroux and Sutre~\cite{LS04} and Blondin et al.~\cite{BEF21} use a related deep-region/strip decomposition for endpoint reachability. Here the interior replacement preserves each individual letter count and the strip language records both endpoint counters; those features are needed below.
+
+\section{A schedule is a guarded word}
+\subsection{Permutation dominance}
+There exists an optimal permutation schedule, a classical three-machine fact going back to Johnson~\cite{Johnson54}. Here is a direct proof. Take any feasible schedule and let $\pi$ be the job order on machine 2. Keep that machine's start and completion times. At the start of its $j$th operation, every one of the first $j$ first-machine operations in $\pi$ has already finished. Thus their processing-time sum is no greater than that start time. Machine 1 may therefore process $\pi$ consecutively from time zero without delaying any operation on machine 2.
+
+For machine 3 the release times $r_j$ are the completion times on machine 2 in order $\pi$, so $r_1\le\cdots\le r_n$. Running machine 3 in that order as early as possible achieves
+\[
+ C_{\max}=\max_{1\le j\le n}\Bigl(r_j+\sum_{i=j}^n c_i\Bigr),
+\]
+where $c_i$ is the third-machine processing time of job $i$ in the order. The displayed value is a lower bound for every schedule with these release times, since all jobs in the suffix are released no earlier than $r_j$. Hence the replacement does not increase makespan. When processing times are integral, the earliest feasible schedule for a fixed order is integral (all recurrences use only addition and maximum). This also handles tied times when zero-duration operations have serial positions. The empty instance has optimum zero separately.
+
+\subsection{Clocks and idle letters}
+Let $C_i$ be the clock of machine $i$, initially zero. After finishing each common prefix of jobs, put
+\[
+ x=C_2-C_1,\qquad y=C_3-C_2.
+\]
+Use a letter for each processing-time triple $(a,b,c)\in\{0,\ldots,p\}^3$ and three idle letters $I_1,I_2,I_3$. Here the three operation starts are the respective machine clock values, not simultaneous physical times. The moves are as follows.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Letter & Clock increment & Gap increment & Required guard \\
+\midrule
+$I_1$ & $(1,0,0)$ & $(-1,0)$ & $x\ge 1$ \\
+$I_2$ & $(0,1,0)$ & $(1,-1)$ & $y\ge 1$ \\
+$I_3$ & $(0,0,1)$ & $(0,1)$ & none \\
+$(a,b,c)$ & $(a,b,c)$ & $(b-a,c-b)$ & $x\ge a,\ y\ge b$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are stateless lower-guard translations of the type in Lemma~\ref{lem:parikh}. For the job letter, $C_2\ge C_1+a$ and $C_3\ge C_2+b$ are exactly the missing job-precedence inequalities, while the independent clocks ensure no machine overlaps. After a job, $x'\ge b$ and $y'\ge c$, so the counters remain nonnegative. Idle guards impose precisely nonnegativity on the destination.
+
+Every legal word starting from $(0,0)$ and using the required job multiset describes a feasible permutation schedule: process the letters in order, incrementing the relevant clocks for idle, and place the three operations of each job at their three current clock times before advancing all three. Every clock is nondecreasing. All guards guarantee precedences. A trailing idle letter merely wastes time, so makespan is at most the final $C_3$.
+
+Conversely take an integral permutation schedule. For each next job, let $e_i$ be the amount of idle time on machine $i$ between its previous operation's completion (or zero at the beginning) and its next operation's start. Process $I_3^{e_3}$, $I_2^{e_2}$, $I_1^{e_1}$ in that order, then the job letter. The first idle stage only raises $y$. The second lowers $y$ monotonically to the difference between the third and second machine starts of this job, at least $b\ge0$, and raises $x$. The third lowers $x$ monotonically to the difference between the second and first machine starts, at least $a\ge0$. Every idle step and the ensuing job step is thus legal. Induction recovers the original operation starts and final completion clocks. Exactly $C_{\max}-\sum_j c_j$ occurrences of $I_3$ are used. Idle on the first two machines is unconstrained, and initial idle is allowed.
+
+\subsection{Decision equivalence}
+Let $N_{abc}$ denote the given multiplicity of each triple and let $P_3=\sum_{abc}cN_{abc}$. If $T<P_3$, no schedule of makespan at most $T$ exists. Otherwise, by permutation dominance and the two-way encoding,
+\begin{equation}\label{eq:decision}
+\begin{split}
+ \exists (u,v)\in\N^2,\ m\in\N^A:\quad&\R((0,0),(u,v),m),\\
+ &m_{abc}=N_{abc}\quad\text{for all triples},\\
+ &m_{I_3}\leq T-P_3.
+\end{split}
+\end{equation}
+is equivalent to feasibility. There is intentionally no endpoint equality beyond $u,v\ge0$ and no explicit bound on $m_{I_1},m_{I_2}$. The actual clock reconstruction gives $0\le C_1\le C_2\le C_3\le T$, so arbitrarily excessive earlier-machine idle cannot pass the test.
+
+\section{Algorithm and running time}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For every $p$, the alphabet, transition vectors and guards are determined solely by $p$: there are $(p+1)^3+3$ letters, with bounded increments and fixed thresholds. Lemma~\ref{lem:parikh} therefore computes a uniform Presburger formula for $\R$ in time depending only on $p$. In \eqref{eq:decision}, treat all prescribed multiplicities and $T$ as free integer variables and the other variables as quantified. The coefficient $c$ of each $N_{abc}$ in $P_3$ is a fixed integer determined by $p$. Presburger quantifier elimination into Boolean combinations of linear inequalities and congruences gives a fixed formula in those input variables, entirely precomputable from $p$. Evaluating this formula on binary input requires only a function of $p$ times polynomial-many bit operations in the input length, with an absolute polynomial exponent. Equivalently, one can compute a finite union of linear sets for the projected Parikh relation and use fixed-dimensional integer programming~\cite{Lenstra83} to enforce the prescribed counts and idle bound; both the dimension and number of instances depend only on $p$. The precomputation is effective, not a nonuniform advice assumption.
+
+Binary search for the smallest feasible integral $T$ uses the maximum machine load as a lower bound and total processing time as an upper bound (do all jobs and operations serially). The search requires a logarithmic number of decision calls and gives the optimum value without expanding binary multiplicities into an explicit list of jobs.
+
+For explicitly listed jobs, reconstruct an optimal word by self-reduction, retaining the current gaps, remaining job counts and remaining allowance for $I_3$. Test the finitely many legal candidate first letters using the formula for $\R$ from the updated gaps with the updated counts and allowance, existentially quantifying the endpoint and unconstrained idle counts. Select any candidate leaving a feasible continuation; one exists while jobs are left. Because every continuing prefix is legal from the original zero clocks and extends to a schedule with $C_3\le T$, each idle letter occurs at most $T$ times in total. Thus the reconstruction uses at most $n+3T=O(n(1+p))$ steps, as $T\le3np$, and the reconstructed clock schedule is optimal. Within each job type assign the original job identifiers arbitrarily. For binary multiplicities, an explicit output schedule may have exponentially many jobs; only optimal value/decision is asserted in compressed-input time.
+\end{proof}
+
+\section{Relation to earlier work and limits}
+The open question itself is due to the published Mnich--van Bevern survey. Prior work on scheduling by vector rearrangement establishes important approximation guarantees, not the exact bounded-processing-time algorithm proved here. In particular Sevast'janov~\cite{Sev95} and the textbook statement in Lenstra and Shmoys~\cite[Theorem 13.3]{Elements20} concern additive makespan bounds, and the December 2026 Lean repository of Gouleau~\cite{Gouleau26} formalizes Johnson's dominated-middle-machine rule and an additive $m(m-1)p$ guarantee, not a general exact parameterized algorithm. Zheng et al.~\cite{Zheng26} prove recurrent fluid optimality and bounded asymptotic finite-horizon gap for flexible high-multiplicity job shops; their finite-horizon procedure is structural/heuristic rather than an exact optimizer of the present problem. Ma et al.~\cite{Ma26} address approximation in the unbounded-machine setting, not bounded-$p$ exact $F3$.
+
+The contribution here is an exact clock encoding preserving the three constraints needed for schedule feasibility (precise job-type counts, per-machine clocks, and makespan through the final idle count) and a multiplicity-preserving two-dimensional stateless reachability description. The proof uses classical results of Johnson, Steinitz--Grinberg--Sevast'janov, Parikh, and Lenstra, and acknowledges the related VASS deep-region/strip techniques. No broader stateful VASS claim is made. The dependence on $p$ has not been optimized and may be large. A related result in the proof of Theorem~9 of Almagor, Cadilhac and Yeshurun~\cite{ACY25}, using Hauschildt and Jantzen~\cite[Corollary~4.3]{HJ94}, concerns effective semilinearity of one-dimensional morphism images of endpoint-and-transition-count relations of VASS. This does not establish joint semilinearity of the full Parikh vector needed here. This is an existence/complexity proof, not a performance benchmark or a claim of first publication priority.
+
+\paragraph{Author and AI contribution disclosure.} Jaime Nistal is the sole human author. Research and drafting used Asri (OpenAI GPT-6.2 Astra Ultra, as recorded in project provenance), with independent AI mathematical and priority checks, exact finite diagnostics and Codex-assisted release work. No human peer review or formal machine verification is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{MV18} M.~Mnich and R.~van Bevern. Parameterized complexity of machine scheduling: 15 open problems. \emph{Computers \& Operations Research} 100 (2018), 254--261. \href{https://doi.org/10.1016/j.cor.2018.07.020}{doi:10.1016/j.cor.2018.07.020}. \href{https://arxiv.org/abs/1709.01670v3}{arXiv:1709.01670v3}.
+\bibitem{Johnson54} S.~M.~Johnson. Optimal two- and three-stage production schedules with setup times included. \emph{Naval Research Logistics Quarterly} 1 (1954), 61--68. \href{https://doi.org/10.1002/nav.3800010110}{doi:10.1002/nav.3800010110}.
+\bibitem{GS80} V.~S.~Grinberg and S.~V.~Sevast'yanov. Value of the Steinitz constant. \emph{Functional Analysis and Its Applications} 14 (1980), 125--126. \href{https://doi.org/10.1007/BF01086559}{doi:10.1007/BF01086559}.
+\bibitem{Parikh66} R.~J.~Parikh. On context-free languages. \emph{Journal of the ACM} 13 (1966), 570--581. \href{https://doi.org/10.1145/321356.321364}{doi:10.1145/321356.321364}.
+\bibitem{Lenstra83} H.~W.~Lenstra, Jr. Integer programming with a fixed number of variables. \emph{Mathematics of Operations Research} 8 (1983), 538--548. \href{https://doi.org/10.1287/moor.8.4.538}{doi:10.1287/moor.8.4.538}.
+\bibitem{LS04} J.~Leroux and G.~Sutre. On flatness for 2-dimensional vector addition systems with states. \emph{CONCUR 2004 -- Concurrency Theory}, LNCS 3170, 402--416 (2004). \href{https://doi.org/10.1007/978-3-540-28644-8_26}{doi:10.1007/978-3-540-28644-8\_26}.
+\bibitem{BEF21} M.~Blondin, M.~Englert, A.~Finkel, S.~G\"oller, C.~Haase, R.~Lazi\'c, P.~McKenzie and P.~Totzke. The reachability problem for two-dimensional vector addition systems with states. \emph{Journal of the ACM} 68(5) (2021), 34:1--34:43. \href{https://doi.org/10.1145/3464794}{doi:10.1145/3464794}.
+\bibitem{ACY25} S.~Almagor, M.~Cadilhac and A.~Yeshurun. Two-Way One-Counter Nets Revisited. CSL 2025, LIPIcs, Article 19, 2025. \href{https://doi.org/10.4230/LIPIcs.CSL.2025.19}{doi:10.4230/LIPIcs.CSL.2025.19}.
+\bibitem{HJ94} D.~Hauschildt and M.~Jantzen. Petri net algorithms in the theory of matrix grammars. \emph{Acta Informatica} 31 (1994), 719--728, Corollary 4.3. \href{https://doi.org/10.1007/BF01178731}{doi:10.1007/BF01178731}.
+\bibitem{Sev95} S.~V.~Sevast'janov. Vector summation in Banach space and polynomial algorithms for flow shops and open shops. \emph{Mathematics of Operations Research} 20 (1995), 90--103. \href{https://doi.org/10.1287/moor.20.1.90}{doi:10.1287/moor.20.1.90}.
+\bibitem{Elements20} J.~K.~Lenstra and D.~B.~Shmoys (eds.). \emph{Elements of Scheduling}, 2020. \href{https://arxiv.org/abs/2001.06005}{arXiv:2001.06005}.
+\bibitem{Gouleau26} J.-C.~Gouleau. Machine-checked flow-shop scheduling in Lean 4: Johnson's rule, Gilmore--Gomory, hardness reductions from SAT and a Sevastyanov-type bound. Zenodo version v1.0.0 (26 December 2026), \href{https://doi.org/10.5281/zenodo.25663911}{doi:10.5281/zenodo.25663911}; tagged \href{https://github.com/specialjcg/johnson-lean/tree/v1.0.0}{repository}.
+\bibitem{Zheng26} W.~Zheng, W.~Qu, W.~Cai and J.~Mao. High-multiplicity flexible job shops: from exact recurrent fluid attainment to structure-guided finite-horizon scheduling. \href{https://arxiv.org/abs/2608.19711v1}{arXiv:2608.19711v1}, 20 August 2026.
+\bibitem{Ma26} J.~Ma, M.~Hu, Y.~Chen, G.~Lin and A.~Zhang. Asymptotically tight approximability bounds for flow-shop scheduling and a $4/3$ lower bound for open-shop scheduling. \href{https://arxiv.org/abs/2612.46012v1}{arXiv:2612.46012v1}, 29 December 2026.
+\end{thebibliography}
+\end{document}

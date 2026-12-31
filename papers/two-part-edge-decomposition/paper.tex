@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathcal F}
+\newcommand{\NP}{\mathsf{NP}}
+\title{A proof of the two-part edge-decomposition theorem for topological-minor-closed classes}
+\author{Jaime Nistal}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\F$ be any proper graph class closed under topological minors and 1-sums and containing a triangle. We prove that deciding whether a graph admits an edge partition into two spanning subgraphs in $\F$ is NP-hard. It is NP-complete if membership in $\F$ is decidable in polynomial time. The two-part conclusion appears to have been announced in an incomplete sentence in the final ICALP 2026 paper of Lee, Liu and Tsai; the accessible February arXiv version contains no corresponding proof. Bibrowski and Masa\v r\'ik subsequently ask the general question. We give a full proof, without a claim of firstness. The reduction uses a fixed edge-maximal anchor graph, two-color signal gadgets, and a clause construction based on a graph in $\F$ to which a missing edge cannot be added.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs here are finite, undirected and simple. For a fixed graph class $\F$ and integer $k$, the $\F$-edge-decomposition problem asks whether the edge set of an input graph $G$ partitions into $k$ sets $E_i$ with $(V(G),E_i)\in\F$ for each $i$. Empty parts are allowed. A topological minor is a graph some subdivision of which is a subgraph of the original graph. A 1-sum identifies one vertex of a graph with one vertex of a vertex-disjoint graph.
+
+Lee, Liu and Tsai~\cite{LLT} proved hardness for every fixed $k\ge 3$ when $\F$ is proper, topological-minor-closed, closed under 1-sums and contains a triangle. Their final ICALP paper (1 July 2026), Section~5, p.~137:12, reports hardness of outerthickness two and follows that report with a grammatically incomplete sentence beginning \emph{More broadly} that refers to every proper class satisfying Conditions~(a)--(c) of Theorem~3 and hardness for $k=2$. The surrounding discussion of these conditions for $k=2$ strongly supports reading this as a possible announcement of the full two-part theorem. We credit Lee, Liu and Tsai for that possible prior announcement, as well as for the individual outerthickness-two result. Their accessible arXiv v1 (7 February 2026) instead lists the two-part case among the open issues and contains neither corresponding proof. We did not locate an accessible full proof or corrected version; this is a limitation of our source search, not evidence that no proof exists. Bibrowski and Masa\v r\'ik~\cite{BM} subsequently established the case $k=2$ for triangular forests and asked the general question in Section~3 of their 15 July 2026 preprint. The contribution of the present note is to supply a complete proof of the two-part theorem, with no firstness claim.
+
+We directly use the maximal-anchor method of~\cite[Lemma~13 and Observation~15]{LLT}, and the wire is the two-color instance of their shared-label forcing argument (Claims~18--19). The completeness argument for chains of consecutive monochromatic clause triangles attached at only one terminal vertex directly follows the analogous construction in~\cite[Section~2.3]{BM}. The proof below uses a two-color fanout and tip construction using triangles and quadrilaterals and a clause gadget using an arbitrary graph maximal in $\F$.
+
+\begin{theorem}
+Let $\F$ be a fixed proper graph class closed under topological minors and 1-sums and containing $K_3$. Then the $\F$-edge-decomposition problem for $k=2$ is NP-hard. If membership in $\F$ can be decided in polynomial time, it is NP-complete.
+\end{theorem}
+
+\section{Fixed graphs and anchor isolation}
+
+Closure under topological minors implies closure under subgraphs. Since $K_3\in\F$, the class contains $K_1$ and $K_2$, all forests, and all triangular forests (graphs whose blocks are vertices, edges or triangles). It is also closed under disjoint unions: given two nonempty members, join them by a bridge using two 1-sums with $K_2$, then delete the bridge. In particular we may add isolated vertices.
+
+If $C_4\notin\F$, no graph in $\F$ contains a cycle of length at least four, since such a cycle has $C_4$ as a topological minor. Every graph with no such cycle is a triangular forest: a 2-connected block other than a triangle contains a cycle of length at least four, by an ear decomposition starting from a triangle if necessary. Thus $\F$ is exactly the triangular-forest class, and the theorem follows from~\cite[Theorem~5]{BM}. Henceforth suppose $C_4\in\F$.
+
+Properness and subgraph closure imply that $K_t\notin\F$ for some integer $t$. The topological-clique extremal theorem of Bollob\'as and Thomason~\cite{BT} yields a constant $D$ such that every $n$-vertex graph in $\F$ has at most $Dn$ edges. We now construct a fixed auxiliary graph $H$ using the method of~\cite{LLT}. For any prescribed constant $P$, choose a constant $C$ such that
+\[
+\binom C2>2DC,\qquad C/(4D+1)>P.
+\]
+Among all $C$-vertex graphs having a two-part $\F$-edge-decomposition, take one $H$ maximizing the number of edges. This family is nonempty since it contains the edgeless graph. As $H$ has at most $2DC$ edges, the average-degree independent-set bound gives at least $P$ independent vertices, called anchors. Fix any two-part $\F$-edge-decomposition of $H$.
+
+Call a two-edge-coloring \emph{valid} if both spanning color graphs lie in $\F$. In any valid coloring of a supergraph of $H$, there cannot be a monochromatic path joining two distinct anchors with all internal vertices outside $H$. Indeed, keep just that color's edges of $H$ and the path, and suppress the internal vertices of the path. By subgraph and topological-minor closure, this adds the previously absent edge between the anchors to that color's subgraph while retaining membership in $\F$. The other color of $H$ is unchanged. This contradicts the maximal edge count of $H$. We refer to this necessary condition as \emph{anchor isolation}. We do not assume that it suffices for validity.
+
+Independently, let $n$ be fixed with $K_n\notin\F$, and choose an $n$-vertex graph $R\in\F$ maximizing its number of edges. It has a nonedge $ab$, and $R+ab\notin\F$. The graph $R$ is connected, since joining two components by a bridge would otherwise give a larger member of $\F$. Both $R$ and $H$ depend only on $\F$ and the fixed anchor count (specified below), not on the input. They can be hardcoded in the reduction. This is a fixed-class existence argument; it does not require uniform effective access to an arbitrary class. If membership is decidable, finite exhaustive searches also suffice to choose the fixed graphs.
+
+\section{Two-color signal gadgets}
+
+We use colors 0 and 1. All newly introduced vertices outside $H$ are fresh except for explicitly specified input vertices. For a vertex $I$ with spokes to two distinct anchors $b,a$, write $I=(b,a)$: the label $b$ is called used and $a$ is called free. Anchor isolation forces the two spokes to have opposite colors. In the explicit coloring for completeness, each available input has its free spoke as its sole incident edge of that color; its used spoke and previously added edges incident to it have the other color. In soundness we need no pendant-edge assumption.
+
+\paragraph{Wire.}
+Given $I=(b,a)$, choose $e\notin\{a,b\}$, make $O=(a,e)$ and add the edge $IO$. In any valid coloring, the color of $IO$ must match the two spokes to the common anchor $a$: otherwise the two endpoints have same-colored spokes to distinct anchors, joined by $IO$, contrary to anchor isolation. Thus the free color of $O$ is opposite to that of $I$. Conversely color $IO$ and $Oa$ by the input free color, with $Oe$ opposite. This replaces the old pendant edge $Ia$ by the triangle $aIOa$ attached at $a$, and adds the fresh free pendant $Oe$. This is precisely the shared-label forcing mechanism of~\cite[Claims~18--19]{LLT}, used here as a reusable wire.
+
+\paragraph{Fanout.}
+Given $I=(b,a)$, choose pairwise distinct anchors $a,b,e,c,d$. Make two outputs $O=(a,e)$ and $W=(c,d)$, and a vertex $z$ with a single spoke to $c$. Add $Iz,Oz,zW$. The edges $Iz$ and $Oz$ must both be opposite in color to $zc$: otherwise they link $c$ to an anchor of $I$ or $O$, respectively. Since $Iz$ and $Oz$ have the same color, the corresponding anchors of $I$ and $O$ must agree by anchor isolation; the only common one is $a$. The edge $zW$ must match $zc$, because in the other color $z$ is already connected to $a$ and neither anchor of $W$ is $a$. Its color therefore also matches $Wc$. In particular the free colors at $O$ and $W$ are respectively opposite to and equal to the input free color.
+
+Conversely, using exactly these colors, the old free pendant $Ia$ is replaced by the quadrilateral $aIzOa$, and the triangle $czWc$ is added in the other color. The free pendants $Oe,Wd$ are fresh. These pieces lie in $\F$ and attach at one anchor per piece. The respective free colors are still the only incident edges of those colors at each available output.
+
+\paragraph{Transport.}
+The free color of a root anchored vertex for variable $V$ represents its signal $s(V)$. A tree of fanouts produces any desired number of leaves with known polarities relative to this signal. For any leaf $(b,a)$, any required terminal pair $(B,A)$ of distinct labels and either relative polarity, choose two or three mutually distinct intermediate labels avoiding $b,a,B,A$. Append the labels $B,A$ to these intermediate labels, and make one wire per appended label. These four or five wires have no repetition in any consecutive triple, and reach $(B,A)$ with the chosen parity. Seven available labels suffice. Label choices depend on relative polarities, not on the truth assignment.
+
+\paragraph{Tip.}
+For a demand consisting of $V$ and a designated anchor $A$, take two fresh leaves $x=(B,A)$, $y=(C,A)$ with $A,B,C$ distinct. Transport them so that both free spokes have color $1-s(V)$. Add a fresh vertex $w$ with edges $wx,wy$. In a valid coloring at least one of these has color $1-s(V)$: otherwise there is a monochromatic path $BxwyC$. Thus $w$ has a path of color $1-s(V)$ to $A$, internally outside $H$. For completeness choose both edges in color $1-s(V)$, replacing the two free pendants by the quadrilateral $AxwyA$ attached at $A$. The tip $w$ is then isolated in color $s(V)$.
+
+Each demanded tip uses distinct leaves. Each available output is consumed by at most one subsequent operation. All anchor labels may be reused across gadgets; only the indicated local inequalities are required, and the explicit monochromatic pieces are attached individually at their anchors.
+
+\section{Clauses and the reduction}
+
+Reduce from Monotone NAE-4-SAT, in the formulation of~\cite[Problem~6]{BM}: each clause consists of four distinct variables, and a satisfying assignment gives both truth values in each clause. This is NP-hard by the result cited there. Variable occurrences in different clauses need not be distinct as variables, but every tip used for an occurrence will have its own external vertices.
+
+For a clause $(V_1,V_2,V_3,V_4)$, make each vertex of a copy of $R$ a distinct tip for $V_1$, denoting the endpoints of its specified missing edge by $t_0=a,t_4=b$. Make fresh tips $t_1,t_2,t_3$ for $V_2,V_3,V_4$, respectively, and $p_i$ for $V_i$ for $1\le i\le4$. Use pairwise distinct designated anchors for these $|V(R)|+7$ tips within the clause, with $P=|V(R)|+15$ anchors available in total. Add the edges of the copy of $R$ and the four triangles
+\[
+T_i=(t_{i-1},p_i,t_i),\qquad 1\le i\le4.
+\]
+Here and below the copy of $R$ includes only the vertices assigned to it, not $t_1,t_2,t_3$ or the $p_i$. Consecutive triangles meet at a single vertex, and nonconsecutive triangles are disjoint. There are no shared external vertices across different clauses, and labels may be reused across clauses.
+
+\subsection{Soundness}
+
+Take a valid coloring. Every edge of the copy of $R$ has color $s(V_1)$: if not, the two opposite-color tip paths to their distinct anchors together with the edge give a forbidden monochromatic anchor-to-anchor path. More generally, an edge joining two distinct tips for the same signal, with distinct designated anchors, must have that signal color.
+
+In triangle $T_i$, the edge $t_{i-1}p_i$ must therefore have color $s(V_i)$. At least one of the two edges from these tips to $t_i$ has color $s(V_i)$, since if both were opposite, the path through $t_i$ combined with their two distinct opposite-color tip paths would contradict anchor isolation. This yields a path of color $s(V_i)$ from $t_{i-1}$ to $t_i$, either by the direct edge or through $p_i$.
+
+If all four signals agree, concatenate these paths to obtain a monochromatic $a$--$b$ path whose interiors are disjoint from $R$. This color contains a subdivision of $R+ab$, which is not in $\F$. The contradiction shows that the signals satisfy the clause. All uses of anchor isolation are legitimate: the tip paths are outside $H$ except at their designated anchors, and any concatenated walk between distinct anchors can be shortened to a path. Thus the assignment of the signal colors satisfies every clause.
+
+\subsection{Completeness}
+
+Given a satisfying assignment, color the fixed graph $H$ by its chosen decomposition, choose every root free color according to the assignment, and extend using the explicit wire, fanout and tip colorings above. In either color the resulting variable-and-$H$ core lies in $\F$: each operation deletes old free pendants and replaces them by triangles or quadrilaterals attached at their anchors, or adds fresh pendants there. At a deletion, an isolated external vertex can be removed in that color and reintroduced as part of the new piece. All operations use subgraph closure, 1-sums and disjoint union. The other-color portions on those vertices are immaterial. Each tip is isolated in its signal color and is in a quadrilateral attached at its designated anchor in the opposite color.
+
+At a clause, color every edge of $R$ by $X=s(V_1)$ and every edge of $T_i$ by $s(V_i)$. Fix a color $k$. Each maximal consecutive run of triangles of that color forms a chain of triangles, joined at single vertices, hence lies in $\F$. All triangle start vertices and auxiliary vertices in that run, including its internal junctions, are tips for variables of color $k$ and are isolated in the variable-and-$H$ core of color $k$. The sole possible nontrivial contact with the core is at the terminal tip of the run (which has the next signal, or the final signal $X$ at $b$). This is the single-end attachment mechanism of~\cite[Section~2.3]{BM} applied to paths of clause triangles.
+
+For $k\ne X$, there are no edges of $R$ in this color. Every run can therefore be attached to the core at at most one vertex incident to a core edge. For $k=X$, the first run begins at $a$, and if a run ends at $b$ it is distinct from the first run because the clause is NAE-satisfied. Attach the first run and, if present, the run ending at $b$ to $R$ at $a$ and $b$, respectively, by 1-sums. This connected graph belongs to $\F$. Its only possible nontrivial contact with the core is the terminal tip of the first run: all $R$ vertices are tips for $V_1$ and therefore isolated in color $X$ in the core, and a run ending at $b$ has no additional contact. All other runs are disjoint from $R$ and have at most one nontrivial core contact. Distinct runs are disjoint from one another except for their prescribed attachments to $R$ and the core. Isolated vertices of the core at the other clause tips may first be removed and later restored. Consequently these additions preserve membership in $\F$, by 1-sums and disjoint union.
+
+Different clauses use disjoint sets of external vertices; the only possible common anchor connections arise through the variable-and-$H$ core. The corresponding pieces are attached at single vertices of that core, so repeating the construction preserves membership in both colors. This proves validity of the prescribed coloring.
+
+\subsection{Complexity}
+
+There is one $H$ and one fixed-size copy of $R$ per clause. Each fanout tree, tip and transport chain requires a number of vertices and edges linear in the number of demanded leaves, the transport chains having length at most five. Thus the reduction has linear size for fixed $\F$ and is computable in polynomial time. All new vertices are distinct except for the explicitly shared junctions and gadget inputs. Spokes go to distinct anchors and no loops or parallel edges are created. Soundness and completeness prove NP-hardness. If recognition of $\F$ is polynomial, a proposed partition can be checked in polynomial time, establishing membership in NP. Edge covering and edge partition are equivalent by subgraph closure. Together with~\cite{LLT}, this gives the hardness for all fixed $k\ge2$ under the same general hypotheses.
+
+\section*{Computational and authorship note}
+
+The accompanying \texttt{check.py}, which uses only the Python standard library, enumerates local gadget colors and checks transport relations, as well as canonical colorings of sample multi-clause networks with repeated variable occurrences. It models the anchors without constructing an actual fixed maximal graph $H$; it tests the gadget logic and block-attachment argument rather than independently establishing general membership in $\F$. The theorem is proved above without computational assumptions. The sole human author and intended publisher is Jaime Nistal. Asri, using OpenAI GPT-6.2 Astra Ultra in the research workflow, assisted with proof development, drafting and diagnostics; separate AI agents performed independent adversarial checks, and Codex assisted with release preparation. No human peer review, formal proof verification or Lean certification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{LLT}
+Pin-Hsian Lee, Te-Cheng Liu, and Meng-Tsung Tsai.
+Determining the outerthickness of graphs is NP-hard.
+\emph{ICALP 2026}, LIPIcs 374, 137:1--137:14, 1 July 2026.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2026.137}{doi:10.4230/LIPIcs.ICALP.2026.137}.
+Preprint \href{https://arxiv.org/abs/2602.07607v1}{arXiv:2602.07607v1}, 7 February 2026. See final Section~5, p.~137:12, for the possible broader $k=2$ announcement.
+
+\bibitem{BM}
+Beniamin Bibrowski and Tom\'a\v s Masa\v r\'ik.
+Edge-decomposition into two triangular forests is NP-complete.
+\href{https://arxiv.org/abs/2607.13999v1}{arXiv:2607.13999v1}, 15 July 2026.
+
+\bibitem{BT}
+B\'ela Bollob\'as and Andrew Thomason.
+Proof of a conjecture of Mader, Erd\H os and Hajnal on topological complete subgraphs.
+\emph{European Journal of Combinatorics}, 19(8):883--887, 1998.
+\href{https://doi.org/10.1006/eujc.1997.0188}{doi:10.1006/eujc.1997.0188}.
+\end{thebibliography}
+\end{document}
