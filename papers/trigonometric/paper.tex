@@ -15,7 +15,7 @@
 \newcommand{\one}{\mathbf 1}
 \title{Volume optimality of the regular trigonometric cyclic polytope}
 \author{Jaime Nistal}
-\date{30 December 2026}
+\date{30 December 2026, revised 31 December 2026}
 \begin{document}
 \maketitle
 
@@ -28,13 +28,20 @@ this range it is the unique maximizer, up to congruence. At \(d+3\) and
 At every larger count the harmonic realization remains strictly optimal in
 each vertex separately but admits an explicit simultaneous motion increasing
 volume. At \(n=d+3\) the sharp bound also excludes cyclic unrestricted
-maximizers in every even dimension \(d\ge4\). The proofs combine a signed
-area Pfaffian, Gale duality and oscillation of weighted cycles.
+maximizers in every even dimension \(d\ge4\). Blake Stone already proved on
+26 December 2026 the exact global cyclic maxima and uniqueness at \(n=d+3\)
+and \(n=d+4\), unconditional Property~Z rigidity at \(n=d+3\), \(D_n\)-symmetric
+Property~Z rigidity and the fact that \(P_*\) satisfies Property~Z for all
+\(n\ge d+3\), and the exclusion of cyclic unrestricted maximizers at
+\(n=d+3\) and \(n=d+4\) (and eventually for every fixed vertex excess). The
+additions here are unconditional (symmetry-free) Property~Z rigidity at
+\(n=d+4\) and the simultaneous local instability of \(P_*\) for every
+\(n\ge d+5\). The proofs combine a signed area Pfaffian, Gale duality and
+oscillation of weighted cycles.
 \end{abstract}
-\noindent\textbf{Correction, 30 December 2026.} The 28 December version inferred an unrestricted value and equality
+\noindent\textbf{Corrections, 30--31 December 2026.} The first edition (dated 28 December, released 29 December 2026) inferred an unrestricted value and equality
 classification at \(n=d+3\) from the 2016 Theorem~3. Its authors corrected that theorem on 27 December.
-We withdraw that inference. The sharp within-cyclic results and exclusion
-of cyclic unrestricted maximizers are unchanged.
+We withdrew that inference on 30 December. On 31 December we added priority credit to Blake Stone~\cite{StoneHL,StoneD5} (26 December 2026), whose earlier manuscripts already prove the global cyclic maxima and uniqueness at \(n=d+3\) and \(n=d+4\), unconditional Property~Z rigidity at \(n=d+3\), \(D_n\)-symmetric Property~Z rigidity and Property~Z for \(P_*\) for all \(n\ge d+3\), and the exclusion of cyclic unrestricted maximizers. No priority claim is made for those statements. The theorems and proofs are unchanged from the 30 December edition.
 
 
 \section{Statement and context}
@@ -105,6 +112,31 @@ Corollary~5.2 gives the optimum and equality within the triangle--square
 join type, and Section~11, Tables~1--2, reports exact certificates
 bounding all four other simplicial types by \(41/100<\sqrt3/4\).
 This four-dimensional result does not give the all-dimensional classification.
+
+\paragraph{Priority credit.}
+Earlier manuscripts by Blake Stone~\cite{StoneHL}, committed on 26 December 2026
+(three days before our first release on 29 December), already prove
+Theorem~\ref{thm} in full (both the global cyclic bound and uniqueness in
+\texttt{main.md} and unconditional Property~Z rigidity for \(n=d+3\) in
+\texttt{propertyz.md}, using the same weighted skew-cycle stationary equations,
+Gale orientation and spectral winding), Corollary~\ref{global} (via the balanced
+orthogonal free-sum comparison in \texttt{main.md}), the global cyclic maximum,
+uniqueness and noncyclic exclusion for \(n=d+4\) (in \texttt{dPlus4.md}), and
+both \(D_n\)-dihedrally symmetric Property~Z rigidity and the fact that \(P_*\)
+satisfies Property~Z for all even \(d\ge2\) and all \(n\ge d+3\) (in
+\texttt{symmetry.md}, Section~2). A companion manuscript of the same
+day~\cite{StoneD5} proves eventual exclusion of cyclic unrestricted maximizers
+for every fixed vertex excess \(k\ge3\) and sufficiently large even \(d\), and
+uniformly at \(k=5\) for even \(d\ge6\). Stone's \texttt{dPlus4.md} and
+\texttt{propertyz.md} leave unconditional (symmetry-free) Property~Z rigidity
+for \(n>d+3\) open, and those files do not treat the simultaneous local
+instability of \(P_*\) for \(n\ge d+5\). Accordingly, we make no priority claim
+for Theorem~\ref{thm}, Corollary~\ref{global}, the Property~Z property of
+\(P_*\), or the global maximum and uniqueness in Theorem~\ref{thm:even}; what
+remains new here is unconditional (symmetry-free) Property~Z rigidity at
+\(n=d+4\) (Theorem~\ref{thm:even}) and the simultaneous local instability of
+\(P_*\) for every \(n\ge d+5\) (Theorem~\ref{thm:loss} and the sharp cutoff in
+Theorem~\ref{cutoff}).
 
 \section{A finite signed-volume formula}
 Choose labels on \(P\) carried by a face-lattice isomorphism from
@@ -678,6 +710,15 @@ positive Grassmannians}, \href{https://arxiv.org/abs/1805.06004}{arXiv:1805.0600
 \bibitem{HLC} \'A. G. Horv\'ath and Z. L\'angi,
 \emph{Corrigendum to Maximum volume polytopes inscribed in the unit sphere},
 \href{https://arxiv.org/abs/2612.43501}{arXiv:2612.43501}, 27 December 2026.
+\bibitem{StoneHL} B. Stone,
+\emph{Horv\'ath--L\'angi cyclic volume, Property Z and dihedral-symmetry classification}
+(\texttt{main.md}, \texttt{propertyz.md}, \texttt{symmetry.md}, \texttt{dPlus4.md}),
+\texttt{blakestone-x/math} repository, 26 December 2026,
+\href{https://github.com/blakestone-x/math/tree/f29be5270b906123f4a52b14671d82c75b7fe847/Geometry/Horvath-Langi-Cyclic-Polytope-Exact-Even-Dimension-Maximum-PropertyZ-Dihedral-Class-20261226}{commit \texttt{f29be5270b}}.
+\bibitem{StoneD5} B. Stone,
+\emph{Every fixed excess of at least three vertices eventually excludes cyclic volume maximizers},
+\texttt{blakestone-x/math} repository, 26 December 2026,
+\href{https://github.com/blakestone-x/math/blob/3f04e9b8b34d946bc7bdf8829d7b4c27e6b1726c/Geometry/Horvath-Langi-All-Fixed-Vertex-Excess-Eventual-Noncyclicity-dPlus5-20261226/manuscript.md}{commit \texttt{3f04e9b8b3}}.
 \end{thebibliography}
 \par\medskip\noindent\textbf{AI disclosure.} Proof development, drafting and independent AI-agent reviews used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification.
 \end{document}

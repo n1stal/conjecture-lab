@@ -2,20 +2,20 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={One chord-midpoint level characterizes inner product norms},pdfauthor={Jaime Nistal}}
+\hypersetup{pdftitle={One chord-midpoint level characterizes inner product norms: an alternative proof},pdfauthor={Jaime Nistal}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\R}{\mathbb R}
 \newcommand{\T}{\mathbb R/2\pi\mathbb Z}
 \newcommand{\Pp}{\mathrm P_{\rho}}
-\title{One chord-midpoint level characterizes inner product norms}
+\title{One chord-midpoint level characterizes inner product norms:\\an alternative proof}
 \author{Jaime Nistal}
-\date{30 December 2026}
+\date{30 December 2026, revised 31 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let \(0<\rho<1\). Suppose every chord of the unit sphere of a real normed space that supports the concentric ball of radius \(\rho\) meets its boundary at the midpoint. Then the norm comes from an inner product. This resolves the even-denominator case left in the midpoint conjecture of Ben\'itez, Mart\'in and Y\'a\~nez. Their contact-ellipse lemma provides two orbits of tangencies. When they form a finite grid, differentiating the signed endpoint sum controls the radial slope by discrepancies on the \emph{same} rotated grid. A uniqueness estimate propagates the contacts around the whole circle. As a consequence, a centrally symmetric planar convex body homothetic to its floating body at a single cap area strictly between zero and half its area is an ellipse.
+Let \(0<\rho<1\). Suppose every chord of the unit sphere of a real normed space that supports the concentric ball of radius \(\rho\) meets its boundary at the midpoint. Then the norm comes from an inner product, and equivalently a centrally symmetric planar convex body homothetic to its floating body at a single cap area strictly between zero and half its area is an ellipse. The \emph{open-maths-results} repository coordinated by T.~Coates already proved this centrally symmetric planar floating-body theorem on 26 December 2026 (including a Lean verification), and recorded an earlier proposed proof by A.~V\'azquez Velasco dated 14 December 2026; via Meyer--Reisner and Ben\'itez--Mart\'in--Y\'a\~nez, that theorem already implies the chord-midpoint characterization for every \(0<\rho<1\). We give an alternative, direct chord-midpoint proof for the even-denominator case left in Ben\'itez, Mart\'in and Y\'a\~nez. Their contact-ellipse lemma provides two orbits of tangencies. When they form a finite grid, differentiating the signed endpoint sum controls the radial slope by discrepancies on the \emph{same} rotated grid, and a Gr\"onwall uniqueness estimate propagates the contacts around the whole circle. We make no priority claim for Theorem~\ref{th:main} or Corollary~\ref{cor:float}.
 \end{abstract}
 
 \section{The single-level question}
@@ -33,6 +33,8 @@ For every \(0<\rho<1\), a real normed space satisfies \eqref{eq:P} if and only i
 \end{theorem}
 
 Ben\'itez and Y\'a\~nez proved the result for \(\rho=1/2\) and for \(\arccos(\rho)/\pi\) irrational \cite{byhalf,by}. Ben\'itez, Mart\'in and Y\'a\~nez proved it when this angle ratio has odd reduced denominator \cite[Theorem~11]{bmy}. Their question \cite[\S6]{bmy} is whether the existence of \emph{some} such level characterizes inner product spaces. The part left open there was the rational angle with even reduced denominator, including \(\rho=1/\sqrt2\).
+
+\paragraph{Priority correction.} The first edition of this paper (30 December 2026) missed earlier public proofs of the equivalent centrally symmetric planar single-level floating-body theorem (Corollary~\ref{cor:float}). On 26 December 2026, the \emph{open-maths-results} repository coordinated by T.~Coates posted a proof of Corollary~\ref{cor:float}~\cite{Coates} using quadratic forms restricted to \(\partial K\) and turning-point continuation, followed the same day by a Lean formalization~\cite{CoatesLean}. Its provenance record also documents an earlier public proposed proof of the same planar theorem by A.~V\'azquez Velasco (in the repository \nolinkurl{aadrianvv/kiwi-math-slopdrop}, file \nolinkurl{research/floating-homothety-higher/PLANAR-ALL.md}, commit \texttt{af7a17066e}, dated 14 December 2026; that repository was no longer online by 28 December 2026). Because \cite[Theorem~3]{mr} and \cite[Lemma~4]{bmy} identify \eqref{eq:P} in the plane with single-level symmetric floating-body homothety (as noted in Corollary~\ref{cor:float}), and the Jordan--von Neumann reduction passes from two-dimensional subspaces to arbitrary real normed spaces, those earlier planar floating-body results already settle Theorem~\ref{th:main} as well as Corollary~\ref{cor:float}. The present paper supplies an alternative, direct chord-midpoint proof via the finite contact grid of \cite[Lemma~7]{bmy} and Gr\"onwall continuation. We make no priority claim for Theorem~\ref{th:main} or Corollary~\ref{cor:float}.
 
 The critical distinction in the rational case is between finitely many contact points and a boundary composed of contacts. We use \cite[Lemma~7]{bmy} for the former. The local argument in Section~\ref{sec:continuation} yields the latter without any assertion about areas between consecutive vertices.
 \section{Two orbits on one ellipse}\label{sec:orbits}
@@ -113,6 +115,8 @@ This manuscript was AI-authored under the research direction of Jaime Nistal. Th
 \bibitem{bmy} C.~Ben\'itez, P.~Mart\'in and D.~Y\'a\~nez, Inscribed and circumscribed polygons that characterize inner product spaces, \emph{Aequationes Math.} \textbf{92} (2018), 529--541. \href{https://doi.org/10.1007/s00010-018-0540-0}{doi:10.1007/s00010-018-0540-0}; \href{https://arxiv.org/abs/1707.09171v1}{arXiv:1707.09171v1} (2017).
 \bibitem{by} C.~Ben\'itez and D.~Y\'a\~nez, Middle points and inner products, \emph{Bull. Lond. Math. Soc.} \textbf{39} (2007), 811--817. \href{https://doi.org/10.1112/blms/bdm068}{doi:10.1112/blms/bdm068}.
 \bibitem{byhalf} C.~Ben\'itez and D.~Y\'a\~nez, Middle points, medians, and inner products, \emph{Proc. Amer. Math. Soc.} \textbf{135} (2007), 1725--1734.
+\bibitem{Coates} T.~Coates (coord., Theo7c), \emph{Centrally symmetric planar convex bodies homothetic to a floating body are ellipses}, \emph{open-maths-results} repository, 26 December 2026, \href{https://github.com/Theo7c/open-maths-results/blob/871c5dcadc2d2ba4ddc734ee64171c20683b5185/problems/floating-body-homothety-conjecture/proof.md}{commit \texttt{871c5dcadc}} (revised \href{https://github.com/Theo7c/open-maths-results/blob/2968b8e2877773ff4a6ac88de9c39446e83b18ab/problems/floating-body-homothety-conjecture/proof.md}{commit \texttt{2968b8e287}}, 28 December 2026, recording also A.~V\'azquez Velasco, \nolinkurl{aadrianvv/kiwi-math-slopdrop}, commit \texttt{af7a17066e}, 14 December 2026, later offline).
+\bibitem{CoatesLean} T.~Coates (coord., Theo7c), \emph{Lean verification: floating-body homothety, centrally symmetric plane}, \emph{open-maths-results} repository, 26 December 2026, \href{https://github.com/Theo7c/open-maths-results/blob/73dcedff35ff8aefd513698b62d5ca36ad471793/problems/floating-body-homothety-conjecture/lean/README.md}{commit \texttt{73dcedff35}}.
 \bibitem{fish} A.~Fish, D.~Ryabogin, W.~R.~Sun and V.~Yaskin, On determination of convex bodies by their section functions (2026), \href{https://arxiv.org/abs/2610.10229}{arXiv:2610.10229}.
 \bibitem{mr} M.~Meyer and S.~Reisner, A geometric property of the boundary of symmetric convex bodies and convexity of flotation surfaces, \emph{Geom. Dedicata} \textbf{37} (1991), 327--337. \href{https://doi.org/10.1007/BF00181409}{doi:10.1007/BF00181409}.
 \bibitem{stancu} A.~Stancu, The Homothety Conjecture for Centrally Symmetric Bodies of Revolution (2026), \href{https://arxiv.org/abs/2612.31613}{arXiv:2612.31613}.
