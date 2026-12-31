@@ -4,17 +4,19 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newcommand{\C}{\mathbb C}
-\title{Density of acyclic roots on trivially perfect graphs}
+\title{Density of acyclic roots on trivially perfect graphs: an alternative proof}
 \author{Jaime Nistal}
-\date{29 December 2026}
+\date{31 December 2026}
 \begin{document}
 \maketitle
 \vspace{-1.5em}
 \begin{abstract}
-Barton, Brown, and Pike asked for the closure of the roots of the graph acyclic polynomial and the closure of its real roots. We prove that these closures are, respectively, \(\C\) and \((-\infty,0]\), already among connected trivially perfect graphs of diameter two. Diameter two is best possible for both conclusions.
+Zixuan He (10 December 2026) established that the closure of the roots of the graph acyclic polynomial is \(\C\) and that of the real roots is \((-\infty,0]\), answering Question~3.6 of Barton, Brown, and Pike, already on the same family of clique-join graphs considered here. We give an alternative proof by balancing the linear and quadratic terms in the joining clique size, instead of He's balance of the constant and linear terms. These witnesses are connected trivially perfect graphs of diameter two, which is best possible for the density conclusions. He's earlier theorem is quantitatively stronger; no priority for either density claim is asserted here.
 \end{abstract}
 
-For a finite simple graph \(G\), write \(A(G,z)=\sum_S z^{|S|}\), where the sum is over vertex sets \(S\subseteq V(G)\) for which the induced subgraph \(G[S]\) is a forest. The empty set contributes \(1\). In Question~3.6 of \cite{BBP}, Barton, Brown, and Pike ask whether some open set is free of acyclic roots, what their complex closure is, and whether the closure of the real roots is the nonpositive real axis. We answer all three parts.
+For a finite simple graph \(G\), write \(A(G,z)=\sum_S z^{|S|}\), where the sum is over vertex sets \(S\subseteq V(G)\) for which the induced subgraph \(G[S]\) is a forest. The empty set contributes \(1\). In Question~3.6 of \cite{BBP}, Barton, Brown, and Pike asked whether some open set is free of acyclic roots, what their complex closure is, and whether the closure of the real roots is the nonpositive real axis. The question appears unchanged in arXiv versions 2 and 3 (PDF pages 30 and 32, respectively) and in the published paper on page 178.
+
+He~\cite[Theorem~1, page~2]{He} answered all three parts on 10 December 2026 using the same clique-join family \(K_r\vee(mK_s)\) (with the roles of the letters \(m\) and \(r\) interchanged). For each fixed nonzero target and sufficiently large fixed \(s\), his theorem gives a simple root within \(O(1/m)\) of the target for every sufficiently large \(m\), with negative real roots for every sufficiently large even \(m\) when the target is negative real. In particular his witnesses also lie in the same connected trivially perfect diameter-two class. His proof balances \(D_s(z)^m\) against \(rzB_s(z)^m\), using a local inverse of \(D_s/B_s\) and a phase-adjusted Rouch\'e argument. Our retained proof balances \(rzB_s(z)^m\) against \(\binom r2 z^2\), using a linear local coordinate and a subsequence argument for complex targets, and a real intermediate-value argument for negative real targets. It is an alternative derivation of the earlier density conclusions, not a new resolution or a stronger theorem. The diameter observation is elementary and already applicable to He's family.
 
 \begin{theorem}
 Let \(\mathcal{G}\) consist of the graphs \(K_r\vee(mK_s)\), where \(r\ge1\), \(m\ge2\), \(s\ge2\) are integers and \(\vee\) denotes join. Then
@@ -76,11 +78,18 @@ The connected graphs of diameter at most one are cliques. For \(n\ge3\), \(A(K_n
 \paragraph{Disclosure.}
 AI systems developed the construction, drafted the proof and checker, and independently checked the argument. These checks are not human peer review or proof-assistant verification.
 
-\begin{thebibliography}{1}
+\begin{thebibliography}{9}
 \bibitem{BBP}
 C.~Barton, J.~I.~Brown, and D.~A.~Pike.
 \newblock Acyclic polynomials of graphs.
 \newblock \emph{Australas. J. Combin.}, 82(2):146--181, 2022.
-\newblock \href{https://ajc.maths.uq.edu.au/pdf/82/ajc_v82_p146.pdf}{Journal PDF}; \href{https://arxiv.org/abs/2011.01735}{arXiv:2011.01735}.
+\newblock \href{https://ajc.maths.uq.edu.au/pdf/82/ajc_v82_p146.pdf}{Journal PDF}; Question~3.6, p.~178; \href{https://arxiv.org/abs/2011.01735v2}{arXiv:2011.01735v2}, 5 January 2022, PDF p.~30; \href{https://arxiv.org/abs/2011.01735v3}{arXiv:2011.01735v3}, 9 January 2022, PDF p.~32.
+
+\bibitem{He}
+Z.~He.
+\newblock Complex and real density of acyclic graph roots.
+\newblock World Research State preprint WRS-P005295-v1, 10 December 2026, Theorem~1, p.~2.
+\newblock \url{https://worldresearchstate.com/research/papers/WRS-P005295/v/1/}.
+\newblock DataCite's concept record \url{https://doi.org/10.5281/zenodo.25030501} lists version 1.0, dated 10 December 2026, and explicitly links via HasVersion to \url{https://doi.org/10.5281/zenodo.25030502}; the latter direct version-record lookup returned HTTP 404. The WRS version and full paper were directly verified.
 \end{thebibliography}
 \end{document}

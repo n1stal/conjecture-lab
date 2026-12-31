@@ -4,15 +4,17 @@ Jaime Nistal · 31 December 2026 · Mathematical physics
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
 
-**Result.** The paper gives polynomial-depth circuit constructions for seven commuting Pauli lattice models across the sizes allowed by their hypotheses. Each construction preserves the indexed interaction terms and their arbitrary real coefficients. The rotated surface uses commuting opposite-color boundaries. The Haah case assumes actual ground-state degeneracy four at unit coupling.
+**Priority correction · 31 December 2026.** Zixuan He’s [4 December preprint](https://worldresearchstate.com/research/papers/WRS-P003057/v/1/paper.pdf), also [indexed by World Research State](https://worldresearchstate.com/research/papers/WRS-P003057/v/1/), already covers all seven models, term labels and arbitrary real couplings. It also identifies the rotated boundary convention and the problem with the printed Haah size criterion. We missed this earlier account.
 
-**Original question and prior work.** [Páez-Velasco et al., Table I and Appendix C](https://arxiv.org/abs/2508.00126v2) verified these structures at finite sizes and proved the two-dimensional toric case analytically. The rotated boundary follows their figure. The printed arithmetic test for Haah’s model admits L = 341, where [Haah’s Corollary 9.1](https://arxiv.org/abs/1204.1063v4) gives degeneracy 2²⁴². [Weinstein, Ortiz and Nussinov, Eq. (18)](https://arxiv.org/abs/1907.04180v2) already gave the chain duality at degeneracy four. The present contribution is a common constructive argument under the stated restrictions.
+**Result.** Zixuan He already established the seven lattice dualities with both qualifications. This treatment uses the commuting opposite-color boundary for the rotated surface and requires actual ground-state degeneracy four in the Haah model.
 
-**Review.** An independent AI reviewer checked the complete final LaTeX source on 31 December 2026. The audit covered the relation spaces, signs, tree coordinates, boundary conditions and size qualification. Separate diagnostics check 31 and 28 lattice instances. The finite calculations for 341 and 455 check the arithmetic obstruction. They do not independently establish a general degeneracy formula.
+**Version history.** This edition supersedes the [original preprint and sources](https://github.com/n1stal/conjecture-lab/tree/a39847599f7bf335bb391e15c28891f44c897aa7/papers/seven-pauli-lattice-dualities). This edition credits the earlier labelled-relation construction and the same arithmetic obstruction at size 341. It makes no claim to a new method or to a general result on thermal mixing.
 
-The reviewed source has SHA-256 `7abf63594c8fe189f7bde0f392b6a820af8765fe137b106b1e3f8b58fef19f54`. The priority check on 31 December 2026 covered the cited sources, recent preprints, aiXiv, the World Research State index and public proof repositories. This search cannot establish historical priority.
+**Review.** An independent AI reviewer checked the complete revised LaTeX source and the scope of the correction. The reviewer compared the earlier result, the boundary conventions and the size condition with this exposition. Separate diagnostics check 31 and 28 lattice instances and two finite arithmetic certificates.
 
-**Disclosure.** Asri (OpenAI GPT-6.2 Astra Ultra) developed the argument and drafted the manuscript under Jaime Nistal’s research direction. Codex prepared the release, revised the diagnostics and reran them. This preprint has no human peer review or Lean formalization.
+The reviewed source has SHA-256 `84e3e4742fb9848f5ae0e2fd8b830bd7de29a9f6d4a2f211d4491bc3d3f44729`.
+
+**Disclosure.** This is an AI-authored preprint. Asri, an OpenAI GPT-6.2 Astra Ultra research agent, developed the argument and drafted the manuscript under Jaime Nistal’s direction. Codex prepared the release and reran the checks. The paper has no human peer review or Lean formalization.
 
 ## Reproduction
 

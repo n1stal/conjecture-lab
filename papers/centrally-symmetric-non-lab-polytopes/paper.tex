@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\title{Centrally symmetric polytopes with no locally anti-blocking realization}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sanyal and Winter asked for centrally symmetric polytopes that are not combinatorially equivalent to any locally anti-blocking polytope. We prove that a proper locally anti-blocking $d$-polytope whose graph complement has maximum degree one has at most $2d$ vertices, a sharp bound. We extend the obstruction to every centrally symmetric $3$-neighborly polytope with more than $2d$ vertices, even when the proposed locally anti-blocking realization has the origin on its boundary and is not centrally symmetric. Combining this obstruction with the established Barvinok--Lee--Novik construction gives an explicit example with $1614$ vertices of dimension at most $806$ and at least $2^{\Omega(d)}$ pairwise combinatorially distinct examples in each sufficiently large dimension. This answers the construction challenge, not the unrestricted Kalai face-number conjecture.
+\end{abstract}
+
+\section{Introduction and statement}
+For a finite set $J\subseteq[d]=\{1,\ldots,d\}$, let $\R^J$ be the coordinate subspace and $\pi_J$ the orthogonal projection onto it. A polytope $Q\subset\R^d$ is \emph{locally anti-blocking} (LAB) if $\pi_J(Q)\subseteq Q$ for every $J$. A full-dimensional LAB polytope is \emph{proper} if $0\in\operatorname{int} Q$. We use LAB exactly as in Sanyal--Winter~\cite{SW}; in particular, properness is not part of the unqualified definition. The graph of a polytope has its vertices and edges as vertices and edges of a simple graph. Its graph complement therefore records nonadjacent pairs of distinct vertices. Combinatorial equivalence means an isomorphism of face lattices, not an affine equivalence and not a symmetry-preserving equivalence.
+
+Sanyal and Winter proved Kalai's $3^d$ conjecture for proper locally anti-blocking polytopes, including the equality characterization. In \cite[Section 6.1, Challenge 24]{SW} they explicitly ask for many centrally symmetric polytopes not combinatorially equivalent to a locally anti-blocking polytope, without restricting the proposed realization to one with the origin interior. We answer that exact construction challenge by a graph obstruction and a boundary-origin argument. We do not claim a new proof of their crossing-normal lemma or a new general neighborly-polytope construction.
+
+A centrally symmetric polytope $P$, translated to have center $0$, is $k$-neighborly in the centrally symmetric sense if every set of $k$ distinct vertices with no antipodal pair spans a face of dimension $k-1$. We only use this condition for $k=2,3$ with more than $2d$ vertices (so smaller pair-free subsets can be extended and also span faces).
+
+\begin{theorem}[Sharp proper-LAB bound]\label{thm:proper}
+Let $Q$ be a full-dimensional proper locally anti-blocking $d$-polytope, $d\ge2$. If the complement of its graph has maximum degree at most one, then $Q$ has at most $2d$ vertices. The bound is attained by the $d$-dimensional cross-polytope.
+\end{theorem}
+
+\begin{theorem}[All LAB realizations]\label{thm:all}
+Every centrally symmetric $3$-neighborly $d$-polytope $P$, $d\ge3$, with more than $2d$ vertices is not combinatorially equivalent to any locally anti-blocking polytope, proper or nonproper.
+\end{theorem}
+
+\begin{corollary}[Challenge 24]\label{cor:many}
+In every sufficiently large dimension $d$ there are at least $2^{\Omega(d)}$ pairwise combinatorially distinct centrally symmetric polytopes with no locally anti-blocking realization. In particular there is an explicit example with $1614$ vertices in dimension at most $806$, from which one can construct a counterexample in every dimension $d\ge806$.
+\end{corollary}
+
+Theorems~\ref{thm:proper} and~\ref{thm:all} make no assumption on central symmetry of the LAB realization; the second is a combinatorial obstruction. If a realization of dimension $d$ is given in a larger coordinate space, projection closure implies that its linear span is exactly the coordinate subspace of its active coordinates: $0$ belongs to the polytope and every active coordinate supplies a nonzero vector on that coordinate axis. Thus it can be regarded as a full-dimensional LAB polytope in that subspace.
+
+\section{The crossing-edge count}
+For coordinate $i$, denote the coordinate hyperplane by $x_i=0$. Call an edge \emph{crossing} for $i$ if its two endpoints have strictly opposite signs in coordinate $i$.
+
+\begin{lemma}[Crossing edges]\label{lem:cross}
+In a full-dimensional LAB polytope, each crossing edge for coordinate $i$ is parallel to $e_i$. For a fixed $i$ the crossing edges form a matching between vertices with positive and negative $i$th coordinates.
+\end{lemma}
+\begin{proof}
+The first statement is the edge case of the crossing-normal principle of Sanyal--Winter~\cite[Proposition 8]{SW}. For clarity, if a supporting functional $u$ attains its maximum along the edge, then $u_i=0$: otherwise deleting coordinate $i$ from the endpoint with coordinate of opposite sign to $u_i$ strictly improves the value of the functional, contradicting LAB. The normal cone of an edge spans its $(d-1)$-dimensional perpendicular complement, which must therefore equal $e_i^\perp$. The edge is parallel to $e_i$.
+
+For fixed $i$, two crossing edges incident to one vertex would lie on the same ray from that vertex, since both other endpoints have opposite $i$th signs. Distinct edges of a polytope cannot lie on this ray: the nearer point would lie in the segment between that vertex and the farther point and not be extreme. Hence the crossing graph is a matching.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:proper}]
+Let $V$ be the vertex set and $N=|V|$. For each coordinate $i$, both positive and negative sign classes are nonempty because $0$ is interior. By Lemma~\ref{lem:cross}, an arbitrary vertex in either class is adjacent to at most one vertex in the other class. As each vertex has at most one nonneighbor in the entire graph, each sign class has cardinality at most two.
+
+Write $n_i$ for the number of vertices having nonzero $i$th coordinate, and $e_i'$ for the number of crossing edges for $i$. The possible sizes of the two sign classes are $(1,1),(1,2),(2,1),(2,2)$. In these cases the maximum-one-nonneighbor condition gives respectively at least $0,1,1,2$ crossing edges. Thus
+\[
+ e_i'\ge n_i-2.
+\]
+Set
+\[
+ C=\sum_{i=1}^d n_i=\sum_{v\in V}|\supp(v)|,\qquad E=\sum_{i=1}^d e_i'.
+\]
+Each crossing edge contributes to only one coordinate, by its parallelism to $e_i$. Hence $E\ge C-2d$.
+
+At a vertex $v$ with support size $k=|\supp(v)|\ge2$ there are at most $k$ crossing edges altogether, so at most $2(k-1)$. If $k=1$ there is no crossing edge: it would be parallel to the single coordinate axis on which $v$ lies, hence would contain $0$ in its relative interior. An edge belongs to the boundary when $d\ge2$, contradicting properness. Every vertex has nonempty support since $0$ lies in the interior. Summing crossing degrees over all vertices gives
+\[
+ 2E\le 2\sum_{v\in V}(|\supp(v)|-1)=2(C-N).
+\]
+Combining $C-2d\le E\le C-N$ proves $N\le2d$. The cross-polytope $\conv\{\pm e_i:1\le i\le d\}$ is proper LAB with graph complement a perfect matching, hence attains equality.
+\end{proof}
+
+As a consequence, a centrally symmetric $2$-neighborly $d$-polytope other than the cross-polytope cannot be combinatorially equivalent to a \emph{proper} LAB polytope: its graph complement is the antipodal matching, and $N\ge2d$ by spanning; equality implies that its $d$ antipodal pairs form a basis, giving the cross-polytope (up to an invertible linear change). The restriction to proper LAB in this consequence matters, and we take care of the boundary-origin case by using $3$-neighborliness below.
+
+\section{The minimal face of the origin}
+\begin{lemma}\label{lem:complete}
+A proper LAB polytope with complete graph has dimension at most one.
+\end{lemma}
+\begin{proof}
+Suppose its dimension is at least two. For each coordinate, both signs occur among the vertices, and every positive vertex is adjacent to every negative vertex. The crossing graph is a matching by Lemma~\ref{lem:cross}; the two sign classes are therefore singletons. Given a vertex $v$ nonzero in coordinate $i$, its opposite-sign partner is joined to $v$ by a crossing edge parallel to $e_i$ and agrees with it in every other coordinate. Neither can have a nonzero coordinate $j\ne i$, for otherwise there would be two vertices of the same sign in coordinate $j$. Thus all vertices lie on coordinate axes. Now an edge between the two opposite vertices on a coordinate axis contains $0$, contradicting properness in dimension at least two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Let $N>2d$ be the vertex count of $P$. The graph complement of $P$ is precisely its antipodal matching. Every triple of distinct vertices without a matched pair is the vertex set of a triangular face; by extension to such a triple every pair of distinct unmatched vertices is an edge. No proper face contains a matched pair, since their segment contains the interior center. These three properties transfer under any isomorphism of face lattices.
+
+Suppose $Q$ is a full-dimensional LAB polytope combinatorially equivalent to $P$. If $0$ is interior in $Q$, Theorem~\ref{thm:proper} is a contradiction. Otherwise $0$ belongs to the boundary of $Q$ (it belongs to $Q$ by projection onto the zero subspace). Let $I$ be the set of coordinates on which $Q$ has both positive and negative values. Write $J=[d]\setminus I$. All coordinates in $J$ are one-sided and not identically zero by full-dimensionality. Reflect them, if necessary, so $x_j\ge0$ on $Q$ for each $j\in J$. Such reflections preserve LAB. The projection property implies that there is a positive-length segment on both rays of every coordinate axis in $I$, and a positive-length segment on the positive ray of every coordinate axis in $J$. Consequently $J\ne\varnothing$, because segments on both rays of all axes would imply that $0$ is interior.
+
+Consider
+\[
+ F_0=Q\cap\R^I.
+\]
+It is a proper face exposed by $-\sum_{j\in J}e_j$ and is LAB in its span by the coordinate section property~\cite[Lemma 7(i)]{SW}. Its axis segments show that $\dim F_0=|I|=:k$ and $0\in\operatorname{relint}F_0$. It is the minimal face containing $0$. The graph of $F_0$ is complete: no proper face contains a matched pair, and every other pair is an edge in $Q$ and hence in $F_0$ whenever both endpoints lie there. Lemma~\ref{lem:complete} now gives $k\le1$.
+
+Every face of $Q$ containing $F_0$ is the maximizing set of some linear functional with maximum $0$, attained at $0$. Its coefficients vanish on $I$ and are nonpositive on $J$, by the axis segments. Its exposed face is exactly the coordinate section obtained by setting $x_j=0$ at the coordinates of strictly negative coefficient. Conversely every such section is a face. Its dimension equals the number of allowed coordinates, again by the axis segments. Thus there are exactly $d-k$ faces of dimension $k+1$ containing $F_0$.
+
+If $k=0$, the vertex $F_0$ has degree $d$. Its graph degree is $N-2$, since the nonadjacency graph is a perfect matching. This gives $N=d+2\le2d$. If $k=1$, the edge $F_0$ has two distinct endpoints, not matched to each other. Every vertex except these two endpoints and the two distinct matched partners completes the edge to a triangular face under transferred $3$-neighborliness. The $N-4$ resulting triangles are distinct two-faces containing $F_0$, whereas there are exactly $d-1$ such faces. Thus $N\le d+3\le2d$ for $d\ge3$. Both cases contradict $N>2d$.
+\end{proof}
+
+\section{Constructing many combinatorial types}
+We use the existing construction theorem of Barvinok--Lee--Novik~\cite[Theorem 5.2]{BLN}: for $k\ge3$, a $k$-independent family $\mathcal F$ of subsets of $[m]$ gives a centrally symmetric $k$-neighborly polytope with $2|\mathcal F|$ vertices and dimension at most
+\[
+ 2k(m+1)-2m\left\lfloor\frac{k+1}{3}\right\rfloor.
+\]
+Here $k$-independent means that all $2^k$ intersections obtained by choosing each of $k$ distinct sets or its complement are nonempty. For $k=3$ the dimension bound is $4m+6$. We use their exact trigonometric formula (5.1), (5.2), (5.5) and the perturbations in their Theorem 5.2, not a numerically constructed hull or a new general neighborly construction.
+
+\paragraph{An explicit finite input.}
+The accompanying file \texttt{family-m200-r807.txt} specifies $807$ subsets of $[200]$, one binary indicator vector of length $200$ per row. The three accompanying finite C++ controls (one generating the file and two reading it with independently implemented routines) check all $\binom{807}{3}=87{,}267{,}635$ distinct triples and their $698{,}141{,}080$ sign-intersection patterns; the minimum pattern multiplicity is $3$. Thus the file defines a $3$-independent family, and the published formula of Theorem 5.2 supplies a centrally symmetric $3$-neighborly polytope with $1614$ vertices and dimension $D\le4\cdot 200+6=806$. In particular $1614>2D$. Its dimension is at least three, since a pair-free triple spans a proper triangular face (there are many other vertices). Theorem~\ref{thm:all} applies. No claim is made to compute the actual dimension of this example or to minimize the dimension of a counterexample.
+
+\paragraph{Exponential abundance in every large dimension.}
+Fix sufficiently large $d$, and let $m=\lfloor(d-6)/4\rfloor$ and $r=\lfloor 2^{m/100}\rfloor$. Construct an $m$-by-$r$ matrix of independent fair bits, with each column defining a set. For a given triple of distinct columns and a given pattern of three bits, the probability of missing that pattern in all rows is $(7/8)^m$. The union bound gives probability of failure at most
+\[
+ 8\binom r3(7/8)^m\longrightarrow 0,
+\]
+because $3\log 2/100+\log(7/8)<0$. A valid matrix thus exists for every sufficiently large $m$; the lexicographically first valid binary matrix also defines an exact finite construction, without assuming efficient search. The stronger deterministic size guarantee due to prior work already appears in \cite[Remark 5.3]{BLN}.
+
+Apply the published construction to this family, giving a polytope $P$ of actual dimension $D\le4m+6\le d$ with $2r$ vertices. Keep $D$ antipodal pairs forming a spanning basis and any additional $r'-D$ pairs, where $D+1\le r'\le r$. The convex hull of these pairs has dimension $D$ and $2r'$ vertices. All of these vertices remain extreme; all pair-free triples still span triangular faces, by restricting their original exposing functionals. Central symmetry is preserved.
+
+Form the free sum (convex hull of factors in complementary subspaces) of the resulting polytope with $d-D$ independent centrally symmetric segments. This raises the dimension to $d$, preserves central symmetry, and preserves $3$-neighborliness in the centrally symmetric sense. Indeed, any selection of at most three vertices with no matched pair restricts to an exposed proper face of each factor it meets; choose a supporting functional in each used factor with positive maximum and rescale to common maximum $1$, and take the zero functional on unused factors. The linear functional formed from these factor functionals exposes exactly the selected vertices, whose convex hull has the required dimension (the nonzero factor-selected faces are affinely independent within each factor, and their supporting functionals have value $1$). The free sum has exactly
+\[
+ 2r'+2(d-D)>2d
+\]
+vertices, since each factor vertex remains extreme by an exposing functional positive in that factor and zero on the others. By Theorem~\ref{thm:all} it has no LAB realization. Distinct choices of $r'$ have distinct vertex counts, hence distinct combinatorial types. There are $r-D=2^{\Omega(d)}$ such choices for all sufficiently large $d$. Applying the same free-sum argument to our finite input gives one example in every dimension $d\ge806$. This proves Corollary~\ref{cor:many}.
+
+\section{Scope, prior work, and verification}
+The contribution is the sharp graph obstruction and its extension to boundary-origin realizations, followed by application of a known general neighborly construction to Challenge 24. It does not characterize all combinatorially locally anti-blocking polytopes, prove that all non-LAB types are neighborly, or solve Kalai's unrestricted $3^d$ conjecture. Related results on full flags and unconditional lattices (for example Sanyal~\cite{Sanyal26} and Chor~\cite{Chor}) are separate questions. Theorem~\ref{thm:all} explicitly uses $3$-neighborliness for the nonproper case. The finite family check authenticates the input to the published theorem; it is not a substitute for the analytic proof, or a numerical facet computation.
+
+\paragraph{AI contribution and status.}
+Jaime Nistal is the sole human author. Mathematical research and manuscript preparation used Asri (OpenAI GPT-6.2 Astra Ultra) under his direction, with independent AI mathematical checks, independently implemented finite diagnostics, and Codex release preparation. No human peer review or formal proof-assistant verification is claimed. No absolute firstness claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{SW} R. Sanyal and M. Winter, Kalai's $3^d$ conjecture for unconditional and locally anti-blocking polytopes, \emph{Proc. Amer. Math. Soc.} \textbf{153} (2025), 279--290. \href{https://doi.org/10.1090/proc/16909}{doi:10.1090/proc/16909}; \href{https://arxiv.org/abs/2308.02909v3}{arXiv:2308.02909v3} (21 April 2024), Lemma 7, Proposition 8, Section 6.1 Challenge 24.
+\bibitem{BLN} A. Barvinok, S. J. Lee and I. Novik, Explicit constructions of centrally symmetric $k$-neighborly polytopes and large strictly antipodal sets, \href{https://arxiv.org/abs/1203.6867v2}{arXiv:1203.6867v2} (19 April 2012), Section 5, Theorem 5.2 and Remark 5.3.
+\bibitem{Sanyal26} R. Sanyal, Unconditional lattices, \href{https://arxiv.org/abs/2612.45590v1}{arXiv:2612.45590v1} (28 December 2026), Section 1.1.
+\bibitem{Chor} A. Chor, Kalai's flag conjecture for locally anti-blocking polytopes, \href{https://arxiv.org/abs/2507.22284v1}{arXiv:2507.22284v1} (2025).
+\end{thebibliography}
+\end{document}

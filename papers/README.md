@@ -67,10 +67,12 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [Centrally symmetric polytopes with no locally anti-blocking realization](centrally-symmetric-non-lab-polytopes/paper.pdf) · [LaTeX](centrally-symmetric-non-lab-polytopes/paper.tex) · [release and prior work](centrally-symmetric-non-lab-polytopes/README.md)
+
 - [Subgraph complementation to chordal graphs is NP-complete](chordal-subgraph-complementation/paper.pdf) · [LaTeX](chordal-subgraph-complementation/paper.tex) · [release and prior work](chordal-subgraph-complementation/README.md)
 - [A strict integrality-gap improvement for weighted matchoids without projective planes](weighted-matchoid-gap/paper.pdf) · [LaTeX](weighted-matchoid-gap/paper.tex) · [release and prior work](weighted-matchoid-gap/README.md)
 - [The Sharp Asymptotic Constant for the Union of Small Minimal Hitting Sets](minimal-hitting-set-union/paper.pdf) · [LaTeX](minimal-hitting-set-union/paper.tex) · [release and prior work](minimal-hitting-set-union/README.md)
-- [Asymptotically Optimal Unlabeled Compression for Joins of the Pentagon Class](pentagon-join-compression/paper.pdf) · [LaTeX](pentagon-join-compression/paper.tex) · [release and prior work](pentagon-join-compression/README.md)
+- [An Alternative Asymptotic Proof for Unlabeled Compression of Pentagon Joins](pentagon-join-compression/paper.pdf) · [LaTeX](pentagon-join-compression/paper.tex) · [release and prior work](pentagon-join-compression/README.md)
 - [Recognizing Last-In Branch Leaves of Breadth-First Search in Chordal Graphs](bfs-last-in-chordal-leaves/paper.pdf) · [LaTeX](bfs-last-in-chordal-leaves/paper.tex) · [release and prior work](bfs-last-in-chordal-leaves/README.md)
 - [The sharp elegant Bell bound for a prescribed pure two-qubit state](elegant-bell-pure-qubits/paper.pdf) · [LaTeX](elegant-bell-pure-qubits/paper.tex) · [release and prior work](elegant-bell-pure-qubits/README.md)
 - [A common vertex in optimal weighted path packings of P5-free graphs](weighted-p5-path-packings/paper.pdf) · [LaTeX](weighted-p5-path-packings/paper.tex) · [release and prior work](weighted-p5-path-packings/README.md)
@@ -85,7 +87,7 @@ These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries)
 - [Optimal Expected Rates for Monotone Binary Learning](optimal-monotone-binary-learning/paper.pdf) · [LaTeX](optimal-monotone-binary-learning/paper.tex) · [release and prior work](optimal-monotone-binary-learning/README.md)
 - [Hypergraphs of bounded disjointness: the Scott–Wilmer conjectures](scott-wilmer-bounded-disjointness/paper.pdf) · [LaTeX](scott-wilmer-bounded-disjointness/paper.tex) · [release and prior work](scott-wilmer-bounded-disjointness/README.md)
 - [Proof of Kato–Kosuda–Tokushige’s stronger product inequality](kato-kosuda-tokushige-product/paper.pdf) · [LaTeX](kato-kosuda-tokushige-product/paper.tex) · [release and prior work](kato-kosuda-tokushige-product/README.md)
-- [Proof of the Alon–Defant conjecture on irredundance in direct products](alon-defant-irredundance/paper.pdf) · [LaTeX](alon-defant-irredundance/paper.tex) · [release and prior work](alon-defant-irredundance/README.md)
+- [The Alon–Defant equality on irredundance in direct products: an alternative exposition](alon-defant-irredundance/paper.pdf) · [LaTeX](alon-defant-irredundance/paper.tex) · [release and prior work](alon-defant-irredundance/README.md)
 
 - [Ordering the images of arbitrary linear forms on a common integer set](nathanson-ordering-linear-form-images/paper.pdf) · [LaTeX](nathanson-ordering-linear-form-images/paper.tex) · [release and prior work](nathanson-ordering-linear-form-images/README.md).
 - [A hexagonal counterexample to the four-point relative-distance conjecture](langi-lassak-four-point/paper.pdf) · [LaTeX](langi-lassak-four-point/paper.tex) · [release and prior work](langi-lassak-four-point/README.md) · [aiXiv:2612.12713](https://aixiv.online/abs/2612.12713).
@@ -93,7 +95,7 @@ These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries)
 - [Long runs of log-concavity failures in pure O-sequences](pure-o-sequence-type-three/paper.pdf) · [LaTeX](pure-o-sequence-type-three/paper.tex) · [release and prior work](pure-o-sequence-type-three/README.md).
 
 - [Equal pair sums without a translate-doubling predecessor](chen-lev-equal-pair-sums/paper.pdf) · [LaTeX](chen-lev-equal-pair-sums/paper.tex) · [release and prior work](chen-lev-equal-pair-sums/README.md) · [aiXiv:2612.12711](https://aixiv.online/abs/2612.12711).
-- [Density of acyclic roots on trivially perfect graphs](acyclic-root-density/paper.pdf) · [LaTeX](acyclic-root-density/paper.tex) · [release and prior work](acyclic-root-density/README.md).
+- [Density of acyclic roots on trivially perfect graphs: an alternative proof](acyclic-root-density/paper.pdf) · [LaTeX](acyclic-root-density/paper.tex) · [release and prior work](acyclic-root-density/README.md).
 - [The symmetric core of a simplex does not maximize projection-body volume](brannen-symmetric-core/paper.pdf) · [LaTeX](brannen-symmetric-core/paper.tex) · [release and prior work](brannen-symmetric-core/README.md).
 - [The sharp asymptotic constant for vertex-weighted graph burning](vertex-weighted-burning-constant/paper.pdf) · [LaTeX](vertex-weighted-burning-constant/paper.tex) · [release and prior work](vertex-weighted-burning-constant/README.md).
 - [A sharp, unattained volume bound for inscribed cyclic three-polytopes](cyclic-three/README.md) · **[30 December 2026 correction](cyclic-three/README.md):** the six-vertex priority citation is corrected; the paper’s proof and sharp bound stand. [Corrected PDF](https://conjectures.nist.al/papers/cyclic-three/paper.pdf?v=9297d201) · [repository copy](cyclic-three/paper.pdf) · [Corrected LaTeX](cyclic-three/paper.tex) · [first-edition PDF](https://github.com/n1stal/conjecture-lab/blob/d74a811176a2167991eab46828926e6d9fc73bcd/papers/cyclic-three/paper.pdf) · [Horváth–Lángi corrigendum](https://arxiv.org/abs/2612.43501).

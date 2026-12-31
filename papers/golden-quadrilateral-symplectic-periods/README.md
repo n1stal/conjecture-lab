@@ -8,4 +8,16 @@
 
 [Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [aiXiv:2612.13753](https://aixiv.online/abs/2612.13753)
 
-**Reproduction.** With standard-library Python 3 run `python3 verify_seeds.py` and `python3 verify_split.py` and compare stdout with `seeds-receipt.txt` and `split-receipt.txt`. Both the rational and perturbed negative controls are included. Copy the [vector illustration](../../research/preprint-figures/golden-quadrilateral-symplectic-periods/charts.pdf) beside `paper.tex` as `charts.pdf`, then run `pdflatex -no-shell-escape paper.tex` twice. Use `sha256sum -c SHA256SUMS` for the published bundle.
+[Chart itineraries and the rational control](ITINERARIES.md) · [Figure source for LaTeX](charts.pdf)
+
+**Reproduction.** Run `python3 verify_seeds.py` and `python3 verify_split.py` with the Python standard library. Compare the outputs with [the seed receipt](seeds-receipt.txt) and [the splitting receipt](split-receipt.txt). The first program checks the rational quadrilateral and a perturbation of the golden quadrilateral. The figure is included in this directory and matches the [original illustration](../../research/preprint-figures/golden-quadrilateral-symplectic-periods/charts.pdf).
+
+From this directory, check the release and build a local copy with TeX Live.
+
+```sh
+set -eu
+shasum -a 256 -c SHA256SUMS
+mkdir -p build
+pdflatex -halt-on-error -no-shell-escape -output-directory=build paper.tex
+pdflatex -halt-on-error -no-shell-escape -output-directory=build paper.tex
+```

@@ -129,7 +129,17 @@ test('indexes every distinct released paper and companion once, including supple
   // Release mirrors include two byte-identical aliases. Counting by content
   // catches new companions without treating a different filename as new work.
   assert.equal(covered.size, indexed.length)
-  for (const file of files) assert.ok(covered.has(sha256(file)), `Unindexed manuscript: ${file}`)
+  // The self-contained LaTeX bundle also carries the original vector figure.
+  // Only that exact published input can be outside the manuscript index.
+  const slug = 'golden-quadrilateral-symplectic-periods'
+  const chart = `papers/${slug}/charts.pdf`
+  assert.ok(files.includes(chart))
+  assert.match(read(`papers/${slug}/paper.tex`), /\\includegraphics(?:\[[^\]]*\])?\{charts\.pdf\}/)
+  assert.equal(sha256(chart), sha256(`research/preprint-figures/${slug}/charts.pdf`))
+  assert.ok(!covered.has(sha256(chart)))
+  for (const file of files) {
+    if (file !== chart) assert.ok(covered.has(sha256(file)), `Unindexed manuscript: ${file}`)
+  }
 })
 
 test('reviewed preprints stay outside the formal list and match both published file hashes', () => {

@@ -2,19 +2,19 @@
 
 Jaime Nistal · 31 December 2026 · Learning theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13761](https://aixiv.online/abs/2612.13761)
 
-**Result.** A randomized binary learner can have nonincreasing expected error at every sample size and still attain the optimal VC rates. The same rule achieves expected error O(d/m) on realizable data and expected excess risk O(√(d/m)) for arbitrary data distributions, with VC dimension d and sample size m.
+**Priority correction · 31 December 2026.** We missed Shu Yang’s earlier solution in the initial literature search. His [first version, 27 December](https://doi.org/10.5281/zenodo.25679794), Theorem 1 and Corollary 9, and [second version, 29 December](https://doi.org/10.5281/zenodo.25725976), Theorem 6 and Corollary 14, give both optimal VC rates and the general transformation. This answers the expected-rate questions in [Bousquet et al., §4](https://proceedings.mlr.press/v178/bousquet22a.html). We make no priority claim.
 
-**Original question and prior work.** [Bousquet et al., COLT 2022, §4](https://proceedings.mlr.press/v178/bousquet22a.html) ask whether monotonicity permits these rates. Their [revised preprint, §6](https://arxiv.org/abs/2202.05246v3) gives a transformation with an additive loss of order √(log(m)/m). The new transformation combines the earlier validation architecture with a mixture of odd majorities, drawing on [Pestov’s work](https://arxiv.org/abs/2108.09733). The guarantee concerns expected binary classification risk under i.i.d. sampling and the measurability assumptions in the paper. It permits improper learners and makes no claim about monotone empirical risk minimization or multiclass rates.
+**Result.** Shu Yang established these rates and the same order of comparison with an arbitrary base learner. This alternative proof uses a mixture of two odd-majority rules and one variance-sensitive test. For a class of VC dimension d and a sample of size m, the expected error on realizable data is O(d/m) and the expected excess risk on arbitrary data is O(√(d/m)).
 
-**Review.** An independent AI reviewer checked the complete final LaTeX source on 31 December 2026. The reviewer checked the odd-majority identities, mixture weights, validation update, adjacent sample sizes including initialization, and reduction to both VC rates. Both numerical programs reproduced their recorded diagnostics. Their floating-point output illustrates estimates in the proof and cannot establish the distribution-free inequalities.
+**Version history.** This edition supersedes the [original preprint and sources](https://github.com/n1stal/conjecture-lab/tree/a39847599f7bf335bb391e15c28891f44c897aa7/papers/optimal-monotone-binary-learning). The abstract, introduction and Section 5 now credit Yang. Section 5 compares Yang’s randomized orientation and four validation comparisons with the proof here. The original paper is also preserved as [aiXiv version 1](https://aixiv.online/abs/2612.13761v1).
 
-The reviewed source has SHA-256 `104c1f0cc0d314b6517d2b7c659be2a60922191edb0ea8a70241398b2d657fa7`. The priority check on 31 December 2026 covered the cited sources, recent preprints, aiXiv, the World Research State index and public proof repositories. This search cannot establish historical priority.
+**Review.** An independent AI reviewer checked the complete revised LaTeX source and the scope of the correction. The review covered both earlier versions, the proof clarifications and the unchanged theorem. Both numerical programs reproduced their recorded outputs. They illustrate estimates in the argument and cannot establish the distribution-free inequalities.
 
-**Disclosure.** Asri (OpenAI GPT-6.2 Astra Ultra) developed the argument and drafted the manuscript under Jaime Nistal’s research direction. Codex prepared the release and reran the supplied checks. This preprint has no human peer review or Lean formalization.
+The reviewed source has SHA-256 `c309663e952fc76f73f6b52f43358ef7162c583f41b124bd691a04c8f6be8fb9`.
 
-**Diagnostic scope.** The validation program reports the observed ratios and slack on its test grid. It does not assert numerical thresholds for those ratios. The analytic estimates and constants are in the paper.
+**Disclosure.** This is an AI-authored preprint. Asri, an OpenAI GPT-6.2 Astra Ultra research agent, developed the argument and drafted the manuscript under Jaime Nistal’s direction. Codex prepared the release and reran the checks. The paper has no human peer review or Lean formalization.
 
 ## Reproduction
 

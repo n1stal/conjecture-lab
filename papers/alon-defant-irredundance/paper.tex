@@ -9,23 +9,25 @@
 \DeclareMathOperator{\IR}{IR}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\supp}{supp}
-\title{Proof of the Alon--Defant conjecture on irredundance in direct products}
+\title{The Alon--Defant equality on irredundance in direct products: an alternative exposition}
 \author{Jaime Nistal}
 \date{31 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove that the upper irredundance number, upper domination number,
-and independence number of every finite direct product of complete
-multipartite graphs coincide. This establishes Conjecture~1.2 of
-Alon and Defant (2020), including products with arbitrary unequal part
-sizes and the remaining cases of the earlier balanced conjectures.
-A determinant tensor representation yields a strengthened rank bound
-on the social vertices of an irredundant set. We then compress the
-lonely vertices to a coordinatewise downset without decreasing its
-weight or increasing its tensor rank. Extending a corresponding
-complement-free Boolean downset produces an independent set large
-enough to account for the original irredundant set.
+We record an alternative exposition of the known equality of the upper
+irredundance number, upper domination number, and independence number
+of every finite direct product of complete multipartite graphs.
+The full statement, formerly Conjecture~1.2 of Alon and Defant (2020),
+was already proved by Ximing Wang in an AI-assisted public preprint
+released on 8 December 2026 and deposited on Zenodo on 10 December
+2026. Wang's proof uses the same core method as the argument recorded
+here: a determinant tensor orthogonality quotient, rank-nonincreasing
+coordinate compression, and completion of a complement-free Boolean
+downset. The present exposition retains the original argument, with
+some differences in details and the treatment of small factors.
+This corrected edition makes no claim to a new theorem, a new core
+proof method, or priority.
 \end{abstract}
 
 \section{Introduction}
@@ -59,9 +61,13 @@ and independence in the balanced case
 \cite[Conjecture~6.1 of the second preprint version]{B}.
 Alon and Defant \cite[Theorem~1.2]{AD} proved the balanced conjecture
 except for 37 explicitly listed products and, in their Conjecture~1.2,
-removed the balance assumption entirely. We establish the latter.
+removed the balance assumption entirely. Wang \cite{Wang} proved the
+full conjecture for arbitrary part sizes in a public GitHub release
+(v1.0.0, 8 December 2026); the further v1.2.0 release on the same day
+and the 10 December Zenodo deposit preserve that result. The following
+theorem is therefore a known result of Wang, not a new resolution.
 
-\begin{theorem}\label{main}
+\begin{theorem}[Wang \cite{Wang}]\label{main}
 Let \(H_1,\ldots,H_t\) be complete multipartite graphs, with arbitrary
 part sizes. For \(G=H_1\times\cdots\times H_t\),
 \[
@@ -69,10 +75,20 @@ part sizes. For \(G=H_1\times\cdots\times H_t\),
 \]
 \end{theorem}
 
-The proof is self-contained and does not enumerate the 37 exceptions.
-It strengthens the polynomial-method bound of Alon--Defant
-\cite[Theorem~1.3 and Section~2]{AD}, which controls the social portion
-of an irredundant set even for unbalanced factors.
+The exposition below is self-contained and does not enumerate the 37
+exceptions. The central steps are shared with Wang's earlier proof:
+the strengthened orthogonality-quotient bound on the social vertices,
+refining the polynomial-method bound of Alon--Defant
+\cite[Theorem~1.3 and Section~2]{AD}, followed by compression and
+Boolean complement completion. Differences here include an explicit
+rank identity for compressed downsets, an extension that omits a
+specified coordinate, and a degree-counting argument for
+\(K_3\times K_3\) in place of Wang's direct grid case analysis.
+These differences are details of the same proof strategy, not an
+assertion of a stronger result or priority in those details.
+Wang's manuscript also includes a strict replacement result,
+algorithmic conclusions, exact values and (in later versions)
+stability and isoperimetric results, which are not claimed here.
 
 \section{Part tuples and the rank bound}
 If a factor has no vertices the product is empty. If a factor is
@@ -381,16 +397,27 @@ of complementary part tuples. Its independence number is
 This example is consistent with the theorem.
 
 \section*{Contribution and verification}
-The proof was developed using Asri, an OpenAI GPT-6.2 Astra Ultra
+The exposition was developed using Asri, an OpenAI GPT-6.2 Astra Ultra
 assistant, under the author's direction. Independent AI checks
 reviewed the argument and performed exact finite diagnostics,
 including integer tensor-rank tests and independent weighted
 irredundance enumeration. OpenAI Codex assisted with release
-preparation. The theorem rests on the analytic proof, not finite
-testing. No human peer review or formal proof-assistant verification
-is claimed.
+preparation. This corrected edition acknowledges Wang's earlier
+theorem and substantially overlapping proof method, omitted in the
+original edition. The theorem rests on the analytic proof, not
+finite testing. No claim of priority, human peer review or formal
+proof-assistant verification of this edition is made.
 
 \begin{thebibliography}{9}
+\bibitem{Wang}
+X.~Wang,
+\emph{Upper irredundance in products of complete multipartite graphs},
+AI-assisted preprint, public GitHub v1.0.0 and v1.2.0 releases,
+8 December 2026; Zenodo v1.2.0 deposit, 10 December 2026.
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/alon-defant-multipartite-irredundance-v1.0.0}{GitHub v1.0.0};
+\href{https://github.com/vexpaer/justsomepaper/releases/tag/alon-defant-multipartite-irredundance-v1.2.0}{GitHub v1.2.0};
+\href{https://doi.org/10.5281/zenodo.25058482}{doi:10.5281/zenodo.25058482}.
+
 \bibitem{AD}
 N.~Alon and C.~Defant,
 \emph{Isoperimetry, stability, and irredundance in direct products},

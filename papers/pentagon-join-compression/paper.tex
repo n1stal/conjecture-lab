@@ -10,17 +10,22 @@
 \newcommand{\Prb}{\mathbb P}
 \newcommand{\E}{\mathbb E}
 \newcommand{\rot}{\operatorname{rot}}
-\title{Asymptotically Optimal Unlabeled Compression for Joins of the Pentagon Class}
+\title{An Alternative Asymptotic Proof for Unlabeled Compression of Pentagon Joins}
 \author{Jaime Nistal}
-\date{31 December 2026}
+\date{31 December 2026 (priority-corrected edition)}
 \begin{document}
 \maketitle
 \begin{abstract}
 P\'alv\"olgyi and Tardos conjectured that the minimum size of an
 unlabeled compression scheme for the $n$-fold join of their
 five-point class $C_5$, divided by $n$, has a limit strictly
-larger than two. We disprove this conjecture: for all sufficiently
-large $n$,
+larger than two. This conjecture was already refuted by drewstone
+(12 October 2026), whose two-copy size-four scheme gives the bound
+$2n+(n\bmod 2)$, and by nayun (nerimoz, 14 December 2026), whose
+direct scheme gives $2n+1$. Peng and Wu (24 December 2026) further
+give exact size $2n$ for every $n\geq48$. We withdraw any priority
+claim and retain here an alternative proof of the weaker bound:
+for all sufficiently large $n$,
 \[
  2n\leq \UCS(C_5^{*n})
  \leq2n+\lceil32000000\log n\rceil+2,
@@ -76,7 +81,32 @@ whether the limit of $\UCS(C_5^{*n})/n$ exists and is strictly
 larger than two~\cite[Section~3, Conjecture~10]{PT}.
 The existence of a limit already follows by subadditivity
 and Fekete's lemma, because schemes on disjoint domains can
-be concatenated. Its value is the issue here.
+be concatenated. Its value was the issue in the conjecture.
+
+\paragraph{Priority correction.}
+The conjecture had been settled before the present manuscript.
+The public, commit-pinned account of drewstone~\cite{stone},
+dated 12 October 2026, gives a size-four decoder for two copies,
+with a reported Lean verification. Pairwise concatenation and
+the single-copy size-three scheme give
+$2n\leq\UCS(C_5^{*n})\leq2n+(n\bmod 2)$ for every positive $n$;
+in particular all even powers are exact. Here the two-copy lower
+bound follows from the same shattering argument used below.
+Subsequently, nayun (nerimoz)~\cite[Theorem~1]{nayun}, dated
+14 December 2026, gives a direct deterministic scheme of size
+$2n+1$ for every positive $n$, with a reported Lean formalization.
+Peng and Wu~\cite[Result~B, Section~3]{pengwu}, issued 24 December
+2026, give the stronger exact bound $\UCS(C_5^{*n})=2n$ for
+every $n\geq48$ (also for mixtures with their six-point design).
+Their statement uses a complementary labeling convention,
+which does not change unlabeled compression size: complement
+the decoder's predictions, keeping the transmitted subsets
+unchanged.
+
+The proof below was developed separately and is retained as an
+alternative argument, not as a new resolution of Conjecture~10.
+The earlier bounds are strictly stronger than its logarithmic
+overhead. We claim neither priority nor improvement.
 
 \begin{theorem}\label{main}
 For every sufficiently large integer $n$,
@@ -89,9 +119,11 @@ In particular $\UCS(C_5^{*n})=2n+O(\log n)$, and
 \]
 \end{theorem}
 
-Thus the strict inequality in Conjecture~10 is false.
+The theorem recovers the limit already established in the
+earlier work and does not improve the prior upper bounds.
 We do not settle universal compression conjectures for
-arbitrary classes, nor the exact finite value for each $n$.
+arbitrary classes, nor determine any additional exact finite
+values.
 The present result uses unlabeled compression without side
 information, and does not require properness or stability.
 
@@ -367,9 +399,10 @@ as claimed.
 \end{proof}
 
 This reserve argument uses the geometric triple-encoding idea
-from the small-join schemes in~\cite[Section~3]{PT}, now in
-a rule that works for an arbitrary number of blocks with
-an overhead controlled by the smaller triple count.
+from the small-join schemes in~\cite[Section~3]{PT}. The same
+geometric distinction is used in the earlier all-power scheme
+of nayun (nerimoz)~\cite[Sections~2--3]{nayun}. In the rule above,
+the overhead is controlled by the smaller triple count.
 
 \section{One decoder for all remaining samples}
 
@@ -523,11 +556,29 @@ labelings on that support. All these messages must be subsets
 of the support. A size bound strictly less than $2n$
 allows fewer than $2^{2n}$ such subsets, impossible.
 Hence $\UCS(C_5^{*n})\geq2n$. Together with the upper bound,
-this proves Theorem~\ref{main} and refutes the asserted strict
-inequality of~\cite[Conjecture~10]{PT}.
-For small $n$ the elementary independent-block compression
-of size $3n$ suffices; our assertion is asymptotic and the
-constant in the logarithmic overhead is deliberately crude.
+this proves Theorem~\ref{main}, recovering the already known
+negation of~\cite[Conjecture~10]{PT}.
+The earlier constructions give strictly stronger bounds for
+finite $n$; the constant in this alternative proof's logarithmic
+overhead is deliberately crude.
+
+\paragraph{Comparison of constructions.}
+The commit-pinned drewstone account~\cite{stone} describes a
+386-entry decoder table on two copies of the class with all
+30,976 partial samples covered, followed by concatenation.
+The pinned source of nayun (nerimoz)~\cite[Sections~2--3]{nayun}
+uses the two types of homogeneous triples as markers and, when
+needed, an oriented local code announced by a four-point
+message. The source of Peng and Wu~\cite[Section~3]{pengwu}
+uses cyclic groups of sparse blocks with a choice of readings,
+and a separate probabilistic table for dense groups; it works
+on the six-point design and descends by restriction to pentagons.
+Our argument uses a different local decoder distribution,
+product weights and a reserve for samples with few homogeneous
+triples. These descriptions are not claims of a new bound,
+superiority or novelty of any particular ingredient. We have
+consulted the public sources cited, but do not claim independent
+formal verification of their complete proofs.
 
 \paragraph{Scope.}
 The proof applies to the exact ten-word pentagon class and
@@ -559,5 +610,28 @@ Discrete Applied Mathematics \textbf{276} (2020), 102--107.
 Revised manuscript
 \href{https://arxiv.org/abs/1811.12471v2}{arXiv:1811.12471v2},
 14 October 2021.
+
+\bibitem{stone}
+drewstone (Drew Stone),
+\emph{A size-4 compression scheme refuting P\'alv\"olgyi--Tardos Conjecture 10}.
+Public research account, GitHub commit
+\texttt{e055a88c448364756a1415cb2533f0d5ce579e7b},
+12 October 2026.
+\href{https://github.com/drewstone/drewstone.github.io/blob/e055a88c448364756a1415cb2533f0d5ce579e7b/src/content/research/ucs-join.mdx}{Commit-pinned source}.
+
+\bibitem{nayun}
+nayun (nerimoz),
+\emph{The Limit Is Exactly Two --- A Lean-Verified Disproof of the
+P\'alv\"olgyi--Tardos Conjecture on Warmuth's Pentagon}.
+Zenodo, version 0.1.0, 14 December 2026.
+\href{https://doi.org/10.5281/zenodo.25175825}{doi:10.5281/zenodo.25175825}.
+\href{https://github.com/NerimoZ/warmuth-pentagon-conjecture/blob/9357df1f3cebea41fa47226d93f64cd32746d747/paper/PentagonCode.tex}{Commit-pinned manuscript source}.
+
+\bibitem{pengwu}
+Q. Peng and P. Wu,
+\emph{Exact Unlabeled Sample Compression of Joins and Linear Excess over VC Dimension}.
+Zenodo, version 1.0.0, issued 24 December 2026.
+\href{https://doi.org/10.5281/zenodo.25571076}{doi:10.5281/zenodo.25571076}.
+\href{https://github.com/zxcipo753/unlabeled-sample-compression-joins-and-linear-excess/blob/v1.0.0/main.tex}{Version-tagged manuscript source}.
 \end{thebibliography}
 \end{document}
