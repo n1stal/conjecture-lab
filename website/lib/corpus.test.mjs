@@ -134,6 +134,7 @@ test('indexes every distinct released paper and companion once, including supple
 
 test('reviewed preprints stay outside the formal list and match both published file hashes', () => {
   const preprints = entries.filter(e => e.track === 'preprint')
+  const identifiers = new Map()
   assert.equal(preprints.length, counts.preprints)
   const overrides = 'website/data/preprints.json'
   if (existsSync(new URL(overrides, root))) {
@@ -143,6 +144,11 @@ test('reviewed preprints stay outside the formal list and match both published f
     }
   }
   for (const e of preprints) {
+    if (e.links.aixiv) {
+      const id = e.links.aixiv.replace(/v\d+$/, '')
+      assert.ok(!identifiers.has(id), `Duplicate aiXiv record for ${identifiers.get(id)} and ${e.id}: ${id}`)
+      identifiers.set(id, e.id)
+    }
     const dir = `papers/${e.id}/`
     const notes = read(`${dir}README.md`)
     const manifest = (notes + (existsSync(new URL(`${dir}SHA256SUMS`, root)) ? read(`${dir}SHA256SUMS`) : '')).toLowerCase()
@@ -158,6 +164,25 @@ test('reviewed preprints stay outside the formal list and match both published f
     assert.equal(e.theorems.length, 0)
     assert.ok(e.links.tex.includes(e.commit))
   }
+})
+
+test('links verification files in subdirectories to the released commit', () => {
+  const paper = byId.get('perfect-graph-sandwich')
+  assert.equal(paper.links.check, `https://github.com/n1stal/conjecture-lab/tree/${paper.commit}/papers/${paper.id}`)
+})
+
+test('an earlier aiXiv citation cannot become the release or replace its identifier', () => {
+  const fixture = paperFixture('perfect-graph-sandwich')
+  const earlier = 'https://aixiv.online/abs/2612.03491'
+  const record = 'https://aixiv.online/abs/2612.13748'
+  const notes = fixture.notes.replace(/\[aiXiv:[^\]]+\]\([^)]+\)/g, '') + `\n\n[Earlier work](${earlier})`
+  const readWith = label => readPreprint({ ...fixture, notes: notes + label })
+  assert.equal(readWith('').aixiv, null)
+  const paper = readWith(` · [aiXiv:2612.13748](${record})`)
+  assert.equal(paper.aixiv, record)
+  assert.ok(paper.sources.some(s => s.url === earlier))
+  assert.throws(() => readWith(` · [aiXiv:2612.13748](${earlier})`), /Conflicting aiXiv record/)
+  assert.throws(() => readWith(` · [aiXiv preprint](${record}) · [aiXiv preprint](${earlier})`), /Conflicting aiXiv record/)
 })
 
 function paperFixture(id = 'symplectic-hexhouse-octagon') {

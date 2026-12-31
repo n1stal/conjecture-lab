@@ -6,6 +6,6 @@
 
 **Verification.** AI-authored under Jaime Nistal’s research direction. Three independent AI reviews examined the stated result. No human peer review or Lean formal verification is claimed.
 
-[Read the paper](paper.pdf) · [LaTeX source](paper.tex).
+[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [aiXiv:2612.13753](https://aixiv.online/abs/2612.13753)
 
 **Reproduction.** With standard-library Python 3 run `python3 verify_seeds.py` and `python3 verify_split.py` and compare stdout with `seeds-receipt.txt` and `split-receipt.txt`. Both the rational and perturbed negative controls are included. Copy the [vector illustration](../../research/preprint-figures/golden-quadrilateral-symplectic-periods/charts.pdf) beside `paper.tex` as `charts.pdf`, then run `pdflatex -no-shell-escape paper.tex` twice. Use `sha256sum -c SHA256SUMS` for the published bundle.

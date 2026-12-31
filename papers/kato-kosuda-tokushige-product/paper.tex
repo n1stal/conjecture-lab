@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Proof of Kato--Kosuda--Tokushige's stronger product inequality}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture~2 of Kato, Kosuda and Tokushige (2021), a symmetric polynomial inequality for every integer \(r\geq3\) and every nonnegative real \(r\)-tuple, with equality precisely at constant tuples. Shimizu and Tokushige recently proved the weaker Conjecture~1 on the open unit cube and left Conjecture~2 open. We extend their logarithmic grouping method to the full positive domain using a one-crossing property of two finite geometric polynomials. A strict derivative at product one and a separate boundary argument establish the equality characterization on the entire nonnegative domain.
+\end{abstract}
+
+\section{Statement and reduction}
+Let \(r\geq3\) be an integer and let \(a_1,\ldots,a_r\geq0\).
+Write
+\[
+ A=\prod_{i=1}^r a_i,\qquad
+ s_i=\sum_{j=1}^{r-1}a_i^j,\qquad
+ e_k=e_k(s_1,\ldots,s_r),\qquad f_j=\sum_{k=0}^j e_k,
+\]
+where \(e_k\) is the elementary symmetric polynomial and \(e_0=1\).
+Set
+\[
+ F=\sum_{h=0}^{r-2}A^h f_{r-2-h},\qquad
+ G=\prod_{i=1}^r\left(\sum_{j=0}^{r-2}a_i^j\right).
+\]
+Here the zeroth power in each polynomial is interpreted as \(1\), including at zero.
+
+\begin{theorem}
+For every such tuple, \(F\geq G\), with equality if and only if
+\(a_1=\cdots=a_r\).
+\end{theorem}
+
+This is exactly Conjecture~2 in Kato--Kosuda--Tokushige \cite[Conjecture~2]{KKT}. The original work verified the conjecture up to \(r=11\) using a majorization and network-flow method. Shimizu--Tokushige \cite[Theorem~1]{ST} subsequently proved Conjecture~1 for all \(r\), namely the product inequality
+\[
+ \prod_{i=1}^r(a_i+\cdots+a_i^r)
+ \ \geq\ \prod_{i=1}^r(a_i+\cdots+a_i^{r-1}+A)
+ \qquad(0<a_i<1).
+\]
+Their introduction explicitly identifies the stronger Conjecture~2 as open. Their Theorem~3 concerns a further real-exponent generalization on the open unit cube; we do not claim a full-domain result for that real-exponent generalization.
+
+Write \(P(x)=\sum_{j=0}^{r-1}x^j\) and \(g(x)=\sum_{j=0}^{r-2}x^j\).
+The factorization in \cite[Section~2, equations (5)--(8)]{KKT} is
+\begin{equation}\label{factor}
+ \Delta:=A\prod_i P(a_i)-\prod_i(s_i+A)=A(1-A)(F-G).
+\end{equation}
+Indeed, expanding the products on the left gives
+\(\sum_{k=0}^r(A-A^{r-k})e_k\). For \(k\leq r-2\) the coefficient is
+\(A(1-A)\sum_{h=0}^{r-2-k}A^h\), for \(k=r-1\) it is zero, and the final term is
+\(-(1-A)e_r=-A(1-A)G\).
+
+For positive \(a_i\), write \(\gamma=A^{1/r}\) and \(a_i=\gamma e^{u_i}\), so
+\(\sum_i u_i=0\). Following \cite[Section~2]{ST}, define
+\[
+ \phi_\gamma(u)=\log\frac{P(\gamma e^u)+\gamma^r-1}
+                              {\gamma P(\gamma e^u)}
+ \qquad(u\in\mathbb R).
+\]
+The ratio is positive, and \(\phi_\gamma(0)=0\), since
+\(P(\gamma)+\gamma^r-1=\gamma P(\gamma)\). We have
+\begin{equation}\label{exp}
+ \Delta=A\prod_iP(a_i)
+       \left(1-\exp\left(\sum_i\phi_\gamma(u_i)\right)\right).
+\end{equation}
+We will determine the strict sign of this logarithmic sum on each side of
+\(\gamma=1\), then handle product one and zero coordinates separately.
+
+\section{Curvature on the positive half-line}
+The following extends the curvature calculation of \cite[Lemma~1]{ST} from its original domain, with \(r\) an integer.
+
+\begin{lemma}\label{curvature}
+The function \(\phi_\gamma\) is strictly concave on \([0,\infty)\) for
+\(0<\gamma<1\), and strictly convex there for \(\gamma>1\).
+\end{lemma}
+\begin{proof}
+Put \(x=\gamma e^u\), \(H(u)=\log P(x)\) and \(c=1-\gamma^r\). Primes
+denote derivatives in \(u\). For \(x\ne1\),
+\[
+ H'=\frac{x}{1-x}-\frac{rx^r}{1-x^r},\qquad
+ H''=\frac{x}{(1-x)^2}-\frac{r^2x^r}{(1-x^r)^2}.
+\]
+Direct simplification gives
+\[
+ (H')^2-xH''=
+ \frac{rx^{r+1}}{(1-x^r)^2}\bigl(r(1+x^{r-1})-2P(x)\bigr)>0.
+\]
+To see the strict inequality on either side of one, use the trapezoid
+bound for the strictly convex function \(t^{r-1}\) on the interval with
+endpoints \(x,1\): \(P(x)/r\) is its integral average, which is strictly
+less than \((1+x^{r-1})/2\). At \(x=1\), the logarithmic derivatives
+are the mean and variance of the uniform distribution on
+\(\{0,\ldots,r-1\}\), namely \((r-1)/2\) and \((r^2-1)/12\).
+Thus the difference is \((r-1)(r-2)/6>0\) at one as well.
+
+Differentiating \(\phi_\gamma=\log(P(x)-c)-\log P(x)-\log\gamma\) gives
+\[
+ \phi_\gamma''=
+ \frac{c}{(P(x)-c)^2}
+ \left((P(x)-c)H''-P(x)(H')^2\right).
+\]
+Since \(P(x)-c>0\), the expression in parentheses is strictly less than
+\[
+ \left(\frac{P(x)-c}{x}-P(x)\right)(H')^2
+   =\frac{\gamma^r-x^r}{x}(H')^2\leq0
+ \qquad(u\geq0),
+\]
+using \((1-x)P(x)=1-x^r\). The sign of \(c\) proves the lemma.
+\end{proof}
+
+\section{A one-crossing lemma}
+\begin{lemma}\label{crossing}
+Let \(b>1\), and let \(L\geq2\) and \(1\leq m\leq L\) be integers. For
+\(x>0\) define
+\[
+ U(x)=\frac{\sum_{j=1}^L b^{(m+1)j}x^{j-1}}
+                 {\sum_{j=1}^L x^{j-1}},\qquad
+ K(x)=\frac{\sum_{i=1}^m b^{(L+1)i}x^{i-1}}
+                 {\sum_{i=1}^m x^{i-1}}.
+\]
+If \(m=L\), then \(U=K\). If \(m<L\), then \(U-K\) is zero at
+\(x_0=1/b\), strictly negative for \(x<x_0\), strictly positive for
+\(x>x_0\), and \((U-K)'(x_0)>0\).
+Moreover, \(K\) is constant for \(m=1\) and \(K'(x)>0\) for \(m\geq2\).
+\end{lemma}
+\begin{proof}
+The assertion for \(m=L\) is immediate. Suppose \(m<L\). Clearing positive
+denominators yields the polynomial
+\[
+ D(x)=\sum_{j=1}^L\sum_{i=1}^m
+          (b^{(m+1)j}-b^{(L+1)i})x^{i+j-2}.
+\]
+Consider its coefficient of \(x^{s-2}\), for \(2\leq s\leq L+m\).
+For \(s\leq m+1\), the indices \(i\) and \(j\) each run from \(1\) to \(s-1\).
+The coefficient is negative, since \(m+1<L+1\).
+For \(m+1\leq s\leq L+1\), the indices are \(i=1,\ldots,m\) and
+\(j=s-m,\ldots,s-1\). The positive sum increases strictly with \(s\)
+and the negative sum is unchanged. For \(L+1\leq s\leq L+m\),
+the two index lists are \(j=s-m,\ldots,L\) and \(i=s-L,\ldots,m\).
+Pair their terms in increasing order. The differences of paired
+exponents are affine in the index, with endpoint differences
+\[
+ (L-m)(L+m+1-s)>0,\qquad L-m>0.
+\]
+Hence all paired differences, and thus the coefficient, are positive
+in this last range. Disregarding zero coefficients, there is exactly
+one transition from negative to positive.
+
+Geometric summation at \(x_0=1/b\) gives
+\[
+ U(x_0)=K(x_0)=
+ \frac{b^{m+L}(b^{mL}-1)(b-1)}{(b^m-1)(b^L-1)}.
+\]
+Choose a real \(d\) strictly between the last negative and first positive
+coefficient indices of \(D\). Each nonzero term of the derivative
+of \(x^{-d}D(x)\) is positive for \(x>0\), because the coefficient
+and the exponent after subtraction of \(d\) have the same sign.
+Consequently \(x^{-d}D(x)\) increases strictly, vanishes at \(x_0\),
+and has positive derivative there. The same sign and strict derivative
+conclusions follow for \(U-K\), by the positive denominators.
+
+Finally \(K\) is a weighted average of \(b^{(L+1)i}\) with weights
+proportional to \(x^{i-1}\). Its derivative multiplied by \(x\) is the
+covariance of \(i-1\) and \(b^{(L+1)i}\) under these weights. The
+covariance equals half the sum over ordered pairs of their product
+of differences times the corresponding product of weights. It is
+strictly positive for \(m\geq2\), and zero for \(m=1\).
+\end{proof}
+
+\section{Two-block comparison on the full positive domain}
+The setup of this lemma follows the proof of Lemma~2 in \cite{ST}.
+The new comparison uses Lemma~\ref{crossing} rather than the
+unit-cube estimate there.
+
+\begin{lemma}\label{twoblock}
+For \(u>0\) and integer \(1\leq m\leq r-1\), let
+\(T(\gamma)=m\phi_\gamma(u)+\phi_\gamma(-mu)\).
+Then \(T(\gamma)<0\) for \(0<\gamma<1\), \(T(\gamma)>0\) for
+\(\gamma>1\), and \(T(1)=0\), \(T'(1)>0\).
+\end{lemma}
+\begin{proof}
+Put \(b=e^u\), \(L=r-1\), \(x=(\gamma b)^{-1}\), \(\lambda=b^{-r}\), and
+\[
+ p=\sum_{j=1}^L x^j,\qquad
+ q=\sum_{j=1}^L(b^{m+1}x)^j,\qquad
+ \theta=\frac{p+\lambda}{p+1}.
+\]
+All are positive, with \(\lambda<\theta<1\). The identity
+\[
+ \theta-x=\frac{\lambda-x^r}{1+p}
+\]
+shows that \(\theta<x\) for \(x>x_0=1/b\), and \(\theta>x\) for
+\(x<x_0\), with equality at \(x_0\).
+Use \(U,K\) from Lemma~\ref{crossing}, and let
+\(B(x)=q/p-K(\theta)=U(x)-K(\theta)\).
+For \(m<L\) its strict sign is that of \(x-x_0\), using the
+one-crossing lemma and monotonicity of \(K\). For \(m=L\) the
+same strict sign follows from \(U=K\) and \(K'>0\), since \(L\geq2\).
+Also \(B(x_0)=0\), and
+\[
+ B'(x_0)=(U-K)'(x_0)+K'(x_0)(1-\theta'(x_0))>0.
+\]
+Indeed \(1-\theta'(x_0)=rx_0^{r-1}/(1+p(x_0))>0\); at least one of the
+two terms is strictly positive, including the case \(m=1\).
+
+For \(y>0\), let \(R(y)=\sum_{j=1}^{L}y^{-j}\). Then
+\(P(y)=y^{r-1}(1+R(y))\) and \(P(y)-1=y^r R(y)\).
+Substituting \(y=\gamma b,\gamma b^{-m}\), respectively, gives
+\[
+ e^{\phi_\gamma(u)}=b\theta,\qquad
+ e^{\phi_\gamma(-mu)}=b^{-m}\frac{q+\lambda^{-m}}{q+1}.
+\]
+Thus
+\[
+ E:=e^{T(\gamma)}-1
+   =\frac{\theta^m(q+\lambda^{-m})-(q+1)}{q+1}.
+\]
+Because \(\theta-\lambda=p(1-\theta)\), finite geometric sums give
+\[
+ \frac{\lambda^{-m}\theta^m-1}{p(1-\theta^m)}
+ =\frac{\sum_{i=1}^m \theta^{i-1}\lambda^{-i}}
+        {\sum_{i=1}^m\theta^{i-1}}=K(\theta).
+\]
+Therefore
+\[
+ E=-\frac{p(1-\theta^m)}{q+1}B(x).
+\]
+The prefactor following the minus sign is strictly positive and smooth.
+Since \(x=(\gamma b)^{-1}\), this proves the required strict signs.
+At \(\gamma=1\) we have \(x=x_0\) and \(B=0\). Differentiating at
+this point, \(dx/d\gamma=-1/b<0\) and \(B'(x_0)>0\), so
+\(dE/d\gamma>0\). Since \(T=\log(1+E)\) and \(E=0\) at one, the
+assertion about the derivative follows.
+\end{proof}
+
+\section{Combining the comparisons}
+Assume all \(a_i>0\), and first suppose the \(u_i\) are not all zero.
+Omit zeros, and reindex the remaining terms as
+\(v_1,\ldots,v_k,-w_1,\ldots,-w_l\), where \(v_i,w_j>0\).
+Write \(S=\sum_i v_i=\sum_j w_j>0\); in particular \(1\leq k\leq r-1\).
+
+We use the grouping argument of \cite[Section~2]{ST}. For a concave
+function \(\phi\) on the nonnegative half-line with \(\phi(0)=0\),
+concavity on the segment from zero to \(x+y\) gives
+\(\phi(x)+\phi(y)\geq\phi(x+y)\) whenever \(x,y\geq0\).
+For \(0<\gamma<1\), Lemma~\ref{curvature} and Jensen's inequality yield
+\[
+ \sum_{i=1}^k\phi_\gamma(v_i)
+ \leq\sum_{j=1}^l\sum_{i=1}^k\phi_\gamma(v_iw_j/S)
+ \leq\sum_{j=1}^l k\phi_\gamma(w_j/k).
+\]
+Consequently
+\begin{equation}\label{group}
+ \sum_{i=1}^r\phi_\gamma(u_i)
+ \leq\sum_{j=1}^l
+         \bigl(k\phi_\gamma(w_j/k)+\phi_\gamma(-w_j)\bigr)<0
+ \qquad(0<\gamma<1).
+\end{equation}
+The strict inequality follows from Lemma~\ref{twoblock}. For
+\(\gamma>1\), convexity reverses the two grouping inequalities,
+and the two-block comparison likewise reverses the final strict
+inequality, so the sum is positive. All arguments of the
+concavity or convexity inequalities are nonnegative, with no upper
+restriction.
+
+Equations \eqref{factor} and \eqref{exp} now give \(F>G\) when the positive
+tuple is nonconstant and \(A\ne1\). If the tuple is constant, \(u_i=0\)
+for every \(i\), and these identities give equality for \(A\ne1\).
+
+\section{Product one and the boundary}
+Suppose \(A=1\) and all coordinates are positive. If the tuple is
+nonconstant, keep the \(u_i=\log a_i\) fixed and vary \(\gamma>1\)
+in the reversed grouping inequality \eqref{group}. Both sides
+are identically zero at \(\gamma=1\). Divide by \(\gamma-1\) and
+let \(\gamma\) decrease to one. The derivative of each term on the
+right is positive by Lemma~\ref{twoblock}. Hence
+\[
+ \left.\sum_i\partial_\gamma\phi_\gamma(u_i)\right|_{\gamma=1}>0.
+\]
+Differentiating the definition of \(\phi_\gamma\) at \(\gamma=1\) gives
+\(\partial_\gamma\phi_\gamma(u)|_{\gamma=1}=r/P(e^u)-1\):
+the derivatives through \(P\) cancel. It follows that
+\(\sum_i1/P(a_i)>1\). At \(A=1\), direct expansion gives
+\[
+ F-G=\sum_{k=0}^r(r-1-k)e_k
+ =\prod_iP(a_i)\left(\sum_i\frac1{P(a_i)}-1\right).
+\]
+Indeed \(F\) contains \(r-1-k\) copies of \(e_k\) for \(k\leq r-2\),
+and \(G=e_r\); the displayed product expansion follows by grouping
+the monomials by their support size. This proves strict positivity.
+For the constant tuple with \(A=1\), all coordinates equal one,
+so \(\sum_i1/P(1)=1\) and equality holds.
+
+Finally, suppose at least one coordinate is zero, so \(A=0\).
+If at most \(r-2\) coordinates are positive, all nonzero elementary
+symmetric terms occur in \(F=f_{r-2}\). Then
+\(F=\prod_i P(a_i)\) and \(G=\prod_i g(a_i)\).
+Since \(P(x)-g(x)=x^{r-1}\), strict inequality holds if at least
+one coordinate is positive, and both products equal one at the all-zero tuple.
+
+There remains the case of exactly one zero coordinate. Set \(m=r-1\)
+and write the \(m\) positive coordinates as \(x_1,\ldots,x_m\).
+For integer \(j\geq1\) denote \(P_j(x)=\sum_{h=0}^{j-1}x^h\).
+Here \(F=\prod_iP_{m+1}(x_i)-\prod_i x_iP_m(x_i)\), with products
+over the \(m\) positive coordinates. Since \(G=\prod_i P_m(x_i)>0\),
+\[
+ \frac FG=\prod_{i=1}^m\frac{P_{m+1}(x_i)}{P_m(x_i)}-\prod_{i=1}^m x_i.
+\]
+For \(0<x\leq1\), \(P_m(x)\leq m\), so
+\[
+ \left(\frac{P_{m+1}(x)}{P_m(x)}\right)^m
+ \geq (1+x^m/m)^m>1+x^m
+ \qquad(m\geq2).
+\]
+For \(x>1\) the same strict inequality follows using
+\(P_{m+1}(x)/P_m(x)=xP_{m+1}(1/x)/P_m(1/x)\).
+Generalized H\"older's inequality now yields
+\[
+ \prod_i\frac{P_{m+1}(x_i)}{P_m(x_i)}
+ >\prod_i(1+x_i^m)^{1/m}
+ \geq 1+\prod_i x_i.
+\]
+This proves \(F/G>1\) in the remaining boundary case, completing
+the proof of Theorem~1.
+
+\section*{Contribution and verification}
+The analytic proof was developed using Asri, an OpenAI GPT-6.2 Astra
+Ultra assistant, under the author's direction. Independent AI checks
+reviewed the mathematical argument and performed exact rational
+diagnostics; OpenAI Codex assisted with release preparation. The
+argument is a mathematical proof rather than an inference from
+finite testing. No human peer review or formal proof-assistant
+verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{KKT}
+M.~Kato, M.~Kosuda and N.~Tokushige,
+\emph{Extending Muirhead's inequality},
+Graphs and Combinatorics \textbf{37} (2021), 1923--1941.
+\href{https://doi.org/10.1007/s00373-021-02356-z}{doi:10.1007/s00373-021-02356-z}.
+Author's final manuscript at
+\url{https://n-tokushige.github.io/x/MI_final.pdf}.
+
+\bibitem{ST}
+T.~Shimizu and N.~Tokushige,
+\emph{A product inequality and its application to cross-intersecting families},
+\href{https://arxiv.org/abs/2609.33187v1}{arXiv:2609.33187v1},
+27 September 2026.
+\end{thebibliography}
+\end{document}

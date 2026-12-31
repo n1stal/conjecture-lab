@@ -1,0 +1,573 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\rk}{rank}
+\title{Hypergraphs of bounded disjointness: the Scott--Wilmer conjectures}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(\F\) be a finite simple \(k\)-uniform hypergraph in which each edge is disjoint from at most \(s\) other edges. For fixed \(k\geq 3\) and sufficiently large \(s\), we prove that if every edge is disjoint from at least one other edge, then
+\[
+ |\F|\leq (s+1)\binom{2k-2}{k-1}.
+\]
+More generally, if no edge contains a transversal of size \(k-1\), then
+\[
+ |\F|\leq (s+1)\binom{2k-2}{k-1}+\binom{2k-2}{k}.
+\]
+We characterize equality in both bounds, answering Conjecture~5.1 and the sufficiently-large-\(s\) part of Problem~5.2 of Scott and Wilmer (2014), including their proposed weaker local transversal hypothesis. The proof follows their sunflower and stability framework. The additional ingredient is a two-phase set-pair argument that eliminates isolated sunflower cores: simultaneous orthogonality of both sides of the first-phase pairs to the isolated-core span yields an isotropic quotient in exterior degree \(k-1\).
+\end{abstract}
+
+\section{Introduction and statement}
+
+All families of sets under consideration are finite. A hypergraph is simple if its edges are distinct, and \(k\)-uniform if every edge has size \(k\). For an edge \(E\in\F\), let
+\[
+ \delta_{\F}(E)=|\{F\in\F:F\cap E=\varnothing\}|.
+\]
+We call \(\F\) \([a,b]\)-almost intersecting if
+\(a\leq\delta_{\F}(E)\leq b\) for every \(E\in\F\).
+A transversal of \(\F\) is a set meeting every edge.
+
+Gerbner, Lemons, Palmer, Patk\'os and Sz\'ecsi \cite{GLPPS}
+initiated this extremal question for families with prescribed disjoint
+degrees. Scott and Wilmer \cite{SW14}, Theorem~3.1, proved that for
+fixed \(k>2\), sufficiently large \(s\), and a lower disjoint-degree
+bound \(R=R(k)\), the maximum size of a \([R,s]\)-almost intersecting
+\(k\)-uniform hypergraph is
+\((s+1)\binom{2k-2}{k-1}\), with an exact description of the
+extremal families. In particular, this settled the original
+exactly-\(s\) conjecture. In \cite[Conjecture~5.1, p.~383]{SW14}
+they asked whether the lower bound \(R\) could be replaced by \(1\).
+In \cite[Problem~5.2, p.~383]{SW14} they asked for the extremal
+\([0,s]\)-almost intersecting families with no \((k-1)\)-element
+transversal. They proposed an eventual formula for the maximum and
+further conjectured that the same formula holds under the weaker
+condition that no edge contains such a transversal. The cases
+\(k=2,3\) are covered by \cite[Section~4]{SW14}.
+
+To describe the extremal families, put \(r=k-1\) and let \(Z\) be a
+set of size \(2r\). For each \(r\)-subset \(X\) of \(Z\), choose a
+set \(P_X\) of \(s+1\) elements outside \(Z\), with
+\[
+ P_X=P_{Z\setminus X}.
+\]
+Different complementary pairs may use overlapping or different
+outside sets. Write
+\[
+ \M_P=\{X\cup\{x\}:X\in\textstyle\binom Zr,\ x\in P_X\},
+\]
+the family denoted by \(\M_f\) in \cite[(3.1)]{SW14}. As usual,
+\(\binom Zr\) denotes the family of \(r\)-subsets of \(Z\).
+
+\begin{theorem}\label{thm:main}
+For every integer \(k\geq3\), there exists an integer \(s_0(k)\)
+such that the following holds for every integer \(s\geq s_0(k)\).
+Let \(\F\) be a finite simple \(k\)-uniform hypergraph, with
+\(\delta_\F(E)\leq s\) for every \(E\in\F\).
+\begin{enumerate}
+\item If no edge of \(\F\) contains a transversal of size \(k-1\), then
+\[
+ |\F|\leq (s+1)\binom{2k-2}{k-1}+\binom{2k-2}{k}.
+\]
+Equality holds precisely for the families
+\(\M_P\cup\binom Zk\) described above, up to relabeling.
+\item If \(\delta_\F(E)\geq1\) for every \(E\in\F\), then
+\[
+ |\F|\leq (s+1)\binom{2k-2}{k-1}.
+\]
+Equality holds precisely for the families \(\M_P\), up to relabeling.
+\end{enumerate}
+\end{theorem}
+
+The constructions in part~1 have no \((k-1)\)-element transversal
+at all, so the weaker local assumption gives exactly the same sharp
+bound and extremal description as the stronger global assumption.
+
+\paragraph{Relation to previous work.}
+The sunflower decomposition and the ensuing near-extremal
+neighborhood analysis below are adaptations of the proof of
+\cite[Theorem~3.1, Claims~1--6]{SW14}. The difference is the
+isolated-core bound in Lemma~\ref{lem:isolates}, which makes a large
+positive lower disjoint-degree hypothesis unnecessary.
+The projection estimate used there is a special case of
+Scott and Wilmer's later exterior-algebra projection theorem
+\cite[Lemma~3.4 and Corollary~3.5]{SW21}; we include an elementary
+proof of this special case for completeness.
+Their weighted skew Two Families theorem
+\cite[Theorem~4.5 and Corollary~4.6]{SW21} already permits the
+two pair-size profiles \((r,r)\) and \((r,r+1)\) in our argument,
+after reversing the order. Taken alone, it gives
+\[
+ p+\frac{r+1}{2r+1}q\leq\binom{2r}{r}
+\]
+for the corresponding numbers \(p,q\) of pairs. That does not
+yield the strict loss of one step that we need when \(q>0\).
+The additional observation is that \emph{both} first-phase sides
+lie in the orthogonal complement of the isotropic span of the
+projected isolated cores. Passing to the quotient by that span
+charges twice its dimension. Related exterior-algebra results
+for intersecting first sides (hemi-bundled two families) are
+given by Yu, Kong, Xi, Zhang and Ge \cite{YKXZG}; their
+theorems impose an intersecting first-side family and constant
+profile sum, unlike the mixed, two-phase system used here.
+
+\section{An isolated-core lemma}
+
+For a multiset \(\G\) of nonempty sets, regard its elements as
+\emph{occurrences}, so repeated copies are counted separately.
+Its disjointness graph has these occurrences as vertices, with
+two adjacent if their underlying sets are disjoint. An isolated
+occurrence meets every occurrence. The underlying sets will also
+denote their occurrences when no ambiguity can arise.
+
+\begin{lemma}\label{lem:isolates}
+Let \(r\geq1\) and let \(\G\) be a finite multiset of \(r\)-sets.
+Let \(t>0\) be real. Suppose that each occurrence is disjoint
+from at most \(t\) occurrences of \(\G\). For every isolated
+occurrence \(A\), suppose there exists an \((r+1)\)-set \(B\)
+disjoint from \(A\) and disjoint from at most \(t\) occurrences
+of \(\G\). If \(\G\) contains an isolated occurrence, then
+\[
+ |\G|\leq\left(\binom{2r}{r}-1\right)t.
+\]
+\end{lemma}
+
+\begin{proof}
+Begin with all occurrences alive. In the first phase
+perform the following version of the AB algorithm of
+\cite[Section~2]{SW14}: while an alive occurrence \(A_i\)
+has a disjoint occurrence \(B_i\) anywhere in \(\G\), choose
+one such pair and delete all alive occurrences disjoint from
+\(B_i\). It is important that \(B_i\) is allowed to be an already
+deleted occurrence. Each step deletes \(A_i\) and at most
+\(t\) occurrences. Exactly the globally isolated occurrences
+survive this phase. Let the number of steps be \(p\).
+
+In the second phase, choose an alive isolated occurrence \(A'_j\)
+and a witness \((r+1)\)-set \(B'_j\) as in the lemma. Delete all
+alive occurrences disjoint from \(B'_j\), and repeat until none
+remain. Let the number of steps be \(q\). Each step again removes
+at most \(t\) occurrences, and \(q>0\) by hypothesis. We have
+\[
+ A_i\cap B_i=A'_j\cap B'_j=\varnothing,\qquad
+ A_\ell\cap B_i\ne\varnothing\quad(\ell>i),\qquad
+ A'_\ell\cap B'_j\ne\varnothing\quad(\ell>j).
+\]
+Also, every \(A'_j\) meets every \(A_i,B_i,A'_\ell\), since it
+is isolated in the original disjointness graph.
+
+Assign to each ground element of the chosen sets a vector in
+\(V=\R^{2r+1}\) in general position, e.g.\ distinct vectors
+\((1,a,\ldots,a^{2r})\) on the real moment curve. Every collection
+of at most \(2r+1\) distinct such vectors is independent by
+the Vandermonde determinant. For a set \(D\) denote the wedge
+of its vectors, in a fixed order, by \([D]\).
+In exterior degree \(2r+1\), the \(q\)-by-\(q\) pairings
+\([A'_\ell]\wedge[B'_j]\) form a triangular scalar matrix
+(after choosing a volume form), with nonzero diagonal:
+the diagonal pairs are disjoint, and entries with \(\ell>j\)
+vanish by intersection. Therefore
+\[
+ W=\Span\{[A'_1],\ldots,[A'_q]\}\subseteq\bigwedge^r V
+ \quad\text{has dimension }q.
+\]
+
+There is a linear map \(\pi:V\to U=\R^{2r}\) for which
+\[
+ h:=\dim\overline W,\qquad
+ \overline W=(\textstyle\bigwedge^r\pi)(W),\qquad
+ h\geq\left\lceil\frac{(r+1)q}{2r+1}\right\rceil,
+ \label{eq:projection}\tag{1}
+\]
+and all the first-phase disjoint pairs remain nonzero when
+wedged after projection. To see the rank estimate (the relevant
+special case of \cite[Lemma~3.4]{SW21}), write a basis of \(W\)
+as \(q\) rows in the standard exterior monomial coordinates.
+Choose \(q\) linearly independent columns. A coordinate deletion
+map on \(V\) drops precisely the monomials containing the deleted
+coordinate and retains the others. Each chosen column survives
+\(r+1\) of the \(2r+1\) possible coordinate deletions. Thus some
+deletion retains at least the ceiling in \eqref{eq:projection}
+of these independent columns, proving the rank bound for that
+deletion.
+
+The rank bound is consequently witnessed by a minor that is
+a nonzero polynomial in the entries of an arbitrary map \(\pi\).
+For each first-phase disjoint pair, its \(2r\) assigned vectors
+are independent in \(V\), so their projected determinant is also
+a nonzero polynomial in these entries (a map can be chosen
+injective on their span). The product of these finitely many
+nonzero polynomials and the rank minor is nonzero over \(\R\).
+Choosing a map outside its zero set gives the simultaneous
+requirements. This is the same generic-projection principle
+as \cite[Corollary~3.5]{SW21}; it does not assert preservation of
+the full dimension \(q\).
+
+On \(E=\bigwedge^r U\) use the bilinear pairing \(\langle x,y\rangle\)
+given by the coefficient of a fixed volume form in \(x\wedge y\).
+It is nondegenerate: in the monomial basis each \(r\)-monomial pairs
+with its unique complementary monomial with coefficient \(1\) or
+\(-1\). The form is symmetric for \(r\) even and alternating for
+\(r\) odd. In both cases the left and right orthogonals coincide.
+Put \(d=\dim E=\binom{2r}{r}\).
+
+The space \(\overline W\) is totally isotropic. Indeed its
+generators have zero wedge product with one another because the
+isolated cores meet each other, and each generator's self wedge
+also vanishes because it is decomposable and \(r>0\).
+Every first-phase vector
+\((\bigwedge^r\pi)[A_i]\) and
+\((\bigwedge^r\pi)[B_i]\) belongs to \(\overline W^\perp\),
+because both underlying sets meet every isolated core.
+
+It follows that the first-phase pairing matrix factors through the
+quotient
+\[
+ \overline W^\perp/\overline W.
+\]
+The restricted pairing on \(\overline W^\perp\) has radical
+\(\overline W\), by nondegeneracy and
+\((\overline W^\perp)^\perp=\overline W\); the quotient has
+dimension \(d-2h\).
+The first-phase matrix is triangular with nonzero diagonal:
+the diagonal determinants are nonzero by the choice of \(\pi\),
+and the required off-diagonal entries vanish by the surviving
+intersection identities. Its rank is therefore \(p\), so
+\[
+ p\leq d-2h.
+\]
+Since \(q>0\), \eqref{eq:projection} gives
+\[
+ 2h\geq \frac{2(r+1)}{2r+1}q>q.
+\]
+Hence \(p+q\leq d-1\). All occurrences were deleted in
+these steps, of at most \(t\) deletions each. This proves the lemma.
+\end{proof}
+
+\section{Sunflower cores}
+
+We now prove Theorem~\ref{thm:main}. Write \(r=k-1\),
+\(d=\binom{2r}{r}\) and set
+\[
+ \eta=\frac1{100d^2}.
+\]
+Choose an integer \(L\geq 8dk/\eta\) and let
+\(R_0=k!(L-1)^k\). We may take \(s_0(k)\) large enough to ensure
+\[
+ s>k^k,\quad s\geq 2R_0/\eta,\quad
+ s>4L,\quad (1-2\eta)s>2k+1,\quad
+ (1-\eta)s>r.
+ \tag{2}\label{eq:large}
+\]
+These choices depend only on \(k\); no optimization of the
+threshold is intended.
+
+The positive disjoint-degree condition in part~2 implies the
+hypothesis of part~1, because any subset of an edge with a
+disjoint partner is not a transversal. In both parts we may assume
+\[
+ |\F|\geq d(s+1),
+ \tag{3}\label{eq:mass0}
+\]
+since otherwise the desired upper bounds hold strictly.
+
+First, there are no \(k\) pairwise disjoint edges of \(\F\).
+Indeed, if \(E_1,\ldots,E_k\) were such edges, at most
+\(k^k\) edges could meet all of them (one vertex must come from
+each \(E_i\)). Thus
+\(\sum_i\delta_\F(E_i)\geq |\F|-k^k>ks\),
+using \(d>k\) for \(k\geq3\), \eqref{eq:large} and
+\eqref{eq:mass0}. This contradicts the assumed upper bound on
+disjoint degree. This is the observation of
+\cite[Lemma~3.3]{SW14}.
+
+The classical Erd\H{o}s--Rado sunflower lemma \cite{ER} says that
+a family of more than \(k!(L-1)^k\) distinct \(k\)-sets contains
+an \(L\)-member sunflower. Apply it greedily to the remaining
+edges, removing \(L\) members at each step, until at most \(R_0\)
+edges remain. The chosen sunflowers are pairwise disjoint
+\emph{as collections of edges}; the ground sets may overlap.
+Their cores have sizes between \(1\) and \(r\), since an empty
+core would yield \(L\geq k\) pairwise disjoint edges and a core
+of size \(k\) cannot occur among distinct members with \(L>1\).
+The tails in each sunflower are disjoint.
+
+For each core, extend it inside a member to a set of size \(r\).
+By the local transversal hypothesis, there exists an edge of
+\(\F\) disjoint from that set, hence disjoint from the core.
+Pad each core to size \(r\) by adding private dummy elements
+not used by \(\F\) or any other core. Let \(\G\) denote the
+resulting multiset of padded cores, one occurrence per selected
+sunflower. Padding preserves intersections between distinct
+cores, and intersections with real edges of \(\F\).
+
+Put
+\[
+ t=\frac{Ls}{(L-k)^2}.
+\]
+For two disjoint padded cores \(C,D\), at most \(r\) members
+of the sunflower for \(C\) meet the real core for \(D\)
+(their tails are pairwise disjoint). Each other member meets
+at most \(k\) of the tails for \(D\). So the two sunflowers
+contribute at least \((L-r)(L-k)\geq (L-k)^2\) disjoint
+pairs of edges. Summing disjoint degrees of the \(L\) members
+of the sunflower for \(C\) gives at most \(Ls\). Because the
+sunflowers are disjoint as collections, these pair counts do
+not overlap for distinct \(D\). Consequently each occurrence
+of \(\G\) is disjoint from at most \(t\) occurrences.
+
+For any real edge \(B\in\F\), each core disjoint from \(B\)
+has at least \(L-k\) sunflower members disjoint from \(B\).
+Their collections are disjoint, so the number of such core
+occurrences is at most \(s/(L-k)\leq t\).
+In particular, the witness edge for any core is an
+\((r+1)\)-set as required in Lemma~\ref{lem:isolates}.
+
+The mass of \(\G\) satisfies
+\[
+ \frac{|\G|}{t}
+ \ \geq\ \frac{d(s+1)-R_0}{s}
+          \frac{(L-k)^2}{L^2}
+ \ \geq\ d-\eta.
+ \tag{4}\label{eq:mass}
+\]
+For the last inequality, use \(R_0/s\leq\eta/2\),
+\((L-k)^2/L^2\geq1-4k/L\) and
+\(4dk/L\leq\eta/2\).
+In particular \(|\G|>(d-1)t\).
+Lemma~\ref{lem:isolates} now shows that \(\G\) has
+no isolated occurrence.
+
+\section{Structure of the near-extremal core multiset}
+
+The stability argument in this section adapts
+\cite[Claims~2--6 of Theorem~3.1]{SW14}, with the
+no-isolate conclusion supplied by Lemma~\ref{lem:isolates}
+rather than the stronger lower disjoint-degree hypothesis.
+
+Run the first-phase AB algorithm of Section~2 on \(\G\);
+there are no isolated occurrences, so it deletes all occurrences.
+For any choices it has at most \(d\) steps by the uniform
+skew Two Families theorem (see \cite[Theorem~2.3]{SW14}
+or \cite[Corollary~4.4]{SW21}, reversing the pair order).
+Alternatively, the triangular wedge-pairing argument in dimension
+\(2r\) gives this bound directly. Each step deletes at most
+\(t\) occurrences. Therefore
+\[
+ (d-\eta)t\leq|\G|\leq dt.
+\]
+Let \(N(u)\) denote the disjointness neighborhood of the
+occurrence \(u\). Every such neighborhood has size
+at least \((1-\eta)t\). Otherwise choose \(B_1=u\) and any
+neighbor \(A_1\) at the first step of AB. At most \(d\) steps,
+with fewer than \((1-\eta)t\) deletions in the first,
+would give a total strictly below \((d-\eta)t\).
+
+If \(N(u)\ne N(v)\), then
+\[
+ |N(u)\cap N(v)|\leq\eta t.
+\]
+Indeed, exchange \(u,v\) if necessary so that
+\(N(v)\setminus N(u)\) is nonempty. Use \(B_1=u\) at
+the first AB step and \(B_2=v\) with
+\(A_2\in N(v)\setminus N(u)\) at the second step;
+\(B_2\) is allowed to be deleted already. If the overlap
+were larger than \(\eta t\), these first two steps would
+delete jointly fewer than \((2-\eta)t\), again contradicting
+the lower mass bound.
+
+There are exactly \(d\) distinct neighborhoods. If there
+were \(d+1\), the union of any \(d+1\) distinct neighborhoods,
+by the first two terms of inclusion-exclusion, would have size
+at least
+\[
+ (d+1)(1-\eta)t-\binom{d+1}{2}\eta t>dt
+\]
+by the chosen value of \(\eta\). At least \(d\) distinct
+neighborhoods are needed, since they cover all occurrences
+and each has size at most \(t\), whereas
+\(|\G|>(d-1)t\).
+
+Partition the occurrences by equality of their neighborhoods.
+Each of the \(d\) classes has size at most \(t\), since
+any vertex in its common nonempty neighborhood is adjacent
+to every member of that class. By \eqref{eq:mass}, each class
+therefore has size at least \((1-\eta)t\). Distinct classes
+cannot have a common neighbor: such a neighbor would have
+degree at least \(2(1-\eta)t>t\).
+Consequently the disjointness graph is a union of \(d/2\)
+complete bipartite components, with the two parts of each
+component being neighborhood classes. To verify this,
+if \(u,v\) are adjacent, every member of the class of \(v\)
+is adjacent to \(u\); conversely any neighbor \(w\) of \(u\)
+has neighborhood intersecting \(N(v)\) at \(u\), so its
+class must equal the class of \(v\). The same holds with
+\(u,v\) exchanged.
+
+Choose one representative edge per bipartite component and
+take both orientations as ordered pairs of underlying \(r\)-sets.
+These \(d\) pairs have disjoint diagonal pairs and intersecting
+off-diagonal cross-pairs: different components have no disjointness
+edges, and the two orientations of a representative edge
+cross in the same nonempty \(r\)-set. Equality in the classical
+Bollob\'as Two Families theorem \cite{Bollobas}
+(see also \cite[Theorem~2.2]{SW14}) yields a set \(Z\) of
+size \(2r\) and all pairs
+\((X,Z\setminus X)\) for \(X\in\binom Zr\).
+
+Replacing any representative by another occurrence in its
+class leaves the two-families hypotheses and equality intact.
+There is another component since \(d/2\geq 2\).
+Its unchanged representative pair pins the same set \(Z\)
+by their union. The fixed opposite representative of the
+changed class then forces the new set to be exactly its
+complement in \(Z\). Thus every class consists of copies
+of a single \(r\)-set in \(\binom Zr\).
+Each class has size at least \((1-\eta)t>1\) by
+\eqref{eq:large} and \(t\geq s/L\). No such repeated
+\(r\)-set can contain a private dummy element. Hence these
+are genuine (unpadded) \(r\)-set sunflower cores, one
+neighborhood class for each \(X\in\binom Zr\).
+
+\section{Completing the original family}
+
+For each \(X\in\binom Zr\), at least
+\((1-\eta)tL\geq(1-\eta)s\) distinct edges of \(\F\) contain
+\(X\), from its assigned sunflowers of size \(L\).
+Since \(r=k-1\), these edges are of the form \(X\) plus one
+extra element.
+
+Suppose that an edge \(E\in\F\) meets \(Z\) in at most \(r-1\)
+elements. There are at least \(r+1\) elements of \(Z\setminus E\).
+Choose distinct \(r\)-sets \(X,Y\subseteq Z\setminus E\).
+For each of \(X,Y\), at most \(k\) of the edges containing it
+can meet \(E\), since the extra elements of distinct
+containing edges are distinct. The two lists of edges containing
+\(X,Y\) overlap in at most one edge, because \(|X\cup Y|\geq k\).
+Consequently
+\[
+ \delta_\F(E)\geq 2((1-\eta)s-k)-1>s
+\]
+by \eqref{eq:large}, a contradiction. Therefore every edge
+of \(\F\) meets \(Z\) in at least \(r\) elements.
+
+All edges are now either \(k\)-subsets of \(Z\), or
+\(X\cup\{x\}\) with \(X\in\binom Zr\) and \(x\notin Z\).
+Every internal \(k\)-set meets all edges (since \(k+r>2r\));
+thus no internal edge is possible in the positive disjoint-degree
+case of Theorem~\ref{thm:main}, part~2.
+
+For \(X\in\binom Zr\), define its outside petal set
+\[
+ P_X=\{x\notin Z:X\cup\{x\}\in\F\}.
+\]
+It is nonempty, since at least \((1-\eta)s\) edges contain \(X\),
+and at most \(r\) of them are internal \(k\)-sets.
+Let \(Y=Z\setminus X\) and choose \(y\in P_Y\).
+The edge \(Y\cup\{y\}\) is disjoint from at least
+\(|P_X|-1\) edges with core \(X\). Therefore \(|P_X|\leq s+1\).
+Counting all outside-petal edges and (when allowed) all internal
+edges gives the two bounds in Theorem~\ref{thm:main}.
+
+In either equality case every \(P_X\) must have size \(s+1\),
+and in part~1 every internal \(k\)-subset of \(Z\) must be present.
+For complementary \(X,Y\), if \(y\in P_Y\setminus P_X\),
+then \(Y\cup\{y\}\) is disjoint from all \(s+1\) outside-petal
+edges with core \(X\), impossible. Hence \(P_Y\subseteq P_X\),
+and equality of sizes gives \(P_Y=P_X\).
+
+Conversely, in every family \(\M_P\) of the stated form the
+disjoint partners of an outside-petal edge are exactly the edges
+with complementary core and a different outside petal, so its
+disjoint degree is \(s\). Adding all internal \(k\)-subsets
+of \(Z\) creates new edges of disjoint degree zero and
+does not change any previous disjoint degree. Both constructions
+have no transversal of size \(r\): for any \(r\)-set \(Q\),
+choose \(X\in\binom Zr\) disjoint from \(Q\) (possible since
+\(|Z\setminus Q|\geq r\)), and choose an element of \(P_X\)
+outside \(Q\) (possible since \(s+1>r\)). This gives an edge
+disjoint from \(Q\). All claimed equalities and hypotheses are
+verified, completing the proof of Theorem~\ref{thm:main}.
+
+\section*{Scope, verification and AI contribution}
+
+The theorem answers the eventual questions of Scott and Wilmer
+for fixed \(k\). It does not determine the smallest possible
+threshold \(s_0(k)\), give a polynomial threshold in \(k\),
+settle the small-\(s\) extremal problems for all parameters,
+or extend the result to general almost \(t\)-intersecting
+families. The stronger lower disjoint-degree theorem, the
+sunflower framework and the core stability and equality mechanism
+are due to Scott and Wilmer \cite{SW14}; the exterior projection
+estimate and the weighted skew theorem are also due to them
+\cite{SW21}.
+
+The discovery and drafting were assisted by Asri using OpenAI
+GPT-6.2 Astra Ultra, with independent AI mathematical checks,
+exact finite diagnostic scripts and Codex release preparation.
+The diagnostics check the two-phase AB argument, projection rank
+and representative extremal families on small instances; they
+are not the proof and do not exhaust the eventual threshold.
+This manuscript is not claimed to have undergone human peer review
+or machine formalization. The author is responsible for its
+contents. A public literature and repository search as of
+31 December 2026 found no exact prior resolution of these eventual
+questions; this search is not an absolute priority guarantee.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bollobas}
+B.~Bollob\'as,
+\emph{On generalized graphs},
+Acta Mathematica Academiae Scientiarum Hungaricae
+\textbf{16} (1965), 447--452.
+\href{https://doi.org/10.1007/BF01904851}{doi:10.1007/BF01904851}.
+
+\bibitem{ER}
+P.~Erd\H{o}s and R.~Rado,
+\emph{Intersection theorems for systems of sets},
+J. London Math. Soc. \textbf{35} (1960), 85--90.
+\href{https://doi.org/10.1112/jlms/s1-35.1.85}{doi:10.1112/jlms/s1-35.1.85}.
+
+\bibitem{GLPPS}
+D.~Gerbner, N.~Lemons, C.~Palmer, B.~Patk\'os and V.~Sz\'ecsi,
+\emph{Almost intersecting families of sets},
+SIAM J. Discrete Math. \textbf{26} (2012), 1657--1669.
+\href{https://doi.org/10.1137/120878744}{doi:10.1137/120878744}.
+
+\bibitem{SW14}
+A.~Scott and E.~Wilmer,
+\emph{Hypergraphs of bounded disjointness},
+SIAM J. Discrete Math. \textbf{28} (2014), 372--384.
+\href{https://doi.org/10.1137/130925670}{doi:10.1137/130925670}.
+Preprint \href{https://arxiv.org/abs/1306.4236v2}{arXiv:1306.4236v2}.
+
+\bibitem{SW21}
+A.~Scott and E.~Wilmer,
+\emph{Combinatorics in the exterior algebra and the Bollob\'as Two Families Theorem},
+J. London Math. Soc. \textbf{104} (2021), 1812--1839.
+\href{https://doi.org/10.1112/jlms.12484}{doi:10.1112/jlms.12484}.
+Preprint \href{https://arxiv.org/abs/1907.06019v2}{arXiv:1907.06019v2}.
+
+\bibitem{YKXZG}
+W.~Yu, X.~Kong, Y.~Xi, X.~Zhang and G.~Ge,
+\emph{Bollob\'as-type theorems for hemi-bundled two families},
+European J. Combin. \textbf{100} (2022), 103438.
+\href{https://doi.org/10.1016/j.ejc.2021.103438}{doi:10.1016/j.ejc.2021.103438}.
+Preprint \href{https://arxiv.org/abs/1911.07011v3}{arXiv:1911.07011v3}.
+
+\end{thebibliography}
+\end{document}

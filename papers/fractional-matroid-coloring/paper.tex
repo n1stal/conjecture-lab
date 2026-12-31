@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A Counterexample to the Fractional Coloring Conjecture for Intersections of Two Matroids}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aharoni, Berger and Ziv conjectured that the chromatic number of the intersection of two matroids is at most its fractional chromatic number plus one. We give two matroids on 24 elements whose common-independent-set chromatic number is 3 and whose fractional chromatic number is $24/13$, disproving this conjecture. The construction elongates direct sums of the classical graphic--partition example on $K_4$. An accounting inequality for rank deficits yields an infinite family with additive gap tending to $6/5$. The same example disproves the corresponding conjecture for 2-polymatroids with pair-shunning circuits representations. It does not disprove the ordinary integer Aharoni--Berger conjecture.
+\end{abstract}
+\section{Introduction and notation}
+Let $E$ be a nonempty finite ground set and let $\mathcal C\subseteq 2^E$ be a downward-closed family which covers $E$. Define $\rho(\mathcal C)$ as the minimum number of members of $\mathcal C$ whose union is $E$, and
+\[
+ \rho^*(\mathcal C)=\min\left\{\sum_{I\in\mathcal C}w_I: w_I\ge0,
+            \ \sum_{I\ni v}w_I\ge1\quad(v\in E)\right\}.
+\]
+A cover can be made a partition by deleting repeated elements, using downward closure. We identify a matroid with its family of independent sets. For two matroids $M,N$ on $E$, the family $M\cap N$ consists of their common independent sets. All matroids used below are loopless.
+
+Aharoni, Berger and Ziv~\cite[Conjecture~3.2]{ABZ} (published online 6 May 2011) proposed the inequality
+\begin{equation}\label{eq:conj}
+  \rho(M\cap N)\leq \rho^*(M\cap N)+1.
+\end{equation}
+It is restated as Conjecture~1.16 of Aharoni, Berger, Jo\'o, Kotlar and Ziv~\cite[Section~1.1]{ABJKZ} (version~1, 21 December 2026). Their ordinary integer conjecture, Conjecture~1.10, instead has right-hand side $\max(\rho(M),\rho(N))+1$. Since the common fractional chromatic number equals $\max(\rho^*(M),\rho^*(N))$ (Theorem~1.13 of~\cite{ABJKZ}), and each constituent chromatic number is the ceiling of its fractional one, \eqref{eq:conj} is the stronger assertion when the common fractional number is nonintegral. Recent bounds on coloring, list coloring and fractional coloring of intersections~\cite{ABGK} and the integer-cover bound of~\cite[Theorem~1.2]{ABJKZ} do not settle this fractional additive-one claim. General 2-polymatroids can violate the analogous inequality~\cite[Theorem~3.9]{ABZ}; our examples belong to the narrower pair-shunning-circuit representation class identified in that paper.
+
+\begin{theorem}\label{thm:main}
+For every integer $e\ge1$ there are two loopless matroids $M_e,N_e$ on $6(3e+1)$ elements with
+\[
+ \rho(M_e\cap N_e)=3,\qquad
+ \rho^*(M_e\cap N_e)=\frac{6(3e+1)}{10e+3}.
+\]
+In particular $e=1$ gives 24 elements and fractional chromatic number $24/13$, so the additive gap is $15/13>1$. As $e\to\infty$ the gap tends to $6/5$.
+\end{theorem}
+\section{The classical block and its rank deficits}
+Write $B=E(K_4)$, with the six edges labeled by their endpoints in $\{1,2,3,4\}$. Let $G$ be the graphic matroid on $B$ and $P$ the partition matroid with its three capacity-one parts
+\[
+\{12,34\},\qquad \{13,24\},\qquad \{14,23\}.
+\]
+This is the classical $K_4$ example~\cite[Example~1.3, which credits Schrijver, Section~42.6c]{ABZ}, also~\cite[Example~1.9]{ABJKZ}. Both ranks are three and each individual matroid is 2-colorable. For $G$ use the complementary paths $\{12,23,34\}$ and $\{13,14,24\}$; for $P$ use the complementary transversals $\{12,13,14\}$ and $\{34,24,23\}$. A partition into two common independent sets would have two triples. Each triple would select exactly one edge from each opposite pair and be a forest. Such a triple is a star: the eight transversals of the three opposite pairs are the four stars and the four triangles. The complement of a star is a triangle, dependent in $G$. On the other hand the three sets $\{12,13,14\}$, $\{23,24\}$ and $\{34\}$ form a common-independent-set partition. Thus the original block has common chromatic number three.
+
+For a matroid $H$ with rank $r_H$, put $d_H(S)=|S|-r_H(S)\ge0$ for its rank deficit. For any partition $B=C\mathbin{\dot\cup}D$, write
+\[
+ D_G=d_G(C)+d_G(D),\qquad D_P=d_P(C)+d_P(D).
+\]
+\begin{lemma}\label{lem:deficit}
+For every such partition, $2D_G+D_P\ge2$.
+\end{lemma}
+\begin{proof}
+If $D_G\ge1$, the assertion is immediate. Otherwise both sets are graphic-independent; because they partition six edges and graphic rank is three, both have size three. The two sets cannot also both be independent in $P$, by the classical obstruction. For a three-element set $C$, the three opposite-pair occupation counts lie in $\{0,1,2\}$ and sum to three. If they are not all one, at least one is two and at least one is zero. Its complementary set $D$ consequently also has a pair with occupation two. If the counts were all one both sets would be independent in $P$, which is impossible. Hence each set has partition deficit at least one, giving $D_P\ge2$.
+\end{proof}
+\section{Elongation and amplification}
+For a finite matroid $H$ and positive integer $e$, define its $e$-elongation $H^{+e}$ by declaring $I$ independent exactly when $d_H(I)\le e$. This is equivalently the matroid union of $H$ and the uniform matroid of rank $\min(e,|E(H)|)$ on its ground set. For completeness, heredity follows from monotonicity of the deficit under inclusion: removing one element decreases size by one and rank by at most one. For augmentation, suppose $I,J$ are admissible and $|J|>|I|$. If $d_H(I)<e$, adding any member of $J\setminus I$ is admissible. Otherwise $r_H(J)\ge|J|-e>|I|-e=r_H(I)$; hence some member of $J\setminus I$ increases the rank of $I$, and adding it leaves the deficit unchanged. Thus this definition gives a matroid. Its rank is
+\begin{equation}\label{eq:rank}
+ r_{H^{+e}}(S)=\min\{|S|,r_H(S)+e\}.
+\end{equation}
+Indeed an $H$-basis of $S$ can be enlarged by up to $e$ additional members of $S$, and an admissible subset cannot exceed either bound.
+
+Take $h=3e+1$ disjoint copies of $B$; their union is denoted by $E$. Let $G_0$ and $P_0$ be the direct sums of $h$ copies of $G$ and $P$, respectively. Set
+\[
+ M_e=G_0^{+e},\qquad N_e=P_0^{+e}.
+\]
+Both full original ranks are $3h$, both elongated ranks are $3h+e$, and $|E|=6h$. Suppose $E$ can be partitioned into two common independent sets $C,D$ of $M_e,N_e$. Their original deficit sums satisfy
+\[
+ d_{G_0}(C)+d_{G_0}(D)\le2e,
+ \qquad d_{P_0}(C)+d_{P_0}(D)\le2e.
+\]
+Rank additivity on direct sums and Lemma~\ref{lem:deficit} give
+\[
+ 2h\le 2\big(d_{G_0}(C)+d_{G_0}(D)\big)
+         +\big(d_{P_0}(C)+d_{P_0}(D)\big)\le6e,
+\]
+contradicting $h=3e+1$. The three-color partition of the classical block extends componentwise and remains independent in both elongations. Therefore $\rho(M_e\cap N_e)=3$.
+
+\section{Fractional number and consequences}
+Both original direct sums are 2-colorable, so their ranks on each $S\subseteq E$ are at least $|S|/2$. By \eqref{eq:rank}, for either elongated matroid $H$ and all $S\subseteq E$,
+\[
+ r_H(S)\ge\min\{|S|,|S|/2+e\}
+             \ge \frac{3h+e}{6h}|S|.
+\]
+For the second inequality use $|S|\le6h$ and $(3h+e)/(6h)\le1$. Edmonds' independence polytope description and matroid intersection polytope theorem~\cite{Edmonds,Schrijver}, also~\cite[Theorem~1.15]{ABJKZ}, say that the convex hull of common-independent-set incidence vectors consists of nonnegative vectors satisfying the rank inequalities of both matroids. The constant vector with entries $(3h+e)/(6h)$ satisfies these inequalities by the displayed bound. Hence it is a convex combination of common independent sets. Scaling that convex combination by $6h/(3h+e)$ gives a fractional cover of every element with total weight $6h/(3h+e)$. Conversely every common independent set has size at most $3h+e$, so summing the covering constraints over $E$ proves that every fractional cover has weight at least $6h/(3h+e)$. This proves
+\[
+ \rho^*(M_e\cap N_e)=\frac{6h}{3h+e}=\frac{6(3e+1)}{10e+3}.
+\]
+If the definition of fractional cover uses $w_I\le1$, as in~\cite[Definition~3.1]{ABZ}, truncation of any coefficient exceeding one preserves feasibility and cannot increase the objective; thus the optimum is the same. The resulting gap is
+\[
+ 3-\frac{6(3e+1)}{10e+3}=\frac{12e+3}{10e+3}>1,
+\]
+with limit $6/5$. This proves Theorem~\ref{thm:main} and refutes \eqref{eq:conj}.
+
+\begin{corollary}
+Conjecture~3.12 of~\cite{ABZ} for 2-polymatroids with pair-shunning circuits representations is false.
+\end{corollary}
+\begin{proof}
+Use the representation from~\cite[Section~3]{ABZ} itself: the direct sum of $M_e$ on $E\times\{1\}$ and $N_e$ on $E\times\{2\}$. Every circuit lies in a single layer, hence contains at most one member of each pair. A set $S\subseteq E$ belongs to the represented 2-polymatroid hypergraph precisely when $S\times\{1,2\}$ is independent in that direct sum, equivalently $S\in M_e\cap N_e$. The fractional and integral covering numbers are therefore exactly those of Theorem~\ref{thm:main}. The same example supplies both consequences.
+\end{proof}
+
+\paragraph{Scope.} The constituent chromatic numbers in our construction remain exactly two: they are at most two by heredity under elongation, and at least two by their full ranks. The common integer chromatic number is three, so the ordinary integer additive-one conjecture of~\cite[Conjecture~1.10]{ABJKZ} is not refuted. We do not refute Rota's basis conjecture (Conjecture~1.4 of~\cite{ABJKZ}), the stronger integer variant (Conjecture~1.11), or the theorem for multigraph matchings (Theorem~1.17). The construction shows gaps approaching $6/5$; it does not assert that this is the optimal universal gap.
+
+\paragraph{AI contribution and review.} The single human author and intended publisher is Jaime Nistal. The mathematical discovery, proof development and manuscript drafting were assisted by Asri using OpenAI GPT-6.2 Astra Ultra in the research workflow, with separate independent AI proof checks and Codex release work. The manuscript is an AI-assisted research preprint; no human peer review, formal proof verification, or Lean certification is claimed. Finite diagnostic scripts accompany the manuscript; the proof itself does not depend on them.
+\begin{thebibliography}{99}
+\bibitem{ABZ} R.~Aharoni, E.~Berger, and R.~Ziv, The edge covering number of the intersection of two matroids, \emph{Discrete Mathematics} 312(1) (2012), 81--85; published online 6 May 2011. \href{https://doi.org/10.1016/j.disc.2011.03.036}{doi:10.1016/j.disc.2011.03.036}.
+\bibitem{ABJKZ} R.~Aharoni, E.~Berger, A.~Jo\'o, D.~Kotlar, and R.~Ziv, The chromatic number of the intersection of matroids, \href{https://arxiv.org/abs/2612.35205v1}{arXiv:2612.35205v1} (21 December 2026).
+\bibitem{ABGK} R.~Aharoni, E.~Berger, H.~Guo, and D.~Kotlar, Coloring, list coloring, and fractional coloring in intersections of matroids, \emph{Combinatorica} 45 (2025), Article 46. \href{https://doi.org/10.1007/s00493-025-00178-8}{doi:10.1007/s00493-025-00178-8}.
+\bibitem{Edmonds} J.~Edmonds, Submodular functions, matroids, and certain polyhedra, in \emph{Combinatorial Structures and Their Applications}, Gordon and Breach, New York, 1970, pp.~69--87.
+\bibitem{Schrijver} A.~Schrijver, \emph{Combinatorial Optimization: Polyhedra and Efficiency}, Springer, Berlin, 2003, Vol.~B, Chapters~40--42.
+\end{thebibliography}
+\end{document}
