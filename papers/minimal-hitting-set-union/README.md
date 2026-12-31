@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Combinatorics
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13863](https://aixiv.online/abs/2612.13863)
 
 **Result.** For every fixed rank r ≥ 2, the maximum size of the union of all inclusion-minimal hitting sets of size at most k is asymptotic to c(r) kʳ. The coefficient is c(r) = ((r − 1)/r)^(r−1) / r!. The proof separates private witnesses by how many low-degree vertices they contain and bounds the remaining groups by a weighted set-pairs inequality.
 

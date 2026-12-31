@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13851](https://aixiv.online/abs/2612.13851)
 
 **Result.** A polynomial-time algorithm decides whether a connected chordal graph has a spanning tree that puts the endpoints of every original edge at distance at most three. It constructs such a tree whenever one exists. The direct implementation uses O(n⁷) time and O(n⁵) storage.
 
