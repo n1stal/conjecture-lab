@@ -25,7 +25,7 @@
 The first truncated eigenvalue is\\[2pt]
 determined by the circumradius\par}
 \vspace{2mm}
-{\small\color{slate} Jaime Nistal \enspace\textbullet\enspace 29 December 2026}
+{\small\color{slate} Jaime Nistal \enspace\textbullet\enspace 29 December 2026, revised 31 December 2026}
 
 \medskip
 \textbf{Abstract.}
@@ -33,7 +33,10 @@ For every nonempty bounded open convex set in Euclidean space, the
 generalized principal eigenvalue for the largest Hessian eigenvalue
 operator is exactly \(\pi^2/(4R^2)\), where \(R\) is the circumradius.
 The formula answers all three minimization conjectures in Section~4 of
-Parini, Rossi and Salort. At prescribed diameter the minimizers are exactly
+Parini, Rossi and Salort. Stone had already proved the first two,
+Conjectures~4.1 and~4.2, on 26 December 2026: the first by essentially
+the argument given here, the second by a different route. This edition
+credits that work. At prescribed diameter the minimizers are exactly
 the convex bodies containing a regular simplex of that diameter. At
 prescribed perimeter in the plane the infimum is not attained, and every
 minimizing sequence degenerates to a segment after rigid motions.
@@ -61,6 +64,22 @@ Laplacian family studied in \cite{BGI}. The generalized eigenvalue and the exist
 continuous zero boundary values are distinct questions; we do not assert
 the latter on all convex domains.
 
+\textbf{Priority correction.} The first edition of this paper missed a
+manuscript of Stone \cite{Stone}, committed on 26 December 2026. It
+proves \cite[Conjectures~4.1 and~4.2]{PRS}. For the first it gives the
+infimum \(4\pi^2/P^2\), its nonattainment and the collapse of minimizing
+sequences to a segment, from the lower bound in \eqref{radius} below,
+the inequality \(P>4R\) and the known eigenvalues of rectangles. For the second it proves that a minimizer of
+prescribed diameter exists in the plane, and that one of them has
+constant width. It does this by proving \(\mu_1<\pi^2/d^2\) for the
+Reuleaux triangle of width \(d\) without the \(C^2\) assumption of
+\cite[Proposition~3.3]{PRS}, which was the missing step in the
+compactness argument of \cite{PRS}. It leaves
+\cite[Conjecture~4.3]{PRS}, on the shape of that minimizer, open. It
+does not contain the upper bound in \eqref{radius}. We use that bound to
+find the exact minimum and all minimizers at prescribed diameter in every
+dimension.
+
 \begin{theorem}
 For every such \(\Omega\),
 \begin{equation}
@@ -78,8 +97,9 @@ radial Hessian eigenvalue is \(-k^2\cos(kr)\); the tangential ones are
 \(-k\sin(kr)/r\), which are no larger because \(\tan(kr)\ge kr\).
 At \(c\) the Hessian is \(-k^2 I\). Thus
 \(-\lmax(D^2u)=k^2u\), proving the lower bound in \eqref{radius}.
+This bound is not new: it follows from the ball formula and domain
+monotonicity in \cite[Section~2]{PRS}.
 
-\newpage
 \section{Upper bound: compare along a ray from a near-maximum}
 Let \(\lambda>0\) be admissible in \eqref{def}, with witness \(u\).
 
@@ -98,6 +118,9 @@ The minima are eventually interior, so
 Its Hessian has largest eigenvalue at least \(\phi''(t_\varepsilon)\).
 Passing to the limit gives \(-\phi''(t_0)\ge\lambda v(t_0)\).
 If \(N=1\) this is the original viscosity inequality.
+For continuous \(u\) in the plane, this restriction and the
+distributional inequality below are \cite[Lemma~2]{Stone}, with the same
+argument.
 
 In particular \(v\) is concave. Indeed, if it dips below a chord on
 \([a,b]\), perturb the affine chord by adding
@@ -147,9 +170,9 @@ Thus \(R(\Omega)\le\pi/(2\sqrt\lambda)\) for every admissible
 \(\lambda>0\). This proves the upper bound without assuming an
 eigenfunction at the supremum.
 
-\newpage
 \section{Fixed diameter: attainment and all minimizers}
-The following answers \cite[Conjectures~4.2 and 4.3]{PRS}. It also
+The following answers \cite[Conjectures~4.2 and 4.3]{PRS}. Stone
+\cite{Stone} proved Conjecture~4.2 first. The theorem also
 gives the corresponding minimum and all equality cases in every
 Euclidean dimension.
 \begin{theorem}
@@ -187,7 +210,10 @@ simplex of side \(d\) the average squared distance of its vertices
 from any point \(y\) is
 \(\frac{N}{2(N+1)}d^2+|y-\bar x|^2\), where \(\bar x\) is its centroid.
 So its containment forces equality in the radius bound.
-Now apply \eqref{radius} to obtain \eqref{diam}.
+Now apply \eqref{radius} to obtain \eqref{diam}. The lower bound in
+\eqref{diam} is already in \cite[Section~3]{PRS}, by the same use of
+Jung's theorem; the upper bound in \eqref{radius} adds the attainment and
+the equality cases.
 The interior of a regular simplex shows attainment.
 
 For the planar description, let \(T\) be the equilateral triangle
@@ -213,10 +239,14 @@ the support functions in opposite directions and thus of the bodies.
 The formula also yields the opposite extremum directly: \(R\ge d/2\),
 so the fixed-diameter maximum is \(\pi^2/d^2\), with equality exactly
 for diameter-\(d\) bodies contained in a ball of radius \(d/2\).
+The maximum value, and equality for these bodies, are in
+\cite[Section~3]{PRS}. Stone proved the strict inequality for every planar
+body of constant width other than a disk \cite{StoneCW}.
 
-\newpage
 \section{Fixed perimeter: sharp nonattainment and collapse}
-This answers \cite[Conjecture~4.1]{PRS}.
+This answers \cite[Conjecture~4.1]{PRS}. The theorem is due to Stone
+\cite[Theorem~1]{Stone}, whose proof uses the same enclosing-circle
+argument. We keep our version for completeness.
 \begin{theorem}
 Among planar bounded open convex sets of perimeter \(P>0\), the
 infimum of \(\mu_1\) is \(4\pi^2/P^2\), and it is not attained.
@@ -259,7 +289,10 @@ diameter is continuous as well. This gives convergence of the entire
 normalized sequence.
 
 For comparison, the planar fixed-perimeter \emph{maximum} is
-\(\pi^4/P^2\), uniquely at a disk. Every width is at most \(2R\), so
+\(\pi^4/P^2\), uniquely at a disk. That the disk is a maximizer is
+\cite[Proposition~3.6]{PRS}, which left planar uniqueness open. Stone
+proved the uniqueness first \cite{StoneCW}; here it follows from
+\eqref{radius}. Every width is at most \(2R\), so
 \(P\le2\pi R\); equality makes every width \(2R\). Relative to the
 circumcenter every support value is at most \(R\), hence opposite
 supports must both equal \(R\). This forces a disk and gives the
@@ -267,7 +300,7 @@ planar equality case in the opposite direction.
 
 \medskip
 {\small\color{slate}
-AI disclosure: Proof development, drafting, and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. This is not human peer review or proof-assistant verification. The proof is analytic.}
+AI disclosure: Proof development, drafting, and independent checks used OpenAI GPT-6.2 Astra Ultra under Jaime Nistal's research direction. For the 31 December revision, Claude Code (Claude Opus 5.6) compared the paper with Stone's files. This is not human peer review or proof-assistant verification. The proof is analytic.}
 
 \begin{thebibliography}{9}\small
 \bibitem{PRS}
@@ -275,12 +308,24 @@ E. Parini, J. D. Rossi and A. Salort,
 \emph{Reverse Faber--Krahn inequality for a truncated Laplacian operator},
 Publicacions Matem\`atiques \textbf{66} (2022), no.~2, 441--455,
 \href{https://doi.org/10.5565/publmat6622201}{doi:10.5565/publmat6622201}.
-See Eq.~(1) and Section~4.
+See Eq.~(1) and Section~4. Numbering follows \href{https://arxiv.org/abs/2003.12107v1}{arXiv:2003.12107v1}.
 \bibitem{BGI}
 I. Birindelli, G. Galise and H. Ishii,
 \emph{Towards a reversed Faber--Krahn inequality for the truncated Laplacian},
 Revista Matem\'atica Iberoamericana \textbf{36} (2020), no.~3, 723--740,
 \href{https://doi.org/10.4171/rmi/1146}{doi:10.4171/rmi/1146}.
+\bibitem{Stone}
+B. Stone,
+\emph{Planar largest-Hessian eigenvalue: exact perimeter infimum and
+unconditional fixed-diameter minimizer existence},
+\texttt{blakestone-x/math} repository, 26 December 2026,
+\href{https://github.com/blakestone-x/math/blob/338bada0a81ff02991be25345e8f90f49e3e6132/Geometry/Parini-Rossi-Salort-Truncated-Laplacian-Two-Conjectures-Perimeter-Diameter-20261226/manuscript.md}{commit \texttt{338bada0a8}}.
+\bibitem{StoneCW}
+B. Stone,
+\emph{All planar constant-width nonballs have strict largest-Hessian
+eigenvalue bound},
+\texttt{blakestone-x/math} repository, 26 December 2026,
+\href{https://github.com/blakestone-x/math/blob/338bada0a81ff02991be25345e8f90f49e3e6132/Geometry/Parini-Rossi-Salort-Truncated-Laplacian-Two-Conjectures-Perimeter-Diameter-20261226/constant-width/manuscript.md}{commit \texttt{338bada0a8}}.
 \end{thebibliography}
 \end{document}
 
