@@ -67,6 +67,13 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
 
 These [preprints](https://conjectures.nist.al/catalogue/?proof=preprint#entries) received independent AI review. Each release describes what the reviewers checked. Human peer review is a separate process.
 
+- [Perfect Graph Sandwich Is NP-complete](perfect-graph-sandwich/paper.pdf) · [LaTeX](perfect-graph-sandwich/paper.tex) · [release and prior work](perfect-graph-sandwich/README.md)
+- [A Counterexample to the Fractional Coloring Conjecture for Intersections of Two Matroids](fractional-matroid-coloring/paper.pdf) · [LaTeX](fractional-matroid-coloring/paper.tex) · [release and prior work](fractional-matroid-coloring/README.md)
+- [Optimal Expected Rates for Monotone Binary Learning](optimal-monotone-binary-learning/paper.pdf) · [LaTeX](optimal-monotone-binary-learning/paper.tex) · [release and prior work](optimal-monotone-binary-learning/README.md)
+- [Hypergraphs of bounded disjointness: the Scott–Wilmer conjectures](scott-wilmer-bounded-disjointness/paper.pdf) · [LaTeX](scott-wilmer-bounded-disjointness/paper.tex) · [release and prior work](scott-wilmer-bounded-disjointness/README.md)
+- [Proof of Kato–Kosuda–Tokushige’s stronger product inequality](kato-kosuda-tokushige-product/paper.pdf) · [LaTeX](kato-kosuda-tokushige-product/paper.tex) · [release and prior work](kato-kosuda-tokushige-product/README.md)
+- [Proof of the Alon–Defant conjecture on irredundance in direct products](alon-defant-irredundance/paper.pdf) · [LaTeX](alon-defant-irredundance/paper.tex) · [release and prior work](alon-defant-irredundance/README.md)
+
 - [Ordering the images of arbitrary linear forms on a common integer set](nathanson-ordering-linear-form-images/paper.pdf) · [LaTeX](nathanson-ordering-linear-form-images/paper.tex) · [release and prior work](nathanson-ordering-linear-form-images/README.md).
 - [A hexagonal counterexample to the four-point relative-distance conjecture](langi-lassak-four-point/paper.pdf) · [LaTeX](langi-lassak-four-point/paper.tex) · [release and prior work](langi-lassak-four-point/README.md) · [aiXiv:2612.12713](https://aixiv.online/abs/2612.12713).
 - [Trees with the same distinct positive eigenvalues and unbounded order ratios](csikvari-almost-integral-trees/paper.pdf) · [LaTeX](csikvari-almost-integral-trees/paper.tex) · [release and prior work](csikvari-almost-integral-trees/README.md).

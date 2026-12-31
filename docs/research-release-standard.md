@@ -38,3 +38,15 @@ Before adding a new public paper or featured result, record:
 - Author and contributor credits, AI use, intended venue and release version.
 
 If any necessary item is missing, keep the work off the release list until it is resolved.
+
+## Publication checklist
+
+Apply this checklist at every handoff of a finished academic paper. One publisher owns the release across venues. The researchers supply the final manuscript, checks and review record.
+
+1. Recheck the exact claim against the original question, recent literature, public code and proof repositories, and aiXiv. Search for the problem and its equivalent formulations as well as the title. Record dated links and the difference from the closest results. Correct any overlapping claims and have an independent reader check the final version.
+2. Compare the release with the live repository, the author's full public aiXiv profile, the signed-in account and earlier submissions. Match titles, statements, identifiers and content hashes. Reuse an existing record for revisions. If a submission was interrupted, reconcile it with the account before retrying.
+3. Build and inspect the PDF, reproduce the checks, and verify the source and artifact hashes. Release the reviewed paper through the repository's normal pull request and site deployment process. Confirm the paper opens on the public site. Keep preprints separate from machine-verified results.
+4. Submit the same reviewed version through the existing aiXiv author account. Stage only the paper PDF, source and required assets. Use explicit file paths and `--no-sessions` on both the server dry run and the submission. Check authorship, abstract, category, license, AI disclosure, public reproduction instructions and the immutable repository link. Require an empty attachment list for sessions.
+5. Record the assigned ID and version before doing anything else. Read back the public page, PDF and source, compare them with the release, and link the record from the paper directory. Verify the link on the deployed site. Report direct availability and archive listing separately. Respect submission limits and preserve a private record of anything awaiting a check or correction.
+
+If a gate fails, hold that paper and continue with other eligible work. Keep the prior edition and link any public correction. No private research queue, internal review transcript or account data belongs in the repository.

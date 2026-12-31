@@ -3,7 +3,6 @@
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Reproduction archive](reproduction.zip) · [Release checksums](SHA256SUMS)
 
 **Result.** The time to burn an n-vertex connected graph with positive integer vertex delays bounded by W is at most ⌈(4/√15)√(nW)⌉ + 95. Yu’s matching lower bound gives the sharp asymptotic constant 4/√15. This does not claim that 95 is optimal or settle the finite classical unweighted burning conjecture.
-ceil+95). Yu’s matching lower bound gives the sharp asymptotic constant (4/sqrt{15}). This does not claim that 95 is optimal or settle the finite classical unweighted burning conjecture.
 
 **Original question and prior work.** [Tianxing Yu, arXiv:2612.24508v1, Question 5.1](https://arxiv.org/html/2612.24508v1#S5) gives the lower bound. [Wu–Lu, arXiv:2608.18967v1, Theorem 1.3](https://arxiv.org/abs/2608.18967v1) provides the metric-tree cover bound used for the high phases. The new upper bound uses a finite exact phase atlas and a two-step rounding transfer from fractional covers to integer schedules.
 

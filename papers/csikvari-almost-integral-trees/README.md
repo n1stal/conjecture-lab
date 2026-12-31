@@ -1,5 +1,7 @@
 # Trees with the same distinct positive eigenvalues and unbounded order ratios
 
+[aiXiv:2612.13748](https://aixiv.online/abs/2612.13748) · [PDF](paper.pdf) · [LaTeX](paper.tex)
+
 **Result.** Csikvári’s Conjecture 3.2 is false: the canonical tree with distinct positive eigenvalues √2, 2 and √6 has 17 vertices, but another tree with precisely those distinct positive eigenvalues has 21. Across a family of radicand sets the ratio of the competing order to the canonical order is unbounded, even when both trees have the largest possible diameter.
 
 **Scope.** The sets of positive eigenvalues coincide; their multiplicities do not. This does not resolve Conjecture 3.1 about integer eigenvalues. The paper also answers Question 4 for two positive eigenvalues: √(n−1) and √n occur as the two largest eigenvalues of an almost-integral tree exactly for integers n ≥ 4. We do not claim a sharp maximum order for any individual radicand set.

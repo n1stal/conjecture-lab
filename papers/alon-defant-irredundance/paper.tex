@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\IR}{IR}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\title{Proof of the Alon--Defant conjecture on irredundance in direct products}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the upper irredundance number, upper domination number,
+and independence number of every finite direct product of complete
+multipartite graphs coincide. This establishes Conjecture~1.2 of
+Alon and Defant (2020), including products with arbitrary unequal part
+sizes and the remaining cases of the earlier balanced conjectures.
+A determinant tensor representation yields a strengthened rank bound
+on the social vertices of an irredundant set. We then compress the
+lonely vertices to a coordinatewise downset without decreasing its
+weight or increasing its tensor rank. Extending a corresponding
+complement-free Boolean downset produces an independent set large
+enough to account for the original irredundant set.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs here are finite, simple and undirected. For graphs
+\(H_1,\ldots,H_t\), let \(H_1\times\cdots\times H_t\) denote their
+\emph{direct product}: its vertex set is the Cartesian product of the
+vertex sets, and two vertices are adjacent exactly when their
+coordinates are adjacent in every factor. This is also known as the
+tensor or categorical product, not the Cartesian or strong product.
+
+For a graph \(G\), write \(N[v]\) for the closed neighborhood of \(v\).
+A set \(S\subseteq V(G)\) is irredundant if for each \(v\in S\) there is
+a private witness in \(N[v]\setminus\bigcup_{u\in S\setminus\{v\}}N[u]\).
+The upper irredundance number \(\IR(G)\) is the maximum size of such a
+set. Equivalently, it is the maximum size of an inclusion-maximal
+irredundant set, since irredundance is hereditary. Write \(\Gamma(G)\)
+for the maximum size of an inclusion-minimal dominating set and
+\(\alpha(G)\) for the independence number. A maximum independent set
+is a minimal dominating set, and every minimal dominating set is
+irredundant, so
+\begin{equation}\label{chain}
+ \alpha(G)\leq\Gamma(G)\leq\IR(G).
+\end{equation}
+
+Defant and Iyer \cite[Conjecture~4.2]{DI} conjectured that the upper
+domination number of a direct product of balanced complete multipartite
+graphs is its order divided by the smallest number of parts of a
+factor. Burcroff strengthened this to equality of upper irredundance
+and independence in the balanced case
+\cite[Conjecture~6.1 of the second preprint version]{B}.
+Alon and Defant \cite[Theorem~1.2]{AD} proved the balanced conjecture
+except for 37 explicitly listed products and, in their Conjecture~1.2,
+removed the balance assumption entirely. We establish the latter.
+
+\begin{theorem}\label{main}
+Let \(H_1,\ldots,H_t\) be complete multipartite graphs, with arbitrary
+part sizes. For \(G=H_1\times\cdots\times H_t\),
+\[
+ \IR(G)=\Gamma(G)=\alpha(G).
+\]
+\end{theorem}
+
+The proof is self-contained and does not enumerate the 37 exceptions.
+It strengthens the polynomial-method bound of Alon--Defant
+\cite[Theorem~1.3 and Section~2]{AD}, which controls the social portion
+of an irredundant set even for unbalanced factors.
+
+\section{Part tuples and the rank bound}
+If a factor has no vertices the product is empty. If a factor is
+edgeless the product is edgeless. Both cases satisfy the theorem
+immediately. Under the convention that a product of no graphs is
+the single-vertex graph, that case is immediate as well.
+Henceforth \(t\geq1\), and each factor has at least two nonempty parts.
+
+Label the parts of factor \(i\) by \(0,\ldots,b_i-1\), in order of
+nonincreasing sizes
+\[
+ m_i(0)\geq m_i(1)\geq\cdots\geq m_i(b_i-1)\geq1.
+\]
+Let \(\mathcal A=\prod_{i=1}^{t}\{0,\ldots,b_i-1\}\).
+Each \(a\in\mathcal A\) specifies a cell of product vertices of size
+\(w(a)=\prod_i m_i(a_i)\). Say that two tuples \emph{agree} if they
+have an equal coordinate. Two product vertices are adjacent exactly
+when their part tuples disagree in every coordinate. In particular,
+a family of pairwise agreeing tuples specifies an independent set
+by including all vertices of its cells. For \(F\subseteq\mathcal A\)
+write \(w(F)=\sum_{a\in F}w(a)\).
+
+Let \(V=(\mathbb R^2)^{\otimes t}\), of dimension \(2^t\). Set
+\[
+ v(a)=\bigotimes_{i=1}^t(1,a_i),\qquad
+ R(F)=\dim\operatorname{span}\{v(a):a\in F\}.
+\]
+For an actual graph vertex \(x\) let \(v(x)\) denote the tensor of
+its part tuple. The map need not be injective. On \(\mathbb R^2\)
+use the determinant form \(J\), and on \(V\) use the bilinear form
+\(B=J^{\otimes t}\). This form is nondegenerate since each tensor
+factor is nondegenerate. It satisfies
+\(B(y,x)=(-1)^t B(x,y)\) for vectors \(x,y\), and
+\[
+ B(v(a),v(c))=\prod_{i=1}^t(c_i-a_i).
+\]
+The right-hand side is nonzero exactly when the two tuples disagree
+in every coordinate.
+
+Following the terminology of \cite{AD}, split an irredundant set
+\(S\) into its lonely vertices \(L\), which have no neighbors in
+\(S\), and social vertices \(T=S\setminus L\).
+For every \(x\in T\), irredundance gives a vertex \(p_x\notin S\)
+whose only neighbor in \(S\) is \(x\): a member of \(S\setminus\{x\}\)
+cannot serve as a private witness because it belongs to its own
+closed neighborhood, and \(x\) cannot serve because it is social.
+These private neighbors are pairwise distinct.
+
+\begin{lemma}\label{rankbound}
+Let \(E=\operatorname{span}\{v(x):x\in L\}\) and \(r=\dim E\).
+Then
+\[
+ |T|\leq 2^t-2r.
+\]
+\end{lemma}
+\begin{proof}
+The subspace \(E\) is totally isotropic for \(B\), since all pairs
+of lonely vertices are nonadjacent. Write
+\(E^\perp=\{z:B(e,z)=0\text{ for all }e\in E\}\); by the symmetry sign
+of \(B\) this is also the left orthogonal space. Nondegeneracy gives
+\(\dim E^\perp=2^t-r\), and \(E\subseteq E^\perp\). The form descends
+to \(E^\perp/E\), a space of dimension \(2^t-2r\).
+Both \(v(x)\) and \(v(p_x)\) are in \(E^\perp\) for \(x\in T\),
+by loneliness and the private-neighbor property.
+In the quotient, the pairing matrix between the ordered lists
+\((v(x)+E)_{x\in T}\) and \((v(p_x)+E)_{x\in T}\) is diagonal with
+nonzero diagonal entries. The first list is therefore linearly
+independent, as pairing a relation with each member of the second
+list shows. This yields the stated bound.
+\end{proof}
+
+Let \(A\subseteq\mathcal A\) be the family of distinct part tuples
+represented in \(L\). This family is pairwise agreeing, with
+\(R(A)=r\) and \(w(A)\geq|L|\). We next transform \(A\) in order to
+use the additional dimension deficit in Lemma~\ref{rankbound}.
+
+\section{Weight and tensor rank under compression}
+A compression in coordinate \(i\) replaces each fiber of a tuple
+family, with all coordinates except \(i\) fixed, by the initial
+segment of equal cardinality in coordinate \(i\).
+
+\begin{lemma}\label{compression}
+Coordinate compression never decreases weight or increases tensor
+rank. It preserves the property of being pairwise agreeing.
+\end{lemma}
+\begin{proof}
+The weight assertion follows from the chosen order of the parts:
+among fibers of a given cardinality the initial segment has the
+largest total weight, with the other coordinate factors fixed.
+
+Suppose the original family is pairwise agreeing. Two different
+projections to the other coordinates either agree in some
+coordinate, in which case every pair of their lifted tuples
+continues to agree, or disagree everywhere. In the latter case,
+every choice of a label from the first nonempty fiber and a label
+from the second must give the same label. Thus both original
+fibers are identical singletons, and after compression both
+contain only label zero. Pairs in one fiber share another coordinate
+if \(t\geq2\). For \(t=1\), the agreeing family has at most one tuple,
+and the assertion holds as well.
+
+For rank, permute coordinates to place \(i\) last. Let \(U\) denote
+the projected tuples of nonempty fibers, and \(W\subseteq U\)
+those of fibers of size at least two. In
+\(V'=(\mathbb R^2)^{\otimes(t-1)}\) (with \(V'=\mathbb R\) for \(t=1\)),
+let \(E_U,E_W\) be their tensor spans, of dimensions \(d_U,d_W\).
+The original family's span contains \(E_W\otimes\mathbb R^2\):
+two distinct last-coordinate labels provide independent last
+factors. Quotient by this subspace, which has dimension \(2d_W\).
+The ambient quotient identifies with
+\((V'/E_W)\otimes\mathbb R^2\). Contracting the last factor with
+the linear functional \((z_0,z_1)\mapsto z_0\) maps the original
+span's quotient image onto \(E_U/E_W\), since each nonempty fiber
+provides a vector with last factor \((1,j)\) for some label \(j\).
+It follows that the original rank is at least
+\[
+ 2d_W+(d_U-d_W)=d_U+d_W.
+\]
+
+After compression the span is exactly
+\[
+ (E_U\otimes\operatorname{span}\{(1,0)\})
+  +(E_W\otimes\operatorname{span}\{(1,1)\}).
+\]
+Every nonempty fiber contains zero and every fiber of size at least
+two contains one. All other last factors lie in the span of these
+two independent vectors. The two displayed subspaces intersect
+trivially, so the compressed rank is \(d_U+d_W\).
+\end{proof}
+
+Apply changing compressions successively to \(A\). Every compression
+that changes the family strictly decreases the nonnegative integer
+sum of all coordinate labels over all its tuples. The process thus
+terminates at a family \(C\) fixed by every compression. Such a family
+is a downset for the coordinatewise order: each coordinate of a tuple
+can be decreased while holding the others fixed. Lemma~\ref{compression}
+gives
+\[
+ R(C)\leq r,\qquad w(C)\geq |L|,
+\]
+and \(C\) remains pairwise agreeing.
+
+\section{Boolean downsets and their extensions}
+
+For \(a\in\mathcal A\), let \(\supp(a)=\{i:a_i>0\}\).
+Identify binary tuples with subsets of \([t]=\{1,\ldots,t\}\) and put
+\[
+ \mathcal D=\{\supp(a):a\in C\cap\{0,1\}^t\}.
+\]
+It is a Boolean downset, meaning it contains every subset of each
+of its elements. Its cardinality is \(R(C)\): the binary tensors
+form a basis of \(V\), and in that basis the tensor of any tuple
+\(a\in C\) expands using only binary tuples coordinatewise at most
+\(a\). Indeed, a zero coordinate uses only \((1,0)\); any other
+coordinate is a linear combination of \((1,0),(1,1)\). Because
+\(C\) is a downset, all the occurring basis vectors lie in \(C\).
+Thus the span of \(C\) equals the span of its binary tensors.
+
+For a family of subsets \(\mathcal D\), let
+\(\overline{\mathcal D}=\{[t]\setminus D:D\in\mathcal D\}\).
+Since the binary tuples in \(C\) agree pairwise, \(\mathcal D\)
+is disjoint from \(\overline{\mathcal D}\). This, together with the
+downset property, implies
+\[
+ D_1\cup D_2\ne[t]\quad(D_1,D_2\in\mathcal D);
+\]
+otherwise \([t]\setminus D_1\subseteq D_2\) would also belong to
+\(\mathcal D\). Consequently the family of \emph{all} tuples \(a\)
+with \(\supp(a)\in\mathcal D\) is pairwise agreeing, since the supports
+of any two such tuples omit a common coordinate, where both labels
+are zero. This family contains \(C\): the binary indicator of
+\(\supp(a)\) is coordinatewise at most \(a\in C\).
+The associated independent set therefore has size at least \(w(C)\).
+
+Each support \(D\subseteq[t]\) accounts for exactly
+\begin{equation}\label{supportweight}
+ W(D)=\prod_{i\notin D}m_i(0)
+        \prod_{i\in D}\left(\sum_{j=1}^{b_i-1}m_i(j)\right)
+\end{equation}
+actual graph vertices in this construction. These sets of vertices
+are disjoint for distinct supports.
+
+\begin{lemma}\label{extension}
+A Boolean downset \(\mathcal D\) disjoint from
+\(\overline{\mathcal D}\) extends to such a downset of size
+\(2^{t-1}\), by adding one support at a time. Moreover, for any
+fixed \(j\in[t]\), the extension may be chosen so that all added
+supports omit \(j\).
+\end{lemma}
+\begin{proof}
+The family of unassigned supports
+\(\mathcal H=2^{[t]}\setminus(\mathcal D\cup\overline{\mathcal D})\)
+is closed under complementation. If it is nonempty, choose an
+inclusion-minimal \(Z\in\mathcal H\). Every proper subset of \(Z\)
+belongs to \(\mathcal D\): it cannot belong to \(\mathcal H\) by
+minimality, and it cannot belong to \(\overline{\mathcal D}\) since
+the latter is an upset and \(Z\notin\overline{\mathcal D}\).
+Thus adding \(Z\) preserves the downset property. It also preserves
+the complement exclusion, since the complement of \(Z\) is not in
+\(\mathcal D\) and cannot equal \(Z\) for \(t\geq1\).
+Each addition removes precisely two elements of \(\mathcal H\).
+Eventually the extended family has \(2^{t-1}\) elements.
+
+If the additional requirement on \(j\) is imposed, whenever
+\(\mathcal H\ne\varnothing\) one member omits \(j\), by complement
+closure. Choose a minimal member among those omitting \(j\).
+Every subset of such a member omits \(j\) too, so it is also
+minimal in the full \(\mathcal H\). The preceding proof applies
+at every step.
+\end{proof}
+
+\section{Completion of the proof}
+
+First suppose some factor has a part of size at least two.
+Choose its coordinate \(j\), so \(m_j(0)\geq2\).
+Use the extension of Lemma~\ref{extension} with each added support
+omitting \(j\). Every added support has weight at least two by
+\eqref{supportweight}; all remaining factors in that formula are
+positive integers. The initial independent set from \(\mathcal D\)
+has size at least \(|L|\). The extended downset remains disjoint
+from its complement, so its saturated family is still independent.
+As \(|\mathcal D|=R(C)\leq r\), we obtain
+\[
+ \alpha(G)\geq |L|+2(2^{t-1}-|\mathcal D|)
+ \geq |L|+2^t-2r\geq |L|+|T|=|S|,
+\]
+using Lemma~\ref{rankbound}. This includes arbitrary unequal part
+sizes and imposes no bound on the largest relative part size.
+
+It remains to consider the case where every part of every factor
+is a singleton, so the factors are complete graphs. If some factor
+is \(K_2\), the product is bipartite, and in fact
+\(\IR(G)=\alpha(G)\) for any bipartite graph: the induced graph on
+\(T\) and the pairwise distinct private neighbors \(p_x\), \(x\in T\),
+has \(2|T|\) vertices and a bipartition class of size at least
+\(|T|\). This independent class is disjoint from and anticomplete
+to \(L\), so it can be augmented by \(L\) to reach \(|S|\).
+
+Assume all complete factors have order at least three. If \(L\ne
+\varnothing\), the downset \(\mathcal D\) is nonempty and contains
+the empty support. Every new support in the extension is therefore
+nonempty. By \eqref{supportweight}, its weight is at least two,
+since in at least one coordinate it admits \(b_i-1\geq2\) positive
+labels. The same displayed bound proves \(\alpha(G)\geq|S|\).
+
+If \(L=\varnothing\), Lemma~\ref{rankbound} gives \(|S|\leq2^t\).
+Fixing a coordinate with the smallest number of vertices gives
+an independent set of order at least \(3^{t-1}>2^t\) when \(t\geq3\).
+For \(t=2\), this argument gives at least four vertices when some
+factor has order at least four. For \(t=1\), the graph is complete,
+and an irredundant set has at most one vertex.
+
+The only outstanding case is \(K_3\times K_3\) with all members of
+\(S\) social. Its independence number is at least three. Suppose
+\(|S|=4\), the only possible larger value by Lemma~\ref{rankbound}.
+Choose the four distinct private neighbors, forming \(P\), and let
+\(z\) be the remaining vertex of the nine-vertex product. The graph
+is 4-regular and exactly four edges join \(S\) to \(P\). If \(e(X)\)
+denotes the number of edges induced by \(X\) and \(e(X,Y)\) the number
+between disjoint sets \(X,Y\), then summing degrees gives
+\[
+ 16=2e(S)+4+e(S,\{z\}),\qquad
+ 16=2e(P)+4+e(P,\{z\}).
+\]
+Both induced edge counts are at least four. But each adjacent pair
+in \(K_3\times K_3\) has exactly one common neighbor, obtained from
+the unused row and column. Hence no four vertices induce five or
+more edges, since that would contain two triangles sharing an edge.
+It follows that \(e(S)=e(P)=4\), forcing \(z\) to be adjacent to
+all eight vertices in \(S\cup P\), contrary to its degree four.
+Thus \(|S|\leq3\) here too.
+
+We have proved \(|S|\leq\alpha(G)\) for every irredundant set \(S\).
+Combining this with \eqref{chain} proves Theorem~\ref{main}.
+
+\section{Balanced and unbalanced products}
+\begin{corollary}
+For balanced complete multipartite factors, where factor \(i\) has
+\(b_i\) parts each of size \(m_i\), and \(N=\prod_i b_i m_i\),
+\[
+ \IR(G)=\Gamma(G)=\alpha(G)=\frac{N}{\min_i b_i}.
+\]
+\end{corollary}
+\begin{proof}
+If some \(b_i=1\) the graph is edgeless. Otherwise put \(q=\min_i b_i\).
+The independence formula is the known balanced case, following for
+example from the clique partition of \cite[Lemma~4.3]{DI}. For
+completeness, fixing a part in a minimum-\(b_i\) coordinate gives
+\(N/q\) vertices. A uniformly randomized ordered \(q\)-clique
+is constructed by independently selecting in each coordinate
+\(q\) distinct part labels in a uniformly random order and one
+uniform vertex from each chosen part, and then pairing coordinates
+position by position. Each product vertex belongs to the clique
+with probability \(q/N\), by balance, and an independent set can
+meet the clique at most once. Taking expectations gives the
+matching upper bound. Theorem~\ref{main} yields the remaining
+equalities.
+\end{proof}
+
+The unbalanced theorem asserts equality of the three invariants,
+not the balanced formula with the relative size of a largest part.
+For example, \((K_{2,1})^3\) has four complete bipartite components
+\(K_{8,1}\) and three copies of \(K_{4,2}\), corresponding to pairs
+of complementary part tuples. Its independence number is
+\(8+3\cdot4=20\), strictly greater than \(27\cdot(2/3)=18\).
+This example is consistent with the theorem.
+
+\section*{Contribution and verification}
+The proof was developed using Asri, an OpenAI GPT-6.2 Astra Ultra
+assistant, under the author's direction. Independent AI checks
+reviewed the argument and performed exact finite diagnostics,
+including integer tensor-rank tests and independent weighted
+irredundance enumeration. OpenAI Codex assisted with release
+preparation. The theorem rests on the analytic proof, not finite
+testing. No human peer review or formal proof-assistant verification
+is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{AD}
+N.~Alon and C.~Defant,
+\emph{Isoperimetry, stability, and irredundance in direct products},
+Discrete Mathematics \textbf{343} (2020), 111902.
+\href{https://doi.org/10.1016/j.disc.2020.111902}{doi:10.1016/j.disc.2020.111902};
+\href{https://arxiv.org/abs/1904.02595v1}{arXiv:1904.02595v1}.
+
+\bibitem{B}
+A.~Burcroff,
+\emph{Domination parameters of the unitary Cayley graph of
+\(\mathbb Z/n\mathbb Z\)},
+Discussiones Mathematicae Graph Theory \textbf{43} (2023), 95--114.
+\href{https://doi.org/10.7151/dmgt.2352}{doi:10.7151/dmgt.2352};
+\href{https://arxiv.org/abs/1809.04769v2}{arXiv:1809.04769v2}.
+
+\bibitem{DI}
+C.~Defant and S.~Iyer,
+\emph{Domination and upper domination of direct product graphs},
+Discrete Mathematics \textbf{341} (2018), 2742--2752.
+\href{https://doi.org/10.1016/j.disc.2018.06.031}{doi:10.1016/j.disc.2018.06.031};
+\href{https://arxiv.org/abs/1708.01305v2}{arXiv:1708.01305v2}.
+\end{thebibliography}
+\end{document}

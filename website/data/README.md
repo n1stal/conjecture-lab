@@ -65,6 +65,15 @@ entry always takes precedence. An automatically discovered paper can enter
 only the AI-reviewed preprint list. It cannot create a formal registration
 or a featured selection.
 
+After confirming the public aiXiv record, link it in the paper's README
+using the label and URL format in
+[this release](../../papers/csikvari-almost-integral-trees/README.md).
+The label `aiXiv:` followed by the identifier is reserved for that paper.
+Use descriptive titles when citing other aiXiv results. The site checks
+that the identifier matches the URL and tests reject duplicates across
+preprints. A `checks/` directory links readers to the verification files
+at the same commit as the paper.
+
 ## Optional editorial metadata
 
 [preprints.json](preprints.json) is keyed by paper directory name. All fields

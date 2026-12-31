@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\SAT}{\textsc{3-SAT}}
+\title{Perfect Graph Sandwich Is NP-complete}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given two graphs on the same vertex set whose edge sets are nested, the Perfect Graph Sandwich problem asks whether there is a perfect graph between them. We prove that the problem is NP-complete, answering the open question reiterated by Bodirsky and Guzm\'an-Pro (2026, Section~1). Hardness holds even if deleting a specified vertex from the upper graph leaves a bipartite graph, so every permitted completion is automatically $K_4$-free. The reduction from \SAT{} uses a simple component characterization of perfection for a bipartite graph plus one vertex. This characterization and the reduction are proved elementarily; general polynomial-time perfect-graph recognition supplies membership in NP.
+\end{abstract}
+\section{Introduction}
+A graph $G$ is \emph{perfect} when $\chi(J)=\omega(J)$ for every induced subgraph $J$ of $G$. In a graph sandwich problem~\cite{GKS}, an instance specifies finite simple undirected graphs $G_1=(V,E_1)$ and $G_2=(V,E_2)$ with $E_1\subseteq E_2$. The task is to find a graph $G=(V,E)$ with $E_1\subseteq E\subseteq E_2$ belonging to a specified class. Equivalently, one gives disjoint sets of required edges and forbidden pairs on $V$; all other pairs are optional. Here the class is that of all perfect graphs, and there is no bound on the number of optional edges selected.
+
+The general perfect-graph sandwich problem remained explicitly unresolved in Cameron, Chaniotis, de Figueiredo and Spirkl~\cite[Sections~1 and~4]{CCFS} and in Bodirsky and Guzm\'an-Pro~\cite[Section~1]{BG}, version~2 dated 10 December 2026. The former work proves hardness for odd-hole-free and even-hole-free sandwich problems separately. The latter establishes hardness for certain restricted perfect-graph classes, including $K_k$-free perfect graphs ($k\ge4$; Corollary~17), not for the unrestricted perfect class. A hardness proof for a restricted target class does not by itself give hardness for a larger class, because completions outside the restricted target may be allowed. In contrast, the upper graph in our reduction itself has no $K_4$. Budgeted perfect-graph edge modification~\cite{NSS} and the exact integer-programming approach to perfect graph modification in~\cite{EET} are distinct from an unconditional complexity classification of the unrestricted sandwich problem. The existence of an \emph{imperfect} completion~\cite{CFS} also has different quantifiers from the existence of a perfect completion.
+
+\begin{theorem}\label{thm:main}
+Perfect Graph Sandwich is $\NP$-complete. This holds even when a vertex $a$ and a bipartition of $G_2-a$ are part of the input.
+\end{theorem}
+\section{A component test for perfection}
+An \emph{odd hole} is an induced odd cycle of length at least five. Write $N_G(a)$ for the neighbors of $a$.
+\begin{lemma}\label{lem:component}
+Let $H$ be a bipartite graph with shores $L,R$. Let $G$ consist of $H$ plus a vertex $a$ with neighborhood $N\subseteq V(H)$, and put $U=V(H)\setminus N$. Then $G$ is perfect if and only if, for every component $C$ of $H[U]$, every pair $x\in L\cap N$, $y\in R\cap N$ with a neighbor each in $C$ satisfies $xy\in E(H)$.
+\end{lemma}
+\begin{proof}
+Every odd hole of $G$ contains $a$, since $H$ is bipartite. Deleting $a$ from such a hole leaves an induced odd-length path of length at least three, with nonadjacent endpoints in $N$ on opposite shores. The interior lies in $U$, hence in one component of $H[U]$. Conversely, if an opposite-shore pair $x,y$ in $N$ is nonadjacent and both have a neighbor in a component $C$ of $H[U]$, a shortest $x$--$y$ path in $H[C\cup\{x,y\}]$ is induced, has odd length at least three, and has its interior in $U$. Adding $a$ closes it to an odd hole.
+
+Thus the stated condition is equivalent to the absence of odd holes. Every induced subgraph $J$ of $G$ is 3-colorable, by using two colors on the shores and a third on $a$ if present. If $J$ contains a triangle, $\chi(J)=\omega(J)=3$. Otherwise, if $J$ is not bipartite a shortest odd cycle in $J$ is chordless, since a chord produces a shorter odd cycle. As $J$ has no triangle, this would be an odd hole. If there are no odd holes, every triangle-free induced $J$ is therefore bipartite and has $\chi(J)=\omega(J)$, including edgeless and empty cases. Hence $G$ is perfect. Conversely an odd hole violates perfection. This proves the equivalence.
+\end{proof}
+\section{Reduction from satisfiability}
+We use the standard NP-complete problem \SAT{}~\cite{GJ}; clauses have at most three literals. If the input contains an empty clause, output a fixed no-instance, consisting of a forced $C_5$ with $a$ any vertex on that cycle. An empty conjunction has a one-vertex yes-instance. For the remaining instances let $r$ be the number of literal occurrences and $m$ the number of clauses, each nonempty, so $m\le r$. Distinct occurrences have distinct vertices, even if they are occurrences of the same literal.
+
+Construct a vertex $a$ and two shores $L,R$. In the required/forbidden-pair model, forbid all pairs within a shore. Classify shore vertices as \emph{forced neighbors} of $a$ (require the edge to $a$), \emph{forced nonneighbors} (forbid it), or optional (permit but do not require it). All cross-shore pairs are optional unless explicitly required or forbidden below.
+
+For distinct previously constructed endpoints $u,v$, a path gadget $P(u,v)$ is a required path of length two if they lie on the same shore, and three if they lie on opposite shores. Its interior vertices are new, alternate between shores, and are all forced nonneighbors of $a$. All path interiors are fresh, and no path requires the pair $uv$ itself.
+
+\begin{enumerate}
+\item For each literal occurrence $i$ introduce an optional vertex $x_i$, in $L$ for a positive occurrence and in $R$ for a negative occurrence. For every pair of opposite-sign occurrences $i,j$ of the same variable, forbid the cross pair $x_ix_j$ and add $P(x_i,x_j)$.
+\item For each clause $D$ with ordered occurrence list $i_1,\ldots,i_s$, add two fresh forced neighbors $b_D\in L$ and $c_D\in R$ of $a$. Forbid the cross pair $b_Dc_D$. Add a path gadget for every consecutive pair in the list
+\[b_D,x_{i_1},x_{i_2},\ldots,x_{i_s},c_D.\]
+Together these paths form a required path from $b_D$ to $c_D$.
+\end{enumerate}
+
+There is no conflicting specification: a pair inside a shore is never a required edge; every path edge has at least one fresh interior vertex; the forbidden cross pairs are exclusively opposite-sign occurrence endpoint pairs and clause-anchor pairs. The requirements involving $a$ are disjoint from the other pairs. The number of conflict paths is $O(r^2)$ and the number of clause-path gadgets is $r+m=O(r)$. Thus the number of vertices is $O(r^2)$ and the instance is constructible in polynomial time, even with an explicit representation of the upper graph. Supply $a$ and the shores as part of the instance.
+
+\subsection{Soundness}
+Suppose there is a perfect completion $G$. Let $H=G-a$, let $N=N_G(a)$ and let $U=V(H)\setminus N$. The graph $H$ is bipartite with the prescribed shores. By Lemma~\ref{lem:component}, whenever a required path joins opposite-shore forced or chosen neighbors of $a$ through vertices in $U$, its endpoints cannot form a forbidden pair. Indeed, the endpoints touch the same component of $H[U]$ regardless of other optional edges present in the completion.
+
+In particular, no two vertices $x_i,x_j$ representing opposite signs of a variable can both belong to $N$: the two interior vertices of their required length-three path belong to $U$ and their endpoint pair is forbidden. Moreover, every clause has an occurrence vertex in $N$. Otherwise its entire required path between $b_D$ and $c_D$ has interior in $U$, contradicting the lemma, since both anchors belong to $N$ and their opposite-shore pair is forbidden.
+
+Set a variable true if a positive occurrence is in $N$, false if a negative occurrence lies in $N$, and arbitrarily if neither does. The absence of opposite-sign selections makes this a consistent assignment. Every clause has a selected occurrence, whose literal is true under the assignment. Hence the input formula is satisfiable.
+
+\subsection{Completeness}
+Suppose the input formula has a satisfying assignment. Let $N$ consist of all clause anchors and all vertices $x_i$ whose literal is true, and let every other shore vertex belong to $U$. Construct $H$ by using all required shore edges, and also every permitted cross-shore pair with both endpoints in $N$. No other optional edges are used. Add $a$ with neighborhood exactly $N$. This is an allowed completion.
+
+In $H$, an opposite-shore pair in $N$ fails to be adjacent only if it is explicitly forbidden. No opposite-sign occurrence pair has both vertices in $N$. It remains to examine $b_D,c_D$ for each clause $D$.
+
+Before deleting $N$, the required clause paths are pairwise vertex-disjoint. Every clause contains a true literal, whose occurrence vertex belongs to $N$. Thus deleting $N$ separates the first and last contiguous $U$-segments of each clause path into distinct pieces. Each anchor has exactly one required neighbor in $U$, its adjacent path interior vertex, and every added optional edge lies within $N$. Every conflict path has exactly one endpoint in $N$ and one in $U$, since its literals are opposite signs of the same variable and all true occurrences were selected. On deleting $N$ this path leaves an interior segment attached only to its single unselected occurrence vertex. The interiors of different conflict paths are disjoint, and the segments cannot connect two distinct unselected occurrence vertices. Hence $H[U]$ is precisely the union of the $U$-pieces of clause paths, with these pendant segments attached at single unselected occurrence vertices. No two separate pieces of clause paths can be joined. In particular, $b_D$ and $c_D$ touch different components of $H[U]$.
+
+Every forbidden opposite-shore pair in $N$ therefore satisfies the component condition vacuously, and all other opposite-shore pairs in $N$ are adjacent. Lemma~\ref{lem:component} proves that $G$ is perfect.
+
+\section{Complexity and scope}
+The reduction proves hardness for the promised upper-graph class of Theorem~\ref{thm:main}. A certificate for the general problem is the edge set of a proposed perfect completion. One checks the sandwich constraints and recognizes perfect graphs in polynomial time using the Berge recognition algorithm~\cite{CCLSV} and the Strong Perfect Graph Theorem~\cite{CRST}. For the restricted upper-graph class of the reduction, Lemma~\ref{lem:component} alone gives a polynomial-time certificate check. This completes the proof of Theorem~\ref{thm:main}.
+
+The proof is for arbitrary sandwich inputs (no prescribed clique restriction on the target), and uses a particularly restricted upper graph. It does not impose that both input graphs already are perfect, and does not resolve any additional probe-graph or budgeted modification classification.
+
+\paragraph{AI contribution and review.} The single human author and intended publisher is Jaime Nistal. The mathematical discovery, proof development and manuscript drafting were assisted by Asri using OpenAI GPT-6.2 Astra Ultra in the research workflow, with separate independent AI proof checks and Codex release work. The manuscript is an AI-assisted research preprint; no human peer review, formal proof verification, or Lean certification is claimed. Finite diagnostic scripts accompany the manuscript; the proof itself does not depend on them.
+
+\begin{thebibliography}{99}
+\bibitem{GKS} M.~C. Golumbic, H.~Kaplan, and R.~Shamir, Graph sandwich problems, \emph{Journal of Algorithms} 19(3) (1995), 449--473. \href{https://doi.org/10.1006/jagm.1995.1047}{doi:10.1006/jagm.1995.1047}.
+\bibitem{CCFS} K.~Cameron, A.~Chaniotis, C.~M.~H. de Figueiredo, and S.~Spirkl, The sandwich problem for odd-hole-free and even-hole-free graphs, \emph{Discrete Mathematics} 348 (2025), 114383. \href{https://arxiv.org/abs/2404.10888}{arXiv:2404.10888}.
+\bibitem{BG} M.~Bodirsky and S.~Guzm\'an-Pro, A CSP approach to graph sandwich problems, \emph{SODA 2026}; \href{https://arxiv.org/abs/2510.09128v2}{arXiv:2510.09128v2}, 10 December 2026.
+\bibitem{NSS} A.~Natanzon, R.~Shamir, and R.~Sharan, Complexity classification of some edge modification problems, \emph{Discrete Applied Mathematics} 113(1) (2001), 109--128. \href{https://doi.org/10.1016/S0166-218X(00)00391-7}{doi:10.1016/S0166-218X(00)00391-7}.
+\bibitem{EET} B.~N. Erdem, T.~Ekim, and Z.~C. Ta\c{s}k\i n, Perfect graph modification problems: an integer programming approach, \href{https://arxiv.org/abs/2507.21987v2}{arXiv:2507.21987v2} (2025; revised 20 July 2026).
+\bibitem{CFS} M.~Chudnovsky, C.~M.~H. de Figueiredo, and S.~Spirkl, The sandwich problem for decompositions and almost monotone properties, \emph{Algorithmica} 80 (2018), 3618--3645. \href{https://doi.org/10.1007/s00453-018-0409-6}{doi:10.1007/s00453-018-0409-6}.
+\bibitem{GJ} M.~R. Garey and D.~S. Johnson, \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}, W.~H. Freeman, 1979, problem LO2.
+\bibitem{CCLSV} M.~Chudnovsky, G.~Cornu\'ejols, X.~Liu, P.~Seymour, and K.~Vu\v{s}kovi\'c, Recognizing Berge graphs, \emph{Combinatorica} 25(2) (2005), 143--186. \href{https://doi.org/10.1007/s00493-005-0012-8}{doi:10.1007/s00493-005-0012-8}.
+\bibitem{CRST} M.~Chudnovsky, N.~Robertson, P.~Seymour, and R.~Thomas, The strong perfect graph theorem, \emph{Annals of Mathematics} 164(1) (2006), 51--229. \href{https://doi.org/10.4007/annals.2006.164.51}{doi:10.4007/annals.2006.164.51}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Risk}{L_D}
+\newcommand{\err}{\widehat p}
+\title{Optimal Expected Rates for Monotone Binary Learning}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A learning rule is monotone if its expected population risk never increases when one more independent training example is supplied. Bousquet, Daniely, Kaplan, Mansour, Moran and Stemmer (COLT 2022) asked whether monotone binary learners can attain the optimal realizable and agnostic VC rates. We answer both questions affirmatively. We give a distribution-independent black-box transformation of any binary learning rule $A$ into an improper randomized rule $M$ that is monotone for every data distribution. At sample size $m$, the expected risk of $M$ is at most $r+C(\sqrt{r/m}+1/m)$, where $r$ is the expected risk of $A$ on a deterministic constant fraction of the $m$ examples and $C$ is universal. In particular a single rule attains the optimal expected realizable rate $O(d/m)$ and agnostic excess-risk rate $O(\sqrt{d/m})$ for a binary class of VC dimension $d\geq1$. The key is an error-adaptive majority regularizer whose loss deficit and guaranteed improvement across sample sizes have the same second-order scale. Our guarantee concerns expected risk; it neither asserts properness nor requires empirical risk minimization.
+\end{abstract}
+
+\section{Introduction and result}
+
+Let $X$ be an instance space and let $D$ be a distribution on $X\times\{0,1\}$. For a measurable binary classifier $h$, write
+\[
+  \Risk(h)=\Prb_{(x,y)\sim D}\{h(x)\ne y\}.
+\]
+A learning rule maps a finite ordered i.i.d.\ sample to a binary classifier, possibly using independent randomization. Write $R_m(A,D)=\E \Risk(A(S_m))$, where $S_m\sim D^m$ and the expectation includes all algorithmic randomization. A rule $M$ is monotone for $D$ when $R_{m+1}(M,D)\leq R_m(M,D)$ for every $m\geq0$. We work throughout under the usual measurability assumptions guaranteeing that these risks, prediction evaluations, and the base learning rules in use are measurable.
+
+Pestov~\cite{pestov} gave a deterministic universally Bayes-consistent binary rule with monotone expected risk on standard Borel spaces, initially in 2021. Bousquet et al.~\cite{monotone} subsequently established a distribution-free black-box transformation to monotone learning, including the multiclass case. Their Theorem 2 gives an additive $O(\sqrt{\log(m)/m})$ guarantee against the base rule on a constant fraction of the sample. In Section 4 (paper PDF page 13, proceedings page 854), they ask whether the optimal expected binary VC rates, $O(d/m)$ under realizability and $O(\sqrt{d/m})$ agnostic excess risk, can be attained monotonically. The same question appears in Section 6 of their revised manuscript (arXiv:2202.05246v3, 6 November 2023), whose Theorem 1.2 states the preceding transformation. We use their definition of monotonicity (the inequality in Definition 1 of the proceedings version), and build on their base-class symmetrization, conservative validation updates and geometric sample-size framework.
+
+\begin{theorem}\label{thm:main}
+For every binary learning rule $A$ there is an improper randomized binary learning rule $M$ which uses $A$ as a black box, with the following properties:
+\begin{enumerate}
+\item $M$ is monotone for every distribution $D$.
+\item For every $m\geq16$, there is an integer $\ell=\ell(m)$, independent of $D$ and $A$, with $3m/80<\ell\leq m$, such that
+\[
+ R_m(M,D)\leq R_\ell(A,D)
+  +C\left(\sqrt{\frac{R_\ell(A,D)}{m}}+\frac1m\right)
+\]
+for a universal constant $C$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:rates}
+For each nonempty binary class $\mathcal H\subseteq\{0,1\}^X$ of finite VC dimension $d\geq1$ in the usual measurable PAC setting, there is a single randomized learner $M$ monotone for every $D$ and satisfying, for all $m\geq1$,
+\begin{align*}
+ R_m(M,D)&\leq C_1\min\{1,d/m\}
+       &&\text{if $D$ is realizable by $\mathcal H$},\\
+ R_m(M,D)-\inf_{h\in\mathcal H}\Risk(h)
+       &\leq C_2\min\{1,\sqrt{d/m}\}
+       &&\text{for arbitrary $D$}.
+\end{align*}
+The constants are universal. When $d=0$, a fixed member of $\mathcal H$ attains the class optimum and is monotone.
+\end{corollary}
+
+We prove the theorem by constructing a regularizer for one fixed classifier, followed by a validation update for two arbitrary classifiers. All constants denoted by $c,C$ below are strictly positive universal constants and may change from line to line. A subscript on a constant indicates dependence on that fixed parameter only.
+
+\section{An error-adaptive majority regularizer}
+
+For a fixed $h$ let $p=\min\{\Risk(h),1-\Risk(h)\}\in[0,1/2]$ and $u=1-2p$. The two hypotheses $h$ and $1-h$ have risks $p$ and $1-p$, in some order. We use the term expected advantage for $1-2\E\Risk$. Choosing between the two orientations by empirical majority on $k$ new examples (fair ties) gives advantage $u s_k(u)$, where $s_k(u)$ is the expected sign of the sum of $k$ independent $\{-1,1\}$ variables with mean $u$ (mean zero sign at ties). Put $s_0(u)=0$. This formula follows by identifying the orientation of smaller risk with sign $+1$; it also holds when the risks are equal.
+
+We first record precise estimates for this elementary majority rule. For $j\geq0$ let
+\[
+ a_j=4^{-j}\binom{2j}{j}.
+\]
+By the central binomial coefficient estimate, $c/\sqrt{j+1}\leq a_j\leq C/\sqrt{j+1}$. For odd sample size,
+\begin{equation}\label{eq:maj}
+ s_{2j+1}(u)=u\sum_{i=0}^j a_i(1-u^2)^i,\qquad
+ s'_{2j+1}(u)=(2j+1)a_j(1-u^2)^j.
+\end{equation}
+The odd-majority monotonicity recurrence is classical; see, for example, Pestov~\cite[Section 3, equation (4)]{pestov}. For completeness, write $v=(1+u)/2$. The probability of a positive majority is the binomial tail $\sum_{r=j+1}^{2j+1}\binom{2j+1}{r}v^r(1-v)^{2j+1-r}$. Differentiation telescopes, giving the derivative in \eqref{eq:maj} for twice that probability minus one. For $j=0$ the first formula gives $s_1=u$. For consecutive odd sizes, the difference of the two derivative expressions equals the derivative of $u a_j(1-u^2)^j$, using $(2j)a_j=(2j-1)a_{j-1}$. Both differences vanish at $u=0$, so induction proves the first formula.
+
+It follows that $u s_{2j+1}(u)$ is nondecreasing both in $u\in[0,1]$ and in $j$, and is bounded above by
+\[
+ \min\{u,C\sqrt{2j+1}\,u^2\}.
+\]
+The product is uniformly Lipschitz in $u$, since its derivative is at most $1+(2j+1)a_j u(1-u^2)^j$ and $\sqrt{j+1}\,u e^{-ju^2}$ is uniformly bounded for $j\geq1$; $j=0$ is immediate. Hoeffding's inequality gives $u(1-s_k(u))\leq2u e^{-ku^2/2}$ for odd $k$, including $u=0$.
+
+For an integer $n\geq4$ define two regularizers, both implementable on at most $n$ validation examples. The fast regularizer takes the largest odd $k_n\leq n$ and uses the majority advantage
+\[
+ F_n(u)=u s_{k_n}(u).
+\]
+The slow regularizer independently draws $V\sim{\rm Unif}[0,1]$ and uses the largest odd $K\leq nV^2$, with $K=0$ if $nV^2<1$. Its advantage is
+\begin{equation}\label{eq:slow}
+ S_n(u)=\E[u s_K(u)]
+ =u^2\sum_{2j+1\leq n}a_j(1-u^2)^j
+             \left(1-\sqrt{\frac{2j+1}{n}}\right).
+\end{equation}
+The equality follows from $\Prb(K\geq2j+1)=1-\sqrt{(2j+1)/n}$. Both $F_n$ and $S_n$ increase in the weak sense in $n$ and $u$, are uniformly Lipschitz in $u$, and satisfy
+\begin{equation}\label{eq:bounds}
+ 0\leq S_n(u)\leq F_n(u)\leq\min\{u,C\sqrt n\,u^2\}.
+\end{equation}
+
+\begin{lemma}\label{lem:slow}
+For all $n\geq4$ and $u\in[0,1]$, with $p=(1-u)/2$,
+\begin{align}
+ u-S_n(u)&\leq C/\sqrt n,\label{eq:slowdef}\\
+ u-F_n(u)&\leq C\left(\sqrt{p/n}+1/n\right),\label{eq:fastdef}\\
+ S_{4n}(u)-S_n(u)&\geq
+       c\min\{\sqrt n\,u^2,1/\sqrt n\}.\label{eq:slowgap}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $u=0$ the slow deficit is zero. When $u>0$, the binomial series
+\[
+ u=u^2\sum_{j\geq0}a_j(1-u^2)^j
+\]
+holds, including $u=1$ by taking the zeroth term. In subtracting \eqref{eq:slow}, the discarded coefficient multiplier is $\sqrt{(2j+1)/n}$ if $2j+1\leq n$, and $1$ otherwise. Both are at most $\sqrt{(2j+1)/n}$. Thus the deficit is bounded by $C u^2n^{-1/2}\sum_{j\geq0}(1-u^2)^j=C/\sqrt n$. The fast deficit is at most $2u e^{-k_nu^2/2}$. For $p\geq1/4$ this is at most $C/\sqrt n\leq2C\sqrt{p/n}$ by maximizing $u e^{-k_nu^2/2}$. For $p<1/4$ we have $u>1/2$, and the bound is at most $C/n$.
+
+For the third inequality, set $N=4n$. The increase in the coefficient multiplier in \eqref{eq:slow} at each old index $2j+1\leq n$ is $\frac12\sqrt{(2j+1)/n}$. New terms are nonnegative. Put $J=\lfloor(n-1)/2\rfloor$. The lower estimate for $a_j$ gives
+\[
+ S_N(u)-S_n(u)\geq c\frac{u^2}{\sqrt n}
+                              \sum_{j=0}^J(1-u^2)^j.
+\]
+At $u=0$ the conclusion is immediate. Otherwise the geometric sum after multiplication by $u^2$ equals $1-(1-u^2)^{J+1}$. This is at least $(1-e^{-1})\min\{1,(J+1)u^2\}$. Since $J+1\geq n/2$, \eqref{eq:slowgap} follows.
+\end{proof}
+
+The fast rule has a small deficit at low risk, while the slow rule has a useful uniform improvement. We combine them using an independently sampled switch whose probability depends on the unknown risk without requiring knowledge of it. Define $b_t=a_{t-1}-a_t>0$ for $t\geq1$. The binomial series for $(1-z)^{-1/2}$ implies
+\[
+ \sum_{t\geq1}b_t z^t=1-\sqrt{1-z},\qquad
+ \sum_{t\geq1}b_t=1,\qquad
+ \sum_{t>n}b_t=a_n .
+\]
+Independently draw $T$ with probabilities $b_t$ (only the categories $1,\ldots,n,>n$ are needed). Reserve $2n$ fresh examples grouped into $n$ independent pairs. If $T>n$, choose the slow regularizer; otherwise choose it exactly if some one of the first $T$ pairs gives different correctness bits for $h$. If it is not chosen, use the fast regularizer. After this choice both regularizers use a further independent block of $n$ examples. Thus the procedure uses $3n$ examples in total and returns either $h$ or $1-h$.
+
+A pair of independent correctness bits differs with probability $q=2p(1-p)=(1-u^2)/2$, regardless of the orientation of $h$. The probability of choosing the slow regularizer is exactly
+\begin{equation}\label{eq:w}
+ w_n(q)=1-\sum_{t=1}^n b_t(1-q)^t
+       =\sqrt q+\sum_{t>n}b_t(1-q)^t.
+\end{equation}
+This probability is nonincreasing in $n$, nondecreasing in $q$, and satisfies
+\[
+ \max\{\sqrt q,a_n\}\leq w_n(q)\leq\sqrt q+a_n.
+\]
+For $0\leq q\leq q'\leq1/2$, the coefficient differences in the finite sum defining $w_n(q')-w_n(q)$ are nonnegative; hence extending that sum to infinity gives
+\begin{equation}\label{eq:holder}
+ 0\leq w_n(q')-w_n(q)\leq\sqrt{q'}-\sqrt q
+                         \leq\sqrt{q'-q}.
+\end{equation}
+Write $B_n(u)$ for the expected advantage of the combined procedure:
+\[
+ B_n(u)=(1-w_n(q))F_n(u)+w_n(q)S_n(u).
+\]
+The independence of the switch block from the majority block justifies this mixture exactly.
+
+\begin{lemma}\label{lem:reg}
+For $n\geq4$ and $u\in[0,1]$, let $p=(1-u)/2$ and $N=4n$. Then $B_n$ is nondecreasing in $n$ and $u$, and
+\begin{align}
+0\leq B_n(u)&\leq\min\{u,C\sqrt n\,u^2\},\label{eq:regbound}\\
+u-B_n(u)&\leq C\left(\sqrt{p/n}+1/n\right),\label{eq:regdef}\\
+B_N(u)-B_n(u)&\geq
+ c(\sqrt p+1/\sqrt n)\min\{\sqrt n\,u^2,1/\sqrt n\}.\label{eq:reggap}
+\end{align}
+Moreover, for every integer $N\geq4$ and $0\leq v\leq u\leq1$,
+\begin{equation}\label{eq:reglip}
+  B_N(u)-B_N(v)\leq C(u-v+1/N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Increasing $u$ improves both component advantages and decreases the weight of the inferior slow component. Increasing $n$ also improves both components and decreases the slow weight. This gives both monotonicities and \eqref{eq:regbound}. Lemma~\ref{lem:slow} and $q\leq2p$ yield the deficit:
+\[
+ u-B_n(u)\leq (u-F_n(u))+w_n(q)(u-S_n(u))
+ \leq C\left(\sqrt{p/n}+1/n\right).
+\]
+Using $w_N\leq w_n$, $S_n\leq F_n$, and $F_N\geq F_n$, decompose the difference as
+\begin{align*}
+ B_N-B_n={}&(1-w_N)(F_N-F_n)+w_N(S_N-S_n)\\
+           &+(w_n-w_N)(F_n-S_n)\ \geq\ w_N(S_N-S_n).
+\end{align*}
+All functions are at the same $u$ (and $q$). Since $q\geq p$ and $a_N\geq c/\sqrt n$, $w_N(q)\geq c(\sqrt p+1/\sqrt n)$. Now \eqref{eq:slowgap} proves \eqref{eq:reggap}.
+
+For \eqref{eq:reglip}, first vary $u$ with a fixed mixture weight, using the uniform Lipschitz estimates for $F_N,S_N$; then vary the weight. The latter contribution is at most
+\[
+ |w_N(q(u))-w_N(q(v))|\sup_{x\in[0,1]}(F_N(x)-S_N(x))
+ \leq C\sqrt{\frac{u-v}{N}},
+\]
+by \eqref{eq:slowdef}, \eqref{eq:holder} and $|q(u)-q(v)|\leq u-v$. Finally $\sqrt{(u-v)/N}\leq(u-v+1/N)/2$.
+\end{proof}
+
+\section{A conservative validation update}
+
+Let $h_0,h_1$ be any two fixed binary classifiers and let $p_i=\min\{\Risk(h_i),1-\Risk(h_i)\}$ and $u_i=1-2p_i$. A common block of $N$ independent fresh observations, not used to construct either classifier, gives empirical best-orientation errors $\err_i=\min\{\widehat{\Risk}(h_i),1-\widehat{\Risk}(h_i)\}$. Let $a>0$ be a sufficiently large universal constant to be fixed in the analysis. Switch from $h_0$ to $h_1$ exactly when
+\begin{equation}\label{eq:switch}
+ \err_0-\err_1>
+ a\left(\sqrt{\err_0/N}+\sqrt{\err_1/N}+1/N\right).
+\end{equation}
+Otherwise retain $h_0$. Independently regularize the selected classifier using the $3N$-example procedure of Section 2. Denote the selected best-orientation error by $p_\ast$ and its advantage parameter by $u_\ast=1-2p_\ast$. We prove simultaneously monotonicity relative to an earlier regularizer of size $3n$, and a guarantee in terms of the new proposal.
+
+The following concentration details are useful for both estimates. The empirical error of the truly better orientation of $h_i$ is a mean of Bernoulli variables of parameter $p_i$. Taking the minimum of the two orientations is a $1$-Lipschitz operation on the error. By Bernstein's inequality and a union bound, for each real $t\geq1$ there is an event $G_t$, of probability at least $1-4e^{-t}$, on which
+\begin{equation}\label{eq:bern}
+ |\err_i-p_i|\leq C_B(\sqrt{p_i t/N}+t/N),
+ \qquad i=0,1 .
+\end{equation}
+The same assertion holds with $\err_i$ in place of $p_i$ on the right, with a different absolute constant $C_E$. Indeed if $z=|\err_i-p_i|$, then $\sqrt{p_i}\leq\sqrt{\err_i}+\sqrt z$; substitution in \eqref{eq:bern} and $C_B\sqrt{zt/N}\leq z/2+C_B^2 t/(2N)$ give the claim. Also on $G_t$,
+\begin{equation}\label{eq:empsqrt}
+ \sqrt{\err_i/N}\leq C\left(\sqrt{p_i(t+1)/N}+(t+1)/N\right).
+\end{equation}
+To see this, use $\sqrt{\err_i/N}\leq\sqrt{p_i/N}+\sqrt{z/N}$, $\sqrt{z/N}\leq(z+1/N)/2$, and \eqref{eq:bern}. No independence between the two classifiers' errors on a common observation is needed.
+
+\begin{lemma}\label{lem:bad}
+If $p_1=p_0+\Delta$ with $\Delta>0$, the probability $P$ of switching in \eqref{eq:switch} obeys
+\begin{equation}\label{eq:bad}
+ P\leq4e^{-t_0/2}
+          \exp\left(-\frac{c_0 N\Delta^2}{2(p_0+\Delta)}\right),
+ \qquad t_0=\frac{a}{4C_E},
+\end{equation}
+where $c_0>0$ is an absolute sufficiently small constant and $a$ is sufficiently large.
+\end{lemma}
+\begin{proof}
+Choose $a$ large enough that $t_0\geq1$ and $C_E\sqrt{t_0}\leq a$. On $G_{t_0}$ the empirical version of \eqref{eq:bern} gives
+\[
+ \err_0-\err_1
+ \leq-\Delta+C_E\sqrt{t_0}
+       \big(\sqrt{\err_0/N}+\sqrt{\err_1/N}\big)+2C_E t_0/N .
+\]
+Since $2C_Et_0=a/2$, this cannot satisfy \eqref{eq:switch}. Consequently $P\leq4e^{-t_0}$. Put $t_\Delta=c_0 N\Delta^2/(p_0+\Delta)$. If $t_\Delta\geq1$, the true-parameter version of \eqref{eq:bern}, $p_0\leq p_1$ and $\Delta\leq p_1$ imply that on $G_{t_\Delta}$,
+\[
+ \err_0-\err_1\leq-\Delta+
+      2C_B\sqrt{c_0}\Delta+2C_B c_0\Delta<0
+\]
+when $c_0$ is sufficiently small. Hence $P\leq4e^{-t_\Delta}$ as well in this case. Since $\max\{t_0,t_\Delta\}\geq(t_0+t_\Delta)/2$, the tighter bound implies \eqref{eq:bad}; when $t_\Delta<1\leq t_0$, the first bound alone gives the same conclusion.
+\end{proof}
+
+\begin{lemma}\label{lem:mono}
+Let $n\geq4$ and $N=4n$. One universal choice of $a$ in \eqref{eq:switch} ensures
+\[
+       \E B_N(u_\ast)\geq B_n(u_0)
+\]
+for every pair $h_0,h_1$ and every law $D$.
+\end{lemma}
+\begin{proof}
+If $p_1\leq p_0$, then $u_\ast\geq u_0$ regardless of the update and the two monotonicities of Lemma~\ref{lem:reg} prove the result. Otherwise write $\Delta=p_1-p_0>0$; then $u_1=u_0-2\Delta$. We have
+\[
+ \E B_N(u_\ast)=B_N(u_0)-P\big(B_N(u_0)-B_N(u_1)\big).
+\]
+It suffices to bound the subtracted term by $B_N(u_0)-B_n(u_0)$.
+
+First suppose $u_0\leq1/\sqrt n$. Since $n\geq4$, $p_0\geq1/4$; the right hand gap is at least $c\sqrt n\,u_0^2$ by \eqref{eq:reggap}. The difference in the subtracted term is at most $C\sqrt N\,u_0^2$, by \eqref{eq:regbound}. Lemma~\ref{lem:bad} makes its product with $P$ at most $4C e^{-t_0/2}\sqrt N\,u_0^2$. Taking $a$ sufficiently large works in the entire regime because $\sqrt N=2\sqrt n$. If $u_0=0$ the worse-proposal case is impossible.
+
+Now suppose $u_0>1/\sqrt n$. The gap is at least $c(\sqrt{p_0/n}+1/n)$ by \eqref{eq:reggap}, while the subtracted difference before multiplication by $P$ is at most $C(\Delta+1/N)$ by \eqref{eq:reglip}. For $x=N\Delta$, $y=Np_0$,
+\begin{equation}\label{eq:tailmax}
+ (x+1)\exp\left(-\frac{c_0 x^2}{2(y+x)}\right)
+      \leq C_{c_0}(\sqrt y+1),\qquad x>0,\quad y\geq0 .
+\end{equation}
+Indeed when $x\leq y$ the exponential is at most $e^{-c_0x^2/(4y)}$ (and $y>0$); maximizing $xe^{-c_0x^2/(4y)}$ gives the bound. When $x\geq y$ the exponential is at most $e^{-c_0x/4}$, giving a constant bound. Dividing \eqref{eq:tailmax} by $N$ and applying Lemma~\ref{lem:bad}, the entire subtracted term is at most
+\[
+        C e^{-t_0/2}\left(\sqrt{p_0/N}+1/N\right).
+\]
+A single sufficiently large $a$ makes this no greater than the gap also in this regime. All constants used to choose $a$ are absolute, independent of the classifiers, the distribution and the sample sizes.
+\end{proof}
+
+\begin{lemma}\label{lem:competitive}
+With the same fixed $a$, the expected loss of the updated and independently regularized classifier is at most
+\[
+        \Risk(h_1)+C\left(\sqrt{\Risk(h_1)/N}+1/N\right).
+\]
+\end{lemma}
+\begin{proof}
+We first show $\E p_\ast\leq p_1+C_a(\sqrt{p_1/N}+1/N)$. If $p_1\geq p_0$, then $p_\ast\leq p_1$ deterministically. Otherwise let $\Delta=p_0-p_1>0$. On $G_t$, in the event of rejection, \eqref{eq:switch}, \eqref{eq:bern} and \eqref{eq:empsqrt} give, with $r=(t+1)/N$,
+\[
+ \Delta\leq C_a\big(\sqrt{p_0r}+\sqrt{p_1r}+r\big).
+\]
+Substitute $p_0=p_1+\Delta$ and use $\sqrt{p_1+\Delta}\leq\sqrt{p_1}+\sqrt\Delta$ and $C_a\sqrt{\Delta r}\leq\Delta/2+C_a^2r/2$. Absorbing the $\Delta/2$ shows
+\[
+ \Delta\leq C'_a\big(\sqrt{p_1(t+1)/N}+(t+1)/N\big).
+\]
+If we accept, $p_\ast=p_1$. Thus for $f(t)=C'_a(\sqrt{p_1(t+1)/N}+(t+1)/N)$ we have
+$\Prb\{(p_\ast-p_1)_+>f(t)\}\leq4e^{-t}$ for all $t\geq1$. Integrating the tail, for example by splitting it at $f(j)$ for integers $j\geq1$, gives
+\[
+ \E(p_\ast-p_1)_+
+ \leq f(1)+\sum_{j\geq1}4e^{-j}\big(f(j+1)-f(j)\big)
+ \leq C''_a(\sqrt{p_1/N}+1/N),
+\]
+since $\sum_{j\geq1}(j+2)e^{-j}<\infty$.
+
+Conditional on the chosen classifier, Lemma~\ref{lem:reg} bounds its expected regularized loss by $p_\ast+C(\sqrt{p_\ast/N}+1/N)$. Jensen's inequality for the square root now gives expected loss at most
+\[
+ \E p_\ast+C\big(\sqrt{\E p_\ast/N}+1/N\big)
+ \leq p_1+C\big(\sqrt{p_1/N}+1/N\big).
+\]
+In the last inequality, $\E p_\ast\leq C(p_1+1/N)$ follows from the preceding estimate and $2\sqrt{p_1/N}\leq p_1+1/N$. Finally $p_1\leq\Risk(h_1)$. The final constant is universal since $a$ was fixed universally in Lemma~\ref{lem:mono}.
+\end{proof}
+
+\section{Combining epochs and obtaining both VC rates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $n_j=4^{j+1}$ for $j\geq0$. Partition successive prefixes of the ordered sample into disjoint contiguous blocks as follows. In epoch $j$, reserve $n_j$ examples on which to train a fresh proposal $h_j=A(S^{\rm train}_j)$. In epoch $0$ set $f_0=h_0$. For $j\geq1$, use a separate $n_j$-example block to apply \eqref{eq:switch} to the raw previous selection $f_{j-1}$ and $h_j$, calling the new raw selection $f_j$. In every epoch, including epoch $0$, reserve an additional independent block of $3n_j$ observations to output the regularized orientation of $f_j$. Call this epoch output $M_j$. All random coins are independent except for their stated use in these procedures.
+
+The epoch endpoint sample lengths are $m_0=4n_0=16$ and $m_j=m_{j-1}+5n_j$ for $j\geq1$. At an input size $m<16$, output a fair random constant classifier. At any larger $m$, take the largest $j$ such that $m_j\leq m$ and return $M_j$; unused tail examples are discarded. The rule stores the \emph{raw} selected $f_j$ for the next update, not the oriented output $M_j$. In particular the previous final regularization examples are not used in that raw selection.
+
+For fixed epoch $j\geq1$, conditional on $f_{j-1}$ and $h_j$, the update and final regularization blocks are independent fresh observations. Lemma~\ref{lem:mono} applies with $n=n_{j-1}$, $N=n_j$, and says that the conditional expected regularized advantage is at least $B_{n_{j-1}}(1-2\min\{\Risk(f_{j-1}),1-\Risk(f_{j-1})\})$. This last expression, averaged over the raw selection, is exactly the previous epoch's expected advantage, since the previous regularization was independent of that selection. Thus expected loss cannot increase between epochs. The first epoch has expected risk at most $1/2$ by \eqref{eq:regbound}, and the initial fair random constant has risk exactly $1/2$ in expectation. Between endpoints the law of the output is constant because unused examples are discarded. This proves monotonicity at every adjacent sample size, with no restriction on $D$.
+
+Lemma~\ref{lem:competitive}, applied conditionally and then averaged using Jensen's inequality, bounds the expected risk of $M_j$ by
+\[
+ R_{n_j}(A,D)+C\left(\sqrt{R_{n_j}(A,D)/n_j}+1/n_j\right)
+ \quad(j\geq1).
+\]
+For $j=0$, the same inequality follows directly from \eqref{eq:regdef} and Jensen's inequality. Finally $m_j\leq 5\sum_{i=0}^j n_i\leq(20/3)n_j$, and $m<m_{j+1}\leq(80/3)n_j$. Taking $\ell=n_j$ gives $3m/80<\ell\leq m$. Enlarging $C$ by a universal factor proves the asserted bound.
+
+The procedure uses only prediction evaluations, finite validation blocks, and independent random coins. For example, the truncated distribution of $T$ in \eqref{eq:w} is rational on its finite set of categories, and the comparisons involving a uniform random number and finitely many square-root thresholds can be implemented by fair-bit refinements terminating almost surely. We do not make a computational complexity claim about the base rule $A$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rates}]
+In the usual measurable binary PAC setting, a realizable learner with expected risk at most $C d/m$ (one-inclusion prediction, \cite{oneinclusion}) and an agnostic learner with expected excess risk at most $C\sqrt{d/m}$ (the standard VC uniform convergence bound, e.g.\ \cite[Theorem 8.4.4]{vershynin}) are available. Rates may be clipped at $1$.
+
+We may combine these two base rules into a single binary rule that achieves both expected guarantees. For a sample of size $r\geq3$, train the realizable and agnostic rules on separate blocks of $\lfloor r/3\rfloor$ observations each, and choose the classifier of smaller ordinary empirical error on the remaining independent block. The realizable rule can be defined arbitrarily on samples inconsistent with the class. Conditional on the two proposals, the empirical comparison has expected risk at most
+\[
+ p_{\min}+C\left(\sqrt{p_{\min}/r}+1/r\right),
+\]
+where $p_{\min}$ is the smaller \emph{ordinary} true risk. Indeed, the argument for the excess $(p_\ast-p_1)_+$ in Lemma~\ref{lem:competitive} works with threshold zero, ordinary empirical errors and the better of the two classifiers as the comparator. Bernstein's inequality still has variance at most the ordinary true risk, including risks above $1/2$; the same absorption and tail summation prove the bound. The validation block has size at least $r/3$.
+
+The conditional bound is in particular no worse than either proposal risk plus the corresponding error-dependent remainder. Averaging and applying Jensen yields a single base rule $A$ with expected risk $O(d/r)$ in the realizable case and expected excess risk $O(\sqrt{d/r})$ in the agnostic case, since $d\geq1$. For very small $r$ define its output arbitrarily. Apply Theorem~\ref{thm:main} to this $A$ with $\ell$ a constant fraction of $m$. In the realizable case, $\sqrt{(d/\ell)/m}=O(\sqrt d/m)=O(d/m)$ for $d\geq1$. In the agnostic case, the added wrapper remainder is $O(m^{-1/2})$ since $R_\ell(A,D)\leq1$. This gives the two displayed rates for $m\geq16$, and increasing the constants handles smaller positive $m$. Clipping follows also from risk and excess risk being at most one. For $d=0$ all hypotheses in a nonempty binary class coincide pointwise (otherwise a singleton would be shattered), so a fixed member is sufficient.
+\end{proof}
+
+\section{Relation to prior work and scope}
+
+The transformation follows the architecture of \cite{monotone}: use a symmetric base class of predictors, introduce a loss deficit that decreases as more data become available, perform conservative updates, then use a plateau construction for all sample sizes. The new ingredient is the risk-adaptive deficit \eqref{eq:regdef} together with the improvement \eqref{eq:reggap}, obtained by mixing two odd-majority regularizers at the discordance-dependent probability \eqref{eq:w}. This matches the scale of a variance-sensitive validation test without a logarithmic loss. The earlier validation procedures of Viering, Mey and Loog~\cite{viering} concern high-probability monotonic behavior, rather than the all-distribution expected-risk rate guarantee proved here.
+
+Our result addresses the two binary expected VC-rate questions of \cite[Section 4]{monotone} (revised preprint Section 6). It does not show that a class admits a proper monotone rule or a monotone empirical risk minimizer. In particular, the separate ERM question is the subject of a December 2026 public negative claim~\cite{ermnote}; we do not rely on or independently certify that claim. Nor does the present result address the distribution-dependent universal-learning exponential rate in the same section, multiclass optimal rates, other losses, or high-probability optimal rates. Learning against a monotone sample-corruption adversary, studied for example by Mehrotra~\cite{adv}, is a different model and is not considered here.
+
+\paragraph{AI contribution and review.}
+The mathematical development and manuscript preparation used Asri (OpenAI GPT-6.2 Astra Ultra), with independent AI agents checking the argument. Codex was used for release preparation. The auxiliary numerical checks are finite floating-point diagnostics, not the proof. No human peer review or formal machine verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{monotone}
+O. Bousquet, A. Daniely, H. Kaplan, Y. Mansour, S. Moran, and U. Stemmer.
+\newblock Monotone learning.
+\newblock In \emph{Proceedings of the 35th Conference on Learning Theory},
+  PMLR 178:842--866, 2022.
+\newblock \url{https://proceedings.mlr.press/v178/bousquet22a.html}.
+  Revised manuscript arXiv:2202.05246v3, 6 November 2023,
+  \url{https://arxiv.org/abs/2202.05246v3}.
+
+\bibitem{pestov}
+V. G. Pestov.
+\newblock A universally consistent learning rule with a universally monotone error.
+\newblock \emph{Journal of Machine Learning Research}, 23:1--27, 2022.
+\newblock \url{https://jmlr.org/papers/v23/21-1043.html}.
+  Preprint arXiv:2108.09733, 2021.
+
+\bibitem{oneinclusion}
+D. Haussler, N. Littlestone, and M. K. Warmuth.
+\newblock Predicting $\{0,1\}$-functions on randomly drawn points.
+\newblock \emph{Information and Computation}, 115(2):248--292, 1994.
+\newblock DOI: \url{https://doi.org/10.1006/inco.1994.1097}.
+
+\bibitem{vershynin}
+R. Vershynin.
+\newblock \emph{High-Dimensional Probability: An Introduction with Applications in Data Science}.
+\newblock Cambridge University Press, 2018, Section 8.4.
+
+\bibitem{viering}
+T. Viering, A. Mey, and M. Loog.
+\newblock Making learners (more) monotone.
+\newblock In \emph{Advances in Intelligent Data Analysis XVIII}, IDA 2020,
+  Springer, 2020. Preprint arXiv:1911.11030.
+\newblock \url{https://doi.org/10.1007/978-3-030-44584-3_42}.
+
+\bibitem{ermnote}
+Nae\'oryxa.
+\newblock A three-hypothesis obstruction to monotone empirical risk minimization.
+\newblock Public manuscript, revised 7 December 2026, deposit 24943274.
+\newblock \url{https://maciejnowicki-hyperintelligence-eve.com/paper/24943274-a-three-hypothesis-obstruction-to-monotone-empirical-risk-minimization-a/}.
+
+\bibitem{adv}
+A. Mehrotra.
+\newblock Optimal rates for learning with monotone adversaries.
+\newblock arXiv:2608.06337, 2026.
+\newblock \url{https://arxiv.org/abs/2608.06337}.
+\end{thebibliography}
+
+\end{document}

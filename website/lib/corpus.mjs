@@ -119,6 +119,22 @@ function catalogueEntry(r, group, bibtex, revision, original) {
 // Read the release notes as plain text, never inject markdown or HTML into pages.
 // The few inline TeX expressions in these notes have simple Unicode equivalents.
 const markdownLink = /\[([^\]\n]+)\]\(([^)\s]+)\)/g
+// A paper can cite earlier results on aiXiv. Only an explicit release label
+// identifies this manuscript, regardless of the order of its references.
+function publicationLink(id, references) {
+  let release = null
+  for (const [, label, url] of references) {
+    const tag = label.match(/^(?:Preprint at )?aiXiv:(\d{4}\.\d{5})$/i)
+    if (!tag && label !== 'aiXiv preprint') continue
+    const record = url.match(/^https:\/\/aixiv\.online\/abs\/(\d{4}\.\d{5})(?:v[1-9]\d*)?$/)
+    if (!record || (tag && tag[1] !== record[1]) || (release && release !== url)) {
+      throw Error('Conflicting aiXiv record: ' + id)
+    }
+    release = url
+  }
+  return release
+}
+
 function prose(text) {
   return text.replace(markdownLink, '$1').replace(/^\*\*(?:Results?|Scope|Statement)[.:]\*\* /i, '')
     .replaceAll('**', '').replace(/(^|\s)\*([^*\n]+)\*(?=\s|[,.!?)]|$)/g, '$1$2')
@@ -224,7 +240,7 @@ export function readPreprint({ id, notes, pdf, tex, manifest = '', indexed = fal
   const summary = metadata.summary ?? firstSentence.segment.trim()
   const area = metadata.area ?? subject(title)
   const references = [...notes.matchAll(markdownLink)].filter(([, , url]) => url.startsWith('https://'))
-  const aixiv = references.find(([, , url]) => url.startsWith('https://aixiv.online/abs/'))?.[2] ?? null
+  const aixiv = publicationLink(id, references)
   const sources = references.filter(([, , url]) => !url.startsWith('https://aixiv.online/src/') &&
     url !== aixiv && !url.startsWith('https://aixiv.online/pdf/'))
     .map(([, title, url]) => ({ title: prose(title), url }))
@@ -273,7 +289,8 @@ function discoverPreprints(records, revision) {
   for (const id of directories) {
     if (catalogued.has(id) || Object.hasOwn(archive, id)) continue
     const project = `papers/${id}`
-    const files = readdirSync(new URL(project, root), { withFileTypes: true }).filter(f => f.isFile()).map(f => f.name)
+    const contents = readdirSync(new URL(project, root), { withFileTypes: true })
+    const files = contents.filter(f => f.isFile()).map(f => f.name)
     if (!['README.md', 'paper.pdf', 'paper.tex'].every(file => files.includes(file))) continue
     const paper = readPreprint({
       id, metadata: Object.hasOwn(metadata, id) ? metadata[id] : undefined,
@@ -291,9 +308,10 @@ function discoverPreprints(records, revision) {
       console.warn(`Skipping ${id} without a release date. Supply Git history or set the date in ${overridesPath}.`)
       continue
     }
-    const scripts = files.filter(name => /\.(py|js)$/.test(name))
+    const scripts = files.filter(name => /\.(py|js|cjs)$/.test(name))
+    const checks = contents.some(f => f.isDirectory() && f.name === 'checks')
     // A complete source bundle can include witnesses missing from a standalone checker.
-    paper.check ??= scripts.length > 1 ? tree(commit, project)
+    paper.check ??= checks || scripts.length > 1 ? tree(commit, project)
       : scripts.length === 1 ? blob(commit, `${project}/${scripts[0]}`) : null
     results.push(manuscriptEntry(id, commit, paper))
   }
