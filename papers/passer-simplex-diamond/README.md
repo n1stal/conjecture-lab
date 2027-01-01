@@ -1,6 +1,6 @@
 # The exact simplex–diamond dilation scales
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00906](https://aixiv.online/abs/2701.00906)
 
 **Result.** The universal simplex–diamond scale is k for k blocks, and the unequal-scale criterion is that reciprocal scales sum to at most one.
 
