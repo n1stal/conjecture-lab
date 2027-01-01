@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Combinatorics
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2701.00088](https://aixiv.online/abs/2701.00088)
 
 **Result.** For p ≥ 3 the worst-case gap of the natural weighted p-matchoid relaxation equals p − 1 + 1/p exactly when a projective plane of order p − 1 exists. In the absence of such a plane the paper proves a uniform improvement of at least 1/(10⁶ p¹⁰). At p = 7 this gives a counterexample to equality for every p.
 
