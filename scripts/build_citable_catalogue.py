@@ -198,7 +198,7 @@ def render_landing(x):
     if x["prior_versions"]:
         out.extend(["", "## Earlier verified versions"])
         for v in x["prior_versions"]:
-            proof = pinned(v["commit"], v["project"] + "/" + v["proof"])
+            proof = pinned(v["commit"], "/".join(part for part in (v["project"], v["proof"]) if part))
             out.append(f"- {v['title']}: [proof]({proof})" + (f" · [hosted check]({BASE}/actions/runs/{v['preflight']})" if v.get("preflight") else "") + (f" · [paper]({v['paper']})" if v.get("paper") else ""))
     if x["received_citations"]:
         out.extend(["","## External citations received"])

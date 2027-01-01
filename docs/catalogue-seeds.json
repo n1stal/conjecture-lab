@@ -3381,8 +3381,8 @@
     },
     {
       "id": "five-holed-clique-deletion",
-      "title": "A 21-vertex counterexample to Barbados Problem 8",
-      "scope": "A connected 21-vertex graph has only holes of length five and no clique cutset. Deleting any two cliques leaves an induced five-cycle. This refutes coconut-separability in Barbados 2024 Problem 8. Lean checks the finite counterexample. The exact bound for every k and the tree-independence theorem have written proofs in the paper.",
+      "title": "Making 5-holed graphs chordal by deleting cliques",
+      "scope": "For every positive integer k there is a connected 5-holed graph on 8k − 3 vertices with no clique cutset and tree-independence number two. Exactly k clique deletions are needed to make it chordal. Any vertex set whose deletion makes it chordal contains k independent vertices. The case k = 3 refutes Barbados Problem 8.",
       "kind": "Counterexample",
       "source": "https://people.maths.ox.ac.uk/nguyent/2024bbd.pdf#page=2",
       "location": "Cook, Dallard and Trotignon, Barbados 2024, Problem 8, p. 2",
@@ -3400,13 +3400,12 @@
           "location": "Rong Wu, Lemma 8.1, Example 8.2 and Theorem 8.3"
         }
       ],
-      "commit": "ac9fba97329970a701e054ce7f7f845463627fde",
+      "commit": "61b8486113de3d7cce280978d6d55d823a83737a",
       "project": "",
       "proof": "results/five-holed-clique-deletion/PROOF.md",
-      "lean": "Proofs/Barbados.lean",
+      "lean": "Proofs/BarbadosFamily.lean",
       "theorems": [
-        "Barbados.counterexample",
-        "Barbados.problem8_false"
+        "Barbados.Family.exact_family"
       ],
       "verification": "local_lean_checked",
       "preflight": null,
@@ -4964,6 +4963,21 @@
         ],
         "preflight": 47277406440,
         "title": "Independent hosted comparison of the literal Newton convergence counterexample"
+      }
+    ],
+    "five-holed-clique-deletion": [
+      {
+        "title": "The 21-vertex counterexample and negative answer to Barbados Problem 8",
+        "commit": "ac9fba97329970a701e054ce7f7f845463627fde",
+        "project": "",
+        "proof": "results/five-holed-clique-deletion/PROOF.md",
+        "lean": "Proofs/Barbados.lean",
+        "theorems": [
+          "Barbados.counterexample",
+          "Barbados.problem8_false"
+        ],
+        "preflight": null,
+        "paper": "https://github.com/n1stal/conjecture-lab/blob/52b023a03f73f3d6fa5e06d0eb54c887aa4b4b9e/papers/five-holed-clique-deletion/paper.pdf"
       }
     ]
   },
