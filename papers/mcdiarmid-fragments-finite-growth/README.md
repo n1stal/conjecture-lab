@@ -1,6 +1,6 @@
 # Large fragments at prescribed growth in unlabelled bridge-alterable graph classes
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00037](https://aixiv.online/abs/2701.00037)
 
 **Result.** At any prescribed finite exponential growth rate greater than one, the expected fragment size can reach n/h(n) infinitely often for any h tending to infinity.
 

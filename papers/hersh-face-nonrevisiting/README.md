@@ -1,6 +1,6 @@
 # Face nonrevisiting from two-dimensional faces
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00033](https://aixiv.online/abs/2701.00033)
 
 **Result.** A directed path in the stated lattice-oriented simple polytopes cannot leave a face and later return. A local two-face condition extends the proof to some nonsimple cases.
 
