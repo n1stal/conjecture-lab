@@ -67,6 +67,37 @@ test('the paper outline names real PDF pages and remains legible at large type',
   expect(findings.violations).toEqual([])
 })
 
+test('a chapter opened just before reflow stays anchored until the reader scrolls away', async ({page}) => {
+  const now = Date.now()
+  await page.clock.install({time: now})
+  await page.setViewportSize({width: 390, height: 700})
+  await page.goto(url)
+  await page.evaluate(() => document.fonts.ready)
+  // Hold the first animation frame after navigation until the width has changed.
+  await page.clock.pauseAt(now + 60_000)
+  await page.locator('.reader-toc-mobile').evaluate(menu => {
+    menu.open = true
+    menu.querySelector('[data-chapter="paper"]').click()
+  })
+  const distance = () => page.locator('#paper').evaluate(section =>
+    Math.abs(section.getBoundingClientRect().top - parseFloat(getComputedStyle(section).scrollMarginTop)))
+  await expect.poll(distance).toBeLessThan(2)
+  await page.setViewportSize({width: 320, height: 568})
+  await expect.poll(async () => {
+    await page.clock.runFor(32)
+    return distance()
+  }).toBeLessThan(2)
+
+  await page.clock.resume()
+  await page.evaluate(() => {
+    scrollBy({top: 200, behavior: 'instant'})
+    return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  })
+  await page.setViewportSize({width: 390, height: 700})
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  expect(await distance()).toBeGreaterThan(50)
+})
+
 test('links and verification records are usable without scripts',async({browser,baseURL})=>{
   const page=await browser.newPage({baseURL,javaScriptEnabled:false,viewport:{width:360,height:720}})
   try {

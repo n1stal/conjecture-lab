@@ -1,6 +1,6 @@
 # A set of integers with both kinds of minimal additive complement and no co-minimal partner
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00040](https://aixiv.online/abs/2701.00040)
 
 **Result.** An eventually periodic set is a minimal additive complement to some set and has a minimal complement, yet has no co-minimal partner.
 

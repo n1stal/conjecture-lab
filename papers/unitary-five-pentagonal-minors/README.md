@@ -1,5 +1,7 @@
 # The sharp unitary bound for five pentagonal minors
 
+**Revision · 1 January 2027.** The source ZIP for the [first edition](https://aixiv.online/abs/2612.12292v1) and the [pinned proof directory](https://github.com/n1stal/conjecture-lab/tree/a3ed5004677daefd95f9b8d913c7755779d1ee68/papers/unitary-five-pentagonal-minors) contain the full certificate and the two verification programs. This revision makes the links explicit in the paper and adds the equality checker’s digest to Table 1. The proof, code and certificate are unchanged.
+
 [PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2612.12292](https://aixiv.online/abs/2612.12292)
 
 **Result.** Proves the exact maximum 27/25 and identifies two equality orbits under diagonal phases. It does not settle the six-dimensional or general Marcus–de Oliveira questions.
@@ -12,7 +14,14 @@
 
 Included reproducibility code: [`equality.py`](equality.py), [`verify.py`](verify.py). Finite controls are not claims of formal verification; see the manuscript and script headers for exact scope and dependencies.
 
-Rebuild the manuscript in this directory (run twice):
+Run the exact checks with Python 3 and the standard library. The first command checks 339 orbit coefficients, 58 positive semidefinite blocks and 301 dominance rows. The second checks the witness, ranks and phase conditions.
+
+```sh
+python3 -B verify.py certificate.json.gz
+python3 -B equality.py certificate.json.gz
+```
+
+Rebuild the manuscript in this directory twice.
 
 ```sh
 pdflatex -halt-on-error -interaction=nonstopmode paper.tex
