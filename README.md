@@ -46,7 +46,7 @@ These [research preprints](https://conjectures.nist.al/catalogue/?proof=preprint
 
 ## Research catalogue
 
-The [full catalogue](results-index.md) groups 170 proof records by 161 problems. It includes partial results and formalizations of earlier work.
+The [full catalogue](results-index.md) groups 171 proof records by 162 problems. It includes partial results and formalizations of earlier work.
 
 <details>
 <summary>Browse selected papers and verification records</summary>
@@ -117,7 +117,7 @@ The [full catalogue](results-index.md) groups 170 proof records by 161 problems.
 
 ## Verification and source archive
 
-- [Default-branch Lean results](results/README.md): 5 research results plus the known baseline.
+- [Default-branch Lean results](results/README.md): 6 research results plus the known baseline.
 - [Public Palomar registrations](docs/palomar-registrations.md).
 - [Archived research branches and immutable preflight pins](docs/research-branches.md).
 - [Verification methodology](docs/verification.md) · [Research and prior-work policy](docs/research-process.md).

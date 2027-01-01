@@ -68,6 +68,9 @@ test('preserves formal scopes, credits, checks, citations and prior versions at 
     assert.equal(e.links.source, r.source_url)
     assert.ok(e.links.lean.includes(r.commit))
     assert.ok(citations.includes(e.bibtex))
+    const year = r.publication_date.slice(0, 4)
+    assert.equal(e.citationKey, `nistal${year}${e.id.replaceAll('-', '')}`)
+    assert.ok(e.bibtex.includes(`year = {${year}}`), e.id)
     assert.equal(e.versions.length, r.prior_versions.length)
     for (const [i, version] of e.versions.entries()) {
       const prior = r.prior_versions[i]
@@ -79,6 +82,24 @@ test('preserves formal scopes, credits, checks, citations and prior versions at 
       }
     }
   }
+})
+
+test('the Barbados proof and the earlier paper share one record with different scopes', () => {
+  const entry = byId.get('five-holed-clique-deletion')
+  assert.equal(entry.track, 'catalogue')
+  assert.equal(entry.verificationStatus, 'local_lean_checked')
+  assert.equal(entry.registered, false)
+  assert.equal(entry.featured, false)
+  assert.equal(entry.date, '2027-01-01')
+  assert.deepEqual(entry.theorems, ['Barbados.counterexample', 'Barbados.problem8_false'])
+  assert.ok(entry.links.lean.endsWith(`/${entry.commit}/Proofs/Barbados.lean`))
+  assert.ok(entry.links.proof.endsWith(`/${entry.commit}/results/${entry.id}/PROOF.md`))
+  assert.equal(entry.links.aixiv, 'https://aixiv.online/abs/2701.00085')
+  assert.equal(entry.sources.length, 4)
+  assert.match(entry.sources[0].url, /2024bbd\.pdf#page=2$/)
+  assert.match(entry.editionNote, /21-vertex counterexample/)
+  assert.match(entry.editionNote, /general construction and tree-independence bound remain written proofs/)
+  assert.ok(entry.links.pdf && entry.links.tex)
 })
 
 test('feature selection excludes provisional, partial, historical and unregistered preprint records', () => {

@@ -69,10 +69,12 @@ def seed_item(s):
     assert SLUG.fullmatch(s["id"]) and SHA.fullmatch(s["commit"])
     assert s["verification"] in STATUS and s["verification"] != "registered"
     assert all(s[k] for k in ("title", "scope", "source", "location", "proof", "lean", "theorems", "date"))
-    assert s["source"].startswith("https://")
+    sources = [{"url": s["source"], "location": s["location"]}, *s.get("additional_sources", [])]
+    assert all(src["url"].startswith("https://") and src["location"].strip() for src in sources)
+    assert len({src["url"] for src in sources}) == len(sources)
     return {
         "id": s["id"], "title":s["title"], "statement":s["scope"], "kind":s["kind"],
-        "original_sources":[{"url":s["source"],"location":s["location"]}],
+        "original_sources":sources,
         "commit":s["commit"],"project":s["project"],"publication_date":s["date"],
         "proof_url":pinned(s["commit"],"/".join(v for v in (s["project"],s["proof"]) if v)),
         "lean_url":pinned(s["commit"],"/".join(v for v in (s["project"],s["lean"]) if v)),
@@ -141,7 +143,7 @@ def make_items(seeds, registry):
             raise ValueError(f"Ambiguous stable result id: {item['id']}")
         items[item["id"]]=item
     for x in items.values():
-        x["citation_key"]="nistal2026"+x["id"].replace("-","")
+        x["citation_key"]="nistal"+x["publication_date"][:4]+x["id"].replace("-","")
         x["landing_url"]=f"{BASE}/blob/main/catalogue/{x['id']}.md"
         x["project_page_url"]=f"https://conjectures.nist.al/results/{x['id']}/"
         x["verification_label"]=STATUS[x["verification_status"]]
@@ -163,7 +165,7 @@ def bib(x):
     title=x["title"].replace("{","").replace("}","")
     url=x["palomar"]["url"] if x["palomar"] else x["source_url"]
     return (f"@misc{{{x['citation_key']},\n  author = {{Nistal, Jaime}},\n  title = {{{{{title}}}}},\n"
-            f"  year = {{2026}},\n  url = {{{url}}},\n  note = {{Conjecture Lab, source commit {x['commit']}; AI-assisted research and Lean formalization with OpenAI Codex}}\n}}")
+            f"  year = {{{x['publication_date'][:4]}}},\n  url = {{{url}}},\n  note = {{Conjecture Lab, source commit {x['commit']}; AI-assisted research and Lean formalization with OpenAI Codex}}\n}}")
 
 
 def row(x):
