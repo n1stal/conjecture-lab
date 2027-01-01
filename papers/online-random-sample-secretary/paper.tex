@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\pp}[1]{\left[#1\right]_+}
+\title{Exact optimality for multiple-choice secretary selection with an online random sample}
+\author{Jaime Nistal}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Wasim, Davies, Tomer and Das (NeurIPS 2026) conjecture that their threshold algorithm for the $(k,1)$-secretary problem with an online random sample is optimal. We prove an exact finite-instance minimax formula for this model, and show that an optimal policy uses their time-dependent caps on the number of selected records (allowing a zero-length initial rejection period). A particularly simple adversarial suffix attains the upper bound against ordinal algorithms; a finite Ramsey argument extends the upper bound to arbitrary randomized algorithms observing numerical values. The finite formula implies the conjectured asymptotic optimality of the source's threshold family and gives an $O(mk)$ arithmetic-operation dynamic program, where $m$ is the random-sample size. We also quantify the difference between the source's geometric-tail lower bound and the exact optimum.
+\end{abstract}
+\section{Model and result}
+Let $n\ge1$, $0\le m\le n$, and $1\le k\le n$ be known integers. An adversary chooses $n$ nonnegative values with positive maximum. A uniformly random $m$-subset of the items is presented in uniformly random order. The adversary observes that prefix and the algorithm's decisions, then chooses a permutation of the remaining items. At each arrival the algorithm may irrevocably select or reject the item and may select at most $k$ items in total. The payoff is the largest selected value divided by the largest input value, with payoff zero if nothing is selected. We maximize the worst-case expected payoff over all randomized online algorithms. This is the online-with-a-random-sample (ORS) model of \cite{ors}, p.~2, and its $(k,1)$-secretary objective in \cite{ors}, Section 3. Their Theorem~2 and conclusion leave the optimality of their algorithm for general $p=m/n$ unresolved.
+
+For $m\ge1$, define
+\[
+ q_d=\frac{\binom{n-d-1}{m-1}}{\binom{n}{m}}\quad(0\le d\le n-m),\qquad q_d=0\quad(d>n-m).
+\]
+Set $F_m(r)=\sum_{d=1}^r q_d$ for $0\le r\le k$. For $t=m,m-1,\ldots,1$, set $F_{t-1}(0)=0$ and
+\begin{equation}\label{rec}
+ F_{t-1}(r)=F_t(r)+\frac1t\pp{\frac{t}{n}-\bigl(F_t(r)-F_t(r-1)\bigr)}\qquad (1\le r\le k).
+\end{equation}
+\begin{theorem}\label{main}
+For $1\le m\le n$, the exact minimax competitive ratio is $F_0(k)$. An optimal rule selects a record at time $t\le m$ with $r>0$ selections left exactly when
+\begin{equation}\label{policy}
+ \frac tn\ge F_t(r)-F_t(r-1).
+\end{equation}
+It selects the first remaining records in the adversarial suffix, until its budget is exhausted. For each $r$, the accept region in \eqref{policy} is a time threshold, and the threshold is weakly earlier when more selections remain. For $m=0$ the exact minimax ratio is $k/n$.
+\end{theorem}
+The statement concerns optimal thresholds, not a particular numerical optimizer's output. For $k>n$ replace $k$ by $n$; for $k=0$ the payoff is zero. In the proof we start with distinct values. To use the rule with ties, assign independent continuous random labels to items and compare lexicographically by value and label. Assigning labels conceptually before the sample is equivalent to drawing each unseen item's label when it arrives. Conditional on the labeled input the sample is uniform; our lower bound will hold for every possible suffix order, even adaptive. Selecting the lexicographic maximum guarantees the true maximum value. Nonnegativity then bounds expected payoff below by the probability of this event. The upper bound only needs distinct positive inputs.
+
+\section{The suffix game}
+Let $D$ be the number of input items strictly greater than the sample maximum. Its law is $q_d$: the sample must contain rank $d+1$ (where rank~1 is best), omit all better items and choose its other $m-1$ elements from the worse $n-d-1$ items. In particular $q_0=m/n$, and $q_d$ is nonincreasing in $d$. The relative permutation of the sample is uniform and independent of $D$.
+
+Call an item a record if it is greater than every previously seen item. A nonrecord cannot be the global maximum. For an ordinal algorithm concerned with capturing the maximum it is harmless to skip all nonrecords: simulate the original algorithm including any wasted selections, but do not physically select its nonrecords. This preserves success and feasibility. A rule with numerical inputs will be treated separately in Section~\ref{card}.
+
+Consider the end of the sample, when $r$ selections remain and $s\in\{0,1\}$ indicates whether the sample maximum was selected. If $D=0$, success is exactly $s$. If $1\le D\le r$, selecting the first $r$ suffix records guarantees the maximum, since every suffix record belongs to the $D$ items greater than the sample maximum. Hence this strategy has conditional success at least
+\begin{equation}\label{boundary} q_0s+\sum_{d=1}^r q_d . \end{equation}
+This bound is valid conditional on each relative-order prefix, for each suffix strategy.
+
+Here is a matching adversarial order for every ordinal rule, related to the increasing-above-sample-maximum suffix used by Kaplan--Naori--Raz~\cite[Theorem~2.3]{knr} for an offline sample and a single choice. Our setting has an online sample and multiple choices. After the sample, present all $D$ items above the sample maximum in increasing order consecutively, then all remaining (lower) items. For fixed relative sample order and fixed random tape of the algorithm, all cases $D\ge j$ have identical relative-order histories through the $j$th suffix record. Thus along the common hypothetical chain of records the rule selects at most $r$ positions, and can succeed for at most those $r$ positive values of $D$ equal to the selected positions. Because $q_d$ decreases, their total probability is at most $\sum_{d=1}^r q_d$. The relative sample order and the private random tape are independent of $D$; averaging proves that \eqref{boundary} is the exact ordinal optimum after the sample, and that this single adversarial suffix rule certifies the upper bound. This adversary uses only the sample set, not the algorithm's private randomness or even the sample decisions.
+
+\section{The sample game and threshold structure}
+The relative insertion ranks in a uniform random permutation are mutually independent, with the $t$th insertion rank uniform in $\{1,\ldots,t\}$. This follows from the bijection between permutations and successive insertion ranks. In particular the indicator that time $t$ is a record is independent of the past and has probability $1/t$.
+
+Let $V_t(r,s)$ be the optimal expected capture probability from time $t$ (after $t$ sample arrivals), with $r$ picks remaining and $s$ indicating that the current sample record was selected. The terminal payoff is \eqref{boundary}. A nonrecord does not change $s$, and a new record resets $s$ to zero or one depending on rejection or selection. The full relative history adds no predictive information beyond this state: future insertion ranks and $D$ are independent of it. Backward induction therefore gives, for $t\ge1$,
+\[
+ V_{t-1}(r,s)=\left(1-\frac1t\right)V_t(r,s)
+ +\frac1t\max\{V_t(r,0),V_t(r-1,1)\},
+\]
+with the second option omitted if $r=0$. Subtracting the $s=0$ equation from the $s=1$ equation, and using the terminal difference $q_0$, gives
+\[
+ V_t(r,1)-V_t(r,0)=q_0\prod_{j=t+1}^{m}(1-1/j)=\frac tn.
+\]
+In particular $F_t(r)=V_t(r,0)$ satisfies \eqref{rec}, and the maximizing decision is \eqref{policy}. The initial state is $t=0,r=k,s=0$; the dummy value of $s$ at time zero is immaterial. This proves both ordinal upper and lower bounds.
+
+Write $\Delta_t(r)=F_t(r)-F_t(r-1)$ for $r\ge1$ and put $\Delta_t(0)=+\infty$. At time $m$, $\Delta_m(r)=q_r$ is nonincreasing in $r$. Fix a backward update and put $h(x)=\pp{t/n-x}$, $h(+\infty)=0$. Then
+\[
+ \Delta_{t-1}(r)=\Delta_t(r)+\frac{h(\Delta_t(r))-h(\Delta_t(r-1))}{t}.
+\]
+If the marginal sequence is nonincreasing in $r$, the last summand is nonnegative. Further, for consecutive marginals, setting $a=\Delta_t(r-1)$, $b=\Delta_t(r)$, $c=\Delta_t(r+1)$, we have $a\ge b\ge c$ and
+\begin{align*}
+ \Delta_{t-1}(r)-\Delta_{t-1}(r+1)
+ &=b-c+\frac{h(b)-h(c)+h(b)-h(a)}t\\
+ &\ge(1-1/t)(b-c)\ge0,
+\end{align*}
+since $h$ is nonincreasing and 1-Lipschitz. Thus the marginals are nonincreasing in $r$ at every time, and nonincreasing with forward time for each fixed $r$. In \eqref{policy} the left side increases with time. The accept region is therefore a time threshold, earlier for larger $r$. Equivalently there is an increasing cap $z_t\in\{0,\ldots,k\}$ such that a record is selected iff the count already selected is less than $z_t$. This is precisely the source's threshold family if a zero-length learning period is allowed. The recurrences use $O(mk)$ rational arithmetic operations, with binomial initialization polynomial in the integer parameters. Intermediate rational denominators divide a product of the binomial normalization, $n$, and factorials of size at most $m$, so the bit lengths are polynomial as well.
+
+\section{Cardinal algorithms}\label{card}
+An ordinal upper bound alone would not exclude an algorithm using the magnitudes of values. We use finite Ramsey's theorem, in the spirit of the order-invariance arguments in \cite{moran,knr,correa}, with explicit randomized decision histories.
+
+\begin{lemma}\label{ramsey}
+Fix $n,m,k$, any randomized online cardinal algorithm $A$, and $\varepsilon,\delta>0$ with $\delta<1$. There are $n$ positive values $a_1<\cdots<a_n$, with $a_i/a_{i+1}\le\delta$, and a randomized ordinal algorithm $A'$ such that on every deterministic permutation of those values the total variation distance between their complete binary selection histories is at most $n\varepsilon$.
+\end{lemma}
+\begin{proof}
+For each $t=1,\ldots,n$ and each $t$-subset of a sufficiently large, $\delta$-separated finite set, form its finite color as follows: for every permutation of the $t$ values and every length-$(t-1)$ binary accept/reject history, bin the conditional probability of acceptance by $A$ at time $t$ into intervals of length at most $\varepsilon$. The probability is conditioned only on the indicated observed sequence and its own past decisions, integrating internal randomness. For a history of probability zero assign any probability (zero if the budget is spent). Each number of colors is finite, depending only on $t,\varepsilon$, not the chosen values. Repeated finite Ramsey applications yield a subset of size $n$ monochromatic at each $t$. Explicitly choose the needed starting size by recursively taking Ramsey numbers backwards from desired final size $n$, then apply the homogenizations forwards for $t=1,\ldots,n$. All remain homogeneous for the previous sizes. The initial separated set can be chosen arbitrarily large, e.g. a geometric sequence.
+
+For each $t$, relative order and past action history, $A'$ uses a representative probability in the common bin, except that it never accepts after its budget is spent. This is causal and feasible. On a fixed permutation the corresponding conditional acceptance probabilities differ by at most $\varepsilon$ at each step as long as action histories agree. Couple both using the same fresh uniform draw at each step conditional on their histories. The probability of any divergence is at most $n\varepsilon$ by the union bound. Impossible histories for $A$ do not occur before a divergence, so their arbitrary convention is harmless. Hence the total variation bound.
+\end{proof}
+Apply Lemma~\ref{ramsey} and choose its $n$ values as the adversarial input. For each ordered sample use the deterministic suffix described in Section~2. It is independent of the choices of either algorithm, so the lemma applies conditional on every full arrival permutation, and averaging over the ordered sample preserves its bound. The algorithm $A'$ captures the maximum with probability at most $F_0(k)$. Consequently $A$ captures it with probability at most $F_0(k)+n\varepsilon$. On the event of failure its payoff is at most $\delta$, so its competitive ratio is at most $F_0(k)+n\varepsilon+\delta$. Since these two parameters are arbitrarily small, the claimed upper bound follows for every cardinal algorithm. This argument makes no assertion about equality of cardinal and ordinal decision rules on other inputs. It also does not give the adversary information about private random bits.
+
+When $m=0$, selecting a uniformly random $k$-subset of arrival positions attains success $k/n$. For an ordinal algorithm, the sum of its acceptance probabilities along the fully increasing sequence is at most $k$. Choose a time $t$ with acceptance probability at most $k/n$. The adversarial order with increasing first $t$ values ending in the maximum, and only smaller values afterwards, has the same relative history up to time $t$; its success is at most $k/n$. Apply Lemma~\ref{ramsey} to this fixed worst-case permutation for the resulting $A'$, and send $\varepsilon,\delta$ to zero, proving the cardinal upper. This concludes Theorem~\ref{main}.
+
+\section{Relation to the source algorithm and conjecture}
+Fix the threshold family in \cite{ors}, Section 3, with $1\le b_0\le\cdots\le b_{k-1}\le b_k=m$. Their cap in the sample interval $(b_{s-1},b_s]$ is $s$, and it is $k$ throughout the suffix. Let $f_j(t)$ be the probability of having selected $j$ items after $t$ sample arrivals. The first term of their Theorem~2, Eq.~(1), gives the probability of capturing the global maximum in the sample:
+\[
+ E_{\rm pre}=\frac1n\sum_{s=1}^k\sum_{t=b_{s-1}+1}^{b_s}\sum_{j=0}^{s-1}f_j(t-1).
+\]
+Indeed, the probability of that maximum arriving at each sample time $t$ is $1/n$, and conditional on that event the earlier relative insertion ranks still have their ordinary distribution. For distinct items, the exact worst-case success probability of this rule is
+\begin{equation}\label{exact}
+ E_{\rm pre}+\sum_{j=0}^{k}f_j(m)\sum_{d=1}^{k-j}q_d,
+\end{equation}
+by the suffix lemma and independence of the sample relative permutation and $D$. This is also its exact competitive ratio: its lower bound holds for every input, and separated values approximate its worst-case success under the exhibited suffix.
+
+Their Eq.~(1) replaces the inner suffix sum in \eqref{exact} by $(1-p)(1-(1-p)^r)$, where $r=k-j$ and $p=m/n$. For $n>k$, the exact tail identity is
+\[
+ \Pr(D>r)=\prod_{i=0}^r u_i,\qquad u_i=\max\left(0,\frac{n-m-i}{n-i}\right),
+\]
+so the exact sum is $(1-p)-\prod_{i=0}^r u_i$. Every $0\le u_i\le1-p\le1$ and $(1-p)-u_i\le i/(n-i)$. Telescoping products of factors in $[0,1]$ gives
+\begin{equation}\label{error}
+ 0\le\sum_{d=1}^r q_d-(1-p)(1-(1-p)^r)
+ \le\sum_{i=0}^r\frac{i}{n-i}\le\frac{k(k+1)}{2(n-k)}.
+\end{equation}
+This is uniform in $m$ and the thresholds; for $p=1$ the error vanishes exactly. Averaging over the $f_j(m)$ proves the same error bound for Eq.~(1) relative to \eqref{exact}.
+
+The source requires $b_0\ge1$, whereas the exact finite optimum may select the first item. Imposing rejection of that item loses at most $1/n$: simulate the unrestricted optimal rule, including any selection at time one as a virtual selection only, then make every subsequent physical selection as in the simulation. The rule still succeeds whenever the virtual rule captures the global maximum at a later time, and the probability that the first item is that maximum is $1/n$. This holds under every suffix because the virtual rule's lower guarantee is valid for all suffix orders, even those determined by physical actions. The optimal rule subject to rejecting the first item still has the threshold form, since one merely starts the same Bellman policy at time two with $k$ picks remaining. Thus the optimum over their restricted threshold family is within $1/n$ of $F_0(k)$.
+
+\begin{corollary}
+Let $L(n,m,k)$ be the maximum of the lower bound in \cite{ors}, Theorem~2 Eq.~(1), over the source's admissible thresholds. For $1\le m\le n$ and $n>k$,
+\[
+ 0\le F_0(k)-L(n,m,k)\le \frac1n+\frac{k(k+1)}{2(n-k)}.
+\]
+In particular, for each fixed $k$ and fixed $p>0$ (taking integer sample sizes approaching $pn$), the optimally tuned source algorithm is asymptotically minimax optimal. This resolves the conjecture in its asymptotic competitive-ratio sense, and the recurrence gives the exact finite optimum with the harmless zero-initial-rejection extension. The endpoint $p=0$ is covered separately by Theorem~\ref{main}; for fixed $k$ its ratio tends to zero.
+\end{corollary}
+The limiting optimum itself admits a simple characterization. For fixed $p\in(0,1]$ set $G_0(x)=0$ and solve backward on $0<x\le p$ the finite-dimensional system
+\[
+ G_r(p)=(1-p)\bigl(1-(1-p)^r\bigr),\qquad
+ G_r'(x)=-\left[1-\frac{G_r(x)-G_{r-1}(x)}x\right]_+
+ \quad(1\le r\le k).
+\]
+The exact limiting competitive ratio is $G_k(0)=\lim_{x\downarrow0}G_k(x)$. Indeed, \eqref{rec} is the backward explicit Euler discretization on the scale $x=t/n$, with mesh $1/n$ and convergent terminal values. On each $[a,p]$ for $a>0$, the right-hand side is Lipschitz in the unknown vector uniformly in $x$, so standard Euler convergence applies (if $m/n$ varies, the terminal times and data converge). At every discrete step $0\le F_{t-1}(r)-F_t(r)\le1/n$, since an extra selection cannot hurt. Thus the convergence extends continuously to $x=0$: the difference between $F_0(r)$ and $F_{\lceil an\rceil}(r)$ is at most $a+1/n$. This also proves existence of the stated limit. In the case $k=1$ the active branch satisfies $G_1(x)/x=1-p+\log(p/x)$ until it reaches one at $x=p e^{-p}$; for smaller $x$ it is the constant $p e^{-p}$. This recovers the source's one-choice constant as a special case, not a new claim.
+
+These claims distinguish the mathematical optimum from any finite numerical heuristic used to tune thresholds. They do not address other objectives such as maximizing the sum of selected values, other ways of interleaving random and adversarial arrivals, or the facility-location result of \cite{ors}.
+
+\paragraph{AI contribution and priority.}
+Jaime Nistal directed the work. Asri (OpenAI GPT-6.2 Astra Ultra) and AI agents developed the proofs, manuscript and diagnostics; independent AI checks and Codex release work were conducted. No human peer review or formal verification is claimed, and no absolute priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{ors} O. Wasim, S. Davies, S. Tomer, R. Das, \emph{The Power of a Random Sample in Online Algorithms}, NeurIPS 2026, OpenReview \href{https://openreview.net/forum?id=QaYdB3AQtP}{QaYdB3AQtP}, Theorem~2, Section 3 and Section 5. Public archived PDF: \url{https://lacuna.tiptreesystems.com/pdf/art_54d9dd64d0dd4d3fb54e03298ca67dc1}.
+\bibitem{bjs} N. Buchbinder, K. Jain, M. Singh, Secretary problems via linear programming, Math. Oper. Res. 39 (2014), 190--206. DOI \href{https://doi.org/10.1287/moor.2013.0604}{10.1287/moor.2013.0604}.
+\bibitem{ccj} H. Chan, F. Chen, S. H.-C. Jiang, Revealing optimal thresholds for generalized secretary problem via continuous LP, SODA 2015, 1169--1188. DOI \href{https://doi.org/10.1137/1.9781611973730.78}{10.1137/1.9781611973730.78}.
+\bibitem{knr} H. Kaplan, D. Naori, D. Raz, Competitive analysis with a sample and the secretary problem, SODA 2020, arXiv:1907.05350, especially Theorem~2.3.
+\bibitem{correa} J. Correa et al., The secretary problem with independent sampling, Management Sci. 71 (2025), 2778--2801, arXiv:2011.07869.
+\bibitem{moran} S. Moran, M. Snir, U. Manber, Applications of Ramsey's theorem to decision tree complexity, J. ACM 32 (1985), 938--949.
+\end{thebibliography}
+\end{document}

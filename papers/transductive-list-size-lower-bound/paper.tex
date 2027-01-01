@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The List-Size Factor Is Necessary in Transductive Online Learning}
+\author{Jaime Nistal}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hanneke and Shaeiri (ICML 2025) asked whether the list-size factor $L$ can be removed from their $O(LD\log(eT/D))$ deterministic realizable transductive mistake bound. We show it cannot. For each $L\geq2$ and $d\geq1$, a fixed countable total class on $L+1$ labels has level-constrained dimension $D=d$, branching dimension $B=\infty$, and minimax mistakes at least $(Ld/48)\log\lfloor T/d\rfloor$ whenever $\lfloor T/d\rfloor\geq(L+1)^8$. Random pairwise constraints and a neutral label yield a simultaneous survival bound over all omitted-label paths. This matches the known upper bound in the stated regime; we do not address randomized expected mistakes, agnostic regret or list PAC learning.
+\end{abstract}
+
+\section{Setting and result}
+Fix a set $\mathcal X$, a label set $\mathcal Y$, a list size $L$, and a class $\mathcal C\subseteq\mathcal Y^{\mathcal X}$. In the realizable transductive game, the adversary announces all $T$ instances $x_1,\ldots,x_T$ in advance. At each round the deterministic learner predicts a set of $L$ labels and then observes the true label, making one mistake if that label is not in the set. The sequence of observed labels is required to be consistent with a single $c\in\mathcal C$. Denote the optimal worst-case mistake count by $M^\star(Q,T)$ for $Q=(\mathcal X,L,\mathcal Y,\mathcal C)$, as in Hanneke and Shaeiri~\cite[Definitions 2.1--2.5]{hs2025}. For deterministic rules, an adaptive choice of the labels can be simulated in advance to produce a fixed realizable sequence against that rule.
+
+We recall their two dimensions~\cite[Definitions 2.14--2.15]{hs2025}. A level-constrained $(L+1)$-ary shattering tree has the same instance at all internal nodes of any given level, and the path labels of every root-to-leaf path are realized by a concept. The dimension $D(Q)$ is the supremum of depths of such trees with $L+1$ distinct labels on the outgoing edges of every internal node. The branching dimension $B(Q)$ additionally allows repeated outgoing labels, and is the supremum of the number of nodes with $L+1$ distinct outgoing labels guaranteed on every path of a witness tree. In the case $D(Q)<\infty$ and $B(Q)=\infty$, their Theorem 3.1 gives logarithmic minimax growth; Lemma A.3 gives the quantitative upper bound $O(LD(Q)\log(eT/D(Q)))$ when $T\geq D(Q)>0$. Section 5 asks whether the list-size factor in this realizable logarithmic upper bound can be removed.
+
+\begin{theorem}\label{thm:main}
+For every pair of integers $L\geq2$ and $d\geq1$ there is a fixed countable total concept class on a countable domain with label set $\{0,1,\ldots,L\}$ whose instance $Q$ satisfies $D(Q)=d$ and $B(Q)=\infty$. For every positive integer $T$ with $n=\lfloor T/d\rfloor\geq(L+1)^8$,
+\[
+M^\star(Q,T)\geq\frac{Ld}{48}\log n .
+\]
+For all positive integers $T$, the same class satisfies
+\[
+M^\star(Q,T)\geq \frac14\min\{T,Ld\}.
+\]
+\end{theorem}
+
+All logarithms are natural. The first conclusion precludes replacing the factor $L$ in the known upper bound by any $o(L)$ function, including a constant, even on an alphabet of size $L+1$. Hanneke and Shaeiri established the upper bound and posed the question; our contribution is the matching lower bound in the large-horizon regime.
+
+Ordinary online list learning uses a different, non-level-constrained $(L+1)$-ary Littlestone dimension \cite{moran2023}. The single-label multiclass transductive result \cite{hrss2024} removes dependence on the number of labels but not the distinct list-size issue. List PAC learning \cite{cp2022}, universal single-label transductive learning \cite{hw2026}, and polynomial-oracle-query lower bounds in the ordinary binary transductive game \cite{wu2026} also address different questions.
+
+\section{A finite block of pairwise constraints}
+
+Fix $L\geq2$ and $n\geq1$. For each $1\leq i<j\leq n$ choose a number $a_{ij}\in[L]=\{1,\ldots,L\}$. Define $\mathcal C(a)$ as the set of all words $y\in\{0,\ldots,L\}^n$ satisfying
+\begin{equation}\label{eq:constraints}
+\text{not }(y_i=a_{ij}\text{ and }y_j=1)
+\qquad(1\leq i<j\leq n).
+\end{equation}
+The value $0$ is neutral: it satisfies every incident constraint irrespective of the other endpoint's value. Every coordinate admits all $L+1$ labels, by assigning zero to the other coordinates. But each pair of distinct coordinates forbids at least one pair of labels. A fully shattered level-constrained tree on an alphabet of exactly $L+1$ labels realizes every assignment of these labels to its sequence of coordinates (each set of distinct outgoing labels exhausts the alphabet). Hence no pair of distinct coordinates is fully shattered, regardless of its order. A repeated coordinate is not fully shattered either, since different labels at its two occurrences would violate functionality. Thus the level-constrained dimension of this finite class is exactly one.
+
+Announce the fixed sequence $1,2,\ldots,n$. At any stage call a remaining coordinate $j$ \emph{live} if no earlier assigned nonzero label $y_i$ equals $a_{ij}$; otherwise call it dead. At a live coordinate, every label can be assigned consistently with the prefix. At a dead coordinate, all labels except $1$ are feasible. Indeed, the only restrictions from the prefix are \eqref{eq:constraints}, and setting all later labels to zero certifies realizability of every feasible prefix.
+
+At a live coordinate the adversary chooses the unique omitted label, which always forces a mistake; at a dead coordinate it assigns zero. Dead coordinates never revive. Assigning zero kills no further coordinates, while assigning a nonzero label $c$ at a live $i$ kills precisely those live future coordinates $j$ with $a_{ij}=c$. The entire resulting word belongs to $\mathcal C(a)$. Each live step costs the current coordinate and possibly some more future coordinates from the live set. We may equivalently skip dead coordinates, process the smallest remaining live coordinate, choose one of the $L+1$ labels, remove that coordinate, and remove any newly killed coordinates.
+
+The learner may know the entire triangular array. We will choose an array with a simultaneous survival guarantee for all possible choices of omitted labels.
+
+\begin{lemma}\label{lem:block}
+If $n\geq(L+1)^8$, an array $a$ exists for which the preceding adversarial policy forces at least $(L/48)\log n$ mistakes against every deterministic learner.
+\end{lemma}
+
+\begin{proof}
+Draw every $a_{ij}$ independently and uniformly from $[L]$. Write
+\[
+q=L+1,\qquad \alpha=1-\frac{3}{2L},\qquad
+m=\left\lfloor \frac{L\log n}{24}\right\rfloor .
+\]
+For $m=0$ the first live coordinate already forces a mistake. Assume for the probability calculation that $m\geq1$.
+
+Fix a word $c_1,\ldots,c_m$ of labels in $\{0,\ldots,L\}$ in advance, prescribing choices at successive live steps. Reveal the row of the triangular array for a coordinate only upon processing that live coordinate; no rows of skipped dead coordinates need to be revealed. The smallest remaining live coordinate is determined by the previously revealed rows and the prescribed choices. Its row is fresh and independent of that history. Conditional on the past, if the live set has size $s$ and $c_j$ is nonzero, the number $K$ of killed future live coordinates is $\operatorname{Bin}(s-1,1/L)$. If $c_j=0$, then $K=0$. Chernoff's upper-tail inequality (with relative deviation $1/2$) gives, in the nonzero case,
+\[
+\Pr\left\{K>\frac{3(s-1)}{2L}\,\middle|\,\text{past}\right\}
+\leq \exp\left(-\frac{s-1}{12L}\right).
+\]
+Call a step good if it satisfies this bound on the number of kills; zero choices are always good. After a good step the live set has size at least $\alpha(s-1)$. Induction from $s_0=n$ gives, if the first $j$ steps were good,
+\begin{align*}
+s_j&\geq \alpha^j n-\frac{\alpha(1-\alpha^j)}{1-\alpha}\\
+&\geq \alpha^j n-\frac{2L}{3}.
+\end{align*}
+For $L\geq2$,
+\[
+-\log\alpha\leq
+\frac{3/(2L)}{1-3/(2L)}\leq\frac6L.
+\]
+Thus $\alpha^j\geq n^{-1/4}$ for $j\leq m$, so $s_j\geq n^{3/4}-2L/3$. In particular, if $n\geq q^8$ a good history at step $j<m$ satisfies $s_j-1\geq n^{3/4}/2$; the live set has not run out. Summing probabilities of the first bad step gives, for the one fixed prescribed label word, failure probability at most
+\[
+m\exp\left(-\frac{n^{3/4}}{24L}\right).
+\]
+This estimate conditions only on past revealed rows and a good history, not on any event determined by later rows.
+
+There are $q^m$ prescribed words. The probability that at least one word has a bad step is at most
+\begin{equation}\label{eq:union}
+q^m m\exp\left(-\frac{n^{3/4}}{24L}\right)<1.
+\end{equation}
+To verify the strict inequality uniformly, note that $\log(q^m m)\leq m(1+\log q)\leq L\log n(1+\log q)/24$. At $n=q^8$ we have
+\[
+q^6>L^2(8\log q)(1+\log q),
+\]
+using $L<q$, $\log q\leq q-1$, $1+\log q\leq q$ and $q^4>8q(q-1)$ for $q\geq3$. The ratio $n^{3/4}/\log n$ increases when $\log n>4/3$, so $n^{3/4}>L^2\log n(1+\log q)$ also for all larger $n$. This proves \eqref{eq:union}.
+
+Fix an array with no failures. Every adaptive sequence of omitted-label choices of length $m$, including one chosen with knowledge of the entire array, is among the prescribed words in this union bound. A path cannot terminate sooner, because padding its choices to length $m$ would contradict the survival guarantee for that word. Therefore at least $m$ mistakes are forced against every learner. The first coordinate always forces a mistake too, and $\max\{1,\lfloor x\rfloor\}\geq x/2$ for all $x\geq0$. The stated bound follows.
+\end{proof}
+
+\section{A single class for all horizons}
+
+For every $n\geq q^8$, select one of the finite arrays of Lemma~\ref{lem:block}, for example the lexicographically least good array. In addition, for $1\leq n\leq q$ select the array $a_{ij}=j-i$. Its row entries are distinct, so each forced mistake removes at most one future live point in addition to the current coordinate. It forces at least $\lceil n/2\rceil$ mistakes. For every intermediate $n$ select an arbitrary array.
+
+Take $\mathcal X_L$ to be the disjoint union of these finite blocks, one block for each positive integer $n$. Let $\mathcal C_L$ consist of the all-zero function and all functions equal to a word from $\mathcal C(a)$ on one block and zero elsewhere. This is a fixed countable class of total functions over a countable domain, with $q$ labels. Two coordinates in the same block still have the forbidden pair of \eqref{eq:constraints}; two coordinates in different blocks cannot both have nonzero labels. Every coordinate alone admits every label. Therefore $D=1$ for $\mathcal C_L$.
+
+Take $d$ disjoint copies of $\mathcal X_L$ and form $\mathcal C_{L,d}$ by choosing a function of $\mathcal C_L$ independently on each copy. One point in each copy admits every joint assignment of the $q$ labels, so $D\geq d$. Any sequence of $d+1$ points has two occurrences in the same copy; that pair is not fully shattered, whether the points are distinct or repeated. Thus $D=d$ exactly.
+
+For $T\geq d$, set $n=\lfloor T/d\rfloor$. If $n\geq q^8$, announce the ordered hard block of size $n$ from each copy in succession. Pad the announcement with $T-dn$ repeats of earlier points and reveal their consistent labels. Each independent copy forces at least $(L/48)\log n$ mistakes regardless of the labels in previous copies. The realized word in each copy extends to a member of $\mathcal C_L$, and their product realizes the entire sequence. The preannouncement of the padding and all other blocks does not change the simultaneous path guarantee. Summing establishes the first conclusion of Theorem~\ref{thm:main}.
+
+More generally, for $T\geq d$ use the explicit distinct-entry arrays of size $n'=\min\{\lfloor T/d\rfloor,q\}$ in each copy and pad by repeats. This forces at least $d\lceil n'/2\rceil$ errors, which is at least $\min\{T,Ld\}/4$ since $\lfloor T/d\rfloor\geq T/(2d)$. If $T<d$, one point from each of $T$ distinct copies forces $T$ errors, by independent realizability.
+
+Finally, the finite hard blocks explicitly witness $B=\infty$. For an announced block, form the level-constrained $(L+1)$-ary branching tree that offers every label once at each current live node, and offers $L+1$ identical zero-labelled edges at each dead node. Every path is realizable by the prefix argument. For arrays selected from Lemma~\ref{lem:block}, every path has at least $\max\{1,m\}$ full-branching nodes. This quantity tends to infinity as the block size tends to infinity. The same witness exists in the product class by restricting to one copy. In particular our class lies in exactly the logarithmic regime of~\cite[Theorem 3.1]{hs2025}, completing the proof.
+
+\section{Scope and computational diagnostics}
+
+The theorem is deterministic and realizable, and its matching dependence holds for $\lfloor T/d\rfloor\geq(L+1)^8$, not all intermediate parameter regimes. It also provides the stated smaller-horizon lower bound. We do not settle randomized expected-mistake bounds, agnostic regret or list PAC sample complexity. The array existence proof is not an efficient construction algorithm.
+
+Two independent sets of finite diagnostic programs accompany the paper. These enumerate feasible words and pair projections, compare exact minimax counts against forced-path recurrences, and check live masks and possible prefixes in sampled and exhaustive small arrays. The author-side diagnostic checked 84 small matrices, 94,858 valid words, 700 pair projections and 13,568 feasible prefixes, plus 45 larger forced-path dynamic-programming cases. An independent cold diagnostic checked 1,921 finite matrices, 252,558 allowed words, 15,300 exact pair projections, 390,631 true minimax prefixes, 23,620 seeded fixed paths and 87,190 mask checks. These are finite supplemental controls, not proofs of the asymptotic probability estimate.
+
+\paragraph{AI contribution disclosure.}
+The mathematical exploration, computational certificates and drafting used Asri (OpenAI GPT-6.2 Astra Ultra), independent AI checks, and Codex release work. Jaime Nistal is the human author overseeing the release. No human peer review or formal proof-assistant certification is asserted. Bounded prior-work searches are described in the accompanying README; no absolute firstness claim is made.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{hs2025}
+S. Hanneke and A. Shaeiri.
+A Trichotomy for List Transductive Online Learning.
+\emph{Proceedings of the 42nd International Conference on Machine Learning},
+PMLR 267:22009--22022, 2025.
+\href{https://proceedings.mlr.press/v267/hanneke25b.html}{PMLR paper}, especially Definitions 2.1--2.5 and 2.14--2.15, Theorem 3.1, Section 5, and Lemma A.3.
+
+\bibitem{moran2023}
+S. Moran, O. Sharon, I. Tsubari and S. Yosebashvili.
+List Online Classification.
+COLT 2023; \href{https://arxiv.org/abs/2303.15383v3}{arXiv:2303.15383v3}.
+
+\bibitem{hrss2024}
+S. Hanneke, V. Raman, A. Shaeiri and U. Subedi.
+Multiclass Transductive Online Learning.
+\href{https://arxiv.org/abs/2411.01634v1}{arXiv:2411.01634v1}, 2024.
+
+\bibitem{cp2022}
+M. Charikar and C. Pabbaraju.
+A Characterization of List Learnability.
+\href{https://arxiv.org/abs/2211.04956}{arXiv:2211.04956}, 2022.
+
+\bibitem{hw2026}
+S. Hanneke and H. Wang.
+Universal Multiclass Transductive Online Learning.
+ICML 2026, PMLR 306:40353--40377;
+\href{https://arxiv.org/abs/2605.30479v1}{arXiv:2605.30479v1}.
+
+\bibitem{wu2026}
+C. Wu.
+The Complexity of Oracle-Efficient Realizable Transductive Learning.
+\href{https://arxiv.org/abs/2611.28757v2}{arXiv:2611.28757v2}, 24 November 2026.
+\end{thebibliography}
+\end{document}

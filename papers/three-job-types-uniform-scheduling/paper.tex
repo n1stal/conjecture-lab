@@ -1,0 +1,128 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\QHM}{Q\mathbin{|}HM\mathbin{|}C_{\max}}
+\newcommand{\RHM}{R\mathbin{|}HM\mathbin{|}C_{\max}}
+\title{The Three-Job-Type Threshold for\\High-Multiplicity Scheduling on Uniform Machines}
+\author{Jaime Nistal}
+\date{December 31, 2026}
+\hypersetup{pdftitle={The Three-Job-Type Threshold for High-Multiplicity Scheduling on Uniform Machines},pdfauthor={Jaime Nistal}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kouteck\'y and Zink showed that high-multiplicity makespan minimization on uniformly related machines is NP-hard with six job types and asked about smaller numbers. We prove NP-completeness with three distinct job sizes, positive binary multiplicities, integer machine speeds and threshold one. In particular, three is the minimum fixed number of types for NP-completeness unless $P=NP$, since two types are solvable in polynomial time. We adapt a public three-type reduction for unrelated machines by replacing its machine-dependent perturbation with a common perturbation and allowing controlled unused physical capacity; a separate auxiliary load is forced to be tight.
+\end{abstract}
+
+\section{Context and result}
+There are $m$ explicitly listed machines of positive speeds $s_i$ and $k$ types of jobs, with sizes $p_j>0$ and positive multiplicities $n_j$. A job of type $j$ takes time $p_j/s_i$ on machine $i$. Given a threshold $T$, the decision problem $\QHM$ asks if there is a matrix of nonnegative integer counts $x_{ij}$ with
+\begin{equation}\label{eq:model}
+\sum_{i=1}^{m}x_{ij}=n_j\quad(1\le j\le k),\qquad
+\sum_{j=1}^{k}p_jx_{ij}\le Ts_i\quad(1\le i\le m).
+\end{equation}
+Jobs are not split or preempted; there are no release dates or precedence constraints. Sizes, speeds and multiplicities are binary-encoded integers in our reduction. The counts describe a schedule by running the assigned jobs in any order.
+
+Kouteck\'y and Zink~\cite{KZ} prove hardness for six job types in Theorem~4.13 and ask in Section~5.2 of their final journal version about smaller numbers; their 2020 preprint also asks this question. Their four-type Theorem~4.14 concerns unrelated machines ($\RHM$), which permit non-rank-one processing-time matrices. McCormick, Smallwood and Spieksma~\cite{MSS}, Section~4, established a polynomial algorithm for two types on uniform machines.
+
+The immediate construction antecedent is a public candidate proof for three-type unrelated scheduling by Reduction Zoo~\cite{Zoo}. Its base weight vector, target auxiliary loads, global counts and two local count patterns are retained here. The difference is that its perturbation coefficients depend on the machine, whereas ours are common to every machine. Rather than forcing both patterns to fill physical capacity exactly, the proof forces only the auxiliary load to be tight. In fact, the same archive's earlier Round~6~\cite{ZooR6} showed that complete two-point full-load fibers of three common positive lengths have at most three displacement directions and so cannot implement its proposed atomic-choice reduction. Auxiliary saturation with physical slack escapes precisely this restricted obstruction. We make no independent novelty claim about the unrelated-machine gadget.
+
+\begin{theorem}\label{thm:main}
+The decision problem $\QHM$ is NP-complete with exactly three distinct positive integer job sizes and positive multiplicities, even when $T=1$ and all machine speeds are positive integers.
+\end{theorem}
+
+\section{Reduction from Balanced Partition}
+The source problem asks, given an even number $m\ge 2$ of positive integers $a_1,\ldots,a_m$, whether a subset of exactly $m/2$ indices has weight $A/2$, where $A=\sum_i a_i$. It is NP-complete: from a Partition instance of $n\ge1$ positive weights $b_1,\ldots,b_n$, take the $2n$ weights $b_i+1$ and $n$ additional ones. Any $n$ selected weights sum to $n$ plus the sum of the selected original weights, and any original subset can be padded to cardinality $n$. The total is $\sum_i b_i+2n$. This is an exact equivalence with polynomial binary input length.
+
+If $A$ is odd, the source is a no-instance; map it to one machine of speed one and one job of each size $1,2,3$ with threshold one, an infeasible instance. Henceforth $A$ is even. Put
+\[
+k=\max_i a_i\ge1,\qquad H=k+1,\qquad w=(k,k+1,2k+1).
+\]
+The job-size vector is common to all machines:
+\begin{equation}\label{eq:p}
+p=H w+(1,0,0)=\bigl(Hk+1,H(k+1),H(2k+1)\bigr).
+\end{equation}
+The three sizes are distinct since adjacent differences are $H-1>0$ and $Hk>0$. Their multiplicities are
+\begin{equation}\label{eq:n}
+n=\left(\frac A2,\frac{m(2k+1)}2-\frac A2,
+                   \frac{m(k+1)}2-\frac A2\right).
+\end{equation}
+These are positive integers: $A>0$, $m$ is even, and $A\le mk$, so the second entry is at least $m(k+1)/2$ and the third at least $m/2$.
+
+Machine $i$ has speed
+\begin{equation}\label{eq:s}
+b_i^*=(k+1)(2k+1-a_i),\qquad s_i=H b_i^*+a_i,
+\end{equation}
+and the threshold is $1$. These numbers are all positive integers. The sizes are $O(k^2)$, the capacities $O(k^3)$, and the multiplicities $O(mk)$; the reduction therefore uses polynomial binary length and does not expand the jobs.
+
+\paragraph{Auxiliary saturation.}
+Let $x=(x_1,x_2,x_3)$ be a feasible row on machine $i$. Its physical load satisfies
+\[
+H w\cdot x+x_1\le H b_i^*+a_i.
+\]
+Because $x_1\ge0$ and $a_i<H$, we get $w\cdot x\le b_i^*$. But the global auxiliary job volume is exactly the total auxiliary capacity:
+\[
+w\cdot n=(k+1)\bigl(m(2k+1)-A\bigr)=\sum_i b_i^*.
+\]
+Consequently in every feasible schedule each row satisfies $w\cdot x=b_i^*$, and thus also $x_1\le a_i$. This is not a claim of exact physical fullness.
+
+\paragraph{The two local patterns.}
+Write $a=a_i$. Reducing $w\cdot x=b_i^*$ modulo $k+1$ gives $x_1+x_3=r(k+1)$ for some integer $r\ge0$. Since
+\[
+w\cdot x=k(x_1+x_3)+(k+1)(x_2+x_3),
+\]
+we also get $x_2+x_3=2k+1-a-kr$. Nonnegativity and $a\ge1$ imply $r\le2$, so the following are all cases.
+\begin{itemize}
+\item If $r=0$, then $x_1=x_3=0$, and $x_2=2k+1-a$.
+\item If $r=1$, then $x_3=k+1-x_1\ge k+1-a$ by $x_1\le a$, whereas $x_2+x_3=k+1-a$. Therefore $x_1=a$, $x_2=0$, and $x_3=k+1-a$.
+\item If $r=2$, then $x_2+x_3=1-a\ge0$ forces $a=1$, $x_2=x_3=0$, and $x_1=2(k+1)>a$, a contradiction.
+\end{itemize}
+Thus every feasible row of saturated auxiliary weight is exactly one of
+\begin{equation}\label{eq:rows}
+u_i=(0,2k+1-a_i,0),\qquad v_i=(a_i,0,k+1-a_i).
+\end{equation}
+Conversely both rows have the required auxiliary weight and satisfy the physical load bound: their perturbation cost $x_1$ is respectively $0$ or $a_i$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose a feasible schedule exists. Let $S$ be the set of its machines using $v_i$. The first column sum equals $A/2$, hence $\sum_{i\in S}a_i=A/2$. The third column sum is
+\[
+|S|(k+1)-\frac A2=\frac{m(k+1)}2-\frac A2,
+\]
+which implies $|S|=m/2$. This gives a balanced partition from every feasible schedule.
+
+Conversely, given such a subset $S$, assign $v_i$ to its machines and $u_i$ to the others. All rows are feasible, the first and third column sums have the prescribed values, and the second column sum equals
+\[
+\sum_{i\notin S}(2k+1-a_i)=\frac{m(2k+1)}2-\frac A2.
+\]
+This proves NP-hardness and polynomial-time witness recovery. Membership in NP follows from the explicitly listed $m\times3$ count matrix, whose entries are bounded by the binary multiplicities and whose column sums and physical row loads can be checked in polynomial time.
+\end{proof}
+
+\section{Consequences and scope}
+Together with the two-type algorithm~\cite{MSS}, Theorem~\ref{thm:main} determines the threshold for high-multiplicity uniform machines: one and two types are polynomial, while each fixed number of types at least three is NP-complete. To pass from exactly $d$ types to exactly $d+1$, add one job whose size exceeds all original capacities and sizes and one new machine with that speed at threshold one. The new job must occupy the new machine and fills it entirely. This preserves feasibility and also applies to the fixed odd-total no-instance.
+
+\paragraph{A note on the variable-stock model.}
+Section~5.2 of Kouteck\'y and Zink~\cite{KZ} also asks about smaller numbers of item types for Cutting Stock. In their stated variable-stock model, where arbitrary nonnegative integer numbers of bins of each given type may be bought (see their Lemma~5.28 formulation), the one-item-type case is already NP-hard by the classical Unbounded Subset Sum problem~\cite{GJ,USS,AJ}. Given positive integers $a_1,\ldots,a_m$ and target $N>0$, demand $N$ items of unit size and provide bins of capacities and costs $a_i$, with budget $N$. Any feasible purchase must have total capacity at least $N$ and cost at most $N$, hence exactly $N$; conversely any nonnegative integer representation of $N$ by the $a_i$ gives a feasible purchase and packing. This elementary identification concerns the stated variable-capacity, variable-bin-type model, not classical single-stock-length cutting stock. We do not claim a new hardness result for this model.
+
+The proof concerns compressed binary job counts, not strong NP-hardness, uncompressed jobs, an approximation gap or a parameterized lower bound for unary input. Fitzsimmons and Hemaspaandra~\cite[Theorem~5]{FH} prove polynomial solvability for any fixed \emph{set of numerical job lengths}, not a fixed number of input-dependent lengths. The algorithms of Brinkop and Jansen~\cite{BJ} and Rohwedder~\cite{Roh} have a running-time dependence on the numerical maximum job size. These results do not conflict with this classification.
+
+\paragraph{Verification.}
+Exact standard-library diagnostics checked 321,410 physical count rows in 210 single-machine cases, 5,050 saturated-selector cases, and 1,896 source instances (709 yes, 1,187 no, including 931 odd totals); 25 even-total instances also received an independent dynamic-programming check over all physically feasible rows. These finite checks are not part of the mathematical proof.
+
+\paragraph{AI disclosure and priority.}
+Jaime Nistal directed the research; Asri (GPT-6.2 Astra Ultra) and Codex assisted the proof, manuscript and diagnostics. An independent AI agent reviewed the mathematics. No human-specialist review or formal verification is claimed. We do not assert absolute priority. The immediate unrelated-machine predecessor~\cite{Zoo} is credited explicitly; the contribution here is its fixed-coefficient uniform-machine specialization with auxiliary saturation. A machine-generated review~\cite{Pith} had also suggested reducing the earlier six-type threshold without supplying a proof.
+
+\begin{thebibliography}{99}
+\bibitem{KZ} M. Kouteck\'y and J. Zink. Complexity of scheduling few types of jobs on related and unrelated machines. \emph{Journal of Scheduling} 28 (2025), 139--156. \href{https://doi.org/10.1007/s10951-024-00827-8}{doi:10.1007/s10951-024-00827-8}. Preprint \href{https://arxiv.org/abs/2009.11840v1}{arXiv:2009.11840v1}, 24 September 2020; ISAAC 2020, \href{https://doi.org/10.4230/LIPIcs.ISAAC.2020.18}{Article 18}.
+\bibitem{MSS} S. T. McCormick, S. R. Smallwood, and F. C. R. Spieksma. A polynomial algorithm for multiprocessor scheduling with two job lengths. \emph{Mathematics of Operations Research} 26 (2001), 31--49. \href{https://doi.org/10.1287/moor.26.1.31.10590}{doi:10.1287/moor.26.1.31.10590}. \href{https://feb.kuleuven.be/public/u0037710/papers/mor2001paper.pdf}{Author-hosted full text}.
+\bibitem{Zoo} Reduction Zoo. Three-type unrelated-machine scheduling: candidate proof, public archive, version of 15 October 2026; accessed 31 December 2026. \href{https://github.com/reduction-zoo/three-type-unrelated-scheduling/blob/85c8d39cd7fe7b21e26aaa7017bca3f015f8fe60/paper/proof.md}{Construction and scope} (human expert review not documented).
+\bibitem{ZooR6} Reduction Zoo. Round 6: Two-configuration fibers. Public archive, initial commit dated 17 September 2026. \href{https://github.com/reduction-zoo/three-type-unrelated-scheduling/blob/9f450b8ca11498f31abdaede7400ca6fcfbb2e2f/history/campaigns/three-type-unrelated-scheduling/rounds/006/round.md}{Historical proof-route obstruction}.
+\bibitem{FH} Z. Fitzsimmons and E. Hemaspaandra. High-multiplicity election problems. \emph{Autonomous Agents and Multi-Agent Systems} 33 (2019), 383--402. \href{https://doi.org/10.1007/s10458-019-09410-4}{doi:10.1007/s10458-019-09410-4}.
+\bibitem{BJ} H. S. Brinkop and K. Jansen. High Multiplicity Scheduling on Uniform Machines in FPT-Time. \href{https://arxiv.org/abs/2203.01741}{arXiv:2203.01741}, 2022.
+\bibitem{Roh} L. Rohwedder. ETH-tight FPT algorithm for makespan minimization on uniform machines. ICALP 2025, LIPIcs 334, Article 126. \href{https://doi.org/10.4230/LIPIcs.ICALP.2025.126}{doi:10.4230/LIPIcs.ICALP.2025.126}.
+\bibitem{GJ} M. R. Garey and D. S. Johnson. \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W. H. Freeman, 1979. Appendix A6, [MP10] Integer Knapsack (citing Lueker, 1975).
+\bibitem{USS} D. Wojtczak. On Strong NP-Completeness of Rational Problems. CSR 2018; \href{https://arxiv.org/abs/1802.09465}{arXiv:1802.09465}, 2018 (Introduction, classical integer-weight Unbounded Subset Sum).
+\bibitem{AJ} D. Aggarwal, A. Joux, M. Santha, and K. Wegrzycki. Polynomial Time Algorithms for Integer Programming and Unbounded Subset Sum in the Total Regime. \href{https://arxiv.org/abs/2407.05435v2}{arXiv:2407.05435v2}, 11 July 2024 (Section~1, exact equality formulation).
+\bibitem{Pith} Pith. Machine-generated review of Kouteck\'y--Zink's preprint, 27 August 2026. \href{https://pith.science/paper/2009.11840}{Public review} (not human-reviewed).
+\end{thebibliography}
+\end{document}
