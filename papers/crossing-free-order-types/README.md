@@ -1,6 +1,6 @@
 # Crossings are unavoidable in order-type graphs
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00028](https://aixiv.online/abs/2701.00028)
 
 **Result.** An explicit 11-point integral configuration admits no crossing-free order-type graph. Separated copies give a linear crossing lower bound.
 
