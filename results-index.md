@@ -2,7 +2,7 @@
 
 Exact scopes, original sources, permanent source commits and verification status.
 
-161 problem records; 170 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
+162 problem records; 171 verified proof records. These counts include incomplete progress and previously established results, not a count of novel full resolutions. Multiple proofs of the same original conjecture are grouped; partial progress never implies the full problem is solved.
 
 | Original problem or theorem | Scope and progress | Verification | Paper |
 | --- | --- | --- | --- |
@@ -167,5 +167,6 @@ Exact scopes, original sources, permanent source commits and verification status
 | [Reflection of exceptional breakpoints for k-wise independent bits](catalogue/beka-c511.md) | Registered theorem | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000041&version=1) | — |
 | [Counterexample to Cazenave's second spectral graph conjecture](catalogue/cazenave-c2.md) | Counterexample | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000045&version=1) | — |
 | [Sharp distance packing for four prescribed terminals](catalogue/four-terminal-packing.md) | Registered theorem | [Publicly registered in Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000051&version=1) | — |
+| [A 21-vertex counterexample to Barbados Problem 8](catalogue/five-holed-clique-deletion.md) | Counterexample | Lean checked; not registered | [PDF](papers/five-holed-clique-deletion/paper.pdf) · [LaTeX](papers/five-holed-clique-deletion/paper.tex) |
 
 [JSON](results.json) · [BibTeX](CITATIONS.bib) · [Agent index](llms.txt)

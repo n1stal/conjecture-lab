@@ -340,6 +340,8 @@ export const catalogue = {
     'No seven-denomination system beginning at one has optimal greedy change for the first three prefixes and the full system only.'],
   'four-terminal-packing': ['Graph theory', 'Sharp distance packing for four terminals',
     'The packing number determines the largest possible sum of six pairwise distances. The weighted version uses a maximum cut on the four terminals.'],
+  'five-holed-clique-deletion': ['Graph theory', 'Barbados Problem 8 on 5-holed graphs',
+    'No clique disconnects this 21-vertex graph. Three pentagons with no edges between them ensure that deleting two cliques always leaves a hole.'],
   'inverse-z-projective': ['Geometry', 'Inverse Z-polynomials on projective restrictions',
     'Retaining at least two points on every line guarantees strict interior log-concavity in all ranks. The unrestricted conjecture remains open.'],
 }

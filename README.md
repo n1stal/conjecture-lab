@@ -46,7 +46,7 @@ These [research preprints](https://conjectures.nist.al/catalogue/?proof=preprint
 
 ## Research catalogue
 
-The [full catalogue](results-index.md) groups 170 proof records by 161 problems. It includes partial results and formalizations of earlier work.
+The [full catalogue](results-index.md) groups 171 proof records by 162 problems. It includes partial results and formalizations of earlier work.
 
 <details>
 <summary>Browse selected papers and verification records</summary>

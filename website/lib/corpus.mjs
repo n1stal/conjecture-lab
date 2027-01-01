@@ -81,6 +81,11 @@ function previousVersion(v) {
 function editionNote(id) {
   const path = `papers/${id}/paper`
   const preamble = read(path + '.tex').split('\\begin{document}')[0]
+  if (id === 'five-holed-clique-deletion' &&
+      createHash('sha256').update(readFileSync(new URL(path + '.pdf', root))).digest('hex') ===
+        'b44ab3a117c80a5955d303f7bdf751d2c5694726c055540874498c0a39056f2b') {
+    return 'This edition predates the Lean proof. Lean now verifies the 21-vertex counterexample and the negative answer to Problem 8. The general construction and tree-independence bound remain written proofs.'
+  }
   if (/\\(?:date|thanks)\{[^\n]*\bPrivate\b/i.test(preamble)) {
     return 'The first page still describes this manuscript as a private draft. This PDF is the version included in the public catalogue.'
   }
@@ -103,6 +108,9 @@ function catalogueEntry(r, group, bibtex, revision, original) {
   if (!status || !group?.members.includes(id) || !bibtex) throw Error(`Invalid catalogue record: ${id}`)
   if (Boolean(palomar) !== (status === 'registered')) throw Error(`Inconsistent registration: ${id}`)
   const paper = r.paper_pdf_url ? manuscriptLinks(id, revision) : { pdf: null, tex: null }
+  const notes = `papers/${id}/README.md`
+  const aixiv = paper.pdf && existsSync(new URL(notes, root))
+    ? publicationLink(id, read(notes).matchAll(markdownLink)) : null
   return {
     id, title, shortTitle, summary, statement, kind, area, commit, theorems, bibtex,
     editionNote: paper.pdf ? editionNote(id) : undefined,
@@ -114,7 +122,7 @@ function catalogueEntry(r, group, bibtex, revision, original) {
     versions: r.prior_versions.map(previousVersion),
     relatedIds: group.members.filter(other => other !== id),
     links: {
-      ...paper, source: r.source_url, proof: r.proof_url, lean: r.lean_url, aixiv: null,
+      ...paper, source: r.source_url, proof: r.proof_url, lean: r.lean_url, aixiv,
       check: palomar?.verification_url ?? r.preflight_url, registry: palomar?.url ?? null,
       catalogue: blob(revision, `catalogue/${id}.md`),
     },
