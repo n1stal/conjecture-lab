@@ -2,7 +2,7 @@
 
 Jaime Nistal · 1 January 2027 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2701.00085](https://aixiv.online/abs/2701.00085)
 
 **Result.** For every positive integer k, we construct a connected graph on 8k − 3 vertices in which every induced cycle of length at least four has length five. It has no clique cutset and has tree-independence number two. Making it chordal requires exactly k clique deletions. The case k = 3 gives a 21-vertex counterexample to Problem 8 of the 2024 Barbados Graph Theory Workshop.
 
