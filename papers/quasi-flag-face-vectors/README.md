@@ -1,6 +1,6 @@
 # Quasi-flag face vectors need not be flag
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00082](https://aixiv.online/abs/2701.00082)
 
 **Result.** A five-vertex quasi-flag complex has no flag realization of its face vector. The construction gives the sharp least number of vertices in every dimension at least two.
 
