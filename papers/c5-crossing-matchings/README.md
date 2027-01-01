@@ -1,6 +1,6 @@
 # The geometric Turán density of five-cycle crossing matchings
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00025](https://aixiv.online/abs/2701.00025)
 
 **Result.** Forbidding a five-cycle crossing matching allows a quadratic edge count; the sharp asymptotic densities are 3/8 times n² in general position and 1/4 times n² in convex position.
 

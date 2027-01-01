@@ -1,6 +1,6 @@
 # The fourth-root scale for maximal supplements
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00021](https://aixiv.online/abs/2701.00021)
 
 **Result.** For each sufficiently large finite abelian group of order n, the largest size up to which all nonempty solid subsets are guaranteed maximal supplements has order n^(1/4), with universal constants. This settles the asymptotic-order question uniformly across groups, not the exact leading constant.
 

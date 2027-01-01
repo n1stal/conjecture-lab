@@ -1,6 +1,6 @@
 # Hamiltonian bull-free chordal graphs are fully cycle extendable
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00022](https://aixiv.online/abs/2701.00022)
 
 **Result.** Every Hamiltonian bull-free chordal graph is fully cycle extendable.
 
