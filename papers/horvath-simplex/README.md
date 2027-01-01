@@ -1,6 +1,6 @@
 # The maximizing supporting hyperplane for a regular simplex and its reflection
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00017](https://aixiv.online/abs/2701.00017)
 
 **Result.** Classifies, in every dimension, the supporting hyperplanes that maximize the volume of the convex hull of a regular simplex and its mirror. The optimal normal is unique up to vertex permutation, with the sign-count rule and exact ratio given in the theorem. Horváth’s original question uses the hull with the orthogonal projection; its maximal ratio is half the corresponding reflected-hull ratio.
 
