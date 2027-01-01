@@ -1,4 +1,6 @@
-# Why two cliques cannot make this graph chordal
+# How many cliques does it take to make a 5-holed graph chordal?
+
+## A counterexample on 21 vertices
 
 A hole is an induced cycle on at least four vertices. Start with three disjoint induced pentagons A, B and D with no edges between them. The vertices in each pentagon are indexed from 0 to 4 in cyclic order. Add the six vertices in the order shown. Every row specifies all neighbours among earlier vertices.
 
@@ -29,6 +31,30 @@ The neighbours of r form two anticomplete cliques. Deleting r from a hole throug
 
 **Clique deletions.** The part of any clique in H is a clique. Its deletion leaves H connected and nonempty, since it cannot contain both K and T. At most two consecutive vertices of the new pentagon can be removed, so its remainder is also connected and nonempty. If q survives, it joins them because 2,3,4 do not form a clique. Each surviving p or r attaches to at least one side, since it has neighbours on both anticomplete sides. If the clique contains q then p,r,0,1 all survive, forming a clique attached to the pentagon. At least one vertex of K or T also survives, joining that clique to H. This argument includes the empty deletion and proves connectivity.
 
-**Repeating the step.** The new marked sets are {0,1,p,r} and {3,q}. They are anticomplete cliques. Outside their union the graph consists of H and two isolated vertices 2 and 4. A qualifying path ending at q has one internal vertex because q is adjacent to the entire remainder. A path ending at 3 also has one internal vertex, since it enters 3 through one of those isolated vertices. Thus the step can be used a second time, proving the properties needed for the 21-vertex example.
+**Repeating the step.** The new marked sets are {0,1,p,r} and {3,q}. They are anticomplete cliques. Outside their union the graph consists of H and two isolated vertices 2 and 4. A qualifying path ending at q has one internal vertex because q is adjacent to the entire remainder. A path ending at 3 also has one internal vertex, since it enters 3 through one of those isolated vertices. The same conditions hold after every step. Two steps already give the 21-vertex example.
 
-See [the full paper](../../papers/five-holed-clique-deletion/paper.pdf) for the construction on 8k − 3 vertices and the tree decomposition. The Lean proof covers the answer to Problem 8 via the 21-vertex example.
+## Why the number of deletions is exactly k
+
+Starting from A, repeat the step k − 1 times. Each step adds eight vertices and another pentagon with no edges to the earlier pentagons. Thus the graph has 8k − 3 vertices. Any deletion set leaving a chordal graph meets each of these k pentagons. Taking one deleted vertex from each yields an independent set of size k. A clique contains at most one vertex of this set, so at least k cliques are needed.
+
+For the matching upper bound, delete the initial K and each newly marked K. The initial pentagon becomes a three-vertex path. Each step leaves the previous remainder, the new path 2–3–4 and the vertex q adjacent to every vertex of both parts. A universal vertex lies on no induced cycle of length at least four. The two parts have no edges between them. The remainder is therefore chordal by induction.
+
+## Why tree-independence stays at two
+
+In a tree decomposition each vertex occurs in a nonempty connected subtree of bags and the endpoints of every edge occur together in some bag. The tree-independence number minimizes the largest size of an independent set in any bag.
+
+Start with one bag containing the pentagon. Keep a distinguished bag containing K and T. On extending the graph, put q in every old bag. From the distinguished bag attach a path of three new bags in this order.
+
+1. U contains K, T, p, q and r.
+2. W contains the two new marked cliques {0,1,p,r} and {3,q}.
+3. The last bag contains the new pentagon and q.
+
+Use W as the next distinguished bag. The last bag combines the two leaves in the [paper](../../papers/five-holed-clique-deletion/paper.pdf). This union works because q misses only two adjacent vertices of the pentagon.
+
+All old edges and all edges from q to the old graph are covered by old bags. Edges from p and r to the old graph are covered in U. The last two bags cover all edges among the eight new vertices. Only vertices in the previous distinguished bag extend from the old tree into U. The new vertex q occurs everywhere, p and r occur in U and W, and the pentagon vertices occur in the last bag and possibly W. Every occurrence set is connected.
+
+Adding q to old bags preserves the bound of two. In U an independent set avoiding q takes at most one vertex from each of the cliques K ∪ {p} and T ∪ {r}. If it contains q it can take at most one of p and r and no old vertex. W is a union of two cliques. The pentagon has independence number two, and adding q to it preserves that bound.
+
+Finally, suppose a tree decomposition had every bag a clique. Fix one of the pentagons. If a vertex of that pentagon occurs only in a leaf bag, both its cycle neighbours must be there too, contradicting their nonadjacency. Otherwise every pentagon vertex in the leaf also appears in its parent. We may discard the leaf without losing coverage of a cycle edge. Repeating leaves a single clique bag covering the pentagon, which is impossible. This proves the matching lower bound.
+
+The [general Lean proof](../../Proofs/BarbadosFamily.lean) checks the construction, both deletion bounds and tree-independence for every positive k. The [finite Lean proof](../../Proofs/Barbados.lean) also checks the 21-vertex graph directly.

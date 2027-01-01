@@ -78,27 +78,36 @@ test('preserves formal scopes, credits, checks, citations and prior versions at 
       assert.deepEqual(version.theorems, prior.theorems)
       assert.equal(version.paper, prior.paper ?? null)
       for (const key of ['proof', 'lean']) {
-        assert.ok(version[key].endsWith(`/${prior.commit}/${prior.project}/${prior[key]}`))
+        const path = [prior.commit, prior.project, prior[key]].filter(Boolean).join('/')
+        assert.ok(version[key].endsWith('/' + path))
       }
     }
   }
 })
 
-test('the Barbados proof and the earlier paper share one record with different scopes', () => {
+test('one Barbados record retains the full family and the earlier finite proof', () => {
   const entry = byId.get('five-holed-clique-deletion')
   assert.equal(entry.track, 'catalogue')
   assert.equal(entry.verificationStatus, 'local_lean_checked')
   assert.equal(entry.registered, false)
   assert.equal(entry.featured, false)
   assert.equal(entry.date, '2027-01-01')
-  assert.deepEqual(entry.theorems, ['Barbados.counterexample', 'Barbados.problem8_false'])
-  assert.ok(entry.links.lean.endsWith(`/${entry.commit}/Proofs/Barbados.lean`))
+  assert.deepEqual(entry.theorems, ['Barbados.Family.exact_family'])
+  assert.ok(entry.links.lean.endsWith(`/${entry.commit}/Proofs/BarbadosFamily.lean`))
   assert.ok(entry.links.proof.endsWith(`/${entry.commit}/results/${entry.id}/PROOF.md`))
+  assert.equal(entry.versions.length, 1)
+  const [finite] = entry.versions
+  assert.deepEqual(finite.theorems, ['Barbados.counterexample', 'Barbados.problem8_false'])
+  assert.equal(finite.commit, 'ac9fba97329970a701e054ce7f7f845463627fde')
+  assert.ok(finite.source.endsWith(`/tree/${finite.commit}`))
+  assert.ok(finite.lean.endsWith(`/${finite.commit}/Proofs/Barbados.lean`))
+  assert.ok(finite.proof.endsWith(`/${finite.commit}/results/${entry.id}/PROOF.md`))
   assert.equal(entry.links.aixiv, 'https://aixiv.online/abs/2701.00085')
   assert.equal(entry.sources.length, 4)
   assert.match(entry.sources[0].url, /2024bbd\.pdf#page=2$/)
   assert.match(entry.editionNote, /21-vertex counterexample/)
-  assert.match(entry.editionNote, /general construction and tree-independence bound remain written proofs/)
+  assert.match(entry.editionNote, /full theorem for every positive k/)
+  assert.match(entry.statement, /Exactly k clique deletions/)
   assert.ok(entry.links.pdf && entry.links.tex)
 })
 

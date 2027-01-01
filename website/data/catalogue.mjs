@@ -341,7 +341,7 @@ export const catalogue = {
   'four-terminal-packing': ['Graph theory', 'Sharp distance packing for four terminals',
     'The packing number determines the largest possible sum of six pairwise distances. The weighted version uses a maximum cut on the four terminals.'],
   'five-holed-clique-deletion': ['Graph theory', 'Barbados Problem 8 on 5-holed graphs',
-    'No clique disconnects this 21-vertex graph. Three pentagons with no edges between them ensure that deleting two cliques always leaves a hole.'],
+    'For every positive k, a graph of tree-independence number two needs exactly k clique deletions to become chordal. At k = 3 this answers Problem 8 in the negative.'],
   'inverse-z-projective': ['Geometry', 'Inverse Z-polynomials on projective restrictions',
     'Retaining at least two points on every line guarantees strict interior log-concavity in all ranks. The unrestricted conjecture remains open.'],
 }

@@ -67,12 +67,13 @@ function manuscriptLinks(id, commit) {
 }
 
 function previousVersion(v) {
+  const file = path => blob(v.commit, v.project ? `${v.project}/${path}` : path)
   return {
     title: v.title, commit: v.commit, theorems: v.theorems, paper: v.paper ?? null,
-    proof: blob(v.commit, `${v.project}/${v.proof}`),
-    lean: blob(v.commit, `${v.project}/${v.lean}`),
+    proof: file(v.proof),
+    lean: file(v.lean),
     check: v.preflight ? `${repository}/actions/runs/${v.preflight}` : null,
-    source: tree(v.commit, v.project),
+    source: v.project ? tree(v.commit, v.project) : `${repository}/tree/${v.commit}`,
   }
 }
 
@@ -84,7 +85,7 @@ function editionNote(id) {
   if (id === 'five-holed-clique-deletion' &&
       createHash('sha256').update(readFileSync(new URL(path + '.pdf', root))).digest('hex') ===
         'b44ab3a117c80a5955d303f7bdf751d2c5694726c055540874498c0a39056f2b') {
-    return 'This edition predates the Lean proof. Lean now verifies the 21-vertex counterexample and the negative answer to Problem 8. The general construction and tree-independence bound remain written proofs.'
+    return 'This edition predates formal verification. Lean now checks the full theorem for every positive k, including both deletion bounds and tree-independence number two. The earlier standalone proof checks the 21-vertex counterexample to Problem 8.'
   }
   if (/\\(?:date|thanks)\{[^\n]*\bPrivate\b/i.test(preamble)) {
     return 'The first page still describes this manuscript as a private draft. This PDF is the version included in the public catalogue.'
