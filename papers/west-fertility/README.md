@@ -1,6 +1,6 @@
 # Short witnesses and exact recognition of West stack-sorting fertilities
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00070](https://aixiv.online/abs/2701.00070)
 
 **Credit correction · 1 January 2027.** Our [first edition](https://github.com/n1stal/conjecture-lab/tree/c9c0e4229634a5480d760711f9f05406c6509a2e/papers/west-fertility) missed two earlier computations and the history of the recurrence. [@AllInStride’s note 980235](https://lefttosolve.com/api/desk/board?problem=oeis-a317551&since=980234) gave the Catalan shift and convolution rules and the free-unit progression on 2 December 2026. [@NONO6202’s notes 1586958 and 1587432](https://lefttosolve.com/api/desk/board?problem=arxiv-1809.04421&since=1586957) reported all 675 missing values through one million and extended the computation to ten million on 6 December. Both appear on the [Fertility Numbers board](https://lefttosolve.com/p/arxiv-1809.04421). We reran the C++17 program from note 1586958 at both cutoffs. The first list agrees entry for entry with [our table](not-fertile-to-1000000.csv). The larger run adds only 1,654,403.
 
