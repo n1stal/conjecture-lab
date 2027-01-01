@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Making 5-holed graphs chordal by deleting cliques}
+\author{Jaime Nistal}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cook, Dallard and Trotignon asked whether every connected 5-holed graph
+without a clique cutset can be made chordal by deleting two cliques.
+For each $k\geq 1$ we construct a connected 5-holed graph on $8k-3$ vertices
+without a clique cutset in which the minimum number of cliques for
+this deletion is exactly $k$. Its tree-independence
+number is two. The construction preserves a pair of cliques joined only
+by short induced paths with interiors outside the pair. Each step adds
+a new 5-cycle anticomplete to all the preceding cycles and recreates
+the pair for the next step.
+\end{abstract}
+
+\section{The question}
+
+A \emph{hole} is an induced cycle of length at least four. A graph is
+\emph{5-holed} if all its holes have length five, and \emph{chordal}
+if it has no holes. Two disjoint vertex sets are \emph{anticomplete}
+if no edge joins them. All graphs here are finite, simple and undirected.
+Deleting a family of cliques means removing the union of their vertex sets.
+A clique whose deletion disconnects the graph is a \emph{clique cutset}.
+
+In Problem 8 of the 2024 Barbados Graph Theory Workshop, Cook, Dallard
+and Trotignon~\cite[p.~2]{barbados} ask whether every connected 5-holed
+graph is \emph{coconut-separable}, meaning that it has a clique cutset or
+can be made chordal by deleting two cliques. The problem list points
+to the structure theorem of Cook et al.~\cite{cook} for the corresponding
+positive result at odd hole lengths at least seven. It also asks about
+bounded tree-independence for 5-holed graphs.
+
+\begin{theorem}\label{thm:main}
+For every integer $k\geq 1$ there is a connected 5-holed graph $G_k$ on
+$8k-3$ vertices with no clique cutset and the following properties.
+\begin{enumerate}
+\item It contains $k$ pairwise anticomplete holes.
+\item Deleting $k$ cliques makes it chordal. Every vertex set whose
+deletion makes it chordal contains an independent set of size $k$.
+\item It has tree-independence number exactly two.
+\end{enumerate}
+\end{theorem}
+
+A clique can meet at most one of the displayed holes, so the minimum
+number of cliques in the second assertion is exactly $k$. Taking $k=3$
+gives a 21-vertex counterexample to Problem 8. Even restricting to
+tree-independence number two leaves this minimum unbounded. We make
+no assertion of smallest order, or of bounded tree-independence for
+the entire class.
+
+Wu~\cite[Theorem~1.1 and Corollary~1.2]{wu} obtains structure results
+under additional restrictions on 5-centres or star cutsets. A 5-centre
+is a vertex adjacent to every vertex of a 5-hole. Wu's Example~8.2
+has a 5-centre, but deleting its clique $\{b_1,b_2,b_3\}$ leaves a
+chordal graph. The ear criterion of Wu~\cite[Lemma~8.1]{wu} and the
+recursive description in his Theorem~8.3 give context for the construction
+below. The extra constraint we maintain is what allows us to add a
+fresh anticomplete hole at every step without creating a clique cutset.
+
+\section{An extension that can be repeated}
+
+Suppose that $A$ is a connected 5-holed graph without a clique cutset.
+We distinguish two nonempty anticomplete cliques $K,T$ in $A$ such that
+\begin{equation}\label{eq:path}
+\begin{gathered}
+\text{every induced path from $K$ to $T$ with all its internal vertices}\\
+\text{outside $K\cup T$ has exactly two edges.}
+\end{gathered}
+\end{equation}
+For a 5-cycle $a_0a_1a_2a_3a_4a_0$, take $K=\{a_0,a_1\}$ and
+$T=\{a_3\}$. The only possible internal vertices are $a_2$ and $a_4$,
+which are nonadjacent. Deleting any clique leaves a nonempty connected
+path or the entire cycle.
+
+Start with the disjoint union of $A$ and a new 5-cycle
+$B=b_0b_1b_2b_3b_4b_0$. Add vertices $p,q,r$ in that order. Their
+neighbours among vertices already present are precisely
+\[
+\begin{array}{c|l}
+p & K\cup\{b_0,b_1\}\\
+q & V(A)\cup\{b_2,b_3,b_4\}\\
+r & T\cup\{b_0,b_1,p\}.
+\end{array}
+\]
+Call the resulting graph $A'$ and put
+\[
+K'=\{b_0,b_1,p,r\},\qquad T'=\{b_3,q\}.
+\]
+
+\begin{lemma}\label{lem:step}
+The graph $A'$ is connected and 5-holed, has no clique cutset, and
+$K',T'$ are nonempty anticomplete cliques satisfying~\eqref{eq:path}.
+\end{lemma}
+\begin{proof}
+We first check holes at the moment their last vertex is added.
+
+\emph{Adding $p$.}
+Any hole through $p$ would give, on deleting $p$, a path between two
+nonadjacent neighbours of $p$. Its neighbours on each side are a clique,
+and there is no path between the two sides.
+
+\emph{Adding $q$.}
+A hole through $q$ gives, on deleting $q$, an induced path with
+nonadjacent ends in its neighbourhood and all internal vertices outside
+it. This is the path test in~\cite[Lemma~8.1]{wu}. Here the internal
+vertices must lie in the triangle $\{p,b_0,b_1\}$, so there are at most
+two. There must be at least one. If there were just one, the two ends
+would both belong to one of $K,\{b_4\},\{b_2\}$, the respective sets
+of neighbours of $p,b_0,b_1$ inside the neighbourhood of $q$. Each is
+a clique. Thus there are two internal vertices and the hole has length five.
+
+\emph{Adding $r$.}
+The neighbours of $r$ form two anticomplete cliques $T$ and
+$\{p,b_0,b_1\}$. A hole through $r$ therefore gives an induced path
+$P$ from $t\in T$ to $s\in\{p,b_0,b_1\}$, with internal vertices in
+\[
+(V(A)\setminus T)\cup\{q,b_2,b_3,b_4\}.
+\]
+If $q$ lies on $P$, it immediately follows $t$ since it sees $t$.
+It is adjacent to every other possible internal vertex and is
+nonadjacent to $s$. Thus there is exactly one internal vertex after $q$.
+If $q$ is absent, the path must stay in $A$ until it reaches $s$,
+since the two old sides are anticomplete. Hence $s=p$, and the
+penultimate vertex belongs to $K$. No earlier vertex of $P$ lies in
+$K$, since its edge to $p$ would be a chord. By~\eqref{eq:path} the
+portion from $t$ to that penultimate vertex has two edges. In either
+case $P$ has three edges, so the hole has length five.
+
+\emph{Deleting a clique.}
+Let $C$ be any clique, possibly empty. Each of $A-C$ and $B-C$ is
+connected and nonempty. Indeed $A$ contains two anticomplete nonempty
+sets, and a clique removes at most two consecutive vertices of $B$.
+If $q$ survives, it joins both remainders because $b_2,b_3,b_4$ do
+not form a clique. Each surviving vertex among $p,r$ also attaches to
+at least one remainder, since it has neighbours on both anticomplete
+sides. If $q$ is removed, then $p,r,b_0,b_1$ all survive as they are
+nonadjacent to $q$. They form a clique meeting $B-C$. At least one
+vertex of $K\cup T$ survives, so this clique also has a neighbour in
+$A-C$. This proves connectivity after every clique deletion.
+
+\emph{The next pair.}
+The table shows that $K'$ and $T'$ are anticomplete cliques. Outside
+them remain $A$ and two isolated vertices $b_2,b_4$. An induced path
+as in~\eqref{eq:path} ending at $q$ has just one internal vertex,
+since $q$ sees all of this remainder. One ending at $b_3$ must enter
+it from $b_2$ or $b_4$, each isolated in the remainder. Again it has
+just one internal vertex.
+\end{proof}
+
+\section{The exact deletion bound}
+
+Starting with the marked 5-cycle, apply Lemma~\ref{lem:step} $k-1$ times.
+Each step adds eight vertices and introduces a hole with no edges to
+any earlier hole. This gives the order and the $k$ disjoint pairwise
+anticomplete holes of Theorem~\ref{thm:main}. If deleting $X$ leaves
+a chordal graph, $X$ must meet each of these holes. Choosing a vertex
+of $X$ in each gives an independent set of size $k$.
+
+For the matching upper bound, delete the first $K$ and every successive
+$K'$ from the construction. The initial cycle becomes a three-vertex path.
+At each step deleting $K'$ removes $p,r,b_0,b_1$. What remains is the
+disjoint union of the previous remainder and the path $b_2b_3b_4$, with
+$q$ added adjacent to every vertex of that union. A universal vertex
+cannot lie on a hole. Induction therefore gives a chordal graph after
+exactly $k$ clique deletions.
+
+\section{Tree-independence}
+
+In a tree decomposition each vertex occurs in a nonempty connected
+subtree of bags, and the endpoints of every edge occur together in some
+bag. The tree-independence number is the minimum, over such decompositions,
+of the largest independence number of a bag~\cite[p.~2]{barbados}.
+
+We construct a decomposition in which each bag has independence number
+at most two and a distinguished bag contains $K\cup T$. For the initial
+cycle use one bag containing all five vertices. At an extension, add $q$
+to every old bag. It is complete to the old graph, so no independence
+number increases. From the old distinguished bag append a path of two
+new bags $U,W$ and attach two leaves $L,R$ to $W$, where
+\[
+\begin{aligned}
+U&=K\cup T\cup\{p,q,r\}, & W&=K'\cup T',\\
+L&=\{b_1,b_2,b_3,q\}, & R&=\{b_0,b_4,b_3,q\}.
+\end{aligned}
+\]
+The new distinguished bag is $W$. Every edge from $p$ or $r$ to $A$
+is covered by $U$. The old bags cover the edges from $q$ to $A$, and
+$W,L,R$ cover all edges within the eight new vertices. An old vertex
+extends into $U$ only if it was in the old distinguished bag. The vertex
+$q$ appears throughout, $p,r$ appear in $U,W$, and the occurrences of
+each $b_i$ are connected by inspection.
+
+In $U$ an independent set containing $q$ can use at most one of $p,r$
+and no old vertex. Without $q$ it takes at most one vertex from each
+of the cliques $K\cup\{p\}$ and $T\cup\{r\}$. The bag $W$ is the union
+of two cliques. So is each leaf, using the edge $b_3q$ and the remaining
+pair. Thus the bound two holds at every step.
+
+Finally, if every bag were a clique, intersecting all bags with the
+original 5-cycle would give a tree decomposition of that cycle into
+cliques. Repeatedly discard a leaf bag contained in its neighbour. One
+bag cannot cover all five vertices. Any remaining leaf has a vertex
+absent from its neighbour, hence absent from every other bag. Both
+neighbours of that vertex on the cycle would have to be in the leaf,
+contradicting that they are nonadjacent. This proves the lower bound
+and completes Theorem~\ref{thm:main}.
+
+\section{The 21-vertex example}
+
+Here is a direct description of the first graph in the family that
+answers Problem~8. Start with three disjoint anticomplete 5-cycles
+$A,B,D$, with vertices indexed cyclically from 0 to 4. Add six vertices
+in the order displayed. Each row specifies \emph{all} neighbours of
+the new vertex among vertices already present.
+\[
+\begin{array}{c|l}
+p_2 & a_0,a_1,b_0,b_1\\
+q_2 & V(A)\cup\{b_2,b_3,b_4\}\\
+r_2 & a_3,b_0,b_1,p_2\\[2pt]
+p_3 & b_0,b_1,p_2,r_2,d_0,d_1\\
+q_3 & V(A)\cup V(B)\cup\{p_2,q_2,r_2,d_2,d_3,d_4\}\\
+r_3 & b_3,q_2,d_0,d_1,p_3
+\end{array}
+\]
+The three cliques $\{a_0,a_1\}$, $\{b_0,b_1,p_2,r_2\}$ and
+$\{d_0,d_1,p_3,r_3\}$ suffice. Any two cliques miss one of $A,B,D$
+entirely, so that cycle survives as an induced subgraph.
+
+For comparison with implementations, the following are finite counts
+for the construction. The clique count includes the empty set.
+\[
+\begin{array}{r|rrrr}
+ k & \text{vertices} & \text{edges} & \text{holes} & \text{cliques}\\ \hline
+ 1 &  5 &   5 &   1 & 11\\
+ 2 & 13 &  26 &  13 & 53\\
+ 3 & 21 &  58 &  42 & 151\\
+ 4 & 29 &  98 &  74 & 347\\
+ 5 & 37 & 146 & 106 & 739\\
+ 6 & 45 & 202 & 138 & 1523\\
+ 7 & 53 & 266 & 170 & 3091
+\end{array}
+\]
+For $k=3$ there are $\binom{152}{2}=11{,}476$ unordered pairs of cliques
+allowing repetition. The smallest number of holes left by such a pair
+is one.
+
+\paragraph{Reproducibility and attribution.}
+The proof is independent of computation. The accompanying Python check
+tests the first several graphs, including the tree decompositions.
+Jaime Nistal directed the work. Asri (OpenAI GPT-6.2 Astra Ultra) and
+AI agents developed an initial finite construction. OpenAI Codex found
+the repeatable extension, proved the deletion and tree-independence
+bounds, and prepared this manuscript and the checks. This is an
+AI-authored preprint without human peer review or formal verification.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{barbados}
+L. Cook, C. Dallard and N. Trotignon,
+Problem 8 in T. H. Nguyen (maintainer),
+\emph{Open problems for the 2024 Barbados Graph Theory Workshop}, p.~2.
+\href{https://people.maths.ox.ac.uk/nguyent/2024bbd.pdf}{Oxford copy (22 March 2024)}
+and \href{https://web.math.princeton.edu/~tunghn/2024bbd.pdf}{Princeton copy (16 March 2024)}.
+
+\bibitem{cook}
+L. Cook, J. Horsfield, M. Preissmann, C. Robin, P. Seymour,
+N. L. D. Sintiari, N. Trotignon and K. Vu\v{s}kovi\'c,
+Graphs with all holes the same length,
+\emph{J. Combin. Theory Ser. B} 168 (2024), 96--158.
+\href{https://doi.org/10.1016/j.jctb.2024.04.006}{doi:10.1016/j.jctb.2024.04.006},
+\href{https://arxiv.org/abs/2110.09970}{arXiv:2110.09970}.
+
+\bibitem{wu}
+R. Wu, The Structure of 5-Holed Graphs Without 5-Centres,
+\href{https://arxiv.org/abs/2612.22302v1}{arXiv:2612.22302v1},
+14 December 2026.
+\end{thebibliography}
+\end{document}
