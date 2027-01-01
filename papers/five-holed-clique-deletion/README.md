@@ -14,7 +14,9 @@ Jaime Nistal · 1 January 2027 · Graph theory
 
 **Verification.** An independent AI reviewer checked the exact final proof and Python diagnostic and found no gap. For the 21-vertex graph the reviewer independently scanned all 2,097,152 vertex subsets and found 58 edges, 42 holes of length five, and 151 cliques including the empty clique. All 11,476 unordered pairs of cliques, allowing repetition, leave a hole. A separate construction using NetworkX 3.7 reproduced the counts for all seven rows in the paper. These finite checks supplement the proof by induction.
 
-**Disclosure.** This is an AI-authored preprint. Asri (OpenAI GPT-6.2 Astra Ultra) and AI agents developed the initial finite construction under Jaime Nistal’s direction. OpenAI Codex found the repeated extension, proved the exact deletion and tree-independence bounds, and wrote the paper and diagnostic. A separate Codex agent reviewed the final source and checker. There has been no human peer review or Lean formalization.
+**Disclosure.** This is an AI-authored preprint. Asri (OpenAI GPT-6.2 Astra Ultra) and AI agents developed the initial finite construction under Jaime Nistal’s direction. OpenAI Codex found the repeated extension, proved the exact deletion and tree-independence bounds, and wrote the paper and diagnostic. A separate Codex agent reviewed the final source and checker. There has been no human peer review.
+
+**Lean update, 1 January 2027.** The first edition predates formal verification. The subsequent [Lean proof](../../Proofs/Barbados.lean) checks the 21-vertex counterexample and the negative answer to Problem 8. The general construction, exact deletion bound for arbitrary k and tree-independence result remain written proofs. See the [verification audit](../../results/five-holed-clique-deletion/audit.md) and [standalone construction](../../results/five-holed-clique-deletion/PROOF.md).
 
 **Priority check.** On 1 January 2027 we compared the original statements, recent preprints, DataCite titles and descriptions, World Research State, Left to Solve, aiXiv and public proof repositories. Indexes have coverage limits. We make no claim of absolute priority.
 

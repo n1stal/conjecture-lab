@@ -117,7 +117,7 @@ The [full catalogue](results-index.md) groups 170 proof records by 161 problems.
 
 ## Verification and source archive
 
-- [Default-branch Lean results](results/README.md): 5 research results plus the known baseline.
+- [Default-branch Lean results](results/README.md): 6 research results plus the known baseline.
 - [Public Palomar registrations](docs/palomar-registrations.md).
 - [Archived research branches and immutable preflight pins](docs/research-branches.md).
 - [Verification methodology](docs/verification.md) · [Research and prior-work policy](docs/research-process.md).
