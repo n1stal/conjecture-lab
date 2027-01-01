@@ -1,0 +1,1047 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{7}{7}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\AP}{\operatorname{AP}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\tr}{\triangle}
+\newcommand{\B}{\mathbb B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\VV}{\mathrm V}
+\setlength\emergencystretch{1.5em}
+\raggedbottom
+\title{Convex position in the plane:\\ellipses for every sample size and\\triangles for all sufficiently large samples}
+\author{Jaime Nistal}
+\hypersetup{pdfauthor={Jaime Nistal},
+  pdftitle={Convex position in the plane: ellipses for every sample size and triangles for all sufficiently large samples},
+  pdfsubject={Research preprint. AI-assisted.}}
+\date{15 December 2026, revised 1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among uniform samples of $n\ge4$ independent points from a planar
+convex body, ellipses uniquely maximize the probability of convex
+position. Triangles uniquely minimize it for $4\le n\le8$ and for all
+sufficiently large $n$. In the latter range we give an exponential
+comparison uniform even for bodies converging to a triangle. The upper bound follows by identifying a conditional
+probability numerator with a mixed volume of paired chain polytopes.
+For the lower bound we use mixed-area duality for the largest inscribed
+affine perimeter and a four-direction estimate for a prescribed outlier
+in a triangle.
+For six through eight points we reduce shaking monotonicity to a
+finite sign test and verify it by exact integer arithmetic.
+Both six-point extrema were established earlier in the repository
+\emph{mxym/math}. We also give alternative proofs of Zhang's
+fixed-floor comparisons, where two additional vertices are prescribed.
+\end{abstract}
+
+\section{Introduction}
+Let $P_n(K)$ denote the probability that every point of an independent
+uniform sample of size $n$ from a planar convex body $K$ is a vertex
+of its convex hull. Write $D$ for a disk and $T$ for a triangle;
+nonsingular affine maps preserve the probability.
+The planar extension of Sylvester's four-point question asks whether
+$P_n(T)\le P_n(K)\le P_n(D)$ for every $n\ge4$. Blaschke
+\cite{Bl} proved this for four points and Marckert and Rahmani
+\cite{MR} for five; see also the conditional formulation of
+Marckert \cite[Proposition 7]{Mar} and the discussion in
+\cite[\S1.1]{MM}. Here the number of points varies in the plane,
+not the dimension in the distinct $d+2$ point problem.
+
+\paragraph{Priority correction.}
+The first edition missed two proofs posted on 19 November 2026
+in \emph{mxym/math}. They establish the triangle minimum by shaking
+\cite{sixmin} and the ellipse maximum by Steiner symmetrization
+\cite{sixmax} for six points, with the equality cases. The results
+below include an upper comparison for every $n\ge4$, lower comparisons
+for seven and eight points and a uniform lower comparison for all
+sufficiently large samples. They do not give the lower comparison
+at every intermediate size. Zhang \cite{zhang} had already resolved
+both proposed comparisons in the distinct fixed-floor problem.
+We make no claim of priority for the six-point or fixed-floor conclusions.
+
+Related proofs by V\'azquez Velasco \cite{kiwi} use mixed volumes
+for the upper comparison (S0004) and shaking for the minima at
+six, seven and eight points (S1380). The archive dates those source
+files to 17 December 2026. Our first edition, posted on 15 December,
+already contains these comparisons. The uniform estimate in
+Theorem~\ref{bottom} concerns a different range of sample sizes.
+
+\begin{theorem}\label{top}
+For every $n\ge4$, Steiner symmetrization does not decrease $P_n$.
+In a given direction it preserves $P_n$ exactly when the midpoints
+of the nondegenerate parallel chords lie on a line.
+Consequently
+\[
+                         P_n(K)\le P_n(D)
+\]
+with equality exactly for ellipses.
+\end{theorem}
+Let $a(K)$ be the area of a minimum-area triangle containing $K$,
+and put $\epsilon(K)=1-|K|/a(K)$, where $|\cdot|$ denotes area.
+\begin{theorem}\label{bottom}
+There are absolute constants $c>0$ and $n_0$ such that
+\[
+                   P_n(K)\ \ge\ P_n(T)\exp(cn\epsilon(K))
+                    \qquad (n\ge n_0)
+\]
+for all planar convex bodies. In particular, only triangles minimize
+the probability for these $n$.
+\end{theorem}
+The quantifier in Theorem~\ref{bottom} is uniform in $K$. A fixed-body
+asymptotic does not give this, even with strict separation of limiting
+rates. We do not obtain an explicit $n_0$ or settle the lower inequality
+for every $n\ge9$. A separate argument using shaking extends the
+finite range beyond the five-point theorem. To shake vertically means
+to replace each vertical section by an interval of the same length
+starting at height zero. The result is convex as the length profile is
+concave.
+\begin{theorem}\label{small}
+For $4\le n\le8$, shaking in any direction does not increase $P_n$.
+The minimizers over all planar convex bodies are exactly the triangles.
+\end{theorem}
+The reduction to distinct marks in Section~\ref{finite} works at all
+sample sizes; the integer certificate there settles the comparison
+through eight points. Section~\ref{floor} treats the different question
+with a fixed floor.
+
+\section{A mixed volume of complementary projections}
+Fix ordered distinct abscissae. By an affine change of coordinates
+write them as
+$0=x_0<x_1<\cdots<x_m<x_{m+1}=1$, $m=n-2$.
+A vector $f\in\R^m$ is called a roof when its interpolant through the
+interior nodes and with \emph{zero} heights at 0 and 1 is concave.
+Write $C(f)$ for the polytope of roofs $v$ with $v_i\le f_i$.
+For $I\subseteq[m]$ take the analogous polytope using just the nodes
+in $I$ and denote its volume by $C_I(f)$, with $C_\varnothing=1$.
+
+\begin{lemma}\label{roof}
+$C(f)$ projects on the $I$-coordinates to the indicated smaller
+polytope. For roofs $f,g$,
+$C(f+g)=C(f)+C(g)$.
+\end{lemma}
+\begin{proof}
+Interpolation between retained nodes extends every feasible vector.
+For additivity, first take strictly concave roofs. At any contact
+$v_i=f_i$ the concavity inequality for $v$ is strict. A vertex
+requires $m$ independent active inequalities. Thus every noncontact
+is a linear interpolation point. Conversely, interpolation through
+any subset of contacts produces a feasible point. Each vertex for
+$f+g$ is the sum of the corresponding interpolants for $f,g$.
+The reverse inclusion is immediate. Approximate general roofs by
+adding the same small strictly concave roof to each and use compactness
+of the resulting decompositions.
+\end{proof}
+
+Now fix the two extreme ordinates as well and subtract their joining
+line. Write $f_i$ for the distance up to the top of the vertical
+section and $g_i$ for the distance down to the bottom. Both are
+roofs: resetting nonnegative endpoint values to zero preserves
+concavity. Up to null sets each interior point belongs strictly to
+the upper or lower chain. The volume of allowed interior ordinates is
+\begin{equation}\label{comp}
+ \F(f,g)=\sum_{I\subseteq[m]} C_I(f)\,C_{[m]\setminus I}(g).
+\end{equation}
+Indeed each chain must have strictly decreasing slopes after reflecting
+the lower chain; conversely such chains form a convex polygon. The use
+of closed instead of strict inequalities does not affect the volumes.
+This is the complementary-chain decomposition behind \cite{Mar,MR}.
+
+Put $\PP(f,g)=C(f)\times C(g)\subset\R^{2m}$. For each $i$ let $Q_i$
+be the unit square in the two coordinate axes indexed by $i$, with
+one vertex at the origin. We use mixed volumes $\VV$ normalized by
+$\VV(B,\dots,B)=\vol(B)$; brackets give multiplicity.
+Then
+\begin{equation}\label{mv}
+ \F(f,g)=[t_1\cdots t_m]\,\vol_{2m}\Big(\PP(f,g)+\sum_i t_iQ_i\Big)
+ =\frac{(2m)!}{m!}\VV(\PP(f,g)[m],Q_1,\ldots,Q_m).
+\end{equation}
+Extrusion along a coordinate segment adds its length times the
+orthogonal projection volume. In the square-free coefficient we
+extrude along one axis in each pair, leaving complementary projections
+as in Lemma~\ref{roof}. Thus $\F$ is a homogeneous polynomial on
+the pair of roof cones. By Alexandrov--Fenchel and its usual
+Brunn--Minkowski consequence for repeated arguments \cite{Sch},
+$\F^{1/m}$ is concave there. We use continuity for lower-dimensional
+fixed bodies. All polynomial derivatives below refer to this single
+polynomial, also on the boundary.
+
+\subsection{Averaging the extreme ordinates}
+Write $c_i$ for the half-width of the vertical section and $h_i$
+for the deviation of its centre from the line through the two extreme
+section centres. Assume throughout that all abscissae are interior to
+the horizontal projection of $K$, as holds almost surely. Let $z,w$
+be displacements of the extreme ordinates from their section centres,
+varying in a fixed symmetric rectangle $R$ of positive side lengths.
+Set $u_i=(1-x_i)z+x_iw$. The conditional volume integrand for
+interpolating the centres from the symmetrized body to the original is
+\[
+ H(t,z,w)=\F(c+t h-u,c-t h+u),\qquad -1\le t\le1 .
+\]
+These arguments are roofs by convexity (interpolate the body and its
+reflection in the sense of section centres). The function is jointly
+log-concave, continuous and strictly positive on $[-1,1]\times
+\operatorname{int}R$. Moreover $H(-t,-z,-w)=H(t,z,w)$.
+
+For clarity we spell out the equality implication in the midpoint
+integration. For positive continuous densities $a,b$ on the same
+bounded open interval with positive finite integrals $A,B$, suppose
+$c((s+r)/2)\ge\sqrt{a(s)b(r)}$. The increasing transport $R_0$
+between $a/A$ and $b/B$ satisfies $R_0'=Ba/(A b(R_0))$. Integrating
+at the midpoints $(s+R_0(s))/2$ gives $\int c\ge\sqrt{AB}$ by
+$(1+R_0')/2\ge\sqrt{R_0'}$. Equality forces $R_0'=1$, hence
+$R_0$ is the identity and the normalized densities agree.
+Apply this first in $w$ for each pair of values of $z$, then to
+the $z$-marginals, comparing $t=\pm1$ with $t=0$. The two outer
+integrals are equal by reflection. Therefore
+\[
+                 \int_R H(1,z,w)\,dz\,dw\le \int_R H(0,z,w)\,dz\,dw.
+\]
+Equality makes the two $z$-marginals at $\pm1$ identical and equal
+to the middle one, by pointwise midpoint equality and continuity.
+Applying the same equality argument in $w$ for each common $z$
+gives $H(1,z,w)=H(0,z,w)$ throughout the rectangle.
+The denominators of the conditional probabilities are unchanged.
+Integrating over the abscissae proves monotonicity. If the probabilities
+agree, the conditional integrals agree for every ordered interior tuple,
+by continuity and positivity of the abscissa densities. In particular
+\begin{equation}\label{equal}
+                      \F(c+h,c-h)=\F(c,c)
+\end{equation}
+for each such tuple.
+
+\subsection{Strictness}
+We give an elementary test for \eqref{equal}, avoiding mixed-volume
+equality theorems for degenerate auxiliary bodies.
+Put $\ell_i=1-x_i$. For a roof $v$ let $M(v)$ be half the Hessian
+at $b=0$ of $\F(v+b,v-b)$ as a function of $b$.
+We claim that \eqref{equal} implies
+\begin{equation}\label{nul}
+                              M(\ell)h=0.
+\end{equation}
+Indeed $t\mapsto\F(c+t h,c-t h)$ is even, with concave $m$th root,
+so \eqref{equal} implies constancy on $[-1,1]$ and $h^\top M(c)h=0$.
+The map $\PP$ extends linearly in the vector space of differences of
+support functions by Lemma~\ref{roof}; the roof cone has full dimension.
+For arbitrary roofs $v_3,\ldots,v_m$, the mixed volume
+\[
+ \VV(\PP(h,-h)[2],\PP(v_3,v_3),\dots,\PP(v_m,v_m),Q_1,\ldots,Q_m)
+\]
+is nonpositive. Indeed the first argument, interpreted formally,
+changes sign under the interchange of factors, so its mixed pairing
+with the Euclidean ball vanishes. Alexandrov--Fenchel makes the
+quadratic form nonpositive on that orthogonal hyperplane: for a
+difference of bodies one can add their sum to the ball to obtain a
+genuine symmetric test body orthogonal to the difference. More
+explicitly, write the difference as $A-\sigma A$, where $\sigma$
+swaps the factors, and apply the inequality to
+$B+tD,B$ for $D=A-\sigma A$, $B=\B+A+\sigma A$ and $0<|t|<1$.
+Here $\B$ is the unit ball. Write $V_\delta$ for the mixed pairing
+after adding $\delta\B$ to each of the other fixed arguments.
+The swap fixes these arguments and $B$, so $V_\delta(B,D)=0$.
+Both test bodies have interior. Alexandrov--Fenchel gives
+\[
+ V_\delta(B,B)^2
+ \ge V_\delta(B,B)\bigl(V_\delta(B,B)+t^2V_\delta(D,D)\bigr).
+\]
+Since $V_\delta(B,B)>0$, we get $V_\delta(D,D)\le0$.
+Letting $\delta$ decrease to zero gives the asserted sign by continuity.
+Taking $A=\PP(a,b)$ with roofs $a-b=h$ supplies this representation.
+
+Since the left endpoint half-width is positive, $c=\lambda\ell+c'$
+for some $\lambda>0$ and a roof $c'$: subtract a small affine
+function from the actual half-width before lowering its endpoints.
+By multilinearity $h^\top M(c)h$ is a positive constant times a sum
+of the preceding nonpositive terms with nonnegative coefficients,
+including a positive multiple of $h^\top M(\ell)h$. The latter is
+therefore zero. Negative semidefiniteness gives \eqref{nul}, also
+when $m=2$ and no additional arguments occur.
+
+We need only the first row of this matrix. If $I$ contains $i$,
+the derivative $\partial_i C_I(v)$ factors as the volumes of the
+left and right chains with the height at $i$ fixed at $v_i$, after
+subtracting the new endpoint chords. This follows by slicing:
+the two chains meet concavely at the roof by the slope inequalities
+for $v$. First differentiate at strictly concave positive roofs,
+then use the polynomial identity. In particular
+\begin{equation}\label{diag}
+ \partial_{11} C_I(v)=
+ -\sum_{\substack{j\in I\\j>1}}
+ \frac{1-x_j}{1-x_1}\,\partial_{1j} C_I(v)
+ \qquad(1\in I).
+\end{equation}
+In fact after fixing the first height the remaining caps are
+$v_j-(1-x_j)v_1/(1-x_1)$. At $\ell$ these vanish. Hence
+$\partial_1 C_I(\ell)$ vanishes unless $I=\{1\}$, when it is 1.
+Similarly $\partial_{1j} C_I(\ell)$ vanishes unless $I=\{1,j\}$,
+when it is 1, by homogeneity of the remaining volume.
+
+Put $S_j=C_{[m]\setminus\{1,j\}}(\ell)>0$. Expanding \eqref{comp}
+and using \eqref{diag} gives, with $M=M(\ell)$,
+\begin{align*}
+ M_{11}&=-\sum_{j>1}\frac{1-x_j}{1-x_1}S_j,\\
+ M_{1j}&=S_j\quad(1<j<m),\\
+ M_{1m}&=S_m-C_{\{2,\ldots,m-1\}}(\ell^*)\ge0,
+       \qquad \ell_i^*=1-x_i/x_m .
+\end{align*}
+In the last term the chain is on $[0,x_m]$, equivalently rescale
+its abscissae to $[0,1]$. Indeed the opposite-factor term needs the
+singleton $\{1\}$ on one side; on the other side only the last height
+can have nonzero derivative, since pinning any earlier one leaves a
+zero roof on its right. For the inequality note that a chain
+on $[0,R]$ with roof $1-x/R$ at $y_1<\cdots<y_k<R$ has volume
+\[
+           \frac1{k!}\prod_{i=1}^k (1-y_i/y_{i+1}),\qquad y_{k+1}=R .
+\]
+This follows inductively by Euler homogeneity and the same
+last-derivative rule. In particular the volume increases with $R$;
+this comparison is of volumes, not a claim of containment.
+
+If $m=2$, $M_{12}=0$ and $M_{11}<0$, so \eqref{nul} forces $h_1=0$.
+If $m\ge3$ and the section centre deviates from its endpoint chord
+at some interior point, choose $x_2$ there and $x_3,\ldots,x_m$
+nearby so that $h_2,\ldots,h_m$ have the same strict sign.
+Let $x_1\downarrow0$ with the extreme abscissae fixed.
+Then $h_1\to0$ and $M_{11}$ stays bounded, whereas $M_{12}>0$
+is fixed and all other off-diagonal entries of the first row are
+nonnegative. This contradicts \eqref{nul}. Thus every section
+centre agrees with its chord between any two interior abscissae.
+An affine centre conversely gives equality by a shear and a translation.
+
+To finish Theorem~\ref{top}, one can avoid a convergence theorem for
+symmetrizations. Normalize maximization candidates by taking a largest
+inscribed triangle to a fixed reference triangle. All their barycentric
+coordinates have absolute value at most one by maximality. Compactness
+and continuity give a maximizer (continuity follows from convergence
+of indicators off the boundary). All its Steiner symmetrizations must
+preserve $P_n$. In affine coordinates with centroid zero and moment
+matrix the identity, the midpoints in every direction thus form a
+line through zero orthogonal to that direction: its affine intercept
+and slope vanish by the first moment and mixed second moment.
+The body is invariant under every reflection and hence a disk.
+This argument applies to every maximizer.
+
+\section{The exponential rate at the lower end}
+Let $\AP_*(K)$ be the supremum of the affine perimeters of all
+convex bodies contained in $K$. Use the normalization
+$\AP(S)=\int_0^{2\pi}\rho_S^{2/3}\,d\theta$, with $\rho_S$ the
+density of the absolutely continuous part of the surface area measure
+of $S$. In mixed-area notation $2V(S,L)=\int h_L\,dS_S$,
+where $h_L$ denotes the support function. We need the following
+planar dual formula. Its right hand side is a normalization of the
+squared geominimal surface area of Petty \cite{Petty}.
+\begin{prop}\label{dual}
+In the plane,
+\[
+ \AP_*(K)^3=8\min_{0\in\operatorname{int}L} V(K,L)^2|L^\circ|
+                 \ \ge\ 54 |K|,
+\]
+with equality in the inequality exactly for triangles. Here $L^\circ$
+denotes the polar.
+\end{prop}
+\begin{proof}
+For $S\subseteq K$, H\"older's inequality gives
+\[
+ \AP(S)^3\le\left(\int h_L\rho_S\,d\theta\right)^2\int h_L^{-2}\,d\theta
+            \le8 V(K,L)^2|L^\circ|.
+\]
+To attain the upper bound, minimize $|L^\circ|$ under $V(K,L)=1$.
+Indeed, as $K$ contains a translated disk of positive radius, this
+normalization bounds the perimeter of $L$, hence its radius about
+zero. The support functions are uniformly Lipschitz, so bounded
+$\int h_L^{-2}$ keeps their minima bounded away from zero.
+Compactness yields a minimizer with value $b$.
+
+Taking the first variation of $V(K,L)^2|L^\circ|$ at $L$ in the
+direction of Minkowski addition of any convex body $B$ gives
+\begin{equation}\label{ineq}
+                 \int h_B h_L^{-3}\,d\theta\le2b V(K,B).
+\end{equation}
+Small additions allow any translate of $B$. Both signs of translations
+of $L$ itself give $\int u h_L(u)^{-3}\,d\theta=0$.
+The planar Minkowski existence theorem therefore gives a body $S$
+with surface area measure $b^{-1}h_L^{-3}\,d\theta$. By \eqref{ineq},
+$V(S,B)\le V(K,B)$ for all $B$, so some translate of $S$ lies in $K$.
+For completeness, if the translation inequalities
+$u\cdot x\le h_K(u)-h_S(u)$ were infeasible, so would be a finite
+subsystem (include the four coordinate bounds). Linear duality
+then gives a nonnegative atomic measure $\mu$ with zero first moment
+and $\int(h_K-h_S)d\mu<0$. Adding a sufficiently small uniform
+measure makes this a surface area measure by Minkowski existence.
+Mixed-area symmetry gives the contradiction. These uses of standard
+mixed-volume theory can be found in \cite{Sch}.
+Now $\AP(S)=b^{-2/3}\int h_L^{-2}=2 b^{1/3}$.
+
+The mixed-area inequality gives $V(K,L)^2\ge |K||L|$, and planar
+Mahler with the equality characterization of Meyer gives
+$|L||L^\circ|\ge27/4$ \cite{Mey}. Equality forces $L$ to be a
+centroided triangle and $K$ homothetic to it. Conversely a triangle
+allows this choice.
+\end{proof}
+
+B\'ar\'any's theorem \cite{Ba,Ba99} in our normalization is
+\[
+            \lim_{n\to\infty} n^2 P_n(K)^{1/n}
+                =\frac{e^2 \AP_*(K)^3}{4|K|}.
+\]
+It follows that each fixed nontriangle eventually beats the
+triangle by an exponential factor. This is uniform away from
+triangles: for every $\epsilon_0>0$ there is $\gamma>0$ such that
+$P_n(K)/P_n(T)\ge e^{\gamma n}$ for all sufficiently large $n$
+whenever $\epsilon(K)\ge\epsilon_0$. Indeed failure produces, after
+the inscribed-triangle normalization and passage to a subsequence,
+$K_j\to K$ and $n_j\to\infty$ with normalized log ratios at most
+$o(1)$. The limit is nontriangular by continuity of $a(K)$.
+This continuity follows from monotonicity, homogeneity, and trapping
+$K_j$ between homothetic copies of $K$ with factors $1\pm o(1)$
+about an interior point. The inner copy alone then gives
+$P_{n_j}(K_j)\ge(1-o(1))^{n_j}P_{n_j}(K)$ by restricting every
+sample to that copy, a contradiction.
+
+\section{An outlier in a triangle}
+For bodies close to a triangle we need a relative estimate, even if
+the missing area is exponentially small. We record a pinned version
+of a standard affine-length estimate. The support decomposition is related
+to those used by Morin \cite{Mo} for polygonal domains. Fix a triangle $T$ of area one.
+Let $p_n(z)$ be the probability that a fixed $z\in T$ and $n-1$
+independent uniform points of $T$ are in convex position.
+
+\begin{lemma}\label{out}
+For any compact part of $\partial T$ avoiding the three side
+midpoints there is a relative neighborhood $U$ in $T$ of this part,
+and a $\beta>0$, such that for all sufficiently large $n$
+\[
+                       \sup_{z\in U}p_n(z)\le e^{-\beta n}P_n(T).
+\]
+\end{lemma}
+\begin{proof}
+Given a polygon in $T$, take supports in the three outer normal
+directions of $T$. Their enclosing triangle is a translate of $rT$,
+$0<r\le1$. Mark the three contacts, allowing repetitions.
+Each arc between consecutive contacts is a convex chain in the
+corner triangle formed by the two contacts and the intersection
+of the supporting lines. Write $A_i$ for these triangle areas.
+If the fractions along the three sides at the contacts in cyclic order
+are $t_i$, then $A_i=r^2(1-t_i)t_{i+1}$ with cyclic indices. Hence
+\begin{equation}\label{holder}
+ \sum_i A_i^{1/3}\le
+ r^{2/3}\big(3\textstyle\sum_i t_i\sum_i(1-t_i)\big)^{1/3}
+ \le3/4^{1/3}.
+\end{equation}
+Equality requires the original triangle and all three midpoints.
+The arc claim follows because the directed boundary from one
+contact to the next lies in the two support half-planes and on the
+outer side of the chord. Degenerate corner triangles have area zero.
+
+Insert one intermediate support direction in one corner.
+The sum of cube roots cannot increase. To see this for a
+nondegenerate corner, place its vertex at the origin and its contacts
+at $(1,0),(0,1)$. The new support cuts the axes at $(a,0),(0,b)$,
+$0\le a,b\le1$, and has contact $(a(1-s),bs)$.
+The two new areas divided by the original one are
+$(1-a)b s$ and $a(1-b)(1-s)$. H\"older bounds the sum of
+their cube roots by one, with equality only for $1-a=b=s$.
+This also holds as an inequality at degeneracy, since each new
+corner is within the old one.
+
+For a prescribed boundary point $z$ other than a midpoint use
+the corner on its side of the midpoint, so in the equality case
+of \eqref{holder} its coordinates in this corner are $(t,0)$ with
+$0\le t<1$ after possibly interchanging axes. Choose the intermediate
+direction parallel to the normal of
+\[
+                  x/a+y/(1-a)=1,\qquad t<a<1,
+\]
+pointing toward the corner. Equality for the refined bound would
+force that very line and exclude $z$ (the two normalized intercepts
+must sum to one). Consequently the refined
+sum of cube roots is uniformly below $3/4^{1/3}$ for polygons
+containing any point sufficiently near $z$. Indeed, in a sequence
+approaching equality all support lines and contacts admit convergent
+subsequences. The coarse triangle and contacts must converge to
+$T$ and its midpoints; the new intercept ratio is then fixed by
+the chosen direction and the equality condition forces the limiting
+line above. A finite subcover gives uniform strict loss on the
+specified compact part of the boundary, using one of finitely many
+directions. Order this finite open cover of the compact boundary
+set. In its union use the fourth direction from the first neighborhood
+containing the prescribed point $z$. Each choice set is the difference
+of an open set and a finite union of open sets, hence Borel.
+
+To turn the strict loss into a probability estimate, designate sample
+labels for the at most four contacts. Include $z$ as label zero and take
+the least maximizing label for each direction. This selection is Borel
+by finitely many comparisons of continuous projections. For fixed $z$,
+ties between distinct points are null events. Integrate
+over those designated random points, bounding their total probability
+by one; the original $z$ need not be designated.
+There remain $M=n-O(1)$ random points. Ignoring $z$ if it was not
+a contact only removes restrictions on their chains.
+A chain in a triangle with the two marked vertices has conditional
+probability $q_k=2^k/(k!(k+1)!)$ for $k$ uniform points
+\cite{BRSZ}; equivalently see \cite[(1.7)]{MM}.
+For the four refined areas the remaining probability is thus at most
+\[
+  \sum_{\sum k_i=M}M!\prod_i\frac{(2A_i)^{k_i}}{(k_i!)^2(k_i+1)!}
+   \ \le\ \frac{\big(\sum_i (2 A_i)^{1/3}\big)^{3M}}{(M!)^2}.
+\]
+The last bound keeps the diagonal terms in a cubed multinomial sum.
+There are only polynomially many choices of labels. The strict loss
+in \eqref{holder} replaces the exponential base $27/2$ by a smaller
+one, and Valtr's formula \cite{Val}
+\[
+                  P_n(T)=\frac{2^n(3n-3)!}{(2n)!((n-1)!)^3}
+\]
+has base $27/2$ after multiplication by $(n!)^2$, by Stirling.
+This proves the lemma.
+\end{proof}
+
+\section{Keeping almost all of the conditional mass}
+Normalize a minimum-area enclosing triangle of $K$ to be the above
+$T$. Such a triangle exists: the width of $K$ is positive, so a
+bound on the area controls every side length. Each side midpoint
+belongs to $K$. Indeed the side supports $K$, and if its contact
+interval missed the midpoint, a small tilt toward the longer
+free portion would decrease area. Explicitly make that side
+$[0,1]\times\{0\}$ with $T$ above it. Replace its line by
+$y=t x+\min_K(y-tx)$. For $t\downarrow0$ the minimum is
+$-t\max\{x:(x,0)\in K\}+o(t)$ by compactness. Integration of
+the displacement on $[0,1]$ gives the first-order area loss
+(the change at the two corners is $O(t^2)$). Reflect if necessary.
+
+Write $\epsilon=1-|K|$ and let $T'$ be the homothetic triangle
+about the centroid of $T$ with ratio $1-\epsilon/4$.
+We claim that on rescaling $T'$ back to $T$, for sufficiently small
+$\epsilon>0$ the entirety of $T'\setminus K$ falls in the neighborhood
+of Lemma~\ref{out} for a \emph{fixed} compact part of the boundary
+avoiding the midpoints.
+
+Use two barycentric coordinates $x,y$, with side $y=0$.
+The area element is $2\,dx\,dy$. As $\epsilon\downarrow0$, $K$
+contains every fixed compact subset of $\operatorname{int}T$
+uniformly, since a separating line through a missing point would
+cut off a fixed positive area. Thus the lower profile
+$b(x)=\min\{y:(x,y)\in K\}$ exists on $[1/8,7/8]$, is convex
+and nonnegative, and $b(1/2)=0$. Its integral there is at most
+$\epsilon/2$. By monotonicity on each side,
+$b(1/4),b(3/4)\le4\epsilon$, so
+\[
+              b(x)\le16\epsilon |x-1/2|\quad (1/4\le x\le3/4).
+\]
+Over the same interval $K$ contains $y=1/8$ for small $\epsilon$.
+As every coordinate on $T'$ is at least $\epsilon/12$, no point
+of $T'\setminus K$ can have $|x-1/2|\le1/512$ and $y\le1/8$.
+Apply this to every side. Any limit of such missing points as
+$\epsilon\to0$, before or after the rescaling, therefore lies on
+a compact part away from the midpoints, as claimed.
+
+By the union bound and Lemma~\ref{out}, the conditional probability
+that a sample in convex position in $T'$ has a point outside $K$
+is at most $n\epsilon e^{-\beta n}/|T'|$. Restricting the sample
+from $K$ to $T'\cap K$ now gives
+\[
+ \frac{P_n(K)}{P_n(T)}
+ \ge\left(\frac{(1-\epsilon/4)^2}{1-\epsilon}\right)^n
+       \left(1-\frac{n\epsilon e^{-\beta n}}{|T'|}\right).
+\]
+Its logarithm is at least $n\epsilon/4$ for all sufficiently large
+$n$, uniformly for small $\epsilon$ (the first log per point is
+at least $\epsilon/2$ by differentiation). This and the compact
+comparison in Section~3 prove Theorem~\ref{bottom}.
+
+\section{Shaking with marked curvatures}\label{finite}
+We now prove Theorem~\ref{small}. The cases $n=4,5$ are known
+\cite{Bl,Mar,MR}. We include them to give the entire verified range
+of the comparison. The endpoint averaging in Section~2 will now
+be incorporated into a higher-dimensional mixed volume.
+
+\subsection{Conditioning and marked curvatures}
+Let $n=m+2$. Condition on the distinct sorted abscissae of the sample
+and normalize them affinely to
+$0=x_0<x_1<\cdots<x_m<x_{m+1}=1$. Put $d_i=x_{i+1}-x_i$,
+$0\le i\le m$. A roof $f$ is a vector of $m$ heights which together with
+zero endpoints makes a concave polygonal graph. Its nonnegative slope
+drops at the interior nodes give the coefficients in
+\[
+ f=\sum_{t=1}^m \alpha_t G_t,\qquad
+ (G_t)_i=x_{\min(i,t)}(1-x_{\max(i,t)}).
+\]
+For $I\subseteq [m]$, let $C_I(f)$ be the volume of the polytope of
+roofs at just these nodes, with heights bounded above by $f$, and put
+$C_\varnothing(f)=1$. Write $C(f)$ for the full polytope itself.
+By Lemma~\ref{roof} these polytopes are coordinate projections
+and $C$ is Minkowski additive. As in Section~2, derivatives of the
+volumes extend polynomially to the boundary.
+
+Let $f,g$ be the roofs from the top and the reflected bottom of the
+sections, respectively, each with its own endpoint chord subtracted.
+Let $L,R>0$ be the lengths of the two end sections. Set
+$a_i=1-x_i$, $b_i=x_i$. For particular ordinates of the two extreme
+points let $z,w$ be the distances to their respective tops.
+After subtracting the line between the points, the available heights
+above and below are
+\[
+      u=f+za+wb,\qquad v=g+(L-z)a+(R-w)b .
+\]
+Up to the constant product of section lengths in the denominator
+the probability conditional on abscissae is
+\begin{equation}\label{E}
+ E(f,g,L,R)=\int_0^L\!\int_0^R\F(u,v)\,dw\,dz,\qquad
+ \F(u,v)=\sum_{I\subseteq[m]} C_I(u)C_{[m]\setminus I}(v).
+\end{equation}
+Indeed the upper and lower chains use complementary node sets, their
+individual concavity constraints are sufficient, and ties are null.
+Shaking replaces $(f,g)$ by $(f+g,0)$ without changing $L,R$, the
+denominator or the distribution of abscissae.
+
+\subsection{The lift and its coefficient inequalities}
+In $\R^{2m+2}$ take the body
+\[
+ \widetilde{\PP}(f,g,L,R)=
+ \{(z,w,\xi,\eta):0\le z\le L,\ 0\le w\le R,\ %
+                         \xi\in C(u),\ \eta\in C(v)\}.
+\]
+It is convex by linear inequalities. Importantly it is Minkowski
+additive in \emph{all four} parameters, including $L,R$: in a sum
+decompose $z,w$ in their intervals first, then apply the additivity of
+the two chain polytopes. This also holds at zero lengths.
+For the unit squares $Q_i$ in coordinates $\xi_i,\eta_i$, extrusion
+in one of those two coordinates at each $i$, followed by Fubini,
+gives
+\begin{equation}\label{lift}
+ E=[t_1\cdots t_m]\,\vol_{2m+2}\big(\widetilde{\PP}+\textstyle\sum_i t_i Q_i\big)
+      =\frac{(2m+2)!}{(m+2)!}\VV(\widetilde{\PP}[m+2],Q_1,\ldots,Q_m).
+\end{equation}
+Indeed extrusion in one coordinate adds the length times the projected
+volume. We use ordinary mixed volumes and bracketed multiplicity.
+Thus two unassigned marker directions in any full polarization of
+$E$ obey Alexandrov--Fenchel, even with all fixed bodies degenerate,
+by continuity \cite{Sch}.
+
+Use the directional derivatives $X_t,Y_t$ on $\F$ for adding $G_t$
+to the first or second roof. Write
+$h_p(X,Y)=\sum_{j=0}^p X^jY^{p-j}$.
+For $p,q,k\ge0$, $p+q+k=m$, and a list $T=(t_1,\ldots,t_k)$
+of interior sites with signs $\sigma\in\{+,-\}^k$, define
+\begin{equation}\label{W}
+ W_{p,q}(T,\sigma)=
+ h_p(X_1,Y_1)h_q(X_m,Y_m)
+ \prod_{j=1}^k D_{t_j}^{\sigma_j}\F,\qquad D_t^+=X_t,\quad D_t^-=Y_t.
+\end{equation}
+These are constants. Indeed $a=G_1/d_0$, $b=G_m/d_m$. Integrating
+$z^i(L-z)^{p-i}$ gives $i!(p-i)!L^{p+1}/(p+1)!$.
+Hence \eqref{W} divided by $d_0^pd_m^q$ is the full polarized
+derivative of $E$ with $p+1$ copies of the $L$ direction, $q+1$ of
+the $R$ direction and the $k$ signed markers. The uniform weights
+in $h_p,h_q$, rather than binomial weights, are essential.
+
+Write $+$ in place of the monochromatic positive sign list. It suffices
+for shaking to prove
+\begin{equation}\label{goal}
+                   W_{p,q}(T,\sigma)\ \ge\ W_{p,q}(T,+)
+\end{equation}
+for all such data. Indeed expand $E$ in the nonnegative slope drops
+of both roofs and $L,R$. Each term corresponds to a multiset of
+labeled directions, divided by its multiplicity factorials. Expanding
+the shaken expression in the same variables compares the same terms
+with every interior sign positive. Since $E$ vanishes for $LR=0$,
+no other terms occur.
+
+\subsection{Moving a mark}
+There is a simple sequential rule to compute derivatives of $\F$.
+Process the markers, including those from the endpoint factors, in
+any fixed order. For each marker select a previously unselected node
+$i$. On its own sign, let $a,b$ be the nearest previously selected
+indices strictly on either side of $i$, using $0,m+1$ by default.
+Multiply by
+\begin{equation}\label{kernel}
+ G(t,i;a,b)=
+ \frac{(x_{\min(t,i)}-x_a)(x_b-x_{\max(t,i)})}{x_b-x_a}
+                      \quad(a<t<b),
+\end{equation}
+or zero if $t\notin(a,b)$. After all $m$ steps sum these products
+over the assignments.
+To check the rule, a partial derivative in a roof height at a node
+pins the chain there to the roof and splits it into two chains after
+subtracting their new endpoint chords. At a strict roof the two sides
+meet concavely, so this follows by slicing; polynomiality extends the
+identity. In a gap $[x_a,x_b]$ the residual of $G_t$ after chord
+subtraction is exactly \eqref{kernel}, since it has unit slope drop
+there if $a<t<b$ and is affine otherwise. Each full assignment fixes
+the sign partition in \eqref{E} without further factors. This proves
+the rule by induction.
+
+
+In particular all terms are nonnegative. With no endpoint markers,
+$p=q=0$, \eqref{goal} holds term by term in the assignment sum:
+ignoring opposite-sign barriers can only enlarge each Green value.
+Indeed for fixed $t,i$ enlarging either end of the interval does
+not decrease \eqref{kernel}.
+
+\begin{lemma}
+To prove \eqref{goal} for given $m,p,q$, it suffices to check
+pairwise distinct $t_1,\ldots,t_k$.
+\end{lemma}
+\begin{proof}
+Suppose the minimum, over all positions and signs at fixed
+abscissae, of $W(T,\sigma)-W(T,+)$ is negative. At a minimizing
+list take two markers at a repeated position $t$. If their signs
+differ, then by \eqref{lift} and Alexandrov--Fenchel
+\[
+ W(\ldots,X_t,Y_t)^2\ge
+ W(\ldots,X_t,X_t)\,W(\ldots,Y_t,Y_t),
+\]
+where we indicate just the two corresponding directions, with all
+others fixed. Nonnegativity lets us replace them by a same-sign
+pair without increasing the value; the comparison term is unchanged.
+This preserves minimality.
+
+With two equal signs, using $X_0=X_{m+1}=0$, we have the operator
+identity on $\F$
+\[
+ X_t^2=X_t\left(
+    \frac{d_t}{d_{t-1}+d_t}X_{t-1}
+   +\frac{d_{t-1}}{d_{t-1}+d_t}X_{t+1}\right),
+\]
+and similarly for $Y$. In fact $G_t$ minus the corresponding convex
+combination is supported at the single node $t$. Pinning there by
+height differentiation annihilates the $G_t$ direction on that color,
+as this direction is affine on either side. Thus the difference
+being minimized is a convex combination of the two differences
+obtained by moving one of the two markers one step, with a zero
+term assigned to a step outside the interior. Every interior move
+therefore preserves the same negative minimum.
+
+Move one surplus marker toward a nearest vacant interior site, one
+step at a time. Intermediate positions are occupied, so one can
+realign signs there if needed and continue. This reduces the total
+excess multiplicity. Repeating eventually gives a negative difference
+with all positions distinct, a contradiction.
+\end{proof}
+
+\subsection{A finite sign certificate}
+It remains to consider $p+q\ge1$ and $k\ge2$. Reflect the
+abscissae to take $p\ge q$, sort $T$, and interchange the colors to
+make the first sign positive. Skip the monochromatic comparison.
+For arbitrary positive gaps multiply each remaining difference by
+\[
+             D=(x_{m+1}-x_0)\!\!
+               \prod_{0\le a<b-1\le m}(x_b-x_a).
+\]
+The extra factor duplicates the complete span. This is a common
+denominator: in the assignment rule a gap $(a,b)$ can be used only
+once on each color, since it then splits. It cannot occur on both
+colors unless it is the complete span, since any non-endpoint
+boundary would have to be selected on both colors. All numerators
+and remaining factors are simply interval sums of the gaps $d_i$,
+even if the total span is treated formally rather than set to one.
+
+Here are exact certificate counts. A common product of interval
+factors is canceled from each nonzero formal comparison before
+expanding it. The last column counts strictly positive gap-monomials
+across comparisons after this cancellation.
+\[
+\begin{array}{r|r|r|r}
+ m&\text{comparisons}&\text{negative coefficients}&\text{positive}\\ \hline
+ 3&3&0&29\\
+ 4&24&0&2296\\
+ 5&115&0&115754\\
+ 6&465&0&6292378\\
+\end{array}
+\]
+At $m=2$ there is no such comparison. The number of cases for each
+$m$ is
+\[
+   \sum_{p\ge q\ge0,\ p\ge1,\ k=m-p-q\ge2}
+               \binom mk(2^{k-1}-1).
+\]
+The \href{https://aixiv.online/src/2612.05103v1}{original source archive}
+contains \texttt{certificate.py} beside \texttt{main.tex}.
+The revised source distribution puts the checker and its expected
+output in \texttt{checks/}. From that directory run
+\begin{verbatim}
+python3 -I -B certificate.py > actual.txt
+diff -u expected.txt actual.txt
+\end{verbatim}
+Use Python 3.10 or later with its standard library and assertions
+enabled. The new checker refuses optimized execution and tests the
+published totals. Its polynomial calculation is unchanged.
+The following steps relate the code to the formulas:
+\begin{enumerate}
+\item In \texttt{paths}, the arguments \texttt{l,r} denote $p,q$.
+The list \texttt{intervals} stores the factors of $D$, including
+two copies of the complete span. For each split of $p$ and $q$
+choose the corresponding signed site list in \eqref{W}, with all endpoint markers first. Enumerate
+assignments by \eqref{kernel}. The two barrier lists track selected
+nodes for each sign. For the marker at $t$ and a free node $i$, the
+nearest barriers $a,b$ of its sign must satisfy $a<t<b$.
+At each nonzero step remove one copy
+of the denominator interval from the product and append its two
+numerator intervals. Sum signed multiplicities by sorted list of
+factors, subtracting the all-positive-interior comparison.
+\item In \texttt{trim}, take the multiset intersection of the interval
+lists with nonzero coefficient. Divide each term by these factors,
+which are positive for strictly ordered abscissae.
+In \texttt{expand}, expand each interval $(a,b)$ by summing
+over $d_a,\ldots,d_{b-1}$. Exponent tuples are represented as
+$\sum_{i=0}^m e_i B^i$ with $B=1+\binom{m+2}2$. No carry is
+possible since the total degree before cancellation is
+$m+1+\binom{m+1}2=\binom{m+2}2$.
+\item In \texttt{verify}, check every resulting coefficient is
+nonnegative. The output also records the number of zero polynomials
+(zero in all four rows) and the peak dictionary size. For speed the checker groups terms
+having a common nonsingleton factor before expanding that factor,
+using distributivity. All coefficients are arbitrary-precision integers. No discretization
+of abscissae is involved.
+\end{enumerate}
+
+This proves shaking monotonicity. The general reduction does not prove
+positivity of the gap coefficients at arbitrarily large $m$, nor is
+such positivity asserted to be necessary.
+
+\subsection{Strictness and minimizers}
+For every abscissa tuple with $f,g$ both nonzero the comparison is
+strict in the verified range. Indeed in the $p=q=0$ part take $m-1$
+copies at a positive slope drop $t$ of $f$ and one at a positive
+slope drop $u$ of $g$. Assign the first $m-1$ positive copies to
+all slots except $t$, successively stripping off outer slots and
+keeping $t$ strictly in the residual gap. This gives a positive
+product. At the last step there is no barrier for the lone negative
+marker. In the all-positive comparison its new gap around $t$ is
+strictly smaller, and the kernel strictly smaller or zero. Since
+all other assignments have nonnegative difference this coefficient
+is strictly larger before shaking. The factors $L,R$ are positive.
+
+For completeness, a minimizer exists by affine invariance and
+compactness: map a largest inscribed triangle onto a fixed reference
+one. Then all barycentric coordinates of all points have absolute
+value at most one. The resulting bodies are trapped between fixed
+bodies and the probability is continuous in the Hausdorff metric
+by convergence of indicators off boundaries. If a body is not a
+triangle it has four distinct exposed points in convex position
+(by density of exposed points in the extreme points). Take the
+vertical direction parallel to one diagonal of their quadrilateral.
+The endpoints of that diagonal have the same abscissa in the
+interior of the projection. As extreme points they are the two
+ends of their section. The two ends are each off the chord joining
+the corresponding ends of any two bracketing sections. Choosing
+sample abscissae in a neighborhood of that configuration, with an
+interior node near the diagonal and the two extremes bracketing it,
+therefore gives $f,g$ both nonzero with positive probability.
+Shaking gives strict decrease. Only triangles can minimize, and
+all are affinely equivalent.
+
+\section{Two fixed points on a support line}\label{floor}
+Take a body $K$ of area one above a floor
+$F=[0,1]\times\{0\}$ which it contains. Write $Q_n(K)$ for the
+probability of convex position together with both floor endpoints.
+In contrast with $P_n$, $n$ counts only the random points. The
+problem for $n\ge3$ is posed in \cite[Conjecture 1.8]{MM}.
+Their Definitions 1.1--1.3 require the whole bottom face to equal
+$F$. We allow $F$ to be a marked subsegment of it. For a full floor,
+the $n=2$ lower bound is known even in higher dimensions
+\cite[Theorem 1.7]{MM}. The proof below also treats the marked case. Our notation $q_k$ is the triangular value,
+not the square value there. Compare the two-cap recursion for a
+concave graph in \cite[Theorem 3.1]{MM}; here we cut at the
+highest sampled point, using a horizontal truncation of $K$.
+
+Zhang \cite{zhang} obtained the sharp lower bound for $n\ge3$ even
+with overhang, and constructed strip counterexamples to the square
+upper bound for every $n\ge3$. The case $n=2$ of the lower bound is
+as cited above. Z.~He \cite{hefloor} gives a three-point counterexample
+with overhang. V\'azquez Velasco \cite{floorVV} gives another proof of
+the minimum for a full floor and a three-point strip counterexample.
+The computation below uses a quadratic roof perturbation. The same
+perturbation occurs in a note dated 26 December \cite{stonefloor}.
+Fang \cite{fangfloor} obtains the sharp three-point maximum in the
+strip. This section gives alternative arguments for the two comparisons,
+without identifying the maximizing body for $n>3$.
+
+\begin{theorem}\label{fp}
+For every $n\ge2$, $Q_n(K)\ge q_n$ with equality precisely for a
+triangle with base $F$. For each $n\ge3$ there are examples in
+$[0,1]\times[0,2]$ with $Q_n$ strictly larger than for the unit square.
+\end{theorem}
+The strip restriction in the second assertion avoids any ambiguity
+about the unrestricted and subprism classes: the assertion refutes
+the proposed upper bound even in the latter.
+\begin{proof}
+Let the horizontal width at height $y$ be $w(y)$ and let
+$s(y)=\int_0^y w(v)\,dv$. Write $y=h(s)$ for the inverse.
+In particular $w(0)\ge1$ and $w$ is concave. The function
+$R(s)=w(h(s))^2$ is concave on $[0,1]$: its derivative on the
+interior is $2w'(h(s))$ almost everywhere and it is locally
+absolutely continuous there with continuous endpoint limits.
+Thus $R(s)/(1-s)$ is nondecreasing, and for $0<s<1$
+\begin{equation}\label{width}
+ h(s)w(h(s))=\int_0^s\sqrt{\frac{R(s)}{R(v)}}\,dv
+      \ge 2\sqrt{1-s}\,(1-\sqrt{1-s}).
+\end{equation}
+
+Condition on the highest of the $n$ samples. Its $s$-coordinate
+has density $ns^{n-1}$ and its fractional position $u$ across the
+horizontal section is independent uniform. The other points are
+uniform in the truncated body of area $s$. Cut out the triangle
+spanned by the floor and this highest point. All other points
+must belong to the two remaining caps, of areas $a,b$, and on
+each cap must form a convex chain with its endpoints. These
+conditions are also sufficient: the two floor endpoints and the
+highest point have supporting horizontal lines and the two chains
+join there. Equivalently the left arc lies between the horizontal
+supports to the left of its chord and the right arc to the right
+of its chord, so the supporting turns at the joins are convex.
+For $h=h(s)$, the top subsegments and the corresponding bottom
+endpoints span triangles in the respective caps. Hence
+\[
+                 a\ge u h w(h)/2,\qquad b\ge (1-u)h w(h)/2 .
+\]
+For a triangle with base $F$ these two inequalities and
+\eqref{width} are equalities for every $s,u$. By induction from
+$q_0=q_1=1$, using affine normalization of each cap with its chord
+as floor, the conditional probability is bounded below by
+\[
+             \sum_{i+j=n-1}\binom{n-1}i q_i q_j
+                      (a/s)^i (b/s)^j .
+\]
+This is at least its value for a triangle at the same $s,u$, where
+both subcaps are triangles and the formula is exact.
+For equality when $n\ge2$ the polynomial is strictly increasing
+in each positive area. Thus $a+b=h w(h)/2$ almost everywhere.
+Since $a+b=s-h/2$, we have $s(h)=h(1+w(h))/2$ throughout.
+Differentiation gives $h w'(h)=w(h)-1$, so $w(0)=1$ and $w$
+is affine. Equality in \eqref{width} forces $w$ to vanish at the
+top: otherwise $R(s)/(1-s)$ is not constant. The two section
+ends are convex and concave functions with affine difference,
+hence affine, giving exactly a triangle.
+
+For the opposite inequality let $K_\tau$ have top
+$1+\tau\psi(x)$ over the floor, $\psi(x)=x(1-x)-1/6$ and
+$\tau>0$ small. The area is one, and the top is concave.
+On the square the first variation is
+\begin{equation}\label{var}
+ \left.\frac{d}{d\tau}Q_n(K_\tau)\right|_{0+}
+   = \frac{n}{2^k}\int_0^1\psi(x)
+        \sum_{i=0}^k\binom ki q_i q_{k-i}x^i(1-x)^{k-i}\,dx ,
+       \qquad k=n-1 .
+\end{equation}
+Indeed changing two points' domains costs $O(\tau^2)$, and for
+one changed domain integrate at $(x,1)$ by bounded convergence
+(collinearities have measure zero). At that height the two caps
+are triangles of areas $x/2$ and $(1-x)/2$.
+The Bernstein coefficients $q_i q_{k-i}$ are symmetric and strictly
+increase up to the middle, since $q_{i+1}/q_i=2/((i+1)(i+2))$.
+The polynomial is therefore strictly increasing on $(0,1/2)$
+for $k\ge2$: differentiate in Bernstein form and pair terms
+on opposite sides of the middle. Its integral against $\psi$ is
+strictly positive by positive covariance on that half-interval
+and symmetry. For instance, when $n=3$ the derivative is $1/180$.
+This disproves the square upper bound in Conjecture~1.8 of \cite{MM}.
+
+For an exact witness, take $\tau=3/5$. The roof
+$9/10+(3/5)x(1-x)$ is concave, has integral one and never exceeds
+$21/20$. With $r=\tau/6$, substitution in the cubic formula of
+\cite[Proposition~2.1]{fangfloor} gives
+\[
+ Q_3(K_{6r})=\frac{175+42r-123r^2+14r^3}{1260}.
+\]
+Thus $Q_3(K_{3/5})=618/4375$, exceeding $5/36$ by $373/157500$.
+This is also the witness in \cite[Section~5]{stonefloor}.
+\end{proof}
+
+\paragraph{Research disclosure.}
+AI systems contributed substantially to developing the proofs, writing
+the manuscript, implementing the certificate and checking the arguments.
+The lower bound for six through eight points uses the exact integer
+calculation in Section~\ref{finite}. A separate AI implementation
+using permutation enumeration reproduced all 607 polynomial comparisons.
+This finite computation does not certify the geometric reduction or
+the asymptotic proof. This preprint has not been peer
+reviewed or formally verified.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{Ba}
+I. B\'ar\'any, \emph{Affine perimeter and limit shape},
+J. Reine Angew. Math. \textbf{484} (1997), 71--84.
+\bibitem{Ba99}
+I. B\'ar\'any, \emph{Sylvester's question: the probability that $n$
+points are in convex position}, Ann. Probab. \textbf{27} (1999),
+2020--2034. See also \href{https://www.renyi.hu/~barany/cikkek/83.pdf}
+{A note on Sylvester's four-point problem}, Studia Sci. Math. Hungar.
+\textbf{38} (2001), 73--77, equation (1).
+\bibitem{BRSZ}
+I. B\'ar\'any, G. Rote, W. Steiger, and C.-H. Zhang,
+\emph{A central limit theorem for convex chains in the square},
+Discrete Comput. Geom. \textbf{23} (2000), 35--50.
+\bibitem{Bl}
+W. Blaschke, \emph{\"Uber affine Geometrie XI: L\"osung des
+Vierpunktproblems von Sylvester aus der Theorie der geometrischen
+Wahrscheinlichkeiten}, Leipziger Berichte \textbf{69} (1917), 436--453.
+\bibitem{Mar}
+J.-F. Marckert, \emph{Around Sylvester's question in the plane},
+\href{https://arxiv.org/abs/1511.03658}{arXiv:1511.03658} (2015).
+\bibitem{MM}
+J.-F. Marckert and L. Morin,
+\emph{The Sylvester question in $\R^d$: convex sets with a flat floor},
+Electron. J. Probab. \textbf{31} (2026),
+\href{https://doi.org/10.1214/26-EJP1563}{article 114}.
+Numbering refers to
+\href{https://arxiv.org/abs/2411.08456v2}{arXiv:2411.08456v2}.
+\bibitem{MR}
+J.-F. Marckert and S. Rahmani, \emph{Around Sylvester's question
+in the plane}, Mathematika \textbf{67} (2021),
+\href{https://doi.org/10.1112/mtk.12110}{860--884}.
+\bibitem{sixmin}
+\emph{mxym/math}, \href{https://github.com/mxym/math/blob/59c823212883e1b26bfda23c34627a1d718d0c0b/research/sylvester-six-point-triangle-minimum/LOWER.md}{Six random points in a planar convex body: the sharp triangle lower bound}, 19 November 2026.
+\bibitem{sixmax}
+\emph{mxym/math}, \href{https://github.com/mxym/math/blob/0ed6d05ed12c34f2adc11ceaa9aa0802c89b9b85/research/sylvester-six-point-ellipse-maximum/UPPER.md}{Six-point Sylvester probability: the ellipse maximum}, 19 November 2026.
+\bibitem{zhang}
+Y. Zhang, \emph{The planar flat-floor Sylvester conjecture: triangle minimum and square counterexamples}, 19 November 2026,
+\href{https://doi.org/10.5281/zenodo.24366228}{doi:10.5281/zenodo.24366228}.
+\bibitem{hefloor}
+Z. He, \emph{Fixed-floor convex position: a finite counterexample and exact simplex values}, 13 December 2026,
+\href{https://doi.org/10.5281/zenodo.25143556}{doi:10.5281/zenodo.25143556}.
+\bibitem{kiwi}
+A. V\'azquez Velasco, \emph{Kiwi},
+\href{https://doi.org/10.5281/zenodo.25844374}{version 4.0.0},
+31 December 2026. See notes S0004 and S1380 and the history in
+\nolinkurl{integration/campaign-dec16/source-dates.tsv}.
+\bibitem{floorVV}
+A. V\'azquez Velasco, \emph{Planar flat-floor sampling: the sharp mountain minimum and a counterexample to the square maximum}, note S0615, \href{https://doi.org/10.5281/zenodo.25792506}{Kiwi archive v3}, 30 December 2026.
+\bibitem{stonefloor}
+\emph{blakestone-x/math}, \href{https://github.com/blakestone-x/math/blob/7979aa12cd4e1befd4661486e57627af8473ff53/Geometry/Marckert-Morin-Flat-Floor-Subprism-Square-Not-Local-Maximum-All-n-20261226/manuscript.md}{The square fails to maximize fixed-floor convex-position probability even among subprisms, for every $n\ge3$}, 26 December 2026.
+\bibitem{fangfloor}
+Y. Fang, \emph{The sharp three-point Sylvester inequality for planar subprisms}, 31 December 2026,
+\href{https://doi.org/10.5281/zenodo.25828392}{doi:10.5281/zenodo.25828392}.
+\bibitem{Mey}
+M. Meyer, \emph{Convex bodies with minimal volume product in $\R^2$},
+Monatsh. Math. \textbf{112} (1991), 297--301.
+\bibitem{Mo}
+L. Morin, \emph{Probability that $n$ points are in convex position
+in a regular $\kappa$-gon: asymptotic results},
+Adv. Appl. Probab. \textbf{57} (2025), 811--870.
+\bibitem{Petty}
+C. M. Petty, \emph{Geominimal surface area},
+Geom. Dedicata \textbf{3} (1974), 77--97.
+\bibitem{Sch}
+R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory},
+second expanded edition, Cambridge University Press, 2014.
+\bibitem{Val}
+P. Valtr, \emph{The probability that $n$ random points in a triangle
+are in convex position}, Combinatorica \textbf{16} (1996), 567--573.
+\end{thebibliography}
+\end{document}

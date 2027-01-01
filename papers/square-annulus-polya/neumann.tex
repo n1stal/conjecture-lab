@@ -17,7 +17,8 @@ For $30\le s\le4200$ set $a=314160$, $b=400000$, so $a/b>\pi/4$. For $X=s^2$ the
 \[
  bP(X)-aX>\sup_{0<y\le4X/9}\{bP(y)-ay\}.
 \]
-Between outer thresholds the left side falls and the right side is nondecreasing. Test the \emph{right} endpoints before the outer jump and the terminal endpoint. The inner candidates are right limits at integers $m\ge0$ with $9m<4X$: no right limit exists within the tested interval at $m=4X/9$. Over 3,436,048 thresholds the least numerator surplus is $10240$, at $X=961$.
+Between outer thresholds the left side falls and the right side is nondecreasing. Test the \emph{right} endpoints before the outer jump and the terminal endpoint. The inner candidates are right limits at integers $m\ge0$ with $9m<4X$: no right limit exists within the tested interval at $m=4X/9$. Over 3,436,048 thresholds the least numerator surplus is $10240$, at $X=961$. The next
+two smallest surpluses are $168560$ at $1152$ and $254400$ at $1153$.
 
 \paragraph{Separation below $s=30$.}
 Retain $a'=s/2$, $b'=u/2$, $t=a'-b'$ and the parity indices of \S\ref{sec:low}. In this display only, $B$ denotes the same rectangle count with a \emph{strict} inequality. Four lower bounds for the sector count are
@@ -56,7 +57,23 @@ On the upper sector for outer side one, write $(x,y)=(\rho z/2,\rho/2)$, $r<\rho
 The last inequality follows from $\sinh(\log(1/r))\ge\log(1/r)$.
 
 \paragraph{Compact thick frame panel.}
-For a box $[s_-,s_+]\times[u_-,u_+]$ use the four bounds above. For each positive rectangle term choose the two smallest possible side lengths; in the negative hole count use the \emph{largest} inner side. Use thickness $\max(0,s_--u_+)/2$. Apply Lemma~\ref{le:fem} only if its full hypotheses hold across the box. Take the larger of the sum of the sector bounds and the angular count with threshold $\sqrt{2s_-u_-}$. Compare to upper area $(314160/400000)(s_+^2-u_-^2)$. Zero-length endpoints of boxes are only bounding coordinates. At $s=5$, $u=41/20$, the separated and angular bounds alone give $16$, below $W$; the reference-space test raises the certified count to $17>W$. The initial box $[0,30]\times[0,20]$, restricted to $3u\le2s$, is certified by ordinary bisection; Table~\ref{tab:neuc} gives all sizes. Only the separated rectangle counts, not the Neumann count on the actual annulus, are taken monotone under coordinate increases.
+For a box $[s_-,s_+]\times[u_-,u_+]$ use the four bounds above. For each positive rectangle term choose the two smallest possible side lengths; in the negative hole count use the \emph{largest} inner side. Use thickness $\max(0,s_--u_+)/2$. Let $b_{ij}$ be the largest separated lower bound for parity sector $(i,j)$, where $0$ denotes even parity. If the entire box meets the hypotheses of either one of the two rectangles in Lemma~\ref{le:fem}, replace $b_{00}$ by $\max\{b_{00},6\}$. Otherwise leave $b_{00}$ unchanged. Sum the four sector bounds after this step. Take the larger of that sum and the angular count $1+2\#\{m\in\N:1\le m<\sqrt{2s_-u_-}\}$. Compare to upper area $(314160/400000)(s_+^2-u_-^2)$. Zero-length endpoints of boxes are only bounding coordinates.
+
+For the integer test put $D=2^{17}$ and write the box as
+$[a,b]\times[c,d]$ in units of $1/D$ for $(s,u)$. Discard it if
+$3c>2b$. Use the six-mode improvement exactly when
+\[
+ 50c\ge19b,\qquad
+ \bigl(100d\le43a,\ a^2\ge23D^2\bigr)
+ \quad\text{or}\quad
+ \bigl(25d\le11a,\ 2a^2\ge49D^2\bigr),
+\]
+where $50c\ge19b$ is required in both alternatives. For the angular
+count take $1+2m$, with $m$ the largest positive integer satisfying
+$m^2D^2<2ac$, or zero if none exists. With $L$ the maximum of the
+angular count and the sector sum, the box passes if
+$400000D^2L>314160(b^2-c^2)$.
+ At $s=5$, $u=41/20$, the separated and angular bounds alone give $16$, below $W$; the reference-space test raises the certified count to $17>W$. The initial box $[0,30]\times[0,20]$, restricted to $3u\le2s$, is certified by ordinary bisection; Table~\ref{tab:neuc} gives all sizes. Only the separated rectangle counts, not the Neumann count on the actual annulus, are taken monotone under coordinate increases.
 
 \section{Neumann thin frames}
 Use $R,\ell,I,f,m,S_m$ as in \S\ref{sec:thin}. If $R\le1/3$, $\ell\ge4$, then
@@ -65,6 +82,13 @@ Use $R,\ell,I,f,m,S_m$ as in \S\ref{sec:thin}. If $R\le1/3$, $\ell\ge4$, then
              \ge\frac{3\sqrt{48}}{5\pi}>1.
 \]
 If $W<1$ the constant mode suffices. For $W\ge1$, \eqref{eq:angular} gives $N_{\rm N}\ge2Y-1>W$. If $1/3<R\le3$ and $4\le\ell\le20$, use the separated and angular bounds on boxes in $(R,u)$. The smallest outer side is $u_-+2R_-$, lower thickness is $R_-$, and the maximum area is $\pi R_+(R_++u_+)$. The initial rectangle $[1/4,3]\times[0,60]$ covers the range; discard boxes wholly outside it. All remaining boxes pass as recorded below.
+
+Concretely, in units of $1/D$ with $D=2^{16}$, let $[a,b]\times[c,d]$
+now bound $(R,u)$. Discard a box if $3b\le D$, $d<4a$ or $c>20b$.
+The four sectors use the lower outer side $(c+2a)/D$ and the
+lower thickness $a/D$. No six-mode improvement is used. Compute
+$L$ as above with the angular test $m^2D^2<2(c+2a)c$.
+The box passes if $100000D^2L>314160b(b+d)$.
 
 For the other parameters impose Dirichlet conditions on the strip--corner cuts. Each strip has Neumann long edges and Dirichlet ends. Write $C_{<}$ for the strictly interior half-integer quarter-disk count. Since $\#\{j\ge1:j<x\}\ge x-1$ for $x\ge0$, the strip count is at least $\ell(R+S_m)-(m+1)$, including a zero-height transverse row only to weaken this bound. The four strips and four mixed corners give $N_{\rm N}-W\ge4G_\ell$, where
 \[

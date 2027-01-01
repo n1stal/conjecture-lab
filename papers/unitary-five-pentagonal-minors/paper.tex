@@ -13,7 +13,7 @@
 \title{The sharp unitary bound for five pentagonal minors}
 \author{Jaime Nistal}
 \hypersetup{pdftitle={The sharp unitary bound for five pentagonal minors},pdfauthor={Jaime Nistal}}
-\date{29 December 2026}
+\date{29 December 2026, revised 1 January 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,7 +68,11 @@ $2160/10000=27/125$.
 We describe a finite, computer-assisted proof. The data and integer
 verifier specified below are part of the proof. No assumption that a
 maximizer is circulant, or that a semidefinite relaxation is exact, is
-needed to check the certificate.
+needed to check the certificate. The
+\href{https://github.com/n1stal/conjecture-lab/tree/a3ed5004677daefd95f9b8d913c7755779d1ee68/papers/unitary-five-pentagonal-minors}{permanent proof directory} and the
+\href{https://aixiv.online/src/2612.12292v1}{original source ZIP}
+both contain the compressed certificate, \texttt{verify.py} and
+\texttt{equality.py}. Table~\ref{tab:pin} identifies the frozen files.
 
 \paragraph{Orbit polynomials.}
 Treat $u_{ij}$ and $\overline{u}_{ij}$ as separate formal variables,
@@ -108,9 +112,18 @@ The sum of the orders of the matrices $Y_b$ is 301.
 \end{lemma}
 
 \begin{proof}[Proof by exact computation]
-The companion file \texttt{certificate.json.gz} specifies all terms.
-Here is the complete verification procedure, independent of how the data
-were found.
+The \href{https://github.com/n1stal/conjecture-lab/tree/a3ed5004677daefd95f9b8d913c7755779d1ee68/papers/unitary-five-pentagonal-minors}{companion file \texttt{certificate.json.gz}} specifies all terms.
+The JSON object has scale fields \texttt{rootDen}, \texttt{roundDen},
+\texttt{Lscale} and \texttt{unitDen}. Read decimal strings as signed
+integers, including the negative \texttt{unitDen}. Each entry of
+\texttt{blocks} stores, in order, the monomial words, $K_b$, the
+rounded triangle, correction pairs (zero-based position, increment)
+and the triangle of $V_b$. Lower triangles are listed row by row.
+Each \texttt{unitMult} row contains the axis $a$, indices $i,j$,
+a monomial word and an integer numerator for the multiplier of
+$g^{(a)}_{ij}$. The empty word means one. To obtain an orbit key,
+transform every letter by the same group element, sort the resulting
+word and take the lexicographic minimum over all forty choices.
 
 \begin{enumerate}
 \item Reconstruct the positive integer $h=2\,\texttt{rootDen}\,
@@ -155,9 +168,11 @@ Uncompressed JSON (169,941 B)&
 \texttt{e5ed43cc846a8082fa52525602ed253a}\\
 &\texttt{0d9f44543d7b7b6e6297c06856d4998c}\\
 \texttt{verify.py}&\texttt{d8447906849d92a097354cf6bc31ae4b}\\
-&\texttt{a6a2f096f4455b509c30e4f48bc274bd}\\\bottomrule
+&\texttt{a6a2f096f4455b509c30e4f48bc274bd}\\
+\texttt{equality.py}&\texttt{3d612085c6a056245ce6d43f95e25693}\\
+&\texttt{a1461fe1c85b882a101011dfbb586bff}\\\bottomrule
 \end{tabular}
-\caption{Frozen data and verifier. Run
+\caption{\href{https://github.com/n1stal/conjecture-lab/tree/a3ed5004677daefd95f9b8d913c7755779d1ee68/papers/unitary-five-pentagonal-minors}{Frozen data and verifiers}. Run
 \texttt{python3 verify.py certificate.json.gz}.}\label{tab:pin}
 \end{table}
 
@@ -184,7 +199,7 @@ information: equality forces
  K_bz_b(gU)=0\qquad\text{for every }b,\ g\in G.
 \end{equation}
 The finite ranks needed here can be checked independently by
-\begin{quote}\texttt{python3 equality.py certificate.json.gz}.\end{quote}
+\begin{quote}\href{https://github.com/n1stal/conjecture-lab/blob/a3ed5004677daefd95f9b8d913c7755779d1ee68/papers/unitary-five-pentagonal-minors/equality.py}{\texttt{python3 equality.py certificate.json.gz}}.\end{quote}
 
 \begin{lemma}\label{pair}
 Suppose $W(U)=27/25$. Then $|U_{ij}|=|H_{ij}|$ for every $i,j$.
@@ -193,14 +208,19 @@ $z=(U_{ia}\overline{U}_{ja})_{a\in\F}$ is a unit scalar times either
 $z^H=(H_{ia}\overline{H}_{ja})_{a\in\F}$ or its conjugate.
 \end{lemma}
 \begin{proof}
-One block of \eqref{eq:ker} acts on the 26 entries $(1,|U_{ij}|^2)$.
+Number the JSON blocks from zero. Block 0 of \eqref{eq:ker}, with
+the identity operation, acts on the 26 entries $(1,|U_{ij}|^2)$.
 Its coefficient matrix has rank 25 and annihilates the corresponding
 vector for $H$. The entry $1$ determines the common proportionality
 factor. This gives the squared moduli $1/25$ on the diagonal and $6/25$
 off it.
 
-For each ordered pair $i\ne j$ one group image of the blocks acts on
-the five entries of $z$. Its coefficient matrix has rank three and
+For $d=1,2$ block $2+d$ has words $u_{k0}\overline u_{kd}$,
+$k\in\F$. For the ordered pair $i\ne j$, choose $d=1$ if $j-i$
+is nonsquare and $d=2$ otherwise. Then $a=(j-i)/d$ is nonsquare.
+Apply the affine permutation $k\mapsto ak+i$ followed by transposition,
+without conjugation. This sends the five words to the entries of $z$ in
+the order indexed by $ak+i$. Its coefficient matrix has rank three and
 annihilates $\Re z^H$ and $\Im z^H$. These are exact rank and
 annihilation checks on the frozen $K_b$, not a numerical observation.
 At $a=(i+j)/2$ in $\F$, the entry of $100z^H$ is 24; at $a=i,j$ its
@@ -236,7 +256,7 @@ diagonal phases and conjugation preserve $W$.
 \end{proof}
 
 \section{A consequence for contractions}
-Wu and Peng \cite{WP} proved that this functional has the same maximum
+Wu and Peng \cite[Theorem~2.5]{WP} proved that this functional has the same maximum
 on $5\times5$ contractions as on unitaries of order five. Thus the
 value in the next corollary follows from Theorem~\ref{main} and their
 reduction. We include the reduction to establish the equality statement.

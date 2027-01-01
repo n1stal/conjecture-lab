@@ -2,7 +2,7 @@
 
 Jaime Nistal · 1 January 2027 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2701.00042](https://aixiv.online/abs/2701.00042)
 
 **Result.** A connected graph on seven vertices disproves Pokrovskiy’s Conjecture 6.10. After deleting any allowed cycle, including the empty set, a vertex or an edge, some two adjacent vertices have degrees summing to more than the number of remaining vertices minus two.
 

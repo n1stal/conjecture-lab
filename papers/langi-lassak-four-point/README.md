@@ -1,6 +1,8 @@
 # A hexagonal counterexample to the four-point relative-distance conjecture
 
-**Author:** Jaime Nistal · **Date:** 29 December 2026 · **Status:** Research preprint, version 1.
+**Revision · 1 January 2027.** The paper now links the [frozen proof files](https://github.com/n1stal/conjecture-lab/tree/a3ed5004677daefd95f9b8d913c7755779d1ee68/papers/langi-lassak-four-point/proof) and the source ZIP for the [first edition](https://aixiv.online/abs/2612.12713v1). The integer box argument proves a strict upper bound of 247/200. The rational certificates and a separate 72-cell argument each prove the sharp upper bound of 16/13. The appendix includes the cell argument and the smooth example.
+
+Jaime Nistal · Research preprint · First published 29 December 2026 · Revised 1 January 2027
 
 **Result.** Lángi and Lassak conjectured in 2003 that every planar convex body contains four points with all six relative distances at least √5−1. For the hexagon with consecutive vertices (−8,0), (0,−1), (8,0), (5,4), (0,8), (−5,4), the largest possible minimum is **exactly 16/13**, less than √5−1. The conclusion covers arbitrary points, not just points on the boundary. The corresponding optimal ratio for four translates of a common positive dilate inside this hexagon is 8/21; rotations are not allowed. The sharp universal infimum remains open here.
 
