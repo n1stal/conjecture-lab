@@ -1,0 +1,146 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A seven-vertex counterexample to Pokrovskiy's cycle--Ore conjecture}
+\author{Jaime Nistal}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Pokrovskiy conjectured that every graph has a cycle whose deletion leaves a
+residual graph satisfying the degree-sum condition corresponding to Ore's theorem for its complement. We disprove the conjecture by an
+explicit connected seven-vertex graph. The proof checks fifteen cases up to
+symmetry, including the empty cycle, a vertex, and an edge. A separate exact
+enumeration verifies that no graph on at most six vertices is a
+counterexample.
+\end{abstract}
+
+\section{Statement and construction}
+For a finite simple graph $G$, write $G-C=G[V(G)\setminus V(C)]$. Following
+Pokrovskiy \cite{Pokrovskiy}, we allow the empty set, a single vertex, and
+an edge as degenerate cycles. Conjecture~6.10 of
+\cite[p.~20 of the published PDF]{Pokrovskiy} asserts that every graph $G$ has a cycle $C$ such that
+\begin{equation}\label{eq:ore}
+ d_{G-C}(u)+d_{G-C}(v)\leq |V(G-C)|-2
+ \qquad\text{for every }uv\in E(G-C).
+\end{equation}
+For a nonempty residual graph of order at least three, this is precisely
+Ore's sufficient condition~\cite{Ore} for its complement to have a Hamiltonian cycle.
+The conjecture is a strengthening of the conclusion of the
+Bessy--Thomass\'e theorem~\cite{BT} on partitioning a graph into a cycle and a cycle
+in its complement. We use the corrected statement in arXiv:1607.03348v2
+and the published journal article, not the $n-2$ right-hand side printed
+in arXiv version~1. The source author's open-problems page
+also lists the corrected statement~\cite{Open}.
+
+\begin{theorem}
+There is a connected graph on seven vertices for which no cycle satisfies
+\eqref{eq:ore}, even with the three permitted degeneracies.
+\end{theorem}
+
+\begin{proof}
+Let $G$ have vertex set $\{a,b,c,d,x,y,z\}$ and edge set
+\[
+E(G)=\{ax,ay,az,bx,by,bz,yz,xc,cd\}.
+\]
+Thus $G$ consists of the complete bipartite graph with parts
+$\{a,b\}$ and $\{x,y,z\}$, with the additional edge $yz$ and the pendant
+path $x,c,d$.
+
+The transpositions $a\leftrightarrow b$ and $y\leftrightarrow z$ are
+automorphisms of $G$. Both edges $xc$ and $cd$ are bridges, so every
+genuine cycle lies in the five-vertex core $\{a,b,x,y,z\}$. Without $yz$,
+that core is bipartite. Consequently a triangle must contain $yz$
+and exactly one of $a,b$. A four-cycle cannot contain $yz$: deleting
+that edge from such a cycle would leave a path of odd length joining
+$y,z$, contradicting bipartiteness. Every four-cycle therefore contains
+$a,b$ and two of $x,y,z$. A five-cycle contains the entire core; for
+example $a,x,b,y,z,a$ is one. No longer genuine cycle is possible.
+
+This gives all genuine cycle vertex sets up to the two automorphisms
+above. The degenerate cases likewise have the representatives in
+Table~\ref{tab:witness}. For each listed cycle vertex set $C$, the table
+exhibits an edge $uv$ in the residual induced graph and computes its
+residual degree sum. One checks each sum directly from $E(G)$.
+Every sum is strictly larger than the right-hand side of
+\eqref{eq:ore}. Since the table covers every orbit of allowed cycle
+vertex sets, no cycle can satisfy the conjectured inequality.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Type & $V(C)$ & Residual edge $uv$ &
+$d_{G-C}(u)+d_{G-C}(v)$ & $|V(G-C)|-2$\\
+\midrule
+Empty & $\varnothing$ & $yz$ & 6 & 5\\
+Vertex & $\{a\}$ & $by$ & 5 & 4\\
+ & $\{x\}$ & $yz$ & 6 & 4\\
+ & $\{y\}$ & $ax$ & 5 & 4\\
+ & $\{c\}$ & $yz$ & 6 & 4\\
+ & $\{d\}$ & $yz$ & 6 & 4\\
+Edge & $\{a,x\}$ & $by$ & 4 & 3\\
+ & $\{a,y\}$ & $bx$ & 4 & 3\\
+ & $\{y,z\}$ & $xc$ & 5 & 3\\
+ & $\{x,c\}$ & $yz$ & 6 & 3\\
+ & $\{c,d\}$ & $yz$ & 6 & 3\\
+Triangle & $\{a,y,z\}$ & $xc$ & 4 & 2\\
+Four-cycle & $\{a,b,y,z\}$ & $xc$ & 3 & 1\\
+ & $\{a,b,x,y\}$ & $cd$ & 2 & 1\\
+Five-cycle & $\{a,b,x,y,z\}$ & $cd$ & 2 & 0\\
+\bottomrule
+\end{tabular}
+\caption{A violating residual edge in each symmetry class of cycle
+vertex sets.}\label{tab:witness}
+\end{table}
+
+\section{Scope and the smaller orders}
+The example does not contradict the maximum-degree bound in
+Theorem~1.3 of \cite{Pokrovskiy}. Indeed, deleting the four-cycle
+$a,x,b,y,a$ leaves an edge $cd$ and an isolated vertex $z$, with maximum
+degree exactly $(3-1)/2=1$. Both endpoints of the residual edge attain
+that maximum, which is why the stronger Ore condition fails. In particular,
+our example does not refute the weaker residual degree-sum bound with
+right-hand side $|V(G-C)|-1$.
+
+Nor does the counterexample contradict the Bessy--Thomass\'e theorem:
+deleting the degenerate cycle $ay$ leaves the path $z,b,x,c,d$. Its
+complement has the five-cycle $z,x,d,b,c,z$. Thus the example
+distinguishes the proposed sufficient condition from the desired
+cycle-partition conclusion.
+
+For context, our accompanying standard-library Python diagnostic
+independently enumerates the seven genuine cycles (two triangles, three
+four-cycles, and two five-cycles), verifies all 23 allowed cycle vertex
+sets, and checks the displayed bad-edge table under both automorphisms.
+It also exhausts every labelled simple graph of orders one through six,
+a total of $33867$ graphs, testing each vertex set for whether it
+supports an allowed cycle and whether its residual satisfies
+\eqref{eq:ore}. Every smaller graph passes. This last assertion is
+computational; the seven-vertex disproof itself is the elementary proof
+above.
+
+\paragraph{AI contribution and priority.}
+Jaime Nistal directed the work. Asri (OpenAI GPT-6.2 Astra Ultra) and AI agents developed the counterexample, proof, manuscript and diagnostics; independent AI checks and Codex release work were conducted. No human peer review or formal verification is claimed, and no absolute priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Pokrovskiy}
+A. Pokrovskiy,
+Partitioning a graph into a cycle and a sparse graph,
+\emph{Discrete Mathematics} 346 (2023), 113161,
+\href{https://doi.org/10.1016/j.disc.2022.113161}{doi:10.1016/j.disc.2022.113161};
+\href{https://arxiv.org/abs/1607.03348v2}{arXiv:1607.03348v2}
+(25 July 2016), Conjecture~6.10.
+\bibitem{Ore}
+\O. Ore, Note on Hamilton circuits, \emph{American Mathematical Monthly} 67(1) (1960), 55,
+\url{https://doi.org/10.2307/2308928}.
+\bibitem{BT}
+S. Bessy and S. Thomass\'e, Partitioning a graph into a cycle and an anticycle, a proof of Lehel's conjecture, \emph{Journal of Combinatorial Theory, Series B} 100(2) (2010), 176--180,
+\url{https://doi.org/10.1016/j.jctb.2009.07.001}.
+\bibitem{Open}
+A. Pokrovskiy, Open problems, \url{https://alexeypokrovskiy.com/OpenProblems.html}, accessed 1 January 2027.
+\end{thebibliography}
+\end{document}

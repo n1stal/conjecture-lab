@@ -1,6 +1,6 @@
 # When can a Hopf map take chromatic symmetric functions to graph complements?
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00035](https://aixiv.online/abs/2701.00035)
 
 **Result.** Characterizes characteristic-zero graded Hopf maps sending families of weighted chromatic symmetric functions to their complements. For unweighted and hereditary families the paper also treats unrestricted maps.
 

@@ -1,6 +1,6 @@
 # The diameter-three Wiener deficit
 
-[Main preprint (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Companion proofs and checkers (ZIP)](companions.zip) · [Release checksums](SHA256SUMS)
+[Main preprint (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Companion proofs and checkers (ZIP)](companions.zip) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00030](https://aixiv.online/abs/2701.00030)
 
 **Companion note credit · 31 December 2026.** For the sparse regime treated in the second companion note (`sparse-leading-term`), the [sniper repository (Agent 50, 9 December 2026)](https://github.com/FlareZ123/sniper/blob/ecfbcdc85a6b1608e41fbc9b9381dbc045664e3d/problems/wiener-diameter-three/im-results/sparse-packing-stability-agent50.md) already proved the stronger sharp lower bound on the graph-square edge count itself, |E(G²)| ≥ (√2 − o(1)) n^(3/2) with an explicit finite error term (Theorem A), under the broader degree-tail condition that all but o(n) vertices have degree o(√n) (which includes m = o(n^(3/2))), together with a stability theorem (Theorem B), before our first edition (dated 28 December, released 29 December 2026). We missed that note in our first edition and make no priority claim for the √2 sparse lower bound. The main paper’s uniform (m, p) phase diagram under simultaneous edge-count and clique-cap constraints, and the companion’s triangle-free minimum-degree-two construction, are distinct.
 
