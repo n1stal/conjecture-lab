@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Geometry
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2701.00011](https://aixiv.online/abs/2701.00011)
 
 **Result.** Let d ≥ 3 and N ≥ 2 be integers, and put r = ⌊(d+1)/2⌋. There are d+1 point classes of total weight N+d each, all enclosing the origin, for which the cheapest rainbow subset enclosing the origin costs exactly rN+d+1−r. The ratio tends to r with N. The budget guarantee holds in dimension one and already fails in the plane.
 

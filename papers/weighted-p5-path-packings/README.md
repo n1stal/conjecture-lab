@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Graph theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2701.00001](https://aixiv.online/abs/2701.00001)
 
 **Result.** In a nonempty connected graph with no induced five-vertex path, one vertex belongs to every optimal packing of at most k vertex-disjoint paths, simultaneously for every positive integer k. The weights on vertices are fixed and strictly positive. A packing maximizes the total weight it covers, and a single vertex counts as a path. The common vertex can depend on the weights.
 

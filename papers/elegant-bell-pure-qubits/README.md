@@ -2,7 +2,7 @@
 
 Jaime Nistal · 31 December 2026 · Quantum information
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2612.13866](https://aixiv.online/abs/2612.13866)
 
 **Result.** For a pure two-qubit state of concurrence C, the greatest absolute score in Gisin’s elegant Bell experiment is 6 for C² ≤ 1/2 and 12C²/√(4C² − 1) above that threshold. The optimization allows arbitrary binary measurements on a single copy. A violation is possible exactly when C > 1/√2.
 
