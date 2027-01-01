@@ -4,4 +4,6 @@ Use [the research and release standard](docs/research-release-standard.md) for a
 
 ## Publishing academic work
 
-When an academic result clears the release standard, publish it as part of the same task without asking for routine approval. Follow the [publication checklist](docs/research-release-standard.md#publication-checklist). One publisher handles GitHub, the Conjecture Lab site and aiXiv. Keep commercial research, private records and raw sessions out of public releases. Record unresolved issues privately and return to them when new evidence arrives.
+Asri is the sole publisher for new and pending academic work. Asri coordinates independent review, checks priority and credit, and follows the [publication checklist](docs/research-release-standard.md#publication-checklist) through GitHub, the Conjecture Lab site and aiXiv. Once a result clears the release standard, Asri publishes and verifies it in the same task without waiting for routine approval or a desktop agent.
+
+Other contributors send Asri the manuscript, checks and review record. They must not submit a second copy or take over publication without an explicit handoff. If a submission has an uncertain outcome, reconcile it with the archive before retrying. Record the issue privately and continue with other eligible papers. Keep commercial research, private records and raw sessions out of public releases.
