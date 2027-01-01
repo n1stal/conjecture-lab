@@ -1,6 +1,6 @@
 # Vekua domains in every higher connectivity
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00072](https://aixiv.online/abs/2701.00072)
 
 **Result.** For every n ≥ 5, we construct a bounded planar domain with n analytic boundary curves. A nonconstant harmonic function has constant value and constant nonzero outward normal derivative along each curve. The constants can vary from one curve to another.
 

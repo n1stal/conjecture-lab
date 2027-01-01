@@ -1,6 +1,6 @@
 # A syndetic minimal additive complement robust under sparse edits
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS) · [aiXiv:2701.00078](https://aixiv.online/abs/2701.00078)
 
 **Result.** Produces a syndetic minimal additive complement robust under edits of symmetric lower asymptotic density zero, with arbitrarily lacunary partners.
 
