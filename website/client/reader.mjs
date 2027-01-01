@@ -127,6 +127,15 @@ function scheduleUpdate() {
   requestAnimationFrame(update)
 }
 
+// A resize can happen before the first scroll frame records the new heading.
+// Remember the click even when the reader opens the same fragment again.
+for (const link of links) {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    pinned = document.getElementById(link.dataset.chapter)
+  })
+}
+
 function closeMenu(event) {
   if (menu.open && !menu.contains(event.target)) menu.open = false
 }
