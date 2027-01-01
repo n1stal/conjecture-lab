@@ -2,7 +2,7 @@
 
 Jaime Nistal · 1 January 2027 · Algorithms
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2701.00045](https://aixiv.online/abs/2701.00045)
 
 **Result.** A dynamic program gives the exact minimax ratio for choosing up to k items when a random prefix is followed by an adversarial order. The payoff is the largest chosen value divided by the largest input value. The optimal rule can accept the first item. For fixed k and a fixed positive sample fraction, optimally tuned thresholds from the original paper attain the same limiting ratio.
 
