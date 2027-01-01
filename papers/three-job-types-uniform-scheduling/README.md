@@ -2,7 +2,7 @@
 
 Jaime Nistal · 1 January 2027 · Algorithms
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2701.00064](https://aixiv.online/abs/2701.00064)
 
 **Result.** Makespan feasibility on uniform machines is NP-complete for three distinct job sizes given in binary with binary multiplicities. This holds even with integer speeds and a time limit of one. Two job sizes admit a polynomial algorithm, so this places the threshold at three unless P = NP.
 

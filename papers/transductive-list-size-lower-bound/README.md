@@ -2,7 +2,7 @@
 
 Jaime Nistal · 1 January 2027 · Learning theory
 
-[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction files](checks/) · [Checksums](SHA256SUMS) · [aiXiv:2701.00066](https://aixiv.online/abs/2701.00066)
 
 **Result.** The linear dependence on list size L is necessary in the logarithmic mistake bound for deterministic realizable transductive learning. With only L + 1 labels, a fixed countable class of dimension d forces at least (Ld/48) log ⌊T/d⌋ mistakes when ⌊T/d⌋ ≥ (L + 1)⁸. The same class forces at least min(T, Ld)/4 mistakes at every horizon.
 
