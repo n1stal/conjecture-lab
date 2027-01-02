@@ -1,6 +1,6 @@
 # The order of a uniform tree subgraph near the complete graph
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
+[aiXiv:2701.00920](https://aixiv.online/abs/2701.00920) · [PDF](paper.pdf) · [LaTeX](paper.tex) · [Release checksums](SHA256SUMS)
 
 **Result.** With $n$ sufficiently large and $2\le m\le\varepsilon n$ for an absolute $\varepsilon>0$, deleting an $m$-edge matching from the complete graph uniquely maximizes spanning-subtree probability and mean subtree order; deleting an $m$-edge star uniquely minimizes both. The normalized probabilities at each individual nonspanning order are ordered in the opposite direction.
 
